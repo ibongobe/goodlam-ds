@@ -1,0 +1,9 @@
+[
+  {
+    "name": "Button",
+    "path": "dist/button.js",
+    "limit": "20 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
+  }
+]
