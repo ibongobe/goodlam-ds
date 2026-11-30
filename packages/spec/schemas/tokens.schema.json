@@ -1,0 +1,339 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tokens.schema.json",
+  "title": "Goodlam DS tokens.json",
+  "description": "Goodlam envelope around DTCG 2025.10 token trees. Envelope, layers and themes are a proposal. Token $value/$type follow DTCG Format and Color modules 2025.10.",
+  "type": "object",
+  "required": ["$schema", "meta", "layers", "themes"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "documentType",
+        "version",
+        "status",
+        "format",
+        "notes",
+        "rtl"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "documentType": {
+          "const": "tokens"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": ["placeholder", "proposal", "example", "accepted"]
+        },
+        "format": {
+          "type": "object",
+          "required": ["standard", "url", "alignment"],
+          "additionalProperties": false,
+          "properties": {
+            "standard": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "alignment": {
+              "type": "string",
+              "enum": ["proposal", "accepted"]
+            }
+          }
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rtl": {
+          "type": "object",
+          "required": ["supported", "strategy"],
+          "additionalProperties": false,
+          "properties": {
+            "supported": {
+              "type": "boolean"
+            },
+            "strategy": {
+              "type": "string"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "layers": {
+      "type": "object",
+      "required": ["base", "role", "component"],
+      "additionalProperties": false,
+      "properties": {
+        "base": {
+          "$ref": "#/$defs/layerTree"
+        },
+        "role": {
+          "$ref": "#/$defs/layerTree"
+        },
+        "component": {
+          "$ref": "#/$defs/layerTree"
+        }
+      }
+    },
+    "themes": {
+      "type": "object",
+      "required": ["light", "dark"],
+      "additionalProperties": false,
+      "properties": {
+        "light": {
+          "type": "object",
+          "required": ["standard", "high"],
+          "additionalProperties": false,
+          "properties": {
+            "standard": {
+              "$ref": "#/$defs/themeBlock"
+            },
+            "high": {
+              "$ref": "#/$defs/themeBlock"
+            }
+          }
+        },
+        "dark": {
+          "type": "object",
+          "required": ["standard", "high"],
+          "additionalProperties": false,
+          "properties": {
+            "standard": {
+              "$ref": "#/$defs/themeBlock"
+            },
+            "high": {
+              "$ref": "#/$defs/themeBlock"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "tokenName": {
+      "type": "string",
+      "pattern": "^(?!\\$)[^{}.]+$",
+      "description": "DTCG 2025.10: names must not start with $ or contain { } ."
+    },
+    "alias": {
+      "type": "string",
+      "pattern": "^\\{[^{}.]+(\\.[^{}.]+)*\\}$",
+      "description": "DTCG curly-brace reference to another token $value."
+    },
+    "colorValue": {
+      "type": "object",
+      "required": ["colorSpace", "components"],
+      "additionalProperties": false,
+      "properties": {
+        "colorSpace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "components": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 4,
+          "items": {
+            "type": "number"
+          }
+        },
+        "alpha": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "hex": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        }
+      }
+    },
+    "dimensionValue": {
+      "type": "object",
+      "required": ["value", "unit"],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "fontFamilyValue": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ]
+    },
+    "fontWeightValue": {
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        {
+          "type": "string",
+          "minLength": 1
+        }
+      ]
+    },
+    "typedValue": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/alias"
+        },
+        {
+          "$ref": "#/$defs/colorValue"
+        },
+        {
+          "$ref": "#/$defs/dimensionValue"
+        },
+        {
+          "$ref": "#/$defs/fontFamilyValue"
+        },
+        {
+          "$ref": "#/$defs/fontWeightValue"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    },
+    "token": {
+      "type": "object",
+      "required": ["$value"],
+      "additionalProperties": false,
+      "properties": {
+        "$value": {
+          "$ref": "#/$defs/typedValue"
+        },
+        "$type": {
+          "type": "string",
+          "enum": [
+            "color",
+            "dimension",
+            "fontFamily",
+            "fontWeight",
+            "number",
+            "duration",
+            "typography",
+            "shadow",
+            "strokeWidth",
+            "borderRadius"
+          ]
+        },
+        "$description": {
+          "type": "string"
+        },
+        "$extensions": {
+          "type": "object"
+        }
+      }
+    },
+    "group": {
+      "type": "object",
+      "properties": {
+        "$type": {
+          "type": "string"
+        },
+        "$description": {
+          "type": "string"
+        },
+        "$extensions": {
+          "type": "object"
+        },
+        "$extends": {
+          "$ref": "#/$defs/alias"
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/node"
+      },
+      "propertyNames": {
+        "anyOf": [
+          {
+            "enum": ["$type", "$description", "$extensions", "$extends"]
+          },
+          {
+            "$ref": "#/$defs/tokenName"
+          }
+        ]
+      }
+    },
+    "node": {
+      "if": {
+        "type": "object",
+        "properties": {
+          "$value": true
+        },
+        "required": ["$value"]
+      },
+      "then": {
+        "$ref": "#/$defs/token"
+      },
+      "else": {
+        "$ref": "#/$defs/group"
+      }
+    },
+    "layerTree": {
+      "$ref": "#/$defs/group"
+    },
+    "themeBlock": {
+      "type": "object",
+      "required": ["status", "layers"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["placeholder", "proposal", "example", "accepted"]
+        },
+        "description": {
+          "type": "string"
+        },
+        "layers": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "role": {
+              "$ref": "#/$defs/layerTree"
+            },
+            "component": {
+              "$ref": "#/$defs/layerTree"
+            },
+            "base": {
+              "$ref": "#/$defs/layerTree"
+            }
+          }
+        }
+      }
+    }
+  }
+}

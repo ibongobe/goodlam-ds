@@ -1,0 +1,35 @@
+{
+  "$schema": "../schemas/anti-slop.schema.json",
+  "meta": {
+    "documentType": "anti-slop",
+    "version": "0.0.0",
+    "status": "example",
+    "notes": "EXAMPLE — 2–3 заготовки anti-slop для ревью Евгения. Не переносить молча правила из отдельного продукта Antislop. Не считать принятыми."
+  },
+  "rules": [
+    {
+      "id": "example-do-not-invent-missing-brand",
+      "status": "example",
+      "severity": "error",
+      "summary": "EXAMPLE (ревью): если брендовый токен или нужные данные отсутствуют, остановиться и спросить, а не выдумывать цвет, шрифт или копирайт.",
+      "appliesTo": ["tokens", "agents"],
+      "notes": "Заготовка, согласуется с уже действующим принципом «не выдумывать», но не является утверждённым anti-slop каталогом."
+    },
+    {
+      "id": "example-no-decoration-without-binding",
+      "status": "example",
+      "severity": "warning",
+      "summary": "EXAMPLE (ревью): не добавлять декоративный UI, у которого нет записи в anatomy компонента и привязки к токену.",
+      "appliesTo": ["components", "agents"],
+      "notes": "Заготовка."
+    },
+    {
+      "id": "example-no-generic-lorem-in-states",
+      "status": "example",
+      "severity": "warning",
+      "summary": "EXAMPLE (ревью): не заполнять empty / loading / error состояния общим lorem ipsum или вымышленными данными.",
+      "appliesTo": ["components", "docs"],
+      "notes": "Заготовка. В v0 эти состояния ещё не реализованы как компоненты."
+    }
+  ]
+}

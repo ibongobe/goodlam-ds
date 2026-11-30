@@ -10,7 +10,8 @@
     "lint:fix": "biome check --write .",
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck",
-    "size": "pnpm --filter @goodlam/react size"
+    "size": "pnpm --filter @goodlam/react size",
+    "validate": "pnpm --filter @goodlam/spec validate"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.6",

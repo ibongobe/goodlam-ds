@@ -1,0 +1,10 @@
+{
+  "$schema": "../../../schemas/rules.schema.json",
+  "meta": {
+    "documentType": "rules",
+    "version": "0.0.0",
+    "status": "example",
+    "notes": "invalid: empty rules"
+  },
+  "rules": []
+}

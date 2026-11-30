@@ -1,0 +1,38 @@
+{
+  "$schema": "../schemas/reasoning.schema.json",
+  "meta": {
+    "documentType": "reasoning",
+    "version": "0.0.0",
+    "status": "example",
+    "notes": "EXAMPLE — 2–3 записи рассуждений для ревью. Не полный журнал решений продукта."
+  },
+  "entries": [
+    {
+      "id": "example-brand-lives-in-role-layer",
+      "status": "example",
+      "summary": "EXAMPLE (ревью): сменяемый brand color хранится в role-слое.",
+      "decision": "Токен brand.default (role) помечен userEditable; примитив color.accent остаётся в base как семя.",
+      "rationale": "Смена бренда конечным пользователем не должна переписывать палитру примитивов и каждый компонент. Компоненты ссылаются на role, role — на base.",
+      "appliesTo": ["tokens.layers.role.brand"],
+      "notes": "Направление совпадает с уже принятыми слоями токенов; формулировка записи — example."
+    },
+    {
+      "id": "example-contrast-as-separate-axis",
+      "status": "proposal",
+      "summary": "PROPOSAL / EXAMPLE (ревью): высокий контраст — отдельная ось от light/dark.",
+      "decision": "Темы: light и dark, у каждой contrast standard и high (4 комбинации).",
+      "rationale": "Так обе темы могут иметь более контрастный набор, не подменяя «dark» значением «high contrast». В DTCG Resolver Module 2025.10 контексты тем как раз моделируются отдельно. Само разбиение standard/high ещё не подтверждено.",
+      "appliesTo": ["tokens.themes"],
+      "notes": "Предложение."
+    },
+    {
+      "id": "example-align-values-with-dtcg-2025-10",
+      "status": "proposal",
+      "summary": "PROPOSAL / EXAMPLE (ревью): значения токенов писать в формате DTCG 2025.10.",
+      "decision": "Использовать $value / $type / $description / $extensions; цвет — объект {colorSpace, components, hex}; размер — {value, unit}; ссылки — {group.token}.",
+      "rationale": "Так файлы можно обменивать с внешними токен-тулами. Слои и themes остаются огибающей Goodlam, потому что в Format Module нет первоклассных слоёв, а темы описаны в отдельном Resolver Module. Выравнивание не подтверждено.",
+      "appliesTo": ["tokens"],
+      "notes": "Предложение. Официальные отчёты: https://www.designtokens.org/tr/2025.10/format/ и https://www.designtokens.org/tr/2025.10/resolver/"
+    }
+  ]
+}

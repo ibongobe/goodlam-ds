@@ -1,3 +1,5 @@
 # @goodlam/tokens
 
-Заготовка пакета токенов. Схемы JSON, генерация CSS-переменных и TypeScript-типов появятся в задачах 0.3 и 0.4. Сейчас пакет только резервирует имя `@goodlam/tokens` в монорепозитории.
+Пакет CSS/TS-токенов (генерация — в задаче 0.4).
+
+JSON source of truth для токенов и остальных схем живёт в `@goodlam/spec` (`packages/spec`): схемы, placeholder-примеры и валидация ajv. Сюда схемы не клались, потому что SoT включает не только tokens.json, но и components, rules, anti-slop и reasoning.

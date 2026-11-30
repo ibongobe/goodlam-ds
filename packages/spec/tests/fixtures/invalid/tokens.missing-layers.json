@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schemas/tokens.schema.json",
+  "meta": {
+    "documentType": "tokens",
+    "version": "0.0.0",
+    "status": "placeholder",
+    "format": {
+      "standard": "DTCG Format Module 2025.10",
+      "url": "https://www.designtokens.org/tr/2025.10/format/",
+      "alignment": "proposal"
+    },
+    "notes": "invalid fixture",
+    "rtl": {
+      "supported": true,
+      "strategy": "css-logical-properties"
+    }
+  },
+  "themes": {
+    "light": {
+      "standard": {
+        "status": "placeholder",
+        "layers": {}
+      },
+      "high": {
+        "status": "proposal",
+        "layers": {}
+      }
+    },
+    "dark": {
+      "standard": {
+        "status": "placeholder",
+        "layers": {}
+      },
+      "high": {
+        "status": "proposal",
+        "layers": {}
+      }
+    }
+  }
+}

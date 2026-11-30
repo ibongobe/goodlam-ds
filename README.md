@@ -4,13 +4,14 @@
 
 Зафиксировано: модель OSS core + Pro (MIT для core, проприетарная лицензия для Pro, разовый perpetual-платёж с годом обновлений); репозиторий `goodlam-ds`, npm-scope `@goodlam`; стартовый набор компонентов v0; светлая/тёмная тема с уровнями контраста; слои токенов base / role / component; RTL в v0; i18n только встроенный React Aria; demo/docs — Next.js + Fumadocs; браузеры Chrome 111+, Safari 16.4+, Firefox 128+. Цена Pro — позже (ориентир $199 разово). Инструменты и лимиты размера приняты в работу как рабочие.
 
-Локальный монорепозиторий (pnpm workspaces): `@goodlam/tokens` (заготовка), `@goodlam/react` (пока только placeholder-кнопка), `@goodlam/docs` (Next.js + Fumadocs). GitHub-репозиторий пока не создаётся. Публикация и push не делались.
+Локальный монорепозиторий (pnpm workspaces): `@goodlam/spec` (схемы и placeholder JSON), `@goodlam/tokens` (заготовка), `@goodlam/react` (пока только placeholder-кнопка), `@goodlam/docs` (Next.js + Fumadocs). GitHub-репозиторий пока не создаётся. Публикация и push не делались.
 
 ```bash
 pnpm install
 pnpm lint
 pnpm typecheck
 pnpm test
+pnpm validate
 pnpm build
 pnpm size
 pnpm dev
@@ -20,3 +21,4 @@ pnpm dev
 - Рекомендации (лицензия/Pro, набор компонентов, Next.js vs Vite): [docs/01-recommendations.md](docs/01-recommendations.md)
 - Качество кода, размер и производительность: [docs/02-quality-and-performance.md](docs/02-quality-and-performance.md)
 - Базовый стек монорепозитория: [docs/03-base-stack.md](docs/03-base-stack.md)
+- JSON source of truth: [docs/04-json-source-of-truth.md](docs/04-json-source-of-truth.md)

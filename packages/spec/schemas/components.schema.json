@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "components.schema.json",
+  "title": "Goodlam DS components.json",
+  "type": "object",
+  "required": ["$schema", "meta", "components"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "required": ["documentType", "version", "status", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "documentType": {
+          "const": "components"
+        },
+        "version": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "example",
+            "proposal",
+            "accepted",
+            "deprecated",
+            "placeholder"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    }
+  },
+  "$defs": {
+    "component": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "status",
+        "package",
+        "exportName",
+        "import",
+        "base",
+        "anatomy",
+        "variants",
+        "states",
+        "tokenBindings",
+        "a11y"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "example",
+            "proposal",
+            "accepted",
+            "deprecated",
+            "placeholder"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        },
+        "exportName": {
+          "type": "string"
+        },
+        "import": {
+          "type": "string"
+        },
+        "base": {
+          "type": "object",
+          "required": ["library", "exportName", "import"],
+          "additionalProperties": false,
+          "properties": {
+            "library": {
+              "type": "string"
+            },
+            "exportName": {
+              "type": "string"
+            },
+            "import": {
+              "type": "string"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "anatomy": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "description"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "element": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "variants": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/variantAxis"
+          }
+        },
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "source"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "prop": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "tokenBindings": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["part", "property", "token", "status"],
+            "additionalProperties": false,
+            "properties": {
+              "part": {
+                "type": "string"
+              },
+              "variant": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "state": {
+                "type": "string"
+              },
+              "property": {
+                "type": "string"
+              },
+              "token": {
+                "type": "string",
+                "pattern": "^\\{[^{}.]+(\\.[^{}.]+)*\\}$"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "example",
+                  "proposal",
+                  "accepted",
+                  "deprecated",
+                  "placeholder"
+                ]
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "a11y": {
+          "type": "object",
+          "required": ["role", "name", "keyboard", "focus", "disabled"],
+          "additionalProperties": false,
+          "properties": {
+            "role": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "keyboard": {
+              "type": "string"
+            },
+            "focus": {
+              "type": "string"
+            },
+            "disabled": {
+              "type": "string"
+            },
+            "pending": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "variantAxis": {
+      "type": "object",
+      "required": ["values", "default", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "default": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "example",
+            "proposal",
+            "accepted",
+            "deprecated",
+            "placeholder"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

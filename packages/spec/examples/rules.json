@@ -1,0 +1,35 @@
+{
+  "$schema": "../schemas/rules.schema.json",
+  "meta": {
+    "documentType": "rules",
+    "version": "0.0.0",
+    "status": "example",
+    "notes": "EXAMPLE — 2–3 заготовки для ревью Евгения. Это не принятые продуктовые правила."
+  },
+  "rules": [
+    {
+      "id": "example-prefer-token-references",
+      "status": "example",
+      "severity": "error",
+      "summary": "EXAMPLE (ревью): в стилях компонентов использовать ссылки на токены, а не сырые hex/px.",
+      "appliesTo": ["components", "packages/react"],
+      "notes": "Заготовка. Не считать продуктовым правилом, пока Евгений не примет."
+    },
+    {
+      "id": "example-use-declared-rac-base",
+      "status": "example",
+      "severity": "error",
+      "summary": "EXAMPLE (ревью): интерактивный компонент строить на объявленном в components.json основании React Aria Components, не подменять его другим примитивом без записи в SoT.",
+      "appliesTo": ["components"],
+      "notes": "Заготовка."
+    },
+    {
+      "id": "example-logical-css-for-rtl",
+      "status": "example",
+      "severity": "warning",
+      "summary": "EXAMPLE (ревью): для направленного отступа и границы использовать CSS logical properties (padding-inline, margin-block, inset-inline-start), а не left/right.",
+      "appliesTo": ["tokens", "packages/react"],
+      "notes": "Согласуется с уже принятым RTL, но сама формулировка правила — example для ревью."
+    }
+  ]
+}
