@@ -4,14 +4,14 @@
     "documentType": "components",
     "version": "0.0.0",
     "status": "placeholder",
-    "notes": "Описан только существующий компонент Button. Размеры sm/md/lg — предложение (в коде размера пока нет). Привязки токенов и значения — placeholder, не бренд."
+    "notes": "Описан только существующий компонент Button. Ось размера будет задана в Figma позже (в коде и в этом файле её пока нет). Привязки токенов и значения — placeholder, не бренд."
   },
   "components": [
     {
       "id": "button",
       "name": "Button",
       "status": "placeholder",
-      "notes": "Единственный компонент в @goodlam/react на момент 0.3. Стили в коде пока hardcoded placeholder; bindings описывают целевую схему.",
+      "notes": "Единственный компонент в @goodlam/react на момент 0.3. Стили в коде пока hardcoded placeholder; bindings описывают целевую схему. Размеры кнопки будут заданы в Figma, в variants.size их пока нет.",
       "package": "@goodlam/react",
       "exportName": "Button",
       "import": "@goodlam/react/button",
@@ -35,12 +35,6 @@
           "default": "primary",
           "status": "placeholder",
           "notes": "Оси совпадают с текущим tailwind-variants у Button."
-        },
-        "size": {
-          "values": ["sm", "md", "lg"],
-          "default": "md",
-          "status": "proposal",
-          "notes": "PROPOSAL. В текущем Button размерной оси нет; фактические отступы px-3 py-1.5 и text-sm близки к предлагаемому md."
         }
       },
       "states": [

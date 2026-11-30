@@ -22,12 +22,15 @@ describe("token codegen proof", () => {
   it("emits CSS variables, theme/contrast switches, and the brand override", () => {
     const css = generateTokensCss(sources.tokens);
     expect(css).toContain(`${cssVarName("color.neutral.900")}:`);
-    expect(css).toContain(`${cssVarName("brand.default")}: var(${BRAND_VAR})`);
+    expect(css).toContain(
+      `${cssVarName("brand.default")}: var(--gl-brand-used)`,
+    );
     expect(css).toContain(`${BRAND_VAR}:`);
     expect(css).toContain("[data-theme='dark']");
     expect(css).toContain("[data-contrast='high']");
     expect(css).toContain("@media (prefers-contrast: more)");
-    expect(css).toContain("color-mix(in oklch,");
+    expect(css).toContain("--gl-brand-used:");
+    expect(css).not.toContain("color-mix(");
     expect(css).not.toContain("TODO");
   });
 
@@ -48,12 +51,11 @@ describe("token codegen proof", () => {
     expect(files["components.ts"]).toContain(
       'export type ButtonVariant = "primary" | "secondary" | "ghost"',
     );
-    expect(files["components.ts"]).toContain("Proposal");
-    expect(files["components.ts"]).toContain(
-      'export type ButtonSize = "sm" | "md" | "lg"',
-    );
+    expect(files["components.ts"]).not.toContain("ButtonSize");
     expect(files["theme.css"]).toContain("@theme inline");
     expect(files["theme.css"]).toContain("--color-gl-brand:");
+    expect(files["theme.css"]).toContain("--gl-brand-used");
+    expect(files["tokens.ts"]).toContain("brandUsedCssVar");
   });
 
   it("detects drift in --check style comparison", () => {

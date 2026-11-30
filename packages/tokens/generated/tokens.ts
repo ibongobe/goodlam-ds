@@ -4,6 +4,7 @@
  */
 
 export const brandCssVar = "--gl-brand";
+export const brandUsedCssVar = "--gl-brand-used";
 export const onBrandCssVar = "--gl-on-brand";
 
 export type TokenName =
@@ -167,8 +168,8 @@ export const tokens = {
   "text.on-brand": "var(--gl-on-brand)",
   "border.default": "var(--gl-color-neutral-300)",
   "focus.ring": "var(--gl-brand-default)",
-  "brand.default": "var(--gl-brand)",
-  "brand.hover": "color-mix(in oklch, var(--gl-brand) 82%, black)",
+  "brand.default": "var(--gl-brand-used)",
+  "brand.hover": "var(--gl-color-neutral-800)",
   "button.radius": "var(--gl-radius-md)",
   "button.padding-inline": "var(--gl-space-3)",
   "button.padding-block": "6px",

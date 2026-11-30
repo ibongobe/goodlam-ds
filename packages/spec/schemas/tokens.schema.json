@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "tokens.schema.json",
   "title": "Goodlam DS tokens.json",
-  "description": "Goodlam envelope around DTCG 2025.10 token trees. Envelope, layers and themes are a proposal. Token $value/$type follow DTCG Format and Color modules 2025.10.",
+  "description": "Goodlam envelope around DTCG 2025.10 token trees in a single file (approved). Token $value/$type follow DTCG Format and Color modules 2025.10. Layers and the themes block are a Goodlam envelope; official DTCG themes live in a separate Resolver Module, which v0 does not use.",
   "type": "object",
   "required": ["$schema", "meta", "layers", "themes"],
   "additionalProperties": false,

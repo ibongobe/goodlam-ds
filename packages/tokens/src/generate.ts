@@ -1,12 +1,9 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { BRAND_USED_VAR, BRAND_VAR, ON_BRAND_VAR } from "./contrast.ts";
 
-export const BRAND_VAR = "--gl-brand";
-export const ON_BRAND_VAR = "--gl-on-brand";
-/** Proposal: hover is mixed from the brand color, not a fixed gray. */
-export const BRAND_HOVER_MIX =
-  `color-mix(in oklch, var(${BRAND_VAR}) 82%, black)` as const;
+export { BRAND_USED_VAR, BRAND_VAR, ON_BRAND_VAR } from "./contrast.ts";
 
 const RESERVED = new Set([
   "$schema",
@@ -30,7 +27,7 @@ const HEADER_TS = `/**
 
 `;
 
-const THEME_SKIP = new Set(["brand.default", "brand.hover"]);
+const THEME_SKIP = new Set(["brand.default"]);
 
 export type JsonObject = Record<string, unknown>;
 
@@ -164,8 +161,7 @@ export function cssValue(value: unknown): string {
 }
 
 function specialCssValue(path: string, token: TokenNode): string {
-  if (path === "brand.default") return `var(${BRAND_VAR})`;
-  if (path === "brand.hover") return BRAND_HOVER_MIX;
+  if (path === "brand.default") return `var(${BRAND_USED_VAR})`;
   if (path === "text.on-brand") return `var(${ON_BRAND_VAR})`;
   return cssValue(token.$value);
 }
@@ -249,10 +245,10 @@ export function generateTokensCss(doc: TokensDocument): string {
   const rootDecls = [
     "/* Base (primitives). Theme-independent. PLACEHOLDER values, not the Goodlam brand. */",
     ...declsForTable(defaults, basePaths, { specials: false }),
-    "/* Runtime brand: set --gl-brand on :root or a subtree to override. */",
+    "/* Runtime brand: set --gl-brand; --gl-brand-used follows it until JS applyBrand runs. */",
     `${BRAND_VAR}: ${defaultBrandSource(defaults)};`,
+    `${BRAND_USED_VAR}: var(${BRAND_VAR});`,
     `${ON_BRAND_VAR}: ${defaultOnBrandSource(defaults)};`,
-    "/* Proposal: hover is derived from --gl-brand with color-mix in oklch (82% brand + black). */",
     "/* Role + component. Light / standard is the default. */",
     ...declsForTable(defaults, [...rolePaths, ...componentPaths], {
       specials: true,
@@ -265,17 +261,19 @@ export function generateTokensCss(doc: TokensDocument): string {
     block(":root", rootDecls).trimEnd(),
     "",
     "/*",
-    " * Theme and contrast (proposal for contrast + prefers-contrast).",
-    " * Official attributes: data-theme=light|dark and data-contrast=standard|high.",
+    " * Theme and contrast: data-theme=light|dark and data-contrast=standard|high.",
     " * html.dark is also honoured when data-theme is not set to light (Fumadocs / Tailwind).",
     " * prefers-contrast: more applies high contrast unless data-contrast forces a value.",
-    " * --gl-brand is not overwritten in dark/high, so a user brand stays put.",
+    " * --gl-brand (user source) is not overwritten in dark/high.",
+    " * Dark softening of a too-contrasty brand and black/white on-brand run in JS (applyBrand).",
+    " * brand.hover comes from tokens (Figma), not a mix formula.",
     " */",
     "",
   ];
 
   const lightReset = [
     `${BRAND_VAR}: ${defaultBrandSource(defaults)};`,
+    `${BRAND_USED_VAR}: var(${BRAND_VAR});`,
     `${ON_BRAND_VAR}: ${defaultOnBrandSource(defaults)};`,
     ...declsForTable(defaults, [...rolePaths, ...componentPaths], {
       specials: true,
@@ -366,7 +364,7 @@ export function generateThemeCss(): string {
 
 /* Tailwind v4 @theme: utilities like bg-gl-brand, text-gl-text-primary, rounded-gl-md. */
 @theme inline {
-  --color-gl-brand: var(${BRAND_VAR});
+  --color-gl-brand: var(${BRAND_USED_VAR});
   --color-gl-on-brand: var(${ON_BRAND_VAR});
 }
 `;
@@ -375,7 +373,7 @@ export function generateThemeCss(): string {
 export function generateThemeCssFromTokens(doc: TokensDocument): string {
   const defaults = collectLayers(doc.layers);
   const lines = [
-    `  --color-gl-brand: var(${BRAND_VAR});`,
+    `  --color-gl-brand: var(${BRAND_USED_VAR});`,
     `  --color-gl-on-brand: var(${ON_BRAND_VAR});`,
   ];
   const seen = new Set(lines);
@@ -414,18 +412,17 @@ export function generateTokensTs(doc: TokensDocument): string {
   const tokenValues = entries
     .map(([path, token]) => {
       const value =
-        path === "brand.hover"
-          ? BRAND_HOVER_MIX
-          : path === "brand.default"
-            ? `var(${BRAND_VAR})`
-            : path === "text.on-brand"
-              ? `var(${ON_BRAND_VAR})`
-              : cssValue(token.$value);
+        path === "brand.default"
+          ? `var(${BRAND_USED_VAR})`
+          : path === "text.on-brand"
+            ? `var(${ON_BRAND_VAR})`
+            : cssValue(token.$value);
       return `  ${tsString(path)}: ${tsString(value)},`;
     })
     .join("\n");
 
   return `${HEADER_TS}export const brandCssVar = ${tsString(BRAND_VAR)};
+export const brandUsedCssVar = ${tsString(BRAND_USED_VAR)};
 export const onBrandCssVar = ${tsString(ON_BRAND_VAR)};
 
 export type TokenName =

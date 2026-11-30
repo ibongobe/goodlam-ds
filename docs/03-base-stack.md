@@ -4,11 +4,11 @@
 
 ## Структура
 
-- `packages/tokens` — `@goodlam/tokens`, заготовка. Схемы токенов не выдумывались, появятся в 0.3 / 0.4.
+- `packages/tokens` — `@goodlam/tokens`. Генератор CSS/TS из `@goodlam/spec` (placeholder-токены) и JS-хелпер бренда. Компоненты к переменным пока не подключены.
 - `packages/react` — `@goodlam/react`. React 19, React Aria Components, Tailwind v4, `tailwind-variants`. В v0 для проверки пайплайна — только `Button`.
 - `apps/docs` — `@goodlam/docs`, Next.js + Fumadocs (шаблон `create-fumadocs-app`). На сайте есть превью `Button`.
 - pnpm workspaces, общий `tsconfig.base.json` (strict, `noUncheckedIndexedAccess`), общий Biome 2.6.
-- Локальный CI: `.github/workflows/ci.yml` (lint, typecheck, test, build, size). До появления GitHub-репозитория workflow не запускается на remote.
+- Локальный CI: `.github/workflows/ci.yml` (lint, typecheck, test, validate, build, size). До появления GitHub-репозитория workflow не запускается на remote.
 
 ## Button
 
@@ -50,6 +50,6 @@ pnpm dev
 
 ## Открытые вопросы
 
-1. Карточка 0.2 требует «Репозиторий (GitHub)», но создавать GitHub-репозиторий в этой задаче нельзя. Когда создавать `ibongobe/goodlam-ds` (core public)?
-2. Какой канонический URL сайта docs задать в `metadataBase`? Сейчас Next.js предупреждает и берёт `http://localhost:3000`.
+1. Push в GitHub отложен до появления настоящих токенов (решение: запушим уже вместе с токенами). Репозиторий `ibongobe/goodlam-ds` пока не создаём.
+2. Какой канонический URL сайта docs задать в `metadataBase`? Пока не решено. Next.js предупреждает и берёт `http://localhost:3000`.
 3. Инструменты и числовые лимиты документа 02 по-прежнему «приняты в работу», без явного «подтверждаю».

@@ -7,7 +7,7 @@
 
 /* Tailwind v4 @theme inline: values stay as CSS variables (theme + brand updates at runtime). */
 @theme inline {
-  --color-gl-brand: var(--gl-brand);
+  --color-gl-brand: var(--gl-brand-used);
   --color-gl-on-brand: var(--gl-on-brand);
   --color-gl-color-transparent: var(--gl-color-transparent);
   --color-gl-color-neutral-0: var(--gl-color-neutral-0);

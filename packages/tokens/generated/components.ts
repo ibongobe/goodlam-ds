@@ -8,11 +8,6 @@ export type ButtonVariant = "primary" | "secondary" | "ghost";
 export const buttonVariants = ["primary", "secondary", "ghost"] as const;
 export const defaultButtonVariant = "primary";
 
-/** Proposal: PROPOSAL. В текущем Button размерной оси нет; фактические отступы px-3 py-1.5 и text-sm близки к предлагаемому md. */
-export type ButtonSize = "sm" | "md" | "lg";
-export const buttonSizes = ["sm", "md", "lg"] as const;
-export const defaultButtonSize = "md";
-
 export type ButtonState = "default" | "hovered" | "pressed" | "focused" | "focus-visible" | "disabled" | "pending";
 
 export type ComponentId = "button";

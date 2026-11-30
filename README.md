@@ -4,7 +4,7 @@
 
 Зафиксировано: модель OSS core + Pro (MIT для core, проприетарная лицензия для Pro, разовый perpetual-платёж с годом обновлений); репозиторий `goodlam-ds`, npm-scope `@goodlam`; стартовый набор компонентов v0; светлая/тёмная тема с уровнями контраста; слои токенов base / role / component; RTL в v0; i18n только встроенный React Aria; demo/docs — Next.js + Fumadocs; браузеры Chrome 111+, Safari 16.4+, Firefox 128+. Цена Pro — позже (ориентир $199 разово). Инструменты и лимиты размера приняты в работу как рабочие.
 
-Локальный монорепозиторий (pnpm workspaces): `@goodlam/spec` (схемы и placeholder JSON), `@goodlam/tokens` (заготовка), `@goodlam/react` (пока только placeholder-кнопка), `@goodlam/docs` (Next.js + Fumadocs). GitHub-репозиторий пока не создаётся. Публикация и push не делались.
+Локальный монорепозиторий (pnpm workspaces): `@goodlam/spec` (схемы и placeholder JSON), `@goodlam/tokens` (генератор CSS/TS и хелпер бренда на placeholder-токенах), `@goodlam/react` (пока только placeholder-кнопка, к переменным не подключена), `@goodlam/docs` (Next.js + Fumadocs). Push в GitHub отложен до настоящих токенов. Публикация не делалась. Домен docs пока не выбран.
 
 ```bash
 pnpm install

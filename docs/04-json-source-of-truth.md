@@ -1,14 +1,14 @@
 # 0.3. JSON source of truth
 
-Схемы и placeholder-примеры лежат в пакете `@goodlam/spec` (`packages/spec`), а не в `@goodlam/tokens`. SoT включает пять документов (tokens, components, rules, anti-slop, reasoning); пакет токенов в 0.4 будет *потребителем* `tokens.json` (генерация CSS/TS), а не владельцем всех схем.
+Схемы и placeholder-примеры лежат в пакете `@goodlam/spec` (`packages/spec`), а не в `@goodlam/tokens`. SoT включает пять документов (tokens, components, rules, anti-slop, reasoning); пакет токенов — *потребитель* `tokens.json` (генерация CSS/TS и runtime-хелпер бренда), а не владелец всех схем.
 
-Валидация: JSON Schema draft 2020-12 и ajv 8. В карточке 0.3 как вариант указан и Zod; выбран один источник схем (JSON Schema), чтобы файлы можно было проверять вне TypeScript. Генерацию Zod из схем не делали.
+Валидация: JSON Schema draft 2020-12 и ajv 8. В карточке 0.3 как вариант указан и Zod; выбран один источник схем (JSON Schema), чтобы файлы можно было проверять вне TypeScript. Генерацию Zod из схем не делали — при необходимости позже.
 
-Проверка: `pnpm validate` (и тесты `@goodlam/spec`). Подключено в локальный CI.
+Проверка: `pnpm validate` (схемы и check генератора). Подключено в локальный CI.
 
 ## tokens.json
 
-Предложение (не зафиксировано): значения токенов выровнять с [DTCG Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) и [Color Module](https://www.designtokens.org/tr/2025.10/color/):
+Значения токенов выровнены с [DTCG Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) и [Color Module](https://www.designtokens.org/tr/2025.10/color/) (зафиксировано):
 
 - токен — объект с `$value` (обязательно), опционально `$type`, `$description`, `$extensions`;
 - имена без `$` в начале и без символов `{`, `}`, `.`;
@@ -16,15 +16,17 @@
 - размер — `{ "value", "unit" }`;
 - ссылки — `{group.token}`.
 
-Огибающая Goodlam (тоже предложение по форме файла): документ содержит `meta`, три слоя `layers.base` / `layers.role` / `layers.component` и блок `themes`. В Format Module нет первоклассных слоёв; темы и контраст в стандарте описывает отдельный [Resolver Module 2025.10](https://www.designtokens.org/tr/2025.10/resolver/). В v0 всё собрано в одном файле, чтобы схему было проще ревьюить. Позже можно разнести по `resolver.json`.
+Огибающая Goodlam (зафиксировано для v0): документ содержит `meta`, три слоя `layers.base` / `layers.role` / `layers.component` и блок `themes` в **одном** `tokens.json`. В Format Module нет первоклассных слоёв; темы и контраст в стандарте описывает отдельный [Resolver Module 2025.10](https://www.designtokens.org/tr/2025.10/resolver/). Отдельный `resolver.json` в v0 не используем.
 
-Слои (уже запрошены ранее, здесь только форма):
+Слои:
 
 - **base** — примитивы (палитра, пространство, радиус, шрифт). Не зависят от темы.
-- **role** — семантика. Здесь живёт сменяемый `brand.default` (`$extensions.com.goodlam.userEditable: true`).
+- **role** — семантика. Здесь живёт сменяемый `brand.default` (`$extensions.com.goodlam.userEditable: true`) и `brand.hover` (задаётся в Figma, не считается формулой).
 - **component** — привязки Button.
 
-Темы: `light` и `dark`. У каждой уровни контраста **standard** и **high**. High contrast — предложение. Значения в `layers` соответствуют light / standard; остальные комбинации задают переопределения.
+Темы: `light` и `dark`. У каждой уровни контраста **standard** и **high** (зафиксировано). Значения в `layers` соответствуют light / standard; остальные комбинации задают переопределения. Значения по-прежнему placeholder, не бренд.
+
+`text.on-brand` в JSON — только запасное значение до расчёта в runtime. Цвет текста на бренде считается автоматически (см. [05](05-codegen.md)), в Figma вручную не задаётся.
 
 RTL: зафиксирован в 0.1. Стратегия в `meta.rtl` — CSS logical properties. В примерах нет токенов left/right, отступы Button названы `padding-inline` / `padding-block`.
 
@@ -34,7 +36,7 @@ RTL: зафиксирован в 0.1. Стратегия в `meta.rtl` — CSS l
 
 Описан только существующий Button: anatomy (`root` — RAC `Button`, отдельных слотов иконки нет), варианты `primary` / `secondary` / `ghost` (как в коде), состояния RAC (`hovered`, `pressed`, `focused`, `focus-visible`, `disabled`, `pending`), привязки к токенам, a11y, основание `react-aria-components/Button`.
 
-Ось **size** (`sm` / `md` / `lg`, default `md`) помечена как **proposal**: в текущем коде размерной оси нет, фактические отступы близки к md.
+Ось **size** в файле **нет**: размеры кнопки будут заданы в Figma, затем появятся в JSON. Выдуманные sm/md/lg убраны.
 
 ## rules / anti-slop / reasoning
 
@@ -48,11 +50,7 @@ RTL: зафиксирован в 0.1. Стратегия в `meta.rtl` — CSS l
 - требует `brand.default` с `userEditable: true`;
 - проверяет, что example/proposal записи в rules, anti-slop и reasoning явно помечены как EXAMPLE / PROPOSAL / PLACEHOLDER.
 
-## Открытые вопросы
+## Отложено (не блокирует 0.3)
 
-1. Подтвердить выравнивание значений с DTCG 2025.10 (`$value`/`$type`, цвет как объект, размер как `{value, unit}`)?
-2. Оставить темы в огибающей одного `tokens.json` или перейти на официальный Resolver Module (`resolver.json`, несколько файлов)?
-3. Подтвердить уровни контраста standard + high?
-4. Подтвердить ось размера Button sm/md/lg (сейчас в коде её нет)?
-5. Нужен ли позже Zod, сгенерированный из этих JSON Schema?
-6. Какой постоянный URL задавать в `$id` схем (зависит от домена docs, вопрос 0.2)?
+- Постоянный URL в `$id` схем — вместе с доменом docs (карточка 0.2, домен пока не выбран).
+- Zod из JSON Schema — только если понадобится позже.

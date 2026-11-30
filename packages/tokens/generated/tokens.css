@@ -23,10 +23,10 @@
   --gl-fontWeight-medium: 500;
   --gl-fontFamily-sans: system-ui, sans-serif;
   --gl-stroke-focus: 2px;
-  /* Runtime brand: set --gl-brand on :root or a subtree to override. */
+  /* Runtime brand: set --gl-brand; --gl-brand-used follows it until JS applyBrand runs. */
   --gl-brand: var(--gl-color-accent);
+  --gl-brand-used: var(--gl-brand);
   --gl-on-brand: var(--gl-color-neutral-0);
-  /* Proposal: hover is derived from --gl-brand with color-mix in oklch (82% brand + black). */
   /* Role + component. Light / standard is the default. */
   --gl-background-canvas: var(--gl-color-neutral-0);
   --gl-background-surface: var(--gl-color-neutral-50);
@@ -34,8 +34,8 @@
   --gl-text-on-brand: var(--gl-on-brand);
   --gl-border-default: var(--gl-color-neutral-300);
   --gl-focus-ring: var(--gl-brand-default);
-  --gl-brand-default: var(--gl-brand);
-  --gl-brand-hover: color-mix(in oklch, var(--gl-brand) 82%, black);
+  --gl-brand-default: var(--gl-brand-used);
+  --gl-brand-hover: var(--gl-color-neutral-800);
   --gl-button-radius: var(--gl-radius-md);
   --gl-button-padding-inline: var(--gl-space-3);
   --gl-button-padding-block: 6px;
@@ -56,15 +56,17 @@
 }
 
 /*
- * Theme and contrast (proposal for contrast + prefers-contrast).
- * Official attributes: data-theme=light|dark and data-contrast=standard|high.
+ * Theme and contrast: data-theme=light|dark and data-contrast=standard|high.
  * html.dark is also honoured when data-theme is not set to light (Fumadocs / Tailwind).
  * prefers-contrast: more applies high contrast unless data-contrast forces a value.
- * --gl-brand is not overwritten in dark/high, so a user brand stays put.
+ * --gl-brand (user source) is not overwritten in dark/high.
+ * Dark softening of a too-contrasty brand and black/white on-brand run in JS (applyBrand).
+ * brand.hover comes from tokens (Figma), not a mix formula.
  */
 
 [data-theme='light'] {
   --gl-brand: var(--gl-color-accent);
+  --gl-brand-used: var(--gl-brand);
   --gl-on-brand: var(--gl-color-neutral-0);
   --gl-background-canvas: var(--gl-color-neutral-0);
   --gl-background-surface: var(--gl-color-neutral-50);
@@ -72,8 +74,8 @@
   --gl-text-on-brand: var(--gl-on-brand);
   --gl-border-default: var(--gl-color-neutral-300);
   --gl-focus-ring: var(--gl-brand-default);
-  --gl-brand-default: var(--gl-brand);
-  --gl-brand-hover: color-mix(in oklch, var(--gl-brand) 82%, black);
+  --gl-brand-default: var(--gl-brand-used);
+  --gl-brand-hover: var(--gl-color-neutral-800);
   --gl-button-radius: var(--gl-radius-md);
   --gl-button-padding-inline: var(--gl-space-3);
   --gl-button-padding-block: 6px;
@@ -116,6 +118,7 @@ html.dark:not([data-theme='light']) {
   --gl-background-surface: var(--gl-color-neutral-800);
   --gl-text-primary: var(--gl-color-neutral-50);
   --gl-border-default: var(--gl-color-neutral-600);
+  --gl-brand-hover: var(--gl-color-neutral-0);
 }
 
 [data-theme='dark'][data-contrast='high'],
