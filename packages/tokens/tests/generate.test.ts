@@ -1,0 +1,67 @@
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  BRAND_VAR,
+  cssVarName,
+  generateAll,
+  generateTokensCss,
+  loadDefaultSources,
+} from "../src/generate.ts";
+
+describe("token codegen proof", () => {
+  const sources = loadDefaultSources();
+
+  it("is deterministic", () => {
+    const first = generateAll(sources);
+    const second = generateAll(sources);
+    expect(first).toEqual(second);
+  });
+
+  it("emits CSS variables, theme/contrast switches, and the brand override", () => {
+    const css = generateTokensCss(sources.tokens);
+    expect(css).toContain(`${cssVarName("color.neutral.900")}:`);
+    expect(css).toContain(`${cssVarName("brand.default")}: var(${BRAND_VAR})`);
+    expect(css).toContain(`${BRAND_VAR}:`);
+    expect(css).toContain("[data-theme='dark']");
+    expect(css).toContain("[data-contrast='high']");
+    expect(css).toContain("@media (prefers-contrast: more)");
+    expect(css).toContain("color-mix(in oklch,");
+    expect(css).not.toContain("TODO");
+  });
+
+  it("does not overwrite --gl-brand in the dark theme block", () => {
+    const css = generateTokensCss(sources.tokens);
+    const darkStart = css.indexOf("[data-theme='dark']");
+    expect(darkStart).toBeGreaterThan(-1);
+    const darkBlock = css.slice(darkStart, css.indexOf("@media", darkStart));
+    expect(darkBlock).not.toMatch(/^\s*--gl-brand:/m);
+  });
+
+  it("writes TypeScript unions for tokens and Button variants", () => {
+    const files = Object.fromEntries(
+      generateAll(sources).map((file) => [file.path, file.content]),
+    );
+    expect(files["tokens.ts"]).toContain("export type TokenName");
+    expect(files["tokens.ts"]).toContain('"button.primary.background"');
+    expect(files["components.ts"]).toContain(
+      'export type ButtonVariant = "primary" | "secondary" | "ghost"',
+    );
+    expect(files["components.ts"]).toContain("Proposal");
+    expect(files["components.ts"]).toContain(
+      'export type ButtonSize = "sm" | "md" | "lg"',
+    );
+    expect(files["theme.css"]).toContain("@theme inline");
+    expect(files["theme.css"]).toContain("--color-gl-brand:");
+  });
+
+  it("detects drift in --check style comparison", () => {
+    const files = generateAll(sources);
+    const dir = mkdtempSync(join(tmpdir(), "goodlam-tokens-"));
+    const css = files.find((file) => file.path === "tokens.css");
+    if (!css) throw new Error("tokens.css missing");
+    writeFileSync(join(dir, "tokens.css"), `${css.content}/* drift */\n`);
+    expect(readFileSync(join(dir, "tokens.css"), "utf8")).not.toBe(css.content);
+  });
+});

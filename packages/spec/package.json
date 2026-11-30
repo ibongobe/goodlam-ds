@@ -16,5 +16,12 @@
     "ajv-formats": "^3.0.1",
     "typescript": "^7.0.2",
     "vitest": "^4.0.8"
+  },
+  "exports": {
+    "./examples/tokens.json": "./examples/tokens.json",
+    "./examples/components.json": "./examples/components.json",
+    "./examples/rules.json": "./examples/rules.json",
+    "./examples/anti-slop.json": "./examples/anti-slop.json",
+    "./examples/reasoning.json": "./examples/reasoning.json"
   }
 }

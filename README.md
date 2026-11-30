@@ -22,3 +22,5 @@ pnpm dev
 - Качество кода, размер и производительность: [docs/02-quality-and-performance.md](docs/02-quality-and-performance.md)
 - Базовый стек монорепозитория: [docs/03-base-stack.md](docs/03-base-stack.md)
 - JSON source of truth: [docs/04-json-source-of-truth.md](docs/04-json-source-of-truth.md)
+- Стандарт генерации CSS и TypeScript: [docs/05-codegen.md](docs/05-codegen.md)
+- Как устроить Figma под JSON: [docs/06-figma-to-json-guide.md](docs/06-figma-to-json-guide.md)

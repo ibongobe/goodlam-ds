@@ -18,7 +18,9 @@
       "!**/*.md",
       "!**/*.mdx",
       "!.size-tmp",
-      "!**/.size-tmp"
+      "!**/.size-tmp",
+      "!**/generated",
+      "!packages/tokens/generated"
     ]
   },
   "formatter": {

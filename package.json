@@ -11,7 +11,7 @@
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck",
     "size": "pnpm --filter @goodlam/react size",
-    "validate": "pnpm --filter @goodlam/spec validate"
+    "validate": "pnpm --filter @goodlam/spec validate && pnpm --filter @goodlam/tokens check"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.6",

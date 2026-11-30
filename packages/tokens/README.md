@@ -1,5 +1,14 @@
 # @goodlam/tokens
 
-Пакет CSS/TS-токенов (генерация — в задаче 0.4).
+Генератор CSS-переменных и TypeScript-типов из JSON source of truth (`@goodlam/spec`).
 
-JSON source of truth для токенов и остальных схем живёт в `@goodlam/spec` (`packages/spec`): схемы, placeholder-примеры и валидация ajv. Сюда схемы не клались, потому что SoT включает не только tokens.json, но и components, rules, anti-slop и reasoning.
+Сейчас это доказательство на placeholder-токенах. Компоненты к переменным пока не подключены: сначала стандарт и Figma, потом сборка компонентов.
+
+```bash
+pnpm --filter @goodlam/tokens generate
+pnpm --filter @goodlam/tokens check
+```
+
+Сгенерированные файлы лежат в `generated/` и коммитятся. `check` ловит расхождение со схемой.
+
+Стандарт: [docs/05-codegen.md](../../docs/05-codegen.md).

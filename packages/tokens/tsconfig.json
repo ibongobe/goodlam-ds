@@ -1,7 +1,11 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "noEmit": true
+    "noEmit": true,
+    "allowJs": true,
+    "checkJs": false,
+    "types": ["node", "vitest/globals"],
+    "allowImportingTsExtensions": true
   },
-  "include": ["src"]
+  "include": ["src", "tests", "generated", "vitest.config.ts", "tsup.config.ts"]
 }
