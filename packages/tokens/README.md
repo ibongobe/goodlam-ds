@@ -1,6 +1,6 @@
 # @goodlam/tokens
 
-Генератор CSS-переменных и TypeScript-типов из JSON source of truth (`@goodlam/spec`).
+Генератор CSS-переменных и TypeScript-типов из JSON source of truth (`@goodlam/spec`). Читает манифест `tokens.json` и коллекции `tokens/*.tokens.json`. Префикс CSS-переменных — `--gd-`.
 
 Сейчас это доказательство на placeholder-токенах. Компоненты к переменным пока не подключены: сначала стандарт и Figma, потом сборка компонентов.
 

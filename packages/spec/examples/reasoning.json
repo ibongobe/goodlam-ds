@@ -11,7 +11,7 @@
       "id": "example-brand-lives-in-role-layer",
       "status": "example",
       "summary": "EXAMPLE (ревью): сменяемый brand color хранится в role-слое.",
-      "decision": "Токен brand.default (role) помечен userEditable; примитив color.accent остаётся в base как семя.",
+      "decision": "Токен brand.color.default (role) помечен userEditable; примитив color.accent остаётся в base как семя.",
       "rationale": "Смена бренда конечным пользователем не должна переписывать палитру примитивов и каждый компонент. Компоненты ссылаются на role, role — на base.",
       "appliesTo": ["tokens.layers.role.brand"],
       "notes": "Направление совпадает с уже принятыми слоями токенов; формулировка записи — example."

@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token-tree.schema.json",
+  "title": "DTCG 2025.10 token tree (Goodlam)",
+  "description": "Shared $defs for token groups and values, aligned with DTCG Format Module 2025.10 and Color Module 2025.10. $deprecated is official. Non-spec $type values strokeWidth and borderRadius are not used; those are dimension. Color components are the color-space channels only (alpha is a separate property). dimension.unit is px or rem.",
+  "$ref": "#/$defs/group",
+  "$defs": {
+    "tokenName": {
+      "type": "string",
+      "pattern": "^(?!\\$)[^{}.]+$",
+      "description": "DTCG 2025.10: names must not start with $ or contain { } ."
+    },
+    "alias": {
+      "type": "string",
+      "pattern": "^\\{[^{}.]+(\\.[^{}.]+)*\\}$",
+      "description": "DTCG curly-brace reference to another token $value."
+    },
+    "deprecated": {
+      "description": "DTCG 2025.10 $deprecated: true, false, or a string explaining the replacement.",
+      "oneOf": [{ "type": "boolean" }, { "type": "string", "minLength": 1 }]
+    },
+    "colorComponent": {
+      "oneOf": [{ "type": "number" }, { "const": "none" }]
+    },
+    "colorValue": {
+      "type": "object",
+      "required": ["colorSpace", "components"],
+      "additionalProperties": false,
+      "properties": {
+        "colorSpace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "components": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "$ref": "#/$defs/colorComponent" },
+          "description": "Color-space channels only. Alpha is a separate property, not a fourth component. sRGB and the spaces in Color Module 2025.10 use three components."
+        },
+        "alpha": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "hex": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Optional sRGB fallback. DTCG requires six hex digits, not #fff."
+        }
+      }
+    },
+    "dimensionValue": {
+      "type": "object",
+      "required": ["value", "unit"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": "number" },
+        "unit": {
+          "type": "string",
+          "enum": ["px", "rem"],
+          "description": "DTCG Format Module 2025.10 allows only px and rem."
+        }
+      }
+    },
+    "durationValue": {
+      "type": "object",
+      "required": ["value", "unit"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": "number" },
+        "unit": { "type": "string", "enum": ["ms", "s"] }
+      }
+    },
+    "cubicBezierValue": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "type": "number" }
+    },
+    "fontFamilyValue": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      ]
+    },
+    "fontWeightValue": {
+      "oneOf": [
+        { "type": "number", "minimum": 1, "maximum": 1000 },
+        { "type": "string", "minLength": 1 }
+      ]
+    },
+    "typographyValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "DTCG typography composite: only fontFamily, fontSize, fontWeight, letterSpacing, lineHeight (no color or margin).",
+      "properties": {
+        "fontFamily": {
+          "anyOf": [
+            { "$ref": "#/$defs/alias" },
+            { "$ref": "#/$defs/fontFamilyValue" }
+          ]
+        },
+        "fontSize": {
+          "anyOf": [
+            { "$ref": "#/$defs/alias" },
+            { "$ref": "#/$defs/dimensionValue" }
+          ]
+        },
+        "fontWeight": {
+          "anyOf": [
+            { "$ref": "#/$defs/alias" },
+            { "$ref": "#/$defs/fontWeightValue" }
+          ]
+        },
+        "letterSpacing": {
+          "anyOf": [
+            { "$ref": "#/$defs/alias" },
+            { "$ref": "#/$defs/dimensionValue" }
+          ]
+        },
+        "lineHeight": {
+          "anyOf": [
+            { "$ref": "#/$defs/alias" },
+            { "$ref": "#/$defs/dimensionValue" },
+            { "type": "number" }
+          ]
+        }
+      }
+    },
+    "shadowLayer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "anyOf": [
+            { "$ref": "#/$defs/alias" },
+            { "$ref": "#/$defs/colorValue" }
+          ]
+        },
+        "offsetX": {
+          "anyOf": [
+            { "$ref": "#/$defs/alias" },
+            { "$ref": "#/$defs/dimensionValue" }
+          ]
+        },
+        "offsetY": {
+          "anyOf": [
+            { "$ref": "#/$defs/alias" },
+            { "$ref": "#/$defs/dimensionValue" }
+          ]
+        },
+        "blur": {
+          "anyOf": [
+            { "$ref": "#/$defs/alias" },
+            { "$ref": "#/$defs/dimensionValue" }
+          ]
+        },
+        "spread": {
+          "anyOf": [
+            { "$ref": "#/$defs/alias" },
+            { "$ref": "#/$defs/dimensionValue" }
+          ]
+        },
+        "inset": { "type": "boolean" }
+      }
+    },
+    "shadowValue": {
+      "description": "DTCG shadow composite: one layer or an array of layers.",
+      "oneOf": [
+        { "$ref": "#/$defs/shadowLayer" },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/shadowLayer" }
+        }
+      ]
+    },
+    "tokenType": {
+      "type": "string",
+      "enum": [
+        "color",
+        "dimension",
+        "fontFamily",
+        "fontWeight",
+        "duration",
+        "cubicBezier",
+        "number",
+        "typography",
+        "shadow",
+        "border",
+        "strokeStyle",
+        "transition",
+        "gradient"
+      ],
+      "description": "Official DTCG 2025.10 types. strokeWidth and borderRadius are not types; use dimension."
+    },
+    "typedValue": {
+      "anyOf": [
+        { "$ref": "#/$defs/alias" },
+        { "$ref": "#/$defs/colorValue" },
+        { "$ref": "#/$defs/dimensionValue" },
+        { "$ref": "#/$defs/durationValue" },
+        { "$ref": "#/$defs/cubicBezierValue" },
+        { "$ref": "#/$defs/fontFamilyValue" },
+        { "$ref": "#/$defs/fontWeightValue" },
+        { "$ref": "#/$defs/typographyValue" },
+        { "$ref": "#/$defs/shadowValue" },
+        { "type": "number" }
+      ]
+    },
+    "token": {
+      "type": "object",
+      "required": ["$value"],
+      "additionalProperties": false,
+      "properties": {
+        "$value": { "$ref": "#/$defs/typedValue" },
+        "$type": { "$ref": "#/$defs/tokenType" },
+        "$description": { "type": "string" },
+        "$extensions": { "type": "object" },
+        "$deprecated": { "$ref": "#/$defs/deprecated" }
+      }
+    },
+    "group": {
+      "type": "object",
+      "properties": {
+        "$schema": { "type": "string" },
+        "$type": { "type": "string" },
+        "$description": { "type": "string" },
+        "$extensions": { "type": "object" },
+        "$extends": { "$ref": "#/$defs/alias" },
+        "$deprecated": { "$ref": "#/$defs/deprecated" }
+      },
+      "additionalProperties": { "$ref": "#/$defs/node" },
+      "propertyNames": {
+        "anyOf": [
+          {
+            "enum": [
+              "$schema",
+              "$type",
+              "$description",
+              "$extensions",
+              "$extends",
+              "$deprecated"
+            ]
+          },
+          { "$ref": "#/$defs/tokenName" }
+        ]
+      }
+    },
+    "node": {
+      "if": {
+        "type": "object",
+        "properties": { "$value": true },
+        "required": ["$value"]
+      },
+      "then": { "$ref": "#/$defs/token" },
+      "else": { "$ref": "#/$defs/group" }
+    },
+    "layerTree": { "$ref": "#/$defs/group" },
+    "themeLayers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role": { "$ref": "#/$defs/layerTree" },
+        "component": { "$ref": "#/$defs/layerTree" },
+        "base": { "$ref": "#/$defs/layerTree" }
+      }
+    }
+  }
+}

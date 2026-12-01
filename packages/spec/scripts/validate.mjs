@@ -11,6 +11,7 @@ const RESERVED = new Set([
   "$description",
   "$extensions",
   "$extends",
+  "$deprecated",
 ]);
 const ALIAS = /^\{([^{}.]+(?:\.[^{}.]+)*)\}$/;
 
@@ -19,12 +20,14 @@ export const SCHEMA_DIR = join(SPEC_ROOT, "schemas");
 export const EXAMPLES_DIR = join(SPEC_ROOT, "examples");
 
 export const SOURCE_FILES = {
-  tokens: { schema: "tokens.schema.json", example: "tokens.json" },
+  tokens: { schema: "tokens-manifest.schema.json", example: "tokens.json" },
   components: { schema: "components.schema.json", example: "components.json" },
   rules: { schema: "rules.schema.json", example: "rules.json" },
   "anti-slop": { schema: "anti-slop.schema.json", example: "anti-slop.json" },
   reasoning: { schema: "reasoning.schema.json", example: "reasoning.json" },
 };
+
+export const BRAND_TOKEN_PATH = "brand.color.default";
 
 export async function readJson(path) {
   return JSON.parse(await readFile(path, "utf8"));
@@ -37,11 +40,26 @@ export function createAjv() {
 }
 
 export async function loadValidators(ajv = createAjv()) {
+  const names = (await readdir(SCHEMA_DIR)).filter((n) =>
+    n.endsWith(".schema.json"),
+  );
+  for (const name of names) {
+    const schema = await readJson(join(SCHEMA_DIR, name));
+    if (!schema.$id) schema.$id = name;
+    ajv.addSchema(schema);
+  }
   const validators = {};
   for (const [name, files] of Object.entries(SOURCE_FILES)) {
-    const schema = await readJson(join(SCHEMA_DIR, files.schema));
-    validators[name] = ajv.compile(schema);
+    const validate = ajv.getSchema(files.schema);
+    if (!validate) {
+      throw new Error(`schema not registered: ${files.schema}`);
+    }
+    validators[name] = validate;
   }
+  validators.collection = ajv.getSchema("token-collection.schema.json");
+  validators.themeOverrides = ajv.getSchema(
+    "token-theme-overrides.schema.json",
+  );
   return validators;
 }
 
@@ -108,23 +126,58 @@ export function checkAliases(table) {
   return problems;
 }
 
+function layerPaths(layer) {
+  const acc = new Map();
+  if (layer) walkTokens(layer, [], acc);
+  return acc;
+}
+
+export function checkComponentDoesNotReferenceBase(doc) {
+  const basePaths = new Set(layerPaths(doc.layers?.base).keys());
+  const problems = [];
+
+  const check = (layer, label) => {
+    if (!layer) return;
+    for (const [path, token] of layerPaths(layer)) {
+      if (typeof token.$value === "string" && ALIAS.test(token.$value)) {
+        const target = ALIAS.exec(token.$value)[1];
+        if (basePaths.has(target)) {
+          problems.push(
+            `${label}${path}: component tokens must not alias base (${token.$value}); use a role token`,
+          );
+        }
+      }
+    }
+  };
+
+  check(doc.layers?.component, "");
+  const themes = doc.themes ?? {};
+  for (const [themeName, theme] of Object.entries(themes)) {
+    for (const [contrast, block] of Object.entries(theme)) {
+      check(block.layers?.component, `${themeName}.${contrast}: `);
+    }
+  }
+  return problems;
+}
+
 export function checkTokensDocument(doc) {
   const problems = [];
   const defaults = collectLayerTokens(doc.layers);
 
-  if (!defaults.has("brand.default")) {
-    problems.push("role layer must define brand.default");
+  if (!defaults.has(BRAND_TOKEN_PATH)) {
+    problems.push(`role layer must define ${BRAND_TOKEN_PATH}`);
   } else {
-    const brand = defaults.get("brand.default");
+    const brand = defaults.get(BRAND_TOKEN_PATH);
     const editable = brand.$extensions?.["com.goodlam"]?.userEditable;
     if (editable !== true) {
       problems.push(
-        "brand.default must set $extensions.com.goodlam.userEditable to true",
+        `${BRAND_TOKEN_PATH} must set $extensions.com.goodlam.userEditable to true`,
       );
     }
   }
 
   problems.push(...checkAliases(defaults));
+  problems.push(...checkComponentDoesNotReferenceBase(doc));
 
   const themes = doc.themes ?? {};
   for (const [themeName, theme] of Object.entries(themes)) {
@@ -162,6 +215,69 @@ export function checkCatalogPlaceholders(doc, listKey) {
   return problems;
 }
 
+function deepMerge(base, overlay) {
+  if (!base) return overlay;
+  if (!overlay) return base;
+  if (
+    typeof base !== "object" ||
+    typeof overlay !== "object" ||
+    Array.isArray(base) ||
+    Array.isArray(overlay)
+  ) {
+    return overlay;
+  }
+  if (Object.hasOwn(overlay, "$value") || Object.hasOwn(base, "$value")) {
+    return overlay;
+  }
+  const out = { ...base };
+  for (const [key, value] of Object.entries(overlay)) {
+    out[key] = deepMerge(base[key], value);
+  }
+  return out;
+}
+
+export async function loadTokensBundle(examplesDir = EXAMPLES_DIR) {
+  const manifest = await readJson(join(examplesDir, "tokens.json"));
+  const layers = {};
+  for (const [name, entry] of Object.entries(manifest.collections ?? {})) {
+    if (!entry?.file) continue;
+    layers[name] = await readJson(join(examplesDir, entry.file));
+  }
+  const themes = {};
+  for (const [themeName, theme] of Object.entries(manifest.themes ?? {})) {
+    themes[themeName] = {};
+    for (const [contrast, block] of Object.entries(theme ?? {})) {
+      const overlay = {};
+      for (const rel of block.overrides ?? []) {
+        const file = await readJson(join(examplesDir, rel));
+        for (const [layer, tree] of Object.entries(file.layers ?? {})) {
+          overlay[layer] = deepMerge(overlay[layer], tree);
+        }
+      }
+      themes[themeName][contrast] = {
+        status: block.status,
+        description: block.description,
+        layers: overlay,
+      };
+    }
+  }
+  return {
+    manifest,
+    layers,
+    themes,
+    document: { meta: manifest.meta, layers, themes },
+    collectionFiles: Object.fromEntries(
+      Object.entries(manifest.collections ?? {}).map(([name, entry]) => [
+        name,
+        entry.file,
+      ]),
+    ),
+    themeFiles: Object.values(manifest.themes ?? {})
+      .flatMap((theme) => Object.values(theme))
+      .flatMap((block) => block.overrides ?? []),
+  };
+}
+
 export async function validateDocument(name, data, validators) {
   const validate = validators[name];
   if (!validate)
@@ -169,7 +285,9 @@ export async function validateDocument(name, data, validators) {
   const okSchema = validate(data);
   const errors = [];
   if (!okSchema) errors.push(formatErrors(validate.errors));
-  if (name === "tokens" && okSchema) errors.push(...checkTokensDocument(data));
+  if (name === "tokens" && okSchema && data.layers) {
+    errors.push(...checkTokensDocument(data));
+  }
   if (name === "rules" || name === "anti-slop") {
     errors.push(...checkCatalogPlaceholders(data, "rules"));
   }
@@ -180,9 +298,57 @@ export async function validateDocument(name, data, validators) {
   return { ok: filtered.length === 0, errors: filtered };
 }
 
+export async function validateTokenFiles(
+  validators,
+  examplesDir = EXAMPLES_DIR,
+) {
+  const errors = [];
+  const bundle = await loadTokensBundle(examplesDir);
+
+  const manifestResult = await validateDocument(
+    "tokens",
+    bundle.manifest,
+    validators,
+  );
+  if (!manifestResult.ok) {
+    errors.push(...manifestResult.errors.map((e) => `tokens.json: ${e}`));
+  }
+
+  for (const [name, file] of Object.entries(bundle.collectionFiles)) {
+    const data = bundle.layers[name];
+    const validate = validators.collection;
+    if (!validate(data)) {
+      errors.push(`${file}: ${formatErrors(validate.errors)}`);
+    }
+  }
+
+  for (const rel of bundle.themeFiles) {
+    const data = await readJson(join(examplesDir, rel));
+    const validate = validators.themeOverrides;
+    if (!validate(data)) {
+      errors.push(`${rel}: ${formatErrors(validate.errors)}`);
+    }
+  }
+
+  if (errors.length === 0) {
+    errors.push(...checkTokensDocument(bundle.document));
+  }
+
+  return {
+    ok: errors.filter(Boolean).length === 0,
+    errors: errors.filter(Boolean),
+    bundle,
+  };
+}
+
 export async function validateExamples(validators) {
   const results = [];
   for (const [name, files] of Object.entries(SOURCE_FILES)) {
+    if (name === "tokens") {
+      const result = await validateTokenFiles(validators);
+      results.push({ name, file: files.example, ...result });
+      continue;
+    }
     const data = await readJson(join(EXAMPLES_DIR, files.example));
     const result = await validateDocument(name, data, validators);
     results.push({ name, file: files.example, ...result });

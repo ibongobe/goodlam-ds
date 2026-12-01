@@ -1,0 +1,329 @@
+{
+  "$schema": "../../schemas/token-collection.schema.json",
+  "$description": "Component (привязки компонентов). В Figma коллекция скрыта от публикации библиотеки (hidden from publishing). Компонентные токены ссылаются только на role, не на base. PLACEHOLDER, не бренд Goodlam.",
+  "button": {
+    "border": {
+      "radius": {
+        "$value": "{control.border.radius}",
+        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+        "$type": "dimension",
+        "$extensions": {
+          "com.goodlam": {
+            "placeholder": true
+          }
+        }
+      }
+    },
+    "padding-inline": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam. Logical: не padding-left/right.",
+      "$type": "dimension",
+      "$extensions": {
+        "com.goodlam": {
+          "placeholder": true
+        }
+      }
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam. Соответствует текущему py-1.5 (6px).",
+      "$extensions": {
+        "com.goodlam": {
+          "placeholder": true
+        }
+      }
+    },
+    "font": {
+      "size": {
+        "$value": "{text.font.size.sm}",
+        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+        "$type": "dimension",
+        "$extensions": {
+          "com.goodlam": {
+            "placeholder": true
+          }
+        }
+      },
+      "weight": {
+        "$value": "{text.font.weight.medium}",
+        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+        "$type": "fontWeight",
+        "$extensions": {
+          "com.goodlam": {
+            "placeholder": true
+          }
+        }
+      },
+      "family": {
+        "$value": "{text.font.family.sans}",
+        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+        "$type": "fontFamily",
+        "$extensions": {
+          "com.goodlam": {
+            "placeholder": true
+          }
+        }
+      }
+    },
+    "disabled-opacity": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+      "$extensions": {
+        "com.goodlam": {
+          "placeholder": true
+        }
+      }
+    },
+    "focus": {
+      "outline-width": {
+        "$value": "{control.focus.outline-width}",
+        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+        "$type": "dimension",
+        "$extensions": {
+          "com.goodlam": {
+            "placeholder": true
+          }
+        }
+      }
+    },
+    "primary": {
+      "background": {
+        "color": {
+          "default": {
+            "$value": "{brand.color.default}",
+            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+            "$type": "color",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true
+              }
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{brand.color.hover}",
+            "$description": "Used for primary button background on hover. PLACEHOLDER. Значения не выдуманы: ссылки на уже существующие role-токены.",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true,
+                "status": "placeholder"
+              }
+            }
+          }
+        }
+      },
+      "foreground": {
+        "color": {
+          "default": {
+            "$value": "{text.color.on-brand}",
+            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+            "$type": "color",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true
+              }
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{text.color.on-brand}",
+            "$description": "Used for primary button foreground on hover. PLACEHOLDER. Значения не выдуманы: ссылки на уже существующие role-токены.",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true,
+                "status": "placeholder"
+              }
+            }
+          }
+        }
+      },
+      "border": {
+        "color": {
+          "default": {
+            "$value": "{background.color.transparent}",
+            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+            "$type": "color",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true
+              }
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{background.color.transparent}",
+            "$description": "Used for primary button border on hover. PLACEHOLDER. Значения не выдуманы: ссылки на уже существующие role-токены.",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true,
+                "status": "placeholder"
+              }
+            }
+          }
+        }
+      }
+    },
+    "secondary": {
+      "background": {
+        "color": {
+          "default": {
+            "$value": "{background.color.transparent}",
+            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+            "$type": "color",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true
+              }
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{background.color.transparent}",
+            "$description": "Used for secondary button background on hover. PLACEHOLDER. Значения не выдуманы: ссылки на уже существующие role-токены.",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true,
+                "status": "placeholder"
+              }
+            }
+          }
+        }
+      },
+      "foreground": {
+        "color": {
+          "default": {
+            "$value": "{text.color.default}",
+            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+            "$type": "color",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true
+              }
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{text.color.default}",
+            "$description": "Used for secondary button foreground on hover. PLACEHOLDER. Значения не выдуманы: ссылки на уже существующие role-токены.",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true,
+                "status": "placeholder"
+              }
+            }
+          }
+        }
+      },
+      "border": {
+        "color": {
+          "default": {
+            "$value": "{border.color.default}",
+            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+            "$type": "color",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true
+              }
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{border.color.default}",
+            "$description": "Used for secondary button border on hover. PLACEHOLDER. Значения не выдуманы: ссылки на уже существующие role-токены.",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true,
+                "status": "placeholder"
+              }
+            }
+          }
+        }
+      }
+    },
+    "ghost": {
+      "background": {
+        "color": {
+          "default": {
+            "$value": "{background.color.transparent}",
+            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+            "$type": "color",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true
+              }
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{background.color.transparent}",
+            "$description": "Used for ghost button background on hover. PLACEHOLDER. Значения не выдуманы: ссылки на уже существующие role-токены.",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true,
+                "status": "placeholder"
+              }
+            }
+          }
+        }
+      },
+      "foreground": {
+        "color": {
+          "default": {
+            "$value": "{text.color.default}",
+            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+            "$type": "color",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true
+              }
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{text.color.default}",
+            "$description": "Used for ghost button foreground on hover. PLACEHOLDER. Значения не выдуманы: ссылки на уже существующие role-токены.",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true,
+                "status": "placeholder"
+              }
+            }
+          }
+        }
+      },
+      "border": {
+        "color": {
+          "default": {
+            "$value": "{background.color.transparent}",
+            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+            "$type": "color",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true
+              }
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{background.color.transparent}",
+            "$description": "Used for ghost button border on hover. PLACEHOLDER. Значения не выдуманы: ссылки на уже существующие role-токены.",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true,
+                "status": "placeholder"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

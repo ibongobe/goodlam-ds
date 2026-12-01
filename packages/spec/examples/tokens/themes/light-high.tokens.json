@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schemas/token-theme-overrides.schema.json",
+  "meta": {
+    "theme": "light",
+    "contrast": "high",
+    "status": "placeholder",
+    "description": "Высокий контраст на светлой теме (ось зафиксирована). Значения — PLACEHOLDER, не бренд Goodlam."
+  },
+  "layers": {
+    "role": {
+      "text": {
+        "color": {
+          "default": {
+            "$value": "{color.neutral.1000}",
+            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+            "$type": "color",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true,
+                "status": "placeholder"
+              }
+            }
+          }
+        }
+      },
+      "border": {
+        "color": {
+          "default": {
+            "$value": "{color.neutral.900}",
+            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+            "$type": "color",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true,
+                "status": "placeholder"
+              }
+            }
+          }
+        }
+      }
+    },
+    "component": {
+      "button": {
+        "focus": {
+          "outline-width": {
+            "$type": "dimension",
+            "$value": "{control.focus.outline-width}",
+            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true,
+                "status": "placeholder"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

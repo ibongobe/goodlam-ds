@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tokens-manifest.schema.json",
+  "title": "Goodlam DS tokens manifest",
+  "description": "Goodlam manifest that points at DTCG 2025.10 collection files (base, role, components) and theme override files. Official DTCG themes live in a Resolver Module; v0 uses this manifest plus tokens/themes/*.tokens.json instead of a .resolver.json file. Token $value/$type follow Format and Color modules 2025.10.",
+  "type": "object",
+  "required": ["$schema", "meta", "collections", "themes"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "meta": {
+      "type": "object",
+      "required": [
+        "documentType",
+        "version",
+        "status",
+        "format",
+        "notes",
+        "rtl"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "documentType": { "const": "tokens" },
+        "version": { "type": "string", "minLength": 1 },
+        "status": {
+          "type": "string",
+          "enum": ["placeholder", "proposal", "example", "accepted"]
+        },
+        "format": {
+          "type": "object",
+          "required": ["standard", "url", "alignment"],
+          "additionalProperties": false,
+          "properties": {
+            "standard": { "type": "string" },
+            "url": { "type": "string", "format": "uri" },
+            "alignment": { "type": "string", "enum": ["proposal", "accepted"] }
+          }
+        },
+        "notes": { "type": "string", "minLength": 1 },
+        "rtl": {
+          "type": "object",
+          "required": ["supported", "strategy"],
+          "additionalProperties": false,
+          "properties": {
+            "supported": { "type": "boolean" },
+            "strategy": { "type": "string" },
+            "notes": { "type": "string" }
+          }
+        },
+        "sync": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "figma": {
+              "type": "object",
+              "required": ["direction", "sourceOfTruth"],
+              "additionalProperties": false,
+              "properties": {
+                "direction": { "type": "string", "enum": ["bidirectional"] },
+                "sourceOfTruth": { "type": "string", "enum": ["json"] },
+                "notes": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "collections": {
+      "type": "object",
+      "required": ["base", "role", "component"],
+      "additionalProperties": false,
+      "properties": {
+        "base": { "$ref": "#/$defs/collectionRef" },
+        "role": { "$ref": "#/$defs/collectionRef" },
+        "component": { "$ref": "#/$defs/collectionRef" }
+      }
+    },
+    "themes": {
+      "type": "object",
+      "required": ["light", "dark"],
+      "additionalProperties": false,
+      "properties": {
+        "light": { "$ref": "#/$defs/themePair" },
+        "dark": { "$ref": "#/$defs/themePair" }
+      }
+    }
+  },
+  "$defs": {
+    "collectionRef": {
+      "type": "object",
+      "required": ["file"],
+      "additionalProperties": false,
+      "properties": {
+        "file": { "type": "string", "minLength": 1 },
+        "figma": {
+          "type": "object",
+          "required": ["collection", "hiddenFromPublishing"],
+          "additionalProperties": false,
+          "properties": {
+            "collection": { "type": "string", "minLength": 1 },
+            "hiddenFromPublishing": { "type": "boolean" },
+            "notes": { "type": "string" }
+          }
+        }
+      }
+    },
+    "themePair": {
+      "type": "object",
+      "required": ["standard", "high"],
+      "additionalProperties": false,
+      "properties": {
+        "standard": { "$ref": "#/$defs/themeRef" },
+        "high": { "$ref": "#/$defs/themeRef" }
+      }
+    },
+    "themeRef": {
+      "type": "object",
+      "required": ["status", "overrides"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["placeholder", "proposal", "example", "accepted"]
+        },
+        "description": { "type": "string" },
+        "overrides": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

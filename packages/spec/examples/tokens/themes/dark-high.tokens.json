@@ -1,0 +1,112 @@
+{
+  "$schema": "../../schemas/token-theme-overrides.schema.json",
+  "meta": {
+    "theme": "dark",
+    "contrast": "high",
+    "status": "placeholder",
+    "description": "Высокий контраст на тёмной теме (ось зафиксирована). Значения — PLACEHOLDER, не бренд Goodlam."
+  },
+  "layers": {
+    "role": {
+      "background": {
+        "color": {
+          "default": {
+            "$value": "{color.neutral.1000}",
+            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+            "$type": "color",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true,
+                "status": "placeholder"
+              }
+            }
+          },
+          "subtle": {
+            "$value": "{color.neutral.1000}",
+            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+            "$type": "color",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true,
+                "status": "placeholder"
+              }
+            }
+          }
+        }
+      },
+      "text": {
+        "color": {
+          "default": {
+            "$value": "{color.neutral.0}",
+            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+            "$type": "color",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true,
+                "status": "placeholder"
+              }
+            }
+          },
+          "on-brand": {
+            "$value": "{color.neutral.1000}",
+            "$description": "PLACEHOLDER — запасное значение до расчёта в runtime, не бренд Goodlam. Текст на заливке бренда считается автоматически (чёрный или белый по WCAG 2). В Figma вручную не задаётся.",
+            "$type": "color",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true,
+                "status": "placeholder"
+              }
+            }
+          }
+        }
+      },
+      "border": {
+        "color": {
+          "default": {
+            "$value": "{color.neutral.0}",
+            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+            "$type": "color",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true,
+                "status": "placeholder"
+              }
+            }
+          }
+        }
+      },
+      "brand": {
+        "color": {
+          "default": {
+            "$value": "{color.neutral.0}",
+            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+            "$type": "color",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true,
+                "status": "placeholder"
+              }
+            }
+          }
+        }
+      }
+    },
+    "component": {
+      "button": {
+        "focus": {
+          "outline-width": {
+            "$type": "dimension",
+            "$value": "{control.focus.outline-width}",
+            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+            "$extensions": {
+              "com.goodlam": {
+                "placeholder": true,
+                "status": "placeholder"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

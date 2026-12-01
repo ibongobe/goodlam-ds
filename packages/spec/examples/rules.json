@@ -4,7 +4,7 @@
     "documentType": "rules",
     "version": "0.0.0",
     "status": "example",
-    "notes": "EXAMPLE — 2–3 заготовки для ревью Евгения. Это не принятые продуктовые правила."
+    "notes": "EXAMPLE — заготовки для ревью Евгения, включая структуру шрифтовых пар и расстояний между ними. Это не принятые продуктовые правила. Конкретные семейства, размеры и отступы не выдуманы: их задаст Евгений в Figma."
   },
   "rules": [
     {
@@ -30,6 +30,32 @@
       "summary": "EXAMPLE (ревью): для направленного отступа и границы использовать CSS logical properties (padding-inline, margin-block, inset-inline-start), а не left/right.",
       "appliesTo": ["tokens", "packages/react"],
       "notes": "Согласуется с уже принятым RTL, но сама формулировка правила — example для ревью."
+    },
+    {
+      "id": "example-typography-heading-body-pairing",
+      "status": "example",
+      "severity": "warning",
+      "kind": "typography-pairing",
+      "summary": "EXAMPLE — шрифтовая пара: заголовок и следующий за ним текст используют согласованные семейства (конкретные семейства задаст Евгений в Figma, здесь не выдуманы).",
+      "pairing": {
+        "from": "heading",
+        "to": "body"
+      },
+      "appliesTo": ["tokens", "rules", "figma-text-styles"],
+      "notes": "EXAMPLE / PLACEHOLDER. Имена Text styles и семейства появятся после Figma. Не считать продуктовым правилом."
+    },
+    {
+      "id": "example-typography-heading-body-spacing",
+      "status": "example",
+      "severity": "warning",
+      "kind": "typography-spacing",
+      "summary": "EXAMPLE — между заголовком и следующим текстом должен быть заданный отступ (конкретное значение задаст Евгений, здесь не выдумано).",
+      "spacing": {
+        "property": "margin-block",
+        "between": ["heading", "body"]
+      },
+      "appliesTo": ["tokens", "rules", "figma-text-styles"],
+      "notes": "EXAMPLE / PLACEHOLDER. Величина отступа появится токеном после Figma. Не считать продуктовым правилом."
     }
   ]
 }

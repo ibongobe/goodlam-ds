@@ -1,0 +1,213 @@
+{
+  "$schema": "../../schemas/token-collection.schema.json",
+  "$description": "Role (семантика). Значения — светлая тема / стандартный контраст; остальные режимы в tokens/themes/. PLACEHOLDER, не бренд Goodlam.",
+  "background": {
+    "color": {
+      "default": {
+        "$value": "{color.neutral.0}",
+        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+        "$type": "color",
+        "$extensions": {
+          "com.goodlam": {
+            "placeholder": true
+          }
+        }
+      },
+      "subtle": {
+        "$value": "{color.neutral.50}",
+        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+        "$type": "color",
+        "$extensions": {
+          "com.goodlam": {
+            "placeholder": true
+          }
+        }
+      },
+      "transparent": {
+        "$type": "color",
+        "$value": "{color.transparent}",
+        "$description": "PLACEHOLDER — полностью прозрачный цвет для семантических ссылок (компоненты не ссылаются на base).",
+        "$extensions": {
+          "com.goodlam": {
+            "placeholder": true,
+            "status": "placeholder"
+          }
+        }
+      }
+    }
+  },
+  "text": {
+    "color": {
+      "default": {
+        "$value": "{color.neutral.900}",
+        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+        "$type": "color",
+        "$extensions": {
+          "com.goodlam": {
+            "placeholder": true
+          }
+        }
+      },
+      "on-brand": {
+        "$value": "{color.neutral.0}",
+        "$description": "PLACEHOLDER — запасное значение до расчёта в runtime, не бренд Goodlam. Текст на заливке бренда считается автоматически (чёрный или белый по WCAG 2). В Figma вручную не задаётся.",
+        "$type": "color",
+        "$extensions": {
+          "com.goodlam": {
+            "placeholder": true
+          }
+        }
+      }
+    },
+    "font": {
+      "size": {
+        "sm": {
+          "$type": "dimension",
+          "$value": "{font.size.sm}",
+          "$description": "PLACEHOLDER — семантическая ссылка на размер шрифта sm.",
+          "$extensions": {
+            "com.goodlam": {
+              "placeholder": true,
+              "status": "placeholder"
+            }
+          }
+        }
+      },
+      "weight": {
+        "medium": {
+          "$type": "fontWeight",
+          "$value": "{font.weight.medium}",
+          "$description": "PLACEHOLDER — семантическая ссылка на начертание medium.",
+          "$extensions": {
+            "com.goodlam": {
+              "placeholder": true,
+              "status": "placeholder"
+            }
+          }
+        }
+      },
+      "family": {
+        "sans": {
+          "$type": "fontFamily",
+          "$value": "{font.family.sans}",
+          "$description": "PLACEHOLDER — семантическая ссылка на семейство sans. Пара шрифтов — в rules.json и в Figma Text styles.",
+          "$extensions": {
+            "com.goodlam": {
+              "placeholder": true,
+              "status": "placeholder"
+            }
+          }
+        }
+      },
+      "line-height": {
+        "default": {
+          "$type": "number",
+          "$value": "{font.line-height.default}",
+          "$description": "EXAMPLE / PLACEHOLDER — семантическая ссылка на межстрочный интервал. Значение задаст Евгений.",
+          "$extensions": {
+            "com.goodlam": {
+              "placeholder": true,
+              "status": "example"
+            }
+          }
+        }
+      },
+      "letter-spacing": {
+        "default": {
+          "$type": "dimension",
+          "$value": "{font.letter-spacing.default}",
+          "$description": "EXAMPLE / PLACEHOLDER — семантическая ссылка на трекинг. Значение задаст Евгений.",
+          "$extensions": {
+            "com.goodlam": {
+              "placeholder": true,
+              "status": "example"
+            }
+          }
+        }
+      }
+    }
+  },
+  "border": {
+    "color": {
+      "default": {
+        "$value": "{color.neutral.300}",
+        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+        "$type": "color",
+        "$extensions": {
+          "com.goodlam": {
+            "placeholder": true
+          }
+        }
+      }
+    }
+  },
+  "focus": {
+    "ring": {
+      "color": {
+        "default": {
+          "$value": "{brand.color.default}",
+          "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+          "$type": "color",
+          "$extensions": {
+            "com.goodlam": {
+              "placeholder": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "brand": {
+    "color": {
+      "default": {
+        "$value": "{color.accent}",
+        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam. Токен, который конечный пользователь может сменить. Не бренд Goodlam.",
+        "$type": "color",
+        "$extensions": {
+          "com.goodlam": {
+            "placeholder": true,
+            "userEditable": true
+          }
+        }
+      },
+      "hover": {
+        "$value": "{color.neutral.800}",
+        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam. Hover бренда задаётся в Figma (не выводится формулой смешения).",
+        "$type": "color",
+        "$extensions": {
+          "com.goodlam": {
+            "placeholder": true
+          }
+        }
+      }
+    }
+  },
+  "control": {
+    "border": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.md}",
+        "$description": "PLACEHOLDER — радиус контролов. Компоненты ссылаются сюда, а не на base.",
+        "$extensions": {
+          "com.goodlam": {
+            "placeholder": true,
+            "status": "placeholder"
+          }
+        }
+      }
+    },
+    "focus": {
+      "outline-width": {
+        "$type": "dimension",
+        "$value": "{stroke.focus}",
+        "$description": "PLACEHOLDER — толщина кольца фокуса на уровне роли.",
+        "$extensions": {
+          "com.goodlam": {
+            "placeholder": true,
+            "status": "placeholder"
+          }
+        }
+      }
+    }
+  }
+}

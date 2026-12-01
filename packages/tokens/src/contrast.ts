@@ -7,9 +7,9 @@
  * algorithm lives in JS. Generated CSS keeps static fallbacks until this runs.
  */
 
-export const BRAND_VAR = "--gl-brand";
-export const BRAND_USED_VAR = "--gl-brand-used";
-export const ON_BRAND_VAR = "--gl-on-brand";
+export const BRAND_VAR = "--gd-brand";
+export const BRAND_USED_VAR = "--gd-brand-used";
+export const ON_BRAND_VAR = "--gd-on-brand";
 
 /**
  * Proposal: in dark + standard contrast, if brand vs canvas exceeds this

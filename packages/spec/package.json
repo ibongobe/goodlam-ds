@@ -19,6 +19,7 @@
   },
   "exports": {
     "./examples/tokens.json": "./examples/tokens.json",
+    "./examples/tokens/*": "./examples/tokens/*",
     "./examples/components.json": "./examples/components.json",
     "./examples/rules.json": "./examples/rules.json",
     "./examples/anti-slop.json": "./examples/anti-slop.json",

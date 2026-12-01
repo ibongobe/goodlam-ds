@@ -78,7 +78,7 @@
         {
           "part": "root",
           "property": "border-radius",
-          "token": "{button.radius}",
+          "token": "{button.border.radius}",
           "status": "placeholder"
         },
         {
@@ -97,13 +97,13 @@
         {
           "part": "root",
           "property": "font-size",
-          "token": "{button.font-size}",
+          "token": "{button.font.size}",
           "status": "placeholder"
         },
         {
           "part": "root",
           "property": "font-weight",
-          "token": "{button.font-weight}",
+          "token": "{button.font.weight}",
           "status": "placeholder"
         },
         {
@@ -113,7 +113,7 @@
           },
           "state": "default",
           "property": "background",
-          "token": "{button.primary.background}",
+          "token": "{button.primary.background.color.default}",
           "status": "placeholder"
         },
         {
@@ -123,7 +123,7 @@
           },
           "state": "default",
           "property": "color",
-          "token": "{button.primary.foreground}",
+          "token": "{button.primary.foreground.color.default}",
           "status": "placeholder"
         },
         {
@@ -133,7 +133,7 @@
           },
           "state": "default",
           "property": "border-color",
-          "token": "{button.primary.border}",
+          "token": "{button.primary.border.color.default}",
           "status": "placeholder"
         },
         {
@@ -143,7 +143,7 @@
           },
           "state": "default",
           "property": "background",
-          "token": "{button.secondary.background}",
+          "token": "{button.secondary.background.color.default}",
           "status": "placeholder"
         },
         {
@@ -153,7 +153,7 @@
           },
           "state": "default",
           "property": "color",
-          "token": "{button.secondary.foreground}",
+          "token": "{button.secondary.foreground.color.default}",
           "status": "placeholder"
         },
         {
@@ -163,7 +163,7 @@
           },
           "state": "default",
           "property": "border-color",
-          "token": "{button.secondary.border}",
+          "token": "{button.secondary.border.color.default}",
           "status": "placeholder"
         },
         {
@@ -173,7 +173,7 @@
           },
           "state": "default",
           "property": "background",
-          "token": "{button.ghost.background}",
+          "token": "{button.ghost.background.color.default}",
           "status": "placeholder"
         },
         {
@@ -183,7 +183,7 @@
           },
           "state": "default",
           "property": "color",
-          "token": "{button.ghost.foreground}",
+          "token": "{button.ghost.foreground.color.default}",
           "status": "placeholder"
         },
         {
@@ -193,7 +193,97 @@
           },
           "state": "default",
           "property": "border-color",
-          "token": "{button.ghost.border}",
+          "token": "{button.ghost.border.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "primary"
+          },
+          "state": "hovered",
+          "property": "background",
+          "token": "{button.primary.background.color.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "primary"
+          },
+          "state": "hovered",
+          "property": "color",
+          "token": "{button.primary.foreground.color.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "primary"
+          },
+          "state": "hovered",
+          "property": "border-color",
+          "token": "{button.primary.border.color.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "hovered",
+          "property": "background",
+          "token": "{button.secondary.background.color.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "hovered",
+          "property": "color",
+          "token": "{button.secondary.foreground.color.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "hovered",
+          "property": "border-color",
+          "token": "{button.secondary.border.color.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "ghost"
+          },
+          "state": "hovered",
+          "property": "background",
+          "token": "{button.ghost.background.color.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "ghost"
+          },
+          "state": "hovered",
+          "property": "color",
+          "token": "{button.ghost.foreground.color.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "ghost"
+          },
+          "state": "hovered",
+          "property": "border-color",
+          "token": "{button.ghost.border.color.hover}",
           "status": "placeholder"
         },
         {
@@ -207,14 +297,14 @@
           "part": "root",
           "state": "focus-visible",
           "property": "outline-width",
-          "token": "{button.focus-outline-width}",
+          "token": "{button.focus.outline-width}",
           "status": "placeholder"
         },
         {
           "part": "root",
           "state": "focus-visible",
           "property": "outline-color",
-          "token": "{focus.ring}",
+          "token": "{focus.ring.color.default}",
           "status": "placeholder"
         }
       ],

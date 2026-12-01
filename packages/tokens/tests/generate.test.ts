@@ -23,23 +23,23 @@ describe("token codegen proof", () => {
     const css = generateTokensCss(sources.tokens);
     expect(css).toContain(`${cssVarName("color.neutral.900")}:`);
     expect(css).toContain(
-      `${cssVarName("brand.default")}: var(--gl-brand-used)`,
+      `${cssVarName("brand.color.default")}: var(--gd-brand-used)`,
     );
     expect(css).toContain(`${BRAND_VAR}:`);
     expect(css).toContain("[data-theme='dark']");
     expect(css).toContain("[data-contrast='high']");
     expect(css).toContain("@media (prefers-contrast: more)");
-    expect(css).toContain("--gl-brand-used:");
+    expect(css).toContain("--gd-brand-used:");
     expect(css).not.toContain("color-mix(");
     expect(css).not.toContain("TODO");
   });
 
-  it("does not overwrite --gl-brand in the dark theme block", () => {
+  it("does not overwrite --gd-brand in the dark theme block", () => {
     const css = generateTokensCss(sources.tokens);
     const darkStart = css.indexOf("[data-theme='dark']");
     expect(darkStart).toBeGreaterThan(-1);
     const darkBlock = css.slice(darkStart, css.indexOf("@media", darkStart));
-    expect(darkBlock).not.toMatch(/^\s*--gl-brand:/m);
+    expect(darkBlock).not.toMatch(/^\s*--gd-brand:/m);
   });
 
   it("writes TypeScript unions for tokens and Button variants", () => {
@@ -47,14 +47,16 @@ describe("token codegen proof", () => {
       generateAll(sources).map((file) => [file.path, file.content]),
     );
     expect(files["tokens.ts"]).toContain("export type TokenName");
-    expect(files["tokens.ts"]).toContain('"button.primary.background"');
+    expect(files["tokens.ts"]).toContain(
+      '"button.primary.background.color.default"',
+    );
     expect(files["components.ts"]).toContain(
       'export type ButtonVariant = "primary" | "secondary" | "ghost"',
     );
     expect(files["components.ts"]).not.toContain("ButtonSize");
     expect(files["theme.css"]).toContain("@theme inline");
-    expect(files["theme.css"]).toContain("--color-gl-brand:");
-    expect(files["theme.css"]).toContain("--gl-brand-used");
+    expect(files["theme.css"]).toContain("--color-gd-brand:");
+    expect(files["theme.css"]).toContain("--gd-brand-used");
     expect(files["tokens.ts"]).toContain("brandUsedCssVar");
   });
 

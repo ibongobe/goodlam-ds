@@ -1,10 +1,12 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  BRAND_TOKEN_PATH,
   checkTokensDocument,
   collectLayerTokens,
   createAjv,
   EXAMPLES_DIR,
+  loadTokensBundle,
   loadValidators,
   readJson,
   resolveAlias,
@@ -22,17 +24,17 @@ describe("JSON source of truth", () => {
     }
   });
 
-  it("rejects a tokens document without layers", async () => {
+  it("rejects a tokens manifest without collections", async () => {
     const validators = await loadValidators();
     const data = await readJson(
       join(
         EXAMPLES_DIR,
-        "../tests/fixtures/invalid/tokens.missing-layers.json",
+        "../tests/fixtures/invalid/tokens.missing-collections.json",
       ),
     );
     const result = await validateDocument("tokens", data, validators);
     expect(result.ok).toBe(false);
-    expect(result.errors.join("\n")).toMatch(/layers/i);
+    expect(result.errors.join("\n")).toMatch(/collections/i);
   });
 
   it("rejects an empty rules list", async () => {
@@ -46,18 +48,19 @@ describe("JSON source of truth", () => {
   });
 
   it("resolves aliases across layers and detects missing ones", async () => {
-    const tokens = await readJson(join(EXAMPLES_DIR, "tokens.json"));
-    const table = collectLayerTokens(tokens.layers);
-    const brand = resolveAlias("{brand.default}", table);
+    const { document } = await loadTokensBundle();
+    const layers = document.layers as Record<string, Record<string, unknown>>;
+    const table = collectLayerTokens(layers);
+    const brand = resolveAlias(`{${BRAND_TOKEN_PATH}}`, table);
     expect(brand.ok).toBe(true);
     const missing = resolveAlias("{does.not.exist}", table);
     expect(missing.ok).toBe(false);
     const problems = checkTokensDocument({
-      ...tokens,
+      ...document,
       layers: {
-        ...tokens.layers,
+        ...layers,
         role: {
-          ...tokens.layers.role,
+          ...layers.role,
           broken: {
             $value: "{missing.token}",
             $description: "invalid alias fixture",
@@ -70,12 +73,61 @@ describe("JSON source of truth", () => {
     );
   });
 
-  it("requires userEditable on brand.default", async () => {
-    const tokens = await readJson(join(EXAMPLES_DIR, "tokens.json"));
-    const table = collectLayerTokens(tokens.layers);
+  it("requires userEditable on brand.color.default", async () => {
+    const { document } = await loadTokensBundle();
+    const table = collectLayerTokens(document.layers);
     expect(
-      table.get("brand.default")?.$extensions["com.goodlam"].userEditable,
+      table.get(BRAND_TOKEN_PATH)?.$extensions["com.goodlam"].userEditable,
     ).toBe(true);
+  });
+
+  it("rejects component tokens that alias base", async () => {
+    const { document } = await loadTokensBundle();
+    const layers = document.layers as Record<string, Record<string, unknown>>;
+    const component = layers.component ?? {};
+    const problems = checkTokensDocument({
+      ...document,
+      layers: {
+        ...layers,
+        component: {
+          ...component,
+          button: {
+            ...(component.button as Record<string, unknown>),
+            "illegal-base-ref": {
+              $type: "color",
+              $value: "{color.accent}",
+              $description: "invalid: component must not alias base",
+            },
+          },
+        },
+      },
+    });
+    expect(problems.some((item) => item.includes("must not alias base"))).toBe(
+      true,
+    );
+  });
+
+  it("accepts $deprecated on a token", async () => {
+    const validators = await loadValidators();
+    const validate = validators.collection;
+    if (!validate) throw new Error("collection schema is not registered");
+    const ok = validate({
+      $schema: "../schemas/token-collection.schema.json",
+      $description: "fixture",
+      color: {
+        old: {
+          $type: "color",
+          $value: {
+            colorSpace: "srgb",
+            components: [0, 0, 0],
+            hex: "#000000",
+          },
+          $deprecated: "use color.neutral.1000 instead",
+        },
+      },
+    });
+    expect(validate.errors ?? [], "schema errors").toEqual([]);
+    expect(ok).toBe(true);
   });
 
   it("builds an Ajv 2020-12 instance", () => {
