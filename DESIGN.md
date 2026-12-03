@@ -53,7 +53,7 @@ RTL is in v0. Use CSS logical properties (`padding-inline`, `margin-block`, `ins
 ## Must not
 
 - Do not invent tokens, colors, type sizes, copy, or component states that are not in the source of truth.
-- Do not alias a component token to a base token.
+- In scenarios and screens, do not use base tokens (or typography primitives) directly: use components or role tokens. Component tokens may alias base, role, or typography.
 - Do not treat high contrast, questionable palette steps, or placeholder control paddings as final.
 - Do not “fix” muddy colors or rewrite Figma tables to fit a formula.
 - Do not add `brand.color.hover` (explicitly not needed at this foundation stage).
@@ -64,6 +64,6 @@ RTL is in v0. Use CSS logical properties (`padding-inline`, `margin-block`, `ins
 
 - Questionable palette steps (Evgeny will review).
 - High-contrast themes (draft).
-- Control paddings and radius carried over from the placeholder button — not an approved component decision.
+- Role tokens `control.padding-inline`, `control.padding-block`, and `control.border.radius` are marked `placeholder-mapped` (no Figma source) — not an approved component decision.
 - Button is wired to the generated variables (t34u); other components follow the same scheme once they are taken from Figma.
 - Button heuristic group rules (status proposal) await review.

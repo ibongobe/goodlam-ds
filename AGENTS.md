@@ -13,10 +13,12 @@ Use only these documents, in `@goodlam/spec`:
 - `examples/rules.json`
 - `examples/anti-slop.json`
 - `examples/reasoning.json`
+- `examples/component-rules/<id>.rules.json` (machine mirror of the rules MD)
+- `rules/<id>.rules.md` — **source of truth for placement rules** (when to use, allowed, forbidden, recommendations, anti-patterns) for humans and agents, for example `rules/button.rules.md` (served at `/rules/button.rules.md`)
 
 CSS and TypeScript in `@goodlam/tokens/generated` are outputs. After a JSON change, run `pnpm --filter @goodlam/tokens generate`. Do not edit generated files by hand.
 
-When a host can call MCP, use `@goodlam/mcp` (stdio: `node packages/mcp/dist/cli.js`). Tools: `get_tokens`, `get_roles`, `get_rules`, `get_anti_slop`, `get_reasoning`, `check_violations`, `stop_on_missing_data`. A result with `"stop": true` means stop and ask. The Agent Skill at `skills/goodlam-ds/SKILL.md` reads the same JSON or those tools. Details are in [docs/08-mcp-and-skill.md](docs/08-mcp-and-skill.md).
+When a host can call MCP, use `@goodlam/mcp` (stdio: `node packages/mcp/dist/cli.js`). Tools: `get_tokens`, `get_roles`, `get_rules`, `get_anti_slop`, `get_reasoning`, `get_component_rules`, `list_components`, `check_violations`, `stop_on_missing_data`. `get_component_rules` returns a component's rules MD, its JSON mirror, and its API contract from `components.json`. A result with `"stop": true` means stop and ask. The Agent Skill at `skills/goodlam-ds/SKILL.md` reads the same JSON or those tools. Details are in [docs/08-mcp-and-skill.md](docs/08-mcp-and-skill.md).
 
 ## Stop on missing data
 
@@ -29,7 +31,10 @@ The same applies to drafts and marks: `draft`, `questionable`, `generated`, and 
 - Read the JSON (or a Goodlam MCP / skill that reads it) before choosing a token or a component variant.
 - Scenarios and screens use components or role tokens only, never base tokens directly (decision 2026-12-03, t27u/t28u). Reference tokens as CSS variables with the `--gd-` prefix, or through the generated TypeScript map.
 - Keep layering: role aliases base or typography; component tokens alias base, role, or typography and never hold raw values; scenarios and screens consume only components or role.
-- Follow `rules.json` and `anti-slop.json`. Rules with status `accepted` are binding. Rules with status `proposal` need confirmation before you treat them as required.
+- Follow `rules.json`, `anti-slop.json`, and the component rules MD (`rules/<id>.rules.md`).
+- Rules with status `accepted` are binding.
+- **STRICT rules are binding errors even when their status is `proposal`** (Evgeny, t46u). MCP `check_violations` reports them as `severity: "error"`.
+- RECOMMENDATION rules with status `proposal` are advice, not requirements, until confirmed.
 - Ask before adding a token, a scale step, a theme, or a component variant that is not already specified.
 - After token or schema changes, run `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm validate`, `pnpm build`, and `pnpm size`.
 - Leave push, remotes, npm publish, and docs deploy until Evgeny gives an explicit yes.
@@ -38,7 +43,7 @@ The same applies to drafts and marks: `draft`, `questionable`, `generated`, and 
 
 - Do not invent missing tokens or “improve” Figma values, questionable colors, or the high-contrast draft.
 - Do not hard-code hex, px, or font families in component styles when a token exists — or in order to avoid creating a token you were not asked to add.
-- Do not alias component tokens to base primitives (`color.green.500` and the like). Use `brand.color.default` and other role tokens.
+- Scenarios and screens: do not use base primitives (`color.green.500`, `size.16`) or the typography primitives directly; use a component or a role token. Component tokens themselves may alias base, role, or typography.
 - Do not add decorative UI, extra states, or lorem-ipsum content that is not in `components.json`.
 - Do not copy rules from the separate Antislop product.
 - Do not change license, pricing, or public-repo decisions.
@@ -48,9 +53,15 @@ The same applies to drafts and marks: `draft`, `questionable`, `generated`, and 
 
 1. Prefer a **component** token if the component already has one (for example `button.accent.background.color.default`).
 2. Otherwise use a **role** token (for example `text.color.default`, `background.color.default`).
-3. Do not reach into **base** from a component (`color.green.500`, `size.12`) unless you are authoring a role token.
+3. In scenarios and screens, do not reach into **base** (`color.green.500`, `size.12`). A component token may alias base, role, or typography.
 4. If the name you want does not exist, stop and ask. Do not invent `brand.color.hover` or extra border-width steps.
+
+## Icons
+
+- The icon set is **Tabler Icons**, package `@tabler/icons-react` (Evgeny, t46u). It is recorded in `components.json` (top-level `icons`).
+- Icon slots (for example Button `iconBefore` / `iconAfter`) accept any React node. Pass Tabler icons, for example `<IconPlus />`.
+- `@tabler/icons-react` is an optional peer dependency of `@goodlam/react`: it is not bundled, and consumers install it only when they use icons.
 
 ## Checks
 
-Anti-slop and layering are also enforced where a machine can do it today: `pnpm validate` rejects a component alias to base, and contrast pairs are tested in `@goodlam/tokens`. Those checks do not replace the stop-on-missing-data rule.
+Anti-slop and layering are also enforced where a machine can do it today: `pnpm validate` rejects component tokens that hold raw values (they must alias base, role, or typography) and checks that React default props match `components.json`; MCP `check_violations` with `scope: "scenario"` reports base tokens used in a scenario; contrast pairs are tested in `@goodlam/tokens`. Those checks do not replace the stop-on-missing-data rule.

@@ -142,6 +142,51 @@
       "rationale": "Evgeny (t44u): JSON describes only button styles; the agent rules MD holds what is allowed and forbidden plus anti-patterns; buttons in a group use one size (strict).",
       "appliesTo": ["component-rules", "docs", "mcp"],
       "notes": "Date: 2026-12-03."
+    },
+    {
+      "id": "icons-tabler-2026-12-04",
+      "status": "accepted",
+      "summary": "Tabler Icons (@tabler/icons-react) is the icon set (t46u).",
+      "decision": "Component icon slots (for example Button iconBefore / iconAfter) are filled with Tabler icons. @tabler/icons-react is an optional peer dependency of @goodlam/react: icon slots accept any React node, so the library is not bundled into components and consumers install it only when they use icons. The docs showcase uses Tabler instead of lucide-react. Recorded in components.json (top-level icons).",
+      "rationale": "Evgeny (t46u): \"Иконки tabler возьми\". Optional peer keeps the Button bundle unchanged and avoids forcing an icon library on consumers who do not use icons.",
+      "appliesTo": ["components.json", "@goodlam/react", "docs"],
+      "notes": "Date: 2026-12-04."
+    },
+    {
+      "id": "button-default-size-48-2026-12-04",
+      "status": "accepted",
+      "summary": "Default Button size is 48 (t46u).",
+      "decision": "The React Button default size changes from 40 to 48, matching components.json variants.size.default and generated components.ts defaultButtonSize. pnpm validate checks that React default props match components.json.",
+      "rationale": "Evgeny (t46u): \"По умолчанию 48\".",
+      "appliesTo": [
+        "@goodlam/react",
+        "components.json",
+        "packages/spec/scripts/validate.mjs"
+      ],
+      "notes": "Date: 2026-12-04."
+    },
+    {
+      "id": "strict-proposal-rules-binding-2026-12-04",
+      "status": "accepted",
+      "summary": "STRICT rules are binding errors even when their status is proposal (t46u).",
+      "decision": "A rule with class STRICT is enforced as an error regardless of status (accepted or proposal). RECOMMENDATION rules with status proposal stay advice until confirmed. MCP check_violations keeps returning severity error for STRICT rules.",
+      "rationale": "Evgeny (t46u): \"Ошибкой\".",
+      "appliesTo": [
+        "component-rules",
+        "AGENTS.md",
+        "skills/goodlam-ds",
+        "packages/mcp"
+      ],
+      "notes": "Date: 2026-12-04."
+    },
+    {
+      "id": "distribution-npm-2026-12-04",
+      "status": "accepted",
+      "summary": "Goodlam DS packages are distributed via npm (t46u).",
+      "decision": "@goodlam/spec, @goodlam/tokens, @goodlam/react, and @goodlam/mcp are prepared for npm (publishable metadata, initial version 0.1.0, Changesets). Publishing itself waits for an explicit yes.",
+      "rationale": "Evgeny (t46u): \"Нпм раздаем\".",
+      "appliesTo": ["packages", "release"],
+      "notes": "Date: 2026-12-04."
     }
   ]
 }

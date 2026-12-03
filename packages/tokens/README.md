@@ -2,7 +2,7 @@
 
 Generator of CSS variables and TypeScript types from the JSON source of truth (`@goodlam/spec`). It reads the `tokens.json` manifest and the `tokens/*.tokens.json` collections. The CSS variable prefix is `--gd-`.
 
-This currently proves the pipeline on the assembled tokens. Components are not wired to the variables yet: first the standard and Figma, then component assembly.
+The React `Button` in `@goodlam/react` is styled only by these generated `--gd-button-*` variables.
 
 ```bash
 pnpm --filter @goodlam/tokens generate

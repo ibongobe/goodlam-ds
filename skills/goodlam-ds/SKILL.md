@@ -16,12 +16,14 @@ Prefer these files (paths are from the monorepo root):
 - `packages/spec/examples/rules.json`
 - `packages/spec/examples/anti-slop.json`
 - `packages/spec/examples/reasoning.json`
+- `packages/spec/rules/<id>.rules.md` — **source of truth for placement rules** (when to use, allowed, forbidden, recommendations, anti-patterns), for example `packages/spec/rules/button.rules.md` (live: `/rules/button.rules.md`)
+- `packages/spec/examples/component-rules/<id>.rules.json` — machine mirror of the rules MD
 - [DESIGN.md](../../DESIGN.md)
 - [AGENTS.md](../../AGENTS.md)
 
 CSS and TypeScript in `packages/tokens/generated` are outputs. After a JSON change, run `pnpm --filter @goodlam/tokens generate`. Do not edit generated files by hand.
 
-If the host has the Goodlam MCP server (`@goodlam/mcp`, stdio command `node packages/mcp/dist/cli.js`), use its tools instead of guessing: `get_tokens`, `get_roles`, `get_rules`, `get_anti_slop`, `get_reasoning`, `check_violations`, `stop_on_missing_data`.
+If the host has the Goodlam MCP server (`@goodlam/mcp`, stdio command `node packages/mcp/dist/cli.js`), use its tools instead of guessing: `get_tokens`, `get_roles`, `get_rules`, `get_anti_slop`, `get_reasoning`, `get_component_rules`, `list_components`, `check_violations`, `stop_on_missing_data`. `get_component_rules` returns a component's rules MD, its JSON mirror, and its API contract.
 
 ## Stop on missing data
 
@@ -31,9 +33,9 @@ This includes names that look obvious, such as `brand.color.hover` — that toke
 
 ## Must
 
-- In scenarios and screens use components or role tokens, never base primitives such as `color.green.500` directly. Component tokens may alias base or role; role aliases base.
+- In scenarios and screens use components or role tokens, never base primitives such as `color.green.500` directly. Component tokens may alias base, role, or typography; role aliases base or typography.
 - Use long, specific names and the `--gd-` CSS prefix (or the generated TypeScript map).
-- Treat `accepted` rules as binding. Treat `proposal`, `draft`, `questionable`, `generated`, and `placeholder-mapped` as not final.
+- Treat `accepted` rules as binding. **STRICT rules are binding errors even when their status is `proposal`** (t46u). RECOMMENDATION rules with status `proposal` are advice until confirmed. Treat `draft`, `questionable`, `generated`, and `placeholder-mapped` values as not final.
 - Ask before adding a token, scale step, theme, or component variant.
 
 ## Must not
@@ -43,9 +45,15 @@ This includes names that look obvious, such as `brand.color.hover` — that toke
 - Do not copy rules from the separate Antislop product.
 - Do not push, publish, or deploy without an explicit yes.
 
+## Icons
+
+- The icon set is **Tabler Icons**, package `@tabler/icons-react` (Evgeny, t46u). It is recorded in `components.json` (top-level `icons`).
+- Icon slots (for example Button `iconBefore` / `iconAfter`) accept any React node. Pass Tabler icons, for example `<IconPlus />`.
+- `@tabler/icons-react` is an optional peer dependency of `@goodlam/react`: it is not bundled, and consumers install it only when they use icons.
+
 ## How to pick a token
 
 1. Prefer a **component** token if the component already has one.
 2. Otherwise use a **role** token (for example `text.color.default`, `brand.color.default`).
-3. Do not reach into **base** from a component unless you are authoring a role token.
+3. In scenarios and screens, do not reach into **base**. A component token may alias base, role, or typography.
 4. If the name you want does not exist, stop and ask.
