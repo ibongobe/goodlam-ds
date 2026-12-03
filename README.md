@@ -1,23 +1,66 @@
 # Goodlam DS
 
-A commercial AI-first design system for React only. JSON is the single source of truth. Stack: React, Tailwind v4, React Aria Components. The differentiator is anti-slop rules and AI agents (MCP / skills).
+Goodlam DS is an AI-first design system for React. The stack is React, Tailwind v4, and React Aria Components. JSON is the single source of truth for tokens, components, rules, anti-slop, and reasoning. The differentiator is anti-slop rules plus agents (an MCP server and an Agent Skill): agents take tokens, components, and states only from the system and do not invent what is missing.
 
-Already decided: an OSS core + Pro model (MIT for core, a proprietary license for Pro, a one-time perpetual payment with a year of updates); repository `goodlam-ds`, npm scope `@goodlam`; the v0 starter component set; light/dark themes and display modes base / high contrast; token layers base / role / component; RTL in v0; i18n is only what is built into React Aria; demo/docs use Next.js + Fumadocs; browsers Chrome 111+, Safari 16.4+, Firefox 128+. The Pro price comes later (ballpark $199 one-time). Tooling and size limits have been accepted as the working baseline.
+**Live docs:** [https://goodlam-ds.vercel.app/docs](https://goodlam-ds.vercel.app/docs)
 
-Local monorepo (pnpm workspaces): `@goodlam/spec` (schemas and the JSON source of truth: the manifest, base / role / components collections, scale and typography rules), `@goodlam/tokens` (CSS/TS generator with the `--gd-` prefix and the brand helper), `@goodlam/react` (currently only a placeholder button, not wired to the variables), `@goodlam/docs` (showcase on Next.js + Fumadocs), `@goodlam/mcp` (stdio MCP server in core), and `skills/goodlam-ds` (Agent Skill). Tokens were assembled from the DS-for-agents Figma file and the t16u/t18u/t19u decisions. Canonical docs URL (metadataBase and schema `$id`) is `https://goodlam-ds.vercel.app`. This stage did not include a push or a deploy.
+## Packages
+
+This is a pnpm monorepo under the `@goodlam` npm scope.
+
+- `@goodlam/spec` — JSON Schema (draft 2020-12) and the source-of-truth examples: the token manifest and the base / role / components collections, plus `components.json`, `rules.json`, `anti-slop.json`, and `reasoning.json`.
+- `@goodlam/tokens` — CSS variables and TypeScript types generated from `@goodlam/spec`, using the `--gd-` prefix, plus the `applyBrand` helper.
+- `@goodlam/react` — React components. In Stage 0 this is a placeholder `Button`, not yet wired to the token variables.
+- `@goodlam/mcp` — a stdio MCP server in the open core. It serves tokens, rules, anti-slop, and stop-on-missing-data to agents. The Agent Skill lives at `skills/goodlam-ds`.
+- `apps/docs` (`@goodlam/docs`) — the token showcase, built with Next.js and Fumadocs.
+
+## Token architecture
+
+Tokens follow DTCG 2025.10 and are organized in three layers:
+
+1. **base** — primitives (palette, size, radius, and so on). Theme-independent.
+2. **role** — semantic tokens, including the user-editable brand color.
+3. **component** — bindings for a component. These alias role tokens, never base.
+
+Display has two independent axes: **theme** (`light` | `dark`) and **mode** (`base` | `high-contrast`). High contrast was generated from contrast rules and remains a draft.
+
+## Quick start
 
 ```bash
 pnpm install
+pnpm dev
+```
+
+Then open [http://localhost:3000/docs](http://localhost:3000/docs).
+
+Useful checks from the repository root:
+
+```bash
 pnpm lint
 pnpm typecheck
 pnpm test
 pnpm validate
 pnpm build
 pnpm size
-pnpm dev
 ```
 
-Showcase: `pnpm dev`, then [http://localhost:3000/docs](http://localhost:3000/docs). Pages: Overview, Color, Size, Border width, Radius, Opacity, Shadow, Typography, Display modes, Principles, Agents, Anti-slop, MCP and Skill. Theme and mode switchers apply to the whole showcase; page data is read from the JSON and the generated files.
+## Browser support
+
+Chrome 111+, Safari 16.4+, and Firefox 128+ (the Tailwind v4 floor).
+
+## Status
+
+Stage 0 (Foundation & Setup). Tokens and the docs showcase are in place. Components will be built from Figma when that source is ready; the current Button is a pipeline placeholder. High contrast is a draft.
+
+## Contributing
+
+Please use the GitHub Issue templates: Bug, Component request, and AI-slop report. Blank issues are disabled.
+
+## License
+
+The open core is MIT. Pro is proprietary and is licensed separately. See [LICENSE](LICENSE).
+
+## Documentation
 
 - Design principles (must / must-not): [DESIGN.md](DESIGN.md)
 - Agent behaviour (stop-on-missing-data): [AGENTS.md](AGENTS.md)
