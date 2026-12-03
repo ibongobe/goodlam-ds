@@ -147,3 +147,11 @@ Background index-2 / index-4 differ slightly from the canvas so layers stay dist
 ## Showcase
 
 Fumadocs in `apps/docs`: Overview, Color, Size, Border width, Radius, Opacity, Shadow, Typography, Display modes. Theme, mode, and viewport switchers apply to the whole document. Data is read from the JSON and the generated files. The Display modes page lists the accepted breakpoint scale; Border width has its own page.
+
+## Interaction state layers
+
+Accepted in t31u (2026-12-03). See also [09 — Component rules standard](09-component-rules-standard.md#shared-state-layer-pattern) and rule `state-layer-overlay`.
+
+Hover and pressed do not add colors to the palette. They reuse the existing opacity scale as layer opacity on a state-layer overlay (`state-layer.opacity.hover` = 0.13, `state-layer.opacity.pressed` = 0.18). The overlay color is a palette alias, not a mixed hex.
+
+In the dark theme, the accent button default fill is one palette step lighter than the previous inversion: `color.neutral.0` instead of `color.neutral.25`. Hover and pressed are the same overlays on that lighter fill, so they also read half a tone lighter. Disabled and skeleton are unchanged (`color.neutral.800` fill, `color.neutral.600` disabled label).

@@ -350,6 +350,8 @@ export type TokenName =
   | "control.padding-inline"
   | "control.padding-block"
   | "control.disabled-opacity"
+  | "state-layer.opacity.hover"
+  | "state-layer.opacity.pressed"
   | "button.font.weight"
   | "button.font.family"
   | "button.disabled-opacity"
@@ -402,8 +404,6 @@ export type TokenName =
   | "button.size.48.line-height"
   | "button.border.radius"
   | "button.accent.background.color.default"
-  | "button.accent.background.color.hover"
-  | "button.accent.background.color.pressed"
   | "button.accent.background.color.disabled"
   | "button.accent.background.color.skeleton"
   | "button.accent.foreground.color.default"
@@ -412,7 +412,10 @@ export type TokenName =
   | "button.accent.focus.ring.inner.color"
   | "button.accent.focus.ring.inner.width"
   | "button.accent.focus.ring.outer.color"
-  | "button.accent.focus.ring.outer.width";
+  | "button.accent.focus.ring.outer.width"
+  | "button.accent.state-layer.color"
+  | "button.accent.state-layer.opacity.hover"
+  | "button.accent.state-layer.opacity.pressed";
 
 export type CssVarName =
   | "--gd-color-neutral-0"
@@ -757,6 +760,8 @@ export type CssVarName =
   | "--gd-control-padding-inline"
   | "--gd-control-padding-block"
   | "--gd-control-disabled-opacity"
+  | "--gd-state-layer-opacity-hover"
+  | "--gd-state-layer-opacity-pressed"
   | "--gd-button-font-weight"
   | "--gd-button-font-family"
   | "--gd-button-disabled-opacity"
@@ -809,8 +814,6 @@ export type CssVarName =
   | "--gd-button-size-48-line-height"
   | "--gd-button-border-radius"
   | "--gd-button-accent-background-color-default"
-  | "--gd-button-accent-background-color-hover"
-  | "--gd-button-accent-background-color-pressed"
   | "--gd-button-accent-background-color-disabled"
   | "--gd-button-accent-background-color-skeleton"
   | "--gd-button-accent-foreground-color-default"
@@ -819,7 +822,10 @@ export type CssVarName =
   | "--gd-button-accent-focus-ring-inner-color"
   | "--gd-button-accent-focus-ring-inner-width"
   | "--gd-button-accent-focus-ring-outer-color"
-  | "--gd-button-accent-focus-ring-outer-width";
+  | "--gd-button-accent-focus-ring-outer-width"
+  | "--gd-button-accent-state-layer-color"
+  | "--gd-button-accent-state-layer-opacity-hover"
+  | "--gd-button-accent-state-layer-opacity-pressed";
 
 export const cssVars = {
   "color.neutral.0": "--gd-color-neutral-0",
@@ -1164,6 +1170,8 @@ export const cssVars = {
   "control.padding-inline": "--gd-control-padding-inline",
   "control.padding-block": "--gd-control-padding-block",
   "control.disabled-opacity": "--gd-control-disabled-opacity",
+  "state-layer.opacity.hover": "--gd-state-layer-opacity-hover",
+  "state-layer.opacity.pressed": "--gd-state-layer-opacity-pressed",
   "button.font.weight": "--gd-button-font-weight",
   "button.font.family": "--gd-button-font-family",
   "button.disabled-opacity": "--gd-button-disabled-opacity",
@@ -1216,8 +1224,6 @@ export const cssVars = {
   "button.size.48.line-height": "--gd-button-size-48-line-height",
   "button.border.radius": "--gd-button-border-radius",
   "button.accent.background.color.default": "--gd-button-accent-background-color-default",
-  "button.accent.background.color.hover": "--gd-button-accent-background-color-hover",
-  "button.accent.background.color.pressed": "--gd-button-accent-background-color-pressed",
   "button.accent.background.color.disabled": "--gd-button-accent-background-color-disabled",
   "button.accent.background.color.skeleton": "--gd-button-accent-background-color-skeleton",
   "button.accent.foreground.color.default": "--gd-button-accent-foreground-color-default",
@@ -1227,6 +1233,9 @@ export const cssVars = {
   "button.accent.focus.ring.inner.width": "--gd-button-accent-focus-ring-inner-width",
   "button.accent.focus.ring.outer.color": "--gd-button-accent-focus-ring-outer-color",
   "button.accent.focus.ring.outer.width": "--gd-button-accent-focus-ring-outer-width",
+  "button.accent.state-layer.color": "--gd-button-accent-state-layer-color",
+  "button.accent.state-layer.opacity.hover": "--gd-button-accent-state-layer-opacity-hover",
+  "button.accent.state-layer.opacity.pressed": "--gd-button-accent-state-layer-opacity-pressed",
 } as const satisfies Record<TokenName, CssVarName>;
 
 export const tokens = {
@@ -1572,6 +1581,8 @@ export const tokens = {
   "control.padding-inline": "var(--gd-size-12)",
   "control.padding-block": "var(--gd-size-6)",
   "control.disabled-opacity": "0.5",
+  "state-layer.opacity.hover": "0.13",
+  "state-layer.opacity.pressed": "0.18",
   "button.font.weight": "var(--gd-font-weight-medium)",
   "button.font.family": "var(--gd-font-family-sans)",
   "button.disabled-opacity": "var(--gd-control-disabled-opacity)",
@@ -1624,8 +1635,6 @@ export const tokens = {
   "button.size.48.line-height": "var(--gd-typography-line-height-body-primary)",
   "button.border.radius": "var(--gd-radius-full)",
   "button.accent.background.color.default": "var(--gd-color-neutral-975)",
-  "button.accent.background.color.hover": "var(--gd-color-neutral-850)",
-  "button.accent.background.color.pressed": "var(--gd-color-neutral-850)",
   "button.accent.background.color.disabled": "var(--gd-color-neutral-100)",
   "button.accent.background.color.skeleton": "var(--gd-color-neutral-100)",
   "button.accent.foreground.color.default": "var(--gd-color-neutral-25)",
@@ -1635,6 +1644,9 @@ export const tokens = {
   "button.accent.focus.ring.inner.width": "var(--gd-border-width-2)",
   "button.accent.focus.ring.outer.color": "var(--gd-brand-color-default)",
   "button.accent.focus.ring.outer.width": "var(--gd-border-width-2)",
+  "button.accent.state-layer.color": "var(--gd-color-neutral-0)",
+  "button.accent.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
+  "button.accent.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
 } as const satisfies Record<TokenName, string>;
 
 export type TokenMap = typeof tokens;

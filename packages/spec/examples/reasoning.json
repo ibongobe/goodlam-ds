@@ -82,6 +82,22 @@
         "rules.scale"
       ],
       "notes": "Date: 2026-12-03."
+    },
+    {
+      "id": "state-layer-and-dark-accent-2026-12-03",
+      "status": "accepted",
+      "summary": "Accent hover and pressed use a shared state-layer overlay; dark accent default, hover and pressed are one palette step lighter (t31u, 2026-12-03).",
+      "decision": "Hover and pressed are not solid off-palette fills. A state-layer sits on the default fill. Overlay color comes from the palette (accent: color.neutral.0 in light, color.neutral.1000 in dark). Overlay opacity uses existing opacity-scale steps: hover 13, pressed 18 (stronger). Shared role tokens state-layer.opacity.hover and state-layer.opacity.pressed are reused by later variants such as secondary. In dark, button.accent.background.color.default moves one palette step lighter (neutral.25 → neutral.0) so default, hover and pressed all read lighter; disabled and skeleton stay on their previous dark values. Loading and skeleton still hide content with a raw layer opacity of 0, not a token. The Figma spinner stays static; a gradient spinner is implemented in code.",
+      "rationale": "Evgeny (t31u): use only variables or a mask layer with opacity, the same mechanism future secondary buttons will use; in the dark theme make default, hover and pressed half a tone lighter except disabled and skeleton; no opacity token for hiding loading/skeleton content; Figma spinner can stay static, code will do the gradient spinner.",
+      "appliesTo": [
+        "tokens.layers.role",
+        "tokens.layers.component",
+        "figma",
+        "docs/09-component-rules-standard.md",
+        "docs/07-token-scales-and-modes.md",
+        "rules.scale"
+      ],
+      "notes": "Date: 2026-12-03."
     }
   ]
 }

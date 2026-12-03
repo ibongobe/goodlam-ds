@@ -456,6 +456,20 @@
       "summary": "The pairs text.color.default on background.color.default and subtle, text.color.on-brand on brand.color.default, and the matching accent-button pairs must meet WCAG 2 of at least 4.5:1 in every theme × mode combination. High contrast targets 7:1 for primary text (draft).",
       "appliesTo": ["tokens", "packages/tokens"],
       "notes": "On-brand text color is computed by applyBrand: black or white, whichever is more contrasty. In dark + base the brand is softened if its contrast against the canvas is above 10:1; in high contrast there is no softening."
+    },
+    {
+      "id": "state-layer-overlay",
+      "status": "accepted",
+      "severity": "error",
+      "kind": "scale",
+      "summary": "Hover and pressed are a state-layer overlay on the default fill, not a new solid color. The overlay color aliases the palette; its opacity aliases a step on the existing opacity scale (1, 3, 5, 8, 13, 18, 25, 40, 50, 66, 77, 85, 95). Pressed is a stronger step than hover. The same pattern is used for future variants such as secondary.",
+      "appliesTo": [
+        "tokens",
+        "packages/tokens",
+        "figma",
+        "packages/spec/examples/components.json"
+      ],
+      "notes": "Accepted in t31u (2026-12-03). Role tokens state-layer.opacity.hover (0.13) and state-layer.opacity.pressed (0.18) are the shared steps; component tokens alias them. Accent overlay color is color.neutral.0 in light (white on the black fill) and color.neutral.1000 in dark (black on the light fill). Do not introduce off-palette hex values for hover or pressed. Hover 13 matches the original accent frame (~#232323 over #050505). Pressed uses the next stronger step, 18."
     }
   ]
 }

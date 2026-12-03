@@ -1,6 +1,6 @@
 # 09 — Component rules standard
 
-Updated 3 December 2026 (Europe/Moscow) after t23u, t24u, and t25u.
+Updated 3 December 2026 (Europe/Moscow) after t23u, t24u, t25u, and t31u.
 
 **Status**
 
@@ -93,3 +93,16 @@ Do not invent visuals, states, or variants before those steps. Intake details st
 
 - Accept the `layout-rules.json` draft structure as written, or amend the sections?
 - Whether Popover, Select, Menu, and Dialog stay in Stage 1 (kept for now) or move to Pro is listed on those cards and in the Stage 1 plan, not decided here.
+
+## Shared state-layer pattern
+
+Accepted in t31u (2026-12-03). Rule: `state-layer-overlay` in `rules.json`.
+
+Hover and pressed are not new solid fills and must not use off-palette hex values. The default fill stays in place. A state-layer (an overlay or mask) sits on top of it:
+
+- **Color** aliases a palette step, chosen so the overlay is visible on that variant’s default fill. On the accent button this is `color.neutral.0` (white) in light and `color.neutral.1000` (black) in dark.
+- **Opacity** aliases a step on the existing base opacity scale (`1, 3, 5, 8, 13, 18, 25, 40, 50, 66, 77, 85, 95`). Hover and pressed use different steps; pressed is stronger. The shared role tokens are `state-layer.opacity.hover` (0.13) and `state-layer.opacity.pressed` (0.18). Component tokens alias them, for example `button.accent.state-layer.opacity.hover`.
+
+The same overlay mechanism will be used for later variants such as secondary: a different overlay color, the same opacity steps. Do not invent a per-state solid color when an overlay on the default fill is enough.
+
+In Figma the state-layer is a full-size rectangle inside the component, corner radius bound to the button radius, fill and opacity bound to the tokens, stacked under the label and icons. In code, implement the same stack (for example a pseudo-element); do not bake a flattened hover hex into a single background token.

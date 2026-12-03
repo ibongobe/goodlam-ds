@@ -290,8 +290,6 @@
   --color-gd-button-ghost-background-color-default: var(--gd-button-ghost-background-color-default);
   --color-gd-button-ghost-foreground-color-default: var(--gd-button-ghost-foreground-color-default);
   --color-gd-button-accent-background-color-default: var(--gd-button-accent-background-color-default);
-  --color-gd-button-accent-background-color-hover: var(--gd-button-accent-background-color-hover);
-  --color-gd-button-accent-background-color-pressed: var(--gd-button-accent-background-color-pressed);
   --color-gd-button-accent-background-color-disabled: var(--gd-button-accent-background-color-disabled);
   --color-gd-button-accent-background-color-skeleton: var(--gd-button-accent-background-color-skeleton);
   --color-gd-button-accent-foreground-color-default: var(--gd-button-accent-foreground-color-default);
@@ -299,4 +297,5 @@
   --color-gd-button-accent-spinner-color-default: var(--gd-button-accent-spinner-color-default);
   --color-gd-button-accent-focus-ring-inner-color: var(--gd-button-accent-focus-ring-inner-color);
   --color-gd-button-accent-focus-ring-outer-color: var(--gd-button-accent-focus-ring-outer-color);
+  --color-gd-button-accent-state-layer-color: var(--gd-button-accent-state-layer-color);
 }

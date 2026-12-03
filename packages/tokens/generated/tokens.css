@@ -412,6 +412,8 @@
   --gd-control-padding-inline: var(--gd-size-12);
   --gd-control-padding-block: var(--gd-size-6);
   --gd-control-disabled-opacity: 0.5;
+  --gd-state-layer-opacity-hover: 0.13;
+  --gd-state-layer-opacity-pressed: 0.18;
   --gd-button-font-weight: var(--gd-font-weight-medium);
   --gd-button-font-family: var(--gd-font-family-sans);
   --gd-button-disabled-opacity: var(--gd-control-disabled-opacity);
@@ -464,8 +466,6 @@
   --gd-button-size-48-line-height: var(--gd-typography-line-height-body-primary);
   --gd-button-border-radius: var(--gd-radius-full);
   --gd-button-accent-background-color-default: var(--gd-color-neutral-975);
-  --gd-button-accent-background-color-hover: var(--gd-color-neutral-850);
-  --gd-button-accent-background-color-pressed: var(--gd-color-neutral-850);
   --gd-button-accent-background-color-disabled: var(--gd-color-neutral-100);
   --gd-button-accent-background-color-skeleton: var(--gd-color-neutral-100);
   --gd-button-accent-foreground-color-default: var(--gd-color-neutral-25);
@@ -475,6 +475,9 @@
   --gd-button-accent-focus-ring-inner-width: var(--gd-border-width-2);
   --gd-button-accent-focus-ring-outer-color: var(--gd-brand-color-default);
   --gd-button-accent-focus-ring-outer-width: var(--gd-border-width-2);
+  --gd-button-accent-state-layer-color: var(--gd-color-neutral-0);
+  --gd-button-accent-state-layer-opacity-hover: var(--gd-state-layer-opacity-hover);
+  --gd-button-accent-state-layer-opacity-pressed: var(--gd-state-layer-opacity-pressed);
 }
 
 /* Smooth corners: squircle only when the engine supports it. Fallback is border-radius. */
@@ -678,6 +681,8 @@
   --gd-control-padding-inline: var(--gd-size-12);
   --gd-control-padding-block: var(--gd-size-6);
   --gd-control-disabled-opacity: 0.5;
+  --gd-state-layer-opacity-hover: 0.13;
+  --gd-state-layer-opacity-pressed: 0.18;
   --gd-button-font-weight: var(--gd-font-weight-medium);
   --gd-button-font-family: var(--gd-font-family-sans);
   --gd-button-disabled-opacity: var(--gd-control-disabled-opacity);
@@ -730,8 +735,6 @@
   --gd-button-size-48-line-height: var(--gd-typography-line-height-body-primary);
   --gd-button-border-radius: var(--gd-radius-full);
   --gd-button-accent-background-color-default: var(--gd-color-neutral-975);
-  --gd-button-accent-background-color-hover: var(--gd-color-neutral-850);
-  --gd-button-accent-background-color-pressed: var(--gd-color-neutral-850);
   --gd-button-accent-background-color-disabled: var(--gd-color-neutral-100);
   --gd-button-accent-background-color-skeleton: var(--gd-color-neutral-100);
   --gd-button-accent-foreground-color-default: var(--gd-color-neutral-25);
@@ -741,6 +744,9 @@
   --gd-button-accent-focus-ring-inner-width: var(--gd-border-width-2);
   --gd-button-accent-focus-ring-outer-color: var(--gd-brand-color-default);
   --gd-button-accent-focus-ring-outer-width: var(--gd-border-width-2);
+  --gd-button-accent-state-layer-color: var(--gd-color-neutral-0);
+  --gd-button-accent-state-layer-opacity-hover: var(--gd-state-layer-opacity-hover);
+  --gd-button-accent-state-layer-opacity-pressed: var(--gd-state-layer-opacity-pressed);
 }
 
 :root:not([data-theme='dark'])[data-mode='high-contrast'],
@@ -808,13 +814,12 @@ html.dark:not([data-theme='light']):not([data-mode='high-contrast']):not([data-c
   --gd-text-color-secondary: var(--gd-color-neutral-300);
   --gd-text-color-muted: var(--gd-color-neutral-500);
   --gd-text-color-inverse: var(--gd-color-neutral-975);
-  --gd-button-accent-background-color-default: var(--gd-color-neutral-25);
-  --gd-button-accent-background-color-hover: var(--gd-color-neutral-150);
-  --gd-button-accent-background-color-pressed: var(--gd-color-neutral-150);
+  --gd-button-accent-background-color-default: var(--gd-color-neutral-0);
   --gd-button-accent-background-color-disabled: var(--gd-color-neutral-800);
   --gd-button-accent-background-color-skeleton: var(--gd-color-neutral-800);
   --gd-button-accent-foreground-color-default: var(--gd-color-neutral-975);
   --gd-button-accent-foreground-color-disabled: var(--gd-color-neutral-600);
+  --gd-button-accent-state-layer-color: var(--gd-color-neutral-1000);
 }
 
 [data-theme='dark'][data-mode='high-contrast'],
@@ -841,13 +846,12 @@ html.dark:not([data-theme='light'])[data-contrast='high'] {
   --gd-text-color-secondary: var(--gd-color-neutral-400);
   --gd-text-color-muted: var(--gd-color-neutral-400);
   --gd-text-color-inverse: var(--gd-color-neutral-600);
-  --gd-button-accent-background-color-default: var(--gd-color-neutral-25);
-  --gd-button-accent-background-color-hover: var(--gd-color-neutral-150);
-  --gd-button-accent-background-color-pressed: var(--gd-color-neutral-150);
+  --gd-button-accent-background-color-default: var(--gd-color-neutral-0);
   --gd-button-accent-background-color-disabled: var(--gd-color-neutral-800);
   --gd-button-accent-background-color-skeleton: var(--gd-color-neutral-800);
   --gd-button-accent-foreground-color-default: var(--gd-color-neutral-975);
   --gd-button-accent-foreground-color-disabled: var(--gd-color-neutral-600);
+  --gd-button-accent-state-layer-color: var(--gd-color-neutral-1000);
 }
 
 @media (prefers-contrast: more) {
@@ -873,13 +877,12 @@ html.dark:not([data-theme='light'])[data-contrast='high'] {
     --gd-text-color-secondary: var(--gd-color-neutral-400);
     --gd-text-color-muted: var(--gd-color-neutral-400);
     --gd-text-color-inverse: var(--gd-color-neutral-600);
-    --gd-button-accent-background-color-default: var(--gd-color-neutral-25);
-    --gd-button-accent-background-color-hover: var(--gd-color-neutral-150);
-    --gd-button-accent-background-color-pressed: var(--gd-color-neutral-150);
+    --gd-button-accent-background-color-default: var(--gd-color-neutral-0);
     --gd-button-accent-background-color-disabled: var(--gd-color-neutral-800);
     --gd-button-accent-background-color-skeleton: var(--gd-color-neutral-800);
     --gd-button-accent-foreground-color-default: var(--gd-color-neutral-975);
     --gd-button-accent-foreground-color-disabled: var(--gd-color-neutral-600);
+    --gd-button-accent-state-layer-color: var(--gd-color-neutral-1000);
   }
 }
 

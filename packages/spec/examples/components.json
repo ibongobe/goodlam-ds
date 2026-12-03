@@ -11,7 +11,7 @@
       "id": "button",
       "name": "Button",
       "status": "placeholder",
-      "notes": "The only component in @goodlam/react as of 0.3. Styles in code are still a hardcoded placeholder; the bindings describe the target scheme. Button sizes will be defined in Figma; they are not in variants.size yet.",
+      "notes": "The only component in @goodlam/react as of 0.3. Styles in code are still a hardcoded placeholder; the bindings describe the target scheme. Button sizes will be defined in Figma; they are not in variants.size yet. Accent hover and pressed use a shared state-layer overlay (see rules.state-layer-overlay). The loading spinner is static in Figma; code implements a gradient spinner.",
       "package": "@goodlam/react",
       "exportName": "Button",
       "import": "@goodlam/react/button",
@@ -177,16 +177,6 @@
           "state": "default",
           "property": "border-color",
           "token": "{button.ghost.border.color.default}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "accent"
-          },
-          "state": "hovered",
-          "property": "background",
-          "token": "{button.accent.background.color.hover}",
           "status": "placeholder"
         },
         {
@@ -794,16 +784,6 @@
           "variant": {
             "variant": "accent"
           },
-          "state": "pressed",
-          "property": "background",
-          "token": "{button.accent.background.color.pressed}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "accent"
-          },
           "state": "disabled",
           "property": "background",
           "token": "{button.accent.background.color.disabled}",
@@ -849,7 +829,8 @@
           "state": "pending",
           "property": "color",
           "token": "{button.accent.spinner.color.default}",
-          "status": "placeholder"
+          "status": "placeholder",
+          "notes": "Color of the loading spinner. In Figma the spinner is a static icon-loader instance. In code the spinner is a gradient animation, not the static Figma glyph."
         },
         {
           "part": "root",
@@ -872,6 +853,68 @@
           "token": "{button.accent.focus.ring.outer.color}",
           "status": "placeholder",
           "notes": "Outer ring, width {button.accent.focus.ring.outer.width}, outside the inner ring."
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "accent"
+          },
+          "state": "hovered",
+          "property": "background",
+          "token": "{button.accent.background.color.default}",
+          "status": "placeholder",
+          "notes": "Hover keeps the default fill; the state-layer sits on top."
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "accent"
+          },
+          "state": "hovered",
+          "property": "background",
+          "token": "{button.accent.state-layer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "accent"
+          },
+          "state": "hovered",
+          "property": "opacity",
+          "token": "{button.accent.state-layer.opacity.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "accent"
+          },
+          "state": "pressed",
+          "property": "background",
+          "token": "{button.accent.background.color.default}",
+          "status": "placeholder",
+          "notes": "Pressed keeps the default fill; the state-layer sits on top."
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "accent"
+          },
+          "state": "pressed",
+          "property": "background",
+          "token": "{button.accent.state-layer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "accent"
+          },
+          "state": "pressed",
+          "property": "opacity",
+          "token": "{button.accent.state-layer.opacity.pressed}",
+          "status": "placeholder"
         }
       ],
       "a11y": {

@@ -1317,5 +1317,31 @@
         }
       }
     }
+  },
+  "state-layer": {
+    "opacity": {
+      "hover": {
+        "$type": "number",
+        "$value": 0.13,
+        "$description": "Shared hover state-layer opacity. Matches the 13 step of the base opacity scale (opacity.13). Used as the layer opacity of a state overlay, not as a fill color.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "role",
+            "source": "decision-t31u"
+          }
+        }
+      },
+      "pressed": {
+        "$type": "number",
+        "$value": 0.18,
+        "$description": "Shared pressed state-layer opacity. Matches the 18 step of the base opacity scale (opacity.18). Stronger than hover. Used as the layer opacity of a state overlay, not as a fill color.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "role",
+            "source": "decision-t31u"
+          }
+        }
+      }
+    }
   }
 }

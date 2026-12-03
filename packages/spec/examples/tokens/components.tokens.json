@@ -697,28 +697,6 @@
               }
             }
           },
-          "hover": {
-            "$type": "color",
-            "$value": "{color.neutral.850}",
-            "$description": "Accent hover fill. Provisional: the original frame used an unbound #232323 that is not in the palette; neutral.850 is the closest step. Question open.",
-            "$extensions": {
-              "com.goodlam": {
-                "layer": "component",
-                "source": "provisional-t30u"
-              }
-            }
-          },
-          "pressed": {
-            "$type": "color",
-            "$value": "{color.neutral.850}",
-            "$description": "Accent pressed fill. In the original frame pressed looked identical to hover (#232323). Provisional: neutral.850. Question open.",
-            "$extensions": {
-              "com.goodlam": {
-                "layer": "component",
-                "source": "provisional-t30u"
-              }
-            }
-          },
           "disabled": {
             "$type": "color",
             "$value": "{color.neutral.100}",
@@ -831,6 +809,43 @@
                   "layer": "component",
                   "source": "state-t30u"
                 }
+              }
+            }
+          }
+        }
+      },
+      "state-layer": {
+        "color": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "State-layer fill on the accent button. In light this is white, so hover and pressed lighten the black default fill. Dark theme inverts it to black so the same opacities darken the light default fill. Opacity is a separate token.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "decision-t31u"
+            }
+          }
+        },
+        "opacity": {
+          "hover": {
+            "$type": "number",
+            "$value": "{state-layer.opacity.hover}",
+            "$description": "Accent hover overlay opacity. Aliases the shared state-layer hover step (0.13).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "decision-t31u"
+              }
+            }
+          },
+          "pressed": {
+            "$type": "number",
+            "$value": "{state-layer.opacity.pressed}",
+            "$description": "Accent pressed overlay opacity. Aliases the shared state-layer pressed step (0.18).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "decision-t31u"
               }
             }
           }
