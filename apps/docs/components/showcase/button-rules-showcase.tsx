@@ -9,16 +9,17 @@ import {
   SIZES,
   tokenVar,
 } from "./button-shared";
+import { RulesDownload } from "./rules-download";
 import { Badge, ShowcaseSection } from "./ui";
 
-type Example = {
+export type Example = {
   label: string;
   buttons: DemoButton[];
   direction?: "row" | "column";
   gapToken?: string;
   notes?: string;
 };
-type GroupRule = {
+export type GroupRule = {
   id: string;
   class: "strict" | "recommendation";
   status: string;
@@ -31,7 +32,8 @@ type GroupRule = {
   dont?: Example;
 };
 
-const rules = (rulesDoc as unknown as { groupRules: GroupRule[] }).groupRules;
+export const rules = (rulesDoc as unknown as { groupRules: GroupRule[] })
+  .groupRules;
 const gapTokens = (
   components as unknown as {
     button: { group: { gap: Record<string, { $value: string }> } };
@@ -42,7 +44,7 @@ const px = (ref: string) => Number(ref.replace(/[{}]/g, "").split(".").pop());
 const muted = { color: "var(--gd-text-color-secondary)" };
 const line = { borderColor: "var(--gd-background-color-index-4)" };
 
-function Group({ example }: { example: Example }) {
+export function Group({ example }: { example: Example }) {
   const size = example.buttons[0]?.size ?? "40";
   const gap = example.gapToken
     ? tokenVar(example.gapToken)
@@ -65,7 +67,13 @@ function Group({ example }: { example: Example }) {
   );
 }
 
-function Panel({ kind, example }: { kind: "do" | "dont"; example: Example }) {
+export function Panel({
+  kind,
+  example,
+}: {
+  kind: "do" | "dont";
+  example: Example;
+}) {
   const ok = kind === "do";
   return (
     <div
@@ -103,7 +111,11 @@ function Panel({ kind, example }: { kind: "do" | "dont"; example: Example }) {
 function RuleCard({ rule }: { rule: GroupRule }) {
   const strict = rule.class === "strict";
   return (
-    <article className="rounded-[var(--gd-radius-16)] border p-5" style={line}>
+    <article
+      id={rule.id}
+      className="scroll-mt-28 rounded-[var(--gd-radius-16)] border p-5"
+      style={line}
+    >
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <span
           className="rounded-[var(--gd-radius-6)] px-1.5 py-0.5 text-[11px] font-bold tracking-wide"
@@ -198,6 +210,8 @@ export function ButtonRulesShowcase() {
           confirmation.
         </p>
       </ShowcaseSection>
+
+      <RulesDownload rulesPage={false} />
 
       <ShowcaseSection title="Spacing per size">
         <p className="mb-4 text-sm" style={muted}>

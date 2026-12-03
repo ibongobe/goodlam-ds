@@ -31,7 +31,7 @@ Do not duplicate structural facts.
 
 ## Per-component rules file (accepted)
 
-Schema (registered in t34u): [`packages/spec/schemas/component-rules.schema.json`](../packages/spec/schemas/component-rules.schema.json). Optional `groupRules` entries carry `class` (`strict` checked by MCP, or `recommendation`), `status`, `mcpCheck`, and live `do` / `dont` examples rendered in the showcase. Generated MD: `node packages/spec/scripts/build-component-rules-md.mjs` → `docs/components/<id>-rules.md` (checked in `pnpm validate`).
+Schema (registered in t34u): [`packages/spec/schemas/component-rules.schema.json`](../packages/spec/schemas/component-rules.schema.json). Optional `groupRules` entries carry `class` (`strict` checked by MCP, or `recommendation`), `status`, `mcpCheck`, and live `do` / `dont` examples rendered in the showcase. Generated MD: `node packages/spec/scripts/build-component-rules-md.mjs` → `docs/components/<id>-rules.md` (checked in `pnpm validate`). Optional `variantUsage` / `sizeUsage` say when to use each axis value (validated against `components.json`). The same renderer (`@goodlam/spec/component-rules-md`) serves the agent download at `/rules/<id>.rules.md` (and the JSON at `/rules/<id>.rules.json`) on the docs site, so the file never drifts.
 
 Each file is one component. Required sections:
 

@@ -393,6 +393,54 @@
           }
         }
       }
+    },
+    "variantUsage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["variant", "use", "status"],
+        "properties": {
+          "variant": {
+            "type": "string"
+          },
+          "use": {
+            "type": "string",
+            "minLength": 1
+          },
+          "avoid": {
+            "type": "string"
+          },
+          "status": {
+            "enum": ["proposal", "accepted", "deprecated"]
+          }
+        }
+      },
+      "description": "Optional. When to use each value of the variant axis (values must exist in components.json)."
+    },
+    "sizeUsage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["size", "use", "status"],
+        "properties": {
+          "size": {
+            "type": "string"
+          },
+          "use": {
+            "type": "string",
+            "minLength": 1
+          },
+          "avoid": {
+            "type": "string"
+          },
+          "status": {
+            "enum": ["proposal", "accepted", "deprecated"]
+          }
+        }
+      },
+      "description": "Optional. When to use each value of the size axis (values must exist in components.json)."
     }
   }
 }

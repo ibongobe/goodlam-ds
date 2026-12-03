@@ -3,6 +3,8 @@
 import { Button } from "@goodlam/react";
 import { ArrowRight, Plus } from "lucide-react";
 import { DemoButtonView, SIZES, STATES, VARIANTS } from "./button-shared";
+import { ButtonAntiPatterns, ButtonUsageRules } from "./button-usage";
+import { RulesDownload } from "./rules-download";
 import { Badge, ShowcaseSection } from "./ui";
 
 const muted = { color: "var(--gd-text-color-secondary)" };
@@ -101,7 +103,11 @@ export function ButtonShowcase() {
         </div>
       </ShowcaseSection>
 
-      <ShowcaseSection title="Usage">
+      <RulesDownload />
+      <ButtonUsageRules />
+      <ButtonAntiPatterns />
+
+      <ShowcaseSection title="Code">
         <pre
           className="overflow-x-auto rounded-[var(--gd-radius-10)] p-4 text-xs leading-5"
           style={{ background: "var(--gd-background-color-index-4)" }}

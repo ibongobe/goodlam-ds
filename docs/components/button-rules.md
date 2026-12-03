@@ -16,6 +16,51 @@ Triggers an action. Types set emphasis: primary (brand) and accent are the main 
 - Navigating to another page or URL: use a link (no link component in the approved set yet, stop and ask).
 - Toggling a setting on or off (no switch or toggle component yet, stop and ask).
 
+## Usage by variant
+
+| Variant | Use for | Avoid | Status |
+| --- | --- | --- | --- |
+| `accent` | The main action of a screen, form, or dialog in the neutral black/white style. | More than one per group; next to primary. | proposal |
+| `primary` | The main action where the brand color should lead (onboarding, checkout, the hero call to action). | More than one per group; next to accent; decorative use without an action. | proposal |
+| `secondary` | Supporting actions next to an emphasis button (Cancel, Back, Save draft); the default supporting style. | Mixing with outline or ghost in the same group. | proposal |
+| `outline` | Supporting actions on busy or tinted surfaces where a filled grey would add weight. | Mixing with secondary or ghost in the same group. | proposal |
+| `ghost` | Low-emphasis and repeated actions: toolbars, table rows, icon-only buttons, dismiss. | The only action of a form; mixing with secondary or outline in a group. | proposal |
+| `danger` | Irreversible or destructive actions (delete, remove access), with a confirmation or undo. | Reversible actions; next to primary or accent; two danger buttons in one group. | proposal |
+
+## Usage by size
+
+| Size | Use for | Avoid | Status |
+| --- | --- | --- | --- |
+| 48 px | Touch-first and mobile layouts, full-width stacked actions, hero calls to action. |  | proposal |
+| 44 px | Large forms and dialogs on touch devices. |  | proposal |
+| 40 px | Default size for desktop forms, dialogs, and page actions. |  | proposal |
+| 36 px | Compact forms, cards, and side panels. |  | proposal |
+| 32 px | Dense UI: toolbars, filters, table headers. |  | proposal |
+| 28 px | Very dense UI: table rows, inline actions, chips next to text. | Primary touch targets (too small for touch). | proposal |
+
+## Do
+
+- Use one emphasis button per group and put it at the trailing end.
+- Use button.group.gap.{size} between buttons of that size.
+- Give icon-only buttons an aria-label.
+
+## Don't (anti-patterns)
+
+- Do not mix primary and accent in one group.
+- Do not mix secondary, outline, and ghost in one group.
+- Do not invent colors or sizes; use the six types and six sizes.
+
+## Content rules
+
+- `button-content-verb-label` (warning): Label is a verb phrase that names the result (see button-label-verb-first).
+- `button-content-no-lorem` (error): No placeholder or lorem labels in shipped UI or in state examples.
+
+## Anti-slop
+
+- `use-tokens-not-raw-values`: Group gaps and every button style come from button.* tokens; no raw px or hex.
+- `no-generic-lorem-in-states`: State examples use real verb labels.
+- `stop-on-missing-data`: If a needed type, size, or icon is not in the system, stop and ask.
+
 ## Group spacing
 
 | Button size | Gap | Token |

@@ -24,6 +24,10 @@
     "./examples/rules.json": "./examples/rules.json",
     "./examples/anti-slop.json": "./examples/anti-slop.json",
     "./examples/reasoning.json": "./examples/reasoning.json",
-    "./examples/component-rules/*": "./examples/component-rules/*"
+    "./examples/component-rules/*": "./examples/component-rules/*",
+    "./component-rules-md": {
+      "types": "./scripts/component-rules-md.d.mts",
+      "default": "./scripts/component-rules-md.mjs"
+    }
   }
 }

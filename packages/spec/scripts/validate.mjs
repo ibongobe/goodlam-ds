@@ -401,6 +401,16 @@ export async function validateComponentRules(ajv = createAjv()) {
     for (const pr of data.prohibitions ?? []) strict.delete(pr.id);
     for (const id of strict)
       errors.push(`strict group rule ${id} is missing from prohibitions`);
+    const comp = components.components.find((c) => c.id === data.componentId);
+    for (const [key, axis] of [
+      ["variantUsage", "variant"],
+      ["sizeUsage", "size"],
+    ]) {
+      const allowed = comp?.variants?.[axis]?.values ?? [];
+      for (const u of data[key] ?? [])
+        if (!allowed.includes(u[axis]))
+          errors.push(`${key}: ${axis} ${u[axis]} is not in components.json`);
+    }
     results.push({
       file: `component-rules/${name}`,
       ok: errors.length === 0,

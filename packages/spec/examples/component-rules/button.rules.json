@@ -764,7 +764,78 @@
     }
   ],
   "docs": {
-    "fumadocsPath": "/docs/components/button",
-    "notes": "Generated MD: docs/components/button-rules.md. Live Do / Don't examples on the Button rules page."
-  }
+    "fumadocsPath": "/docs/button",
+    "notes": "Generated MD: docs/components/button-rules.md; served for agents at /rules/button.rules.md (and the JSON at /rules/button.rules.json). Live Do / Don't examples on /docs/button and /docs/button-rules."
+  },
+  "variantUsage": [
+    {
+      "variant": "accent",
+      "use": "The main action of a screen, form, or dialog in the neutral black/white style.",
+      "avoid": "More than one per group; next to primary.",
+      "status": "proposal"
+    },
+    {
+      "variant": "primary",
+      "use": "The main action where the brand color should lead (onboarding, checkout, the hero call to action).",
+      "avoid": "More than one per group; next to accent; decorative use without an action.",
+      "status": "proposal"
+    },
+    {
+      "variant": "secondary",
+      "use": "Supporting actions next to an emphasis button (Cancel, Back, Save draft); the default supporting style.",
+      "avoid": "Mixing with outline or ghost in the same group.",
+      "status": "proposal"
+    },
+    {
+      "variant": "outline",
+      "use": "Supporting actions on busy or tinted surfaces where a filled grey would add weight.",
+      "avoid": "Mixing with secondary or ghost in the same group.",
+      "status": "proposal"
+    },
+    {
+      "variant": "ghost",
+      "use": "Low-emphasis and repeated actions: toolbars, table rows, icon-only buttons, dismiss.",
+      "avoid": "The only action of a form; mixing with secondary or outline in a group.",
+      "status": "proposal"
+    },
+    {
+      "variant": "danger",
+      "use": "Irreversible or destructive actions (delete, remove access), with a confirmation or undo.",
+      "avoid": "Reversible actions; next to primary or accent; two danger buttons in one group.",
+      "status": "proposal"
+    }
+  ],
+  "sizeUsage": [
+    {
+      "size": "48",
+      "use": "Touch-first and mobile layouts, full-width stacked actions, hero calls to action.",
+      "status": "proposal"
+    },
+    {
+      "size": "44",
+      "use": "Large forms and dialogs on touch devices.",
+      "status": "proposal"
+    },
+    {
+      "size": "40",
+      "use": "Default size for desktop forms, dialogs, and page actions.",
+      "status": "proposal"
+    },
+    {
+      "size": "36",
+      "use": "Compact forms, cards, and side panels.",
+      "status": "proposal"
+    },
+    {
+      "size": "32",
+      "use": "Dense UI: toolbars, filters, table headers.",
+      "status": "proposal"
+    },
+    {
+      "size": "28",
+      "use": "Very dense UI: table rows, inline actions, chips next to text.",
+      "avoid": "Primary touch targets (too small for touch).",
+      "status": "proposal"
+    }
+  ]
 }
