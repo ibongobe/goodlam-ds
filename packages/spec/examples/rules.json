@@ -2,60 +2,409 @@
   "$schema": "../schemas/rules.schema.json",
   "meta": {
     "documentType": "rules",
-    "version": "0.0.0",
-    "status": "example",
-    "notes": "EXAMPLE — заготовки для ревью Евгения, включая структуру шрифтовых пар и расстояний между ними. Это не принятые продуктовые правила. Конкретные семейства, размеры и отступы не выдуманы: их задаст Евгений в Figma."
+    "version": "0.1.0",
+    "status": "accepted",
+    "notes": "Правила по съёму Figma DS-for-agents и решениям t16u. Значения из Figma не меняются, кроме оговорённых правок (тени +1 ступень альфы, Inter вместо Rooftop, достроенные шаги шкал помечены). Формулы описывают уже существующие ряды и то, как достраивать недостающие шаги."
   },
   "rules": [
     {
-      "id": "example-prefer-token-references",
-      "status": "example",
+      "id": "prefer-token-references",
+      "status": "accepted",
       "severity": "error",
-      "summary": "EXAMPLE (ревью): в стилях компонентов использовать ссылки на токены, а не сырые hex/px.",
+      "summary": "В стилях компонентов использовать ссылки на токены, а не сырые hex/px.",
       "appliesTo": ["components", "packages/react"],
-      "notes": "Заготовка. Не считать продуктовым правилом, пока Евгений не примет."
+      "notes": "Стоящее правило слоёв: component ссылается только на role, role может ссылаться на base."
     },
     {
-      "id": "example-use-declared-rac-base",
-      "status": "example",
+      "id": "use-declared-rac-base",
+      "status": "accepted",
       "severity": "error",
-      "summary": "EXAMPLE (ревью): интерактивный компонент строить на объявленном в components.json основании React Aria Components, не подменять его другим примитивом без записи в SoT.",
-      "appliesTo": ["components"],
-      "notes": "Заготовка."
+      "summary": "Интерактивный компонент строить на объявленном в components.json основании React Aria Components, не подменять его другим примитивом без записи в SoT.",
+      "appliesTo": ["components"]
     },
     {
-      "id": "example-logical-css-for-rtl",
-      "status": "example",
+      "id": "logical-css-for-rtl",
+      "status": "accepted",
       "severity": "warning",
-      "summary": "EXAMPLE (ревью): для направленного отступа и границы использовать CSS logical properties (padding-inline, margin-block, inset-inline-start), а не left/right.",
+      "summary": "Для направленного отступа и границы использовать CSS logical properties (padding-inline, margin-block, inset-inline-start), а не left/right.",
       "appliesTo": ["tokens", "packages/react"],
-      "notes": "Согласуется с уже принятым RTL, но сама формулировка правила — example для ревью."
+      "notes": "Согласуется с уже принятым RTL."
     },
     {
-      "id": "example-typography-heading-body-pairing",
-      "status": "example",
+      "id": "scale-size",
+      "status": "accepted",
+      "severity": "info",
+      "kind": "scale",
+      "summary": "Шкала size — кусочно-постоянный шаг, совпадает с доской и variables Figma. Достраивать недостающие шаги не пришлось.",
+      "appliesTo": ["tokens", "figma"],
+      "formula": {
+        "id": "size-piecewise",
+        "expression": "0; затем 2–24 шаг 2; 28–32 шаг 4; 40–80 шаг 8; 96–160 шаг 16; 192–256 шаг 32. Единица — px.",
+        "outputs": [
+          "size.0",
+          "size.2",
+          "size.4",
+          "size.6",
+          "size.8",
+          "size.10",
+          "size.12",
+          "size.14",
+          "size.16",
+          "size.18",
+          "size.20",
+          "size.22",
+          "size.24",
+          "size.28",
+          "size.32",
+          "size.40",
+          "size.48",
+          "size.56",
+          "size.64",
+          "size.72",
+          "size.80",
+          "size.96",
+          "size.112",
+          "size.128",
+          "size.144",
+          "size.160",
+          "size.192",
+          "size.224",
+          "size.256"
+        ],
+        "filled": [],
+        "exceptions": [
+          "size.0 есть на доске подписью, переменной в Figma не было; значение 0px взято с доски"
+        ]
+      },
+      "notes": "Следующий шаг после 256 по той же формуле — 288, если понадобится."
+    },
+    {
+      "id": "scale-radius",
+      "status": "accepted",
+      "severity": "info",
+      "kind": "scale",
+      "summary": "Радиусы следуют шагам шкалы size, с исключением 38 и полным скруглением 9999.",
+      "appliesTo": ["tokens", "figma"],
+      "formula": {
+        "id": "radius-from-size",
+        "expression": "Значения радиуса совпадают с size того же номера. На доске: 2,4,6,8,10,12,16,20,24,32,38,48,56,64 и 9999 (radius.full). Достроен radius.28, чтобы шаг 4 шёл от 24 до 32 так же, как в size. 38 оставляем, это исключение, не член геометрической прогрессии.",
+        "outputs": [
+          "radius.2",
+          "radius.4",
+          "radius.6",
+          "radius.8",
+          "radius.10",
+          "radius.12",
+          "radius.16",
+          "radius.20",
+          "radius.24",
+          "radius.28",
+          "radius.32",
+          "radius.38",
+          "radius.48",
+          "radius.56",
+          "radius.64",
+          "radius.full"
+        ],
+        "filled": ["radius.28"],
+        "exceptions": ["radius.38", "radius.full = 9999px"]
+      },
+      "notes": "В Figma радиусы были литералами, не variables. Группы на доске: Data dense 4–12, Modern UI 16–56, Rounded 9999; 2 и 64 без группы. 64 по умолчанию относим к Modern UI."
+    },
+    {
+      "id": "scale-opacity",
+      "status": "accepted",
+      "severity": "info",
+      "kind": "scale",
+      "summary": "Шкала прозрачности — фиксированный ряд процентов чёрного, не линейная и не геометрическая прогрессия. Значения из Figma не менять.",
+      "appliesTo": ["tokens", "figma"],
+      "formula": {
+        "id": "opacity-figma-series",
+        "expression": "1, 3, 5, 8, 13, 18, 25, 40, 50, 66, 77, 85, 95. Токены — цвет #000000 плюс alpha (DTCG Color 2025.10). 100% в шкале нет.",
+        "outputs": [
+          "opacity.1",
+          "opacity.3",
+          "opacity.5",
+          "opacity.8",
+          "opacity.13",
+          "opacity.18",
+          "opacity.25",
+          "opacity.40",
+          "opacity.50",
+          "opacity.66",
+          "opacity.77",
+          "opacity.85",
+          "opacity.95"
+        ],
+        "filled": [],
+        "exceptions": ["Отдельного opacity.100 нет"]
+      },
+      "notes": "Ряд близок к нарастающему шагу, но подогнанной формулой, которая меняла бы значения Figma, не пользуемся. Новые ступени добавлять только после съёма или явного решения, и помечать как filled."
+    },
+    {
+      "id": "scale-shadow",
+      "status": "accepted",
+      "severity": "info",
+      "kind": "scale",
+      "summary": "Тени растут удвоением смещения и blur до index-4, затем шаг смягчается. Геометрию Figma не меняем. Альфа в режиме base поднята на одну ступень шкалы opacity; в high contrast — ещё на одну.",
+      "appliesTo": ["tokens", "figma"],
+      "formula": {
+        "id": "shadow-growth",
+        "expression": "Три слоя: ближний, hairline (0/0/blur 1), дальний (ambient), spread 0, x 0. До index-4 ближний y и blur удваиваются (1/2, 2/4, 4/8, 8/16). Дальний blur почти всегда 2×y, кроме index-1 (6 вместо 4) и index-8 (250 вместо 256). Альфа base: Figma+1 ступень (3→5, 5→8, 8→13, 13→18). High contrast: Figma+2 ступени.",
+        "outputs": [
+          "shadow.drop.1",
+          "shadow.drop.2",
+          "shadow.drop.3",
+          "shadow.drop.4",
+          "shadow.drop.5",
+          "shadow.drop.6",
+          "shadow.drop.7",
+          "shadow.drop.8",
+          "shadow.inner.1"
+        ],
+        "filled": [],
+        "exceptions": [
+          "index-8: вместо ближнего слоя y=48 blur=96 opacity/8; дальний blur 250, не 256",
+          "дальний слой index-7 снова opacity/5, хотя у index-6 уже opacity/8"
+        ]
+      },
+      "notes": "Исходные альфы Figma не подставляем в CSS; они задокументированы во figma-intake-notes. Hairline на верхних индексах тоже поднимается по общему правилу t16u #9."
+    },
+    {
+      "id": "typography-line-height-progression",
+      "status": "accepted",
+      "severity": "info",
+      "kind": "typography-line-height",
+      "summary": "Межстрочный интервал слегка уменьшается относительно кегля по мере роста размера. Таблица Figma первична; формула только для размеров, которых в таблице нет.",
+      "appliesTo": ["tokens", "figma-text-styles"],
+      "formula": {
+        "id": "line-height-from-figma-table",
+        "expression": "Известные пары (size→lh, px): 8→12, 10→16, 12→18, 14→20, 16→22, 18→24, 20→28, 24→32, 28→32, 32→40, 40→48, 48→56, 64→72, 80→96. Для размера вне таблицы — линейная интерполяция отношения lh/size между соседними известными кеглями, затем округление lh до 4px при size≥20 и до 2px при size<20. Не подменять табличные значения округлённой формулой.",
+        "inputs": ["typography.size.*"],
+        "outputs": ["typography.line-height.*"],
+        "filled": [],
+        "exceptions": [
+          "Все 12 ролей на desktop/tablet/mobile берутся из .typography variables, не из формулы"
+        ]
+      }
+    },
+    {
+      "id": "typography-pairing-display-body",
+      "status": "accepted",
       "severity": "warning",
       "kind": "typography-pairing",
-      "summary": "EXAMPLE — шрифтовая пара: заголовок и следующий за ним текст используют согласованные семейства (конкретные семейства задаст Евгений в Figma, здесь не выдуманы).",
+      "summary": "После display-заголовка идёт body-primary medium. Семейство одно — Inter.",
       "pairing": {
-        "from": "heading",
-        "to": "body"
+        "from": "display",
+        "to": "body-primary",
+        "toWeight": "medium",
+        "roles": ["display-xl", "display-lg", "display-md", "display-sm"]
       },
       "appliesTo": ["tokens", "rules", "figma-text-styles"],
-      "notes": "EXAMPLE / PLACEHOLDER. Имена Text styles и семейства появятся после Figma. Не считать продуктовым правилом."
+      "notes": "С доски 19:87. Вес самого display на доске пары не фиксировался — доступны все пять начертаний. Логика как у пар Google Fonts: контраст роли и веса при одном семействе, без второй гарнитуры."
     },
     {
-      "id": "example-typography-heading-body-spacing",
-      "status": "example",
+      "id": "typography-pairing-heading-body",
+      "status": "accepted",
       "severity": "warning",
-      "kind": "typography-spacing",
-      "summary": "EXAMPLE — между заголовком и следующим текстом должен быть заданный отступ (конкретное значение задаст Евгений, здесь не выдумано).",
-      "spacing": {
-        "property": "margin-block",
-        "between": ["heading", "body"]
+      "kind": "typography-pairing",
+      "summary": "После heading идёт body-primary medium. Семейство одно — Inter.",
+      "pairing": {
+        "from": "heading",
+        "to": "body-primary",
+        "toWeight": "medium",
+        "roles": ["heading-xl", "heading-lg", "heading-md"]
       },
       "appliesTo": ["tokens", "rules", "figma-text-styles"],
-      "notes": "EXAMPLE / PLACEHOLDER. Величина отступа появится токеном после Figma. Не считать продуктовым правилом."
+      "notes": "С доски 19:87."
+    },
+    {
+      "id": "typography-spacing-display-xl",
+      "status": "accepted",
+      "severity": "warning",
+      "kind": "typography-spacing",
+      "summary": "Отступ после display-xl до следующего блока: 48 / 40 / 32 (desktop / tablet / mobile).",
+      "spacing": {
+        "property": "margin-block-end",
+        "token": "typography.gap.display-xl",
+        "between": ["display-xl", "body-primary"],
+        "viewport": {
+          "desktop": "{size.48}",
+          "tablet": "{size.40}",
+          "mobile": "{size.32}"
+        }
+      },
+      "appliesTo": ["tokens", "rules", "figma-text-styles"]
+    },
+    {
+      "id": "typography-spacing-display-lg",
+      "status": "accepted",
+      "severity": "warning",
+      "kind": "typography-spacing",
+      "summary": "Отступ после display-lg: 40 / 32 / 24.",
+      "spacing": {
+        "property": "margin-block-end",
+        "token": "typography.gap.display-lg",
+        "between": ["display-lg", "body-primary"],
+        "viewport": {
+          "desktop": "{size.40}",
+          "tablet": "{size.32}",
+          "mobile": "{size.24}"
+        }
+      },
+      "appliesTo": ["tokens", "rules", "figma-text-styles"]
+    },
+    {
+      "id": "typography-spacing-display-md",
+      "status": "accepted",
+      "severity": "warning",
+      "kind": "typography-spacing",
+      "summary": "Отступ после display-md: 32 / 24 / 20.",
+      "spacing": {
+        "property": "margin-block-end",
+        "token": "typography.gap.display-md",
+        "between": ["display-md", "body-primary"],
+        "viewport": {
+          "desktop": "{size.32}",
+          "tablet": "{size.24}",
+          "mobile": "{size.20}"
+        }
+      },
+      "appliesTo": ["tokens", "rules", "figma-text-styles"]
+    },
+    {
+      "id": "typography-spacing-display-sm",
+      "status": "accepted",
+      "severity": "warning",
+      "kind": "typography-spacing",
+      "summary": "Отступ после display-sm: 24 / 20 / 16.",
+      "spacing": {
+        "property": "margin-block-end",
+        "token": "typography.gap.display-sm",
+        "between": ["display-sm", "body-primary"],
+        "viewport": {
+          "desktop": "{size.24}",
+          "tablet": "{size.20}",
+          "mobile": "{size.16}"
+        }
+      },
+      "appliesTo": ["tokens", "rules", "figma-text-styles"]
+    },
+    {
+      "id": "typography-spacing-heading-xl",
+      "status": "accepted",
+      "severity": "warning",
+      "kind": "typography-spacing",
+      "summary": "Отступ после heading-xl: 16 на всех ширинах.",
+      "spacing": {
+        "property": "margin-block-end",
+        "token": "typography.gap.heading-xl",
+        "between": ["heading-xl", "body-primary"],
+        "viewport": {
+          "desktop": "{size.16}",
+          "tablet": "{size.16}",
+          "mobile": "{size.16}"
+        }
+      },
+      "appliesTo": ["tokens", "rules", "figma-text-styles"]
+    },
+    {
+      "id": "typography-spacing-heading-lg",
+      "status": "accepted",
+      "severity": "warning",
+      "kind": "typography-spacing",
+      "summary": "Отступ после heading-lg: 16 / 12 / 10.",
+      "spacing": {
+        "property": "margin-block-end",
+        "token": "typography.gap.heading-lg",
+        "between": ["heading-lg", "body-primary"],
+        "viewport": {
+          "desktop": "{size.16}",
+          "tablet": "{size.12}",
+          "mobile": "{size.10}"
+        }
+      },
+      "appliesTo": ["tokens", "rules", "figma-text-styles"]
+    },
+    {
+      "id": "typography-spacing-heading-md",
+      "status": "accepted",
+      "severity": "warning",
+      "kind": "typography-spacing",
+      "summary": "Отступ после heading-md: 12 / 10 / 8.",
+      "spacing": {
+        "property": "margin-block-end",
+        "token": "typography.gap.heading-md",
+        "between": ["heading-md", "body-primary"],
+        "viewport": {
+          "desktop": "{size.12}",
+          "tablet": "{size.10}",
+          "mobile": "{size.8}"
+        }
+      },
+      "appliesTo": ["tokens", "rules", "figma-text-styles"]
+    },
+    {
+      "id": "typography-spacing-body",
+      "status": "accepted",
+      "severity": "warning",
+      "kind": "typography-spacing",
+      "summary": "Отступы внутри группы body одноразмерны по вьюпортам: marketing 16, primary 8, secondary 6, small 2, micro 0.",
+      "spacing": {
+        "property": "margin-block-end",
+        "token": "typography.gap.body-primary",
+        "between": ["body-primary", "body-primary"],
+        "viewport": {
+          "desktop": "{size.8}",
+          "tablet": "{size.8}",
+          "mobile": "{size.8}"
+        }
+      },
+      "appliesTo": ["tokens", "rules", "figma-text-styles"],
+      "notes": "Значения совпадают с доской 19:87 (one size). Для остальных body-ролей см. typography.gap.body-marketing / body-secondary / body-small / body-micro."
+    },
+    {
+      "id": "typography-adaptive-viewports",
+      "status": "accepted",
+      "severity": "error",
+      "kind": "scale",
+      "summary": "Размер и межстрочный всех 12 ролей адаптивны по переменным .typography (desktop / tablet / mobile). Это смысл правил, а не опция.",
+      "appliesTo": ["tokens", "packages/tokens", "apps/docs"],
+      "formula": {
+        "id": "typography-viewports",
+        "expression": "Desktop — значение по умолчанию. Tablet: max-width: 1023px. Mobile: max-width: 767px. Атрибут data-viewport=desktop|tablet|mobile отключает медиа и фиксирует набор. Брейкпоинты в Figma не заданы и помечены как draft.",
+        "status": "accepted",
+        "exceptions": [
+          "Сами px-пороги 768 и 1024 — draft, значения кегля и lh — из Figma"
+        ]
+      }
+    },
+    {
+      "id": "css-smooth-corners",
+      "status": "accepted",
+      "severity": "info",
+      "kind": "css",
+      "summary": "Плавные углы: corner-shape: squircle только внутри @supports, иначе обычный border-radius.",
+      "appliesTo": ["packages/tokens", "packages/react"],
+      "notes": "В Figma cornerSmoothing был 0. Поддержка corner-shape / squircle ниже заявленного пола браузеров (Chrome 111+, Safari 16.4+, Firefox 128+), поэтому это прогрессивное улучшение, не обязательное поведение."
+    },
+    {
+      "id": "theme-mode-axis",
+      "status": "accepted",
+      "severity": "info",
+      "kind": "theme-mode",
+      "summary": "Ось theme (light|dark) независима от оси mode (base|high-contrast). Позже в mode можно добавить инклюзивные режимы, например под типы дальтонизма, не ломая тему.",
+      "appliesTo": ["tokens", "packages/tokens", "apps/docs"],
+      "notes": "CSS: data-theme и data-mode. data-contrast=standard|high оставлен как совместимый синоним base|high-contrast. High contrast сгенерирован автоматически и помечен draft."
+    },
+    {
+      "id": "contrast-pairs-wcag2",
+      "status": "accepted",
+      "severity": "error",
+      "kind": "contrast",
+      "summary": "Пары text.color.default на background.color.default и subtle, text.color.on-brand на brand.color.default и соответствующие пары primary-кнопки должны давать WCAG 2 не ниже 4.5:1 во всех комбинациях theme × mode. High contrast целится в 7:1 для основного текста (черновик).",
+      "appliesTo": ["tokens", "packages/tokens"],
+      "notes": "Цвет текста на бренде считает applyBrand: чёрный или белый, что контрастнее. В dark + base бренд приглушается, если контраст с холстом выше 10:1; в high contrast приглушения нет."
     }
   ]
 }

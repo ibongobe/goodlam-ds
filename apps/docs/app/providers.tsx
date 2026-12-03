@@ -3,6 +3,7 @@
 import { RootProvider } from "fumadocs-ui/provider/next";
 import { type ReactNode, useEffect } from "react";
 import { I18nProvider, useLocale } from "react-aria-components/I18nProvider";
+import { DsAppearanceProvider } from "@/components/showcase/ds-appearance";
 
 function SyncDocumentLocale({ children }: { children: ReactNode }) {
   const { locale, direction } = useLocale();
@@ -21,9 +22,11 @@ function SyncDocumentLocale({ children }: { children: ReactNode }) {
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <I18nProvider>
-      <RootProvider>
-        <SyncDocumentLocale>{children}</SyncDocumentLocale>
+    <I18nProvider locale="ru">
+      <RootProvider theme={{ enabled: false }}>
+        <DsAppearanceProvider>
+          <SyncDocumentLocale>{children}</SyncDocumentLocale>
+        </DsAppearanceProvider>
       </RootProvider>
     </I18nProvider>
   );

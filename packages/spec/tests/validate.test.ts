@@ -95,7 +95,7 @@ describe("JSON source of truth", () => {
             ...(component.button as Record<string, unknown>),
             "illegal-base-ref": {
               $type: "color",
-              $value: "{color.accent}",
+              $value: "{color.green.500}",
               $description: "invalid: component must not alias base",
             },
           },

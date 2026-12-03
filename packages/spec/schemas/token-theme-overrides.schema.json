@@ -2,22 +2,27 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "token-theme-overrides.schema.json",
   "title": "Goodlam DS theme override file",
-  "description": "Role/component overrides for one theme × contrast context. Modes are not stored inside $value.",
+  "description": "Role/component/base overlays for one theme × mode context. Modes are not stored inside $value.",
   "type": "object",
   "required": ["layers"],
   "additionalProperties": false,
   "properties": {
     "$schema": { "type": "string" },
+    "$description": { "type": "string" },
     "meta": {
       "type": "object",
-      "required": ["theme", "contrast", "status"],
       "additionalProperties": false,
       "properties": {
         "theme": { "type": "string", "enum": ["light", "dark"] },
-        "contrast": { "type": "string", "enum": ["standard", "high"] },
+        "mode": { "type": "string", "minLength": 1 },
+        "contrast": {
+          "type": "string",
+          "enum": ["standard", "high"],
+          "description": "Deprecated alias: standard = base, high = high-contrast."
+        },
         "status": {
           "type": "string",
-          "enum": ["placeholder", "proposal", "example", "accepted"]
+          "enum": ["placeholder", "proposal", "example", "accepted", "draft"]
         },
         "description": { "type": "string" }
       }

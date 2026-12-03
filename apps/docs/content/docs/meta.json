@@ -1,0 +1,13 @@
+{
+  "title": "Витрина",
+  "pages": [
+    "index",
+    "color",
+    "size",
+    "radius",
+    "opacity",
+    "shadow",
+    "typography",
+    "modes"
+  ]
+}

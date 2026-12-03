@@ -28,7 +28,14 @@ describe("token codegen proof", () => {
     expect(css).toContain(`${BRAND_VAR}:`);
     expect(css).toContain("[data-theme='dark']");
     expect(css).toContain("[data-contrast='high']");
+    expect(css).toContain("[data-mode='high-contrast']");
     expect(css).toContain("@media (prefers-contrast: more)");
+    expect(css).toContain("corner-shape: squircle");
+    expect(css).toContain("@media (max-width: 1023px)");
+    expect(css).toContain("[data-viewport='mobile']");
+    expect(css).toContain("--gd-shadow-drop-1:");
+    expect(css).toContain("--gd-text-style-display-xl-regular:");
+    expect(css).toContain("--gd-letter-spacing-display-xl:");
     expect(css).toContain("--gd-brand-used:");
     expect(css).not.toContain("color-mix(");
     expect(css).not.toContain("TODO");

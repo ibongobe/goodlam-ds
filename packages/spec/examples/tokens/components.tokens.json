@@ -1,96 +1,85 @@
 {
   "$schema": "../../schemas/token-collection.schema.json",
-  "$description": "Component (привязки компонентов). В Figma коллекция скрыта от публикации библиотеки (hidden from publishing). Компонентные токены ссылаются только на role, не на base. PLACEHOLDER, не бренд Goodlam.",
+  "$description": "Component. Скрыта от публикации в Figma. Ссылки только на role, не на base.",
   "button": {
     "border": {
       "radius": {
-        "$value": "{control.border.radius}",
-        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
         "$type": "dimension",
+        "$value": "{control.border.radius}",
+        "$description": "Радиус кнопки.",
         "$extensions": {
           "com.goodlam": {
-            "placeholder": true
+            "source": "mapped",
+            "layer": "component"
           }
         }
       }
     },
     "padding-inline": {
-      "$value": {
-        "value": 12,
-        "unit": "px"
-      },
-      "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam. Logical: не padding-left/right.",
       "$type": "dimension",
+      "$value": "{control.padding-inline}",
+      "$description": "Горизонтальный паддинг кнопки.",
       "$extensions": {
         "com.goodlam": {
-          "placeholder": true
+          "source": "mapped",
+          "layer": "component"
         }
       }
     },
     "padding-block": {
       "$type": "dimension",
-      "$value": {
-        "value": 6,
-        "unit": "px"
-      },
-      "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam. Соответствует текущему py-1.5 (6px).",
+      "$value": "{control.padding-block}",
+      "$description": "Вертикальный паддинг кнопки.",
       "$extensions": {
         "com.goodlam": {
-          "placeholder": true
+          "source": "mapped",
+          "layer": "component"
         }
       }
     },
     "font": {
       "size": {
-        "$value": "{text.font.size.sm}",
-        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
         "$type": "dimension",
+        "$value": "{text.font.size.sm}",
+        "$description": "Размер шрифта кнопки.",
         "$extensions": {
           "com.goodlam": {
-            "placeholder": true
+            "source": "mapped",
+            "layer": "component"
           }
         }
       },
       "weight": {
-        "$value": "{text.font.weight.medium}",
-        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
         "$type": "fontWeight",
+        "$value": "{text.font.weight.medium}",
+        "$description": "Начертание кнопки.",
         "$extensions": {
           "com.goodlam": {
-            "placeholder": true
+            "source": "mapped",
+            "layer": "component"
           }
         }
       },
       "family": {
-        "$value": "{text.font.family.sans}",
-        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
         "$type": "fontFamily",
+        "$value": "{text.font.family.sans}",
+        "$description": "Семейство шрифта кнопки.",
         "$extensions": {
           "com.goodlam": {
-            "placeholder": true
+            "source": "mapped",
+            "layer": "component"
           }
         }
       }
     },
     "disabled-opacity": {
       "$type": "number",
-      "$value": 0.5,
-      "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
+      "$value": "{control.disabled-opacity}",
+      "$description": "Прозрачность disabled-состояния.",
       "$extensions": {
         "com.goodlam": {
-          "placeholder": true
-        }
-      }
-    },
-    "focus": {
-      "outline-width": {
-        "$value": "{control.focus.outline-width}",
-        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
-        "$type": "dimension",
-        "$extensions": {
-          "com.goodlam": {
-            "placeholder": true
-          }
+          "source": "mapped",
+          "layer": "component"
         }
       }
     },
@@ -98,23 +87,13 @@
       "background": {
         "color": {
           "default": {
+            "$type": "color",
             "$value": "{brand.color.default}",
-            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
-            "$type": "color",
+            "$description": "Заливка primary-кнопки — бренд.",
             "$extensions": {
               "com.goodlam": {
-                "placeholder": true
-              }
-            }
-          },
-          "hover": {
-            "$type": "color",
-            "$value": "{brand.color.hover}",
-            "$description": "Used for primary button background on hover. PLACEHOLDER. Значения не выдуманы: ссылки на уже существующие role-токены.",
-            "$extensions": {
-              "com.goodlam": {
-                "placeholder": true,
-                "status": "placeholder"
+                "source": "mapped",
+                "layer": "component"
               }
             }
           }
@@ -123,48 +102,13 @@
       "foreground": {
         "color": {
           "default": {
-            "$value": "{text.color.on-brand}",
-            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
-            "$type": "color",
-            "$extensions": {
-              "com.goodlam": {
-                "placeholder": true
-              }
-            }
-          },
-          "hover": {
             "$type": "color",
             "$value": "{text.color.on-brand}",
-            "$description": "Used for primary button foreground on hover. PLACEHOLDER. Значения не выдуманы: ссылки на уже существующие role-токены.",
+            "$description": "Текст primary-кнопки.",
             "$extensions": {
               "com.goodlam": {
-                "placeholder": true,
-                "status": "placeholder"
-              }
-            }
-          }
-        }
-      },
-      "border": {
-        "color": {
-          "default": {
-            "$value": "{background.color.transparent}",
-            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
-            "$type": "color",
-            "$extensions": {
-              "com.goodlam": {
-                "placeholder": true
-              }
-            }
-          },
-          "hover": {
-            "$type": "color",
-            "$value": "{background.color.transparent}",
-            "$description": "Used for primary button border on hover. PLACEHOLDER. Значения не выдуманы: ссылки на уже существующие role-токены.",
-            "$extensions": {
-              "com.goodlam": {
-                "placeholder": true,
-                "status": "placeholder"
+                "source": "mapped",
+                "layer": "component"
               }
             }
           }
@@ -175,23 +119,13 @@
       "background": {
         "color": {
           "default": {
-            "$value": "{background.color.transparent}",
-            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
-            "$type": "color",
-            "$extensions": {
-              "com.goodlam": {
-                "placeholder": true
-              }
-            }
-          },
-          "hover": {
             "$type": "color",
             "$value": "{background.color.transparent}",
-            "$description": "Used for secondary button background on hover. PLACEHOLDER. Значения не выдуманы: ссылки на уже существующие role-токены.",
+            "$description": "Заливка secondary.",
             "$extensions": {
               "com.goodlam": {
-                "placeholder": true,
-                "status": "placeholder"
+                "source": "mapped",
+                "layer": "component"
               }
             }
           }
@@ -200,23 +134,13 @@
       "foreground": {
         "color": {
           "default": {
-            "$value": "{text.color.default}",
-            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
-            "$type": "color",
-            "$extensions": {
-              "com.goodlam": {
-                "placeholder": true
-              }
-            }
-          },
-          "hover": {
             "$type": "color",
             "$value": "{text.color.default}",
-            "$description": "Used for secondary button foreground on hover. PLACEHOLDER. Значения не выдуманы: ссылки на уже существующие role-токены.",
+            "$description": "Текст secondary.",
             "$extensions": {
               "com.goodlam": {
-                "placeholder": true,
-                "status": "placeholder"
+                "source": "mapped",
+                "layer": "component"
               }
             }
           }
@@ -225,23 +149,13 @@
       "border": {
         "color": {
           "default": {
-            "$value": "{border.color.default}",
-            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
             "$type": "color",
+            "$value": "{text.color.secondary}",
+            "$description": "Обводка secondary.",
             "$extensions": {
               "com.goodlam": {
-                "placeholder": true
-              }
-            }
-          },
-          "hover": {
-            "$type": "color",
-            "$value": "{border.color.default}",
-            "$description": "Used for secondary button border on hover. PLACEHOLDER. Значения не выдуманы: ссылки на уже существующие role-токены.",
-            "$extensions": {
-              "com.goodlam": {
-                "placeholder": true,
-                "status": "placeholder"
+                "source": "mapped",
+                "layer": "component"
               }
             }
           }
@@ -252,23 +166,13 @@
       "background": {
         "color": {
           "default": {
-            "$value": "{background.color.transparent}",
-            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
-            "$type": "color",
-            "$extensions": {
-              "com.goodlam": {
-                "placeholder": true
-              }
-            }
-          },
-          "hover": {
             "$type": "color",
             "$value": "{background.color.transparent}",
-            "$description": "Used for ghost button background on hover. PLACEHOLDER. Значения не выдуманы: ссылки на уже существующие role-токены.",
+            "$description": "Заливка ghost.",
             "$extensions": {
               "com.goodlam": {
-                "placeholder": true,
-                "status": "placeholder"
+                "source": "mapped",
+                "layer": "component"
               }
             }
           }
@@ -277,48 +181,13 @@
       "foreground": {
         "color": {
           "default": {
-            "$value": "{text.color.default}",
-            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
-            "$type": "color",
-            "$extensions": {
-              "com.goodlam": {
-                "placeholder": true
-              }
-            }
-          },
-          "hover": {
             "$type": "color",
             "$value": "{text.color.default}",
-            "$description": "Used for ghost button foreground on hover. PLACEHOLDER. Значения не выдуманы: ссылки на уже существующие role-токены.",
+            "$description": "Текст ghost.",
             "$extensions": {
               "com.goodlam": {
-                "placeholder": true,
-                "status": "placeholder"
-              }
-            }
-          }
-        }
-      },
-      "border": {
-        "color": {
-          "default": {
-            "$value": "{background.color.transparent}",
-            "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
-            "$type": "color",
-            "$extensions": {
-              "com.goodlam": {
-                "placeholder": true
-              }
-            }
-          },
-          "hover": {
-            "$type": "color",
-            "$value": "{background.color.transparent}",
-            "$description": "Used for ghost button border on hover. PLACEHOLDER. Значения не выдуманы: ссылки на уже существующие role-токены.",
-            "$extensions": {
-              "com.goodlam": {
-                "placeholder": true,
-                "status": "placeholder"
+                "source": "mapped",
+                "layer": "component"
               }
             }
           }

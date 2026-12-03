@@ -33,14 +33,47 @@ export const ON_BRAND_TOKEN_PATH = "text.color.on-brand";
 
 const THEME_SKIP = new Set([BRAND_TOKEN_PATH]);
 
+const MODE_ALIASES: Record<string, string> = {
+  standard: "base",
+  high: "high-contrast",
+  base: "base",
+  "high-contrast": "high-contrast",
+};
+
 export type JsonObject = Record<string, unknown>;
+
+export interface GoodlamExtensions {
+  userEditable?: boolean;
+  unit?: string;
+  source?: string;
+  viewport?: Record<string, string>;
+  status?: string;
+}
 
 export interface TokenNode {
   $value: unknown;
   $type?: string;
   $description?: string;
   $deprecated?: boolean | string;
-  $extensions?: { "com.goodlam"?: { userEditable?: boolean } };
+  $extensions?: { "com.goodlam"?: GoodlamExtensions };
+}
+
+export interface DisplayAxes {
+  theme?: { values: string[]; default?: string; attribute?: string };
+  mode?: {
+    values: string[];
+    default?: string;
+    attribute?: string;
+    extensible?: boolean;
+    future?: string[];
+  };
+  viewport?: {
+    values: string[];
+    default?: string;
+    attribute?: string;
+    breakpoints?: { tabletMin?: number; desktopMin?: number };
+    status?: string;
+  };
 }
 
 export interface TokensDocument {
@@ -49,6 +82,7 @@ export interface TokensDocument {
     string,
     Record<string, { status?: string; layers?: Record<string, JsonObject> }>
   >;
+  axes?: DisplayAxes;
 }
 
 export interface VariantAxis {
@@ -128,6 +162,15 @@ export function aliasPath(value: string): string {
   return match[1] ?? value;
 }
 
+export function normalizeMode(name: string): string {
+  return MODE_ALIASES[name] ?? name;
+}
+
+export function isHighMode(mode: string): boolean {
+  const normalized = normalizeMode(mode);
+  return normalized === "high-contrast";
+}
+
 function cssColor(value: Record<string, unknown>): string {
   const hex =
     typeof value.hex === "string" ? value.hex.toLowerCase() : undefined;
@@ -146,20 +189,93 @@ function cssColor(value: Record<string, unknown>): string {
   throw new Error(`Unsupported color value: ${JSON.stringify(value)}`);
 }
 
-export function cssValue(value: unknown): string {
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
+export function isTypographyValue(
+  value: unknown,
+): value is Record<string, unknown> {
+  return isRecord(value) && ("fontFamily" in value || "fontSize" in value);
+}
+
+export function isShadowValue(value: unknown): boolean {
+  if (Array.isArray(value)) {
+    return value.some(
+      (layer) => isRecord(layer) && ("blur" in layer || "offsetY" in layer),
+    );
+  }
+  return isRecord(value) && ("blur" in value || "offsetY" in value);
+}
+
+function percentToEm(value: number): string {
+  const em = value / 100;
+  const formatted = Number.isInteger(em)
+    ? String(em)
+    : em.toFixed(5).replace(/0+$/, "").replace(/\.$/, "");
+  return `${formatted}em`;
+}
+
+function cssShadowLayer(layer: Record<string, unknown>): string {
+  const inset = layer.inset === true ? "inset " : "";
+  const x = cssValue(layer.offsetX ?? { value: 0, unit: "px" });
+  const y = cssValue(layer.offsetY ?? { value: 0, unit: "px" });
+  const blur = cssValue(layer.blur ?? { value: 0, unit: "px" });
+  const spread = cssValue(layer.spread ?? { value: 0, unit: "px" });
+  const color = cssValue(layer.color ?? "currentColor");
+  return `${inset}${x} ${y} ${blur} ${spread} ${color}`;
+}
+
+function cssTypography(value: Record<string, unknown>): string {
+  const weight = value.fontWeight != null ? cssValue(value.fontWeight) : "400";
+  const size = value.fontSize != null ? cssValue(value.fontSize) : "1rem";
+  const lineHeight =
+    value.lineHeight != null ? cssValue(value.lineHeight) : "normal";
+  const family =
+    value.fontFamily != null ? cssValue(value.fontFamily) : "sans-serif";
+  return `${weight} ${size} / ${lineHeight} ${family}`;
+}
+
+function typographyLetterSpacing(
+  value: Record<string, unknown>,
+): string | undefined {
+  if (value.letterSpacing == null) return undefined;
+  return cssValue(value.letterSpacing);
+}
+
+function isProgressiveCorner(token: TokenNode): boolean {
+  return (
+    token.$extensions?.["com.goodlam"]?.source === "css-progressive-enhancement"
+  );
+}
+
+function isPercentOfFontSize(token?: TokenNode): boolean {
+  return token?.$extensions?.["com.goodlam"]?.unit === "percent-of-font-size";
+}
+
+export function cssValue(value: unknown, token?: TokenNode): string {
   if (isAlias(value)) return `var(${cssVarName(aliasPath(value))})`;
-  if (typeof value === "number") return String(value);
+  if (typeof value === "number") {
+    return isPercentOfFontSize(token) ? percentToEm(value) : String(value);
+  }
   if (typeof value === "string") return value;
   if (Array.isArray(value) && value.every((item) => typeof item === "string")) {
     return value
       .map((name) => (name.includes(" ") ? `"${name}"` : name))
       .join(", ");
   }
-  if (value && typeof value === "object") {
-    const record = value as Record<string, unknown>;
-    if ("colorSpace" in record || "hex" in record) return cssColor(record);
-    if (typeof record.value === "number" && typeof record.unit === "string") {
-      return `${record.value}${record.unit}`;
+  if (isShadowValue(value)) {
+    const layers = Array.isArray(value) ? value : [value];
+    return layers
+      .filter((layer): layer is Record<string, unknown> => isRecord(layer))
+      .map((layer) => cssShadowLayer(layer))
+      .join(", ");
+  }
+  if (isTypographyValue(value)) return cssTypography(value);
+  if (isRecord(value)) {
+    if ("colorSpace" in value || "hex" in value) return cssColor(value);
+    if (typeof value.value === "number" && typeof value.unit === "string") {
+      return `${value.value}${value.unit}`;
     }
   }
   throw new Error(`Unsupported token value: ${JSON.stringify(value)}`);
@@ -168,23 +284,23 @@ export function cssValue(value: unknown): string {
 function specialCssValue(path: string, token: TokenNode): string {
   if (path === BRAND_TOKEN_PATH) return `var(${BRAND_USED_VAR})`;
   if (path === ON_BRAND_TOKEN_PATH) return `var(${ON_BRAND_VAR})`;
-  return cssValue(token.$value);
+  return cssValue(token.$value, token);
 }
 
 function defaultBrandSource(defaults: Map<string, TokenNode>): string {
   const brand = defaults.get(BRAND_TOKEN_PATH);
   if (brand && isAlias(brand.$value))
     return `var(${cssVarName(aliasPath(brand.$value))})`;
-  if (brand) return cssValue(brand.$value);
-  return `var(${cssVarName("color.accent")})`;
+  if (brand) return cssValue(brand.$value, brand);
+  return `var(${cssVarName("color.green.500")})`;
 }
 
 function defaultOnBrandSource(defaults: Map<string, TokenNode>): string {
   const token = defaults.get(ON_BRAND_TOKEN_PATH);
   if (token && isAlias(token.$value))
     return `var(${cssVarName(aliasPath(token.$value))})`;
-  if (token) return cssValue(token.$value);
-  return `var(${cssVarName("color.neutral.0")})`;
+  if (token) return cssValue(token.$value, token);
+  return `var(${cssVarName("color.neutral.1000")})`;
 }
 
 function declsForTable(
@@ -195,11 +311,17 @@ function declsForTable(
   const lines: string[] = [];
   for (const path of paths) {
     const token = table.get(path);
-    if (!token) continue;
+    if (!token || isProgressiveCorner(token)) continue;
     const value = options.specials
       ? specialCssValue(path, token)
-      : cssValue(token.$value);
+      : cssValue(token.$value, token);
     lines.push(`${cssVarName(path)}: ${value};`);
+    if (isTypographyValue(token.$value)) {
+      const letterSpacing = typographyLetterSpacing(token.$value);
+      if (letterSpacing) {
+        lines.push(`${cssVarName(path)}-letter-spacing: ${letterSpacing};`);
+      }
+    }
   }
   return lines;
 }
@@ -209,36 +331,133 @@ function block(selector: string, declarations: string[]): string {
   return `${selector} {\n${declarations.map((line) => `  ${line}`).join("\n")}\n}\n`;
 }
 
+function themeRootSelectors(theme: "light" | "dark"): string[] {
+  return theme === "light"
+    ? [":root:not([data-theme='dark'])", "[data-theme='light']"]
+    : ["[data-theme='dark']", "html.dark:not([data-theme='light'])"];
+}
+
 function themeSelectors(
   theme: "light" | "dark",
-  contrast: "standard" | "high",
+  mode: string,
   viaMedia: boolean,
 ): string[] {
-  const lightRoot =
-    theme === "light"
-      ? [":root:not([data-theme='dark'])", "[data-theme='light']"]
-      : ["[data-theme='dark']", "html.dark:not([data-theme='light'])"];
+  const roots = themeRootSelectors(theme);
+  const high = isHighMode(mode);
 
   if (!viaMedia) {
-    if (contrast === "standard" && theme === "light") {
-      return [];
+    if (!high && theme === "light") return [];
+    if (!high) {
+      return roots.map(
+        (sel) =>
+          `${sel}:not([data-mode='high-contrast']):not([data-contrast='high'])`,
+      );
     }
-    if (contrast === "standard" && theme === "dark") {
-      return lightRoot;
-    }
-    // explicit high
-    return lightRoot.map((sel) => `${sel}[data-contrast='high']`);
+    return [
+      ...roots.map((sel) => `${sel}[data-mode='high-contrast']`),
+      ...roots.map((sel) => `${sel}[data-contrast='high']`),
+    ];
   }
 
-  // prefers-contrast: more, unless the page forced standard or high
-  return lightRoot.map(
+  return roots.map(
     (sel) =>
-      `${sel}:not([data-contrast='standard']):not([data-contrast='high'])`,
+      `${sel}:not([data-mode='base']):not([data-mode='high-contrast']):not([data-contrast='standard']):not([data-contrast='high'])`,
   );
 }
 
 function joinSelectors(selectors: string[]): string {
   return selectors.join(",\n");
+}
+
+function indentBlock(css: string, spaces = 2): string {
+  const pad = " ".repeat(spaces);
+  return css
+    .trimEnd()
+    .split("\n")
+    .map((line) => (line ? `${pad}${line}` : line))
+    .join("\n");
+}
+
+function viewportBreakpoints(doc: TokensDocument): {
+  tabletMin: number;
+  desktopMin: number;
+} {
+  const raw = doc.axes?.viewport?.breakpoints ?? {};
+  return {
+    tabletMin: raw.tabletMin ?? 768,
+    desktopMin: raw.desktopMin ?? 1024,
+  };
+}
+
+function viewportOverrideDecls(
+  table: Map<string, TokenNode>,
+  viewport: "desktop" | "tablet" | "mobile",
+): string[] {
+  const lines: string[] = [];
+  for (const [path, token] of table) {
+    const ref = token.$extensions?.["com.goodlam"]?.viewport?.[viewport];
+    if (!ref) continue;
+    lines.push(`${cssVarName(path)}: ${cssValue(ref, token)};`);
+  }
+  return lines;
+}
+
+function generateViewportCss(
+  doc: TokensDocument,
+  table: Map<string, TokenNode>,
+): string {
+  const { tabletMin, desktopMin } = viewportBreakpoints(doc);
+  const tabletMax = desktopMin - 1;
+  const mobileMax = tabletMin - 1;
+  const parts: string[] = [
+    "/*",
+    " * Viewport typography and gaps. Desktop is the default $value.",
+    " * Tablet/mobile follow draft breakpoints (not in Figma) unless data-viewport is set.",
+    " */",
+    "",
+  ];
+
+  const tablet = viewportOverrideDecls(table, "tablet");
+  const mobile = viewportOverrideDecls(table, "mobile");
+  const desktopForced = viewportOverrideDecls(table, "desktop");
+
+  if (tablet.length) {
+    parts.push(
+      `@media (max-width: ${tabletMax}px) {`,
+      indentBlock(block(":root:not([data-viewport])", tablet)),
+      `}`,
+      "",
+      block("[data-viewport='tablet']", tablet).trimEnd(),
+      "",
+    );
+  }
+  if (mobile.length) {
+    parts.push(
+      `@media (max-width: ${mobileMax}px) {`,
+      indentBlock(block(":root:not([data-viewport])", mobile)),
+      `}`,
+      "",
+      block("[data-viewport='mobile']", mobile).trimEnd(),
+      "",
+    );
+  }
+  if (desktopForced.length) {
+    parts.push(block("[data-viewport='desktop']", desktopForced).trimEnd(), "");
+  }
+  return parts.join("\n");
+}
+
+function generateCornerCss(): string {
+  return `/* Smooth corners: squircle only when the engine supports it. Fallback is border-radius. */
+:root {
+  --gd-radius-corner-shape: round;
+}
+@supports (corner-shape: squircle) {
+  :root {
+    --gd-radius-corner-shape: squircle;
+  }
+}
+`;
 }
 
 export function generateTokensCss(doc: TokensDocument): string {
@@ -248,13 +467,13 @@ export function generateTokensCss(doc: TokensDocument): string {
   const componentPaths = walkTokens(doc.layers.component).map(([path]) => path);
 
   const rootDecls = [
-    "/* Base (primitives). Theme-independent. PLACEHOLDER values, not the Goodlam brand. */",
+    "/* Base (primitives). Theme-independent. */",
     ...declsForTable(defaults, basePaths, { specials: false }),
     "/* Runtime brand: set --gd-brand; --gd-brand-used follows it until JS applyBrand runs. */",
     `${BRAND_VAR}: ${defaultBrandSource(defaults)};`,
     `${BRAND_USED_VAR}: var(${BRAND_VAR});`,
     `${ON_BRAND_VAR}: ${defaultOnBrandSource(defaults)};`,
-    "/* Role + component. Light / standard is the default. */",
+    "/* Role + component. Light / base is the default. */",
     ...declsForTable(defaults, [...rolePaths, ...componentPaths], {
       specials: true,
     }),
@@ -265,13 +484,15 @@ export function generateTokensCss(doc: TokensDocument): string {
     "",
     block(":root", rootDecls).trimEnd(),
     "",
+    generateCornerCss(),
     "/*",
-    " * Theme and contrast: data-theme=light|dark and data-contrast=standard|high.",
+    " * Theme and mode: data-theme=light|dark and data-mode=base|high-contrast.",
+    " * data-contrast=standard|high is kept as a synonym (standard = base, high = high-contrast).",
     " * html.dark is also honoured when data-theme is not set to light (Fumadocs / Tailwind).",
-    " * prefers-contrast: more applies high contrast unless data-contrast forces a value.",
-    " * --gd-brand (user source) is not overwritten in dark/high.",
+    " * prefers-contrast: more applies high contrast unless data-mode or data-contrast forces a value.",
+    " * --gd-brand (user source) is not overwritten in dark or high-contrast.",
     " * Dark softening of a too-contrasty brand and black/white on-brand run in JS (applyBrand).",
-    " * brand.color.hover comes from tokens (Figma), not a mix formula.",
+    " * The mode axis is extensible (later inclusive modes can be added next to base and high-contrast).",
     " */",
     "",
   ];
@@ -286,10 +507,19 @@ export function generateTokensCss(doc: TokensDocument): string {
   ];
   parts.push(block("[data-theme='light']", lightReset).trimEnd(), "");
 
-  for (const theme of ["light", "dark"] as const) {
-    for (const contrast of ["standard", "high"] as const) {
-      if (theme === "light" && contrast === "standard") continue;
-      const themeDoc = doc.themes[theme]?.[contrast];
+  const themeNames = Object.keys(doc.themes).length
+    ? (Object.keys(doc.themes) as Array<"light" | "dark">)
+    : (["light", "dark"] as const);
+
+  for (const theme of themeNames) {
+    const modes = Object.keys(
+      doc.themes[theme] ?? { base: {}, "high-contrast": {} },
+    );
+    for (const rawMode of modes) {
+      const mode = normalizeMode(rawMode);
+      if (theme === "light" && mode === "base") continue;
+      const themeDoc =
+        doc.themes[theme]?.[rawMode] ?? doc.themes[theme]?.[mode];
       const overlay = collectLayers(themeDoc?.layers);
       const merged = new Map(defaults);
       for (const [path, token] of overlay) merged.set(path, token);
@@ -302,7 +532,7 @@ export function generateTokensCss(doc: TokensDocument): string {
         if (token) {
           const value = isAlias(token.$value)
             ? `var(${cssVarName(aliasPath(token.$value))})`
-            : cssValue(token.$value);
+            : cssValue(token.$value, token);
           decls.push(`${ON_BRAND_VAR}: ${value};`);
         }
       }
@@ -315,25 +545,23 @@ export function generateTokensCss(doc: TokensDocument): string {
       );
       if (decls.length === 0) continue;
 
-      const attrSelectors = themeSelectors(theme, contrast, false);
+      const attrSelectors = themeSelectors(theme, mode, false);
       if (attrSelectors.length) {
         parts.push(block(joinSelectors(attrSelectors), decls).trimEnd(), "");
       }
-      if (contrast === "high") {
-        const mediaSelectors = themeSelectors(theme, "high", true);
+      if (isHighMode(mode)) {
+        const mediaSelectors = themeSelectors(theme, mode, true);
         parts.push(
           `@media (prefers-contrast: more) {`,
-          block(joinSelectors(mediaSelectors), decls)
-            .trimEnd()
-            .split("\n")
-            .map((line) => (line ? `  ${line}` : line))
-            .join("\n"),
+          indentBlock(block(joinSelectors(mediaSelectors), decls)),
           `}`,
           "",
         );
       }
     }
   }
+
+  parts.push(generateViewportCss(doc, defaults));
 
   return `${parts.join("\n").trimEnd()}\n`;
 }
@@ -342,7 +570,9 @@ function themeKey(
   path: string,
   type: string | undefined,
   value: unknown,
+  token?: TokenNode,
 ): string | undefined {
+  if (token && isProgressiveCorner(token)) return undefined;
   const tail = path.replace(/\./g, "-");
   if (
     type === "color" ||
@@ -350,16 +580,29 @@ function themeKey(
   ) {
     return `--color-gd-${tail}`;
   }
+  if (path.startsWith("size."))
+    return `--spacing-gd-${path.slice("size.".length)}`;
   if (path.startsWith("space."))
     return `--spacing-gd-${path.slice("space.".length)}`;
   if (path.startsWith("radius."))
     return `--radius-gd-${path.slice("radius.".length)}`;
+  if (path.startsWith("typography.size."))
+    return `--text-gd-${path.slice("typography.size.".length)}`;
+  if (path.startsWith("typography.line-height."))
+    return `--leading-gd-${path.slice("typography.line-height.".length)}`;
+  if (path.startsWith("typography.gap."))
+    return `--spacing-gd-gap-${path.slice("typography.gap.".length)}`;
   if (path.startsWith("font.size."))
     return `--text-gd-${path.slice("font.size.".length)}`;
   if (path.startsWith("font.family."))
     return `--font-gd-${path.slice("font.family.".length)}`;
   if (path.startsWith("font.weight."))
     return `--font-weight-gd-${path.slice("font.weight.".length)}`;
+  if (path.startsWith("letter-spacing."))
+    return `--tracking-gd-${path.slice("letter-spacing.".length)}`;
+  if (path.startsWith("shadow."))
+    return `--shadow-gd-${path.slice("shadow.".length).replace(/\./g, "-")}`;
+  if (type === "shadow") return `--shadow-gd-${tail}`;
   if (type === "dimension") return undefined;
   return undefined;
 }
@@ -383,7 +626,7 @@ export function generateThemeCssFromTokens(doc: TokensDocument): string {
   ];
   const seen = new Set(lines);
   for (const [path, token] of defaults) {
-    const key = themeKey(path, token.$type, token.$value);
+    const key = themeKey(path, token.$type, token.$value, token);
     if (!key) continue;
     const line = `  ${key}: var(${cssVarName(path)});`;
     if (seen.has(line)) continue;
@@ -405,7 +648,9 @@ function tsString(value: string): string {
 
 export function generateTokensTs(doc: TokensDocument): string {
   const defaults = collectLayers(doc.layers);
-  const entries = [...defaults.entries()];
+  const entries = [...defaults.entries()].filter(
+    ([, token]) => !isProgressiveCorner(token),
+  );
   const names = entries.map(([path]) => path);
   const union = names.map((name) => `  | ${tsString(name)}`).join("\n");
   const cssUnion = names
@@ -421,7 +666,7 @@ export function generateTokensTs(doc: TokensDocument): string {
           ? `var(${BRAND_USED_VAR})`
           : path === ON_BRAND_TOKEN_PATH
             ? `var(${ON_BRAND_VAR})`
-            : cssValue(token.$value);
+            : cssValue(token.$value, token);
       return `  ${tsString(path)}: ${tsString(value)},`;
     })
     .join("\n");
@@ -542,6 +787,7 @@ function deepMerge(
 export function loadTokensDocument(specDir = defaultSpecDir()): TokensDocument {
   const manifest = loadJson<{
     collections?: Record<string, { file: string }>;
+    axes?: DisplayAxes;
     themes?: Record<
       string,
       Record<
@@ -559,7 +805,8 @@ export function loadTokensDocument(specDir = defaultSpecDir()): TokensDocument {
   const themes: TokensDocument["themes"] = {};
   for (const [themeName, theme] of Object.entries(manifest.themes ?? {})) {
     themes[themeName] = {};
-    for (const [contrast, block] of Object.entries(theme ?? {})) {
+    for (const [rawMode, block] of Object.entries(theme ?? {})) {
+      const mode = normalizeMode(rawMode);
       const overlay: Record<string, JsonObject> = {};
       for (const rel of block.overrides ?? []) {
         const file = loadJson<{ layers?: Record<string, JsonObject> }>(
@@ -569,14 +816,14 @@ export function loadTokensDocument(specDir = defaultSpecDir()): TokensDocument {
           overlay[layer] = deepMerge(overlay[layer], tree);
         }
       }
-      themes[themeName][contrast] = {
+      themes[themeName][mode] = {
         status: block.status,
         layers: overlay,
       };
     }
   }
 
-  return { layers, themes };
+  return { layers, themes, axes: manifest.axes };
 }
 
 export function loadDefaultSources(specDir = defaultSpecDir()): {

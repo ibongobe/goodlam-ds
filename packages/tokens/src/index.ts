@@ -1,8 +1,10 @@
 export const tokensPackage = "@goodlam/tokens" as const;
 
 export type {
+  AppearanceMode,
   BrandResolveInput,
   BrandResolveResult,
+  ContrastLevel,
   OnBrandForeground,
   Srgb,
 } from "./contrast";
@@ -14,6 +16,7 @@ export {
   BRAND_VAR,
   contrastRatio,
   formatHex,
+  isHighContrastMode,
   ON_BRAND_VAR,
   onBrandForeground,
   parseColor,

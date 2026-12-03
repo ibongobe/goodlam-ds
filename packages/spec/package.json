@@ -4,7 +4,7 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "JSON Schema (draft 2020-12) and placeholder source-of-truth examples for Goodlam DS.",
+  "description": "JSON Schema (draft 2020-12) and source-of-truth examples for Goodlam DS.",
   "scripts": {
     "validate": "node scripts/validate.mjs",
     "test": "vitest run",

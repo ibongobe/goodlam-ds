@@ -120,7 +120,11 @@
         "letterSpacing": {
           "anyOf": [
             { "$ref": "#/$defs/alias" },
-            { "$ref": "#/$defs/dimensionValue" }
+            { "$ref": "#/$defs/dimensionValue" },
+            {
+              "type": "number",
+              "description": "Percent of font-size (Figma tracking). CSS emits em: -2.3 → -0.023em."
+            }
           ]
         },
         "lineHeight": {

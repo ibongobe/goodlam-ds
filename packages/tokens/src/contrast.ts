@@ -22,11 +22,24 @@ export type Srgb = readonly [number, number, number];
 
 export type OnBrandForeground = "#000000" | "#ffffff";
 
+export type AppearanceMode = "base" | "high-contrast";
+export type ContrastLevel = "standard" | "high";
+
 export interface BrandResolveInput {
   brand: string;
   background: string;
   theme: "light" | "dark";
-  contrast: "standard" | "high";
+  /** Preferred axis name. high-contrast disables dark-theme brand softening. */
+  mode?: AppearanceMode | string;
+  /** @deprecated use mode; standard = base, high = high-contrast */
+  contrast?: ContrastLevel | string;
+}
+
+export function isHighContrastMode(input: {
+  mode?: string;
+  contrast?: string;
+}): boolean {
+  return input.mode === "high-contrast" || input.contrast === "high";
 }
 
 export interface BrandResolveResult {
@@ -194,7 +207,7 @@ export function resolveBrand(input: BrandResolveInput): BrandResolveResult {
   const brandRgb = parseColor(input.brand);
   const backgroundRgb = parseColor(input.background);
   const brand = formatHex(brandRgb);
-  const shouldSoften = input.theme === "dark" && input.contrast === "standard";
+  const shouldSoften = input.theme === "dark" && !isHighContrastMode(input);
   const usedRgb = shouldSoften
     ? adjustBrandForDarkBackground(brandRgb, backgroundRgb)
     : brandRgb;

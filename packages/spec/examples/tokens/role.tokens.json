@@ -1,36 +1,103 @@
 {
   "$schema": "../../schemas/token-collection.schema.json",
-  "$description": "Role (семантика). Значения — светлая тема / стандартный контраст; остальные режимы в tokens/themes/. PLACEHOLDER, не бренд Goodlam.",
+  "$description": "Role (семантика). Значения по умолчанию — светлая тема / режим base (Figma day). Тёмная тема и high contrast — в tokens/themes/.",
   "background": {
     "color": {
       "default": {
-        "$value": "{color.neutral.0}",
-        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
         "$type": "color",
+        "$value": "{background.color.index-1}",
+        "$description": "Основной фон страницы. Совпадает с bg/index-1 из Figma (в day это белый).",
         "$extensions": {
           "com.goodlam": {
-            "placeholder": true
+            "source": "figma-variable",
+            "layer": "role"
+          }
+        }
+      },
+      "index-0": {
+        "$type": "color",
+        "$value": "{color.neutral.25}",
+        "$description": "Фон index-0, Figma day.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "figma": "bg/index-0"
+          }
+        }
+      },
+      "index-1": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Фон index-1, Figma day.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "figma": "bg/index-1"
+          }
+        }
+      },
+      "index-2": {
+        "$type": "color",
+        "$value": "{color.neutral.25}",
+        "$description": "Фон index-2, Figma day. В day совпадает с index-0.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "figma": "bg/index-2"
+          }
+        }
+      },
+      "index-4": {
+        "$type": "color",
+        "$value": "{color.neutral.75}",
+        "$description": "Фон index-4, Figma day.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "figma": "bg/index-4"
+          }
+        }
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.neutral.975}",
+        "$description": "Инверсный фон, Figma day.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "figma": "bg/index-inverse"
           }
         }
       },
       "subtle": {
-        "$value": "{color.neutral.50}",
-        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
         "$type": "color",
+        "$value": "{background.color.index-2}",
+        "$description": "Семантический тонкий фон, ссылка на index-2.",
         "$extensions": {
           "com.goodlam": {
-            "placeholder": true
+            "source": "figma-variable",
+            "layer": "role"
           }
         }
       },
       "transparent": {
         "$type": "color",
-        "$value": "{color.transparent}",
-        "$description": "PLACEHOLDER — полностью прозрачный цвет для семантических ссылок (компоненты не ссылаются на base).",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "hex": "#000000",
+          "alpha": 0
+        },
+        "$description": "Полностью прозрачный цвет.",
         "$extensions": {
           "com.goodlam": {
-            "placeholder": true,
-            "status": "placeholder"
+            "source": "utility",
+            "layer": "role"
           }
         }
       }
@@ -39,36 +106,1120 @@
   "text": {
     "color": {
       "default": {
-        "$value": "{color.neutral.900}",
-        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
         "$type": "color",
+        "$value": "{color.neutral.975}",
+        "$description": "Основной текст, Figma fg/primary (day).",
         "$extensions": {
           "com.goodlam": {
-            "placeholder": true
+            "source": "figma-variable",
+            "layer": "role",
+            "figma": "fg/primary"
+          }
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.neutral.600}",
+        "$description": "Вторичный текст, Figma fg/secondary (day).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "figma": "fg/secondary"
+          }
+        }
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.neutral.400}",
+        "$description": "Приглушённый текст, Figma fg/muted (day).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "figma": "fg/muted"
           }
         }
       },
       "on-brand": {
-        "$value": "{color.neutral.0}",
-        "$description": "PLACEHOLDER — запасное значение до расчёта в runtime, не бренд Goodlam. Текст на заливке бренда считается автоматически (чёрный или белый по WCAG 2). В Figma вручную не задаётся.",
         "$type": "color",
+        "$value": "{color.neutral.1000}",
+        "$description": "Запасное значение. В продукте цвет считает applyBrand: чёрный или белый по контрасту WCAG 2.",
         "$extensions": {
           "com.goodlam": {
-            "placeholder": true
+            "source": "runtime-fallback",
+            "layer": "role"
+          }
+        }
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.neutral.50}",
+        "$description": "Текст на инверсном фоне. В day это светлый текст, как fg/primary ночи.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role"
+          }
+        }
+      }
+    },
+    "style": {
+      "display-xl": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-xl}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.display-xl}",
+            "lineHeight": "{typography.line-height.display-xl}"
+          },
+          "$description": "Стиль display-xl / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-xl}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.display-xl}",
+            "lineHeight": "{typography.line-height.display-xl}"
+          },
+          "$description": "Стиль display-xl / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-xl}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.display-xl}",
+            "lineHeight": "{typography.line-height.display-xl}"
+          },
+          "$description": "Стиль display-xl / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-xl}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.display-xl}",
+            "lineHeight": "{typography.line-height.display-xl}"
+          },
+          "$description": "Стиль display-xl / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-xl}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.display-xl}",
+            "lineHeight": "{typography.line-height.display-xl}"
+          },
+          "$description": "Стиль display-xl / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        }
+      },
+      "display-lg": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-lg}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.display-lg}",
+            "lineHeight": "{typography.line-height.display-lg}"
+          },
+          "$description": "Стиль display-lg / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-lg}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.display-lg}",
+            "lineHeight": "{typography.line-height.display-lg}"
+          },
+          "$description": "Стиль display-lg / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-lg}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.display-lg}",
+            "lineHeight": "{typography.line-height.display-lg}"
+          },
+          "$description": "Стиль display-lg / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-lg}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.display-lg}",
+            "lineHeight": "{typography.line-height.display-lg}"
+          },
+          "$description": "Стиль display-lg / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-lg}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.display-lg}",
+            "lineHeight": "{typography.line-height.display-lg}"
+          },
+          "$description": "Стиль display-lg / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        }
+      },
+      "display-md": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-md}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.display-md}",
+            "lineHeight": "{typography.line-height.display-md}"
+          },
+          "$description": "Стиль display-md / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-md}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.display-md}",
+            "lineHeight": "{typography.line-height.display-md}"
+          },
+          "$description": "Стиль display-md / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-md}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.display-md}",
+            "lineHeight": "{typography.line-height.display-md}"
+          },
+          "$description": "Стиль display-md / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-md}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.display-md}",
+            "lineHeight": "{typography.line-height.display-md}"
+          },
+          "$description": "Стиль display-md / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-md}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.display-md}",
+            "lineHeight": "{typography.line-height.display-md}"
+          },
+          "$description": "Стиль display-md / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        }
+      },
+      "display-sm": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-sm}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.display-sm}",
+            "lineHeight": "{typography.line-height.display-sm}"
+          },
+          "$description": "Стиль display-sm / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-sm}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.display-sm}",
+            "lineHeight": "{typography.line-height.display-sm}"
+          },
+          "$description": "Стиль display-sm / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-sm}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.display-sm}",
+            "lineHeight": "{typography.line-height.display-sm}"
+          },
+          "$description": "Стиль display-sm / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-sm}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.display-sm}",
+            "lineHeight": "{typography.line-height.display-sm}"
+          },
+          "$description": "Стиль display-sm / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-sm}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.display-sm}",
+            "lineHeight": "{typography.line-height.display-sm}"
+          },
+          "$description": "Стиль display-sm / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        }
+      },
+      "heading-xl": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-xl}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.heading-xl}",
+            "lineHeight": "{typography.line-height.heading-xl}"
+          },
+          "$description": "Стиль heading-xl / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-xl}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.heading-xl}",
+            "lineHeight": "{typography.line-height.heading-xl}"
+          },
+          "$description": "Стиль heading-xl / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-xl}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.heading-xl}",
+            "lineHeight": "{typography.line-height.heading-xl}"
+          },
+          "$description": "Стиль heading-xl / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-xl}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.heading-xl}",
+            "lineHeight": "{typography.line-height.heading-xl}"
+          },
+          "$description": "Стиль heading-xl / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-xl}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.heading-xl}",
+            "lineHeight": "{typography.line-height.heading-xl}"
+          },
+          "$description": "Стиль heading-xl / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        }
+      },
+      "heading-lg": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-lg}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.heading-lg}",
+            "lineHeight": "{typography.line-height.heading-lg}"
+          },
+          "$description": "Стиль heading-lg / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-lg}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.heading-lg}",
+            "lineHeight": "{typography.line-height.heading-lg}"
+          },
+          "$description": "Стиль heading-lg / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-lg}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.heading-lg}",
+            "lineHeight": "{typography.line-height.heading-lg}"
+          },
+          "$description": "Стиль heading-lg / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-lg}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.heading-lg}",
+            "lineHeight": "{typography.line-height.heading-lg}"
+          },
+          "$description": "Стиль heading-lg / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-lg}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.heading-lg}",
+            "lineHeight": "{typography.line-height.heading-lg}"
+          },
+          "$description": "Стиль heading-lg / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        }
+      },
+      "heading-md": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-md}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.heading-md}",
+            "lineHeight": "{typography.line-height.heading-md}"
+          },
+          "$description": "Стиль heading-md / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-md}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.heading-md}",
+            "lineHeight": "{typography.line-height.heading-md}"
+          },
+          "$description": "Стиль heading-md / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-md}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.heading-md}",
+            "lineHeight": "{typography.line-height.heading-md}"
+          },
+          "$description": "Стиль heading-md / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-md}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.heading-md}",
+            "lineHeight": "{typography.line-height.heading-md}"
+          },
+          "$description": "Стиль heading-md / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-md}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.heading-md}",
+            "lineHeight": "{typography.line-height.heading-md}"
+          },
+          "$description": "Стиль heading-md / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        }
+      },
+      "body-marketing": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-marketing}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.body-marketing}",
+            "lineHeight": "{typography.line-height.body-marketing}"
+          },
+          "$description": "Стиль body-marketing / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-marketing}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.body-marketing}",
+            "lineHeight": "{typography.line-height.body-marketing}"
+          },
+          "$description": "Стиль body-marketing / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-marketing}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.body-marketing}",
+            "lineHeight": "{typography.line-height.body-marketing}"
+          },
+          "$description": "Стиль body-marketing / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-marketing}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.body-marketing}",
+            "lineHeight": "{typography.line-height.body-marketing}"
+          },
+          "$description": "Стиль body-marketing / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-marketing}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.body-marketing}",
+            "lineHeight": "{typography.line-height.body-marketing}"
+          },
+          "$description": "Стиль body-marketing / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        }
+      },
+      "body-primary": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-primary}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.body-primary}",
+            "lineHeight": "{typography.line-height.body-primary}"
+          },
+          "$description": "Стиль body-primary / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-primary}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.body-primary}",
+            "lineHeight": "{typography.line-height.body-primary}"
+          },
+          "$description": "Стиль body-primary / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-primary}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.body-primary}",
+            "lineHeight": "{typography.line-height.body-primary}"
+          },
+          "$description": "Стиль body-primary / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-primary}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.body-primary}",
+            "lineHeight": "{typography.line-height.body-primary}"
+          },
+          "$description": "Стиль body-primary / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-primary}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.body-primary}",
+            "lineHeight": "{typography.line-height.body-primary}"
+          },
+          "$description": "Стиль body-primary / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        }
+      },
+      "body-secondary": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-secondary}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.body-secondary}",
+            "lineHeight": "{typography.line-height.body-secondary}"
+          },
+          "$description": "Стиль body-secondary / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-secondary}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.body-secondary}",
+            "lineHeight": "{typography.line-height.body-secondary}"
+          },
+          "$description": "Стиль body-secondary / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-secondary}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.body-secondary}",
+            "lineHeight": "{typography.line-height.body-secondary}"
+          },
+          "$description": "Стиль body-secondary / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-secondary}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.body-secondary}",
+            "lineHeight": "{typography.line-height.body-secondary}"
+          },
+          "$description": "Стиль body-secondary / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-secondary}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.body-secondary}",
+            "lineHeight": "{typography.line-height.body-secondary}"
+          },
+          "$description": "Стиль body-secondary / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        }
+      },
+      "body-small": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-small}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.body-small}",
+            "lineHeight": "{typography.line-height.body-small}"
+          },
+          "$description": "Стиль body-small / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-small}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.body-small}",
+            "lineHeight": "{typography.line-height.body-small}"
+          },
+          "$description": "Стиль body-small / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-small}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.body-small}",
+            "lineHeight": "{typography.line-height.body-small}"
+          },
+          "$description": "Стиль body-small / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-small}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.body-small}",
+            "lineHeight": "{typography.line-height.body-small}"
+          },
+          "$description": "Стиль body-small / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-small}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.body-small}",
+            "lineHeight": "{typography.line-height.body-small}"
+          },
+          "$description": "Стиль body-small / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        }
+      },
+      "body-micro": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-micro}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.body-micro}",
+            "lineHeight": "{typography.line-height.body-micro}"
+          },
+          "$description": "Стиль body-micro / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-micro}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.body-micro}",
+            "lineHeight": "{typography.line-height.body-micro}"
+          },
+          "$description": "Стиль body-micro / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-micro}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.body-micro}",
+            "lineHeight": "{typography.line-height.body-micro}"
+          },
+          "$description": "Стиль body-micro / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-micro}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.body-micro}",
+            "lineHeight": "{typography.line-height.body-micro}"
+          },
+          "$description": "Стиль body-micro / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-micro}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.body-micro}",
+            "lineHeight": "{typography.line-height.body-micro}"
+          },
+          "$description": "Стиль body-micro / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "role"
+            }
           }
         }
       }
     },
     "font": {
-      "size": {
-        "sm": {
-          "$type": "dimension",
-          "$value": "{font.size.sm}",
-          "$description": "PLACEHOLDER — семантическая ссылка на размер шрифта sm.",
+      "family": {
+        "sans": {
+          "$type": "fontFamily",
+          "$value": "{font.family.sans}",
+          "$description": "Семейство sans (Inter).",
           "$extensions": {
             "com.goodlam": {
-              "placeholder": true,
-              "status": "placeholder"
+              "source": "decision-t16u",
+              "layer": "role"
             }
           }
         }
@@ -77,80 +1228,620 @@
         "medium": {
           "$type": "fontWeight",
           "$value": "{font.weight.medium}",
-          "$description": "PLACEHOLDER — семантическая ссылка на начертание medium.",
+          "$description": "Семантическое начертание medium.",
           "$extensions": {
             "com.goodlam": {
-              "placeholder": true,
-              "status": "placeholder"
+              "source": "decision-t16u",
+              "layer": "role"
             }
           }
         }
       },
-      "family": {
-        "sans": {
-          "$type": "fontFamily",
-          "$value": "{font.family.sans}",
-          "$description": "PLACEHOLDER — семантическая ссылка на семейство sans. Пара шрифтов — в rules.json и в Figma Text styles.",
-          "$extensions": {
-            "com.goodlam": {
-              "placeholder": true,
-              "status": "placeholder"
-            }
-          }
-        }
-      },
-      "line-height": {
-        "default": {
-          "$type": "number",
-          "$value": "{font.line-height.default}",
-          "$description": "EXAMPLE / PLACEHOLDER — семантическая ссылка на межстрочный интервал. Значение задаст Евгений.",
-          "$extensions": {
-            "com.goodlam": {
-              "placeholder": true,
-              "status": "example"
-            }
-          }
-        }
-      },
-      "letter-spacing": {
-        "default": {
+      "size": {
+        "sm": {
           "$type": "dimension",
-          "$value": "{font.letter-spacing.default}",
-          "$description": "EXAMPLE / PLACEHOLDER — семантическая ссылка на трекинг. Значение задаст Евгений.",
+          "$value": "{typography.size.body-secondary}",
+          "$description": "Компактный размер текста, совпадает с body-secondary (14px на desktop).",
           "$extensions": {
             "com.goodlam": {
-              "placeholder": true,
-              "status": "example"
+              "source": "figma-variable",
+              "layer": "role"
             }
           }
         }
       }
     }
   },
-  "border": {
-    "color": {
-      "default": {
-        "$value": "{color.neutral.300}",
-        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
-        "$type": "color",
+  "typography": {
+    "size": {
+      "display-xl": {
+        "$type": "dimension",
+        "$value": "{size.80}",
+        "$description": "size роли display-xl. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
         "$extensions": {
           "com.goodlam": {
-            "placeholder": true
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.80}",
+              "tablet": "{size.64}",
+              "mobile": "{size.48}"
+            }
+          }
+        }
+      },
+      "display-lg": {
+        "$type": "dimension",
+        "$value": "{size.64}",
+        "$description": "size роли display-lg. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.64}",
+              "tablet": "{size.48}",
+              "mobile": "{size.40}"
+            }
+          }
+        }
+      },
+      "display-md": {
+        "$type": "dimension",
+        "$value": "{size.48}",
+        "$description": "size роли display-md. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.48}",
+              "tablet": "{size.40}",
+              "mobile": "{size.32}"
+            }
+          }
+        }
+      },
+      "display-sm": {
+        "$type": "dimension",
+        "$value": "{size.40}",
+        "$description": "size роли display-sm. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.40}",
+              "tablet": "{size.32}",
+              "mobile": "{size.24}"
+            }
+          }
+        }
+      },
+      "heading-xl": {
+        "$type": "dimension",
+        "$value": "{size.32}",
+        "$description": "size роли heading-xl. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.32}",
+              "tablet": "{size.28}",
+              "mobile": "{size.24}"
+            }
+          }
+        }
+      },
+      "heading-lg": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "size роли heading-lg. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.24}",
+              "tablet": "{size.20}",
+              "mobile": "{size.18}"
+            }
+          }
+        }
+      },
+      "heading-md": {
+        "$type": "dimension",
+        "$value": "{size.20}",
+        "$description": "size роли heading-md. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.20}",
+              "tablet": "{size.18}",
+              "mobile": "{size.16}"
+            }
+          }
+        }
+      },
+      "body-marketing": {
+        "$type": "dimension",
+        "$value": "{size.18}",
+        "$description": "size роли body-marketing. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.18}",
+              "tablet": "{size.18}",
+              "mobile": "{size.16}"
+            }
+          }
+        }
+      },
+      "body-primary": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "size роли body-primary. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.16}",
+              "tablet": "{size.16}",
+              "mobile": "{size.14}"
+            }
+          }
+        }
+      },
+      "body-secondary": {
+        "$type": "dimension",
+        "$value": "{size.14}",
+        "$description": "size роли body-secondary. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.14}",
+              "tablet": "{size.14}",
+              "mobile": "{size.12}"
+            }
+          }
+        }
+      },
+      "body-small": {
+        "$type": "dimension",
+        "$value": "{size.12}",
+        "$description": "size роли body-small. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.12}",
+              "tablet": "{size.12}",
+              "mobile": "{size.10}"
+            }
+          }
+        }
+      },
+      "body-micro": {
+        "$type": "dimension",
+        "$value": "{size.10}",
+        "$description": "size роли body-micro. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.10}",
+              "tablet": "{size.10}",
+              "mobile": "{size.8}"
+            }
           }
         }
       }
-    }
-  },
-  "focus": {
-    "ring": {
-      "color": {
-        "default": {
-          "$value": "{brand.color.default}",
-          "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam.",
-          "$type": "color",
-          "$extensions": {
-            "com.goodlam": {
-              "placeholder": true
+    },
+    "line-height": {
+      "display-xl": {
+        "$type": "dimension",
+        "$value": "{size.96}",
+        "$description": "line-height роли display-xl. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.96}",
+              "tablet": "{size.72}",
+              "mobile": "{size.56}"
+            }
+          }
+        }
+      },
+      "display-lg": {
+        "$type": "dimension",
+        "$value": "{size.72}",
+        "$description": "line-height роли display-lg. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.72}",
+              "tablet": "{size.56}",
+              "mobile": "{size.48}"
+            }
+          }
+        }
+      },
+      "display-md": {
+        "$type": "dimension",
+        "$value": "{size.56}",
+        "$description": "line-height роли display-md. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.56}",
+              "tablet": "{size.48}",
+              "mobile": "{size.40}"
+            }
+          }
+        }
+      },
+      "display-sm": {
+        "$type": "dimension",
+        "$value": "{size.48}",
+        "$description": "line-height роли display-sm. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.48}",
+              "tablet": "{size.40}",
+              "mobile": "{size.32}"
+            }
+          }
+        }
+      },
+      "heading-xl": {
+        "$type": "dimension",
+        "$value": "{size.40}",
+        "$description": "line-height роли heading-xl. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.40}",
+              "tablet": "{size.32}",
+              "mobile": "{size.32}"
+            }
+          }
+        }
+      },
+      "heading-lg": {
+        "$type": "dimension",
+        "$value": "{size.32}",
+        "$description": "line-height роли heading-lg. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.32}",
+              "tablet": "{size.28}",
+              "mobile": "{size.24}"
+            }
+          }
+        }
+      },
+      "heading-md": {
+        "$type": "dimension",
+        "$value": "{size.28}",
+        "$description": "line-height роли heading-md. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.28}",
+              "tablet": "{size.24}",
+              "mobile": "{size.22}"
+            }
+          }
+        }
+      },
+      "body-marketing": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "line-height роли body-marketing. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.24}",
+              "tablet": "{size.24}",
+              "mobile": "{size.22}"
+            }
+          }
+        }
+      },
+      "body-primary": {
+        "$type": "dimension",
+        "$value": "{size.22}",
+        "$description": "line-height роли body-primary. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.22}",
+              "tablet": "{size.22}",
+              "mobile": "{size.20}"
+            }
+          }
+        }
+      },
+      "body-secondary": {
+        "$type": "dimension",
+        "$value": "{size.20}",
+        "$description": "line-height роли body-secondary. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.20}",
+              "tablet": "{size.20}",
+              "mobile": "{size.18}"
+            }
+          }
+        }
+      },
+      "body-small": {
+        "$type": "dimension",
+        "$value": "{size.18}",
+        "$description": "line-height роли body-small. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.18}",
+              "tablet": "{size.18}",
+              "mobile": "{size.16}"
+            }
+          }
+        }
+      },
+      "body-micro": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "line-height роли body-micro. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "role",
+            "viewport": {
+              "desktop": "{size.16}",
+              "tablet": "{size.16}",
+              "mobile": "{size.12}"
+            }
+          }
+        }
+      }
+    },
+    "gap": {
+      "display-xl": {
+        "$type": "dimension",
+        "$value": "{size.48}",
+        "$description": "Рекомендованный отступ после display-xl до следующего элемента. На доске Type group gap не был variable.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "role",
+            "unboundInFigma": true,
+            "viewport": {
+              "desktop": "{size.48}",
+              "tablet": "{size.40}",
+              "mobile": "{size.32}"
+            }
+          }
+        }
+      },
+      "display-lg": {
+        "$type": "dimension",
+        "$value": "{size.40}",
+        "$description": "Рекомендованный отступ после display-lg до следующего элемента. На доске Type group gap не был variable.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "role",
+            "unboundInFigma": true,
+            "viewport": {
+              "desktop": "{size.40}",
+              "tablet": "{size.32}",
+              "mobile": "{size.24}"
+            }
+          }
+        }
+      },
+      "display-md": {
+        "$type": "dimension",
+        "$value": "{size.32}",
+        "$description": "Рекомендованный отступ после display-md до следующего элемента. На доске Type group gap не был variable.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "role",
+            "unboundInFigma": true,
+            "viewport": {
+              "desktop": "{size.32}",
+              "tablet": "{size.24}",
+              "mobile": "{size.20}"
+            }
+          }
+        }
+      },
+      "display-sm": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "Рекомендованный отступ после display-sm до следующего элемента. На доске Type group gap не был variable.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "role",
+            "unboundInFigma": true,
+            "viewport": {
+              "desktop": "{size.24}",
+              "tablet": "{size.20}",
+              "mobile": "{size.16}"
+            }
+          }
+        }
+      },
+      "heading-xl": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "Рекомендованный отступ после heading-xl до следующего элемента. На доске Type group gap не был variable.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "role",
+            "unboundInFigma": true,
+            "viewport": {
+              "desktop": "{size.16}",
+              "tablet": "{size.16}",
+              "mobile": "{size.16}"
+            }
+          }
+        }
+      },
+      "heading-lg": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "Рекомендованный отступ после heading-lg до следующего элемента. На доске Type group gap не был variable.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "role",
+            "unboundInFigma": true,
+            "viewport": {
+              "desktop": "{size.16}",
+              "tablet": "{size.12}",
+              "mobile": "{size.10}"
+            }
+          }
+        }
+      },
+      "heading-md": {
+        "$type": "dimension",
+        "$value": "{size.12}",
+        "$description": "Рекомендованный отступ после heading-md до следующего элемента. На доске Type group gap не был variable.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "role",
+            "unboundInFigma": true,
+            "viewport": {
+              "desktop": "{size.12}",
+              "tablet": "{size.10}",
+              "mobile": "{size.8}"
+            }
+          }
+        }
+      },
+      "body-marketing": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "Рекомендованный отступ после body-marketing до следующего элемента. На доске Type group gap не был variable.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "role",
+            "unboundInFigma": true,
+            "viewport": {
+              "desktop": "{size.16}",
+              "tablet": "{size.16}",
+              "mobile": "{size.16}"
+            }
+          }
+        }
+      },
+      "body-primary": {
+        "$type": "dimension",
+        "$value": "{size.8}",
+        "$description": "Рекомендованный отступ после body-primary до следующего элемента. На доске Type group gap не был variable.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "role",
+            "unboundInFigma": true,
+            "viewport": {
+              "desktop": "{size.8}",
+              "tablet": "{size.8}",
+              "mobile": "{size.8}"
+            }
+          }
+        }
+      },
+      "body-secondary": {
+        "$type": "dimension",
+        "$value": "{size.6}",
+        "$description": "Рекомендованный отступ после body-secondary до следующего элемента. На доске Type group gap не был variable.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "role",
+            "unboundInFigma": true,
+            "viewport": {
+              "desktop": "{size.6}",
+              "tablet": "{size.6}",
+              "mobile": "{size.6}"
+            }
+          }
+        }
+      },
+      "body-small": {
+        "$type": "dimension",
+        "$value": "{size.2}",
+        "$description": "Рекомендованный отступ после body-small до следующего элемента. На доске Type group gap не был variable.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "role",
+            "unboundInFigma": true,
+            "viewport": {
+              "desktop": "{size.2}",
+              "tablet": "{size.2}",
+              "mobile": "{size.2}"
+            }
+          }
+        }
+      },
+      "body-micro": {
+        "$type": "dimension",
+        "$value": "{size.0}",
+        "$description": "Рекомендованный отступ после body-micro до следующего элемента. На доске Type group gap не был variable.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "role",
+            "unboundInFigma": true,
+            "viewport": {
+              "desktop": "{size.0}",
+              "tablet": "{size.0}",
+              "mobile": "{size.0}"
             }
           }
         }
@@ -160,23 +1851,14 @@
   "brand": {
     "color": {
       "default": {
-        "$value": "{color.accent}",
-        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam. Токен, который конечный пользователь может сменить. Не бренд Goodlam.",
         "$type": "color",
+        "$value": "{color.green.500}",
+        "$description": "Брендовый цвет. Пользователь может менять. По умолчанию ссылается на color.green.500 (#00fb64). Hover в этом съёме Figma не задан.",
         "$extensions": {
           "com.goodlam": {
-            "placeholder": true,
+            "source": "figma-variable",
+            "layer": "role",
             "userEditable": true
-          }
-        }
-      },
-      "hover": {
-        "$value": "{color.neutral.800}",
-        "$description": "PLACEHOLDER — нейтральное значение, не бренд Goodlam. Hover бренда задаётся в Figma (не выводится формулой смешения).",
-        "$type": "color",
-        "$extensions": {
-          "com.goodlam": {
-            "placeholder": true
           }
         }
       }
@@ -186,26 +1868,48 @@
     "border": {
       "radius": {
         "$type": "dimension",
-        "$value": "{radius.md}",
-        "$description": "PLACEHOLDER — радиус контролов. Компоненты ссылаются сюда, а не на base.",
+        "$value": "{radius.6}",
+        "$description": "Радиус контролов по умолчанию. В этом съёме отдельного токена не было; 6 есть в шкале радиусов (Data dense UI). Не считать окончательным компонентным решением.",
         "$extensions": {
           "com.goodlam": {
-            "placeholder": true,
-            "status": "placeholder"
+            "source": "placeholder-mapped",
+            "layer": "role"
           }
         }
       }
     },
-    "focus": {
-      "outline-width": {
-        "$type": "dimension",
-        "$value": "{stroke.focus}",
-        "$description": "PLACEHOLDER — толщина кольца фокуса на уровне роли.",
-        "$extensions": {
-          "com.goodlam": {
-            "placeholder": true,
-            "status": "placeholder"
-          }
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{size.12}",
+      "$description": "Горизонтальный паддинг контролов, пока 12px из шкалы size.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "placeholder-mapped",
+          "layer": "role",
+          "notes": "В съёме Figma паддинга кнопки не было. 12px совпадает с прежним placeholder и есть в шкале size. Не утверждённый компонент."
+        }
+      }
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{size.6}",
+      "$description": "Вертикальный паддинг контролов, пока 6px из шкалы size.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "placeholder-mapped",
+          "layer": "role",
+          "notes": "В съёме паддинга кнопки не было. 6px есть в шкале size."
+        }
+      }
+    },
+    "disabled-opacity": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "Прозрачность disabled. В съёме не задана; 0.5 оставлено как прежний placeholder и совпадает с opacity/50.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "placeholder",
+          "layer": "role"
         }
       }
     }

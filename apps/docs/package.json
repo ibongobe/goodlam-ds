@@ -23,7 +23,8 @@
     "@goodlam/react": "workspace:*",
     "@goodlam/tokens": "workspace:*",
     "react-aria-components": "^1.22.1",
-    "tailwind-variants": "^4.1.0"
+    "tailwind-variants": "^4.1.0",
+    "@goodlam/spec": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",

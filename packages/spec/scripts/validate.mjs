@@ -115,11 +115,22 @@ export function resolveAlias(ref, table, stack = []) {
   return { ok: true, path, token };
 }
 
+export function collectAliasStrings(value, acc = []) {
+  if (typeof value === "string" && ALIAS.test(value)) {
+    acc.push(value);
+  } else if (Array.isArray(value)) {
+    for (const item of value) collectAliasStrings(item, acc);
+  } else if (value && typeof value === "object") {
+    for (const item of Object.values(value)) collectAliasStrings(item, acc);
+  }
+  return acc;
+}
+
 export function checkAliases(table) {
   const problems = [];
   for (const [path, token] of table) {
-    if (typeof token.$value === "string" && ALIAS.test(token.$value)) {
-      const result = resolveAlias(token.$value, table);
+    for (const ref of collectAliasStrings(token.$value)) {
+      const result = resolveAlias(ref, table);
       if (!result.ok) problems.push(`${path}: ${result.error}`);
     }
   }
@@ -139,11 +150,11 @@ export function checkComponentDoesNotReferenceBase(doc) {
   const check = (layer, label) => {
     if (!layer) return;
     for (const [path, token] of layerPaths(layer)) {
-      if (typeof token.$value === "string" && ALIAS.test(token.$value)) {
-        const target = ALIAS.exec(token.$value)[1];
+      for (const ref of collectAliasStrings(token.$value)) {
+        const target = ALIAS.exec(ref)[1];
         if (basePaths.has(target)) {
           problems.push(
-            `${label}${path}: component tokens must not alias base (${token.$value}); use a role token`,
+            `${label}${path}: component tokens must not alias base (${ref}); use a role token`,
           );
         }
       }

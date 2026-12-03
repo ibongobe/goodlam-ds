@@ -1,0 +1,137 @@
+{
+  "$schema": "../../../schemas/token-theme-overrides.schema.json",
+  "$description": "Тёмная тема / режим base. Соответствует Figma color mode night.",
+  "layers": {
+    "role": {
+      "background": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{background.color.index-1}",
+            "$description": "Основной фон страницы в night — bg/index-1 (#0c0c0d).",
+            "$extensions": {
+              "com.goodlam": {
+                "source": "figma-variable",
+                "layer": "role"
+              }
+            }
+          },
+          "index-0": {
+            "$type": "color",
+            "$value": "{color.neutral.1000}",
+            "$description": "bg/index-0 night.",
+            "$extensions": {
+              "com.goodlam": {
+                "source": "figma-variable",
+                "layer": "role"
+              }
+            }
+          },
+          "index-1": {
+            "$type": "color",
+            "$value": "{color.neutral.925}",
+            "$description": "bg/index-1 night.",
+            "$extensions": {
+              "com.goodlam": {
+                "source": "figma-variable",
+                "layer": "role"
+              }
+            }
+          },
+          "index-2": {
+            "$type": "color",
+            "$value": "{color.neutral.900}",
+            "$description": "bg/index-2 night.",
+            "$extensions": {
+              "com.goodlam": {
+                "source": "figma-variable",
+                "layer": "role"
+              }
+            }
+          },
+          "index-4": {
+            "$type": "color",
+            "$value": "{color.neutral.800}",
+            "$description": "bg/index-4 night.",
+            "$extensions": {
+              "com.goodlam": {
+                "source": "figma-variable",
+                "layer": "role"
+              }
+            }
+          },
+          "inverse": {
+            "$type": "color",
+            "$value": "{color.neutral.25}",
+            "$description": "bg/index-inverse night.",
+            "$extensions": {
+              "com.goodlam": {
+                "source": "figma-variable",
+                "layer": "role"
+              }
+            }
+          }
+        }
+      },
+      "text": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.neutral.50}",
+            "$description": "fg/primary night.",
+            "$extensions": {
+              "com.goodlam": {
+                "source": "figma-variable",
+                "layer": "role"
+              }
+            }
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "{color.neutral.300}",
+            "$description": "fg/secondary night.",
+            "$extensions": {
+              "com.goodlam": {
+                "source": "figma-variable",
+                "layer": "role"
+              }
+            }
+          },
+          "muted": {
+            "$type": "color",
+            "$value": "{color.neutral.500}",
+            "$description": "fg/muted night.",
+            "$extensions": {
+              "com.goodlam": {
+                "source": "figma-variable",
+                "layer": "role"
+              }
+            }
+          },
+          "on-brand": {
+            "$type": "color",
+            "$value": "{color.neutral.1000}",
+            "$description": "Запасной текст на бренде. Фактически считает applyBrand.",
+            "$extensions": {
+              "com.goodlam": {
+                "source": "runtime-fallback",
+                "layer": "role"
+              }
+            }
+          },
+          "inverse": {
+            "$type": "color",
+            "$value": "{color.neutral.975}",
+            "$description": "Текст на инверсном (светлом) фоне в тёмной теме.",
+            "$extensions": {
+              "com.goodlam": {
+                "source": "figma-variable",
+                "layer": "role"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

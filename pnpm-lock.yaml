@@ -20,6 +20,9 @@ importers:
       '@goodlam/react':
         specifier: workspace:*
         version: link:../../packages/react
+      '@goodlam/spec':
+        specifier: workspace:*
+        version: link:../../packages/spec
       '@goodlam/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens

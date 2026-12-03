@@ -1,6 +1,6 @@
 # Как устроить Figma, чтобы она совпадала с JSON source of truth
 
-Этот гид для работы в Figma: палитры, шрифты, пары шрифтов, типографика, отступы, компоненты. Коллекции, режимы и имена должны совпадать с JSON. Значения бренда вы задаёте в Figma; в репозитории сейчас только нейтральные placeholder.
+Этот гид для работы в Figma: палитры, шрифты, пары шрифтов, типографика, отступы, компоненты. Коллекции, режимы и имена должны совпадать с JSON. Значения в репозитории собраны из съёма Figma DS-for-agents и решений t16u. Дальнейшие правки в Figma попадают в JSON только после проверки; при конфликте побеждает JSON.
 
 Подробности формата JSON — в документе [04 — JSON source of truth](04-json-source-of-truth.md). Как из JSON получаются CSS-переменные и как считается текст на бренде — в [05 — Стандарт генерации](05-codegen.md).
 
@@ -21,7 +21,7 @@
 
 В Figma одна коллекция переменных = один набор режимов (modes). Двух независимых осей «тема» и «контраст» в одной коллекции нет. Поэтому контрастные темы лучше заложить **четырьмя режимами**, а не двумя коллекциями «крест-накрест».
 
-Уровни контраста standard и high зафиксированы, вместе с автоподхватом системной настройки в продукте.
+Тема (light/dark, в Figma — day/night) и режим отображения (base / high-contrast) — разные оси. High contrast в JSON сгенерирован автоматически и помечен как черновик; в Figma его пока нет. Системный `prefers-contrast: more` подхватывается в CSS, если страница сама не задала режим. Позже в ось mode можно добавить инклюзивные режимы.
 
 Имена ролевых и компонентных переменных — **длинные и конкретные**, в стиле Pajamas: их проще искать в коде. В Figma группы разделяются `/`, в JSON — `.` (`text/color/default` → `text.color.default`).
 
@@ -61,7 +61,7 @@ Hover: отдельная переменная `brand/color/hover` **во все
 
 В тёмной теме продукт может слегка смягчить пользовательский бренд, если он слишком ярко светится на тёмном холсте (правило и числа — в документе 05). В режиме High это смягчение не включается. Для палитры в Figma рисуйте цвета как есть; смягчение — поведение runtime для пользовательского цвета, не замена ваших режимов.
 
-В JSON светлый стандарт лежит в `tokens/role.tokens.json`, остальные три комбинации — в `tokens/themes/light-high.tokens.json`, `dark-standard.tokens.json`, `dark-high.tokens.json`.
+В JSON светлый base лежит в `tokens/role.tokens.json`, остальные комбинации — в `tokens/themes/dark-base.tokens.json`, `light-high-contrast.tokens.json`, `dark-high-contrast.tokens.json`.
 
 ### 3. Component (привязки компонентов)
 
@@ -146,7 +146,7 @@ Hover: отдельная переменная `brand/color/hover` **во все
 | --- | --- |
 | Коллекция Base, режим Default | `tokens/base.tokens.json` |
 | Коллекция Role, режим Light | `tokens/role.tokens.json` |
-| Role, Light High / Dark / Dark High | `tokens/themes/light-high.tokens.json` / `dark-standard.tokens.json` / `dark-high.tokens.json` |
+| Role, Light High Contrast / Dark Base / Dark High Contrast | `tokens/themes/light-high-contrast.tokens.json` / `dark-base.tokens.json` / `dark-high-contrast.tokens.json` |
 | Коллекция Component, hidden from publishing | `tokens/components.tokens.json` |
 | `color/neutral/900` | `color.neutral.900` |
 | `text/color/default` | `text.color.default` |

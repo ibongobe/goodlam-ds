@@ -7,7 +7,7 @@
   "sideEffects": [
     "**/*.css"
   ],
-  "description": "CSS variables and TypeScript types generated from @goodlam/spec placeholder tokens.",
+  "description": "CSS variables and TypeScript types generated from @goodlam/spec tokens.",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
