@@ -16,6 +16,8 @@ export type GoodlamExt = {
   status?: string;
   unit?: string;
   exception?: boolean;
+  generated?: boolean;
+  generatedBecause?: string;
 };
 
 export type TokenLike = {
@@ -284,6 +286,50 @@ export function pairingRules() {
   );
 }
 
+export function borderWidthTokens(): Array<{
+  name: string;
+  px: number | null;
+  ext: GoodlamExt;
+  cssVar: string;
+}> {
+  const group = (base as { "border-width"?: Record<string, TokenLike> })[
+    "border-width"
+  ];
+  if (!group) return [];
+  return Object.entries(group)
+    .map(([name, token]) => ({
+      name,
+      px: dimensionPx(token),
+      ext: extOf(token),
+      cssVar: `--gd-border-width-${name}`,
+    }))
+    .sort((a, b) => (a.px ?? 0) - (b.px ?? 0));
+}
+
+export function breakpointTokens(): Array<{
+  name: string;
+  px: number | null;
+  ext: GoodlamExt;
+  cssVar: string;
+}> {
+  const group = (base as { breakpoint?: Record<string, TokenLike> }).breakpoint;
+  if (!group) return [];
+  const order = ["sm", "md", "lg", "xl", "2xl"];
+  return Object.entries(group)
+    .map(([name, token]) => ({
+      name,
+      px: dimensionPx(token),
+      ext: extOf(token),
+      cssVar: `--gd-breakpoint-${name}`,
+    }))
+    .sort((a, b) => {
+      const ia = order.indexOf(a.name);
+      const ib = order.indexOf(b.name);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      return (a.px ?? 0) - (b.px ?? 0);
+    });
+}
+
 export const intakeReport = report as {
   discrepancies: Array<{ token: string; variable: string; board: string }>;
   dirtyColors: Array<{ token: string; hex: string; reasons: string[] }>;
@@ -296,7 +342,13 @@ export const tokensManifest = manifest as {
   axes?: {
     mode?: { values: string[]; future?: string[]; notes?: string };
     viewport?: {
-      breakpoints?: { tabletMin?: number; desktopMin?: number };
+      breakpoints?: Record<string, number>;
+      adaptive?: {
+        mobileMax?: number;
+        tabletMin?: number;
+        tabletMax?: number;
+        desktopMin?: number;
+      };
       status?: string;
       notes?: string;
     };

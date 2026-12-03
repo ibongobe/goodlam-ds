@@ -1,6 +1,6 @@
 # Scales, modes, and intake notes
 
-This document records how Stage 2 tokens were assembled: progressive-growth formulas, what was taken from Figma as-is, what was filled in, what was generated as a draft, where Neutral diverges from the board, and which colors look questionable. The primary values are the JSON in `@goodlam/spec`. Intake details are in [figma-intake-notes.md](figma-intake-notes.md). Decisions are Evgeny’s answers in t16u.
+This document records how tokens were assembled: progressive-growth formulas, what was taken from Figma as-is, what was filled in, what was generated (including drafts), where Neutral diverges from the board, and which colors look questionable. The primary values are the JSON in `@goodlam/spec`. Intake details are in [figma-intake-notes.md](figma-intake-notes.md). Decisions are Evgeny’s answers in t16u, with breakpoint, border-width, and docs URL follow-ups in t18u/t19u.
 
 Builder: `packages/spec/scripts/build-intake-tokens.mjs`. Rebuild: `node packages/spec/scripts/build-intake-tokens.mjs`, then `pnpm --filter @goodlam/tokens generate`.
 
@@ -9,13 +9,23 @@ Builder: `packages/spec/scripts/build-intake-tokens.mjs`. Rebuild: `node package
 1. Neutral comes from Figma variables, not from the overlay on the board. Discrepancies are below.
 2. Every step of every color series was filled in, including Yellow `#f4c900`. Questionable colors are marked.
 3. In base, Green stays `#00fb64`. The brand lives in role: `brand.color.default` → `{color.green.500}`, `userEditable`.
-4. High contrast was generated automatically and is marked `draft`. The showcase has base and high contrast modes together with light/dark. The mode axis is extensible.
+4. High contrast was generated automatically and is marked `draft` (kept as a draft in t19u). The showcase has base and high contrast modes together with light/dark. The mode axis is extensible.
 5. Inter variable is loaded from Google Fonts.
 6. Five weights on all 12 typography roles.
 7. Desktop/tablet/mobile adaptivity from `.typography` is mandatory.
 8. Radius 38 is kept.
 9. Shadow alpha was raised by one step on the opacity scale; the shape was not touched. In high contrast, one more step.
 10. Scale regularities are recorded in `rules.json`. Missing steps are filled in only when the rule needs it; fills are marked. Figma values were not changed except for the agreed edits.
+
+## What was accepted from t18u / t19u
+
+1. Breakpoints are the Tailwind defaults: sm 640, md 768, lg 1024, xl 1280, 2xl 1536. They are tokens (`breakpoint.*`), CSS variables (`--gd-breakpoint-*`), Tailwind `@theme` `--breakpoint-*` keys, and TypeScript (`breakpoints`, `typographyViewports`). The draft mark was removed; `axes.viewport.status` is `accepted`.
+2. Figma typography adaptivity maps as mobile < 768, tablet 768–1023, desktop ≥ 1024. `sm`, `xl`, and `2xl` do not change typography roles.
+3. `brand.color.hover` is still not added (t18u: not needed while laying foundation).
+4. Questionable (“muddy”) palette steps stay marked; values are not changed. Evgeny will review them.
+5. High contrast stays a draft.
+6. A border-width scale was generated and marked `generated`: 0, 1, 2, 4, 8 px. 0/2/4/8 alias the size token of the same number. 1 is a 1px hairline (size has no 1 step; it matches the shadow hairline blur). After 1 the series doubles, then stops at 8px — thicker strokes are rare, and larger size steps are for spacing, not borders. There was no border-width scale in the Figma intake.
+7. Canonical docs URL for `metadataBase` and schema `$id` is `https://goodlam-ds.vercel.app`. Deploy still waits for an explicit yes.
 
 ## Scales
 
@@ -33,6 +43,22 @@ A piecewise-constant step, matching the board and the variables. Nothing had to 
 - `192–256` step 32
 
 `size.0` = `0px`: the board has a label, but there was no variable. The next step after 256 under the same formula is 288, if needed.
+
+### Breakpoints
+
+The scale matches Tailwind defaults, approved in t18u/t19u: `sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536 (min-width, px). Tokens alias no other group — they are literal dimensions. The typography mobile/tablet/desktop mapping uses only `md` and `lg`.
+
+### Border width
+
+Generated, marked `generated`, not from Figma:
+
+- `border-width.0` → `{size.0}`
+- `border-width.1` = `1px` (hairline exception; size jumps from 0 to 2; matches the 1px shadow hairline blur)
+- `border-width.2` → `{size.2}`
+- `border-width.4` → `{size.4}`
+- `border-width.8` → `{size.8}`
+
+After the hairline the series doubles, in line with how size grows after 0. The scale stops at 8px.
 
 ### Radius
 
@@ -60,7 +86,7 @@ The Figma table is authoritative. The lh/size ratio falls slightly as the font s
 
 For a size outside the table: linearly interpolate the ratio between neighbouring known sizes, then round lh to 4px when size ≥ 20 and to 2px when size < 20. Do not replace tabulated values with this formula.
 
-Adaptivity of the 12 roles comes from `.typography` (desktop / tablet / mobile). The 768 and 1024 px thresholds were not defined in Figma and are marked `draft` in `tokens.json` → `axes.viewport`.
+Adaptivity of the 12 roles comes from `.typography` (desktop / tablet / mobile). The typography mapping is accepted (t18u/t19u): mobile < 768, tablet 768–1023, desktop ≥ 1024. The underlying breakpoint scale is the Tailwind set (sm 640, md 768, lg 1024, xl 1280, 2xl 1536), stored as `breakpoint.*` tokens. Typography does not change at sm, xl, or 2xl.
 
 Tracking is a percent of the font size, as in the Text styles. Pairings and gaps come from board 19:87: a display or heading is followed by `body-primary` medium; gaps are adaptive for display/heading and one-size for body.
 
@@ -110,12 +136,14 @@ Background index-2 / index-4 differ slightly from the canvas so layers stay dist
 
 ## What is not a final invention
 
-- **Breakpoints 768 / 1024** — draft. Font-size and line-height values still come from Figma.
-- **`brand.color.hover`** was not in the intake; the token was not added.
+- **Questionable palette steps** (green 950–975, yellow 850–975, orange 950–975, violet 975, blue 50–200 and 975) stay marked. Values were not changed. Evgeny will review them (t19u).
+- **High contrast** stays a `draft` (t19u).
+- **`brand.color.hover`** is not added (t18u).
 - **Control paddings and radius** (`control.padding-inline` 12, `padding-block` 6, `control.border.radius` 6, `disabled-opacity` 0.5) were carried over from the previous placeholder and bound to the existing size scale; this is not a decision from a button mock.
 - **Shadow hairlines** on the higher indexes were also raised by one step (as in t16u #9). The intake had a separate cautious suggestion not to raise hairline above opacity/13 — it was not applied and can be revisited.
 - The `@goodlam/react` button is not wired to the variables yet.
+- The **border-width** scale is generated from size and hairline, not from Figma, and can be revised after a later intake.
 
 ## Showcase
 
-Fumadocs in `apps/docs`: Overview, Color, Size, Radius, Opacity, Shadow, Typography, Display modes. Theme, mode, and viewport switchers apply to the whole document. Data is read from the JSON and the generated files.
+Fumadocs in `apps/docs`: Overview, Color, Size, Border width, Radius, Opacity, Shadow, Typography, Display modes. Theme, mode, and viewport switchers apply to the whole document. Data is read from the JSON and the generated files. The Display modes page lists the accepted breakpoint scale; Border width has its own page.

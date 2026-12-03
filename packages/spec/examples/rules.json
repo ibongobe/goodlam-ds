@@ -4,7 +4,7 @@
     "documentType": "rules",
     "version": "0.1.0",
     "status": "accepted",
-    "notes": "Rules from the DS-for-agents Figma intake and the t16u decisions. Figma values are not changed except for the agreed edits (shadows +1 alpha step, Inter instead of Rooftop, filled-in scale steps are marked). Formulas describe the existing series and how to fill missing steps."
+    "notes": "Rules from the DS-for-agents Figma intake and the t16u/t18u/t19u decisions. Figma values are not changed except for the agreed edits (shadows +1 alpha step, Inter instead of Rooftop, filled-in scale steps are marked). Border widths and the Tailwind breakpoint scale were generated in t18u and marked generated. Formulas describe the existing series and how to fill missing steps."
   },
   "rules": [
     {
@@ -169,6 +169,56 @@
         ]
       },
       "notes": "Original Figma alphas are not emitted into CSS; they are documented in figma-intake-notes. Hairline on the higher indexes is also raised under the general t16u #9 rule."
+    },
+    {
+      "id": "scale-breakpoint",
+      "status": "accepted",
+      "severity": "info",
+      "kind": "scale",
+      "summary": "The breakpoint scale matches Tailwind defaults and is accepted.",
+      "appliesTo": ["tokens", "packages/tokens", "apps/docs"],
+      "formula": {
+        "id": "breakpoint-tailwind",
+        "expression": "sm 640, md 768, lg 1024, xl 1280, 2xl 1536 (px, min-width). These are tokens (breakpoint.*) and Tailwind @theme --breakpoint-* keys.",
+        "outputs": [
+          "breakpoint.sm",
+          "breakpoint.md",
+          "breakpoint.lg",
+          "breakpoint.xl",
+          "breakpoint.2xl"
+        ],
+        "filled": [],
+        "exceptions": []
+      },
+      "notes": "Approved in t18u/t19u. Figma typography adaptivity maps as mobile < 768, tablet 768–1023, desktop ≥ 1024. sm, xl, and 2xl do not change typography roles."
+    },
+    {
+      "id": "scale-border-width",
+      "status": "accepted",
+      "severity": "info",
+      "kind": "scale",
+      "summary": "Border widths are a generated scale: size-scale steps plus a 1px hairline. Marked generated; not taken from Figma.",
+      "appliesTo": ["tokens", "packages/tokens"],
+      "formula": {
+        "id": "border-width-from-size-and-hairline",
+        "expression": "0, 1, 2, 4, 8 px. 0/2/4/8 alias the size token of the same number. 1 is a literal hairline (size has no 1 step; it matches the 1px shadow hairline blur). After 1 the series doubles, in line with how size grows after 0. The scale stops at 8px: thicker strokes are rare in UI, and larger size steps are for spacing, not borders.",
+        "outputs": [
+          "border-width.0",
+          "border-width.1",
+          "border-width.2",
+          "border-width.4",
+          "border-width.8"
+        ],
+        "filled": [
+          "border-width.0",
+          "border-width.1",
+          "border-width.2",
+          "border-width.4",
+          "border-width.8"
+        ],
+        "exceptions": ["border-width.1 is not a size step"]
+      },
+      "notes": "Generated in t18u. There was no border-width scale in the Figma intake. Do not treat this as a Figma value; it can be revised after a later intake."
     },
     {
       "id": "typography-line-height-progression",
@@ -372,12 +422,10 @@
       "appliesTo": ["tokens", "packages/tokens", "apps/docs"],
       "formula": {
         "id": "typography-viewports",
-        "expression": "Desktop is the default. Tablet: max-width: 1023px. Mobile: max-width: 767px. The data-viewport=desktop|tablet|mobile attribute disables the media queries and pins the set. Breakpoints were not defined in Figma and are marked draft.",
-        "status": "accepted",
-        "exceptions": [
-          "The 768 and 1024 px thresholds themselves are draft; the font-size and line-height values come from Figma"
-        ]
-      }
+        "expression": "Desktop is the default. Tablet: max-width: 1023px (below the lg / 1024 breakpoint). Mobile: max-width: 767px (below the md / 768 breakpoint). The data-viewport=desktop|tablet|mobile attribute disables the media queries and pins the set. The underlying breakpoint scale is the Tailwind set (sm 640, md 768, lg 1024, xl 1280, 2xl 1536), accepted in t18u/t19u. Typography does not change at sm, xl, or 2xl.",
+        "status": "accepted"
+      },
+      "notes": "Breakpoint tokens live at breakpoint.sm–2xl. The typography mapping uses md and lg only."
     },
     {
       "id": "css-smooth-corners",

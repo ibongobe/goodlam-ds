@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "rules.schema.json",
+  "$id": "https://goodlam-ds.vercel.app/schemas/rules.schema.json",
   "title": "Goodlam DS rules.json",
   "type": "object",
   "required": ["$schema", "meta", "rules"],

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "tokens-manifest.schema.json",
+  "$id": "https://goodlam-ds.vercel.app/schemas/tokens-manifest.schema.json",
   "title": "Goodlam DS tokens manifest",
   "description": "Goodlam manifest that points at DTCG 2025.10 collection files (base, role, components) and theme override files. Official DTCG themes live in a Resolver Module; v0 uses this manifest plus tokens/themes/*.tokens.json instead of a .resolver.json file. Token $value/$type follow Format and Color modules 2025.10. Display axes (theme, mode, viewport) are declared here so later inclusive modes can be added without changing token $value.",
   "type": "object",
@@ -135,6 +135,17 @@
         "breakpoints": {
           "type": "object",
           "additionalProperties": { "type": "number" }
+        },
+        "adaptive": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "How Figma typography roles (mobile / tablet / desktop) map onto the breakpoint scale.",
+          "properties": {
+            "mobileMax": { "type": "number" },
+            "tabletMin": { "type": "number" },
+            "tabletMax": { "type": "number" },
+            "desktopMin": { "type": "number" }
+          }
         },
         "status": {
           "type": "string",

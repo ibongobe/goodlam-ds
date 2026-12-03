@@ -46,7 +46,7 @@ Display mode is a separate axis:
 
 The architecture allows mode values (for example, modes for colour blindness) to be added later without changing the theme axis.
 
-Typography and pairing gaps adapt via `data-viewport` or the draft breakpoints: tablet `max-width: 1023px`, mobile `max-width: 767px`.
+Typography and pairing gaps adapt via `data-viewport` or the accepted typography mapping: tablet `max-width: 1023px`, mobile `max-width: 767px` (md 768 / lg 1024). The full breakpoint scale (sm 640, md 768, lg 1024, xl 1280, 2xl 1536) is emitted as `--gd-breakpoint-*` and as Tailwind `@theme` `--breakpoint-*` keys. Typography does not change at sm, xl, or 2xl.
 
 Composite `typography` tokens are written as a `font` value (weight size / line-height family) plus `--gd-text-style-…-letter-spacing`. Shadows are written as `box-shadow`. `letter-spacing.*` in CSS is `em`. Smooth corners: `--gd-radius-corner-shape` is `round` and becomes `squircle` only inside `@supports (corner-shape: squircle)`.
 
@@ -98,7 +98,7 @@ Until `applyBrand` has been called, `--gd-brand-used` is simply equal to `--gd-b
 
 ## Tailwind v4
 
-The file `generated/theme.css` imports `tokens.css` and declares `@theme inline`, so Tailwind utilities point at the same CSS variables (theme and brand change on the fly). `--color-gd-brand` points at `--gd-brand-used`.
+The file `generated/theme.css` imports `tokens.css` and declares `@theme inline`, so Tailwind utilities point at the same CSS variables (theme and brand change on the fly). `--color-gd-brand` points at `--gd-brand-used`. Breakpoints use the standard Tailwind names (`--breakpoint-sm` … `--breakpoint-2xl`) with static pixel values, not `var()`, because CSS media queries cannot use custom properties. The values match the `breakpoint.*` tokens. Token CSS variables `--gd-breakpoint-*` still exist for JS and non-media use. Border widths are `--border-width-gd-0` … `--border-width-gd-8`.
 
 Examples:
 

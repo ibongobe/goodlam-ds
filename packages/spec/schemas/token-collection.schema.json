@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "token-collection.schema.json",
+  "$id": "https://goodlam-ds.vercel.app/schemas/token-collection.schema.json",
   "title": "Goodlam DS token collection file",
   "description": "One DTCG token tree for a single collection (base, role, or components).",
   "$ref": "token-tree.schema.json#/$defs/group"

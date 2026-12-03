@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "token-theme-overrides.schema.json",
+  "$id": "https://goodlam-ds.vercel.app/schemas/token-theme-overrides.schema.json",
   "title": "Goodlam DS theme override file",
   "description": "Role/component/base overlays for one theme × mode context. Modes are not stored inside $value.",
   "type": "object",

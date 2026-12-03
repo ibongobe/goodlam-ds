@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "components.schema.json",
+  "$id": "https://goodlam-ds.vercel.app/schemas/components.schema.json",
   "title": "Goodlam DS components.json",
   "type": "object",
   "required": ["$schema", "meta", "components"],

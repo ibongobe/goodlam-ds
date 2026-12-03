@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "token-tree.schema.json",
+  "$id": "https://goodlam-ds.vercel.app/schemas/token-tree.schema.json",
   "title": "DTCG 2025.10 token tree (Goodlam)",
   "description": "Shared $defs for token groups and values, aligned with DTCG Format Module 2025.10 and Color Module 2025.10. $deprecated is official. Non-spec $type values strokeWidth and borderRadius are not used; those are dimension. Color components are the color-space channels only (alpha is a separate property). dimension.unit is px or rem.",
   "$ref": "#/$defs/group",

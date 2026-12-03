@@ -195,6 +195,16 @@
   --radius-gd-56: var(--gd-radius-56);
   --radius-gd-64: var(--gd-radius-64);
   --radius-gd-full: var(--gd-radius-full);
+  --border-width-gd-0: var(--gd-border-width-0);
+  --border-width-gd-1: var(--gd-border-width-1);
+  --border-width-gd-2: var(--gd-border-width-2);
+  --border-width-gd-4: var(--gd-border-width-4);
+  --border-width-gd-8: var(--gd-border-width-8);
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
   --font-gd-sans: var(--gd-font-family-sans);
   --font-weight-gd-light: var(--gd-font-weight-light);
   --font-weight-gd-regular: var(--gd-font-weight-regular);

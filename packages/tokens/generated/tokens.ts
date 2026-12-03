@@ -194,6 +194,16 @@ export type TokenName =
   | "radius.56"
   | "radius.64"
   | "radius.full"
+  | "border-width.0"
+  | "border-width.1"
+  | "border-width.2"
+  | "border-width.4"
+  | "border-width.8"
+  | "breakpoint.sm"
+  | "breakpoint.md"
+  | "breakpoint.lg"
+  | "breakpoint.xl"
+  | "breakpoint.2xl"
   | "font.family.sans"
   | "font.weight.light"
   | "font.weight.regular"
@@ -540,6 +550,16 @@ export type CssVarName =
   | "--gd-radius-56"
   | "--gd-radius-64"
   | "--gd-radius-full"
+  | "--gd-border-width-0"
+  | "--gd-border-width-1"
+  | "--gd-border-width-2"
+  | "--gd-border-width-4"
+  | "--gd-border-width-8"
+  | "--gd-breakpoint-sm"
+  | "--gd-breakpoint-md"
+  | "--gd-breakpoint-lg"
+  | "--gd-breakpoint-xl"
+  | "--gd-breakpoint-2xl"
   | "--gd-font-family-sans"
   | "--gd-font-weight-light"
   | "--gd-font-weight-regular"
@@ -886,6 +906,16 @@ export const cssVars = {
   "radius.56": "--gd-radius-56",
   "radius.64": "--gd-radius-64",
   "radius.full": "--gd-radius-full",
+  "border-width.0": "--gd-border-width-0",
+  "border-width.1": "--gd-border-width-1",
+  "border-width.2": "--gd-border-width-2",
+  "border-width.4": "--gd-border-width-4",
+  "border-width.8": "--gd-border-width-8",
+  "breakpoint.sm": "--gd-breakpoint-sm",
+  "breakpoint.md": "--gd-breakpoint-md",
+  "breakpoint.lg": "--gd-breakpoint-lg",
+  "breakpoint.xl": "--gd-breakpoint-xl",
+  "breakpoint.2xl": "--gd-breakpoint-2xl",
   "font.family.sans": "--gd-font-family-sans",
   "font.weight.light": "--gd-font-weight-light",
   "font.weight.regular": "--gd-font-weight-regular",
@@ -1233,6 +1263,16 @@ export const tokens = {
   "radius.56": "var(--gd-size-56)",
   "radius.64": "var(--gd-size-64)",
   "radius.full": "9999px",
+  "border-width.0": "var(--gd-size-0)",
+  "border-width.1": "1px",
+  "border-width.2": "var(--gd-size-2)",
+  "border-width.4": "var(--gd-size-4)",
+  "border-width.8": "var(--gd-size-8)",
+  "breakpoint.sm": "640px",
+  "breakpoint.md": "768px",
+  "breakpoint.lg": "1024px",
+  "breakpoint.xl": "1280px",
+  "breakpoint.2xl": "1536px",
   "font.family.sans": "Inter, system-ui, sans-serif",
   "font.weight.light": "300",
   "font.weight.regular": "400",
@@ -1402,3 +1442,24 @@ export function tokenVar(name: TokenName): CssVarName {
 export function tokenReference(name: TokenName): string {
   return `var(${cssVars[name]})`;
 }
+
+export type BreakpointName =
+  | "sm"
+  | "md"
+  | "lg"
+  | "xl"
+  | "2xl";
+
+export const breakpoints = {
+  "sm": 640,
+  "md": 768,
+  "lg": 1024,
+  "xl": 1280,
+  "2xl": 1536,
+} as const satisfies Record<BreakpointName, number>;
+
+export const typographyViewports = {
+  mobile: { max: 767 },
+  tablet: { min: 768, max: 1023 },
+  desktop: { min: 1024 },
+} as const;

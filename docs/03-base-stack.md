@@ -37,7 +37,7 @@ All commands from the repository root passed:
 - `pnpm lint` — Biome check, no errors
 - `pnpm typecheck` — tokens, react, docs (`next typegen && tsc --noEmit`)
 - `pnpm test` — 2 Button tests (render + axe-core), both green
-- `pnpm build` — tokens, react, Next.js 16.4.6 docs (build succeeded; warning: `metadataBase` is not set, so `http://localhost:3000` is used)
+- `pnpm build` — tokens, react, Next.js 16.4.6 docs (`metadataBase` is `https://goodlam-ds.vercel.app`; deploy still waits for an explicit yes)
 - `pnpm size` — Button 19.0 kB gzip, 20 kB limit, ok
 
 ## How to run docs
@@ -51,5 +51,5 @@ pnpm dev
 ## Open questions
 
 1. A GitHub push is deferred until real tokens exist (decision: we will push together with the tokens). The `ibongobe/goodlam-ds` repository is not being created yet.
-2. What canonical docs-site URL should be set in `metadataBase`? Not decided yet. Next.js warns and uses `http://localhost:3000`.
+2. Canonical docs-site URL for `metadataBase` and schema `$id`: `https://goodlam-ds.vercel.app` (t18u). Deploy only after an explicit yes.
 3. The tools and numeric limits from document 02 are still “accepted as working”, without an explicit “I confirm”.

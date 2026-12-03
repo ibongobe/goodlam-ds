@@ -1,5 +1,9 @@
-import { intakeReport, tokensManifest } from "@/lib/showcase-data";
-import { Badge, ShowcaseSection } from "./ui";
+import {
+  breakpointTokens,
+  intakeReport,
+  tokensManifest,
+} from "@/lib/showcase-data";
+import { Badge, ShowcaseSection, TokenFlags } from "./ui";
 
 const ROLE_SWATCHES = [
   { label: "background default", css: "--gd-background-color-default" },
@@ -36,11 +40,16 @@ export function ModesShowcase() {
             ) : null}
           </li>
           <li>
-            viewport breakpoints: {viewport?.breakpoints?.tabletMin}/
-            {viewport?.breakpoints?.desktopMin}{" "}
-            {viewport?.status === "draft" ? (
-              <Badge tone="warn">draft</Badge>
-            ) : null}
+            typography viewports: mobile {"<"}{" "}
+            {viewport?.adaptive?.tabletMin ?? 768}, tablet{" "}
+            {viewport?.adaptive?.tabletMin ?? 768}–
+            {viewport?.adaptive?.tabletMax ?? 1023}, desktop {"≥"}{" "}
+            {viewport?.adaptive?.desktopMin ?? 1024}{" "}
+            {viewport?.status && viewport.status !== "accepted" ? (
+              <Badge tone="warn">{viewport.status}</Badge>
+            ) : (
+              <Badge tone="ok">{viewport?.status ?? "accepted"}</Badge>
+            )}
           </li>
         </ul>
         {viewport?.notes ? (
@@ -51,6 +60,29 @@ export function ModesShowcase() {
             {viewport.notes}
           </p>
         ) : null}
+      </ShowcaseSection>
+      <ShowcaseSection title="Breakpoint scale">
+        <p
+          className="mb-3 text-sm"
+          style={{ color: "var(--gd-text-color-secondary)" }}
+        >
+          Tailwind default min-widths, approved in t18u/t19u. Tokens are
+          breakpoint.sm–2xl and also emitted as Tailwind @theme --breakpoint-*.
+          Typography roles only switch at md and lg.
+        </p>
+        <div className="space-y-2">
+          {breakpointTokens().map((item) => (
+            <div key={item.name} className="flex items-center gap-3 text-sm">
+              <div className="w-32 font-mono text-xs">
+                breakpoint.{item.name}
+              </div>
+              <div className="w-16 text-right font-mono text-xs">
+                {item.px ?? "—"}px
+              </div>
+              <TokenFlags ext={item.ext} />
+            </div>
+          ))}
+        </div>
       </ShowcaseSection>
       <ShowcaseSection title="Combination status">
         <ul className="space-y-2 text-sm">

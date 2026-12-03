@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "anti-slop.schema.json",
+  "$id": "https://goodlam-ds.vercel.app/schemas/anti-slop.schema.json",
   "title": "Goodlam DS anti-slop.json",
   "type": "object",
   "required": ["$schema", "meta", "rules"],

@@ -34,6 +34,7 @@ export function TokenFlags({ ext }: { ext: GoodlamExt }) {
       {ext.discrepancy ? <Badge>discrepancy</Badge> : null}
       {ext.questionable ? <Badge tone="warn">questionable</Badge> : null}
       {ext.status === "draft" ? <Badge tone="warn">draft</Badge> : null}
+      {ext.generated ? <Badge>generated</Badge> : null}
       {ext.exception ? <Badge>exception</Badge> : null}
     </span>
   );

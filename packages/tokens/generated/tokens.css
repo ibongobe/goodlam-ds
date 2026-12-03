@@ -191,6 +191,16 @@
   --gd-radius-56: var(--gd-size-56);
   --gd-radius-64: var(--gd-size-64);
   --gd-radius-full: 9999px;
+  --gd-border-width-0: var(--gd-size-0);
+  --gd-border-width-1: 1px;
+  --gd-border-width-2: var(--gd-size-2);
+  --gd-border-width-4: var(--gd-size-4);
+  --gd-border-width-8: var(--gd-size-8);
+  --gd-breakpoint-sm: 640px;
+  --gd-breakpoint-md: 768px;
+  --gd-breakpoint-lg: 1024px;
+  --gd-breakpoint-xl: 1280px;
+  --gd-breakpoint-2xl: 1536px;
   --gd-font-family-sans: Inter, system-ui, sans-serif;
   --gd-font-weight-light: 300;
   --gd-font-weight-regular: 400;
@@ -754,7 +764,8 @@ html.dark:not([data-theme='light'])[data-contrast='high'] {
 
 /*
  * Viewport typography and gaps. Desktop is the default $value.
- * Tablet/mobile follow draft breakpoints (not in Figma) unless data-viewport is set.
+ * Tablet/mobile follow the accepted typography mapping (mobile < md, tablet md–lg, desktop ≥ lg)
+ * unless data-viewport is set. Breakpoint tokens themselves are the Tailwind scale (sm–2xl).
  */
 
 @media (max-width: 1023px) {

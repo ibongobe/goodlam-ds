@@ -18,6 +18,11 @@ const ALIAS = /^\{([^{}.]+(?:\.[^{}.]+)*)\}$/;
 export const SPEC_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const SCHEMA_DIR = join(SPEC_ROOT, "schemas");
 export const EXAMPLES_DIR = join(SPEC_ROOT, "examples");
+export const SCHEMA_ID_BASE = "https://goodlam-ds.vercel.app/schemas/";
+
+export function schemaId(name) {
+  return `${SCHEMA_ID_BASE}${name}`;
+}
 
 export const SOURCE_FILES = {
   tokens: { schema: "tokens-manifest.schema.json", example: "tokens.json" },
@@ -50,16 +55,19 @@ export async function loadValidators(ajv = createAjv()) {
   }
   const validators = {};
   for (const [name, files] of Object.entries(SOURCE_FILES)) {
-    const validate = ajv.getSchema(files.schema);
+    const validate =
+      ajv.getSchema(files.schema) ?? ajv.getSchema(schemaId(files.schema));
     if (!validate) {
       throw new Error(`schema not registered: ${files.schema}`);
     }
     validators[name] = validate;
   }
-  validators.collection = ajv.getSchema("token-collection.schema.json");
-  validators.themeOverrides = ajv.getSchema(
-    "token-theme-overrides.schema.json",
-  );
+  validators.collection =
+    ajv.getSchema("token-collection.schema.json") ??
+    ajv.getSchema(schemaId("token-collection.schema.json"));
+  validators.themeOverrides =
+    ajv.getSchema("token-theme-overrides.schema.json") ??
+    ajv.getSchema(schemaId("token-theme-overrides.schema.json"));
   return validators;
 }
 

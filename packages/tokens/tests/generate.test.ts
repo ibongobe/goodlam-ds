@@ -32,7 +32,14 @@ describe("token codegen proof", () => {
     expect(css).toContain("@media (prefers-contrast: more)");
     expect(css).toContain("corner-shape: squircle");
     expect(css).toContain("@media (max-width: 1023px)");
+    expect(css).toContain("@media (max-width: 767px)");
     expect(css).toContain("[data-viewport='mobile']");
+    expect(css).toContain("--gd-breakpoint-sm: 640px");
+    expect(css).toContain("--gd-breakpoint-md: 768px");
+    expect(css).toContain("--gd-breakpoint-2xl: 1536px");
+    expect(css).toContain("--gd-border-width-1: 1px");
+    expect(css).toContain("--gd-border-width-8:");
+    expect(css).not.toContain("draft breakpoints");
     expect(css).toContain("--gd-shadow-drop-1:");
     expect(css).toContain("--gd-text-style-display-xl-regular:");
     expect(css).toContain("--gd-letter-spacing-display-xl:");
@@ -64,7 +71,16 @@ describe("token codegen proof", () => {
     expect(files["theme.css"]).toContain("@theme inline");
     expect(files["theme.css"]).toContain("--color-gd-brand:");
     expect(files["theme.css"]).toContain("--gd-brand-used");
+    expect(files["theme.css"]).toContain("--breakpoint-sm: 640px");
+    expect(files["theme.css"]).toContain("--breakpoint-2xl: 1536px");
+    expect(files["theme.css"]).toContain(
+      "--border-width-gd-1: var(--gd-border-width-1)",
+    );
     expect(files["tokens.ts"]).toContain("brandUsedCssVar");
+    expect(files["tokens.ts"]).toContain("export const breakpoints");
+    expect(files["tokens.ts"]).toContain("export const typographyViewports");
+    expect(files["tokens.ts"]).toContain('"2xl": 1536');
+    expect(files["tokens.ts"]).toContain("mobile: { max: 767 }");
   });
 
   it("detects drift in --check style comparison", () => {

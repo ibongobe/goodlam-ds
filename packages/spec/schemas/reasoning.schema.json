@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "reasoning.schema.json",
+  "$id": "https://goodlam-ds.vercel.app/schemas/reasoning.schema.json",
   "title": "Goodlam DS reasoning.json",
   "type": "object",
   "required": ["$schema", "meta", "entries"],

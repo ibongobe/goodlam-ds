@@ -1,6 +1,6 @@
 {
   "$schema": "../../schemas/token-collection.schema.json",
-  "$description": "Goodlam DS base primitives from the DS-for-agents Figma intake (December 2026) and the t16u decisions. Theme-independent.",
+  "$description": "Goodlam DS base primitives from the DS-for-agents Figma intake (December 2026) and the t16u/t18u decisions. Theme-independent.",
   "color": {
     "neutral": {
       "0": {
@@ -3048,6 +3048,160 @@
       }
     }
   },
+  "border-width": {
+    "0": {
+      "$type": "dimension",
+      "$value": "{size.0}",
+      "$description": "Border width 0px, generated from the size scale.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "generated",
+          "layer": "base",
+          "generated": true,
+          "generatedBecause": "Stroke width taken from the size scale. The series stops at 8px."
+        }
+      }
+    },
+    "1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "Hairline stroke 1px. Not a size-scale step; matches the 1px shadow hairline.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "generated",
+          "layer": "base",
+          "generated": true,
+          "generatedBecause": "Hairline 1px. The size scale jumps from 0 to 2; 1px matches the shadow hairline blur.",
+          "exception": true
+        }
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "{size.2}",
+      "$description": "Border width 2px, generated from the size scale.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "generated",
+          "layer": "base",
+          "generated": true,
+          "generatedBecause": "Stroke width taken from the size scale. The series stops at 8px."
+        }
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "{size.4}",
+      "$description": "Border width 4px, generated from the size scale.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "generated",
+          "layer": "base",
+          "generated": true,
+          "generatedBecause": "Stroke width taken from the size scale. The series stops at 8px."
+        }
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "{size.8}",
+      "$description": "Border width 8px, generated from the size scale.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "generated",
+          "layer": "base",
+          "generated": true,
+          "generatedBecause": "Stroke width taken from the size scale. The series stops at 8px."
+        }
+      }
+    }
+  },
+  "breakpoint": {
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 640,
+        "unit": "px"
+      },
+      "$description": "Minimum width 640px for the sm breakpoint (Tailwind scale, t18u).",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "decision-t18u",
+          "layer": "base",
+          "generated": true,
+          "notes": "Tailwind default breakpoint, approved in t18u/t19u. The typography mobile/tablet/desktop mapping uses md (768) and lg (1024)."
+        }
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 768,
+        "unit": "px"
+      },
+      "$description": "Minimum width 768px for the md breakpoint (Tailwind scale, t18u).",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "decision-t18u",
+          "layer": "base",
+          "generated": true,
+          "notes": "Tailwind default breakpoint, approved in t18u/t19u. The typography mobile/tablet/desktop mapping uses md (768) and lg (1024)."
+        }
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1024,
+        "unit": "px"
+      },
+      "$description": "Minimum width 1024px for the lg breakpoint (Tailwind scale, t18u).",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "decision-t18u",
+          "layer": "base",
+          "generated": true,
+          "notes": "Tailwind default breakpoint, approved in t18u/t19u. The typography mobile/tablet/desktop mapping uses md (768) and lg (1024)."
+        }
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1280,
+        "unit": "px"
+      },
+      "$description": "Minimum width 1280px for the xl breakpoint (Tailwind scale, t18u).",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "decision-t18u",
+          "layer": "base",
+          "generated": true,
+          "notes": "Tailwind default breakpoint, approved in t18u/t19u. The typography mobile/tablet/desktop mapping uses md (768) and lg (1024)."
+        }
+      }
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1536,
+        "unit": "px"
+      },
+      "$description": "Minimum width 1536px for the 2xl breakpoint (Tailwind scale, t18u).",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "decision-t18u",
+          "layer": "base",
+          "generated": true,
+          "notes": "Tailwind default breakpoint, approved in t18u/t19u. The typography mobile/tablet/desktop mapping uses md (768) and lg (1024)."
+        }
+      }
+    }
+  },
+
   "font": {
     "family": {
       "sans": {

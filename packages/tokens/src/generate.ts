@@ -71,8 +71,15 @@ export interface DisplayAxes {
     values: string[];
     default?: string;
     attribute?: string;
-    breakpoints?: { tabletMin?: number; desktopMin?: number };
+    breakpoints?: Record<string, number>;
+    adaptive?: {
+      mobileMax?: number;
+      tabletMin?: number;
+      tabletMax?: number;
+      desktopMin?: number;
+    };
     status?: string;
+    notes?: string;
   };
 }
 
@@ -382,10 +389,12 @@ function viewportBreakpoints(doc: TokensDocument): {
   tabletMin: number;
   desktopMin: number;
 } {
-  const raw = doc.axes?.viewport?.breakpoints ?? {};
+  const viewport = doc.axes?.viewport;
+  const adaptive = viewport?.adaptive ?? {};
+  const raw = viewport?.breakpoints ?? {};
   return {
-    tabletMin: raw.tabletMin ?? 768,
-    desktopMin: raw.desktopMin ?? 1024,
+    tabletMin: adaptive.tabletMin ?? raw.md ?? raw.tabletMin ?? 768,
+    desktopMin: adaptive.desktopMin ?? raw.lg ?? raw.desktopMin ?? 1024,
   };
 }
 
@@ -412,7 +421,8 @@ function generateViewportCss(
   const parts: string[] = [
     "/*",
     " * Viewport typography and gaps. Desktop is the default $value.",
-    " * Tablet/mobile follow draft breakpoints (not in Figma) unless data-viewport is set.",
+    " * Tablet/mobile follow the accepted typography mapping (mobile < md, tablet md–lg, desktop ≥ lg)",
+    " * unless data-viewport is set. Breakpoint tokens themselves are the Tailwind scale (sm–2xl).",
     " */",
     "",
   ];
@@ -586,6 +596,10 @@ function themeKey(
     return `--spacing-gd-${path.slice("space.".length)}`;
   if (path.startsWith("radius."))
     return `--radius-gd-${path.slice("radius.".length)}`;
+  if (path.startsWith("breakpoint."))
+    return `--breakpoint-${path.slice("breakpoint.".length)}`;
+  if (path.startsWith("border-width."))
+    return `--border-width-gd-${path.slice("border-width.".length)}`;
   if (path.startsWith("typography.size."))
     return `--text-gd-${path.slice("typography.size.".length)}`;
   if (path.startsWith("typography.line-height."))
@@ -628,7 +642,11 @@ export function generateThemeCssFromTokens(doc: TokensDocument): string {
   for (const [path, token] of defaults) {
     const key = themeKey(path, token.$type, token.$value, token);
     if (!key) continue;
-    const line = `  ${key}: var(${cssVarName(path)});`;
+    // Media queries cannot use var(); Tailwind --breakpoint-* must be static lengths.
+    const value = path.startsWith("breakpoint.")
+      ? cssValue(token.$value, token)
+      : `var(${cssVarName(path)})`;
+    const line = `  ${key}: ${value};`;
     if (seen.has(line)) continue;
     seen.add(line);
     lines.push(line);
@@ -644,6 +662,37 @@ ${lines.join("\n")}
 
 function tsString(value: string): string {
   return JSON.stringify(value);
+}
+
+function generateBreakpointTs(doc: TokensDocument): string {
+  const { tabletMin, desktopMin } = viewportBreakpoints(doc);
+  const raw = doc.axes?.viewport?.breakpoints ?? {};
+  const names = ["sm", "md", "lg", "xl", "2xl"] as const;
+  const scale: Array<[string, number]> = [];
+  for (const name of names) {
+    const value = raw[name];
+    if (typeof value === "number") scale.push([name, value]);
+  }
+  if (scale.length === 0) {
+    scale.push(["md", tabletMin], ["lg", desktopMin]);
+  }
+  const entries = scale
+    .map(([name, value]) => `  ${tsString(name)}: ${value},`)
+    .join("\n");
+  const nameUnion = scale.map(([name]) => `  | ${tsString(name)}`).join("\n");
+  return `export type BreakpointName =
+${nameUnion};
+
+export const breakpoints = {
+${entries}
+} as const satisfies Record<BreakpointName, number>;
+
+export const typographyViewports = {
+  mobile: { max: ${tabletMin - 1} },
+  tablet: { min: ${tabletMin}, max: ${desktopMin - 1} },
+  desktop: { min: ${desktopMin} },
+} as const;
+`;
 }
 
 export function generateTokensTs(doc: TokensDocument): string {
@@ -698,7 +747,8 @@ export function tokenVar(name: TokenName): CssVarName {
 export function tokenReference(name: TokenName): string {
   return \`var(\${cssVars[name]})\`;
 }
-`;
+
+${generateBreakpointTs(doc)}`;
 }
 
 function ident(name: string): string {

@@ -39,6 +39,18 @@ const DARK_MIX = {
   1000: 1,
 };
 
+/** Tailwind default breakpoints, approved in t18u/t19u. */
+const BREAKPOINTS = {
+  sm: 640,
+  md: 768,
+  lg: 1024,
+  xl: 1280,
+  "2xl": 1536,
+};
+
+/** Generated stroke scale: hairline 1px plus size-scale steps 0, 2, 4, 8. */
+const BORDER_WIDTHS = [0, 1, 2, 4, 8];
+
 const BASES = {
   neutral: { hex: "#66666e", variable: true },
   green: { hex: "#00fb64", variable: true },
@@ -577,14 +589,51 @@ function buildBase() {
     "Inner shadow index-1, alpha raised by one step.",
   );
 
+  const breakpoint = {};
+  for (const [name, px] of Object.entries(BREAKPOINTS)) {
+    breakpoint[name] = dimToken(
+      px,
+      {
+        source: "decision-t18u",
+        layer: "base",
+        generated: true,
+        notes:
+          "Tailwind default breakpoint, approved in t18u/t19u. The typography mobile/tablet/desktop mapping uses md (768) and lg (1024).",
+      },
+      `Minimum width ${px}px for the ${name} breakpoint (Tailwind scale, t18u).`,
+    );
+  }
+
+  const borderWidth = {};
+  for (const n of BORDER_WIDTHS) {
+    const isHairline = n === 1;
+    const ext = {
+      source: "generated",
+      layer: "base",
+      generated: true,
+      generatedBecause: isHairline
+        ? "Hairline 1px. The size scale jumps from 0 to 2; 1px matches the shadow hairline blur."
+        : "Stroke width taken from the size scale. The series stops at 8px.",
+      ...(isHairline ? { exception: true } : {}),
+    };
+    const description = isHairline
+      ? "Hairline stroke 1px. Not a size-scale step; matches the 1px shadow hairline."
+      : `Border width ${n}px, generated from the size scale.`;
+    borderWidth[String(n)] = isHairline
+      ? dimToken(n, ext, description)
+      : aliasToken("dimension", `size.${n}`, ext, description);
+  }
+
   return {
     $schema: "../../schemas/token-collection.schema.json",
     $description:
-      "Goodlam DS base primitives from the DS-for-agents Figma intake (December 2026) and the t16u decisions. Theme-independent.",
+      "Goodlam DS base primitives from the DS-for-agents Figma intake (December 2026) and the t16u/t18u decisions. Theme-independent.",
     color,
     opacity,
     size,
     radius,
+    "border-width": borderWidth,
+    breakpoint,
     font,
     "letter-spacing": letterSpacing,
     shadow,
@@ -1247,7 +1296,7 @@ const manifest = {
       alignment: "accepted",
     },
     notes:
-      "Tokens were assembled from the DS-for-agents Figma file and the t16u decisions. Neutral comes from variables; discrepancies with the board are marked. Missing palette steps were filled in with overlays. High contrast was generated automatically and is marked draft. Brand is brand.color.default, aliasing color.green.500, userEditable. CSS prefix is --gd-. Components do not alias base. Figma sync is bidirectional, with JSON as the source of truth.",
+      "Tokens were assembled from the DS-for-agents Figma file and the t16u/t18u/t19u decisions. Neutral comes from variables; discrepancies with the board are marked. Missing palette steps were filled in with overlays. High contrast was generated automatically and is marked draft. Breakpoints match the Tailwind scale and are accepted. Border widths were generated from size plus a 1px hairline. Brand is brand.color.default, aliasing color.green.500, userEditable; no brand hover token. CSS prefix is --gd-. Components do not alias base. Figma sync is bidirectional, with JSON as the source of truth.",
     rtl: {
       supported: true,
       strategy: "css-logical-properties",
@@ -1286,10 +1335,16 @@ const manifest = {
       values: ["desktop", "tablet", "mobile"],
       default: "desktop",
       attribute: "data-viewport",
-      breakpoints: { tabletMin: 768, desktopMin: 1024 },
-      status: "draft",
+      breakpoints: { sm: 640, md: 768, lg: 1024, xl: 1280, "2xl": 1536 },
+      adaptive: {
+        mobileMax: 767,
+        tabletMin: 768,
+        tabletMax: 1023,
+        desktopMin: 1024,
+      },
+      status: "accepted",
       notes:
-        "Breakpoints were not defined in Figma. Draft: mobile < 768, tablet 768–1023, desktop ≥ 1024. These can be changed without editing typography tokens.",
+        "Breakpoint scale matches Tailwind defaults (sm 640, md 768, lg 1024, xl 1280, 2xl 1536), approved in t18u/t19u. Figma typography roles map as mobile < 768, tablet 768–1023, desktop ≥ 1024. sm, xl, and 2xl are available as tokens and Tailwind screens; typography does not change at those widths.",
     },
   },
   collections: {

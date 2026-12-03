@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "tokens.schema.json",
+  "$id": "https://goodlam-ds.vercel.app/schemas/tokens.schema.json",
   "title": "Goodlam DS tokens.json (manifest)",
   "description": "Alias of tokens-manifest.schema.json. tokens.json is now a manifest that points at collection and theme files.",
   "$ref": "tokens-manifest.schema.json"

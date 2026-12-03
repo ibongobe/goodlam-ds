@@ -4,6 +4,7 @@
     "index",
     "color",
     "size",
+    "border",
     "radius",
     "opacity",
     "shadow",

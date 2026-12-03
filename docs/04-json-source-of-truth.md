@@ -29,7 +29,7 @@ The `theme` axis is `light` | `dark`. The `mode` axis is `base` | `high-contrast
 
 ### Layers and names
 
-- **base** — primitives (palette, space, radius, atomic typography). Theme-independent.
+- **base** — primitives (palette, size, radius, border-width, breakpoints, atomic typography, shadows). Theme-independent.
 - **role** — semantics. This is where the swappable `brand.color.default` lives (`$extensions.com.goodlam.userEditable: true`), aliased by default to `color.green.500`. Brand hover was not defined in this Figma intake, so there is no `brand.color.hover` token. Names are long and specific, in the Pajamas style: `text.color.default`, `background.color.subtle`. They are easier to search for in code.
 - **component** — Button bindings, also with long names: `button.primary.background.color.hover`. Component tokens **do not alias base**, only role (or other component tokens). The validator checks this. That is why role has proxies such as `text.font.size.sm` and `control.border.radius`.
 
@@ -39,7 +39,7 @@ In Figma these are three Variables collections (Base / Role / Component). The Co
 
 - The default family is Inter variable from Google Fonts (`font.family.sans`), per the t16u decision. In Figma CORE it was Rooftop; the JSON uses Inter.
 - Five weights: `font.weight.light|regular|medium|semibold|bold` (300–700).
-- 12 roles with adaptive `typography.size.*` and `typography.line-height.*` (desktop / tablet / mobile from the `.typography` variables). Adaptivity lives in `$extensions.com.goodlam.viewport`; the 768/1024 CSS breakpoints are a draft and were not in Figma.
+- 12 roles with adaptive `typography.size.*` and `typography.line-height.*` (desktop / tablet / mobile from the `.typography` variables). Adaptivity lives in `$extensions.com.goodlam.viewport`. The typography mapping is accepted: mobile < 768, tablet 768–1023, desktop ≥ 1024. The underlying breakpoint scale is the Tailwind set (sm 640, md 768, lg 1024, xl 1280, 2xl 1536).
 - Tracking is the `letter-spacing.*` tokens of type `number`: a percent of the font size (as in Figma). In CSS this is `em` (`-2.3` → `-0.023em`).
 - Composite styles `text.style.{role}.{weight}` — official DTCG `typography` (12 roles × 5 weights).
 - `rules.json` holds the accepted pairing rules (display/heading + `body-primary` medium), adaptive gaps from board 19:87, and the scale formulas. Details are in [07](07-token-scales-and-modes.md).
@@ -82,6 +82,6 @@ Contrast-pair tests (text on background, text on brand, primary button) run for 
 
 ## Deferred (does not block 0.3)
 
-- A stable URL in the schema `$id` — together with the docs domain (card 0.2; the domain has not been chosen yet).
+- Schema `$id` values use `https://goodlam-ds.vercel.app/schemas/<name>.schema.json` (t18u). Deploy of that host still waits for an explicit yes.
 - Zod from JSON Schema — only if it is needed later.
 - A full DTCG `*.resolver.json` — if compatibility with external resolvers is needed; in v0 the manifest and theme files are enough.
