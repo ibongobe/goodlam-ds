@@ -66,7 +66,7 @@ There is **no size** axis in the file: button sizes will be defined in Figma and
 
 ## rules / anti-slop / reasoning
 
-`rules.json` now holds accepted rules for scales, pairings, gaps, modes, and contrast from the Figma intake and t16u. `anti-slop.json` and `reasoning.json` still contain drafts with example/proposal status. Rules from the separate Antislop product were not copied over.
+`rules.json` holds accepted rules for scales, pairings, gaps, modes, and contrast from the Figma intake and t16u. `anti-slop.json` is the token-level catalog from 0.7: accepted rules are derived from standing product decisions; unconfirmed ones are marked `proposal`. `reasoning.json` is still a draft with example/proposal entries. Rules from the separate Antislop product were not copied over. Design principles and agent behaviour are in the root [DESIGN.md](../DESIGN.md) and [AGENTS.md](../AGENTS.md).
 
 ## Checks beyond JSON Schema
 

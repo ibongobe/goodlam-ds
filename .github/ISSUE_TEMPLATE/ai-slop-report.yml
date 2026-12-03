@@ -1,0 +1,45 @@
+name: AI-slop report
+description: Report invented UI, missing-data guesses, or other anti-slop violations.
+title: "[ai-slop] "
+labels: ["ai-slop"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this when an agent or a human change invents tokens, copy, or UI that is not in the source of truth, or otherwise breaks AGENTS.md / anti-slop.json.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of slop
+      options:
+        - Invented token, color, or type
+        - Invented copy or placeholder data
+        - Component aliases a base token
+        - Decorative UI with no anatomy or token binding
+        - Draft or questionable value treated as final
+        - Other anti-slop violation
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: anti-slop.json or AGENTS.md rule (if known)
+      placeholder: "stop-on-missing-data, components-must-not-alias-base, …"
+  - type: textarea
+    id: where
+    attributes:
+      label: Where it happened
+      description: File, component, generated output, or agent transcript.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What was invented or violated
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have happened
+      description: Usually stop and ask, or use an existing role token.

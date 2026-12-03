@@ -17,8 +17,10 @@ pnpm size
 pnpm dev
 ```
 
-Showcase: `pnpm dev`, then [http://localhost:3000/docs](http://localhost:3000/docs). Pages: Overview, Color, Size, Border width, Radius, Opacity, Shadow, Typography, Display modes. Theme and mode switchers apply to the whole showcase; page data is read from the JSON and the generated files.
+Showcase: `pnpm dev`, then [http://localhost:3000/docs](http://localhost:3000/docs). Pages: Overview, Color, Size, Border width, Radius, Opacity, Shadow, Typography, Display modes, Principles, Agents, Anti-slop. Theme and mode switchers apply to the whole showcase; page data is read from the JSON and the generated files.
 
+- Design principles (must / must-not): [DESIGN.md](DESIGN.md)
+- Agent behaviour (stop-on-missing-data): [AGENTS.md](AGENTS.md)
 - Positioning, scope, and remaining questions: [docs/00-positioning-and-scope.md](docs/00-positioning-and-scope.md)
 - Recommendations (license/Pro, component set, Next.js vs Vite): [docs/01-recommendations.md](docs/01-recommendations.md)
 - Code quality, size, and performance: [docs/02-quality-and-performance.md](docs/02-quality-and-performance.md)

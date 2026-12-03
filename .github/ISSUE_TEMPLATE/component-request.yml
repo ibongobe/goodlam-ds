@@ -1,0 +1,43 @@
+name: Component request
+description: Request a new component or a change to an existing one.
+title: "[component] "
+labels: ["component-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the component and the problem it solves. New work should follow DESIGN.md and AGENTS.md: no invented tokens, and components alias role, not base.
+  - type: input
+    id: name
+    attributes:
+      label: Component name
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+    validations:
+      required: true
+  - type: textarea
+    id: anatomy
+    attributes:
+      label: Anatomy, variants, and states
+      description: What is already in Figma or in components.json? What is still missing?
+    validations:
+      required: true
+  - type: textarea
+    id: tokens
+    attributes:
+      label: Tokens you expect to use
+      description: Role or component tokens only. If a token is missing, say so — do not invent one here as if it already existed.
+  - type: dropdown
+    id: figma
+    attributes:
+      label: Is there a Figma source?
+      options:
+        - Yes, and it is ready to implement
+        - Yes, but it is not ready
+        - No
+    validations:
+      required: true

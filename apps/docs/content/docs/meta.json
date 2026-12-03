@@ -9,6 +9,9 @@
     "opacity",
     "shadow",
     "typography",
-    "modes"
+    "modes",
+    "principles",
+    "agents",
+    "anti-slop"
   ]
 }

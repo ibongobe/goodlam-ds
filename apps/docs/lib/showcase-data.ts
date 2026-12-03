@@ -1,3 +1,4 @@
+import antiSlop from "@goodlam/spec/examples/anti-slop.json";
 import rules from "@goodlam/spec/examples/rules.json";
 import base from "@goodlam/spec/examples/tokens/base.tokens.json";
 import report from "@goodlam/spec/examples/tokens/intake-report.json";
@@ -359,4 +360,17 @@ export const tokensManifest = manifest as {
   >;
 };
 
-export { base, role, rules };
+export type AntiSlopRule = {
+  id: string;
+  status: string;
+  severity: string;
+  summary: string;
+  appliesTo?: string[];
+  notes?: string;
+};
+
+export function antiSlopRules(): AntiSlopRule[] {
+  return (antiSlop as { rules: AntiSlopRule[] }).rules;
+}
+
+export { antiSlop, base, role, rules };

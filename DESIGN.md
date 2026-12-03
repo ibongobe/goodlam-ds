@@ -1,0 +1,68 @@
+# Goodlam DS — design principles
+
+Goodlam DS is a commercial, AI-first design system for React only. JSON is the single source of truth (`tokens.json` and the collection files, `components.json`, `rules.json`, `anti-slop.json`, `reasoning.json`). CSS variables and TypeScript types are generated from those files. The differentiator is anti-slop rules plus agents (MCP / skills): agents take tokens, components, and states only from the system and do not invent what is missing.
+
+This document records accepted design principles. Details of scales, intake marks, and drafts live in [docs/07-token-scales-and-modes.md](docs/07-token-scales-and-modes.md). The generator contract is in [docs/05-codegen.md](docs/05-codegen.md). Agent behaviour is in [AGENTS.md](AGENTS.md). Documentation, code, and design are written in English.
+
+## Source of truth and sync
+
+- The JSON in `@goodlam/spec` is authoritative.
+- Figma sync is bidirectional, but JSON wins on a conflict. Changes from Figma enter the JSON only after review.
+- Do not copy values into docs or components by hand. Read the JSON or the generated CSS/TS.
+- Schema `$id` values and the docs `metadataBase` use `https://goodlam-ds.vercel.app`. Deploy of that host waits for an explicit yes.
+
+## Token layers
+
+Three layers, with long, specific names (for example `text.color.default`, `button.primary.background.color.default`):
+
+1. **base** — primitives (palette, size, radius, border-width, breakpoints, font, shadows). Theme-independent.
+2. **role** — semantic tokens, including the user-editable brand color (`brand.color.default`, default `{color.green.500}`).
+3. **component** — bindings for a component. Hidden from Figma library publishing.
+
+A component token must alias a **role** token (or another component token), never a base token. Role may alias base.
+
+## Color, type, and scales
+
+- Palettes and Neutral come from the Figma intake. Neutral uses Figma variables; discrepancies with the board are documented, not “fixed.” Questionable (“muddy”) steps are marked and left unchanged until Evgeny reviews them.
+- Typography uses Inter variable from Google Fonts, five weights, twelve roles. Size and line height are adaptive (desktop / tablet / mobile). A display or heading is followed by `body-primary` medium. Line height tightens slightly as size grows; the Figma table is authoritative.
+- Size, radius, opacity, and shadow follow the accepted formulas in `rules.json`. Radius 38 is kept; `radius.28` is a marked fill. Smooth corners (`corner-shape: squircle`) only inside `@supports`.
+- Breakpoints are the Tailwind scale: sm 640, md 768, lg 1024, xl 1280, 2xl 1536. Typography maps as mobile < 768, tablet 768–1023, desktop ≥ 1024.
+- Border widths are a generated scale (0, 1, 2, 4, 8 px), marked `generated`, not from Figma. 1 is a hairline; the others alias size.
+
+## Theme and mode
+
+- `theme` (light | dark) and `mode` (base | high-contrast) are independent axes. Inclusive modes may be added later on the mode axis.
+- High contrast was generated from contrast rules and **remains a draft**.
+- In the dark theme, `applyBrand` softens a brand color whose contrast against the canvas is above 10:1, except in high contrast, where the source brand is kept. On-brand text is computed as black or white from WCAG 2 contrast. There is no `brand.color.hover` token.
+
+## Right to left
+
+RTL is in v0. Use CSS logical properties (`padding-inline`, `margin-block`, `inset-inline-start`). i18n in v0 is only what React Aria already provides (`I18nProvider`, locale, `dir`), not product string catalogs.
+
+## Must
+
+- Use tokens and generated CSS variables (`--gd-…`), not raw hex or pixels, in component styles.
+- Use long, specific token names, and alias through role when writing component tokens.
+- Keep typography adaptive across desktop, tablet, and mobile.
+- Follow the accepted pairings and gaps in `rules.json`.
+- Meet the accepted contrast pairs (see `contrast-pairs-wcag2` in `rules.json`).
+- Build interactive components on the React Aria Components primitive declared in `components.json`.
+- Use logical CSS properties for directional spacing.
+- Stop and ask when a needed token, rule, or component contract is missing.
+
+## Must not
+
+- Do not invent tokens, colors, type sizes, copy, or component states that are not in the source of truth.
+- Do not alias a component token to a base token.
+- Do not treat high contrast, questionable palette steps, or placeholder control paddings as final.
+- Do not “fix” muddy colors or rewrite Figma tables to fit a formula.
+- Do not add `brand.color.hover` (explicitly not needed at this foundation stage).
+- Do not silently copy rules from the separate Antislop product.
+- Do not ship or deploy the docs site, or create the GitHub remote, without an explicit yes.
+
+## Still open
+
+- Questionable palette steps (Evgeny will review).
+- High-contrast themes (draft).
+- Control paddings and radius carried over from the placeholder button — not an approved component decision.
+- Wiring `@goodlam/react` to the generated variables, once components are taken from Figma.

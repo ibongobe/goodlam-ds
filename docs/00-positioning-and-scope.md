@@ -92,7 +92,7 @@ The file names are recorded (from the brief). One-line purpose descriptions are 
 - `tokens.json` — proposal, needs confirmation: design tokens in the base / role / component layers (color, spacing, typography, radius, shadow, border, themes, and contrast).
 - `components.json` — proposal, needs confirmation: component contracts (API, variants, states).
 - `rules.json` — proposal, needs confirmation: system usage rules (must / must-not, composition limits).
-- `anti-slop.json` — proposal, needs confirmation: prohibitions and patterns that keep agents from producing typical AI slop and inventing UI outside the system.
+- `anti-slop.json` — accepted in 0.7 as the token-level catalog of prohibitions that keep agents from inventing UI outside the system. Unconfirmed rules stay `proposal`.
 - `reasoning.json` — proposal, needs confirmation: justifications for decisions, so an agent can explain a choice instead of improvising.
 
 ## Short explanations (for the unconfirmed points)

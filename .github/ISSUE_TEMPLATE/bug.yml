@@ -1,0 +1,50 @@
+name: Bug
+description: Report a bug in tokens, components, docs, or the generator.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for a bug report. Please say what you expected, what happened, and how to reproduce it. Do not attach secrets.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Tokens
+        - Components
+        - Documentation / showcase
+        - Generator / CSS / TypeScript
+        - Agent / MCP / skill
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: Package or page
+      placeholder: "@goodlam/react Button, /docs/color, …"
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: "0.0.0 or a git SHA"

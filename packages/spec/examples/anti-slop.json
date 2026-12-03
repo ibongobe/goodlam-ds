@@ -2,34 +2,90 @@
   "$schema": "../schemas/anti-slop.schema.json",
   "meta": {
     "documentType": "anti-slop",
-    "version": "0.0.0",
-    "status": "example",
-    "notes": "EXAMPLE — 2–3 anti-slop drafts for Evgeny’s review. Do not silently copy rules from the separate Antislop product. Do not treat these as accepted."
+    "version": "0.1.0",
+    "status": "accepted",
+    "notes": "Token-level anti-slop catalog for 0.7. Accepted rules are derived from standing product decisions (invent nothing, JSON as source of truth, layering, Figma values not silently rewritten). Rules that were only drafts in the earlier example file, and have not been separately confirmed, are marked proposal."
   },
   "rules": [
     {
-      "id": "example-do-not-invent-missing-brand",
-      "status": "example",
+      "id": "stop-on-missing-data",
+      "status": "accepted",
       "severity": "error",
-      "summary": "EXAMPLE (review): if a brand token or needed data is missing, stop and ask; do not invent a color, font, or copy.",
+      "summary": "If a needed token, component contract, rule, or other fact is missing from the source of truth, stop and ask. Do not invent a color, font, spacing, copy, or state.",
+      "appliesTo": ["tokens", "components", "agents", "docs"],
+      "notes": "Standing product rule from the brief and from Evgeny’s working rule “invent nothing, always ask.”"
+    },
+    {
+      "id": "components-must-not-alias-base",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Component tokens may alias role (or other component tokens), never a base primitive.",
+      "appliesTo": ["tokens", "components", "agents"],
+      "notes": "Enforced by pnpm validate. Role tokens may alias base."
+    },
+    {
+      "id": "use-tokens-not-raw-values",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "In component styles use token references or --gd- CSS variables, not raw hex, px, or font-family literals, when a token exists.",
+      "appliesTo": ["tokens", "components", "agents"],
+      "notes": "Mirrors rules.json prefer-token-references."
+    },
+    {
+      "id": "do-not-rewrite-intake-values",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Do not “fix” Figma tables, questionable (muddy) palette steps, or other intake values to fit a formula. Leave marks in place until Evgeny changes them.",
       "appliesTo": ["tokens", "agents"],
-      "notes": "A draft. It is consistent with the already standing “invent nothing” principle, but it is not an approved anti-slop catalog."
+      "notes": "t16u and t19u: questionable steps stay marked; values are not changed."
     },
     {
-      "id": "example-no-decoration-without-binding",
-      "status": "example",
+      "id": "do-not-treat-drafts-as-final",
+      "status": "accepted",
       "severity": "warning",
-      "summary": "EXAMPLE (review): do not add decorative UI that has no entry in the component anatomy and no token binding.",
+      "summary": "Do not treat high contrast, placeholder-mapped control metrics, or other draft / placeholder-mapped tokens as final design decisions.",
+      "appliesTo": ["tokens", "components", "agents", "docs"],
+      "notes": "High contrast remains a draft (t19u). Control paddings and radius came from the placeholder button, not from a Figma component."
+    },
+    {
+      "id": "do-not-add-unrequested-tokens",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Do not add tokens that were not requested, including brand.color.hover. Generated scales must be marked generated.",
+      "appliesTo": ["tokens", "agents"],
+      "notes": "t18u: brand hover is not needed at the foundation stage. The border-width scale is generated and marked."
+    },
+    {
+      "id": "brand-through-role-only",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "User-facing brand color is brand.color.default in the role layer. Components must not point at color.green.500 or another base swatch to represent the brand.",
+      "appliesTo": ["tokens", "components", "agents"],
+      "notes": "The default alias is color.green.500 and is user-editable at the role token."
+    },
+    {
+      "id": "do-not-copy-antislop-product",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Do not silently copy rules or tokens from the separate Antislop design-system product.",
+      "appliesTo": ["tokens", "components", "agents"],
+      "notes": "Evgeny recorded that product as separate."
+    },
+    {
+      "id": "no-decoration-without-binding",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Do not add decorative UI that has no entry in the component anatomy and no token binding.",
       "appliesTo": ["components", "agents"],
-      "notes": "Draft."
+      "notes": "PROPOSAL. Carried forward from the earlier example catalog; not separately confirmed."
     },
     {
-      "id": "example-no-generic-lorem-in-states",
-      "status": "example",
+      "id": "no-generic-lorem-in-states",
+      "status": "proposal",
       "severity": "warning",
-      "summary": "EXAMPLE (review): do not fill empty / loading / error states with generic lorem ipsum or invented data.",
-      "appliesTo": ["components", "docs"],
-      "notes": "Draft. In v0 these states are not yet implemented as components."
+      "summary": "Do not fill empty, loading, or error states with generic lorem ipsum or invented data.",
+      "appliesTo": ["components", "docs", "agents"],
+      "notes": "PROPOSAL. Carried forward from the earlier example catalog. In v0 these states are not yet implemented as components."
     }
   ]
 }
