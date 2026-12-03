@@ -797,6 +797,50 @@
                     "source": "decision-t27u"
                   }
                 }
+              },
+              "hover": {
+                "$type": "color",
+                "$value": "{color.neutral.150}",
+                "$description": "Accent hover fill in dark: mirrored by steps from light (975 to 850 becomes 25 to 150). Provisional.",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "provisional-t30u"
+                  }
+                }
+              },
+              "pressed": {
+                "$type": "color",
+                "$value": "{color.neutral.150}",
+                "$description": "Accent pressed fill in dark: same as hover. Provisional.",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "provisional-t30u"
+                  }
+                }
+              },
+              "disabled": {
+                "$type": "color",
+                "$value": "{color.neutral.800}",
+                "$description": "Accent disabled fill in dark: mirror of neutral.100. Provisional.",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "provisional-t30u"
+                  }
+                }
+              },
+              "skeleton": {
+                "$type": "color",
+                "$value": "{color.neutral.800}",
+                "$description": "Accent skeleton fill in dark: same as disabled. Provisional.",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "provisional-t30u"
+                  }
+                }
               }
             }
           },
@@ -810,6 +854,17 @@
                   "com.goodlam": {
                     "layer": "component",
                     "source": "decision-t27u"
+                  }
+                }
+              },
+              "disabled": {
+                "$type": "color",
+                "$value": "{color.neutral.600}",
+                "$description": "Accent disabled label in dark: mirror of neutral.300. Provisional.",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "provisional-t30u"
                   }
                 }
               }

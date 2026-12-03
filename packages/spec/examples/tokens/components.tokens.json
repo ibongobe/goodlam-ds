@@ -696,6 +696,50 @@
                 "source": "decision-t27u"
               }
             }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{color.neutral.850}",
+            "$description": "Accent hover fill. Provisional: the original frame used an unbound #232323 that is not in the palette; neutral.850 is the closest step. Question open.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "provisional-t30u"
+              }
+            }
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": "{color.neutral.850}",
+            "$description": "Accent pressed fill. In the original frame pressed looked identical to hover (#232323). Provisional: neutral.850. Question open.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "provisional-t30u"
+              }
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{color.neutral.100}",
+            "$description": "Accent disabled fill (original frame #e0e0e2).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "state-t30u"
+              }
+            }
+          },
+          "skeleton": {
+            "$type": "color",
+            "$value": "{color.neutral.100}",
+            "$description": "Accent skeleton fill (original frame: same as disabled).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "state-t30u"
+              }
+            }
           }
         }
       },
@@ -709,6 +753,84 @@
               "com.goodlam": {
                 "layer": "component",
                 "source": "decision-t27u"
+              }
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{color.neutral.300}",
+            "$description": "Accent disabled label color (original frame #a3a3a8).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "state-t30u"
+              }
+            }
+          }
+        }
+      },
+      "spinner": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{button.accent.foreground.color.default}",
+            "$description": "Loading spinner color: same as button text.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "state-t30u"
+              }
+            }
+          }
+        }
+      },
+      "focus": {
+        "ring": {
+          "inner": {
+            "color": {
+              "$type": "color",
+              "$value": "{background.color.index-0}",
+              "$description": "Inner focus ring: page background color, so the ring separates the button from the outer ring.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "state-t30u"
+                }
+              }
+            },
+            "width": {
+              "$type": "dimension",
+              "$value": "{border-width.2}",
+              "$description": "Inner focus ring width, drawn outside the button.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "state-t30u"
+                }
+              }
+            }
+          },
+          "outer": {
+            "color": {
+              "$type": "color",
+              "$value": "{brand.color.default}",
+              "$description": "Outer focus ring: brand color.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "state-t30u"
+                }
+              }
+            },
+            "width": {
+              "$type": "dimension",
+              "$value": "{border-width.2}",
+              "$description": "Outer focus ring width, drawn outside the inner ring.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "state-t30u"
+                }
               }
             }
           }

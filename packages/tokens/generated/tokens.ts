@@ -402,7 +402,17 @@ export type TokenName =
   | "button.size.48.line-height"
   | "button.border.radius"
   | "button.accent.background.color.default"
-  | "button.accent.foreground.color.default";
+  | "button.accent.background.color.hover"
+  | "button.accent.background.color.pressed"
+  | "button.accent.background.color.disabled"
+  | "button.accent.background.color.skeleton"
+  | "button.accent.foreground.color.default"
+  | "button.accent.foreground.color.disabled"
+  | "button.accent.spinner.color.default"
+  | "button.accent.focus.ring.inner.color"
+  | "button.accent.focus.ring.inner.width"
+  | "button.accent.focus.ring.outer.color"
+  | "button.accent.focus.ring.outer.width";
 
 export type CssVarName =
   | "--gd-color-neutral-0"
@@ -799,7 +809,17 @@ export type CssVarName =
   | "--gd-button-size-48-line-height"
   | "--gd-button-border-radius"
   | "--gd-button-accent-background-color-default"
-  | "--gd-button-accent-foreground-color-default";
+  | "--gd-button-accent-background-color-hover"
+  | "--gd-button-accent-background-color-pressed"
+  | "--gd-button-accent-background-color-disabled"
+  | "--gd-button-accent-background-color-skeleton"
+  | "--gd-button-accent-foreground-color-default"
+  | "--gd-button-accent-foreground-color-disabled"
+  | "--gd-button-accent-spinner-color-default"
+  | "--gd-button-accent-focus-ring-inner-color"
+  | "--gd-button-accent-focus-ring-inner-width"
+  | "--gd-button-accent-focus-ring-outer-color"
+  | "--gd-button-accent-focus-ring-outer-width";
 
 export const cssVars = {
   "color.neutral.0": "--gd-color-neutral-0",
@@ -1196,7 +1216,17 @@ export const cssVars = {
   "button.size.48.line-height": "--gd-button-size-48-line-height",
   "button.border.radius": "--gd-button-border-radius",
   "button.accent.background.color.default": "--gd-button-accent-background-color-default",
+  "button.accent.background.color.hover": "--gd-button-accent-background-color-hover",
+  "button.accent.background.color.pressed": "--gd-button-accent-background-color-pressed",
+  "button.accent.background.color.disabled": "--gd-button-accent-background-color-disabled",
+  "button.accent.background.color.skeleton": "--gd-button-accent-background-color-skeleton",
   "button.accent.foreground.color.default": "--gd-button-accent-foreground-color-default",
+  "button.accent.foreground.color.disabled": "--gd-button-accent-foreground-color-disabled",
+  "button.accent.spinner.color.default": "--gd-button-accent-spinner-color-default",
+  "button.accent.focus.ring.inner.color": "--gd-button-accent-focus-ring-inner-color",
+  "button.accent.focus.ring.inner.width": "--gd-button-accent-focus-ring-inner-width",
+  "button.accent.focus.ring.outer.color": "--gd-button-accent-focus-ring-outer-color",
+  "button.accent.focus.ring.outer.width": "--gd-button-accent-focus-ring-outer-width",
 } as const satisfies Record<TokenName, CssVarName>;
 
 export const tokens = {
@@ -1594,7 +1624,17 @@ export const tokens = {
   "button.size.48.line-height": "var(--gd-typography-line-height-body-primary)",
   "button.border.radius": "var(--gd-radius-full)",
   "button.accent.background.color.default": "var(--gd-color-neutral-975)",
+  "button.accent.background.color.hover": "var(--gd-color-neutral-850)",
+  "button.accent.background.color.pressed": "var(--gd-color-neutral-850)",
+  "button.accent.background.color.disabled": "var(--gd-color-neutral-100)",
+  "button.accent.background.color.skeleton": "var(--gd-color-neutral-100)",
   "button.accent.foreground.color.default": "var(--gd-color-neutral-25)",
+  "button.accent.foreground.color.disabled": "var(--gd-color-neutral-300)",
+  "button.accent.spinner.color.default": "var(--gd-button-accent-foreground-color-default)",
+  "button.accent.focus.ring.inner.color": "var(--gd-background-color-index-0)",
+  "button.accent.focus.ring.inner.width": "var(--gd-border-width-2)",
+  "button.accent.focus.ring.outer.color": "var(--gd-brand-color-default)",
+  "button.accent.focus.ring.outer.width": "var(--gd-border-width-2)",
 } as const satisfies Record<TokenName, string>;
 
 export type TokenMap = typeof tokens;

@@ -12,6 +12,6 @@ export type ButtonSize = "48" | "44" | "40" | "36" | "32" | "28";
 export const buttonSizes = ["48", "44", "40", "36", "32", "28"] as const;
 export const defaultButtonSize = "48";
 
-export type ButtonState = "default" | "hovered" | "pressed" | "focused" | "focus-visible" | "disabled" | "pending";
+export type ButtonState = "default" | "hovered" | "pressed" | "focused" | "focus-visible" | "disabled" | "pending" | "skeleton";
 
 export type ComponentId = "button";
