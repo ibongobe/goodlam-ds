@@ -13,8 +13,8 @@ export function RulesDownload({ rulesPage = true }: { rulesPage?: boolean }) {
       <div className="mr-auto text-sm">
         <div className="font-semibold">Rules for agents</div>
         <div style={{ color: "var(--gd-text-color-secondary)" }}>
-          Generated from <code>button.rules.json</code> at build time; give the
-          file to your coding agent.
+          Placement rules: allowed, forbidden (STRICT) and anti-patterns. Give
+          the .md to your coding agent; the JSON is its machine mirror for MCP.
         </div>
       </div>
       <a

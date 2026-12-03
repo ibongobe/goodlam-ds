@@ -151,7 +151,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
     "check_violations",
     {
       description:
-        "Check current component tokens, and an optional proposed alias or raw value, against accepted anti-slop and layering rules (components alias base or role; scenarios use components or role, never base). With `group`, check a button group against the STRICT rules in component-rules/button.rules.json (one emphasis per group, emphasis companions, single supporting style, same size, gap token by size, one danger, one loading, icon-only needs aria-label). Does not invent a fix.",
+        "Check current component tokens, and an optional proposed alias or raw value, against accepted anti-slop and layering rules (components alias base or role; scenarios use components or role, never base). With `group`, check a button group against the STRICT rules in component-rules/button.rules.json (one emphasis per group, emphasis companions, single supporting style, same size, gap token by size, one danger, one loading). Icon-only buttons are allowed. Does not invent a fix.",
       inputSchema: z.object({
         tokenPath: z.string().optional(),
         alias: z
@@ -186,7 +186,6 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
                     .optional()
                     .describe("for example loading or disabled"),
                   iconOnly: z.boolean().optional(),
-                  ariaLabel: z.string().optional(),
                   label: z.string().optional(),
                 }),
               )

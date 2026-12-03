@@ -4,7 +4,7 @@
     "documentType": "component-rules",
     "version": "0.1.0",
     "status": "proposal",
-    "notes": "Button rules (t34u). Group rules marked accepted come from Evgeny (t34u): one emphasis per group, emphasis companions, single secondary style, 8 px gap at 40 px. All other entries are generated from UX heuristics and are PROPOSALS for Evgeny's review. Strict rules are enforced by MCP check_violations (input: group)."
+    "notes": "Machine mirror of packages/spec/rules/button.rules.md, which is the source of truth for button placement rules (allowed, forbidden, anti-patterns). Used by MCP check_violations (input: group) and by the live Do / Don't examples in the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny (t34u, t44u); the rest are proposals for review. Button styles live in tokens and components.json, not here."
   },
   "componentId": "button",
   "purpose": {
@@ -36,8 +36,7 @@
   ],
   "do": [
     "Use one emphasis button per group and put it at the trailing end.",
-    "Use button.group.gap.{size} between buttons of that size.",
-    "Give icon-only buttons an aria-label."
+    "Use button.group.gap.{size} between buttons of that size."
   ],
   "dont": [
     "Do not mix primary and accent in one group.",
@@ -85,12 +84,12 @@
       "class": "strict",
       "status": "accepted",
       "severity": "error",
-      "summary": "The gap between buttons in a group is button.group.gap.{size} for the buttons' size: 48 → 10, 44 → 8, 40 → 8, 36 → 8, 32 → 6, 28 → 6 px. No raw or other spacing values."
+      "summary": "The gap between buttons in a group is the token button.group.gap.{size} for the buttons' size. No raw or other spacing values."
     },
     {
       "id": "button-group-same-size",
       "class": "strict",
-      "status": "proposal",
+      "status": "accepted",
       "severity": "error",
       "summary": "All buttons in one group use the same size."
     },
@@ -107,13 +106,6 @@
       "status": "proposal",
       "severity": "error",
       "summary": "At most one button in a group is loading at a time; the others stay as they are (do not mark them loading)."
-    },
-    {
-      "id": "button-icon-only-needs-label",
-      "class": "strict",
-      "status": "proposal",
-      "severity": "error",
-      "summary": "An icon-only button must have an accessible name (aria-label)."
     }
   ],
   "agentInstructions": {
@@ -263,7 +255,7 @@
       "class": "strict",
       "status": "accepted",
       "severity": "error",
-      "summary": "The gap between buttons in a group is button.group.gap.{size} for the buttons' size: 48 → 10, 44 → 8, 40 → 8, 36 → 8, 32 → 6, 28 → 6 px. No raw or other spacing values.",
+      "summary": "The gap between buttons in a group is the token button.group.gap.{size} for the buttons' size. No raw or other spacing values.",
       "rationale": "Evgeny (t34u): 40 px buttons have an 8 px gap. Other sizes are derived as height × 0.2, rounded to the nearest step of the 2-px part of the size scale (derivation is a proposal).",
       "tokens": [
         "{button.group.gap.48}",
@@ -310,10 +302,10 @@
     {
       "id": "button-group-same-size",
       "class": "strict",
-      "status": "proposal",
+      "status": "accepted",
       "severity": "error",
       "summary": "All buttons in one group use the same size.",
-      "rationale": "Mixed heights break the baseline and the gap token (which is chosen by size).",
+      "rationale": "Evgeny (t44u): buttons in a group use one size. Mixed heights also break the baseline and the gap token (chosen by size).",
       "mcpCheck": "button-group-same-size",
       "do": {
         "label": "All 40",
@@ -423,36 +415,6 @@
             "size": "40",
             "label": "Save",
             "state": "loading"
-          }
-        ]
-      }
-    },
-    {
-      "id": "button-icon-only-needs-label",
-      "class": "strict",
-      "status": "proposal",
-      "severity": "error",
-      "summary": "An icon-only button must have an accessible name (aria-label).",
-      "rationale": "WCAG 4.1.2 Name, Role, Value.",
-      "mcpCheck": "button-icon-only-needs-label",
-      "do": {
-        "label": "Icon-only with aria-label",
-        "buttons": [
-          {
-            "variant": "ghost",
-            "size": "40",
-            "iconOnly": true,
-            "ariaLabel": "Close"
-          }
-        ]
-      },
-      "dont": {
-        "label": "Icon-only without a name",
-        "buttons": [
-          {
-            "variant": "ghost",
-            "size": "40",
-            "iconOnly": true
           }
         ]
       }
@@ -765,7 +727,7 @@
   ],
   "docs": {
     "fumadocsPath": "/docs/button",
-    "notes": "Generated MD: docs/components/button-rules.md; served for agents at /rules/button.rules.md (and the JSON at /rules/button.rules.json). Live Do / Don't examples on /docs/button and /docs/button-rules."
+    "notes": "Agent rules MD: packages/spec/rules/button.rules.md, served at /rules/button.rules.md; this JSON at /rules/button.rules.json."
   },
   "variantUsage": [
     {

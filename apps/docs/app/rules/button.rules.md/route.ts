@@ -1,13 +1,26 @@
-import rules from "@goodlam/spec/examples/component-rules/button.rules.json";
-import components from "@goodlam/spec/examples/tokens/components.tokens.json";
-import { renderComponentRulesMd } from "@goodlam/spec/component-rules-md";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 
-// Rendered at build time from the JSON source of truth (same renderer as
-// docs/components/button-rules.md), so the download never drifts.
+// Serves the hand-maintained agent rules (source of truth for placement rules)
+// exactly as written in packages/spec/rules/button.rules.md. Prerendered at
+// build time, so the monorepo file is read once during `next build`.
 export const dynamic = "force-static";
 
+const FILE = join("packages", "spec", "rules", "button.rules.md");
+
+function findRules(): string {
+  let dir = process.cwd();
+  for (;;) {
+    const candidate = join(dir, FILE);
+    if (existsSync(candidate)) return candidate;
+    const parent = dirname(dir);
+    if (parent === dir) throw new Error(`${FILE} not found from ${process.cwd()}`);
+    dir = parent;
+  }
+}
+
 export function GET() {
-  return new Response(renderComponentRulesMd(rules, components), {
+  return new Response(readFileSync(findRules(), "utf8"), {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
       "Content-Disposition": 'inline; filename="button.rules.md"',

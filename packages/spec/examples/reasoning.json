@@ -124,6 +124,24 @@
         "@goodlam/react"
       ],
       "notes": "Date: 2026-12-03."
+    },
+    {
+      "id": "button-icon-only-allowed-2026-12-03",
+      "status": "accepted",
+      "summary": "Icon-only buttons are fully allowed; the invented rule button-icon-only-needs-label was removed (t43u).",
+      "decision": "Removed button-icon-only-needs-label from button.rules.json (group rule and prohibition), the related Do item, the generated MD and /rules download, the showcase, and MCP check_violations. aria-label for icon-only buttons stays an accessibility requirement of the React component, documented only in the props table.",
+      "rationale": "Evgeny (t43u): there is no rule against icon-only buttons; it was invented.",
+      "appliesTo": ["component-rules", "mcp", "docs"],
+      "notes": "Date: 2026-12-03."
+    },
+    {
+      "id": "button-rules-md-source-2026-12-03",
+      "status": "accepted",
+      "summary": "Agent rules MD is the source of truth for button placement rules; JSON describes styles only (t44u).",
+      "decision": "packages/spec/rules/button.rules.md is hand-maintained and served at /rules/button.rules.md. component-rules/button.rules.json stays as its machine mirror for MCP check_violations and the showcase examples; pnpm validate checks they agree. The MD generator was removed. Tokens and components.json hold styles only. button-group-same-size is accepted as STRICT.",
+      "rationale": "Evgeny (t44u): JSON describes only button styles; the agent rules MD holds what is allowed and forbidden plus anti-patterns; buttons in a group use one size (strict).",
+      "appliesTo": ["component-rules", "docs", "mcp"],
+      "notes": "Date: 2026-12-03."
     }
   ]
 }

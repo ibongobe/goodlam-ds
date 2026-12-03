@@ -196,7 +196,7 @@ describe("checkViolations group (button group STRICT rules, t34u)", () => {
     ).toContain("button-group-single-secondary-style");
   });
 
-  it("rejects mixed sizes, wrong gap, two danger, two loading, unnamed icon-only", () => {
+  it("rejects mixed sizes, wrong gap, two danger, two loading", () => {
     expect(
       rules({
         buttons: [
@@ -230,9 +230,17 @@ describe("checkViolations group (button group STRICT rules, t34u)", () => {
         ],
       }),
     ).toContain("button-group-one-loading");
+  });
+
+  it("allows icon-only buttons (no design rule against them)", () => {
     expect(
-      rules({ buttons: [{ variant: "ghost", size: "40", iconOnly: true }] }),
-    ).toContain("button-icon-only-needs-label");
+      rules({
+        buttons: [
+          { variant: "ghost", size: "40", iconOnly: true },
+          { variant: "ghost", size: "40", iconOnly: true },
+        ],
+      }),
+    ).toEqual([]);
   });
 
   it("stops on unknown variants", () => {

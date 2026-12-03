@@ -31,7 +31,13 @@ Do not duplicate structural facts.
 
 ## Per-component rules file (accepted)
 
-Schema (registered in t34u): [`packages/spec/schemas/component-rules.schema.json`](../packages/spec/schemas/component-rules.schema.json). Optional `groupRules` entries carry `class` (`strict` checked by MCP, or `recommendation`), `status`, `mcpCheck`, and live `do` / `dont` examples rendered in the showcase. Generated MD: `node packages/spec/scripts/build-component-rules-md.mjs` → `docs/components/<id>-rules.md` (checked in `pnpm validate`). Optional `variantUsage` / `sizeUsage` say when to use each axis value (validated against `components.json`). The same renderer (`@goodlam/spec/component-rules-md`) serves the agent download at `/rules/<id>.rules.md` (and the JSON at `/rules/<id>.rules.json`) on the docs site, so the file never drifts.
+Schema (registered in t34u): [`packages/spec/schemas/component-rules.schema.json`](../packages/spec/schemas/component-rules.schema.json). Optional `groupRules` entries carry `class` (`strict` checked by MCP, or `recommendation`), `status`, `mcpCheck`, and live `do` / `dont` examples rendered in the showcase. Optional `variantUsage` / `sizeUsage` say when to use each axis value (validated against `components.json`).
+
+**Which file is for what (t44u).**
+
+- `packages/spec/rules/<id>.rules.md` — hand-maintained **source of truth for placement rules** for humans and agents: when to use, choosing a variant and size, allowed, forbidden (STRICT), recommendations, anti-patterns, agent instructions. Served as-is at `/rules/<id>.rules.md` on the docs site ("Download rules for agents").
+- `packages/spec/examples/component-rules/<id>.rules.json` — **machine mirror** of the MD for MCP `check_violations` (STRICT ids) and the live Do / Don't examples in the showcase. `pnpm validate` fails when rule ids, classes, statuses, summaries, or usage texts differ from the MD.
+- Tokens (`button.*`, including `button.group.gap.N`) and `components.json` describe **styles only** (types, sizes, colors, states). They hold no placement rules.
 
 Each file is one component. Required sections:
 

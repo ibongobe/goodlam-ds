@@ -162,7 +162,6 @@ export type ButtonInGroup = {
   size: string;
   state?: string;
   iconOnly?: boolean;
-  ariaLabel?: string;
   label?: string;
 };
 
@@ -261,12 +260,6 @@ export function checkButtonGroup(
       "button-group-one-loading",
       "More than one button is loading. Only the triggered action loads.",
     );
-  for (const b of buttons)
-    if (b.iconOnly && !b.ariaLabel?.trim())
-      push(
-        "button-icon-only-needs-label",
-        `An icon-only ${b.variant} button has no aria-label.`,
-      );
   if (group.gap !== undefined && groupSizes.size === 1) {
     const size = [...groupSizes][0];
     const expected = `button.group.gap.${size}`;

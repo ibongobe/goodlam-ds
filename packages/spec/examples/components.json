@@ -11,7 +11,7 @@
       "id": "button",
       "name": "Button",
       "status": "placeholder",
-      "notes": "Implemented in @goodlam/react (t34u): RAC Button + tailwind-variants, styled only by --gd-button-* variables through local --b-* custom properties. Hover and pressed use the shared state-layer overlay (rules.state-layer-overlay); focus-visible is the double ring; isPending = Figma Loading (animated gradient spinner, label hidden with width kept, aria-busy); isSkeleton = Figma Skeleton (disabled, aria-hidden). The Figma spinner stays static; the gradient spinner is code-only. Group rules: packages/spec/examples/component-rules/button.rules.json.",
+      "notes": "Implemented in @goodlam/react (t34u): RAC Button + tailwind-variants, styled only by --gd-button-* variables through local --b-* custom properties. Hover and pressed use the shared state-layer overlay (rules.state-layer-overlay); focus-visible is the double ring; isPending = Figma Loading (animated gradient spinner, label hidden with width kept, aria-busy); isSkeleton = Figma Skeleton (disabled, aria-hidden). The Figma spinner stays static; the gradient spinner is code-only. Placement rules for agents: packages/spec/rules/button.rules.md (machine mirror: component-rules/button.rules.json).",
       "package": "@goodlam/react",
       "exportName": "Button",
       "import": "@goodlam/react/button",
@@ -42,7 +42,7 @@
         },
         {
           "id": "label",
-          "description": "Label (children), padded by button.size.N.label-padding-inline. Omitted for icon-only buttons, which need aria-label.",
+          "description": "Label (children), padded by button.size.N.label-padding-inline. Omitted for icon-only buttons (fully allowed); their accessible name comes from aria-label (accessibility requirement).",
           "element": "span",
           "required": false
         },

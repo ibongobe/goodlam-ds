@@ -1,5 +1,5 @@
 import { readdir, readFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
@@ -410,6 +410,36 @@ export async function validateComponentRules(ajv = createAjv()) {
       for (const u of data[key] ?? [])
         if (!allowed.includes(u[axis]))
           errors.push(`${key}: ${axis} ${u[axis]} is not in components.json`);
+    }
+    // The agent rules MD (packages/spec/rules/<id>.rules.md) is the source of
+    // truth; this JSON is its machine mirror. Check that they agree.
+    const mdPath = join(SPEC_ROOT, "rules", `${data.componentId}.rules.md`);
+    const md = await readFile(mdPath, "utf8").catch(() => null);
+    if (md === null) errors.push(`missing ${relative(SPEC_ROOT, mdPath)}`);
+    else {
+      const mdRules = new Map(
+        [
+          ...md.matchAll(
+            /^### `([a-z0-9-]+)` — (STRICT|RECOMMENDATION) · (\w+)/gm,
+          ),
+        ].map((m) => [m[1], { cls: m[2].toLowerCase(), status: m[3] }]),
+      );
+      for (const r of data.groupRules ?? []) {
+        const m = mdRules.get(r.id);
+        if (!m) errors.push(`rule ${r.id} is missing from the MD`);
+        else if (m.cls !== r.class || m.status !== r.status)
+          errors.push(
+            `rule ${r.id}: MD says ${m.cls}/${m.status}, JSON ${r.class}/${r.status}`,
+          );
+        if (!md.includes(r.summary))
+          errors.push(`rule ${r.id}: summary differs from the MD`);
+        mdRules.delete(r.id);
+      }
+      for (const id of mdRules.keys())
+        errors.push(`MD rule ${id} is missing from the JSON`);
+      for (const u of [...(data.variantUsage ?? []), ...(data.sizeUsage ?? [])])
+        if (!md.includes(u.use))
+          errors.push(`usage text differs from the MD: ${u.use}`);
     }
     results.push({
       file: `component-rules/${name}`,

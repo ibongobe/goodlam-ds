@@ -58,7 +58,12 @@ const PROPS: Array<[string, string, string, string]> = [
     "false",
     "Stretches to the container (mobile stacks).",
   ],
-  ["aria-label", "string", "—", "Required for icon-only buttons."],
+  [
+    "aria-label",
+    "string",
+    "—",
+    "Accessible name for icon-only buttons (an accessibility requirement, not a design rule; icon-only buttons are fully allowed).",
+  ],
   [
     "onPress, type, autoFocus, …",
     "RAC ButtonProps",

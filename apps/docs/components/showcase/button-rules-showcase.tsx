@@ -200,14 +200,15 @@ export function ButtonRulesShowcase() {
     <>
       <ShowcaseSection>
         <p className="text-sm" style={muted}>
-          Source:{" "}
-          <code>packages/spec/examples/component-rules/button.rules.json</code>{" "}
-          (generated MD: <code>docs/components/button-rules.md</code>). Every
-          example below is the real Button. STRICT rules are enforced by MCP{" "}
-          <code>check_violations</code> with a <code>group</code> input;
-          RECOMMENDATION rules are guidance. Rules with status <em>proposal</em>{" "}
-          are derived from UX heuristics and wait for Evgeny&apos;s
-          confirmation.
+          Source of truth: <code>packages/spec/rules/button.rules.md</code> (the
+          agent rules file you can download below). The live examples come from
+          its machine mirror <code>button.rules.json</code>, which{" "}
+          <code>pnpm validate</code> keeps in sync. Every example is the real
+          Button. STRICT rules are enforced by MCP <code>check_violations</code>{" "}
+          with a <code>group</code> input; RECOMMENDATION rules are guidance.
+          Rules with status <em>proposal</em> are derived from UX heuristics and
+          wait for Evgeny&apos;s confirmation. Button styles live in the tokens,
+          not in the rules.
         </p>
       </ShowcaseSection>
 
