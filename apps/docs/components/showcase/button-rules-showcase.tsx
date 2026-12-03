@@ -2,7 +2,7 @@
 
 import rulesDoc from "@goodlam/spec/examples/component-rules/button.rules.json";
 import components from "@goodlam/spec/examples/tokens/components.tokens.json";
-import { Check, X } from "lucide-react";
+import { IconCheck, IconX } from "@tabler/icons-react";
 import {
   type DemoButton,
   DemoButtonView,
@@ -94,7 +94,7 @@ export function Panel({
             color: "var(--gd-color-neutral-0)",
           }}
         >
-          {ok ? <Check size={12} /> : <X size={12} />}
+          {ok ? <IconCheck size={12} /> : <IconX size={12} />}
         </span>
         {ok ? "Do" : "Don't"} — {example.label}
       </div>

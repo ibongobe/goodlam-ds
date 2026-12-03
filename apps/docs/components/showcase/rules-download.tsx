@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import { IconDownload } from "@tabler/icons-react";
 
 const link =
   "inline-flex items-center gap-2 rounded-[var(--gd-radius-10)] px-3 py-2 text-sm font-semibold";
@@ -26,7 +26,7 @@ export function RulesDownload({ rulesPage = true }: { rulesPage?: boolean }) {
           color: "var(--gd-button-accent-foreground-color-default)",
         }}
       >
-        <Download size={16} aria-hidden /> Download rules for agents (.md)
+        <IconDownload size={16} aria-hidden /> Download rules for agents (.md)
       </a>
       <a
         href="/rules/button.rules.json"
@@ -37,7 +37,7 @@ export function RulesDownload({ rulesPage = true }: { rulesPage?: boolean }) {
           color: "var(--gd-button-secondary-foreground-color-default)",
         }}
       >
-        <Download size={16} aria-hidden /> JSON
+        <IconDownload size={16} aria-hidden /> JSON
       </a>
       {rulesPage ? (
         <a href="/docs/button-rules" className="text-sm font-medium underline">

@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@goodlam/react";
-import { ArrowRight, Plus } from "lucide-react";
+import { IconArrowRight, IconPlus } from "@tabler/icons-react";
 import { DemoButtonView, SIZES, STATES, VARIANTS } from "./button-shared";
 import { ButtonAntiPatterns, ButtonUsageRules } from "./button-usage";
 import { RulesDownload } from "./rules-download";
@@ -94,17 +94,17 @@ export function ButtonShowcase() {
           attributes RAC sets); every button is interactive.
         </p>
         <div className="flex flex-wrap items-center gap-3">
-          <Button variant="accent" iconBefore={<Plus />}>
+          <Button variant="accent" iconBefore={<IconPlus />}>
             New project
           </Button>
-          <Button variant="primary" iconAfter={<ArrowRight />}>
+          <Button variant="primary" iconAfter={<IconArrowRight />}>
             Continue
           </Button>
           <Button variant="secondary">Secondary</Button>
           <Button variant="outline">Outline</Button>
           <Button variant="danger">Delete</Button>
           <Button variant="ghost">Ghost</Button>
-          <Button variant="ghost" iconBefore={<Plus />} aria-label="Add" />
+          <Button variant="ghost" iconBefore={<IconPlus />} aria-label="Add" />
         </div>
       </ShowcaseSection>
 

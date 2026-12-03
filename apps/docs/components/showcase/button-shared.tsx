@@ -1,7 +1,7 @@
 "use client";
 
 import { Button, type ButtonSize, type ButtonVariant } from "@goodlam/react";
-import { ArrowRight, Plus, X } from "lucide-react";
+import { IconArrowRight, IconPlus, IconX } from "@tabler/icons-react";
 import { type ReactNode, useEffect, useRef } from "react";
 
 export const VARIANTS: ButtonVariant[] = [
@@ -66,7 +66,7 @@ export type DemoButton = {
 
 export function DemoButtonView({ b }: { b: DemoButton }) {
   const state = b.state ?? "default";
-  const icon = b.iconOnly ? <X /> : undefined;
+  const icon = b.iconOnly ? <IconX /> : undefined;
   return (
     <ForcedState attr={STATE_ATTR[state as DemoState] ?? null}>
       <Button
@@ -77,8 +77,8 @@ export function DemoButtonView({ b }: { b: DemoButton }) {
         isSkeleton={state === "skeleton"}
         fullWidth={b.fullWidth}
         aria-label={b.ariaLabel}
-        iconBefore={icon ?? (b.iconBefore ? <Plus /> : undefined)}
-        iconAfter={b.iconAfter ? <ArrowRight /> : undefined}
+        iconBefore={icon ?? (b.iconBefore ? <IconPlus /> : undefined)}
+        iconAfter={b.iconAfter ? <IconArrowRight /> : undefined}
       >
         {b.iconOnly ? null : (b.label ?? "Button")}
       </Button>
