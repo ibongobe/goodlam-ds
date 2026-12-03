@@ -19,7 +19,7 @@ Three layers, with long, specific names (for example `text.color.default`, `butt
 2. **role** — semantic tokens, including the user-editable brand color (`brand.color.default`, default `{color.green.500}`).
 3. **component** — bindings for a component. Hidden from Figma library publishing.
 
-Role tokens (scenarios: backgrounds, foregrounds, brand) alias base. A component token aliases a **base** or **role** token (or another component token) and never holds a raw value. Scenarios and screens use components or role tokens only, never base tokens directly. *Decision change 2026-12-03 (t27u, clarified t28u): this replaces the earlier rule “components alias role only, never base.”*
+A `typography` layer holds the type scale (size, line height, gap, tracking; only display and heading roles adapt by viewport). Role tokens (scenarios: backgrounds, foregrounds, brand) alias base or typography. A component token aliases a **base**, **role**, or **typography** token (or another component token) and never holds a raw value. Scenarios and screens use components or role tokens only, never base tokens directly. *Decision change 2026-12-03 (t27u, clarified t28u): this replaces the earlier rule “components alias role only, never base.”*
 
 ## Color, type, and scales
 

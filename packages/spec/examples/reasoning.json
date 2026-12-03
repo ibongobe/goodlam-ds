@@ -38,7 +38,7 @@
       "id": "layering-components-base-or-role-2026-12-03",
       "status": "accepted",
       "summary": "Decision change 2026-12-03 (t27u, clarified t28u): components alias base or role; scenarios and screens never use base directly.",
-      "decision": "Layers: base holds all primitives. Role holds scenario tokens (backgrounds, foregrounds, brand) and aliases base. Component tokens alias base or role (or other component tokens) and never hold raw values. Scenarios and screens use components or role tokens only, never base. Figma mirrors this with three collections: base, role, components (components hidden from publishing). Role and components have modes light, dark, light-high-contrast, dark-high-contrast.",
+      "decision": "Layers: base holds all primitives. Role holds scenario tokens (backgrounds, foregrounds, brand) and aliases base or typography. Component tokens alias base or role (or other component tokens) and never hold raw values. Scenarios and screens use components or role tokens only, never base. Figma mirrors this with three collections: base, role, components (components hidden from publishing). Role and components have modes light, dark, light-high-contrast, dark-high-contrast.",
       "rationale": "Evgeny (t27u, t28u): one unbreakable logic. Components may inherit base or role under the hood; the real constraint is on consumers: a designer or agent building a scenario picks a component or a role token, never a base primitive. This replaces the earlier rule (t13u/t16u) that components alias role only and never base, which forced proxy tokens such as control.size.*.",
       "appliesTo": [
         "tokens.layers.component",
@@ -65,6 +65,21 @@
         "tokens.layers.component.button",
         "components.button",
         "packages/react"
+      ],
+      "notes": "Date: 2026-12-03."
+    },
+    {
+      "id": "typography-layer-and-adaptive-roles-2026-12-03",
+      "status": "accepted",
+      "summary": "Typography is its own layer and Figma collection; only display and heading roles adapt (t29u, 2026-12-03).",
+      "decision": "New layer `typography` (tokens/typography.tokens.json) holds typography.size, typography.line-height, typography.gap and letter-spacing, moved out of role and base. Figma collection `typography` has modes desktop, tablet, mobile. Display and heading roles differ per mode; body roles (including note and description) have the same value in all modes. Components may alias base, role, or typography; role may alias typography; scenarios use components, role, or typography, never base. Figma text styles are created for every text.style composite and bound to variables.",
+      "rationale": "Evgeny (t29u): adaptivity is a property of headings only; body text stays fixed, so control fonts (Button) do not change by viewport.",
+      "appliesTo": [
+        "tokens.layers.typography",
+        "tokens.collections",
+        "figma",
+        "docs/07-token-scales-and-modes.md",
+        "rules.scale"
       ],
       "notes": "Date: 2026-12-03."
     }

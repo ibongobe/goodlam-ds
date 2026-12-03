@@ -150,7 +150,7 @@ export function collectLayers(
 ): Map<string, TokenNode> {
   const acc = new Map<string, TokenNode>();
   if (!layers) return acc;
-  for (const name of ["base", "role", "component"]) {
+  for (const name of ["base", "typography", "role", "component"]) {
     if (layers[name]) {
       for (const [path, token] of walkTokens(layers[name]))
         acc.set(path, token);
@@ -472,8 +472,17 @@ function generateCornerCss(): string {
 
 export function generateTokensCss(doc: TokensDocument): string {
   const defaults = collectLayers(doc.layers);
-  const basePaths = walkTokens(doc.layers.base).map(([path]) => path);
-  const rolePaths = walkTokens(doc.layers.role).map(([path]) => path);
+  const typographyPaths = walkTokens(doc.layers.typography ?? {}).map(
+    ([path]) => path,
+  );
+  const basePaths = [
+    ...walkTokens(doc.layers.base).map(([path]) => path),
+    ...typographyPaths.filter((path) => path.startsWith("letter-spacing.")),
+  ];
+  const rolePaths = [
+    ...typographyPaths.filter((path) => !path.startsWith("letter-spacing.")),
+    ...walkTokens(doc.layers.role).map(([path]) => path),
+  ];
   const componentPaths = walkTokens(doc.layers.component).map(([path]) => path);
 
   const rootDecls = [

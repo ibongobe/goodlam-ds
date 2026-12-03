@@ -28,7 +28,7 @@ The same applies to drafts and marks: `draft`, `questionable`, `generated`, and 
 
 - Read the JSON (or a Goodlam MCP / skill that reads it) before choosing a token or a component variant.
 - Scenarios and screens use components or role tokens only, never base tokens directly (decision 2026-12-03, t27u/t28u). Reference tokens as CSS variables with the `--gd-` prefix, or through the generated TypeScript map.
-- Keep layering: role aliases base; component tokens alias base or role and never hold raw values; scenarios and screens consume only components or role.
+- Keep layering: role aliases base or typography; component tokens alias base, role, or typography and never hold raw values; scenarios and screens consume only components or role.
 - Follow `rules.json` and `anti-slop.json`. Rules with status `accepted` are binding. Rules with status `proposal` need confirmation before you treat them as required.
 - Ask before adding a token, a scale step, a theme, or a component variant that is not already specified.
 - After token or schema changes, run `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm validate`, `pnpm build`, and `pnpm size`.

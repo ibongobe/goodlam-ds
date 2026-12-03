@@ -421,14 +421,14 @@
       "status": "accepted",
       "severity": "error",
       "kind": "scale",
-      "summary": "Size and line height of all 12 roles are adaptive from the .typography variables (desktop / tablet / mobile). This is the point of the rules, not an option.",
+      "summary": "Size and line height of the 7 display and heading roles adapt across desktop / tablet / mobile. The 5 body roles (including note and description text) do not adapt: the same value on every viewport (t29u).",
       "appliesTo": ["tokens", "packages/tokens", "apps/docs"],
       "formula": {
         "id": "typography-viewports",
-        "expression": "Desktop is the default. Tablet: max-width: 1023px (below the lg / 1024 breakpoint). Mobile: max-width: 767px (below the md / 768 breakpoint). The data-viewport=desktop|tablet|mobile attribute disables the media queries and pins the set. The underlying breakpoint scale is the Tailwind set (sm 640, md 768, lg 1024, xl 1280, 2xl 1536), accepted in t18u/t19u. Typography does not change at sm, xl, or 2xl.",
+        "expression": "Only display-xl…display-sm and heading-xl…heading-md adapt. body-marketing, body-primary, body-secondary, body-small, and body-micro have one value for size, line height, and gap in all three modes. Desktop is the default. Tablet: max-width: 1023px (below the lg / 1024 breakpoint). Mobile: max-width: 767px (below the md / 768 breakpoint). The data-viewport=desktop|tablet|mobile attribute disables the media queries and pins the set. The underlying breakpoint scale is the Tailwind set (sm 640, md 768, lg 1024, xl 1280, 2xl 1536), accepted in t18u/t19u. Typography does not change at sm, xl, or 2xl.",
         "status": "accepted"
       },
-      "notes": "Breakpoint tokens live at breakpoint.sm–2xl. The typography mapping uses md and lg only."
+      "notes": "Revised in t29u (2026-12-03): earlier all 12 roles adapted. Tokens live in the typography layer / Figma collection `typography` (modes desktop, tablet, mobile). Breakpoint tokens live at breakpoint.sm–2xl. The typography mapping uses md and lg only."
     },
     {
       "id": "css-smooth-corners",

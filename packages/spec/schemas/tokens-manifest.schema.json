@@ -77,10 +77,11 @@
     },
     "collections": {
       "type": "object",
-      "required": ["base", "role", "component"],
+      "required": ["base", "typography", "role", "component"],
       "additionalProperties": false,
       "properties": {
         "base": { "$ref": "#/$defs/collectionRef" },
+        "typography": { "$ref": "#/$defs/collectionRef" },
         "role": { "$ref": "#/$defs/collectionRef" },
         "component": { "$ref": "#/$defs/collectionRef" }
       }

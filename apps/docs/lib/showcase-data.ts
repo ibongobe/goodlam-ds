@@ -3,6 +3,7 @@ import rules from "@goodlam/spec/examples/rules.json";
 import base from "@goodlam/spec/examples/tokens/base.tokens.json";
 import report from "@goodlam/spec/examples/tokens/intake-report.json";
 import role from "@goodlam/spec/examples/tokens/role.tokens.json";
+import typographyTokens from "@goodlam/spec/examples/tokens/typography.tokens.json";
 import manifest from "@goodlam/spec/examples/tokens.json";
 
 export type GoodlamExt = {
@@ -229,7 +230,7 @@ export function typographyRoles(): Array<{
   };
 }> {
   const typography = (
-    role as {
+    typographyTokens as {
       typography: {
         size: Record<string, TokenLike>;
         "line-height": Record<string, TokenLike>;
@@ -237,17 +238,19 @@ export function typographyRoles(): Array<{
       };
     }
   ).typography;
-  const tracking = (base as { "letter-spacing": Record<string, TokenLike> })[
-    "letter-spacing"
-  ];
+  const tracking = (
+    typographyTokens as { "letter-spacing": Record<string, TokenLike> }
+  )["letter-spacing"];
   return TYPE_ROLES.map((name) => {
     const sizeVp = extOf(typography.size[name]).viewport ?? {};
     const lhVp = extOf(typography["line-height"][name]).viewport ?? {};
     const gapVp = extOf(typography.gap[name]).viewport ?? {};
     const pack = (vp: "desktop" | "tablet" | "mobile") => ({
-      size: aliasToSize(sizeVp[vp]),
-      lineHeight: aliasToSize(lhVp[vp]),
-      gap: aliasToSize(gapVp[vp]),
+      size: aliasToSize(sizeVp[vp] ?? typography.size[name]?.$value),
+      lineHeight: aliasToSize(
+        lhVp[vp] ?? typography["line-height"][name]?.$value,
+      ),
+      gap: aliasToSize(gapVp[vp] ?? typography.gap[name]?.$value),
     });
     return {
       role: name,

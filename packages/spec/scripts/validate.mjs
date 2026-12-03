@@ -93,7 +93,7 @@ function walkTokens(node, path, acc) {
 export function collectLayerTokens(layers) {
   const acc = new Map();
   if (!layers || typeof layers !== "object") return acc;
-  for (const layer of ["base", "role", "component"]) {
+  for (const layer of ["base", "typography", "role", "component"]) {
     if (layers[layer]) walkTokens(layers[layer], [], acc);
   }
   return acc;

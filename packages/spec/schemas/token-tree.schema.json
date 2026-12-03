@@ -271,6 +271,7 @@
       "additionalProperties": false,
       "properties": {
         "role": { "$ref": "#/$defs/layerTree" },
+        "typography": { "$ref": "#/$defs/layerTree" },
         "component": { "$ref": "#/$defs/layerTree" },
         "base": { "$ref": "#/$defs/layerTree" }
       }

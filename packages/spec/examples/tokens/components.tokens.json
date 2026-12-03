@@ -1,6 +1,6 @@
 {
   "$schema": "../../schemas/token-collection.schema.json",
-  "$description": "Component. Hidden from publishing in Figma. Aliases base or role (decision 2026-12-03, t27u/t28u). Scenarios and screens use components or role, never base directly.",
+  "$description": "Component. Hidden from publishing in Figma. Aliases base, role, or typography (decision 2026-12-03, t27u/t28u/t29u). Scenarios and screens use components or role/typography, never base directly.",
   "button": {
     "font": {
       "weight": {
@@ -185,7 +185,7 @@
         "font": {
           "size": {
             "$type": "dimension",
-            "$value": "{size.16}",
+            "$value": "{typography.size.body-primary}",
             "$description": "Label font size, size 48.",
             "$extensions": {
               "com.goodlam": {
@@ -198,7 +198,7 @@
         },
         "line-height": {
           "$type": "dimension",
-          "$value": "{size.22}",
+          "$value": "{typography.line-height.body-primary}",
           "$description": "Label line height, size 48.",
           "$extensions": {
             "com.goodlam": {
@@ -277,7 +277,7 @@
         "font": {
           "size": {
             "$type": "dimension",
-            "$value": "{size.16}",
+            "$value": "{typography.size.body-primary}",
             "$description": "Label font size, size 44.",
             "$extensions": {
               "com.goodlam": {
@@ -290,7 +290,7 @@
         },
         "line-height": {
           "$type": "dimension",
-          "$value": "{size.22}",
+          "$value": "{typography.line-height.body-primary}",
           "$description": "Label line height, size 44.",
           "$extensions": {
             "com.goodlam": {
@@ -369,7 +369,7 @@
         "font": {
           "size": {
             "$type": "dimension",
-            "$value": "{size.14}",
+            "$value": "{typography.size.body-secondary}",
             "$description": "Label font size, size 40.",
             "$extensions": {
               "com.goodlam": {
@@ -382,7 +382,7 @@
         },
         "line-height": {
           "$type": "dimension",
-          "$value": "{size.20}",
+          "$value": "{typography.line-height.body-secondary}",
           "$description": "Label line height, size 40.",
           "$extensions": {
             "com.goodlam": {
@@ -461,7 +461,7 @@
         "font": {
           "size": {
             "$type": "dimension",
-            "$value": "{size.14}",
+            "$value": "{typography.size.body-secondary}",
             "$description": "Label font size, size 36.",
             "$extensions": {
               "com.goodlam": {
@@ -474,7 +474,7 @@
         },
         "line-height": {
           "$type": "dimension",
-          "$value": "{size.20}",
+          "$value": "{typography.line-height.body-secondary}",
           "$description": "Label line height, size 36.",
           "$extensions": {
             "com.goodlam": {
@@ -553,7 +553,7 @@
         "font": {
           "size": {
             "$type": "dimension",
-            "$value": "{size.14}",
+            "$value": "{typography.size.body-secondary}",
             "$description": "Label font size, size 32.",
             "$extensions": {
               "com.goodlam": {
@@ -566,7 +566,7 @@
         },
         "line-height": {
           "$type": "dimension",
-          "$value": "{size.20}",
+          "$value": "{typography.line-height.body-secondary}",
           "$description": "Label line height, size 32.",
           "$extensions": {
             "com.goodlam": {
@@ -645,7 +645,7 @@
         "font": {
           "size": {
             "$type": "dimension",
-            "$value": "{size.12}",
+            "$value": "{typography.size.body-small}",
             "$description": "Label font size, size 28.",
             "$extensions": {
               "com.goodlam": {
@@ -658,7 +658,7 @@
         },
         "line-height": {
           "$type": "dimension",
-          "$value": "{size.18}",
+          "$value": "{typography.line-height.body-small}",
           "$description": "Label line height, size 28.",
           "$extensions": {
             "com.goodlam": {

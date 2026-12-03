@@ -212,6 +212,51 @@ export type TokenName =
   | "font.weight.medium"
   | "font.weight.semibold"
   | "font.weight.bold"
+  | "shadow.drop.1"
+  | "shadow.drop.2"
+  | "shadow.drop.3"
+  | "shadow.drop.4"
+  | "shadow.drop.5"
+  | "shadow.drop.6"
+  | "shadow.drop.7"
+  | "shadow.drop.8"
+  | "shadow.inner.1"
+  | "typography.size.display-xl"
+  | "typography.size.display-lg"
+  | "typography.size.display-md"
+  | "typography.size.display-sm"
+  | "typography.size.heading-xl"
+  | "typography.size.heading-lg"
+  | "typography.size.heading-md"
+  | "typography.size.body-marketing"
+  | "typography.size.body-primary"
+  | "typography.size.body-secondary"
+  | "typography.size.body-small"
+  | "typography.size.body-micro"
+  | "typography.line-height.display-xl"
+  | "typography.line-height.display-lg"
+  | "typography.line-height.display-md"
+  | "typography.line-height.display-sm"
+  | "typography.line-height.heading-xl"
+  | "typography.line-height.heading-lg"
+  | "typography.line-height.heading-md"
+  | "typography.line-height.body-marketing"
+  | "typography.line-height.body-primary"
+  | "typography.line-height.body-secondary"
+  | "typography.line-height.body-small"
+  | "typography.line-height.body-micro"
+  | "typography.gap.display-xl"
+  | "typography.gap.display-lg"
+  | "typography.gap.display-md"
+  | "typography.gap.display-sm"
+  | "typography.gap.heading-xl"
+  | "typography.gap.heading-lg"
+  | "typography.gap.heading-md"
+  | "typography.gap.body-marketing"
+  | "typography.gap.body-primary"
+  | "typography.gap.body-secondary"
+  | "typography.gap.body-small"
+  | "typography.gap.body-micro"
   | "letter-spacing.display-xl"
   | "letter-spacing.display-lg"
   | "letter-spacing.display-md"
@@ -224,15 +269,6 @@ export type TokenName =
   | "letter-spacing.body-secondary"
   | "letter-spacing.body-small"
   | "letter-spacing.body-micro"
-  | "shadow.drop.1"
-  | "shadow.drop.2"
-  | "shadow.drop.3"
-  | "shadow.drop.4"
-  | "shadow.drop.5"
-  | "shadow.drop.6"
-  | "shadow.drop.7"
-  | "shadow.drop.8"
-  | "shadow.inner.1"
   | "background.color.default"
   | "background.color.index-0"
   | "background.color.index-1"
@@ -309,42 +345,6 @@ export type TokenName =
   | "text.font.family.sans"
   | "text.font.weight.medium"
   | "text.font.size.sm"
-  | "typography.size.display-xl"
-  | "typography.size.display-lg"
-  | "typography.size.display-md"
-  | "typography.size.display-sm"
-  | "typography.size.heading-xl"
-  | "typography.size.heading-lg"
-  | "typography.size.heading-md"
-  | "typography.size.body-marketing"
-  | "typography.size.body-primary"
-  | "typography.size.body-secondary"
-  | "typography.size.body-small"
-  | "typography.size.body-micro"
-  | "typography.line-height.display-xl"
-  | "typography.line-height.display-lg"
-  | "typography.line-height.display-md"
-  | "typography.line-height.display-sm"
-  | "typography.line-height.heading-xl"
-  | "typography.line-height.heading-lg"
-  | "typography.line-height.heading-md"
-  | "typography.line-height.body-marketing"
-  | "typography.line-height.body-primary"
-  | "typography.line-height.body-secondary"
-  | "typography.line-height.body-small"
-  | "typography.line-height.body-micro"
-  | "typography.gap.display-xl"
-  | "typography.gap.display-lg"
-  | "typography.gap.display-md"
-  | "typography.gap.display-sm"
-  | "typography.gap.heading-xl"
-  | "typography.gap.heading-lg"
-  | "typography.gap.heading-md"
-  | "typography.gap.body-marketing"
-  | "typography.gap.body-primary"
-  | "typography.gap.body-secondary"
-  | "typography.gap.body-small"
-  | "typography.gap.body-micro"
   | "brand.color.default"
   | "control.border.radius"
   | "control.padding-inline"
@@ -609,6 +609,51 @@ export type CssVarName =
   | "--gd-font-weight-medium"
   | "--gd-font-weight-semibold"
   | "--gd-font-weight-bold"
+  | "--gd-shadow-drop-1"
+  | "--gd-shadow-drop-2"
+  | "--gd-shadow-drop-3"
+  | "--gd-shadow-drop-4"
+  | "--gd-shadow-drop-5"
+  | "--gd-shadow-drop-6"
+  | "--gd-shadow-drop-7"
+  | "--gd-shadow-drop-8"
+  | "--gd-shadow-inner-1"
+  | "--gd-typography-size-display-xl"
+  | "--gd-typography-size-display-lg"
+  | "--gd-typography-size-display-md"
+  | "--gd-typography-size-display-sm"
+  | "--gd-typography-size-heading-xl"
+  | "--gd-typography-size-heading-lg"
+  | "--gd-typography-size-heading-md"
+  | "--gd-typography-size-body-marketing"
+  | "--gd-typography-size-body-primary"
+  | "--gd-typography-size-body-secondary"
+  | "--gd-typography-size-body-small"
+  | "--gd-typography-size-body-micro"
+  | "--gd-typography-line-height-display-xl"
+  | "--gd-typography-line-height-display-lg"
+  | "--gd-typography-line-height-display-md"
+  | "--gd-typography-line-height-display-sm"
+  | "--gd-typography-line-height-heading-xl"
+  | "--gd-typography-line-height-heading-lg"
+  | "--gd-typography-line-height-heading-md"
+  | "--gd-typography-line-height-body-marketing"
+  | "--gd-typography-line-height-body-primary"
+  | "--gd-typography-line-height-body-secondary"
+  | "--gd-typography-line-height-body-small"
+  | "--gd-typography-line-height-body-micro"
+  | "--gd-typography-gap-display-xl"
+  | "--gd-typography-gap-display-lg"
+  | "--gd-typography-gap-display-md"
+  | "--gd-typography-gap-display-sm"
+  | "--gd-typography-gap-heading-xl"
+  | "--gd-typography-gap-heading-lg"
+  | "--gd-typography-gap-heading-md"
+  | "--gd-typography-gap-body-marketing"
+  | "--gd-typography-gap-body-primary"
+  | "--gd-typography-gap-body-secondary"
+  | "--gd-typography-gap-body-small"
+  | "--gd-typography-gap-body-micro"
   | "--gd-letter-spacing-display-xl"
   | "--gd-letter-spacing-display-lg"
   | "--gd-letter-spacing-display-md"
@@ -621,15 +666,6 @@ export type CssVarName =
   | "--gd-letter-spacing-body-secondary"
   | "--gd-letter-spacing-body-small"
   | "--gd-letter-spacing-body-micro"
-  | "--gd-shadow-drop-1"
-  | "--gd-shadow-drop-2"
-  | "--gd-shadow-drop-3"
-  | "--gd-shadow-drop-4"
-  | "--gd-shadow-drop-5"
-  | "--gd-shadow-drop-6"
-  | "--gd-shadow-drop-7"
-  | "--gd-shadow-drop-8"
-  | "--gd-shadow-inner-1"
   | "--gd-background-color-default"
   | "--gd-background-color-index-0"
   | "--gd-background-color-index-1"
@@ -706,42 +742,6 @@ export type CssVarName =
   | "--gd-text-font-family-sans"
   | "--gd-text-font-weight-medium"
   | "--gd-text-font-size-sm"
-  | "--gd-typography-size-display-xl"
-  | "--gd-typography-size-display-lg"
-  | "--gd-typography-size-display-md"
-  | "--gd-typography-size-display-sm"
-  | "--gd-typography-size-heading-xl"
-  | "--gd-typography-size-heading-lg"
-  | "--gd-typography-size-heading-md"
-  | "--gd-typography-size-body-marketing"
-  | "--gd-typography-size-body-primary"
-  | "--gd-typography-size-body-secondary"
-  | "--gd-typography-size-body-small"
-  | "--gd-typography-size-body-micro"
-  | "--gd-typography-line-height-display-xl"
-  | "--gd-typography-line-height-display-lg"
-  | "--gd-typography-line-height-display-md"
-  | "--gd-typography-line-height-display-sm"
-  | "--gd-typography-line-height-heading-xl"
-  | "--gd-typography-line-height-heading-lg"
-  | "--gd-typography-line-height-heading-md"
-  | "--gd-typography-line-height-body-marketing"
-  | "--gd-typography-line-height-body-primary"
-  | "--gd-typography-line-height-body-secondary"
-  | "--gd-typography-line-height-body-small"
-  | "--gd-typography-line-height-body-micro"
-  | "--gd-typography-gap-display-xl"
-  | "--gd-typography-gap-display-lg"
-  | "--gd-typography-gap-display-md"
-  | "--gd-typography-gap-display-sm"
-  | "--gd-typography-gap-heading-xl"
-  | "--gd-typography-gap-heading-lg"
-  | "--gd-typography-gap-heading-md"
-  | "--gd-typography-gap-body-marketing"
-  | "--gd-typography-gap-body-primary"
-  | "--gd-typography-gap-body-secondary"
-  | "--gd-typography-gap-body-small"
-  | "--gd-typography-gap-body-micro"
   | "--gd-brand-color-default"
   | "--gd-control-border-radius"
   | "--gd-control-padding-inline"
@@ -1006,6 +1006,51 @@ export const cssVars = {
   "font.weight.medium": "--gd-font-weight-medium",
   "font.weight.semibold": "--gd-font-weight-semibold",
   "font.weight.bold": "--gd-font-weight-bold",
+  "shadow.drop.1": "--gd-shadow-drop-1",
+  "shadow.drop.2": "--gd-shadow-drop-2",
+  "shadow.drop.3": "--gd-shadow-drop-3",
+  "shadow.drop.4": "--gd-shadow-drop-4",
+  "shadow.drop.5": "--gd-shadow-drop-5",
+  "shadow.drop.6": "--gd-shadow-drop-6",
+  "shadow.drop.7": "--gd-shadow-drop-7",
+  "shadow.drop.8": "--gd-shadow-drop-8",
+  "shadow.inner.1": "--gd-shadow-inner-1",
+  "typography.size.display-xl": "--gd-typography-size-display-xl",
+  "typography.size.display-lg": "--gd-typography-size-display-lg",
+  "typography.size.display-md": "--gd-typography-size-display-md",
+  "typography.size.display-sm": "--gd-typography-size-display-sm",
+  "typography.size.heading-xl": "--gd-typography-size-heading-xl",
+  "typography.size.heading-lg": "--gd-typography-size-heading-lg",
+  "typography.size.heading-md": "--gd-typography-size-heading-md",
+  "typography.size.body-marketing": "--gd-typography-size-body-marketing",
+  "typography.size.body-primary": "--gd-typography-size-body-primary",
+  "typography.size.body-secondary": "--gd-typography-size-body-secondary",
+  "typography.size.body-small": "--gd-typography-size-body-small",
+  "typography.size.body-micro": "--gd-typography-size-body-micro",
+  "typography.line-height.display-xl": "--gd-typography-line-height-display-xl",
+  "typography.line-height.display-lg": "--gd-typography-line-height-display-lg",
+  "typography.line-height.display-md": "--gd-typography-line-height-display-md",
+  "typography.line-height.display-sm": "--gd-typography-line-height-display-sm",
+  "typography.line-height.heading-xl": "--gd-typography-line-height-heading-xl",
+  "typography.line-height.heading-lg": "--gd-typography-line-height-heading-lg",
+  "typography.line-height.heading-md": "--gd-typography-line-height-heading-md",
+  "typography.line-height.body-marketing": "--gd-typography-line-height-body-marketing",
+  "typography.line-height.body-primary": "--gd-typography-line-height-body-primary",
+  "typography.line-height.body-secondary": "--gd-typography-line-height-body-secondary",
+  "typography.line-height.body-small": "--gd-typography-line-height-body-small",
+  "typography.line-height.body-micro": "--gd-typography-line-height-body-micro",
+  "typography.gap.display-xl": "--gd-typography-gap-display-xl",
+  "typography.gap.display-lg": "--gd-typography-gap-display-lg",
+  "typography.gap.display-md": "--gd-typography-gap-display-md",
+  "typography.gap.display-sm": "--gd-typography-gap-display-sm",
+  "typography.gap.heading-xl": "--gd-typography-gap-heading-xl",
+  "typography.gap.heading-lg": "--gd-typography-gap-heading-lg",
+  "typography.gap.heading-md": "--gd-typography-gap-heading-md",
+  "typography.gap.body-marketing": "--gd-typography-gap-body-marketing",
+  "typography.gap.body-primary": "--gd-typography-gap-body-primary",
+  "typography.gap.body-secondary": "--gd-typography-gap-body-secondary",
+  "typography.gap.body-small": "--gd-typography-gap-body-small",
+  "typography.gap.body-micro": "--gd-typography-gap-body-micro",
   "letter-spacing.display-xl": "--gd-letter-spacing-display-xl",
   "letter-spacing.display-lg": "--gd-letter-spacing-display-lg",
   "letter-spacing.display-md": "--gd-letter-spacing-display-md",
@@ -1018,15 +1063,6 @@ export const cssVars = {
   "letter-spacing.body-secondary": "--gd-letter-spacing-body-secondary",
   "letter-spacing.body-small": "--gd-letter-spacing-body-small",
   "letter-spacing.body-micro": "--gd-letter-spacing-body-micro",
-  "shadow.drop.1": "--gd-shadow-drop-1",
-  "shadow.drop.2": "--gd-shadow-drop-2",
-  "shadow.drop.3": "--gd-shadow-drop-3",
-  "shadow.drop.4": "--gd-shadow-drop-4",
-  "shadow.drop.5": "--gd-shadow-drop-5",
-  "shadow.drop.6": "--gd-shadow-drop-6",
-  "shadow.drop.7": "--gd-shadow-drop-7",
-  "shadow.drop.8": "--gd-shadow-drop-8",
-  "shadow.inner.1": "--gd-shadow-inner-1",
   "background.color.default": "--gd-background-color-default",
   "background.color.index-0": "--gd-background-color-index-0",
   "background.color.index-1": "--gd-background-color-index-1",
@@ -1103,42 +1139,6 @@ export const cssVars = {
   "text.font.family.sans": "--gd-text-font-family-sans",
   "text.font.weight.medium": "--gd-text-font-weight-medium",
   "text.font.size.sm": "--gd-text-font-size-sm",
-  "typography.size.display-xl": "--gd-typography-size-display-xl",
-  "typography.size.display-lg": "--gd-typography-size-display-lg",
-  "typography.size.display-md": "--gd-typography-size-display-md",
-  "typography.size.display-sm": "--gd-typography-size-display-sm",
-  "typography.size.heading-xl": "--gd-typography-size-heading-xl",
-  "typography.size.heading-lg": "--gd-typography-size-heading-lg",
-  "typography.size.heading-md": "--gd-typography-size-heading-md",
-  "typography.size.body-marketing": "--gd-typography-size-body-marketing",
-  "typography.size.body-primary": "--gd-typography-size-body-primary",
-  "typography.size.body-secondary": "--gd-typography-size-body-secondary",
-  "typography.size.body-small": "--gd-typography-size-body-small",
-  "typography.size.body-micro": "--gd-typography-size-body-micro",
-  "typography.line-height.display-xl": "--gd-typography-line-height-display-xl",
-  "typography.line-height.display-lg": "--gd-typography-line-height-display-lg",
-  "typography.line-height.display-md": "--gd-typography-line-height-display-md",
-  "typography.line-height.display-sm": "--gd-typography-line-height-display-sm",
-  "typography.line-height.heading-xl": "--gd-typography-line-height-heading-xl",
-  "typography.line-height.heading-lg": "--gd-typography-line-height-heading-lg",
-  "typography.line-height.heading-md": "--gd-typography-line-height-heading-md",
-  "typography.line-height.body-marketing": "--gd-typography-line-height-body-marketing",
-  "typography.line-height.body-primary": "--gd-typography-line-height-body-primary",
-  "typography.line-height.body-secondary": "--gd-typography-line-height-body-secondary",
-  "typography.line-height.body-small": "--gd-typography-line-height-body-small",
-  "typography.line-height.body-micro": "--gd-typography-line-height-body-micro",
-  "typography.gap.display-xl": "--gd-typography-gap-display-xl",
-  "typography.gap.display-lg": "--gd-typography-gap-display-lg",
-  "typography.gap.display-md": "--gd-typography-gap-display-md",
-  "typography.gap.display-sm": "--gd-typography-gap-display-sm",
-  "typography.gap.heading-xl": "--gd-typography-gap-heading-xl",
-  "typography.gap.heading-lg": "--gd-typography-gap-heading-lg",
-  "typography.gap.heading-md": "--gd-typography-gap-heading-md",
-  "typography.gap.body-marketing": "--gd-typography-gap-body-marketing",
-  "typography.gap.body-primary": "--gd-typography-gap-body-primary",
-  "typography.gap.body-secondary": "--gd-typography-gap-body-secondary",
-  "typography.gap.body-small": "--gd-typography-gap-body-small",
-  "typography.gap.body-micro": "--gd-typography-gap-body-micro",
   "brand.color.default": "--gd-brand-color-default",
   "control.border.radius": "--gd-control-border-radius",
   "control.padding-inline": "--gd-control-padding-inline",
@@ -1404,6 +1404,51 @@ export const tokens = {
   "font.weight.medium": "500",
   "font.weight.semibold": "600",
   "font.weight.bold": "700",
+  "shadow.drop.1": "0px 1px 2px 0px var(--gd-opacity-8), 0px 0px 1px 0px var(--gd-opacity-8), 0px 2px 6px 0px var(--gd-opacity-5)",
+  "shadow.drop.2": "0px 2px 4px 0px var(--gd-opacity-8), 0px 0px 1px 0px var(--gd-opacity-8), 0px 6px 12px 0px var(--gd-opacity-5)",
+  "shadow.drop.3": "0px 4px 8px 0px var(--gd-opacity-8), 0px 0px 1px 0px var(--gd-opacity-8), 0px 12px 24px 0px var(--gd-opacity-5)",
+  "shadow.drop.4": "0px 8px 16px 0px var(--gd-opacity-8), 0px 0px 1px 0px var(--gd-opacity-8), 0px 24px 48px 0px var(--gd-opacity-5)",
+  "shadow.drop.5": "0px 12px 24px 0px var(--gd-opacity-8), 0px 0px 1px 0px var(--gd-opacity-13), 0px 32px 64px 0px var(--gd-opacity-8)",
+  "shadow.drop.6": "0px 16px 32px 0px var(--gd-opacity-8), 0px 0px 1px 0px var(--gd-opacity-18), 0px 48px 96px 0px var(--gd-opacity-13)",
+  "shadow.drop.7": "0px 24px 48px 0px var(--gd-opacity-13), 0px 0px 1px 0px var(--gd-opacity-18), 0px 64px 128px 0px var(--gd-opacity-8)",
+  "shadow.drop.8": "0px 48px 96px 0px var(--gd-opacity-13), 0px 0px 1px 0px var(--gd-opacity-18), 0px 128px 250px 0px var(--gd-opacity-13)",
+  "shadow.inner.1": "inset 0px 1px 2px 0px var(--gd-opacity-8), inset 0px 0px 1px 0px var(--gd-opacity-13)",
+  "typography.size.display-xl": "var(--gd-size-80)",
+  "typography.size.display-lg": "var(--gd-size-64)",
+  "typography.size.display-md": "var(--gd-size-48)",
+  "typography.size.display-sm": "var(--gd-size-40)",
+  "typography.size.heading-xl": "var(--gd-size-32)",
+  "typography.size.heading-lg": "var(--gd-size-24)",
+  "typography.size.heading-md": "var(--gd-size-20)",
+  "typography.size.body-marketing": "var(--gd-size-18)",
+  "typography.size.body-primary": "var(--gd-size-16)",
+  "typography.size.body-secondary": "var(--gd-size-14)",
+  "typography.size.body-small": "var(--gd-size-12)",
+  "typography.size.body-micro": "var(--gd-size-10)",
+  "typography.line-height.display-xl": "var(--gd-size-96)",
+  "typography.line-height.display-lg": "var(--gd-size-72)",
+  "typography.line-height.display-md": "var(--gd-size-56)",
+  "typography.line-height.display-sm": "var(--gd-size-48)",
+  "typography.line-height.heading-xl": "var(--gd-size-40)",
+  "typography.line-height.heading-lg": "var(--gd-size-32)",
+  "typography.line-height.heading-md": "var(--gd-size-28)",
+  "typography.line-height.body-marketing": "var(--gd-size-24)",
+  "typography.line-height.body-primary": "var(--gd-size-22)",
+  "typography.line-height.body-secondary": "var(--gd-size-20)",
+  "typography.line-height.body-small": "var(--gd-size-18)",
+  "typography.line-height.body-micro": "var(--gd-size-16)",
+  "typography.gap.display-xl": "var(--gd-size-48)",
+  "typography.gap.display-lg": "var(--gd-size-40)",
+  "typography.gap.display-md": "var(--gd-size-32)",
+  "typography.gap.display-sm": "var(--gd-size-24)",
+  "typography.gap.heading-xl": "var(--gd-size-16)",
+  "typography.gap.heading-lg": "var(--gd-size-16)",
+  "typography.gap.heading-md": "var(--gd-size-12)",
+  "typography.gap.body-marketing": "var(--gd-size-16)",
+  "typography.gap.body-primary": "var(--gd-size-8)",
+  "typography.gap.body-secondary": "var(--gd-size-6)",
+  "typography.gap.body-small": "var(--gd-size-2)",
+  "typography.gap.body-micro": "var(--gd-size-0)",
   "letter-spacing.display-xl": "-0.023em",
   "letter-spacing.display-lg": "-0.012em",
   "letter-spacing.display-md": "-0.01em",
@@ -1416,15 +1461,6 @@ export const tokens = {
   "letter-spacing.body-secondary": "0em",
   "letter-spacing.body-small": "0em",
   "letter-spacing.body-micro": "0.004em",
-  "shadow.drop.1": "0px 1px 2px 0px var(--gd-opacity-8), 0px 0px 1px 0px var(--gd-opacity-8), 0px 2px 6px 0px var(--gd-opacity-5)",
-  "shadow.drop.2": "0px 2px 4px 0px var(--gd-opacity-8), 0px 0px 1px 0px var(--gd-opacity-8), 0px 6px 12px 0px var(--gd-opacity-5)",
-  "shadow.drop.3": "0px 4px 8px 0px var(--gd-opacity-8), 0px 0px 1px 0px var(--gd-opacity-8), 0px 12px 24px 0px var(--gd-opacity-5)",
-  "shadow.drop.4": "0px 8px 16px 0px var(--gd-opacity-8), 0px 0px 1px 0px var(--gd-opacity-8), 0px 24px 48px 0px var(--gd-opacity-5)",
-  "shadow.drop.5": "0px 12px 24px 0px var(--gd-opacity-8), 0px 0px 1px 0px var(--gd-opacity-13), 0px 32px 64px 0px var(--gd-opacity-8)",
-  "shadow.drop.6": "0px 16px 32px 0px var(--gd-opacity-8), 0px 0px 1px 0px var(--gd-opacity-18), 0px 48px 96px 0px var(--gd-opacity-13)",
-  "shadow.drop.7": "0px 24px 48px 0px var(--gd-opacity-13), 0px 0px 1px 0px var(--gd-opacity-18), 0px 64px 128px 0px var(--gd-opacity-8)",
-  "shadow.drop.8": "0px 48px 96px 0px var(--gd-opacity-13), 0px 0px 1px 0px var(--gd-opacity-18), 0px 128px 250px 0px var(--gd-opacity-13)",
-  "shadow.inner.1": "inset 0px 1px 2px 0px var(--gd-opacity-8), inset 0px 0px 1px 0px var(--gd-opacity-13)",
   "background.color.default": "var(--gd-background-color-index-1)",
   "background.color.index-0": "var(--gd-color-neutral-25)",
   "background.color.index-1": "var(--gd-color-neutral-0)",
@@ -1501,42 +1537,6 @@ export const tokens = {
   "text.font.family.sans": "var(--gd-font-family-sans)",
   "text.font.weight.medium": "var(--gd-font-weight-medium)",
   "text.font.size.sm": "var(--gd-typography-size-body-secondary)",
-  "typography.size.display-xl": "var(--gd-size-80)",
-  "typography.size.display-lg": "var(--gd-size-64)",
-  "typography.size.display-md": "var(--gd-size-48)",
-  "typography.size.display-sm": "var(--gd-size-40)",
-  "typography.size.heading-xl": "var(--gd-size-32)",
-  "typography.size.heading-lg": "var(--gd-size-24)",
-  "typography.size.heading-md": "var(--gd-size-20)",
-  "typography.size.body-marketing": "var(--gd-size-18)",
-  "typography.size.body-primary": "var(--gd-size-16)",
-  "typography.size.body-secondary": "var(--gd-size-14)",
-  "typography.size.body-small": "var(--gd-size-12)",
-  "typography.size.body-micro": "var(--gd-size-10)",
-  "typography.line-height.display-xl": "var(--gd-size-96)",
-  "typography.line-height.display-lg": "var(--gd-size-72)",
-  "typography.line-height.display-md": "var(--gd-size-56)",
-  "typography.line-height.display-sm": "var(--gd-size-48)",
-  "typography.line-height.heading-xl": "var(--gd-size-40)",
-  "typography.line-height.heading-lg": "var(--gd-size-32)",
-  "typography.line-height.heading-md": "var(--gd-size-28)",
-  "typography.line-height.body-marketing": "var(--gd-size-24)",
-  "typography.line-height.body-primary": "var(--gd-size-22)",
-  "typography.line-height.body-secondary": "var(--gd-size-20)",
-  "typography.line-height.body-small": "var(--gd-size-18)",
-  "typography.line-height.body-micro": "var(--gd-size-16)",
-  "typography.gap.display-xl": "var(--gd-size-48)",
-  "typography.gap.display-lg": "var(--gd-size-40)",
-  "typography.gap.display-md": "var(--gd-size-32)",
-  "typography.gap.display-sm": "var(--gd-size-24)",
-  "typography.gap.heading-xl": "var(--gd-size-16)",
-  "typography.gap.heading-lg": "var(--gd-size-16)",
-  "typography.gap.heading-md": "var(--gd-size-12)",
-  "typography.gap.body-marketing": "var(--gd-size-16)",
-  "typography.gap.body-primary": "var(--gd-size-8)",
-  "typography.gap.body-secondary": "var(--gd-size-6)",
-  "typography.gap.body-small": "var(--gd-size-2)",
-  "typography.gap.body-micro": "var(--gd-size-0)",
   "brand.color.default": "var(--gd-brand-used)",
   "control.border.radius": "var(--gd-radius-6)",
   "control.padding-inline": "var(--gd-size-12)",
@@ -1555,43 +1555,43 @@ export const tokens = {
   "button.size.28.label.padding-inline": "var(--gd-size-4)",
   "button.size.28.gap": "var(--gd-size-4)",
   "button.size.28.icon.size": "var(--gd-size-16)",
-  "button.size.28.font.size": "var(--gd-size-12)",
-  "button.size.28.line-height": "var(--gd-size-18)",
+  "button.size.28.font.size": "var(--gd-typography-size-body-small)",
+  "button.size.28.line-height": "var(--gd-typography-line-height-body-small)",
   "button.size.32.height": "var(--gd-size-32)",
   "button.size.32.padding-inline": "var(--gd-size-12)",
   "button.size.32.label.padding-inline": "var(--gd-size-4)",
   "button.size.32.gap": "var(--gd-size-6)",
   "button.size.32.icon.size": "var(--gd-size-18)",
-  "button.size.32.font.size": "var(--gd-size-14)",
-  "button.size.32.line-height": "var(--gd-size-20)",
+  "button.size.32.font.size": "var(--gd-typography-size-body-secondary)",
+  "button.size.32.line-height": "var(--gd-typography-line-height-body-secondary)",
   "button.size.36.height": "var(--gd-size-36)",
   "button.size.36.padding-inline": "var(--gd-size-12)",
   "button.size.36.label.padding-inline": "var(--gd-size-4)",
   "button.size.36.gap": "var(--gd-size-6)",
   "button.size.36.icon.size": "var(--gd-size-20)",
-  "button.size.36.font.size": "var(--gd-size-14)",
-  "button.size.36.line-height": "var(--gd-size-20)",
+  "button.size.36.font.size": "var(--gd-typography-size-body-secondary)",
+  "button.size.36.line-height": "var(--gd-typography-line-height-body-secondary)",
   "button.size.40.height": "var(--gd-size-40)",
   "button.size.40.padding-inline": "var(--gd-size-14)",
   "button.size.40.label.padding-inline": "var(--gd-size-6)",
   "button.size.40.gap": "var(--gd-size-8)",
   "button.size.40.icon.size": "var(--gd-size-20)",
-  "button.size.40.font.size": "var(--gd-size-14)",
-  "button.size.40.line-height": "var(--gd-size-20)",
+  "button.size.40.font.size": "var(--gd-typography-size-body-secondary)",
+  "button.size.40.line-height": "var(--gd-typography-line-height-body-secondary)",
   "button.size.44.height": "var(--gd-size-44)",
   "button.size.44.padding-inline": "var(--gd-size-16)",
   "button.size.44.label.padding-inline": "var(--gd-size-6)",
   "button.size.44.gap": "var(--gd-size-8)",
   "button.size.44.icon.size": "var(--gd-size-22)",
-  "button.size.44.font.size": "var(--gd-size-16)",
-  "button.size.44.line-height": "var(--gd-size-22)",
+  "button.size.44.font.size": "var(--gd-typography-size-body-primary)",
+  "button.size.44.line-height": "var(--gd-typography-line-height-body-primary)",
   "button.size.48.height": "var(--gd-size-48)",
   "button.size.48.padding-inline": "var(--gd-size-16)",
   "button.size.48.label.padding-inline": "var(--gd-size-6)",
   "button.size.48.gap": "var(--gd-size-8)",
   "button.size.48.icon.size": "var(--gd-size-22)",
-  "button.size.48.font.size": "var(--gd-size-16)",
-  "button.size.48.line-height": "var(--gd-size-22)",
+  "button.size.48.font.size": "var(--gd-typography-size-body-primary)",
+  "button.size.48.line-height": "var(--gd-typography-line-height-body-primary)",
   "button.border.radius": "var(--gd-radius-full)",
   "button.accent.background.color.default": "var(--gd-color-neutral-975)",
   "button.accent.foreground.color.default": "var(--gd-color-neutral-25)",

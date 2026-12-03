@@ -12,7 +12,7 @@ Builder: `packages/spec/scripts/build-intake-tokens.mjs`. Rebuild: `node package
 4. High contrast was generated automatically and is marked `draft` (kept as a draft in t19u). The showcase has base and high contrast modes together with light/dark. The mode axis is extensible.
 5. Inter variable is loaded from Google Fonts.
 6. Five weights on all 12 typography roles.
-7. Desktop/tablet/mobile adaptivity from `.typography` is mandatory.
+7. Desktop/tablet/mobile adaptivity applies to the display and heading roles only (t29u). Body roles (marketing, primary, secondary, small, micro) and note/description text do not adapt: one value on all viewports.
 8. Radius 38 is kept.
 9. Shadow alpha was raised by one step on the opacity scale; the shape was not touched. In high contrast, one more step.
 10. Scale regularities are recorded in `rules.json`. Missing steps are filled in only when the rule needs it; fills are marked. Figma values were not changed except for the agreed edits.
@@ -86,9 +86,9 @@ The Figma table is authoritative. The lh/size ratio falls slightly as the font s
 
 For a size outside the table: linearly interpolate the ratio between neighbouring known sizes, then round lh to 4px when size ≥ 20 and to 2px when size < 20. Do not replace tabulated values with this formula.
 
-Adaptivity of the 12 roles comes from `.typography` (desktop / tablet / mobile). The typography mapping is accepted (t18u/t19u): mobile < 768, tablet 768–1023, desktop ≥ 1024. The underlying breakpoint scale is the Tailwind set (sm 640, md 768, lg 1024, xl 1280, 2xl 1536), stored as `breakpoint.*` tokens. Typography does not change at sm, xl, or 2xl.
+Only the 7 display and heading roles adapt across desktop / tablet / mobile (t29u). The 5 body roles have the same size, line height, and gap in all three modes; this includes note and description text, which use body roles. The values live in the `typography` layer (`tokens/typography.tokens.json`: `typography.size`, `typography.line-height`, `typography.gap`, `letter-spacing`), which is the Figma collection `typography` with modes desktop, tablet, mobile. Role aliases it, and components may alias it (Button labels use fixed body roles); scenarios use it or role, never base. The typography mapping is accepted (t18u/t19u): mobile < 768, tablet 768–1023, desktop ≥ 1024. The underlying breakpoint scale is the Tailwind set (sm 640, md 768, lg 1024, xl 1280, 2xl 1536), stored as `breakpoint.*` tokens. Typography does not change at sm, xl, or 2xl.
 
-Tracking is a percent of the font size, as in the Text styles. Pairings and gaps come from board 19:87: a display or heading is followed by `body-primary` medium; gaps are adaptive for display/heading and one-size for body.
+Tracking is a percent of the font size, as in the Text styles. Pairings and gaps come from board 19:87: a display or heading is followed by `body-primary` medium; gaps are adaptive for display/heading and one-size for body. Figma text styles `{role}/{weight}` (60) are bound to the `base` font family and weight variables and to the `typography` size, line-height, and letter-spacing variables.
 
 ## Neutral: variables versus the board
 

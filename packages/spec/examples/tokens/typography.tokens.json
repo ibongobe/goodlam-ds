@@ -1,0 +1,707 @@
+{
+  "$schema": "../../schemas/token-collection.schema.json",
+  "$description": "Typography. Type scale by role: size, line height, gap, tracking. Aliases base. Only display and heading roles adapt across desktop/tablet/mobile; body roles are fixed (t29u). In Figma: collection `typography` with modes desktop, tablet, mobile.",
+  "typography": {
+    "size": {
+      "display-xl": {
+        "$type": "dimension",
+        "$value": "{size.80}",
+        "$description": "size for the display-xl role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "viewport": {
+              "desktop": "{size.80}",
+              "tablet": "{size.64}",
+              "mobile": "{size.48}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "display-lg": {
+        "$type": "dimension",
+        "$value": "{size.64}",
+        "$description": "size for the display-lg role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "viewport": {
+              "desktop": "{size.64}",
+              "tablet": "{size.48}",
+              "mobile": "{size.40}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "display-md": {
+        "$type": "dimension",
+        "$value": "{size.48}",
+        "$description": "size for the display-md role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "viewport": {
+              "desktop": "{size.48}",
+              "tablet": "{size.40}",
+              "mobile": "{size.32}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "display-sm": {
+        "$type": "dimension",
+        "$value": "{size.40}",
+        "$description": "size for the display-sm role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "viewport": {
+              "desktop": "{size.40}",
+              "tablet": "{size.32}",
+              "mobile": "{size.24}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "heading-xl": {
+        "$type": "dimension",
+        "$value": "{size.32}",
+        "$description": "size for the heading-xl role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "viewport": {
+              "desktop": "{size.32}",
+              "tablet": "{size.28}",
+              "mobile": "{size.24}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "heading-lg": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "size for the heading-lg role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "viewport": {
+              "desktop": "{size.24}",
+              "tablet": "{size.20}",
+              "mobile": "{size.18}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "heading-md": {
+        "$type": "dimension",
+        "$value": "{size.20}",
+        "$description": "size for the heading-md role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "viewport": {
+              "desktop": "{size.20}",
+              "tablet": "{size.18}",
+              "mobile": "{size.16}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "body-marketing": {
+        "$type": "dimension",
+        "$value": "{size.18}",
+        "$description": "size for the body-marketing role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile (t29u).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "adaptive": false
+          }
+        }
+      },
+      "body-primary": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "size for the body-primary role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile (t29u).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "adaptive": false
+          }
+        }
+      },
+      "body-secondary": {
+        "$type": "dimension",
+        "$value": "{size.14}",
+        "$description": "size for the body-secondary role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile (t29u).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "adaptive": false
+          }
+        }
+      },
+      "body-small": {
+        "$type": "dimension",
+        "$value": "{size.12}",
+        "$description": "size for the body-small role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile (t29u).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "adaptive": false
+          }
+        }
+      },
+      "body-micro": {
+        "$type": "dimension",
+        "$value": "{size.10}",
+        "$description": "size for the body-micro role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile (t29u).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "adaptive": false
+          }
+        }
+      }
+    },
+    "line-height": {
+      "display-xl": {
+        "$type": "dimension",
+        "$value": "{size.96}",
+        "$description": "line-height for the display-xl role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "viewport": {
+              "desktop": "{size.96}",
+              "tablet": "{size.72}",
+              "mobile": "{size.56}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "display-lg": {
+        "$type": "dimension",
+        "$value": "{size.72}",
+        "$description": "line-height for the display-lg role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "viewport": {
+              "desktop": "{size.72}",
+              "tablet": "{size.56}",
+              "mobile": "{size.48}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "display-md": {
+        "$type": "dimension",
+        "$value": "{size.56}",
+        "$description": "line-height for the display-md role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "viewport": {
+              "desktop": "{size.56}",
+              "tablet": "{size.48}",
+              "mobile": "{size.40}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "display-sm": {
+        "$type": "dimension",
+        "$value": "{size.48}",
+        "$description": "line-height for the display-sm role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "viewport": {
+              "desktop": "{size.48}",
+              "tablet": "{size.40}",
+              "mobile": "{size.32}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "heading-xl": {
+        "$type": "dimension",
+        "$value": "{size.40}",
+        "$description": "line-height for the heading-xl role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "viewport": {
+              "desktop": "{size.40}",
+              "tablet": "{size.32}",
+              "mobile": "{size.32}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "heading-lg": {
+        "$type": "dimension",
+        "$value": "{size.32}",
+        "$description": "line-height for the heading-lg role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "viewport": {
+              "desktop": "{size.32}",
+              "tablet": "{size.28}",
+              "mobile": "{size.24}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "heading-md": {
+        "$type": "dimension",
+        "$value": "{size.28}",
+        "$description": "line-height for the heading-md role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "viewport": {
+              "desktop": "{size.28}",
+              "tablet": "{size.24}",
+              "mobile": "{size.22}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "body-marketing": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "line-height for the body-marketing role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile (t29u).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "adaptive": false
+          }
+        }
+      },
+      "body-primary": {
+        "$type": "dimension",
+        "$value": "{size.22}",
+        "$description": "line-height for the body-primary role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile (t29u).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "adaptive": false
+          }
+        }
+      },
+      "body-secondary": {
+        "$type": "dimension",
+        "$value": "{size.20}",
+        "$description": "line-height for the body-secondary role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile (t29u).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "adaptive": false
+          }
+        }
+      },
+      "body-small": {
+        "$type": "dimension",
+        "$value": "{size.18}",
+        "$description": "line-height for the body-small role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile (t29u).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "adaptive": false
+          }
+        }
+      },
+      "body-micro": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "line-height for the body-micro role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile (t29u).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-variable",
+            "layer": "typography",
+            "adaptive": false
+          }
+        }
+      }
+    },
+    "gap": {
+      "display-xl": {
+        "$type": "dimension",
+        "$value": "{size.48}",
+        "$description": "gap for the display-xl role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "typography",
+            "unboundInFigma": true,
+            "viewport": {
+              "desktop": "{size.48}",
+              "tablet": "{size.40}",
+              "mobile": "{size.32}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "display-lg": {
+        "$type": "dimension",
+        "$value": "{size.40}",
+        "$description": "gap for the display-lg role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "typography",
+            "unboundInFigma": true,
+            "viewport": {
+              "desktop": "{size.40}",
+              "tablet": "{size.32}",
+              "mobile": "{size.24}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "display-md": {
+        "$type": "dimension",
+        "$value": "{size.32}",
+        "$description": "gap for the display-md role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "typography",
+            "unboundInFigma": true,
+            "viewport": {
+              "desktop": "{size.32}",
+              "tablet": "{size.24}",
+              "mobile": "{size.20}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "display-sm": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "gap for the display-sm role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "typography",
+            "unboundInFigma": true,
+            "viewport": {
+              "desktop": "{size.24}",
+              "tablet": "{size.20}",
+              "mobile": "{size.16}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "heading-xl": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "gap for the heading-xl role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "typography",
+            "unboundInFigma": true,
+            "viewport": {
+              "desktop": "{size.16}",
+              "tablet": "{size.16}",
+              "mobile": "{size.16}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "heading-lg": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "gap for the heading-lg role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "typography",
+            "unboundInFigma": true,
+            "viewport": {
+              "desktop": "{size.16}",
+              "tablet": "{size.12}",
+              "mobile": "{size.10}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "heading-md": {
+        "$type": "dimension",
+        "$value": "{size.12}",
+        "$description": "gap for the heading-md role. Adapts: desktop is the default; tablet and mobile switch via a media query or data-viewport.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "typography",
+            "unboundInFigma": true,
+            "viewport": {
+              "desktop": "{size.12}",
+              "tablet": "{size.10}",
+              "mobile": "{size.8}"
+            },
+            "adaptive": true
+          }
+        }
+      },
+      "body-marketing": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "gap for the body-marketing role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile (t29u).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "typography",
+            "unboundInFigma": true,
+            "adaptive": false
+          }
+        }
+      },
+      "body-primary": {
+        "$type": "dimension",
+        "$value": "{size.8}",
+        "$description": "gap for the body-primary role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile (t29u).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "typography",
+            "unboundInFigma": true,
+            "adaptive": false
+          }
+        }
+      },
+      "body-secondary": {
+        "$type": "dimension",
+        "$value": "{size.6}",
+        "$description": "gap for the body-secondary role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile (t29u).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "typography",
+            "unboundInFigma": true,
+            "adaptive": false
+          }
+        }
+      },
+      "body-small": {
+        "$type": "dimension",
+        "$value": "{size.2}",
+        "$description": "gap for the body-small role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile (t29u).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "typography",
+            "unboundInFigma": true,
+            "adaptive": false
+          }
+        }
+      },
+      "body-micro": {
+        "$type": "dimension",
+        "$value": "{size.0}",
+        "$description": "gap for the body-micro role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile (t29u).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma-board",
+            "layer": "typography",
+            "unboundInFigma": true,
+            "adaptive": false
+          }
+        }
+      }
+    }
+  },
+  "letter-spacing": {
+    "display-xl": {
+      "$type": "number",
+      "$value": -2.3,
+      "$description": "Tracking -2.3% of the font size (as in the Figma text styles). In CSS this is -0.023em.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "figma-text-style",
+          "layer": "typography",
+          "unit": "percent-of-font-size"
+        }
+      }
+    },
+    "display-lg": {
+      "$type": "number",
+      "$value": -1.2,
+      "$description": "Tracking -1.2% of the font size (as in the Figma text styles). In CSS this is -0.012em.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "figma-text-style",
+          "layer": "typography",
+          "unit": "percent-of-font-size"
+        }
+      }
+    },
+    "display-md": {
+      "$type": "number",
+      "$value": -1,
+      "$description": "Tracking -1% of the font size (as in the Figma text styles). In CSS this is -0.01em.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "figma-text-style",
+          "layer": "typography",
+          "unit": "percent-of-font-size"
+        }
+      }
+    },
+    "display-sm": {
+      "$type": "number",
+      "$value": -0.8,
+      "$description": "Tracking -0.8% of the font size (as in the Figma text styles). In CSS this is -0.008em.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "figma-text-style",
+          "layer": "typography",
+          "unit": "percent-of-font-size"
+        }
+      }
+    },
+    "heading-xl": {
+      "$type": "number",
+      "$value": -0.3,
+      "$description": "Tracking -0.3% of the font size (as in the Figma text styles). In CSS this is -0.003em.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "figma-text-style",
+          "layer": "typography",
+          "unit": "percent-of-font-size"
+        }
+      }
+    },
+    "heading-lg": {
+      "$type": "number",
+      "$value": -0.2,
+      "$description": "Tracking -0.2% of the font size (as in the Figma text styles). In CSS this is -0.002em.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "figma-text-style",
+          "layer": "typography",
+          "unit": "percent-of-font-size"
+        }
+      }
+    },
+    "heading-md": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Tracking 0% of the font size (as in the Figma text styles). In CSS this is 0em.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "figma-text-style",
+          "layer": "typography",
+          "unit": "percent-of-font-size"
+        }
+      }
+    },
+    "body-marketing": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Tracking 0% of the font size (as in the Figma text styles). In CSS this is 0em.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "figma-text-style",
+          "layer": "typography",
+          "unit": "percent-of-font-size"
+        }
+      }
+    },
+    "body-primary": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Tracking 0% of the font size (as in the Figma text styles). In CSS this is 0em.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "figma-text-style",
+          "layer": "typography",
+          "unit": "percent-of-font-size"
+        }
+      }
+    },
+    "body-secondary": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Tracking 0% of the font size (as in the Figma text styles). In CSS this is 0em.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "figma-text-style",
+          "layer": "typography",
+          "unit": "percent-of-font-size"
+        }
+      }
+    },
+    "body-small": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Tracking 0% of the font size (as in the Figma text styles). In CSS this is 0em.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "figma-text-style",
+          "layer": "typography",
+          "unit": "percent-of-font-size"
+        }
+      }
+    },
+    "body-micro": {
+      "$type": "number",
+      "$value": 0.4,
+      "$description": "Tracking 0.4% of the font size (as in the Figma text styles). In CSS this is 0.004em.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "figma-text-style",
+          "layer": "typography",
+          "unit": "percent-of-font-size"
+        }
+      }
+    }
+  }
+}

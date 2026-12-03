@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export type TokenLayer = "base" | "role" | "component";
+export type TokenLayer = "base" | "typography" | "role" | "component";
 export type CatalogKind =
   | "token"
   | "component"
@@ -44,7 +44,7 @@ export type Catalog = {
   reasoning: Array<Record<string, unknown>>;
 };
 
-const LAYERS: TokenLayer[] = ["base", "role", "component"];
+const LAYERS: TokenLayer[] = ["base", "typography", "role", "component"];
 const ALIAS = /^\{([^{}]+)\}$/;
 
 function readJson(path: string): unknown {
