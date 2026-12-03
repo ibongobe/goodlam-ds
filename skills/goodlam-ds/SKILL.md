@@ -37,6 +37,7 @@ This includes names that look obvious, such as `brand.color.hover` — that toke
 - Use long, specific names and the `--gd-` CSS prefix (or the generated TypeScript map).
 - Treat `accepted` rules as binding. **STRICT rules are binding errors even when their status is `proposal`** (t46u). RECOMMENDATION rules with status `proposal` are advice until confirmed. Treat `draft`, `questionable`, `generated`, and `placeholder-mapped` values as not final.
 - Ask before adding a token, scale step, theme, or component variant.
+- After a user-facing change to a publishable package, add a changeset (`pnpm changeset`) and commit the file in `.changeset/`. The release workflow on `master` opens a Version Packages PR; packages are published when that PR is merged (t50u).
 
 ## Must not
 

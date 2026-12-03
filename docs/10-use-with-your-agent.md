@@ -1,6 +1,6 @@
 # 10 — Use Goodlam DS with your agent
 
-Status: preparation for npm distribution (Evgeny, t46u: distribute via npm). **Nothing is published yet**; publishing waits for an explicit yes.
+Status: distribution is via npm (Evgeny, t46u / t50u). Packages `@goodlam/spec`, `@goodlam/tokens`, `@goodlam/react`, and `@goodlam/mcp` are prepared at 0.1.0. Versioning and publishing go through the Version Packages workflow (see below).
 
 Goodlam DS is an AI-first React design system. Agents get tokens, components, and rules from the source of truth (JSON, the agent rules MD, and the MCP server) and stop and ask when something is missing.
 
@@ -99,6 +99,10 @@ The Agent Skill is `skills/goodlam-ds/SKILL.md` in the repository and is shipped
 
 ## Release process (maintainers)
 
-1. `pnpm changeset` — describe user-facing changes.
-2. `pnpm version:packages` — bump versions and changelogs.
-3. `pnpm release` — build and publish. **Only after Evgeny's explicit yes.**
+Automated on `master` via `.github/workflows/release.yml` (t50u):
+
+1. After a user-facing change, run `pnpm changeset`, describe the change, and commit the file in `.changeset/`. This is also step 14 of the [per-component pipeline checklist](09-component-rules-standard.md#per-component-pipeline-checklist).
+2. Push to `master`. The release workflow opens or updates a **Version Packages** pull request (versions and changelogs).
+3. When that pull request is merged, the same workflow builds and publishes `@goodlam/spec`, `@goodlam/tokens`, `@goodlam/react`, and `@goodlam/mcp` to npm.
+
+Do not run `pnpm release` by hand unless Evgeny asks. The workflow is the release path.

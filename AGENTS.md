@@ -37,7 +37,8 @@ The same applies to drafts and marks: `draft`, `questionable`, `generated`, and 
 - RECOMMENDATION rules with status `proposal` are advice, not requirements, until confirmed.
 - Ask before adding a token, a scale step, a theme, or a component variant that is not already specified.
 - After token or schema changes, run `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm validate`, `pnpm build`, and `pnpm size`.
-- Leave push, remotes, npm publish, and docs deploy until Evgeny gives an explicit yes.
+- After a user-facing change to a publishable package, add a changeset (`pnpm changeset`) and commit the file in `.changeset/`. The release workflow on `master` opens a Version Packages PR; packages are published when that PR is merged (t50u).
+- Leave push, remotes, a manual npm publish, and docs deploy until Evgeny gives an explicit yes.
 
 ## Must not
 

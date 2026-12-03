@@ -94,6 +94,27 @@ Recorded (t24u), for components that have a visual Figma step:
 
 Do not invent visuals, states, or variants before those steps. Intake details still follow [06 — How to set Figma up so it matches the JSON](06-figma-to-json-guide.md): property names match the JSON; JSON stays primary on a conflict.
 
+## Per-component pipeline checklist
+
+Repeatable checklist for every component, derived from the Button cycle (t45u audit, t46u, t50u). Every Stage 1 component card follows these steps.
+
+1. Evgeny draws the visual look in Figma.
+2. Dev builds variants × sizes × states on Goodlam variables in Figma.
+3. Figma intake into JSON tokens (component layer), marked by source and status; no raw values.
+4. `components.json` contract: anatomy, variants, defaults, states, token bindings, RAC base, a11y (including accessible names for icon-only); status set to accepted when done.
+5. Code defaults match JSON defaults (`pnpm validate` checks this).
+6. React component on RAC + tokens, with unit and axe tests (and RTL), within the size budget.
+7. Showcase: component page and rules page with live Do / Don't examples.
+8. Agent rules MD (`packages/spec/rules/<id>.rules.md`, source of truth for placement) + JSON mirror (`component-rules/<id>.rules.json`) + parity check in `pnpm validate`.
+9. MCP: component in `list_components`, rules reachable via `get_component_rules`, STRICT checks implemented.
+10. Layout and composition relationships of the component added to `layout-rules.json`.
+11. Scenario linter rules added for the component (code-aware check).
+12. Reference scenario / pattern using the component.
+13. Visual regression baseline (4 theme × mode combinations × 3 viewports).
+14. Add a changeset (`pnpm changeset`) describing the user-facing change, and commit the file in `.changeset/`. The release workflow on master opens or updates the Version Packages PR; publishing happens when that PR is merged.
+15. Agent entry points updated (AGENTS.md, skill, llms.txt, README); consumer install verified in a clean app; reasoning entry; Notion card to Done with materials.
+
+
 **Providers** (`ThemeProvider`, `I18nProvider`) use a light checklist (t25u): API, usage rules, tests, and a Fumadocs page. There is no Figma intake and no component-layer tokens for them.
 
 ## Open
