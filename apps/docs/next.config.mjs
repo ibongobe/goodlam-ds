@@ -7,6 +7,11 @@ const config = {
   reactStrictMode: true,
   async rewrites() {
     return [
+      // The Overview page lives at /docs, so its markdown is /docs.md.
+      {
+        source: "/docs.md",
+        destination: "/llms.mdx/docs.md",
+      },
       {
         source: "/docs/:path*.md",
         destination: "/llms.mdx/docs/:path*.md",
