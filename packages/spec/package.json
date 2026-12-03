@@ -6,7 +6,7 @@
   "type": "module",
   "description": "JSON Schema (draft 2020-12) and source-of-truth examples for Goodlam DS.",
   "scripts": {
-    "validate": "node scripts/validate.mjs",
+    "validate": "node scripts/validate.mjs && node scripts/build-component-rules-md.mjs --check",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
@@ -23,6 +23,7 @@
     "./examples/components.json": "./examples/components.json",
     "./examples/rules.json": "./examples/rules.json",
     "./examples/anti-slop.json": "./examples/anti-slop.json",
-    "./examples/reasoning.json": "./examples/reasoning.json"
+    "./examples/reasoning.json": "./examples/reasoning.json",
+    "./examples/component-rules/*": "./examples/component-rules/*"
   }
 }

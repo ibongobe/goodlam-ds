@@ -50,7 +50,7 @@ Chrome 111+, Safari 16.4+, and Firefox 128+ (the Tailwind v4 floor).
 
 ## Status
 
-Stage 0 (Foundation & Setup). Tokens and the docs showcase are in place. Components will be built from Figma when that source is ready; the current Button is a pipeline placeholder. High contrast is a draft.
+Stage 0 (Foundation & Setup). Tokens and the docs showcase are in place. Components will be built from Figma when that source is ready; Button is the first real component (React + RAC on `--gd-button-*` tokens, Fumadocs pages `/docs/button` and `/docs/button-rules`). High contrast is a draft.
 
 ## Contributing
 

@@ -1,12 +1,13 @@
 # 09 — Component rules standard
 
-Updated 3 December 2026 (Europe/Moscow) after t23u, t24u, t25u, and t31u.
+Updated 3 December 2026 (Europe/Moscow) after t23u, t24u, t25u, t31u, and t34u.
 
 **Status**
 
 - Per-component sibling rules files: **accepted** (t24u).
 - Shared layout and composition JSON: **structure only, pending review**. No rule content has been written.
-- Do not register the draft schemas in `validate.mjs`, MCP, or the Fumadocs build until the layout document is agreed.
+- The component-rules schema is registered (t34u): `packages/spec/schemas/component-rules.schema.json`, checked by `validate.mjs`, read by MCP `check_violations` (group input) and rendered in Fumadocs (`/docs/button-rules`).
+- The layout-rules draft schema stays unregistered until the layout document is agreed.
 
 The goal is to keep agents and humans consistent, and to make anti-slop enforceable at the component level, without inventing variants, sizes, or visuals before the Figma workflow below is complete.
 
@@ -21,7 +22,7 @@ Do not duplicate structural facts.
 | Anatomy, variants, states, token bindings, RAC primitive, a11y contract | `packages/spec/examples/components.json` (existing schema) | Axes come from the Figma workflow below. Do not pre-invent `sm` / `md` / `lg` or other axes. |
 | System rules (layers, typography pairings, modes, contrast) | `packages/spec/examples/rules.json` | Component and layout files may cite rule ids; they do not copy the rule text. |
 | System anti-slop | `packages/spec/examples/anti-slop.json` | Files cite accepted ids (for example `no-decoration-without-binding`, `no-generic-lorem-in-states`) and say how the rule applies. |
-| Usage, when not to use, content rules, do / don’t, component-specific prohibitions, agent instructions | One file per component: `packages/spec/examples/component-rules/<id>.rules.json` | **Accepted** (t24u). Validated by the draft schema below, once registered. |
+| Usage, when not to use, content rules, do / don’t, component-specific prohibitions, agent instructions | One file per component: `packages/spec/examples/component-rules/<id>.rules.json` | **Accepted** (t24u). Validated by the registered schema below (t34u). |
 | Layout, composition, and other cross-component rules and prohibitions | One shared file, proposed path `packages/spec/examples/layout-rules.json` | **Structure only.** Draft schema below. No entries until rules are formed with Evgeny. |
 | Generated docs page | Fumadocs output, not the source | Built from `components.json`, the component rules file, and relevant layout-rules entries. |
 | React implementation | `@goodlam/react` | Follows the Figma workflow below. Tokens in the components layer alias base or role. Providers are an exception: see below. |
@@ -30,7 +31,7 @@ Do not duplicate structural facts.
 
 ## Per-component rules file (accepted)
 
-Draft schema (not registered in validation): [`packages/spec/schemas/drafts/component-rules.schema.json`](../packages/spec/schemas/drafts/component-rules.schema.json).
+Schema (registered in t34u): [`packages/spec/schemas/component-rules.schema.json`](../packages/spec/schemas/component-rules.schema.json). Optional `groupRules` entries carry `class` (`strict` checked by MCP, or `recommendation`), `status`, `mcpCheck`, and live `do` / `dont` examples rendered in the showcase. Generated MD: `node packages/spec/scripts/build-component-rules-md.mjs` → `docs/components/<id>-rules.md` (checked in `pnpm validate`).
 
 Each file is one component. Required sections:
 
@@ -47,7 +48,7 @@ Each file is one component. Required sections:
 
 The generated docs page also includes, from `components.json`, anatomy, variants / sizes / states, token bindings (role or components layer only), and the RAC accessibility contract. Those blocks are not repeated in the rules file.
 
-No filled example is checked in for Button or any other component: the current Button entry is still a placeholder, and usage rules would be invented. The first real file is written when that component’s rules are formed with Evgeny.
+The first filled file is `packages/spec/examples/component-rules/button.rules.json` (t34u, status proposal): four group rules come from Evgeny, the rest are derived from UX heuristics and wait for review.
 
 ## Shared layout and composition JSON (structure only)
 
@@ -71,7 +72,7 @@ After this structure is accepted, validation should check that cited component i
 
 Not implemented yet:
 
-- Register both draft schemas in `@goodlam/spec` and require one rules file per accepted component.
+- Register the layout-rules draft schema in `@goodlam/spec` and require one rules file per accepted component (component-rules is registered since t34u).
 - Check `componentId`, cited ids, unique prohibition ids, and that token bindings in `components.json` still alias base, role, or components.
 - Expose the files through MCP (`get_component_rules`, `get_layout_rules`) and through `check_violations` / `stop_on_missing_data`.
 - Generate Fumadocs pages from the JSON. Do not hand-edit generated pages.
@@ -109,5 +110,5 @@ In Figma the state-layer is a full-size rectangle inside the component, corner r
 
 ### Button types (t32u, t33u)
 
-The Figma Button set has a Type axis: Accent, Primary, Secondary, Outline, Destructive, Ghost. Each type has six sizes and seven states. Every type reuses the state-layer pattern above with its own overlay color token (`button.<type>.state-layer.color`). Primary takes its fill from `brand.color.default` and its text from `text.color.on-brand`. Outline adds `button.outline.border.color.*` and `button.outline.border.width.default`. Disabled, skeleton, and focus-ring tokens of the other types alias the accent tokens.
+The Figma Button set has a Type axis: Accent, Primary, Secondary, Outline, Danger, Ghost. Each type has six sizes and seven states. Every type reuses the state-layer pattern above with its own overlay color token (`button.<type>.state-layer.color`). Primary takes its fill from `brand.color.default` and its text from `text.color.on-brand`. Outline adds `button.outline.border.color.*` and `button.outline.border.width.default`. Disabled, skeleton, and focus-ring tokens of the other types alias the accent tokens.
 

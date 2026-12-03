@@ -1,0 +1,770 @@
+{
+  "$schema": "../../schemas/component-rules.schema.json",
+  "meta": {
+    "documentType": "component-rules",
+    "version": "0.1.0",
+    "status": "proposal",
+    "notes": "Button rules (t34u). Group rules marked accepted come from Evgeny (t34u): one emphasis per group, emphasis companions, single secondary style, 8 px gap at 40 px. All other entries are generated from UX heuristics and are PROPOSALS for Evgeny's review. Strict rules are enforced by MCP check_violations (input: group)."
+  },
+  "componentId": "button",
+  "purpose": {
+    "summary": "Triggers an action. Types set emphasis: primary (brand) and accent are the main action; secondary, outline, and ghost are supporting; danger is destructive.",
+    "whenToUse": [
+      "To start an action, submit a form, or confirm a dialog.",
+      "As a group of related actions with one clear main action."
+    ]
+  },
+  "whenNotToUse": [
+    {
+      "case": "Navigating to another page or URL: use a link (no link component in the approved set yet, stop and ask)."
+    },
+    {
+      "case": "Toggling a setting on or off (no switch or toggle component yet, stop and ask)."
+    }
+  ],
+  "contentRules": [
+    {
+      "id": "button-content-verb-label",
+      "summary": "Label is a verb phrase that names the result (see button-label-verb-first).",
+      "severity": "warning"
+    },
+    {
+      "id": "button-content-no-lorem",
+      "summary": "No placeholder or lorem labels in shipped UI or in state examples.",
+      "severity": "error"
+    }
+  ],
+  "do": [
+    "Use one emphasis button per group and put it at the trailing end.",
+    "Use button.group.gap.{size} between buttons of that size.",
+    "Give icon-only buttons an aria-label."
+  ],
+  "dont": [
+    "Do not mix primary and accent in one group.",
+    "Do not mix secondary, outline, and ghost in one group.",
+    "Do not invent colors or sizes; use the six types and six sizes."
+  ],
+  "antiSlop": [
+    {
+      "id": "use-tokens-not-raw-values",
+      "howItApplies": "Group gaps and every button style come from button.* tokens; no raw px or hex."
+    },
+    {
+      "id": "no-generic-lorem-in-states",
+      "howItApplies": "State examples use real verb labels."
+    },
+    {
+      "id": "stop-on-missing-data",
+      "howItApplies": "If a needed type, size, or icon is not in the system, stop and ask."
+    }
+  ],
+  "prohibitions": [
+    {
+      "id": "button-group-one-emphasis",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "A group has at most one emphasis button: one primary OR one accent, never two of either and never one of each."
+    },
+    {
+      "id": "button-group-emphasis-companions",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "If the group has a primary or accent button, every other button is secondary, outline, or ghost."
+    },
+    {
+      "id": "button-group-single-secondary-style",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "All non-emphasis buttons in a group share one style: all secondary, all outline, or all ghost. Once a style is chosen next to the emphasis button, a third button cannot use a different one."
+    },
+    {
+      "id": "button-group-gap-token",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "The gap between buttons in a group is button.group.gap.{size} for the buttons' size: 48 → 10, 44 → 8, 40 → 8, 36 → 8, 32 → 6, 28 → 6 px. No raw or other spacing values."
+    },
+    {
+      "id": "button-group-same-size",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "All buttons in one group use the same size."
+    },
+    {
+      "id": "button-group-one-danger",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "A group has at most one danger button."
+    },
+    {
+      "id": "button-group-one-loading",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "At most one button in a group is loading at a time; the others stay as they are (do not mark them loading)."
+    },
+    {
+      "id": "button-icon-only-needs-label",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "An icon-only button must have an accessible name (aria-label)."
+    }
+  ],
+  "agentInstructions": {
+    "must": [
+      "Run MCP check_violations with group before returning a button group.",
+      "Pick the gap token by size."
+    ],
+    "mustNot": [
+      "Place two emphasis buttons in one group.",
+      "Mix supporting styles in one group."
+    ],
+    "stopWhen": [
+      "The design needs a button type, size, or icon that is not in components.json.",
+      "A label is not provided and cannot be taken from the product copy."
+    ]
+  },
+  "groupRules": [
+    {
+      "id": "button-group-one-emphasis",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "A group has at most one emphasis button: one primary OR one accent, never two of either and never one of each.",
+      "rationale": "Evgeny (t34u). One clear main action per group.",
+      "mcpCheck": "button-group-one-emphasis",
+      "do": {
+        "label": "One primary, the rest secondary",
+        "buttons": [
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Cancel"
+          },
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "Save changes"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Primary and accent in one group",
+        "buttons": [
+          {
+            "variant": "accent",
+            "size": "40",
+            "label": "Publish"
+          },
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "Save changes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "button-group-emphasis-companions",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "If the group has a primary or accent button, every other button is secondary, outline, or ghost.",
+      "rationale": "Evgeny (t34u). Danger next to an emphasis button competes with it, so danger is not allowed beside primary or accent.",
+      "mcpCheck": "button-group-emphasis-companions",
+      "do": {
+        "label": "Accent with outline",
+        "buttons": [
+          {
+            "variant": "outline",
+            "size": "40",
+            "label": "Back"
+          },
+          {
+            "variant": "accent",
+            "size": "40",
+            "label": "Continue"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Danger next to primary",
+        "buttons": [
+          {
+            "variant": "danger",
+            "size": "40",
+            "label": "Delete"
+          },
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "Save changes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "button-group-single-secondary-style",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "All non-emphasis buttons in a group share one style: all secondary, all outline, or all ghost. Once a style is chosen next to the emphasis button, a third button cannot use a different one.",
+      "rationale": "Evgeny (t34u): primary, then secondary, then the third button cannot be ghost or outline.",
+      "mcpCheck": "button-group-single-secondary-style",
+      "do": {
+        "label": "Primary + two secondary",
+        "buttons": [
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Cancel"
+          },
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Save draft"
+          },
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "Publish"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Primary + secondary + ghost",
+        "buttons": [
+          {
+            "variant": "ghost",
+            "size": "40",
+            "label": "Cancel"
+          },
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Save draft"
+          },
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "Publish"
+          }
+        ]
+      }
+    },
+    {
+      "id": "button-group-gap-token",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "The gap between buttons in a group is button.group.gap.{size} for the buttons' size: 48 → 10, 44 → 8, 40 → 8, 36 → 8, 32 → 6, 28 → 6 px. No raw or other spacing values.",
+      "rationale": "Evgeny (t34u): 40 px buttons have an 8 px gap. Other sizes are derived as height × 0.2, rounded to the nearest step of the 2-px part of the size scale (derivation is a proposal).",
+      "tokens": [
+        "{button.group.gap.48}",
+        "{button.group.gap.44}",
+        "{button.group.gap.40}",
+        "{button.group.gap.36}",
+        "{button.group.gap.32}",
+        "{button.group.gap.28}"
+      ],
+      "mcpCheck": "button-group-gap-token",
+      "do": {
+        "label": "40 px buttons, 8 px gap",
+        "buttons": [
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Cancel"
+          },
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "Save"
+          }
+        ],
+        "gapToken": "{button.group.gap.40}"
+      },
+      "dont": {
+        "label": "40 px buttons, 24 px gap",
+        "buttons": [
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Cancel"
+          },
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "Save"
+          }
+        ],
+        "gapToken": "{size.24}"
+      }
+    },
+    {
+      "id": "button-group-same-size",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "All buttons in one group use the same size.",
+      "rationale": "Mixed heights break the baseline and the gap token (which is chosen by size).",
+      "mcpCheck": "button-group-same-size",
+      "do": {
+        "label": "All 40",
+        "buttons": [
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Cancel"
+          },
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "Save"
+          }
+        ]
+      },
+      "dont": {
+        "label": "40 next to 32",
+        "buttons": [
+          {
+            "variant": "secondary",
+            "size": "32",
+            "label": "Cancel"
+          },
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "Save"
+          }
+        ]
+      }
+    },
+    {
+      "id": "button-group-one-danger",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "A group has at most one danger button.",
+      "rationale": "Two destructive actions side by side are easy to confuse.",
+      "mcpCheck": "button-group-one-danger",
+      "do": {
+        "label": "One danger with secondary",
+        "buttons": [
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Keep"
+          },
+          {
+            "variant": "danger",
+            "size": "40",
+            "label": "Delete project"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Two danger buttons",
+        "buttons": [
+          {
+            "variant": "danger",
+            "size": "40",
+            "label": "Delete"
+          },
+          {
+            "variant": "danger",
+            "size": "40",
+            "label": "Delete all"
+          }
+        ]
+      }
+    },
+    {
+      "id": "button-group-one-loading",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "At most one button in a group is loading at a time; the others stay as they are (do not mark them loading).",
+      "rationale": "Only the action the user triggered is in progress.",
+      "mcpCheck": "button-group-one-loading",
+      "do": {
+        "label": "Only the submitted action loads",
+        "buttons": [
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Cancel"
+          },
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "Save",
+            "state": "loading"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Every button loading",
+        "buttons": [
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Cancel",
+            "state": "loading"
+          },
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "Save",
+            "state": "loading"
+          }
+        ]
+      }
+    },
+    {
+      "id": "button-icon-only-needs-label",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "An icon-only button must have an accessible name (aria-label).",
+      "rationale": "WCAG 4.1.2 Name, Role, Value.",
+      "mcpCheck": "button-icon-only-needs-label",
+      "do": {
+        "label": "Icon-only with aria-label",
+        "buttons": [
+          {
+            "variant": "ghost",
+            "size": "40",
+            "iconOnly": true,
+            "ariaLabel": "Close"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Icon-only without a name",
+        "buttons": [
+          {
+            "variant": "ghost",
+            "size": "40",
+            "iconOnly": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "button-group-emphasis-placement",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Put the emphasis button at the trailing end of a row (right in LTR, left in RTL). In a vertical stack, put it first (top).",
+      "rationale": "Follows reading order and the common platform convention for dialogs and forms.",
+      "do": {
+        "label": "Emphasis last in LTR",
+        "buttons": [
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Cancel"
+          },
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "Save"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Emphasis first in LTR",
+        "buttons": [
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "Save"
+          },
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Cancel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "button-danger-needs-confirmation",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Use danger only for irreversible or destructive actions, confirm them (dialog or undo), and keep danger in its own group, apart from the main flow.",
+      "rationale": "Prevents accidental destructive clicks.",
+      "do": {
+        "label": "Danger with a safe exit",
+        "buttons": [
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Keep project"
+          },
+          {
+            "variant": "danger",
+            "size": "40",
+            "label": "Delete project"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Danger for a reversible action",
+        "buttons": [
+          {
+            "variant": "danger",
+            "size": "40",
+            "label": "Hide"
+          }
+        ]
+      }
+    },
+    {
+      "id": "button-label-verb-first",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Labels start with a verb and name the result, in sentence case, up to about three words. Avoid OK, Yes, Submit, or Click here.",
+      "rationale": "Specific labels tell the user what will happen.",
+      "do": {
+        "label": "Specific verbs",
+        "buttons": [
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Discard draft"
+          },
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "Publish post"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Vague labels",
+        "buttons": [
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "No"
+          },
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "OK"
+          }
+        ]
+      }
+    },
+    {
+      "id": "button-disabled-needs-reason",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Do not disable a button without telling the user why. Prefer an enabled button that shows validation, or add a hint next to it.",
+      "rationale": "Disabled controls are not focusable and give no feedback.",
+      "do": {
+        "label": "Enabled, validation on press",
+        "buttons": [
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "Create account"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Disabled with no explanation",
+        "buttons": [
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "Create account",
+            "state": "disabled"
+          }
+        ]
+      }
+    },
+    {
+      "id": "button-group-max-three",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Show at most three buttons in a group. Move the rest into a menu.",
+      "rationale": "More choices slow the decision (Hick's law).",
+      "do": {
+        "label": "Three actions",
+        "buttons": [
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Cancel"
+          },
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Save draft"
+          },
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "Publish"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Five actions",
+        "buttons": [
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Cancel"
+          },
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Preview"
+          },
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Duplicate"
+          },
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Save draft"
+          },
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "Publish"
+          }
+        ]
+      }
+    },
+    {
+      "id": "button-full-width-on-mobile",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "info",
+      "summary": "Below the md breakpoint (768 px), form and sheet actions stretch to full width and stack vertically, emphasis on top, with the same gap token.",
+      "rationale": "Larger touch targets and no cramped rows on narrow screens.",
+      "do": {
+        "label": "Stacked, full width",
+        "direction": "column",
+        "buttons": [
+          {
+            "variant": "primary",
+            "size": "48",
+            "label": "Save",
+            "fullWidth": true
+          },
+          {
+            "variant": "secondary",
+            "size": "48",
+            "label": "Cancel",
+            "fullWidth": true
+          }
+        ],
+        "gapToken": "{button.group.gap.48}"
+      },
+      "dont": {
+        "label": "Cramped row on mobile",
+        "buttons": [
+          {
+            "variant": "secondary",
+            "size": "28",
+            "label": "Cancel"
+          },
+          {
+            "variant": "primary",
+            "size": "28",
+            "label": "Save"
+          }
+        ]
+      }
+    },
+    {
+      "id": "button-loading-keeps-label",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "info",
+      "summary": "While loading, keep the button width and the original label for screen readers (aria-busy); do not swap the label for Loading….",
+      "rationale": "Prevents layout shift and keeps the action's name.",
+      "do": {
+        "label": "Width kept, spinner",
+        "buttons": [
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "Save changes",
+            "state": "loading"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Label replaced",
+        "buttons": [
+          {
+            "variant": "primary",
+            "size": "40",
+            "label": "Loading…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "button-skeleton-only-for-content",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "info",
+      "summary": "Use skeleton only while the surrounding content is loading, never to show that an action is in progress (use loading).",
+      "rationale": "Skeleton means not yet loaded; loading means working.",
+      "do": {
+        "label": "Skeleton while the card loads",
+        "buttons": [
+          {
+            "variant": "secondary",
+            "size": "40",
+            "state": "skeleton"
+          },
+          {
+            "variant": "primary",
+            "size": "40",
+            "state": "skeleton"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Skeleton after pressing Save",
+        "buttons": [
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Cancel"
+          },
+          {
+            "variant": "primary",
+            "size": "40",
+            "state": "skeleton"
+          }
+        ]
+      }
+    }
+  ],
+  "docs": {
+    "fumadocsPath": "/docs/components/button",
+    "notes": "Generated MD: docs/components/button-rules.md. Live Do / Don't examples on the Button rules page."
+  }
+}

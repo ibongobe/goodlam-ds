@@ -65,4 +65,5 @@ RTL is in v0. Use CSS logical properties (`padding-inline`, `margin-block`, `ins
 - Questionable palette steps (Evgeny will review).
 - High-contrast themes (draft).
 - Control paddings and radius carried over from the placeholder button — not an approved component decision.
-- Wiring `@goodlam/react` to the generated variables, once components are taken from Figma.
+- Button is wired to the generated variables (t34u); other components follow the same scheme once they are taken from Figma.
+- Button heuristic group rules (status proposal) await review.

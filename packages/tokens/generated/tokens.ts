@@ -456,19 +456,19 @@ export type TokenName =
   | "button.outline.focus.ring.inner.width"
   | "button.outline.focus.ring.outer.color"
   | "button.outline.focus.ring.outer.width"
-  | "button.destructive.background.color.default"
-  | "button.destructive.background.color.skeleton"
-  | "button.destructive.background.color.disabled"
-  | "button.destructive.foreground.color.default"
-  | "button.destructive.foreground.color.disabled"
-  | "button.destructive.state-layer.color"
-  | "button.destructive.state-layer.opacity.hover"
-  | "button.destructive.state-layer.opacity.pressed"
-  | "button.destructive.spinner.color.default"
-  | "button.destructive.focus.ring.inner.color"
-  | "button.destructive.focus.ring.inner.width"
-  | "button.destructive.focus.ring.outer.color"
-  | "button.destructive.focus.ring.outer.width"
+  | "button.danger.background.color.default"
+  | "button.danger.background.color.skeleton"
+  | "button.danger.background.color.disabled"
+  | "button.danger.foreground.color.default"
+  | "button.danger.foreground.color.disabled"
+  | "button.danger.state-layer.color"
+  | "button.danger.state-layer.opacity.hover"
+  | "button.danger.state-layer.opacity.pressed"
+  | "button.danger.spinner.color.default"
+  | "button.danger.focus.ring.inner.color"
+  | "button.danger.focus.ring.inner.width"
+  | "button.danger.focus.ring.outer.color"
+  | "button.danger.focus.ring.outer.width"
   | "button.ghost.background.color.default"
   | "button.ghost.background.color.skeleton"
   | "button.ghost.foreground.color.default"
@@ -482,7 +482,13 @@ export type TokenName =
   | "button.ghost.focus.ring.inner.color"
   | "button.ghost.focus.ring.inner.width"
   | "button.ghost.focus.ring.outer.color"
-  | "button.ghost.focus.ring.outer.width";
+  | "button.ghost.focus.ring.outer.width"
+  | "button.group.gap.28"
+  | "button.group.gap.32"
+  | "button.group.gap.36"
+  | "button.group.gap.40"
+  | "button.group.gap.44"
+  | "button.group.gap.48";
 
 export type CssVarName =
   | "--gd-color-neutral-0"
@@ -933,19 +939,19 @@ export type CssVarName =
   | "--gd-button-outline-focus-ring-inner-width"
   | "--gd-button-outline-focus-ring-outer-color"
   | "--gd-button-outline-focus-ring-outer-width"
-  | "--gd-button-destructive-background-color-default"
-  | "--gd-button-destructive-background-color-skeleton"
-  | "--gd-button-destructive-background-color-disabled"
-  | "--gd-button-destructive-foreground-color-default"
-  | "--gd-button-destructive-foreground-color-disabled"
-  | "--gd-button-destructive-state-layer-color"
-  | "--gd-button-destructive-state-layer-opacity-hover"
-  | "--gd-button-destructive-state-layer-opacity-pressed"
-  | "--gd-button-destructive-spinner-color-default"
-  | "--gd-button-destructive-focus-ring-inner-color"
-  | "--gd-button-destructive-focus-ring-inner-width"
-  | "--gd-button-destructive-focus-ring-outer-color"
-  | "--gd-button-destructive-focus-ring-outer-width"
+  | "--gd-button-danger-background-color-default"
+  | "--gd-button-danger-background-color-skeleton"
+  | "--gd-button-danger-background-color-disabled"
+  | "--gd-button-danger-foreground-color-default"
+  | "--gd-button-danger-foreground-color-disabled"
+  | "--gd-button-danger-state-layer-color"
+  | "--gd-button-danger-state-layer-opacity-hover"
+  | "--gd-button-danger-state-layer-opacity-pressed"
+  | "--gd-button-danger-spinner-color-default"
+  | "--gd-button-danger-focus-ring-inner-color"
+  | "--gd-button-danger-focus-ring-inner-width"
+  | "--gd-button-danger-focus-ring-outer-color"
+  | "--gd-button-danger-focus-ring-outer-width"
   | "--gd-button-ghost-background-color-default"
   | "--gd-button-ghost-background-color-skeleton"
   | "--gd-button-ghost-foreground-color-default"
@@ -959,7 +965,13 @@ export type CssVarName =
   | "--gd-button-ghost-focus-ring-inner-color"
   | "--gd-button-ghost-focus-ring-inner-width"
   | "--gd-button-ghost-focus-ring-outer-color"
-  | "--gd-button-ghost-focus-ring-outer-width";
+  | "--gd-button-ghost-focus-ring-outer-width"
+  | "--gd-button-group-gap-28"
+  | "--gd-button-group-gap-32"
+  | "--gd-button-group-gap-36"
+  | "--gd-button-group-gap-40"
+  | "--gd-button-group-gap-44"
+  | "--gd-button-group-gap-48";
 
 export const cssVars = {
   "color.neutral.0": "--gd-color-neutral-0",
@@ -1410,19 +1422,19 @@ export const cssVars = {
   "button.outline.focus.ring.inner.width": "--gd-button-outline-focus-ring-inner-width",
   "button.outline.focus.ring.outer.color": "--gd-button-outline-focus-ring-outer-color",
   "button.outline.focus.ring.outer.width": "--gd-button-outline-focus-ring-outer-width",
-  "button.destructive.background.color.default": "--gd-button-destructive-background-color-default",
-  "button.destructive.background.color.skeleton": "--gd-button-destructive-background-color-skeleton",
-  "button.destructive.background.color.disabled": "--gd-button-destructive-background-color-disabled",
-  "button.destructive.foreground.color.default": "--gd-button-destructive-foreground-color-default",
-  "button.destructive.foreground.color.disabled": "--gd-button-destructive-foreground-color-disabled",
-  "button.destructive.state-layer.color": "--gd-button-destructive-state-layer-color",
-  "button.destructive.state-layer.opacity.hover": "--gd-button-destructive-state-layer-opacity-hover",
-  "button.destructive.state-layer.opacity.pressed": "--gd-button-destructive-state-layer-opacity-pressed",
-  "button.destructive.spinner.color.default": "--gd-button-destructive-spinner-color-default",
-  "button.destructive.focus.ring.inner.color": "--gd-button-destructive-focus-ring-inner-color",
-  "button.destructive.focus.ring.inner.width": "--gd-button-destructive-focus-ring-inner-width",
-  "button.destructive.focus.ring.outer.color": "--gd-button-destructive-focus-ring-outer-color",
-  "button.destructive.focus.ring.outer.width": "--gd-button-destructive-focus-ring-outer-width",
+  "button.danger.background.color.default": "--gd-button-danger-background-color-default",
+  "button.danger.background.color.skeleton": "--gd-button-danger-background-color-skeleton",
+  "button.danger.background.color.disabled": "--gd-button-danger-background-color-disabled",
+  "button.danger.foreground.color.default": "--gd-button-danger-foreground-color-default",
+  "button.danger.foreground.color.disabled": "--gd-button-danger-foreground-color-disabled",
+  "button.danger.state-layer.color": "--gd-button-danger-state-layer-color",
+  "button.danger.state-layer.opacity.hover": "--gd-button-danger-state-layer-opacity-hover",
+  "button.danger.state-layer.opacity.pressed": "--gd-button-danger-state-layer-opacity-pressed",
+  "button.danger.spinner.color.default": "--gd-button-danger-spinner-color-default",
+  "button.danger.focus.ring.inner.color": "--gd-button-danger-focus-ring-inner-color",
+  "button.danger.focus.ring.inner.width": "--gd-button-danger-focus-ring-inner-width",
+  "button.danger.focus.ring.outer.color": "--gd-button-danger-focus-ring-outer-color",
+  "button.danger.focus.ring.outer.width": "--gd-button-danger-focus-ring-outer-width",
   "button.ghost.background.color.default": "--gd-button-ghost-background-color-default",
   "button.ghost.background.color.skeleton": "--gd-button-ghost-background-color-skeleton",
   "button.ghost.foreground.color.default": "--gd-button-ghost-foreground-color-default",
@@ -1437,6 +1449,12 @@ export const cssVars = {
   "button.ghost.focus.ring.inner.width": "--gd-button-ghost-focus-ring-inner-width",
   "button.ghost.focus.ring.outer.color": "--gd-button-ghost-focus-ring-outer-color",
   "button.ghost.focus.ring.outer.width": "--gd-button-ghost-focus-ring-outer-width",
+  "button.group.gap.28": "--gd-button-group-gap-28",
+  "button.group.gap.32": "--gd-button-group-gap-32",
+  "button.group.gap.36": "--gd-button-group-gap-36",
+  "button.group.gap.40": "--gd-button-group-gap-40",
+  "button.group.gap.44": "--gd-button-group-gap-44",
+  "button.group.gap.48": "--gd-button-group-gap-48",
 } as const satisfies Record<TokenName, CssVarName>;
 
 export const tokens = {
@@ -1888,19 +1906,19 @@ export const tokens = {
   "button.outline.focus.ring.inner.width": "var(--gd-button-accent-focus-ring-inner-width)",
   "button.outline.focus.ring.outer.color": "var(--gd-button-accent-focus-ring-outer-color)",
   "button.outline.focus.ring.outer.width": "var(--gd-button-accent-focus-ring-outer-width)",
-  "button.destructive.background.color.default": "var(--gd-color-red-75)",
-  "button.destructive.background.color.skeleton": "var(--gd-button-accent-background-color-skeleton)",
-  "button.destructive.background.color.disabled": "var(--gd-button-accent-background-color-disabled)",
-  "button.destructive.foreground.color.default": "var(--gd-color-red-500)",
-  "button.destructive.foreground.color.disabled": "var(--gd-button-accent-foreground-color-disabled)",
-  "button.destructive.state-layer.color": "var(--gd-color-red-300)",
-  "button.destructive.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
-  "button.destructive.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
-  "button.destructive.spinner.color.default": "var(--gd-button-destructive-foreground-color-default)",
-  "button.destructive.focus.ring.inner.color": "var(--gd-button-accent-focus-ring-inner-color)",
-  "button.destructive.focus.ring.inner.width": "var(--gd-button-accent-focus-ring-inner-width)",
-  "button.destructive.focus.ring.outer.color": "var(--gd-button-accent-focus-ring-outer-color)",
-  "button.destructive.focus.ring.outer.width": "var(--gd-button-accent-focus-ring-outer-width)",
+  "button.danger.background.color.default": "var(--gd-color-red-75)",
+  "button.danger.background.color.skeleton": "var(--gd-button-accent-background-color-skeleton)",
+  "button.danger.background.color.disabled": "var(--gd-button-accent-background-color-disabled)",
+  "button.danger.foreground.color.default": "var(--gd-color-red-600)",
+  "button.danger.foreground.color.disabled": "var(--gd-button-accent-foreground-color-disabled)",
+  "button.danger.state-layer.color": "var(--gd-color-red-300)",
+  "button.danger.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
+  "button.danger.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
+  "button.danger.spinner.color.default": "var(--gd-button-danger-foreground-color-default)",
+  "button.danger.focus.ring.inner.color": "var(--gd-button-accent-focus-ring-inner-color)",
+  "button.danger.focus.ring.inner.width": "var(--gd-button-accent-focus-ring-inner-width)",
+  "button.danger.focus.ring.outer.color": "var(--gd-button-accent-focus-ring-outer-color)",
+  "button.danger.focus.ring.outer.width": "var(--gd-button-accent-focus-ring-outer-width)",
   "button.ghost.background.color.default": "var(--gd-background-color-transparent)",
   "button.ghost.background.color.skeleton": "var(--gd-button-accent-background-color-skeleton)",
   "button.ghost.foreground.color.default": "var(--gd-color-neutral-600)",
@@ -1915,6 +1933,12 @@ export const tokens = {
   "button.ghost.focus.ring.inner.width": "var(--gd-button-accent-focus-ring-inner-width)",
   "button.ghost.focus.ring.outer.color": "var(--gd-button-accent-focus-ring-outer-color)",
   "button.ghost.focus.ring.outer.width": "var(--gd-button-accent-focus-ring-outer-width)",
+  "button.group.gap.28": "var(--gd-size-6)",
+  "button.group.gap.32": "var(--gd-size-6)",
+  "button.group.gap.36": "var(--gd-size-8)",
+  "button.group.gap.40": "var(--gd-size-8)",
+  "button.group.gap.44": "var(--gd-size-8)",
+  "button.group.gap.48": "var(--gd-size-10)",
 } as const satisfies Record<TokenName, string>;
 
 export type TokenMap = typeof tokens;

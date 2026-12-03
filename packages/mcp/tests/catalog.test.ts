@@ -2,6 +2,7 @@ import { createRequire } from "node:module";
 import { dirname } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  type ButtonGroupInput,
   checkViolations,
   findComponent,
   findToken,
@@ -132,5 +133,111 @@ describe("checkViolations", () => {
     expect(
       px.violations.some((item) => item.rule === "use-tokens-not-raw-values"),
     ).toBe(true);
+  });
+});
+
+describe("checkViolations group (button group STRICT rules, t34u)", () => {
+  const rules = (group: ButtonGroupInput) =>
+    checkViolations(catalog, { group }).violations.map((v) => v.rule);
+
+  it("accepts one primary with secondary buttons and the right gap", () => {
+    expect(
+      rules({
+        buttons: [
+          { variant: "secondary", size: "40" },
+          { variant: "secondary", size: "40" },
+          { variant: "primary", size: "40" },
+        ],
+        gap: "{button.group.gap.40}",
+      }),
+    ).toEqual([]);
+    expect(
+      rules({
+        buttons: [
+          { variant: "outline", size: "40" },
+          { variant: "accent", size: "40" },
+        ],
+        gap: 8,
+      }),
+    ).toEqual([]);
+  });
+
+  it("rejects primary and accent together", () => {
+    expect(
+      rules({
+        buttons: [
+          { variant: "accent", size: "40" },
+          { variant: "primary", size: "40" },
+        ],
+      }),
+    ).toContain("button-group-one-emphasis");
+  });
+
+  it("rejects danger next to an emphasis button", () => {
+    expect(
+      rules({
+        buttons: [
+          { variant: "danger", size: "40" },
+          { variant: "primary", size: "40" },
+        ],
+      }),
+    ).toContain("button-group-emphasis-companions");
+  });
+
+  it("rejects mixed supporting styles", () => {
+    expect(
+      rules({
+        buttons: [
+          { variant: "ghost", size: "40" },
+          { variant: "secondary", size: "40" },
+          { variant: "primary", size: "40" },
+        ],
+      }),
+    ).toContain("button-group-single-secondary-style");
+  });
+
+  it("rejects mixed sizes, wrong gap, two danger, two loading, unnamed icon-only", () => {
+    expect(
+      rules({
+        buttons: [
+          { variant: "secondary", size: "32" },
+          { variant: "primary", size: "40" },
+        ],
+      }),
+    ).toContain("button-group-same-size");
+    expect(
+      rules({
+        buttons: [
+          { variant: "secondary", size: "40" },
+          { variant: "primary", size: "40" },
+        ],
+        gap: "{size.24}",
+      }),
+    ).toContain("button-group-gap-token");
+    expect(
+      rules({
+        buttons: [
+          { variant: "danger", size: "40" },
+          { variant: "danger", size: "40" },
+        ],
+      }),
+    ).toContain("button-group-one-danger");
+    expect(
+      rules({
+        buttons: [
+          { variant: "secondary", size: "40", state: "loading" },
+          { variant: "primary", size: "40", state: "loading" },
+        ],
+      }),
+    ).toContain("button-group-one-loading");
+    expect(
+      rules({ buttons: [{ variant: "ghost", size: "40", iconOnly: true }] }),
+    ).toContain("button-icon-only-needs-label");
+  });
+
+  it("stops on unknown variants", () => {
+    expect(rules({ buttons: [{ variant: "tertiary", size: "40" }] })).toContain(
+      "stop-on-missing-data",
+    );
   });
 });

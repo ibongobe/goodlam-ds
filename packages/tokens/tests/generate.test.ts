@@ -65,7 +65,7 @@ describe("token codegen proof", () => {
       '"button.accent.background.color.default"',
     );
     expect(files["components.ts"]).toContain(
-      'export type ButtonVariant = "primary" | "accent" | "secondary" | "outline" | "destructive" | "ghost"',
+      'export type ButtonVariant = "primary" | "accent" | "secondary" | "outline" | "danger" | "ghost"',
     );
     expect(files["components.ts"]).toContain(
       'export type ButtonSize = "48" | "44" | "40" | "36" | "32" | "28"',

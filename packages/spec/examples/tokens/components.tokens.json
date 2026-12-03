@@ -1352,7 +1352,7 @@
         }
       }
     },
-    "destructive": {
+    "danger": {
       "background": {
         "color": {
           "default": {
@@ -1394,8 +1394,8 @@
         "color": {
           "default": {
             "$type": "color",
-            "$value": "{color.red.500}",
-            "$description": "foreground color default (t32u).",
+            "$value": "{color.red.600}",
+            "$description": "Danger label. Frame used red.500 (#da3737); moved to red.600, the nearest step that meets 4.5:1 on default, hover and pressed fills (rule text-on-tinted-fill-aa, t34u).",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1457,7 +1457,7 @@
         "color": {
           "default": {
             "$type": "color",
-            "$value": "{button.destructive.foreground.color.default}",
+            "$value": "{button.danger.foreground.color.default}",
             "$description": "Loading spinner color: same as button text.",
             "$extensions": {
               "com.goodlam": {
@@ -1696,6 +1696,76 @@
                   "source": "derived-t32u"
                 }
               }
+            }
+          }
+        }
+      }
+    },
+    "group": {
+      "gap": {
+        "48": {
+          "$type": "dimension",
+          "$value": "{size.10}",
+          "$description": "Gap between 48 px buttons in a group. 40 → 8 is Evgeny's value (t34u); the others are height × 0.2 rounded to the nearest 2 px step (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t34u"
+            }
+          }
+        },
+        "44": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Gap between 44 px buttons in a group. 40 → 8 is Evgeny's value (t34u); the others are height × 0.2 rounded to the nearest 2 px step (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t34u"
+            }
+          }
+        },
+        "40": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Gap between 40 px buttons in a group. 40 → 8 is Evgeny's value (t34u); the others are height × 0.2 rounded to the nearest 2 px step (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "decision-t34u"
+            }
+          }
+        },
+        "36": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Gap between 36 px buttons in a group. 40 → 8 is Evgeny's value (t34u); the others are height × 0.2 rounded to the nearest 2 px step (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t34u"
+            }
+          }
+        },
+        "32": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Gap between 32 px buttons in a group. 40 → 8 is Evgeny's value (t34u); the others are height × 0.2 rounded to the nearest 2 px step (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t34u"
+            }
+          }
+        },
+        "28": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Gap between 28 px buttons in a group. 40 → 8 is Evgeny's value (t34u); the others are height × 0.2 rounded to the nearest 2 px step (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t34u"
             }
           }
         }

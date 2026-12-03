@@ -11,7 +11,7 @@
       "id": "button",
       "name": "Button",
       "status": "placeholder",
-      "notes": "The only component in @goodlam/react as of 0.3. Styles in code are still a hardcoded placeholder; the bindings describe the target scheme. Button sizes will be defined in Figma; they are not in variants.size yet. Accent hover and pressed use a shared state-layer overlay (see rules.state-layer-overlay). The loading spinner is static in Figma; code implements a gradient spinner.",
+      "notes": "Implemented in @goodlam/react (t34u): RAC Button + tailwind-variants, styled only by --gd-button-* variables through local --b-* custom properties. Hover and pressed use the shared state-layer overlay (rules.state-layer-overlay); focus-visible is the double ring; isPending = Figma Loading (animated gradient spinner, label hidden with width kept, aria-busy); isSkeleton = Figma Skeleton (disabled, aria-hidden). The Figma spinner stays static; the gradient spinner is code-only. Group rules: packages/spec/examples/component-rules/button.rules.json.",
       "package": "@goodlam/react",
       "exportName": "Button",
       "import": "@goodlam/react/button",
@@ -24,9 +24,39 @@
       "anatomy": [
         {
           "id": "root",
-          "description": "The only existing node: the RAC Button itself (a native button). There are no separate icon slots in the current implementation — none were added.",
+          "description": "The RAC Button (a native button).",
           "element": "button",
           "required": true
+        },
+        {
+          "id": "layer",
+          "description": "State-layer overlay; opacity follows hover / pressed (role state-layer.opacity.*).",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "icon-before",
+          "description": "Optional icon slot (iconBefore prop), sized by button.size.N.icon-size.",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "label",
+          "description": "Label (children), padded by button.size.N.label-padding-inline. Omitted for icon-only buttons, which need aria-label.",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "icon-after",
+          "description": "Optional icon slot (iconAfter prop).",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "spinner",
+          "description": "Loading only: animated conic-gradient spinner (button.<type>.spinner.color.default).",
+          "element": "span",
+          "required": false
         }
       ],
       "variants": {
@@ -36,12 +66,12 @@
             "accent",
             "secondary",
             "outline",
-            "destructive",
+            "danger",
             "ghost"
           ],
           "default": "accent",
           "status": "placeholder",
-          "notes": "Types added in t32u from Evgeny's frame 36:6459: primary (brand), secondary, outline (bordered), destructive (his frame calls it danger), ghost. Accent is the black/white button. Figma axis name: Type."
+          "notes": "Types added in t32u/t33u from Evgeny's frame 36:6459: primary (brand), secondary, outline (bordered), danger (renamed from destructive in t34u), ghost. Accent is the black/white button. Figma axis name: Type."
         },
         "size": {
           "values": ["48", "44", "40", "36", "32", "28"],
@@ -90,7 +120,8 @@
         {
           "id": "skeleton",
           "source": "design-frame-t30u",
-          "description": "Placeholder while content loads: disabled-colored pill with invisible label and icons. No shimmer in the design."
+          "description": "Placeholder while content loads: disabled-colored pill with invisible label and icons. No shimmer in the design.",
+          "prop": "isSkeleton"
         }
       ],
       "tokenBindings": [
@@ -1238,126 +1269,126 @@
         {
           "part": "root",
           "variant": {
-            "variant": "destructive"
+            "variant": "danger"
           },
           "state": "default",
           "property": "background",
-          "token": "{button.destructive.background.color.default}",
+          "token": "{button.danger.background.color.default}",
           "status": "placeholder"
         },
         {
           "part": "root",
           "variant": {
-            "variant": "destructive"
+            "variant": "danger"
           },
           "state": "default",
           "property": "color",
-          "token": "{button.destructive.foreground.color.default}",
+          "token": "{button.danger.foreground.color.default}",
           "status": "placeholder"
         },
         {
           "part": "state-layer",
           "variant": {
-            "variant": "destructive"
+            "variant": "danger"
           },
           "state": "hovered",
           "property": "background",
-          "token": "{button.destructive.state-layer.color}",
+          "token": "{button.danger.state-layer.color}",
           "status": "placeholder"
         },
         {
           "part": "state-layer",
           "variant": {
-            "variant": "destructive"
+            "variant": "danger"
           },
           "state": "hovered",
           "property": "opacity",
-          "token": "{button.destructive.state-layer.opacity.hover}",
+          "token": "{button.danger.state-layer.opacity.hover}",
           "status": "placeholder"
         },
         {
           "part": "state-layer",
           "variant": {
-            "variant": "destructive"
+            "variant": "danger"
           },
           "state": "pressed",
           "property": "background",
-          "token": "{button.destructive.state-layer.color}",
+          "token": "{button.danger.state-layer.color}",
           "status": "placeholder"
         },
         {
           "part": "state-layer",
           "variant": {
-            "variant": "destructive"
+            "variant": "danger"
           },
           "state": "pressed",
           "property": "opacity",
-          "token": "{button.destructive.state-layer.opacity.pressed}",
+          "token": "{button.danger.state-layer.opacity.pressed}",
           "status": "placeholder"
         },
         {
           "part": "root",
           "variant": {
-            "variant": "destructive"
+            "variant": "danger"
           },
           "state": "disabled",
           "property": "background",
-          "token": "{button.destructive.background.color.disabled}",
+          "token": "{button.danger.background.color.disabled}",
           "status": "placeholder"
         },
         {
           "part": "root",
           "variant": {
-            "variant": "destructive"
+            "variant": "danger"
           },
           "state": "disabled",
           "property": "color",
-          "token": "{button.destructive.foreground.color.disabled}",
+          "token": "{button.danger.foreground.color.disabled}",
           "status": "placeholder"
         },
         {
           "part": "root",
           "variant": {
-            "variant": "destructive"
+            "variant": "danger"
           },
           "state": "skeleton",
           "property": "background",
-          "token": "{button.destructive.background.color.skeleton}",
+          "token": "{button.danger.background.color.skeleton}",
           "status": "placeholder",
           "notes": "Label and icons invisible; space kept."
         },
         {
           "part": "spinner",
           "variant": {
-            "variant": "destructive"
+            "variant": "danger"
           },
           "state": "pending",
           "property": "color",
-          "token": "{button.destructive.spinner.color.default}",
+          "token": "{button.danger.spinner.color.default}",
           "status": "placeholder",
           "notes": "Static in Figma; gradient spinner in code."
         },
         {
           "part": "root",
           "variant": {
-            "variant": "destructive"
+            "variant": "danger"
           },
           "state": "focus-visible",
           "property": "box-shadow",
-          "token": "{button.destructive.focus.ring.inner.color}",
+          "token": "{button.danger.focus.ring.inner.color}",
           "status": "placeholder",
-          "notes": "Inner ring; width {button.destructive.focus.ring.inner.width}."
+          "notes": "Inner ring; width {button.danger.focus.ring.inner.width}."
         },
         {
           "part": "root",
           "variant": {
-            "variant": "destructive"
+            "variant": "danger"
           },
           "state": "focus-visible",
           "property": "box-shadow",
-          "token": "{button.destructive.focus.ring.outer.color}",
+          "token": "{button.danger.focus.ring.outer.color}",
           "status": "placeholder",
-          "notes": "Outer ring; width {button.destructive.focus.ring.outer.width}."
+          "notes": "Outer ring; width {button.danger.focus.ring.outer.width}."
         },
         {
           "part": "root",

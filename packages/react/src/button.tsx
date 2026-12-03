@@ -1,51 +1,199 @@
 "use client";
 
-import type { RefAttributes } from "react";
+import type { CSSProperties, ReactNode, RefAttributes } from "react";
 import {
   Button as AriaButton,
   type ButtonProps as AriaButtonProps,
 } from "react-aria-components/Button";
-import { tv, type VariantProps } from "tailwind-variants/lite";
+import { tv } from "tailwind-variants/lite";
 
 /**
- * PLACEHOLDER STYLES.
- * Neutral, unbranded defaults until Evgeny supplies tokens (tasks 0.3 / 0.5).
- * Do not treat these colors, radii or typography as the Goodlam brand.
+ * Goodlam Button (t34u). Every visual value is a --gd-* CSS variable generated
+ * from packages/spec/examples/tokens/components.tokens.json (button.*).
+ * Class strings are literal so Tailwind can scan them. Each variant maps its
+ * tokens onto local --b-* properties; the shared base
+ * reads only the local properties, so states work the same for every type:
+ * - hover / pressed: state-layer overlay (button.<type>.state-layer.*)
+ * - focus-visible: double ring (inner + outer) as box-shadow
+ * - disabled, pending (loading, gradient spinner), skeleton
  */
-const button = tv({
-  base: "inline-flex items-center justify-center gap-2 rounded-md border border-transparent px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50",
-  variants: {
-    variant: {
-      accent:
-        "bg-neutral-900 text-neutral-50 outline-neutral-900 dark:bg-neutral-100 dark:text-neutral-900",
-      secondary:
-        "border-neutral-300 bg-transparent text-neutral-900 outline-neutral-400 dark:border-neutral-600 dark:text-neutral-100",
-      ghost:
-        "bg-transparent text-neutral-900 outline-neutral-400 dark:text-neutral-100",
-    },
+export const button = tv({
+  slots: {
+    root: [
+      "group relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap outline-none",
+      "h-(--b-h) px-(--b-px) rounded-(--gd-button-border-radius)",
+      "font-(family-name:--gd-button-font-family) font-(--gd-button-font-weight) text-(length:--b-fs) leading-(--b-lh)",
+      "bg-(--b-bg) text-(--b-fg) border-solid border-(length:--b-bw) border-(--b-bd)",
+      "data-hovered:text-(--b-fg-h) data-hovered:border-(--b-bdh)",
+      "data-pressed:text-(--b-fg-p) data-pressed:border-(--b-bdp)",
+      "data-focus-visible:shadow-[0_0_0_var(--b-riw)_var(--b-ri),0_0_0_calc(var(--b-riw)+var(--b-row))_var(--b-ro)]",
+      "data-disabled:cursor-default data-disabled:bg-(--b-bg-dis) data-disabled:text-(--b-fg-dis) data-disabled:border-(--b-bdd)",
+    ],
+    layer:
+      "absolute inset-0 rounded-[inherit] bg-(--b-layer) opacity-0 group-data-hovered:opacity-(--b-op-h) group-data-pressed:opacity-(--b-op-p)",
+    content: "relative inline-flex items-center gap-(--b-gap)",
+    label: "px-(--b-lpx)",
+    icon: "flex shrink-0 size-(--b-icon) *:size-full",
+    spinner:
+      "absolute inset-0 m-auto size-(--b-icon) animate-spin rounded-full motion-reduce:animate-none [background:conic-gradient(#0000,var(--b-spin))] [mask:radial-gradient(closest-side,#0000_78%,#000_80%)]",
   },
-  defaultVariants: {
-    variant: "accent",
+  variants: {
+    iconOnly: {
+      true: { root: "w-(--b-h) px-0" },
+    },
+    hideContent: {
+      true: { content: "opacity-0" },
+    },
+    fullWidth: {
+      true: { root: "w-full" },
+    },
   },
 });
 
-export interface ButtonProps
-  extends Omit<AriaButtonProps, "className">,
-    VariantProps<typeof button> {
-  className?: string;
+export type ButtonVariant =
+  | "primary"
+  | "accent"
+  | "secondary"
+  | "outline"
+  | "danger"
+  | "ghost";
+export type ButtonSize = "48" | "44" | "40" | "36" | "32" | "28";
+
+type Vars = Record<`--b-${string}`, string>;
+const gd = (path: string) => `var(--gd-button-${path})`;
+
+/**
+ * Maps a type and size onto local --b-* properties. The values are --gd-*
+ * variables generated from button.* tokens (no raw values). Inline custom
+ * properties keep the bundle small; Tailwind classes only read --b-*.
+ */
+export function buttonVars(variant: ButtonVariant, size: ButtonSize): Vars {
+  const t = (p: string) => gd(`${variant}-${p}`);
+  const s = (p: string) => gd(`size-${size}-${p}`);
+  const line = variant === "outline" || variant === "ghost";
+  const outline = variant === "outline";
+  return {
+    "--b-bg": t("background-color-default"),
+    "--b-fg": t("foreground-color-default"),
+    "--b-fg-h": line ? t("foreground-color-hover") : "var(--b-fg)",
+    "--b-fg-p": line ? t("foreground-color-pressed") : "var(--b-fg)",
+    "--b-fg-dis": t("foreground-color-disabled"),
+    "--b-bg-dis": line ? "transparent" : t("background-color-disabled"),
+    "--b-skel": t("background-color-skeleton"),
+    "--b-layer": t("state-layer-color"),
+    "--b-op-h": t("state-layer-opacity-hover"),
+    "--b-op-p": t("state-layer-opacity-pressed"),
+    "--b-ri": t("focus-ring-inner-color"),
+    "--b-riw": t("focus-ring-inner-width"),
+    "--b-ro": t("focus-ring-outer-color"),
+    "--b-row": t("focus-ring-outer-width"),
+    "--b-spin": t("spinner-color-default"),
+    "--b-bw": outline ? t("border-width-default") : "0px",
+    "--b-bd": outline ? t("border-color-default") : "#0000",
+    "--b-bdh": outline ? t("border-color-hover") : "#0000",
+    "--b-bdp": outline ? t("border-color-pressed") : "#0000",
+    "--b-bdd": outline ? t("border-color-disabled") : "#0000",
+    "--b-h": s("height"),
+    "--b-px": s("padding-inline"),
+    "--b-lpx": s("label-padding-inline"),
+    "--b-gap": s("gap"),
+    "--b-icon": s("icon-size"),
+    "--b-fs": s("font-size"),
+    "--b-lh": s("line-height"),
+  };
 }
+
+export interface ButtonProps
+  extends Omit<AriaButtonProps, "className" | "children" | "style"> {
+  style?: CSSProperties;
+  className?: string;
+  /** primary, accent, secondary, outline, danger, or ghost. Default accent. */
+  variant?: ButtonVariant;
+  /** Height in px: 48, 44, 40, 36, 32, or 28. Default 40. */
+  size?: ButtonSize;
+  /** Label. Omit for an icon-only button, and then pass aria-label. */
+  children?: ReactNode;
+  /** Icon before the label (slot). Sized by button.size.N.icon.size. */
+  iconBefore?: ReactNode;
+  /** Icon after the label (slot). */
+  iconAfter?: ReactNode;
+  /** Placeholder while surrounding content loads. Not interactive, hidden from assistive tech. */
+  isSkeleton?: boolean;
+  /** Stretch to the container width (for example on mobile). */
+  fullWidth?: boolean;
+}
+
+function toggleAttr(el: HTMLElement, name: string, on: boolean): void {
+  if (on) el.setAttribute(name, "true");
+  else el.removeAttribute(name);
+}
+
+// Skeleton is disabled too, so it reuses the disabled slots with skeleton fills.
+const SKELETON = {
+  "--b-bg-dis": "var(--b-skel)",
+  "--b-bdd": "#0000",
+} as CSSProperties;
 
 export function Button({
   className,
-  variant,
+  style,
+  variant = "accent",
+  size = "40",
+  children,
+  iconBefore,
+  iconAfter,
+  isSkeleton = false,
+  isPending = false,
+  isDisabled,
+  fullWidth = false,
   ref,
   ...props
 }: ButtonProps & RefAttributes<HTMLButtonElement>) {
+  const iconOnly = children == null && Boolean(iconBefore ?? iconAfter);
+  const s = button({
+    iconOnly,
+    hideContent: isPending || isSkeleton,
+    fullWidth,
+  });
   return (
     <AriaButton
       {...props}
-      ref={ref}
-      className={() => button({ variant, className })}
-    />
+      ref={(el: HTMLButtonElement | null) => {
+        // RAC filters aria-busy / aria-hidden from DOM props; set them here.
+        if (el) {
+          toggleAttr(el, "aria-busy", isPending || isSkeleton);
+          toggleAttr(el, "aria-hidden", isSkeleton);
+        }
+        if (typeof ref === "function") ref(el);
+        else if (ref) ref.current = el;
+      }}
+      isPending={isPending}
+      isDisabled={isDisabled || isSkeleton}
+      data-skeleton={isSkeleton || undefined}
+      className={s.root({ className })}
+      style={{
+        ...buttonVars(variant, size),
+        ...(isSkeleton && SKELETON),
+        ...style,
+      }}
+    >
+      <span aria-hidden className={s.layer()} />
+      <span className={s.content()}>
+        {iconBefore != null && (
+          <span aria-hidden className={s.icon()}>
+            {iconBefore}
+          </span>
+        )}
+        {children != null && <span className={s.label()}>{children}</span>}
+        {iconAfter != null && (
+          <span aria-hidden className={s.icon()}>
+            {iconAfter}
+          </span>
+        )}
+      </span>
+      {isPending && !isSkeleton && (
+        <span aria-hidden data-spinner className={s.spinner()} />
+      )}
+    </AriaButton>
   );
 }

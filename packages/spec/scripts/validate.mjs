@@ -374,6 +374,42 @@ export async function validateExamples(validators) {
   return results;
 }
 
+export async function validateComponentRules(ajv = createAjv()) {
+  const schema = await readJson(
+    join(SCHEMA_DIR, "component-rules.schema.json"),
+  );
+  const validate = ajv.compile({ ...schema, $id: undefined });
+  const dir = join(EXAMPLES_DIR, "component-rules");
+  const names = (await readdir(dir)).filter((n) => n.endsWith(".rules.json"));
+  const components = await readJson(join(EXAMPLES_DIR, "components.json"));
+  const ids = new Set(components.components.map((c) => c.id));
+  const results = [];
+  for (const name of names) {
+    const data = await readJson(join(dir, name));
+    const errors = [];
+    if (!validate(data)) {
+      for (const e of validate.errors ?? [])
+        errors.push(`${e.instancePath} ${e.message}`);
+    }
+    if (!ids.has(data.componentId))
+      errors.push(`componentId ${data.componentId} is not in components.json`);
+    const strict = new Set(
+      (data.groupRules ?? [])
+        .filter((r) => r.class === "strict")
+        .map((r) => r.id),
+    );
+    for (const pr of data.prohibitions ?? []) strict.delete(pr.id);
+    for (const id of strict)
+      errors.push(`strict group rule ${id} is missing from prohibitions`);
+    results.push({
+      file: `component-rules/${name}`,
+      ok: errors.length === 0,
+      errors,
+    });
+  }
+  return results;
+}
+
 export async function listInvalidFixtures() {
   const dir = join(SPEC_ROOT, "tests/fixtures/invalid");
   const names = await readdir(dir);
@@ -382,7 +418,10 @@ export async function listInvalidFixtures() {
 
 async function main() {
   const validators = await loadValidators();
-  const results = await validateExamples(validators);
+  const results = [
+    ...(await validateExamples(validators)),
+    ...(await validateComponentRules()),
+  ];
   let failed = false;
   for (const result of results) {
     if (result.ok) {

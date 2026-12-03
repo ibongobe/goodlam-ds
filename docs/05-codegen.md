@@ -141,4 +141,4 @@ pnpm --filter @goodlam/tokens check
 
 ## What is deliberately not done in 0.4
 
-The `@goodlam/react` button still has its own placeholder styles and is not wired to the generated variables. This is by decision: first the standard and Figma, components later.
+The `@goodlam/react` Button (t34u) is wired to the generated `--gd-button-*` variables: `buttonVars()` maps type and size onto local `--b-*` custom properties, and Tailwind classes read only those.

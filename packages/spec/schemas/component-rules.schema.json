@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://goodlam-ds.vercel.app/schemas/drafts/component-rules.schema.json",
-  "$comment": "DRAFT / PROPOSAL. Not registered in packages/spec/scripts/validate.mjs. Do not treat as accepted. See docs/09-component-rules-standard.md.",
-  "title": "Goodlam DS component rules (DRAFT)",
+  "$id": "https://goodlam-ds.vercel.app/schemas/component-rules.schema.json",
+  "$comment": "Per-component rules file (accepted t24u; registered in validate.mjs in t34u). See docs/09-component-rules-standard.md.",
+  "title": "Goodlam DS component rules",
   "type": "object",
   "required": [
     "$schema",
@@ -40,7 +40,8 @@
             "proposal",
             "accepted",
             "deprecated",
-            "placeholder"
+            "placeholder",
+            "draft"
           ]
         },
         "notes": {
@@ -187,6 +188,11 @@
           },
           "notes": {
             "type": "string"
+          },
+          "class": {
+            "type": "string",
+            "enum": ["strict", "recommendation"],
+            "description": "strict: prohibition enforced by MCP check_violations. recommendation: agent guidance."
           }
         }
       }
@@ -233,6 +239,158 @@
         },
         "notes": {
           "type": "string"
+        }
+      }
+    },
+    "groupRules": {
+      "type": "array",
+      "description": "Rules for groups of this component (t34u). Each strict rule id is also a prohibition id checked by MCP.",
+      "items": {
+        "type": "object",
+        "required": ["id", "class", "status", "severity", "summary"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "class": {
+            "type": "string",
+            "enum": ["strict", "recommendation"],
+            "description": "strict: prohibition enforced by MCP check_violations. recommendation: agent guidance."
+          },
+          "status": {
+            "type": "string",
+            "enum": ["proposal", "accepted", "deprecated"]
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["error", "warning", "info"]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "tokens": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\{[^{}]+\\}$"
+            }
+          },
+          "mcpCheck": {
+            "type": "string",
+            "description": "Rule id reported by MCP check_violations when the rule is broken."
+          },
+          "do": {
+            "type": "object",
+            "required": ["label"],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "buttons": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["variant", "size"],
+                  "properties": {
+                    "variant": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "iconOnly": {
+                      "type": "boolean"
+                    },
+                    "ariaLabel": {
+                      "type": "string"
+                    },
+                    "fullWidth": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "direction": {
+                "type": "string",
+                "enum": ["row", "column"]
+              },
+              "gapToken": {
+                "type": "string",
+                "pattern": "^\\{[^{}]+\\}$"
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          },
+          "dont": {
+            "type": "object",
+            "required": ["label"],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "buttons": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["variant", "size"],
+                  "properties": {
+                    "variant": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "iconOnly": {
+                      "type": "boolean"
+                    },
+                    "ariaLabel": {
+                      "type": "string"
+                    },
+                    "fullWidth": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "direction": {
+                "type": "string",
+                "enum": ["row", "column"]
+              },
+              "gapToken": {
+                "type": "string",
+                "pattern": "^\\{[^{}]+\\}$"
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     }

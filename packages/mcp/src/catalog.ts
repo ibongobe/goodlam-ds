@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -42,6 +42,7 @@ export type Catalog = {
   rules: Array<Record<string, unknown>>;
   antiSlop: Array<Record<string, unknown>>;
   reasoning: Array<Record<string, unknown>>;
+  componentRules: Record<string, Record<string, unknown>>;
 };
 
 const LAYERS: TokenLayer[] = ["base", "typography", "role", "component"];
@@ -136,7 +137,158 @@ export function loadCatalog(examplesDir = defaultExamplesDir()): Catalog {
     rules: asRecordArray(rulesDoc, "rules"),
     antiSlop: asRecordArray(antiSlopDoc, "rules"),
     reasoning: asRecordArray(reasoningDoc, "entries"),
+    componentRules: loadComponentRules(examplesDir),
   };
+}
+
+function loadComponentRules(
+  examplesDir: string,
+): Record<string, Record<string, unknown>> {
+  const dir = join(examplesDir, "component-rules");
+  const out: Record<string, Record<string, unknown>> = {};
+  if (!existsSync(dir)) return out;
+  for (const name of readdirSync(dir)) {
+    if (!name.endsWith(".rules.json")) continue;
+    const doc = readJson(join(dir, name));
+    if (isObject(doc) && typeof doc.componentId === "string") {
+      out[doc.componentId] = doc;
+    }
+  }
+  return out;
+}
+
+export type ButtonInGroup = {
+  variant: string;
+  size: string;
+  state?: string;
+  iconOnly?: boolean;
+  ariaLabel?: string;
+  label?: string;
+};
+
+export type ButtonGroupInput = {
+  buttons: ButtonInGroup[];
+  /** Token used for the gap, for example {button.group.gap.40}, or a px number. */
+  gap?: string | number;
+};
+
+const EMPHASIS = new Set(["primary", "accent"]);
+const SUPPORTING = new Set(["secondary", "outline", "ghost"]);
+
+/**
+ * STRICT button group rules from component-rules/button.rules.json (t34u).
+ * Rule ids match the prohibitions in that file.
+ */
+export function checkButtonGroup(
+  catalog: Catalog,
+  group: ButtonGroupInput,
+): Violation[] {
+  const v: Violation[] = [];
+  const rules = catalog.componentRules.button;
+  const strict = new Set(
+    (Array.isArray(rules?.prohibitions) ? rules.prohibitions : [])
+      .filter(isObject)
+      .map((r) => String(r.id)),
+  );
+  const push = (rule: string, message: string) => {
+    if (strict.has(rule)) v.push({ rule, severity: "error", message });
+  };
+  const buttons = group.buttons ?? [];
+  const component = findComponent(catalog, "button") as
+    | {
+        variants?: {
+          variant?: { values?: string[] };
+          size?: { values?: string[] };
+        };
+      }
+    | undefined;
+  const variants = new Set(component?.variants?.variant?.values ?? []);
+  const sizes = new Set(component?.variants?.size?.values ?? []);
+  for (const b of buttons) {
+    if (!variants.has(b.variant))
+      v.push({
+        rule: "stop-on-missing-data",
+        severity: "error",
+        message: `Unknown button variant "${b.variant}". Use one of: ${[...variants].join(", ")}.`,
+      });
+    if (!sizes.has(String(b.size)))
+      v.push({
+        rule: "stop-on-missing-data",
+        severity: "error",
+        message: `Unknown button size "${b.size}". Use one of: ${[...sizes].join(", ")}.`,
+      });
+  }
+  const emphasis = buttons.filter((b) => EMPHASIS.has(b.variant));
+  if (emphasis.length > 1)
+    push(
+      "button-group-one-emphasis",
+      `The group has ${emphasis.length} emphasis buttons (${emphasis.map((b) => b.variant).join(", ")}). Keep one primary OR one accent.`,
+    );
+  if (emphasis.length > 0) {
+    const bad = buttons.filter(
+      (b) => !EMPHASIS.has(b.variant) && !SUPPORTING.has(b.variant),
+    );
+    if (bad.length)
+      push(
+        "button-group-emphasis-companions",
+        `With a ${emphasis[0]?.variant} button, the others must be secondary, outline, or ghost; found ${bad.map((b) => b.variant).join(", ")}.`,
+      );
+  }
+  const supportStyles = new Set(
+    buttons.filter((b) => SUPPORTING.has(b.variant)).map((b) => b.variant),
+  );
+  if (supportStyles.size > 1)
+    push(
+      "button-group-single-secondary-style",
+      `Supporting buttons mix styles (${[...supportStyles].join(", ")}). Use one style for all of them.`,
+    );
+  const groupSizes = new Set(buttons.map((b) => String(b.size)));
+  if (groupSizes.size > 1)
+    push(
+      "button-group-same-size",
+      `Buttons use different sizes (${[...groupSizes].join(", ")}). Use one size per group.`,
+    );
+  if (buttons.filter((b) => b.variant === "danger").length > 1)
+    push(
+      "button-group-one-danger",
+      "The group has more than one danger button.",
+    );
+  if (
+    buttons.filter((b) => b.state === "loading" || b.state === "pending")
+      .length > 1
+  )
+    push(
+      "button-group-one-loading",
+      "More than one button is loading. Only the triggered action loads.",
+    );
+  for (const b of buttons)
+    if (b.iconOnly && !b.ariaLabel?.trim())
+      push(
+        "button-icon-only-needs-label",
+        `An icon-only ${b.variant} button has no aria-label.`,
+      );
+  if (group.gap !== undefined && groupSizes.size === 1) {
+    const size = [...groupSizes][0];
+    const expected = `button.group.gap.${size}`;
+    const token = findToken(catalog, expected);
+    const target =
+      typeof token?.value === "string" ? aliasTarget(token.value) : undefined;
+    const px = target ? findToken(catalog, target)?.value : undefined;
+    const expectedPx =
+      isObject(px) && typeof px.value === "number" ? px.value : undefined;
+    const given = group.gap;
+    const ok =
+      typeof given === "number"
+        ? given === expectedPx
+        : (aliasTarget(given) ?? given.replace(/^\s*\{|\}\s*$/g, "")) ===
+          expected;
+    if (!ok)
+      push(
+        "button-group-gap-token",
+        `Gap ${typeof given === "number" ? `${given}px` : given} does not match {${expected}}${expectedPx !== undefined ? ` (${expectedPx}px)` : ""}.`,
+      );
+  }
+  return v;
 }
 
 export function listTokens(
@@ -275,9 +427,11 @@ export function checkViolations(
     alias?: string;
     rawValue?: string;
     scope?: "scenario" | "component";
+    group?: ButtonGroupInput;
   } = {},
 ): { violations: Violation[]; missing?: StopResponse } {
   const violations: Violation[] = [];
+  if (input.group) violations.push(...checkButtonGroup(catalog, input.group));
   const allPaths = new Set(catalog.tokens.map((token) => token.path));
 
   const basePaths = new Set(

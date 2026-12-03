@@ -4,8 +4,8 @@
  */
 
 
-export type ButtonVariant = "primary" | "accent" | "secondary" | "outline" | "destructive" | "ghost";
-export const buttonVariants = ["primary", "accent", "secondary", "outline", "destructive", "ghost"] as const;
+export type ButtonVariant = "primary" | "accent" | "secondary" | "outline" | "danger" | "ghost";
+export const buttonVariants = ["primary", "accent", "secondary", "outline", "danger", "ghost"] as const;
 export const defaultButtonVariant = "accent";
 
 export type ButtonSize = "48" | "44" | "40" | "36" | "32" | "28";

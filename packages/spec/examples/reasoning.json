@@ -102,10 +102,27 @@
     {
       "id": "button-types-2026-12-03",
       "status": "accepted",
-      "summary": "Button types primary, accent, secondary, outline, destructive, ghost (t32u/t33u).",
-      "decision": "Type axis in the Figma Button set: Accent, Primary, Secondary, Outline, Destructive, Ghost, each with 6 sizes and 7 states (252 variants). Hover and pressed use the shared state-layer overlay (0.13/0.18) with a per-type overlay color from the palette. Primary uses brand.color.default and text.color.on-brand (contrast computed by applyBrand). Outline uses border-width.1 with border color tokens. Destructive uses color.red. Disabled and skeleton alias accent for every type. Focus ring tokens alias accent's.",
+      "summary": "Button types primary, accent, secondary, outline, danger, ghost (t32u/t33u).",
+      "decision": "Type axis in the Figma Button set: Accent, Primary, Secondary, Outline, Danger, Ghost, each with 6 sizes and 7 states (252 variants). Hover and pressed use the shared state-layer overlay (0.13/0.18) with a per-type overlay color from the palette. Primary uses brand.color.default and text.color.on-brand (contrast computed by applyBrand). Outline uses border-width.1 with border color tokens. Danger uses color.red. Disabled and skeleton alias accent for every type. Focus ring tokens alias accent's.",
       "rationale": "Evgeny (t32u, t33u): add these variations from frame 36:6459. Only default states were drawn in the frame; hover, pressed, disabled values were read from his library variants and mapped to the nearest palette step; loading, skeleton and focus are derived from accent.",
       "appliesTo": ["tokens.layers.component", "figma", "components.json"],
+      "notes": "Date: 2026-12-03."
+    },
+    {
+      "id": "button-t34u-2026-12-03",
+      "status": "accepted",
+      "summary": "Button t34u: double focus ring kept, systemic text contrast, systemic dark pressed, destructive renamed to danger, React Button, group rules.",
+      "decision": "Focus stays the double ring. Rule text-on-tinted-fill-aa: label text over a tinted fill (and over the hover/pressed overlay composite) must reach WCAG AA 4.5:1 in every theme and mode; the nearest same-hue palette step that passes is chosen (darker in light, lighter in dark) and checked by packages/tokens/tests/button-contrast.test.ts. Applied: danger label red.600 (light) / red.300 (dark); dark-high-contrast secondary label neutral.25. Dark pressed uses the same state-layer overlay approach as light (pressed is the stronger opacity step of the same color). Destructive renamed to danger in Figma, tokens, components.json, React and docs. Group gap tokens button.group.gap.N: 40 → size.8 (given), others height × 0.2 rounded to the nearest 2 px step. Group rules live in component-rules/button.rules.json; STRICT ones are checked by MCP check_violations (group input).",
+      "rationale": "Evgeny (t34u): double ring; make contrast and pressed systemic; rename to danger; build the React component and showcase; one primary OR accent per group, companions only outline/secondary/ghost, one non-emphasis style per group (strict). The remaining rules are derived from UX heuristics and stay proposals.",
+      "appliesTo": [
+        "tokens.layers.component",
+        "figma",
+        "components.json",
+        "rules.json",
+        "component-rules",
+        "mcp",
+        "@goodlam/react"
+      ],
       "notes": "Date: 2026-12-03."
     }
   ]

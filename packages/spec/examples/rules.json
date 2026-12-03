@@ -469,7 +469,16 @@
         "figma",
         "packages/spec/examples/components.json"
       ],
-      "notes": "Accepted in t31u (2026-12-03). Role tokens state-layer.opacity.hover (0.13) and state-layer.opacity.pressed (0.18) are the shared steps; component tokens alias them. Accent overlay color is color.neutral.0 in light (white on the black fill) and color.neutral.1000 in dark (black on the light fill). Do not introduce off-palette hex values for hover or pressed. Hover 13 matches the original accent frame (~#232323 over #050505). Pressed uses the next stronger step, 18."
+      "notes": "Accepted in t31u (2026-12-03). Role tokens state-layer.opacity.hover (0.13) and state-layer.opacity.pressed (0.18) are the shared steps; component tokens alias them. Accent overlay color is color.neutral.0 in light (white on the black fill) and color.neutral.1000 in dark (black on the light fill). Do not introduce off-palette hex values for hover or pressed. Hover 13 matches the original accent frame (~#232323 over #050505). Pressed uses the next stronger step, 18. Pressed always uses the stronger step (18) with the same overlay color as hover, in every theme. In light the overlay usually darkens the fill; in dark it usually lightens it, so pressed reads further from the default fill than hover in both themes (systemic, t34u)."
+    },
+    {
+      "id": "text-on-tinted-fill-aa",
+      "status": "accepted",
+      "severity": "error",
+      "kind": "contrast",
+      "summary": "Text and icons on any button fill (default, and hover / pressed composited with the state-layer) meet WCAG 2 AA 4.5:1 in every theme × mode. When a design value fails, take the nearest palette step of the same hue that passes: darker in light, lighter in dark. Disabled and skeleton are exempt.",
+      "appliesTo": ["tokens", "packages/tokens", "figma"],
+      "notes": "t34u. Checked by packages/tokens/tests/button-contrast.test.ts for all six button types. Applied: danger label red.500 → red.600 (light), red.400 → red.300 (dark); secondary label in dark high contrast → neutral.25."
     }
   ]
 }

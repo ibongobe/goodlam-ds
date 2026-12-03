@@ -151,7 +151,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
     "check_violations",
     {
       description:
-        "Check current component tokens, and an optional proposed alias or raw value, against accepted anti-slop and layering rules (components alias base or role; scenarios use components or role, never base). Does not invent a fix.",
+        "Check current component tokens, and an optional proposed alias or raw value, against accepted anti-slop and layering rules (components alias base or role; scenarios use components or role, never base). With `group`, check a button group against the STRICT rules in component-rules/button.rules.json (one emphasis per group, emphasis companions, single supporting style, same size, gap token by size, one danger, one loading, icon-only needs aria-label). Does not invent a fix.",
       inputSchema: z.object({
         tokenPath: z.string().optional(),
         alias: z
@@ -170,12 +170,42 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
           .describe(
             "scenario: a screen or scenario using a token. Base tokens are reported (scenarios-must-not-use-base). component: a component token definition, which may alias base or role.",
           ),
+        group: z
+          .object({
+            buttons: z
+              .array(
+                z.object({
+                  variant: z
+                    .string()
+                    .describe(
+                      "primary, accent, secondary, outline, danger, or ghost",
+                    ),
+                  size: z.string().describe("48, 44, 40, 36, 32, or 28"),
+                  state: z
+                    .string()
+                    .optional()
+                    .describe("for example loading or disabled"),
+                  iconOnly: z.boolean().optional(),
+                  ariaLabel: z.string().optional(),
+                  label: z.string().optional(),
+                }),
+              )
+              .min(1),
+            gap: z
+              .union([z.string(), z.number()])
+              .optional()
+              .describe("Gap token, for example {button.group.gap.40}, or px"),
+          })
+          .optional()
+          .describe(
+            "A button group to check against the STRICT button group rules",
+          ),
       }),
       ...readOnly,
     },
-    async ({ tokenPath, alias, rawValue, scope }) =>
+    async ({ tokenPath, alias, rawValue, scope, group }) =>
       jsonResult(
-        checkViolations(catalog, { tokenPath, alias, rawValue, scope }),
+        checkViolations(catalog, { tokenPath, alias, rawValue, scope, group }),
       ),
   );
 

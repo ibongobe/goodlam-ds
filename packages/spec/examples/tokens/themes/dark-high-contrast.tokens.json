@@ -892,6 +892,21 @@
                 }
               }
             }
+          },
+          "foreground": {
+            "color": {
+              "default": {
+                "$type": "color",
+                "$value": "{color.neutral.25}",
+                "$description": "Secondary label in dark high contrast. The draft role text.color.default (neutral.300) fails 4.5:1 on the pressed fill, so the label takes the nearest passing step (rule text-on-tinted-fill-aa, t34u).",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "contrast-rule-t34u"
+                  }
+                }
+              }
+            }
           }
         },
         "outline": {
@@ -970,7 +985,7 @@
             }
           }
         },
-        "destructive": {
+        "danger": {
           "background": {
             "color": {
               "default": {
@@ -990,8 +1005,8 @@
             "color": {
               "default": {
                 "$type": "color",
-                "$value": "{color.red.400}",
-                "$description": "foreground color default (t32u).",
+                "$value": "{color.red.300}",
+                "$description": "Danger label in dark. Frame used ~red.400; moved to red.300, the nearest step that meets 4.5:1 on default, hover and pressed fills (rule text-on-tinted-fill-aa, t34u).",
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
