@@ -22,7 +22,7 @@ function SyncDocumentLocale({ children }: { children: ReactNode }) {
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <I18nProvider locale="ru">
+    <I18nProvider>
       <RootProvider theme={{ enabled: false }}>
         <DsAppearanceProvider>
           <SyncDocumentLocale>{children}</SyncDocumentLocale>

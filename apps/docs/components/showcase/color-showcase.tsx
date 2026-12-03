@@ -14,8 +14,9 @@ export function ColorShowcase() {
         className="mb-4 text-sm"
         style={{ color: "var(--gd-text-color-secondary)" }}
       >
-        Hex из JSON. Контраст — WCAG 2 к белому и чёрному. Пометки «достроен» и
-        «сомнительный» тоже из токенов, не из копипаста.
+        Hex values come from the JSON. Contrast is WCAG 2 against white and
+        black. The “filled” and “questionable” flags also come from the tokens,
+        not from copied values.
       </p>
       {HUES.map((hue) => (
         <ShowcaseSection key={hue} title={hue}>
@@ -41,8 +42,8 @@ export function ColorShowcase() {
                     className="space-y-1 p-2 text-[11px]"
                     style={{ background: "var(--gd-background-color-index-2)" }}
                   >
-                    <div>на белом {formatRatio(vsWhite)}</div>
-                    <div>на чёрном {formatRatio(vsBlack)}</div>
+                    <div>on white {formatRatio(vsWhite)}</div>
+                    <div>on black {formatRatio(vsBlack)}</div>
                     <TokenFlags ext={item.ext} />
                   </div>
                 </div>
@@ -51,16 +52,16 @@ export function ColorShowcase() {
           </div>
         </ShowcaseSection>
       ))}
-      <ShowcaseSection title="Расхождения Neutral (variable vs доска)">
+      <ShowcaseSection title="Neutral discrepancies (variable vs board)">
         <table className="w-full text-sm">
           <thead>
             <tr
               className="text-left"
               style={{ color: "var(--gd-text-color-secondary)" }}
             >
-              <th className="py-1 pr-3">Токен</th>
+              <th className="py-1 pr-3">Token</th>
               <th className="py-1 pr-3">Variable</th>
-              <th className="py-1">Доска</th>
+              <th className="py-1">Board</th>
             </tr>
           </thead>
           <tbody>
@@ -74,7 +75,7 @@ export function ColorShowcase() {
           </tbody>
         </table>
       </ShowcaseSection>
-      <ShowcaseSection title="Сомнительные цвета">
+      <ShowcaseSection title="Questionable colors">
         <ul className="space-y-2 text-sm">
           {intakeReport.dirtyColors.map((item) => (
             <li key={item.token} className="flex flex-wrap items-center gap-2">

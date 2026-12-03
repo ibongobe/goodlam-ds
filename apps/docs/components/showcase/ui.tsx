@@ -30,11 +30,11 @@ export function Badge({
 export function TokenFlags({ ext }: { ext: GoodlamExt }) {
   return (
     <span className="inline-flex flex-wrap gap-1">
-      {ext.filled ? <Badge>достроен</Badge> : null}
-      {ext.discrepancy ? <Badge>расхождение</Badge> : null}
-      {ext.questionable ? <Badge tone="warn">сомнительный</Badge> : null}
-      {ext.status === "draft" ? <Badge tone="warn">черновик</Badge> : null}
-      {ext.exception ? <Badge>исключение</Badge> : null}
+      {ext.filled ? <Badge>filled</Badge> : null}
+      {ext.discrepancy ? <Badge>discrepancy</Badge> : null}
+      {ext.questionable ? <Badge tone="warn">questionable</Badge> : null}
+      {ext.status === "draft" ? <Badge tone="warn">draft</Badge> : null}
+      {ext.exception ? <Badge>exception</Badge> : null}
     </span>
   );
 }

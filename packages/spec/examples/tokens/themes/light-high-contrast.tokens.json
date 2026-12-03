@@ -1,6 +1,6 @@
 {
   "$schema": "../../../schemas/token-theme-overrides.schema.json",
-  "$description": "Черновик режима high contrast для темы light. Сгенерирован автоматически, не из Figma.",
+  "$description": "High-contrast draft for the light theme. Generated automatically, not from Figma.",
   "layers": {
     "base": {
       "shadow": {
@@ -66,14 +66,14 @@
                 }
               }
             ],
-            "$description": "High contrast drop-shadow index-1, черновик.",
+            "$description": "High-contrast drop-shadow index-1, draft.",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
                 "layer": "base",
                 "status": "draft",
                 "opacityBump": 2,
-                "notes": "Геометрия как в Figma, альфа +2 ступени (на одну жёстче, чем в base)."
+                "notes": "Geometry as in Figma; alpha raised by two steps (one step harder than base)."
               }
             }
           },
@@ -138,14 +138,14 @@
                 }
               }
             ],
-            "$description": "High contrast drop-shadow index-2, черновик.",
+            "$description": "High-contrast drop-shadow index-2, draft.",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
                 "layer": "base",
                 "status": "draft",
                 "opacityBump": 2,
-                "notes": "Геометрия как в Figma, альфа +2 ступени (на одну жёстче, чем в base)."
+                "notes": "Geometry as in Figma; alpha raised by two steps (one step harder than base)."
               }
             }
           },
@@ -210,14 +210,14 @@
                 }
               }
             ],
-            "$description": "High contrast drop-shadow index-3, черновик.",
+            "$description": "High-contrast drop-shadow index-3, draft.",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
                 "layer": "base",
                 "status": "draft",
                 "opacityBump": 2,
-                "notes": "Геометрия как в Figma, альфа +2 ступени (на одну жёстче, чем в base)."
+                "notes": "Geometry as in Figma; alpha raised by two steps (one step harder than base)."
               }
             }
           },
@@ -282,14 +282,14 @@
                 }
               }
             ],
-            "$description": "High contrast drop-shadow index-4, черновик.",
+            "$description": "High-contrast drop-shadow index-4, draft.",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
                 "layer": "base",
                 "status": "draft",
                 "opacityBump": 2,
-                "notes": "Геометрия как в Figma, альфа +2 ступени (на одну жёстче, чем в base)."
+                "notes": "Geometry as in Figma; alpha raised by two steps (one step harder than base)."
               }
             }
           },
@@ -354,14 +354,14 @@
                 }
               }
             ],
-            "$description": "High contrast drop-shadow index-5, черновик.",
+            "$description": "High-contrast drop-shadow index-5, draft.",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
                 "layer": "base",
                 "status": "draft",
                 "opacityBump": 2,
-                "notes": "Геометрия как в Figma, альфа +2 ступени (на одну жёстче, чем в base)."
+                "notes": "Geometry as in Figma; alpha raised by two steps (one step harder than base)."
               }
             }
           },
@@ -426,14 +426,14 @@
                 }
               }
             ],
-            "$description": "High contrast drop-shadow index-6, черновик.",
+            "$description": "High-contrast drop-shadow index-6, draft.",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
                 "layer": "base",
                 "status": "draft",
                 "opacityBump": 2,
-                "notes": "Геометрия как в Figma, альфа +2 ступени (на одну жёстче, чем в base)."
+                "notes": "Geometry as in Figma; alpha raised by two steps (one step harder than base)."
               }
             }
           },
@@ -498,14 +498,14 @@
                 }
               }
             ],
-            "$description": "High contrast drop-shadow index-7, черновик.",
+            "$description": "High-contrast drop-shadow index-7, draft.",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
                 "layer": "base",
                 "status": "draft",
                 "opacityBump": 2,
-                "notes": "Геометрия как в Figma, альфа +2 ступени (на одну жёстче, чем в base)."
+                "notes": "Geometry as in Figma; alpha raised by two steps (one step harder than base)."
               }
             }
           },
@@ -570,14 +570,14 @@
                 }
               }
             ],
-            "$description": "High contrast drop-shadow index-8, черновик.",
+            "$description": "High-contrast drop-shadow index-8, draft.",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
                 "layer": "base",
                 "status": "draft",
                 "opacityBump": 2,
-                "notes": "Геометрия как в Figma, альфа +2 ступени (на одну жёстче, чем в base)."
+                "notes": "Geometry as in Figma; alpha raised by two steps (one step harder than base)."
               }
             }
           }
@@ -627,7 +627,7 @@
                 "inset": true
               }
             ],
-            "$description": "High contrast inner-shadow index-1, черновик.",
+            "$description": "High-contrast inner-shadow index-1, draft.",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
@@ -646,7 +646,7 @@
           "default": {
             "$type": "color",
             "$value": "{color.neutral.0}",
-            "$description": "Черновик high contrast, сгенерирован автоматически по порогам WCAG 2 (текст 7:1, вторичный и muted 4.5:1).",
+            "$description": "High-contrast draft, generated automatically from WCAG 2 thresholds (text 7:1, secondary and muted 4.5:1).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
@@ -658,7 +658,7 @@
           "index-0": {
             "$type": "color",
             "$value": "{color.neutral.0}",
-            "$description": "Черновик high contrast, сгенерирован автоматически по порогам WCAG 2 (текст 7:1, вторичный и muted 4.5:1).",
+            "$description": "High-contrast draft, generated automatically from WCAG 2 thresholds (text 7:1, secondary and muted 4.5:1).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
@@ -670,7 +670,7 @@
           "index-1": {
             "$type": "color",
             "$value": "{color.neutral.0}",
-            "$description": "Черновик high contrast, сгенерирован автоматически по порогам WCAG 2 (текст 7:1, вторичный и muted 4.5:1).",
+            "$description": "High-contrast draft, generated automatically from WCAG 2 thresholds (text 7:1, secondary and muted 4.5:1).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
@@ -682,7 +682,7 @@
           "index-2": {
             "$type": "color",
             "$value": "{color.neutral.25}",
-            "$description": "Черновик high contrast, сгенерирован автоматически по порогам WCAG 2 (текст 7:1, вторичный и muted 4.5:1). Отличается от основного холста, чтобы слои читались.",
+            "$description": "High-contrast draft, generated automatically from WCAG 2 thresholds (text 7:1, secondary and muted 4.5:1). Differs from the main canvas so layers stay distinct.",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
@@ -694,7 +694,7 @@
           "index-4": {
             "$type": "color",
             "$value": "{color.neutral.75}",
-            "$description": "Черновик high contrast, сгенерирован автоматически по порогам WCAG 2 (текст 7:1, вторичный и muted 4.5:1).",
+            "$description": "High-contrast draft, generated automatically from WCAG 2 thresholds (text 7:1, secondary and muted 4.5:1).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
@@ -706,7 +706,7 @@
           "inverse": {
             "$type": "color",
             "$value": "{color.neutral.1000}",
-            "$description": "Черновик high contrast, сгенерирован автоматически по порогам WCAG 2 (текст 7:1, вторичный и muted 4.5:1).",
+            "$description": "High-contrast draft, generated automatically from WCAG 2 thresholds (text 7:1, secondary and muted 4.5:1).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
@@ -722,7 +722,7 @@
           "default": {
             "$type": "color",
             "$value": "{color.neutral.600}",
-            "$description": "Черновик high contrast, сгенерирован автоматически по порогам WCAG 2 (текст 7:1, вторичный и muted 4.5:1). Выбран шаг 600.",
+            "$description": "High-contrast draft, generated automatically from WCAG 2 thresholds (text 7:1, secondary and muted 4.5:1). Step 600 was selected.",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
@@ -734,7 +734,7 @@
           "secondary": {
             "$type": "color",
             "$value": "{color.neutral.500}",
-            "$description": "Черновик high contrast, сгенерирован автоматически по порогам WCAG 2 (текст 7:1, вторичный и muted 4.5:1). Выбран шаг 500.",
+            "$description": "High-contrast draft, generated automatically from WCAG 2 thresholds (text 7:1, secondary and muted 4.5:1). Step 500 was selected.",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
@@ -746,7 +746,7 @@
           "muted": {
             "$type": "color",
             "$value": "{color.neutral.500}",
-            "$description": "Черновик high contrast, сгенерирован автоматически по порогам WCAG 2 (текст 7:1, вторичный и muted 4.5:1). Выбран шаг 500.",
+            "$description": "High-contrast draft, generated automatically from WCAG 2 thresholds (text 7:1, secondary and muted 4.5:1). Step 500 was selected.",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
@@ -758,7 +758,7 @@
           "inverse": {
             "$type": "color",
             "$value": "{color.neutral.300}",
-            "$description": "Черновик high contrast, сгенерирован автоматически по порогам WCAG 2 (текст 7:1, вторичный и muted 4.5:1).",
+            "$description": "High-contrast draft, generated automatically from WCAG 2 thresholds (text 7:1, secondary and muted 4.5:1).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
@@ -770,7 +770,7 @@
           "on-brand": {
             "$type": "color",
             "$value": "{color.neutral.1000}",
-            "$description": "В high contrast бренд не приглушается; текст считает applyBrand.",
+            "$description": "In high contrast the brand is not softened; applyBrand computes the text color.",
             "$extensions": {
               "com.goodlam": {
                 "source": "runtime-fallback",

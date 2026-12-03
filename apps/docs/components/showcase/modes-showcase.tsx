@@ -22,23 +22,24 @@ export function ModesShowcase() {
         className="mb-4 text-sm"
         style={{ color: "var(--gd-text-color-secondary)" }}
       >
-        Тема и режим — независимые оси. Сейчас mode = base | high-contrast.
-        Позже сюда же можно добавить инклюзивные режимы, не ломая light/dark.
-        Переключатели на панели действуют на всю витрину.
+        Theme and mode are independent axes. Right now mode is base |
+        high-contrast. Inclusive modes can be added on this same axis later
+        without breaking light/dark. The toolbar switches apply to the whole
+        showcase.
       </p>
-      <ShowcaseSection title="Оси из манифеста">
+      <ShowcaseSection title="Axes from the manifest">
         <ul className="space-y-2 text-sm">
           <li>
             mode: {(modeAxis?.values ?? []).join(", ")}
             {modeAxis?.future?.length ? (
-              <> · зарезервировано: {modeAxis.future.join(", ")}</>
+              <> · reserved: {modeAxis.future.join(", ")}</>
             ) : null}
           </li>
           <li>
             viewport breakpoints: {viewport?.breakpoints?.tabletMin}/
             {viewport?.breakpoints?.desktopMin}{" "}
             {viewport?.status === "draft" ? (
-              <Badge tone="warn">черновик</Badge>
+              <Badge tone="warn">draft</Badge>
             ) : null}
           </li>
         </ul>
@@ -51,7 +52,7 @@ export function ModesShowcase() {
           </p>
         ) : null}
       </ShowcaseSection>
-      <ShowcaseSection title="Статус комбинаций">
+      <ShowcaseSection title="Combination status">
         <ul className="space-y-2 text-sm">
           {Object.entries(themes).flatMap(([theme, modes]) =>
             Object.entries(modes).map(([mode, block]) => (
@@ -70,7 +71,7 @@ export function ModesShowcase() {
           )}
         </ul>
       </ShowcaseSection>
-      <ShowcaseSection title="Текущие role-цвета (живые CSS-переменные)">
+      <ShowcaseSection title="Current role colors (live CSS variables)">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {ROLE_SWATCHES.map((item) => (
             <div key={item.css}>
@@ -93,13 +94,13 @@ export function ModesShowcase() {
           ))}
         </div>
       </ShowcaseSection>
-      <ShowcaseSection title="Как собран high contrast">
+      <ShowcaseSection title="How high contrast is built">
         <p
           className="mb-2 text-sm"
           style={{ color: "var(--gd-text-color-secondary)" }}
         >
-          Черновик: наименее экстремальный шаг Neutral, который ещё проходит 7:1
-          для основного текста и 4.5:1 для secondary/muted.
+          Draft: the least extreme Neutral step that still meets 7:1 for primary
+          text and 4.5:1 for secondary/muted.
         </p>
         <pre
           className="overflow-x-auto rounded-[var(--gd-radius-12)] p-3 text-xs"

@@ -217,7 +217,7 @@ export function checkCatalogPlaceholders(doc, listKey) {
       continue;
     }
     const text = `${item.summary ?? ""} ${item.notes ?? ""} ${item.decision ?? ""}`;
-    if (!/EXAMPLE|PROPOSAL|PLACEHOLDER|ревью/i.test(text)) {
+    if (!/EXAMPLE|PROPOSAL|PLACEHOLDER|review/i.test(text)) {
       problems.push(
         `${item.id}: ${status} entry is missing EXAMPLE/PROPOSAL/PLACEHOLDER label`,
       );

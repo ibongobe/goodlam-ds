@@ -10,8 +10,9 @@ export function SizeShowcase() {
         className="mb-4 text-sm"
         style={{ color: "var(--gd-text-color-secondary)" }}
       >
-        Шкала size из JSON. Формула: 0; 2–24 шаг 2; 28–32 шаг 4; 40–80 шаг 8;
-        96–160 шаг 16; 192–256 шаг 32. Достраивать шаги не пришлось.
+        Size scale from the JSON. Formula: 0; 2–24 step 2; 28–32 step 4; 40–80
+        step 8; 96–160 step 16; 192–256 step 32. No missing steps had to be
+        filled in.
       </p>
       <div className="space-y-2">
         {items.map((item) => (

@@ -21,10 +21,10 @@ export function TypographyShowcase() {
         className="mb-4 text-sm"
         style={{ color: "var(--gd-text-color-secondary)" }}
       >
-        Inter variable, пять начертаний на каждую из 12 ролей. Размер,
-        межстрочный и отступ после роли зависят от вьюпорта — переключите
-        Desktop / Tablet / Mobile на панели сверху. Значения читаются из JSON,
-        на странице нет копипаста кеглей.
+        Inter variable, five weights on each of the 12 roles. Size, line height,
+        and the gap after a role follow the viewport — switch Desktop / Tablet /
+        Mobile in the toolbar above. Values are read from the JSON; type sizes
+        are not copied onto the page.
       </p>
       <div className="mb-6 flex flex-wrap gap-1">
         {TYPE_WEIGHTS.map((item) => (
@@ -48,7 +48,7 @@ export function TypographyShowcase() {
           </button>
         ))}
       </div>
-      <ShowcaseSection title="Роли">
+      <ShowcaseSection title="Roles">
         <div className="space-y-8">
           {roles.map((item) => (
             <div key={item.role}>
@@ -67,18 +67,29 @@ export function TypographyShowcase() {
                   margin: 0,
                 }}
               >
-                The quick brown fox / Съешь ещё этих мягких французских булок
+                The quick brown fox jumps over the lazy dog
+              </p>
+              <p
+                className="mt-2 text-sm"
+                style={{
+                  font: `var(--gd-text-style-${item.role}-${weight})`,
+                  letterSpacing: `var(--gd-text-style-${item.role}-${weight}-letter-spacing)`,
+                  margin: 0,
+                  color: "var(--gd-text-color-secondary)",
+                }}
+              >
+                Cyrillic sample: Съешь ещё этих мягких французских булок
               </p>
             </div>
           ))}
         </div>
       </ShowcaseSection>
-      <ShowcaseSection title="Адаптив из .typography">
+      <ShowcaseSection title="Adaptive sizes from .typography">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[40rem] text-left text-sm">
             <thead>
               <tr style={{ color: "var(--gd-text-color-secondary)" }}>
-                <th className="py-2 pr-3">Роль</th>
+                <th className="py-2 pr-3">Role</th>
                 <th className="py-2 pr-3">Desktop</th>
                 <th className="py-2 pr-3">Tablet</th>
                 <th className="py-2">Mobile</th>
@@ -102,7 +113,7 @@ export function TypographyShowcase() {
           </table>
         </div>
       </ShowcaseSection>
-      <ShowcaseSection title="Пары и отступы">
+      <ShowcaseSection title="Pairings and gaps">
         <ul className="mb-6 space-y-2 text-sm">
           {rules.map((item) => (
             <li key={item.id}>
@@ -138,8 +149,8 @@ export function TypographyShowcase() {
                   margin: 0,
                 }}
               >
-                Следующий абзац стоит на токене typography.gap.{role}. Отступ
-                меняется вместе с вьюпортом.
+                The following paragraph uses the typography.gap.{role} token.
+                The gap changes with the viewport.
               </p>
             </div>
           ))}

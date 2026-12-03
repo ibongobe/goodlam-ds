@@ -40,92 +40,82 @@
     {
       "token": "color.green.950",
       "hex": "#00190a",
-      "reasons": ["тёмный зелёный уходит в оливковый"]
+      "reasons": ["dark green shifts toward olive"]
     },
     {
       "token": "color.green.975",
       "hex": "#000d05",
-      "reasons": ["тёмный зелёный уходит в оливковый"]
+      "reasons": ["dark green shifts toward olive"]
     },
     {
       "token": "color.yellow.850",
       "hex": "#493c00",
-      "reasons": [
-        "тёмный жёлтый теряет чистоту и уходит в оливковый / коричневый"
-      ]
+      "reasons": ["dark yellow loses purity and shifts toward olive / brown"]
     },
     {
       "token": "color.yellow.900",
       "hex": "#312800",
-      "reasons": [
-        "тёмный жёлтый теряет чистоту и уходит в оливковый / коричневый"
-      ]
+      "reasons": ["dark yellow loses purity and shifts toward olive / brown"]
     },
     {
       "token": "color.yellow.925",
       "hex": "#251e00",
-      "reasons": [
-        "тёмный жёлтый теряет чистоту и уходит в оливковый / коричневый"
-      ]
+      "reasons": ["dark yellow loses purity and shifts toward olive / brown"]
     },
     {
       "token": "color.yellow.950",
       "hex": "#181400",
-      "reasons": [
-        "тёмный жёлтый теряет чистоту и уходит в оливковый / коричневый"
-      ]
+      "reasons": ["dark yellow loses purity and shifts toward olive / brown"]
     },
     {
       "token": "color.yellow.975",
       "hex": "#0c0a00",
-      "reasons": [
-        "тёмный жёлтый теряет чистоту и уходит в оливковый / коричневый"
-      ]
+      "reasons": ["dark yellow loses purity and shifts toward olive / brown"]
     },
     {
       "token": "color.orange.950",
       "hex": "#190d02",
-      "reasons": ["сдвиг оттенка 16.7° относительно базы #ff7f17"]
+      "reasons": ["hue shift of 16.7° from the #ff7f17 base"]
     },
     {
       "token": "color.orange.975",
       "hex": "#0d0601",
-      "reasons": ["сдвиг оттенка 19.8° относительно базы #ff7f17"]
+      "reasons": ["hue shift of 19.8° from the #ff7f17 base"]
     },
     {
       "token": "color.violet.975",
       "hex": "#07000c",
-      "reasons": ["сдвиг оттенка 17.3° относительно базы #8700f5"]
+      "reasons": ["hue shift of 17.3° from the #8700f5 base"]
     },
     {
       "token": "color.blue.50",
       "hex": "#edecff",
-      "reasons": ["сдвиг оттенка 14.5° относительно базы #473dff"]
+      "reasons": ["hue shift of 14.5° from the #473dff base"]
     },
     {
       "token": "color.blue.75",
       "hex": "#e3e2ff",
-      "reasons": ["сдвиг оттенка 13.4° относительно базы #473dff"]
+      "reasons": ["hue shift of 13.4° from the #473dff base"]
     },
     {
       "token": "color.blue.100",
       "hex": "#dad8ff",
-      "reasons": ["сдвиг оттенка 13.8° относительно базы #473dff"]
+      "reasons": ["hue shift of 13.8° from the #473dff base"]
     },
     {
       "token": "color.blue.150",
       "hex": "#c8c5ff",
-      "reasons": ["сдвиг оттенка 13.1° относительно базы #473dff"]
+      "reasons": ["hue shift of 13.1° from the #473dff base"]
     },
     {
       "token": "color.blue.200",
       "hex": "#b5b1ff",
-      "reasons": ["сдвиг оттенка 12.1° относительно базы #473dff"]
+      "reasons": ["hue shift of 12.1° from the #473dff base"]
     },
     {
       "token": "color.blue.975",
       "hex": "#04030d",
-      "reasons": ["сдвиг оттенка 13.7° относительно базы #473dff"]
+      "reasons": ["hue shift of 13.7° from the #473dff base"]
     }
   ],
   "highContrast": {

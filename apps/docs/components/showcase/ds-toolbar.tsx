@@ -71,7 +71,7 @@ export function DsToolbar() {
     >
       <div className="flex flex-wrap gap-4">
         <Segment<DsTheme>
-          label="Тема"
+          label="Theme"
           value={theme}
           onChange={setTheme}
           options={[
@@ -80,7 +80,7 @@ export function DsToolbar() {
           ]}
         />
         <Segment<DsMode>
-          label="Режим"
+          label="Mode"
           value={mode}
           onChange={setMode}
           options={[
@@ -89,7 +89,7 @@ export function DsToolbar() {
           ]}
         />
         <Segment<DsViewport>
-          label="Вьюпорт"
+          label="Viewport"
           value={viewport}
           onChange={setViewport}
           options={[

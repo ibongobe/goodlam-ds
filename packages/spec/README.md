@@ -1,12 +1,12 @@
 # @goodlam/spec
 
-JSON source of truth Goodlam DS: схемы (JSON Schema draft 2020-12), placeholder-примеры и валидация (ajv).
+The Goodlam DS JSON source of truth: schemas (JSON Schema draft 2020-12), placeholder examples, and validation (ajv).
 
-Файлы:
+Files:
 
-- `schemas/` — манифест токенов, коллекции, темы, components, rules, anti-slop, reasoning; общие `$defs` дерева — в `token-tree.schema.json` (DTCG 2025.10, включая `$deprecated`)
-- `examples/tokens.json` — манифест, указывает на коллекции `examples/tokens/base.tokens.json`, `role.tokens.json`, `components.tokens.json` и оверлеи тем в `examples/tokens/themes/`
-- остальные `examples/` — заготовки для ревью, не бренд и не принятые продуктовые правила
+- `schemas/` — token manifest, collections, themes, components, rules, anti-slop, reasoning; shared tree `$defs` live in `token-tree.schema.json` (DTCG 2025.10, including `$deprecated`)
+- `examples/tokens.json` — the manifest; it points at the collections `examples/tokens/base.tokens.json`, `role.tokens.json`, `components.tokens.json` and the theme overlays in `examples/tokens/themes/`
+- the rest of `examples/` — drafts for review, not the brand and not accepted product rules
 
 ```bash
 pnpm --filter @goodlam/spec validate

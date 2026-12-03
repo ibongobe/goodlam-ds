@@ -306,24 +306,20 @@ function dirtReasons(hex, baseHex, hue) {
   const reasons = [];
   const hd = hueDiff(color.h, base.h);
   if (color.c > 0.02 && hd >= 12) {
-    reasons.push(
-      `сдвиг оттенка ${hd.toFixed(1)}° относительно базы ${baseHex}`,
-    );
+    reasons.push(`hue shift of ${hd.toFixed(1)}° from the ${baseHex} base`);
   }
   if (color.l > 0.25 && color.l < 0.65 && color.c < 0.04 && base.c > 0.1) {
-    reasons.push("низкая цветность в средней светлоте (серый / грязный тон)");
+    reasons.push("low chroma in the mid-lightness range (grey / muddy tone)");
   }
   if (
     hue === "yellow" &&
     color.l < 0.75 &&
     (hd >= 8 || color.c < base.c * 0.45)
   ) {
-    reasons.push(
-      "тёмный жёлтый теряет чистоту и уходит в оливковый / коричневый",
-    );
+    reasons.push("dark yellow loses purity and shifts toward olive / brown");
   }
   if (hue === "green" && color.l < 0.45 && (color.h < 130 || hd >= 8)) {
-    reasons.push("тёмный зелёный уходит в оливковый");
+    reasons.push("dark green shifts toward olive");
   }
   return reasons;
 }
@@ -369,7 +365,7 @@ function buildHueGroup(name) {
       source = "figma-overlay";
       ext.filled = true;
       ext.filledBecause =
-        "шага нет среди Figma variables, взят композит оверлея с доски";
+        "this step is missing from Figma variables; the board overlay composite was used";
     } else if (step === 500 && variable) {
       hex = baseHex;
       source = "figma-variable";
@@ -378,13 +374,13 @@ function buildHueGroup(name) {
       source = "figma-board-literal";
       ext.filled = true;
       ext.filledBecause =
-        "база Yellow в Figma не была переменной, взята заливка #f4c900";
+        "the Yellow base was not a Figma variable; the #f4c900 fill from the board was used";
     } else {
       hex = overlayHex(baseHex, step);
       source = "figma-overlay";
       ext.filled = true;
       ext.filledBecause =
-        "шаг достроен оверлеем белого или чёрного на базе 500";
+        "step filled in by overlaying white or black on the 500 base";
     }
     ext.source = source;
     const dirt = dirtReasons(hex, baseHex, name);
@@ -446,7 +442,7 @@ function buildBase() {
     opacity[String(step)] = colorToken(
       "#000000",
       { source: "figma-variable", layer: "base" },
-      `Чёрный с альфой ${step}% (Figma opacity/${step}).`,
+      `Black with ${step}% alpha (Figma opacity/${step}).`,
       opacityAlphas[step],
     );
   }
@@ -461,11 +457,11 @@ function buildBase() {
         ...(n === 0
           ? {
               filled: false,
-              notes: "на доске есть подпись size-0, переменной не было",
+              notes: "the board has a size-0 label, but there was no variable",
             }
           : {}),
       },
-      `Размер ${n}px.`,
+      `Size ${n}px.`,
     );
   }
 
@@ -480,32 +476,32 @@ function buildBase() {
         ? {
             filled: true,
             filledBecause:
-              "добавлен, чтобы шаг 4 шёл от 24 до 32 так же, как в шкале size; в Figma этого радиуса не было",
+              "added so the step of 4 continues from 24 to 32, matching the size scale; this radius was not in Figma",
           }
         : { radiusUnboundInFigma: true }),
     };
     const description = derived
-      ? `Радиус ${n}px, достроен по правилу шкалы size.`
-      : `Радиус ${n}px с доски Figma (значение было литералом, не variable).`;
+      ? `Radius ${n}px, filled in to follow the size scale.`
+      : `Radius ${n}px from the Figma board (the value was a literal, not a variable).`;
     // 38 is a Figma exception and is not a size step, so it is a literal.
     radius[String(n)] = inSize
       ? aliasToken("dimension", `size.${n}`, ext, description)
       : dimToken(
           n,
           { ...ext, exception: true },
-          `${description} Исключение: такого шага в шкале size нет.`,
+          `${description} Exception: this step does not exist on the size scale.`,
         );
   }
   radius.full = dimToken(
     9999,
     { source: "figma-board", layer: "base", radiusUnboundInFigma: true },
-    "Полное скругление (pill), на доске подписано 9999.",
+    "Full (pill) rounding; labelled 9999 on the board.",
   );
   radius["corner-shape"] = {
     $type: "number",
     $value: 0,
     $description:
-      "Заглушка. Фактическая форма угла задаётся в CSS: по умолчанию обычный border-radius, при поддержке — corner-shape: squircle через @supports. В Figma cornerSmoothing был 0.",
+      "Placeholder. The actual corner shape is set in CSS: a regular border-radius by default, and corner-shape: squircle inside @supports. In Figma, cornerSmoothing was 0.",
     $extensions: {
       "com.goodlam": {
         source: "css-progressive-enhancement",
@@ -522,7 +518,7 @@ function buildBase() {
         $type: "fontFamily",
         $value: ["Inter", "system-ui", "sans-serif"],
         $description:
-          "Inter variable с Google Fonts, по решению t16u. В витрине подключается через next/font/google.",
+          "Inter variable from Google Fonts, per the t16u decision. The showcase loads it with next/font/google.",
         $extensions: {
           "com.goodlam": { source: "decision-t16u", layer: "base" },
         },
@@ -534,7 +530,7 @@ function buildBase() {
     font.weight[name] = {
       $type: "fontWeight",
       $value: value,
-      $description: `Начертание ${name} (${value}).`,
+      $description: `Weight ${name} (${value}).`,
       $extensions: {
         "com.goodlam": { source: "decision-t16u", layer: "base" },
       },
@@ -546,7 +542,7 @@ function buildBase() {
     letterSpacing[role] = {
       $type: "number",
       $value: TYPE_TRACKING[role],
-      $description: `Трекинг ${TYPE_TRACKING[role]}% кегля (как в Figma Text styles). В CSS это ${TYPE_TRACKING[role] / 100}em.`,
+      $description: `Tracking ${TYPE_TRACKING[role]}% of the font size (as in the Figma text styles). In CSS this is ${TYPE_TRACKING[role] / 100}em.`,
       $extensions: {
         "com.goodlam": {
           source: "figma-text-style",
@@ -566,9 +562,9 @@ function buildBase() {
         layer: "base",
         opacityBump: 1,
         notes:
-          "Геометрия как в Figma, альфа поднята на одну ступень шкалы opacity (t16u #9).",
+          "Geometry as in Figma; alpha raised by one step on the opacity scale (t16u #9).",
       },
-      `Тень drop-shadow index-${index}, альфа +1 ступень.`,
+      `Drop-shadow index-${index}, alpha raised by one step.`,
     );
   }
   shadow.inner[1] = shadowToken(
@@ -578,13 +574,13 @@ function buildBase() {
       layer: "base",
       opacityBump: 1,
     },
-    "Внутренняя тень index-1, альфа +1 ступень.",
+    "Inner shadow index-1, alpha raised by one step.",
   );
 
   return {
     $schema: "../../schemas/token-collection.schema.json",
     $description:
-      "Base-примитивы Goodlam DS по съёму Figma DS-for-agents (декабрь 2026) и решениям t16u. Не зависят от темы.",
+      "Goodlam DS base primitives from the DS-for-agents Figma intake (December 2026) and the t16u decisions. Theme-independent.",
     color,
     opacity,
     size,
@@ -610,7 +606,7 @@ function typographyAlias(role, kind) {
         mobile: `{size.${TYPE_VIEWPORTS[role].mobile[kind === "size" ? 0 : 1]}}`,
       },
     },
-    `${kind} роли ${role}. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.`,
+    `${kind} for the ${role} role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.`,
   );
 }
 
@@ -624,7 +620,7 @@ function typographyStyle(role, weight) {
       letterSpacing: `{letter-spacing.${role}}`,
       lineHeight: `{typography.line-height.${role}}`,
     },
-    $description: `Стиль ${role} / ${weight}. Адаптив размера и межстрочного — в typography.size/line-height.`,
+    $description: `${role} / ${weight} style. Adaptive size and line height live in typography.size/line-height.`,
     $extensions: {
       "com.goodlam": { source: "decision-t16u", layer: "role" },
     },
@@ -660,45 +656,45 @@ function buildRole() {
           mobile: `{size.${g.mobile}}`,
         },
       },
-      `Рекомендованный отступ после ${role} до следующего элемента. На доске Type group gap не был variable.`,
+      `Recommended gap after ${role} before the next element. The Type group gap on the board was not a variable.`,
     );
   }
 
   return {
     $schema: "../../schemas/token-collection.schema.json",
     $description:
-      "Role (семантика). Значения по умолчанию — светлая тема / режим base (Figma day). Тёмная тема и high contrast — в tokens/themes/.",
+      "Role (semantics). Default values are the light theme / base mode (Figma day). Dark theme and high contrast live in tokens/themes/.",
     background: {
       color: {
         default: aliasToken(
           "color",
           "background.color.index-1",
           { source: "figma-variable", layer: "role" },
-          "Основной фон страницы. Совпадает с bg/index-1 из Figma (в day это белый).",
+          "Default page background. Matches Figma bg/index-1 (white in day).",
         ),
         "index-0": aliasToken(
           "color",
           "color.neutral.25",
           { source: "figma-variable", layer: "role", figma: "bg/index-0" },
-          "Фон index-0, Figma day.",
+          "Background index-0, Figma day.",
         ),
         "index-1": aliasToken(
           "color",
           "color.neutral.0",
           { source: "figma-variable", layer: "role", figma: "bg/index-1" },
-          "Фон index-1, Figma day.",
+          "Background index-1, Figma day.",
         ),
         "index-2": aliasToken(
           "color",
           "color.neutral.25",
           { source: "figma-variable", layer: "role", figma: "bg/index-2" },
-          "Фон index-2, Figma day. В day совпадает с index-0.",
+          "Background index-2, Figma day. In day this matches index-0.",
         ),
         "index-4": aliasToken(
           "color",
           "color.neutral.75",
           { source: "figma-variable", layer: "role", figma: "bg/index-4" },
-          "Фон index-4, Figma day.",
+          "Background index-4, Figma day.",
         ),
         inverse: aliasToken(
           "color",
@@ -708,18 +704,18 @@ function buildRole() {
             layer: "role",
             figma: "bg/index-inverse",
           },
-          "Инверсный фон, Figma day.",
+          "Inverse background, Figma day.",
         ),
         subtle: aliasToken(
           "color",
           "background.color.index-2",
           { source: "figma-variable", layer: "role" },
-          "Семантический тонкий фон, ссылка на index-2.",
+          "Semantic subtle background, aliased to index-2.",
         ),
         transparent: colorToken(
           "#000000",
           { source: "utility", layer: "role" },
-          "Полностью прозрачный цвет.",
+          "Fully transparent color.",
           0,
         ),
       },
@@ -730,31 +726,31 @@ function buildRole() {
           "color",
           "color.neutral.975",
           { source: "figma-variable", layer: "role", figma: "fg/primary" },
-          "Основной текст, Figma fg/primary (day).",
+          "Primary text, Figma fg/primary (day).",
         ),
         secondary: aliasToken(
           "color",
           "color.neutral.600",
           { source: "figma-variable", layer: "role", figma: "fg/secondary" },
-          "Вторичный текст, Figma fg/secondary (day).",
+          "Secondary text, Figma fg/secondary (day).",
         ),
         muted: aliasToken(
           "color",
           "color.neutral.400",
           { source: "figma-variable", layer: "role", figma: "fg/muted" },
-          "Приглушённый текст, Figma fg/muted (day).",
+          "Muted text, Figma fg/muted (day).",
         ),
         "on-brand": aliasToken(
           "color",
           "color.neutral.1000",
           { source: "runtime-fallback", layer: "role" },
-          "Запасное значение. В продукте цвет считает applyBrand: чёрный или белый по контрасту WCAG 2.",
+          "Fallback value. In a product, applyBrand chooses black or white from WCAG 2 contrast.",
         ),
         inverse: aliasToken(
           "color",
           "color.neutral.50",
           { source: "figma-variable", layer: "role" },
-          "Текст на инверсном фоне. В day это светлый текст, как fg/primary ночи.",
+          "Text on the inverse background. In day this is light text, like night fg/primary.",
         ),
       },
       style: textStyle,
@@ -764,7 +760,7 @@ function buildRole() {
             "fontFamily",
             "font.family.sans",
             { source: "decision-t16u", layer: "role" },
-            "Семейство sans (Inter).",
+            "Sans family (Inter).",
           ),
         },
         weight: {
@@ -772,7 +768,7 @@ function buildRole() {
             "fontWeight",
             "font.weight.medium",
             { source: "decision-t16u", layer: "role" },
-            "Семантическое начертание medium.",
+            "Semantic medium weight.",
           ),
         },
         size: {
@@ -780,7 +776,7 @@ function buildRole() {
             "dimension",
             "typography.size.body-secondary",
             { source: "figma-variable", layer: "role" },
-            "Компактный размер текста, совпадает с body-secondary (14px на desktop).",
+            "Compact text size, matches body-secondary (14px on desktop).",
           ),
         },
       },
@@ -796,7 +792,7 @@ function buildRole() {
           "color",
           "color.green.500",
           { source: "figma-variable", layer: "role", userEditable: true },
-          "Брендовый цвет. Пользователь может менять. По умолчанию ссылается на color.green.500 (#00fb64). Hover в этом съёме Figma не задан.",
+          "Brand color. The user can change it. By default it aliases color.green.500 (#00fb64). Hover was not defined in this Figma intake.",
         ),
       },
     },
@@ -806,7 +802,7 @@ function buildRole() {
           "dimension",
           "radius.6",
           { source: "placeholder-mapped", layer: "role" },
-          "Радиус контролов по умолчанию. В этом съёме отдельного токена не было; 6 есть в шкале радиусов (Data dense UI). Не считать окончательным компонентным решением.",
+          "Default control radius. This intake had no dedicated token; 6 exists on the radius scale (Data dense UI). Do not treat this as a final component decision.",
         ),
       },
     },
@@ -816,8 +812,7 @@ function buildRole() {
 function buildDarkBase() {
   return {
     $schema: "../../../schemas/token-theme-overrides.schema.json",
-    $description:
-      "Тёмная тема / режим base. Соответствует Figma color mode night.",
+    $description: "Dark theme / base mode. Matches Figma color mode night.",
     layers: {
       role: {
         background: {
@@ -826,7 +821,7 @@ function buildDarkBase() {
               "color",
               "background.color.index-1",
               { source: "figma-variable", layer: "role" },
-              "Основной фон страницы в night — bg/index-1 (#0c0c0d).",
+              "Default page background in night — bg/index-1 (#0c0c0d).",
             ),
             "index-0": aliasToken(
               "color",
@@ -884,13 +879,13 @@ function buildDarkBase() {
               "color",
               "color.neutral.1000",
               { source: "runtime-fallback", layer: "role" },
-              "Запасной текст на бренде. Фактически считает applyBrand.",
+              "Fallback on-brand text. applyBrand computes the actual color.",
             ),
             inverse: aliasToken(
               "color",
               "color.neutral.975",
               { source: "figma-variable", layer: "role" },
-              "Текст на инверсном (светлом) фоне в тёмной теме.",
+              "Text on the inverse (light) background in the dark theme.",
             ),
           },
         },
@@ -945,7 +940,7 @@ function buildHighContrast(theme) {
   const inverseFg = pickStep(neutrals, inverseBg, 7, !preferDark);
 
   const desc =
-    "Черновик high contrast, сгенерирован автоматически по порогам WCAG 2 (текст 7:1, вторичный и muted 4.5:1).";
+    "High-contrast draft, generated automatically from WCAG 2 thresholds (text 7:1, secondary and muted 4.5:1).";
 
   const role = {
     background: {
@@ -972,7 +967,7 @@ function buildHighContrast(theme) {
           "color",
           isLight ? "color.neutral.25" : "color.neutral.925",
           { source: "generated-high-contrast", layer: "role", status: "draft" },
-          `${desc} Отличается от основного холста, чтобы слои читались.`,
+          `${desc} Differs from the main canvas so layers stay distinct.`,
         ),
         "index-4": aliasToken(
           "color",
@@ -994,19 +989,19 @@ function buildHighContrast(theme) {
           "color",
           `color.neutral.${primary}`,
           { source: "generated-high-contrast", layer: "role", status: "draft" },
-          `${desc} Выбран шаг ${primary}.`,
+          `${desc} Step ${primary} was selected.`,
         ),
         secondary: aliasToken(
           "color",
           `color.neutral.${secondary}`,
           { source: "generated-high-contrast", layer: "role", status: "draft" },
-          `${desc} Выбран шаг ${secondary}.`,
+          `${desc} Step ${secondary} was selected.`,
         ),
         muted: aliasToken(
           "color",
           `color.neutral.${muted}`,
           { source: "generated-high-contrast", layer: "role", status: "draft" },
-          `${desc} Выбран шаг ${muted}.`,
+          `${desc} Step ${muted} was selected.`,
         ),
         inverse: aliasToken(
           "color",
@@ -1018,7 +1013,7 @@ function buildHighContrast(theme) {
           "color",
           "color.neutral.1000",
           { source: "runtime-fallback", layer: "role", status: "draft" },
-          "В high contrast бренд не приглушается; текст считает applyBrand.",
+          "In high contrast the brand is not softened; applyBrand computes the text color.",
         ),
       },
     },
@@ -1034,9 +1029,9 @@ function buildHighContrast(theme) {
         status: "draft",
         opacityBump: 2,
         notes:
-          "Геометрия как в Figma, альфа +2 ступени (на одну жёстче, чем в base).",
+          "Geometry as in Figma; alpha raised by two steps (one step harder than base).",
       },
-      `High contrast drop-shadow index-${index}, черновик.`,
+      `High-contrast drop-shadow index-${index}, draft.`,
     );
   }
   shadows.inner[1] = shadowToken(
@@ -1047,12 +1042,12 @@ function buildHighContrast(theme) {
       status: "draft",
       opacityBump: 2,
     },
-    "High contrast inner-shadow index-1, черновик.",
+    "High-contrast inner-shadow index-1, draft.",
   );
 
   return {
     $schema: "../../../schemas/token-theme-overrides.schema.json",
-    $description: `Черновик режима high contrast для темы ${theme}. Сгенерирован автоматически, не из Figma.`,
+    $description: `High-contrast draft for the ${theme} theme. Generated automatically, not from Figma.`,
     layers: {
       base: { shadow: shadows },
       role,
@@ -1065,53 +1060,53 @@ function buildComponentsFixed() {
   return {
     $schema: "../../schemas/token-collection.schema.json",
     $description:
-      "Component. Скрыта от публикации в Figma. Ссылки только на role, не на base.",
+      "Component. Hidden from publishing in Figma. Aliases role only, never base.",
     button: {
       border: {
         radius: aliasToken(
           "dimension",
           "control.border.radius",
           { source: "mapped", layer: "component" },
-          "Радиус кнопки.",
+          "Button radius.",
         ),
       },
       "padding-inline": aliasToken(
         "dimension",
         "control.padding-inline",
         { source: "mapped", layer: "component" },
-        "Горизонтальный паддинг кнопки.",
+        "Button horizontal padding.",
       ),
       "padding-block": aliasToken(
         "dimension",
         "control.padding-block",
         { source: "mapped", layer: "component" },
-        "Вертикальный паддинг кнопки.",
+        "Button vertical padding.",
       ),
       font: {
         size: aliasToken(
           "dimension",
           "text.font.size.sm",
           { source: "mapped", layer: "component" },
-          "Размер шрифта кнопки.",
+          "Button font size.",
         ),
         weight: aliasToken(
           "fontWeight",
           "text.font.weight.medium",
           { source: "mapped", layer: "component" },
-          "Начертание кнопки.",
+          "Button font weight.",
         ),
         family: aliasToken(
           "fontFamily",
           "text.font.family.sans",
           { source: "mapped", layer: "component" },
-          "Семейство шрифта кнопки.",
+          "Button font family.",
         ),
       },
       "disabled-opacity": aliasToken(
         "number",
         "control.disabled-opacity",
         { source: "mapped", layer: "component" },
-        "Прозрачность disabled-состояния.",
+        "Disabled-state opacity.",
       ),
       primary: {
         background: {
@@ -1120,7 +1115,7 @@ function buildComponentsFixed() {
               "color",
               "brand.color.default",
               { source: "mapped", layer: "component" },
-              "Заливка primary-кнопки — бренд.",
+              "Primary button fill — the brand color.",
             ),
           },
         },
@@ -1130,7 +1125,7 @@ function buildComponentsFixed() {
               "color",
               "text.color.on-brand",
               { source: "mapped", layer: "component" },
-              "Текст primary-кнопки.",
+              "Primary button text.",
             ),
           },
         },
@@ -1142,7 +1137,7 @@ function buildComponentsFixed() {
               "color",
               "background.color.transparent",
               { source: "mapped", layer: "component" },
-              "Заливка secondary.",
+              "Secondary fill.",
             ),
           },
         },
@@ -1152,7 +1147,7 @@ function buildComponentsFixed() {
               "color",
               "text.color.default",
               { source: "mapped", layer: "component" },
-              "Текст secondary.",
+              "Secondary text.",
             ),
           },
         },
@@ -1162,7 +1157,7 @@ function buildComponentsFixed() {
               "color",
               "text.color.secondary",
               { source: "mapped", layer: "component" },
-              "Обводка secondary.",
+              "Secondary border.",
             ),
           },
         },
@@ -1174,7 +1169,7 @@ function buildComponentsFixed() {
               "color",
               "background.color.transparent",
               { source: "mapped", layer: "component" },
-              "Заливка ghost.",
+              "Ghost fill.",
             ),
           },
         },
@@ -1184,7 +1179,7 @@ function buildComponentsFixed() {
               "color",
               "text.color.default",
               { source: "mapped", layer: "component" },
-              "Текст ghost.",
+              "Ghost text.",
             ),
           },
         },
@@ -1201,9 +1196,9 @@ function addControlRole(role) {
       source: "placeholder-mapped",
       layer: "role",
       notes:
-        "В съёме Figma паддинга кнопки не было. 12px совпадает с прежним placeholder и есть в шкале size. Не утверждённый компонент.",
+        "This Figma intake had no button padding. 12px matches the previous placeholder and exists on the size scale. Not an approved component decision.",
     },
-    "Горизонтальный паддинг контролов, пока 12px из шкалы size.",
+    "Horizontal control padding, currently 12px from the size scale.",
   );
   role.control["padding-block"] = aliasToken(
     "dimension",
@@ -1211,15 +1206,15 @@ function addControlRole(role) {
     {
       source: "placeholder-mapped",
       layer: "role",
-      notes: "В съёме паддинга кнопки не было. 6px есть в шкале size.",
+      notes: "This intake had no button padding. 6px exists on the size scale.",
     },
-    "Вертикальный паддинг контролов, пока 6px из шкалы size.",
+    "Vertical control padding, currently 6px from the size scale.",
   );
   role.control["disabled-opacity"] = {
     $type: "number",
     $value: 0.5,
     $description:
-      "Прозрачность disabled. В съёме не задана; 0.5 оставлено как прежний placeholder и совпадает с opacity/50.",
+      "Disabled opacity. Not defined in the intake; 0.5 is kept from the previous placeholder and matches opacity/50.",
     $extensions: {
       "com.goodlam": { source: "placeholder", layer: "role" },
     },
@@ -1252,19 +1247,19 @@ const manifest = {
       alignment: "accepted",
     },
     notes:
-      "Токены собраны из Figma DS-for-agents и решений t16u. Neutral — из variables, расхождения с доской помечены. Недостающие шаги палитры достроены оверлеем. High contrast сгенерирован автоматически и помечен как draft. Бренд — brand.color.default, ссылка на color.green.500, userEditable. Префикс CSS — --gd-. Компоненты не ссылаются на base. Синк с Figma двусторонний, JSON первичнее.",
+      "Tokens were assembled from the DS-for-agents Figma file and the t16u decisions. Neutral comes from variables; discrepancies with the board are marked. Missing palette steps were filled in with overlays. High contrast was generated automatically and is marked draft. Brand is brand.color.default, aliasing color.green.500, userEditable. CSS prefix is --gd-. Components do not alias base. Figma sync is bidirectional, with JSON as the source of truth.",
     rtl: {
       supported: true,
       strategy: "css-logical-properties",
       notes:
-        "RTL уже зафиксирован. Отступы названы padding-inline / padding-block / margin-block.",
+        "RTL is already a decided requirement. Spacing tokens use padding-inline / padding-block / margin-block.",
     },
     sync: {
       figma: {
         direction: "bidirectional",
         sourceOfTruth: "json",
         notes:
-          "JSON первичнее. При конфликте побеждает JSON. Изменения из Figma попадают в JSON только после проверки и ревью.",
+          "JSON is the source of truth. On a conflict, JSON wins. Changes from Figma enter the JSON only after review.",
       },
     },
   },
@@ -1285,7 +1280,7 @@ const manifest = {
       extensible: true,
       future: ["deuteranopia", "protanopia", "tritanopia"],
       notes:
-        "Ось режимов отображения. Сейчас base и high-contrast. Позже можно добавить инклюзивные режимы, не ломая light/dark.",
+        "Display-mode axis. Currently base and high-contrast. Inclusive modes can be added later without breaking light/dark.",
     },
     viewport: {
       values: ["desktop", "tablet", "mobile"],
@@ -1294,7 +1289,7 @@ const manifest = {
       breakpoints: { tabletMin: 768, desktopMin: 1024 },
       status: "draft",
       notes:
-        "Брейкпоинты в Figma не были заданы. Черновик: mobile < 768, tablet 768–1023, desktop ≥ 1024. Можно заменить, не меняя typography tokens.",
+        "Breakpoints were not defined in Figma. Draft: mobile < 768, tablet 768–1023, desktop ≥ 1024. These can be changed without editing typography tokens.",
     },
   },
   collections: {
@@ -1312,7 +1307,7 @@ const manifest = {
         collection: "Component",
         hiddenFromPublishing: true,
         notes:
-          "Скрыта от публикации библиотеки, чтобы в проектах не было лишних компонентных переменных.",
+          "Hidden from library publishing so projects do not see extra component variables.",
       },
     },
   },
@@ -1321,14 +1316,13 @@ const manifest = {
       base: {
         status: "accepted",
         overrides: [],
-        description:
-          "Светлая тема, режим base. Соответствует Figma color mode day.",
+        description: "Light theme, base mode. Matches Figma color mode day.",
       },
       "high-contrast": {
         status: "draft",
         overrides: ["tokens/themes/light-high-contrast.tokens.json"],
         description:
-          "Черновик высокого контраста на светлой теме, сгенерирован по правилам WCAG 2.",
+          "High-contrast draft on the light theme, generated from WCAG 2 rules.",
       },
     },
     dark: {
@@ -1336,13 +1330,13 @@ const manifest = {
         status: "accepted",
         overrides: ["tokens/themes/dark-base.tokens.json"],
         description:
-          "Тёмная тема, режим base. Соответствует Figma color mode night. Слишком контрастный бренд смягчает applyBrand, кроме high contrast.",
+          "Dark theme, base mode. Matches Figma color mode night. applyBrand softens a too-contrasty brand, except in high contrast.",
       },
       "high-contrast": {
         status: "draft",
         overrides: ["tokens/themes/dark-high-contrast.tokens.json"],
         description:
-          "Черновик высокого контраста на тёмной теме. Бренд не приглушается. Тени на одну ступень жёстче, чем в base.",
+          "High-contrast draft on the dark theme. The brand is not softened. Shadows are one step harder than in base.",
       },
     },
   },

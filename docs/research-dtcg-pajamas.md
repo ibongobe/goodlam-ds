@@ -1,156 +1,156 @@
-# Исследование: DTCG 2025.10 и GitLab Pajamas
+# Research: DTCG 2025.10 and GitLab Pajamas
 
-Дата: 1 декабря 2026, Europe/Berlin. Только чтение и анализ; код, Notion и коммиты не трогались.
+Date: 1 December 2026, Europe/Berlin. Read and analysis only; code, Notion, and commits were not touched.
 
-Источники зафиксированы на эту дату. Актуальная стабильная спецификация DTCG — Technical Reports 2025.10 (Final Community Group Report, 28 октября 2025). Более новой версии TR на designtokens.org не опубликовано.
+Sources are recorded as of this date. The current stable DTCG specification is Technical Reports 2025.10 (Final Community Group Report, 28 October 2025). No newer TR version has been published on designtokens.org.
 
 ---
 
 ## A. DTCG 2025.10
 
-Официальный индекс модулей: <https://www.designtokens.org/tr/2025.10/>
+Official module index: <https://www.designtokens.org/tr/2025.10/>
 
-В состав входят только три модуля:
+The set includes only three modules:
 
 - Format: <https://www.designtokens.org/tr/2025.10/format/>
 - Color: <https://www.designtokens.org/tr/2025.10/color/>
 - Resolver: <https://www.designtokens.org/tr/2025.10/resolver/>
 
-Это Final Community Group Report, «considered stable», но не стандарт W3C. Типографика, тени, границы и прочие составные типы описаны в Format, отдельного typography-модуля нет.
+This is a Final Community Group Report, “considered stable”, but not a W3C standard. Typography, shadows, borders, and other composite types are described in Format; there is no separate typography module.
 
-### Файл и токен
+### File and token
 
-- Файл — обычный JSON (RFC 8259). Рекомендуемые расширения: `.tokens` или `.tokens.json`. Предпочтительный MIME: `application/design-tokens+json` (допустим и `application/json`).
-- Токен — объект с обязательным `$value`. Имя токена — ключ родителя.
-- Имена токенов и групп не должны начинаться с `$` и не должны содержать `{`, `}` и `.`. Имена чувствительны к регистру; отличаться только регистром нежелательно.
-- Опциональные свойства токена: `$type`, `$description`, `$extensions`, `$deprecated`.
-- `$type` можно не писать на каждом токене: тип берётся из алиаса, иначе из ближайшей родительской группы. Если тип нельзя определить, токен невалиден. Инструменты не должны угадывать тип по содержимому значения.
+- A file is ordinary JSON (RFC 8259). Recommended extensions: `.tokens` or `.tokens.json`. Preferred MIME: `application/design-tokens+json` (`application/json` is also allowed).
+- A token is an object with a required `$value`. The token name is the parent’s key.
+- Token and group names must not start with `$` and must not contain `{`, `}`, or `.`. Names are case-sensitive; differing only by case is discouraged.
+- Optional token properties: `$type`, `$description`, `$extensions`, `$deprecated`.
+- `$type` does not have to be written on every token: the type is taken from the alias, otherwise from the nearest parent group. If the type cannot be determined, the token is invalid. Tools must not guess the type from the contents of the value.
 
-### Типы
+### Types
 
-Атомарные (Format + Color):
+Atomic (Format + Color):
 
-| `$type` | Значение |
+| `$type` | Value |
 | --- | --- |
-| `color` | объект `{ colorSpace, components, alpha?, hex? }` — см. Color Module |
-| `dimension` | `{ "value": number, "unit": "px" \| "rem" }`. Других единиц нет. `unit` обязателен даже при `value: 0` |
-| `fontFamily` | строка или массив строк (от более предпочтительного к запасному) |
-| `fontWeight` | число 1–1000 или предопределённые строки (`thin`, `regular`, `bold`, …) |
+| `color` | object `{ colorSpace, components, alpha?, hex? }` — see the Color Module |
+| `dimension` | `{ "value": number, "unit": "px" \| "rem" }`. There are no other units. `unit` is required even when `value: 0` |
+| `fontFamily` | a string or an array of strings (from more preferred to fallback) |
+| `fontWeight` | a number 1–1000 or predefined strings (`thin`, `regular`, `bold`, …) |
 | `duration` | `{ "value": number, "unit": "ms" \| "s" }` |
-| `cubicBezier` | массив из четырёх чисел |
-| `number` | число (например множитель line-height) |
+| `cubicBezier` | an array of four numbers |
+| `number` | a number (for example a line-height multiplier) |
 
-Составные (composite) типы — объект или массив с фиксированной структурой, подзначения могут быть литералами или `{alias}`:
+Composite types — an object or an array with a fixed structure; sub-values may be literals or `{alias}`:
 
-| `$type` | Структура |
+| `$type` | Structure |
 | --- | --- |
-| `typography` | `fontFamily`, `fontSize` (dimension), `fontWeight`, `letterSpacing` (dimension), `lineHeight` (number, SHOULD как множитель fontSize). Других полей в спеке нет. В тексте модуля остался открытый вопрос (issue 102), считать ли lineHeight number, dimension или отдельным типом |
-| `shadow` | один объект или массив объектов: `color`, `offsetX`, `offsetY`, `blur`, `spread`, опционально `inset` |
+| `typography` | `fontFamily`, `fontSize` (dimension), `fontWeight`, `letterSpacing` (dimension), `lineHeight` (number, SHOULD as a fontSize multiplier). The spec has no other fields. An open question remains in the module text (issue 102) on whether lineHeight is a number, a dimension, or a separate type |
+| `shadow` | one object or an array of objects: `color`, `offsetX`, `offsetY`, `blur`, `spread`, optionally `inset` |
 | `border` | `color`, `width`, `style` |
-| `strokeStyle` | стиль штриха (для border.style) |
+| `strokeStyle` | a stroke style (for border.style) |
 | `transition` | `duration`, `delay`, `timingFunction` |
-| `gradient` | массив стопов `{ color, position }` (position 0–1) |
+| `gradient` | an array of stops `{ color, position }` (position 0–1) |
 
-### Цвет (Color Module)
+### Color (Color Module)
 
-- `colorSpace` (обязательно) и `components` (обязательно). Элемент components — число или ключевое слово `none`.
-- `alpha` опционально, 0–1; если нет — считается 1.
-- `hex` опциональный fallback: строго 6-значный CSS hex (`#ff00ff`), чтобы не конфликтовать с `alpha`. Трёхзначный `#fff` не соответствует спеке.
-- Поддерживаемые пространства включают srgb, srgb-linear, hsl, hwb, lab, lch, oklab, oklch, display-p3, a98-rgb, prophoto-rgb, rec2020, xyz-d65, xyz-d50.
-- В ненормативной части Color Module рекомендована трёхслойная модель именования: Base (палитра), Alias (семантика вроде `color.background.error`), Component (привязки компонента). Сокращения вроде `bg` не рекомендуются.
+- `colorSpace` (required) and `components` (required). A components element is a number or the keyword `none`.
+- `alpha` is optional, 0–1; if omitted it is treated as 1.
+- `hex` is an optional fallback: strictly a 6-digit CSS hex (`#ff00ff`), so it does not conflict with `alpha`. Three-digit `#fff` does not match the spec.
+- Supported spaces include srgb, srgb-linear, hsl, hwb, lab, lch, oklab, oklch, display-p3, a98-rgb, prophoto-rgb, rec2020, xyz-d65, xyz-d50.
+- In a non-normative part of the Color Module a three-layer naming model is recommended: Base (palette), Alias (semantics such as `color.background.error`), Component (component bindings). Abbreviations such as `bg` are not recommended.
 
-### Алиасы, `$ref`, группы, `$extends`
+### Aliases, `$ref`, groups, `$extends`
 
-- Основной синтаксис алиаса: `{group.token}` — ссылка на `$value` другого токена, не на группу. Цепочки разрешены, циклы запрещены.
-- Инструменты MUST поддерживать JSON Pointer (RFC 6901) через свойство `$ref`, например `{ "$ref": "#/colors/blue/$value" }` или `{ "$ref": "#/base" }`. Фигурные скобки рекомендованы для ссылок на целый токен; `$ref` — для точечного доступа и ссылок на документ.
-- Группа — объект без `$value`. Свойства группы: `$description`, `$type` (наследуется детьми), `$extends`, `$deprecated`, `$extensions`.
-- Зарезервированное имя `$root` даёт «корневой» токен группы (`{color.accent.$root}`). Ссылка на саму группу (`{color.accent}`) невалидна.
-- `$extends` — синтаксический сахар над JSON Schema `$ref`: глубокое слияние, локальные токены полностью заменяют унаследованные с тем же путём. `$extends` не должен ссылаться на токен, только на группу. Циклы запрещены.
+- The primary alias syntax is `{group.token}` — a reference to another token’s `$value`, not to a group. Chains are allowed; cycles are forbidden.
+- Tools MUST support JSON Pointer (RFC 6901) through the `$ref` property, for example `{ "$ref": "#/colors/blue/$value" }` or `{ "$ref": "#/base" }`. Curly braces are recommended for references to a whole token; `$ref` is for pointed access and document references.
+- A group is an object without `$value`. Group properties: `$description`, `$type` (inherited by children), `$extends`, `$deprecated`, `$extensions`.
+- The reserved name `$root` gives a group’s “root” token (`{color.accent.$root}`). A reference to the group itself (`{color.accent}`) is invalid.
+- `$extends` is syntactic sugar over JSON Schema `$ref`: a deep merge; local tokens fully replace inherited ones with the same path. `$extends` must not reference a token, only a group. Cycles are forbidden.
 
-### `$extensions` и `$deprecated`
+### `$extensions` and `$deprecated`
 
-- `$extensions` — объект вендорских метаданных. Ключи рекомендуется делать в reverse-domain (`com.goodlam`, `com.figma`). Непонятные расширения инструменты MUST сохранять. Сюда не стоит класть данные, без которых нельзя понять `$value`.
-- `$deprecated`: `true`, строка-пояснение или `false` (чтобы переопределить депрекацию группы).
+- `$extensions` is an object of vendor metadata. Keys are recommended in reverse-domain form (`com.goodlam`, `com.figma`). Tools MUST preserve extensions they do not understand. Data without which `$value` cannot be understood should not be placed here.
+- `$deprecated`: `true`, an explanation string, or `false` (to override a group deprecation).
 
-### Темы и режимы: Resolver Module
+### Themes and modes: Resolver Module
 
-Темы в Format нет. Для light/dark, high contrast, размера, reduced motion и т.п. предназначен отдельный документ `.resolver.json`:
+There is no theme in Format. For light/dark, high contrast, size, reduced motion, and so on, a separate `.resolver.json` document is intended:
 
-- Обязательные поля: `version` (сейчас строго `"2025.10"`) и `resolutionOrder`.
-- `sets` — безусловно подключаемые источники (файлы через `{ "$ref": "base/color.json" }` или инлайн-токены). Несколько sources сливаются по порядку, последний побеждает.
-- `modifiers` — условные наборы с картой `contexts` (например `theme.light`, `theme.dark`, `theme.lightHighContrast`, `theme.darkHighContrast` — такой пример есть в самой спеке) и опциональным `default`.
-- Вход резолвера: `{ "theme": "darkHighContrast" }`. Число перестановок — произведение числа контекстов всех модификаторов.
-- Порядок работы: валидация входа → сборка по `resolutionOrder` (позже перекрывает раньше) → затем резолв алиасов.
-- `$ref` в резолвере — JSON Pointer / URI на файл или фрагмент. Циклы запрещены. Модификатор может ссылаться на set, но не на другой modifier.
+- Required fields: `version` (currently strictly `"2025.10"`) and `resolutionOrder`.
+- `sets` — unconditionally included sources (files via `{ "$ref": "base/color.json" }` or inline tokens). Several sources are merged in order; the last one wins.
+- `modifiers` — conditional sets with a `contexts` map (for example `theme.light`, `theme.dark`, `theme.lightHighContrast`, `theme.darkHighContrast` — this example is in the spec itself) and an optional `default`.
+- Resolver input: `{ "theme": "darkHighContrast" }`. The number of permutations is the product of the number of contexts of all modifiers.
+- Order of work: validate the input → assemble by `resolutionOrder` (later overrides earlier) → then resolve aliases.
+- `$ref` in the resolver is a JSON Pointer / URI to a file or fragment. Cycles are forbidden. A modifier may reference a set, but not another modifier.
 
-### Что из этого уже есть в Goodlam
+### What of this Goodlam already has
 
-Выровнено (см. `docs/04-json-source-of-truth.md` и `packages/spec/examples/tokens.json`):
+Aligned (see `docs/04-json-source-of-truth.md` and `packages/spec/examples/tokens.json`):
 
 - `$value` / `$type` / `$description` / `$extensions`
-- цвет как `{ colorSpace, components, hex?, alpha? }` в srgb
-- dimension как `{ value, unit }`
-- алиасы `{group.token}`
-- слои base / role / component внутри одной огибающей `tokens.json`
-- темы light/dark × standard/high в блоке `themes` (не через resolver.json — это сознательное решение v0)
+- color as `{ colorSpace, components, hex?, alpha? }` in srgb
+- dimension as `{ value, unit }`
+- `{group.token}` aliases
+- base / role / component layers inside a single `tokens.json` envelope
+- light/dark × standard/high themes in the `themes` block (not through resolver.json — a conscious v0 decision)
 
-Расхождения со спекой — в разделе C.
+Divergences from the spec are in section C.
 
 ---
 
 ## B. GitLab Pajamas
 
-«Пижама» в запросе — GitLab Pajamas, не GitHub Primer.
+“Pajamas” in the request is GitLab Pajamas, not GitHub Primer.
 
-### Где лежит исходник
+### Where the source lives
 
-Репозиторий `gitlab-org/gitlab-ui` заархивирован; разработка переехала в монорепо Pajamas:
+The `gitlab-org/gitlab-ui` repository is archived; development moved to the Pajamas monorepo:
 
 - <https://gitlab.com/gitlab-org/gitlab-services/design.gitlab.com>
-- пакет `@gitlab/ui` (версия в дереве на момент исследования: 143.1.0) — `packages/gitlab-ui`
-- токены: `packages/gitlab-ui/src/tokens/`
-- сборка: `packages/gitlab-ui/mise-tasks/tokens.mjs` + `mise-tasks/lib/build_tokens_*.js`, команда `yarn build-tokens` (`mise run //packages/gitlab-ui:tokens`)
+- the `@gitlab/ui` package (version in the tree at the time of the research: 143.1.0) — `packages/gitlab-ui`
+- tokens: `packages/gitlab-ui/src/tokens/`
+- build: `packages/gitlab-ui/mise-tasks/tokens.mjs` + `mise-tasks/lib/build_tokens_*.js`, command `yarn build-tokens` (`mise run //packages/gitlab-ui:tokens`)
 - Style Dictionary `^5.8.0`
 
-Просмотренный коммит монорепо: `f3bd1405674ce23537ac5fc8562b8f26bf70a25f`, 30 ноября 2026, 19:17 UTC−6 (1 декабря 2026, 02:17 Europe/Berlin).
+Monorepo commit inspected: `f3bd1405674ce23537ac5fc8562b8f26bf70a25f`, 30 November 2026, 19:17 UTC−6 (1 December 2026, 02:17 Europe/Berlin).
 
-Документация (обновлялась 2–3 ноября 2026):
+Documentation (updated 2–3 November 2026):
 
-- Обзор: <https://design.gitlab.com/product-foundations/design-tokens>
-- Авторство: <https://design.gitlab.com/product-foundations/design-tokens-authoring>
-- Использование: <https://design.gitlab.com/product-foundations/design-tokens-using>
-- Цвет: <https://design.gitlab.com/product-foundations/color/>
-- Синк в Figma (внутренний гайд): `packages/gitlab-ui/doc/contributing/design_tokens.md`
+- Overview: <https://design.gitlab.com/product-foundations/design-tokens>
+- Authoring: <https://design.gitlab.com/product-foundations/design-tokens-authoring>
+- Usage: <https://design.gitlab.com/product-foundations/design-tokens-using>
+- Color: <https://design.gitlab.com/product-foundations/color/>
+- Sync into Figma (internal guide): `packages/gitlab-ui/doc/contributing/design_tokens.md`
 
-### Формат файлов
+### File format
 
-Токены пишут в DTCG-подобных файлах `*.tokens.json` (не JSON5). На 1 декабря 2026 в исходниках 63 файла, 1120 токенов.
+Tokens are written in DTCG-like `*.tokens.json` files (not JSON5). On 1 December 2026 the sources had 63 files and 1120 tokens.
 
-Фактические `$type` в исходниках: `color` (964), `dimension` (91), `typography` (29), `number` (19), `fontWeight` (8), `string` (4), `shadow` (3), `fontFamily` (2). Типов `duration`, `cubicBezier`, `border`, `transition`, `gradient`, `strokeStyle` в исходниках нет.
+Actual `$type` values in the sources: `color` (964), `dimension` (91), `typography` (29), `number` (19), `fontWeight` (8), `string` (4), `shadow` (3), `fontFamily` (2). There are no `duration`, `cubicBezier`, `border`, `transition`, `gradient`, or `strokeStyle` types in the sources.
 
-Цвета в целом в формате Color Module (`colorSpace: "srgb"`, `components` 0–1, `hex`, `alpha`). Два константных цвета используют трёхзначный hex `#fff` — это расхождение со спекой (нужен шестизначный).
+Colors are generally in the Color Module format (`colorSpace: "srgb"`, `components` 0–1, `hex`, `alpha`). Two constant colors use the three-digit hex `#fff` — this diverges from the spec (six digits are required).
 
-Алиасы — фигурные скобки: `"{color.neutral.800}"`, `"{text.color.heading}"`.
+Aliases use curly braces: `"{color.neutral.800}"`, `"{text.color.heading}"`.
 
-`$deprecated: true` используется широко (163 токена); в описании часто пишут замену. Deprecated не синкаются в Figma.
+`$deprecated: true` is used widely (163 tokens); the description often names a replacement. Deprecated tokens are not synced into Figma.
 
-`$extensions.com.figma.scopes` — массив scope из Figma Plugin API (`TEXT_FILL`, `SHAPE_FILL`, `FRAME_FILL`, `STROKE_COLOR`, `CORNER_RADIUS`, `FONT_FAMILY`, `FONT_SIZE`, …). Ограничивает, куда переменную можно применить в Figma.
+`$extensions.com.figma.scopes` is an array of scopes from the Figma Plugin API (`TEXT_FILL`, `SHAPE_FILL`, `FRAME_FILL`, `STROKE_COLOR`, `CORNER_RADIUS`, `FONT_FAMILY`, `FONT_SIZE`, …). It limits where a variable can be applied in Figma.
 
-### Слои: constant / semantic / contextual
+### Layers: constant / semantic / contextual
 
-Документация прямо говорит: категории организуют токены, но не входят в имя.
+The documentation says explicitly: categories organize tokens, but they are not part of the name.
 
-- **constant** — примитивы (палитры `color.neutral.*`, `color.blue.*`, бренд, data-viz, spacing-scale, шрифты, радиус, z-index, тени-константы). Не предназначены для прямого использования в UI. Значения не меняются от темы.
-- **semantic** — глобальные решения: `text.color.default`, `background.color.subtle`, `border`, `icon`, `status`, `feedback`, `action`, `control`, `focus-ring`, `highlight`, типографика заголовков. Именно они дают светлую/тёмную тему.
-- **contextual** — привязки компонента или паттерна: `button.default.primary.foreground.color.default`, `alert.warning.title.color`, `avatar.fallback.background.purple`. Могут ссылаться и на semantic, и на constant.
+- **constant** — primitives (palettes `color.neutral.*`, `color.blue.*`, brand, data-viz, spacing-scale, fonts, radius, z-index, shadow constants). Not intended for direct use in UI. Values do not change with the theme.
+- **semantic** — global decisions: `text.color.default`, `background.color.subtle`, `border`, `icon`, `status`, `feedback`, `action`, `control`, `focus-ring`, `highlight`, heading typography. These are what produce the light/dark theme.
+- **contextual** — component or pattern bindings: `button.default.primary.foreground.color.default`, `alert.warning.title.color`, `avatar.fallback.background.purple`. They may alias both semantic and constant.
 
-Это близко к нашей тройке base / role / component и к ненормативной рекомендации Color Module (Base / Alias / Component).
+This is close to our base / role / component triple and to the non-normative Color Module recommendation (Base / Alias / Component).
 
-### Темы: только default (светлая) и dark
+### Themes: only default (light) and dark
 
-High contrast, colorblind и dimmed в Pajamas **нет**. В гайде использования прямо сказано: ручные `dark:`-оверрайды не масштабируются, «если добавим high contrast, понадобится ещё модификатор `high-contrast:`».
+There is **no** high contrast, colorblind, or dimmed mode in Pajamas. The usage guide says explicitly: manual `dark:` overrides do not scale; “if we add high contrast, we will also need a `high-contrast:` modifier”.
 
-Режимы заданы не Resolver Module и не отдельными файлами темы, а расширением внутри `$value`:
+Modes are not set by the Resolver Module or by separate theme files, but by an extension inside `$value`:
 
 ```json
 "$value": {
@@ -159,67 +159,67 @@ High contrast, colorblind и dimmed в Pajamas **нет**. В гайде исп�
 }
 ```
 
-У 447 токенов такая пара. Это **не** формат Color Module (там `$value` — `{colorSpace, components, …}`). Style Dictionary препроцессоры `gitlab/select-default-value` и `gitlab/select-dark-value` выбирают одну ветку и собирают два набора артефактов.
+447 tokens have this pair. This is **not** the Color Module format (there `$value` is `{colorSpace, components, …}`). Style Dictionary preprocessors `gitlab/select-default-value` and `gitlab/select-dark-value` pick one branch and build two artifact sets.
 
-Переключение в продукте — CSS-классами, не `prefers-color-scheme` как основным механизмом (`packages/gitlab-ui/src/tokens/color_mode.js`):
+Switching in the product is done with CSS classes, not `prefers-color-scheme` as the primary mechanism (`packages/gitlab-ui/src/tokens/color_mode.js`):
 
-- светлая: `:root, .gl-light-scope`
-- тёмная: `:root.gl-dark, .gl-dark-scope`
+- light: `:root, .gl-light-scope`
+- dark: `:root.gl-dark, .gl-dark-scope`
 
-Селектор `.gl-dark` внутри правил компонента помечен как устаревший.
+The `.gl-dark` selector inside component rules is marked as deprecated.
 
-### Сборка (Style Dictionary)
+### Build (Style Dictionary)
 
-`tokens.mjs` гоняет три конфигурации: default, dark, затем Tailwind. Выход коммитится в `src/tokens/build/` (css, scss, js, json, tailwind, docs, figma). CI (`bin/check_tokens_build.sh`) пересобирает и падает, если git-diff не пустой — тот же принцип, что наш `pnpm --filter @goodlam/tokens check`.
+`tokens.mjs` runs three configurations: default, dark, then Tailwind. Output is committed to `src/tokens/build/` (css, scss, js, json, tailwind, docs, figma). CI (`bin/check_tokens_build.sh`) rebuilds and fails if the git diff is not empty — the same principle as our `pnpm --filter @goodlam/tokens check`.
 
-Префикс везде `gl`: `--gl-text-color-default`, `$gl-text-color-default`, `GL_TEXT_COLOR_DEFAULT`.
+The prefix is `gl` everywhere: `--gl-text-color-default`, `$gl-text-color-default`, `GL_TEXT_COLOR_DEFAULT`.
 
-Алиасы в CSS сохраняются как `var(--gl-…)` (`outputReferences: true`).
+Aliases in CSS are kept as `var(--gl-…)` (`outputReferences: true`).
 
-Типографика при CSS/JS-выходе раскрывается (`expand: include: ['typography']`) в отдельные свойства.
+Typography is expanded on CSS/JS output (`expand: include: ['typography']`) into separate properties.
 
-Dimension `{value, unit}` препроцессор склеивает в строку `16px` / `0.25rem`. Цветовой объект превращается в `hex` или `rgba(...)`.
+A `{value, unit}` dimension is concatenated by a preprocessor into the string `16px` / `0.25rem`. A color object becomes `hex` or `rgba(...)`.
 
-### Нейминг
+### Naming
 
-Шаблон (включают только нужные части):
+Template (only the needed parts are included):
 
 `[group].[component].[variant/category].[element].[position].[relationship].[property].[type].[scale].[state]`
 
-Правила из авторского гайда: начинать с контекста; в semantic и contextual обязательно иметь «объект» (text, background, button); не сокращать (`background`, не `bg`).
+Rules from the authoring guide: start with context; semantic and contextual must have an “object” (text, background, button); do not abbreviate (`background`, not `bg`).
 
-Примеры: `text.color.subtle`, `background.color.default`, `status.brand.background.color`, `button.default.primary.background.color.hover`.
+Examples: `text.color.subtle`, `background.color.default`, `status.brand.background.color`, `button.default.primary.background.color.hover`.
 
-В CSS точки становятся дефисами: `button.default.primary.foreground.color.default` → `--gl-button-default-primary-foreground-color-default`.
+In CSS, dots become hyphens: `button.default.primary.foreground.color.default` → `--gl-button-default-primary-foreground-color-default`.
 
-### Типографика, отступы, тени
+### Typography, spacing, shadows
 
-- Шкала отступов — constant `spacing-scale.{0,px,1,2,…}` в `px` или `rem` (оба юнита официальны в DTCG).
-- `font.family.regular` / `monospace` — массивы `fontFamily`. В массив, однако, вставлены CSS-выражения вроде `var(--default-regular-font, 'GitLab Sans')` — это уже не чистое имя шрифта по спеке.
-- Часть размеров шрифта — `$type: "string"` со значением `clamp(...)`. Официального типа `string` в DTCG нет. Для Figma препроцессор `convert-clamp-string-to-dimension` берёт верхнюю границу clamp и делает `{value, unit}`.
-- Composite `typography` (heading.display, heading.1, …) содержит официальные поля плюс **неспековые** `color`, `marginTop`, `marginBottom`.
-- Composite `shadow` — массив слоёв, в целом по Format; часть offset/spread задана голым числом `0`, а не `{value, unit}`.
+- The spacing scale is constant `spacing-scale.{0,px,1,2,…}` in `px` or `rem` (both units are official in DTCG).
+- `font.family.regular` / `monospace` are `fontFamily` arrays. However, CSS expressions such as `var(--default-regular-font, 'GitLab Sans')` are inserted into the array — that is no longer a pure font name per the spec.
+- Some font sizes are `$type: "string"` with a `clamp(...)` value. There is no official `string` type in DTCG. For Figma the `convert-clamp-string-to-dimension` preprocessor takes the upper clamp bound and makes `{value, unit}`.
+- Composite `typography` (heading.display, heading.1, …) contains the official fields plus **non-spec** `color`, `marginTop`, `marginBottom`.
+- Composite `shadow` is an array of layers, generally per Format; some offset/spread values are a bare number `0`, not `{value, unit}`.
 
 ### Figma
 
-Направление синка: **код → Figma**, одностороннее, через Figma REST API Variables (`yarn sync-tokens`, `bin/figma_sync_tokens.mjs`). Запускают с ветки `main` в отдельную ветку Figma-файла, затем ревью Design System team.
+Sync direction: **code → Figma**, one-way, through the Figma REST API Variables (`yarn sync-tokens`, `bin/figma_sync_tokens.mjs`). It is run from the `main` branch into a separate Figma-file branch, then reviewed by the Design System team.
 
-Две коллекции:
+Two collections:
 
-1. **Constants** — один режим, примитивы.
-2. **Mode** — режимы `default` и `dark`; сюда попадают semantic и contextual.
+1. **Constants** — one mode, primitives.
+2. **Mode** — modes `default` and `dark`; semantic and contextual tokens go here.
 
-Deprecated в Figma не выгружаются; уже существующую переменную после депрекации нужно руками перенести в группу «deprecated».
+Deprecated tokens are not exported to Figma; an already existing variable must be moved by hand into a “deprecated” group after deprecation.
 
-В гайде использования: переменные с scopes уже GA; компоненты библиотеки завязаны на них; режим задаётся на странице или родительском фрейме (Auto наследует). Константы палитры в тёмном режиме не переключаются — поэтому в макетах и в коде для UI рекомендуют семантику, а не `purple-400`.
+In the usage guide: variables with scopes are already GA; library components are bound to them; the mode is set on the page or a parent frame (Auto inherits). Palette constants do not switch in the dark mode — that is why mocks and code are recommended to use semantics for UI, not `purple-400`.
 
-Для Figma-формата Style Dictionary поддерживает типы: color, dimension, fontWeight, fontFamily, duration, number, string. Composite typography в Figma как один тип не уходит (её либо раскрывают, либо не экспортируют как variable).
+For the Figma format, Style Dictionary supports the types: color, dimension, fontWeight, fontFamily, duration, number, string. Composite typography does not go into Figma as a single type (it is either expanded or not exported as a variable).
 
-### Как компоненты потребляют токены
+### How components consume tokens
 
-Порядок предпочтения в гайде: 1) готовые компоненты, 2) CSS-утилиты Tailwind на custom properties, 3) сами `var(--gl-…)`.
+Preference order in the guide: 1) ready-made components, 2) Tailwind CSS utilities on custom properties, 3) `var(--gl-…)` itself.
 
-Vue-компоненты (например `src/components/base/button/button.scss`) пишут состояния так:
+Vue components (for example `src/components/base/button/button.scss`) write states like this:
 
 ```scss
 background-color: var(--gl-button-default-primary-background-color-default);
@@ -227,105 +227,104 @@ color: var(--gl-button-default-primary-foreground-color-default);
 border: $gl-border-size-1 solid var(--gl-button-default-primary-border-color-default);
 ```
 
-Утилиты вроде `.gl-text-subtle`, `.gl-bg-default` тоже сидят на семантических переменных. Прямые утилиты шкалы (`.gl-text-green-900`, `.gl-bg-white`) объявлены deprecated, потому что constant не имеют значения для тёмной темы.
+Utilities such as `.gl-text-subtle`, `.gl-bg-default` also sit on semantic variables. Direct scale utilities (`.gl-text-green-900`, `.gl-bg-white`) are declared deprecated, because constants have no meaning for the dark theme.
 
-Кастомные исключения для продукта предлагают класть в `:root` / `:root.gl-dark` в отдельном файле, а не раздувать DS.
+Custom product exceptions are suggested to live in `:root` / `:root.gl-dark` in a separate file, rather than inflating the DS.
 
-### Контраст
+### Contrast
 
-Автотестов контраста по всем парам semantic-токенов (текст/фон кнопки и т.д.) в `@gitlab/ui` не найдено.
+Automated contrast tests across all semantic token pairs (button text/background and so on) were not found in `@gitlab/ui`.
 
-Есть точечные проверки:
+There are point checks:
 
-- `src/utils/charts/palette_contrast.spec.js` — WCAG 2 contrast ratio ≥ 3:1 для палитры графиков (критерий 1.4.11).
-- `bin/generate_theme_ramps.mjs` / Leonardo Contrast Colors — генерация цветовых ramp по фиксированным WCAG 2 целям.
+- `src/utils/charts/palette_contrast.spec.js` — WCAG 2 contrast ratio ≥ 3:1 for the chart palette (criterion 1.4.11).
+- `bin/generate_theme_ramps.mjs` / Leonardo Contrast Colors — generation of color ramps against fixed WCAG 2 targets.
 
-High-contrast темы нет, системный `prefers-contrast` в токенном слое не используется.
-
----
-
-## C. Сравнение с Goodlam DS и рекомендации
-
-Ориентиры: `packages/spec/examples/tokens.json`, `packages/spec/schemas/tokens.schema.json`, `docs/04-json-source-of-truth.md`, `docs/05-codegen.md`, `docs/06-figma-to-json-guide.md`.
-
-### Где мы расходимся с DTCG 2025.10
-
-1. Огибающая `meta` + `layers` + `themes` в одном `tokens.json` — не документ Format и не Resolver. Внутренние деревья токенов в целом выровнены. Это уже зафиксировано в 04 как решение v0.
-2. В схеме токена `additionalProperties: false` и нет `$deprecated` — официальный `$deprecated` схема отвергнет.
-3. В enum `$type` есть неспековые `strokeWidth` и `borderRadius`. Нет официальных `cubicBezier`, `border`, `transition`, `gradient`, `strokeStyle`. `typography` и `shadow` в enum есть, но в `typedValue` нет их составных форм — такие значения сейчас не валидируются по структуре.
-4. `dimension.unit` в схеме — любая строка; в спеке только `px` и `rem`.
-5. `color.components` допускает 4 числа; в спеке компоненты зависят от пространства (для srgb — 3), альфа вынесена в `alpha`. Ключевое слово `none` схема не разрешает.
-6. Валидатор понимает только алиасы `{a.b}`; JSON Pointer `$ref` не описан (для v0 достаточно curly-brace, но это отличие от MUST в Format).
-7. `$extends` в схеме группы есть; `$root` как зарезервированное имя токена — нет.
-
-### Что стоит перенять из Pajamas
-
-Слои constant/semantic/contextual по смыслу уже совпадают с нашими base/role/component. Повторять их имена незачем, если не хотим ломать зафиксированную огибающую.
-
-Полезное:
-
-- Запрет использовать примитивы напрямую в компонентах и утилитах; UI только через role/component (у Pajamas — semantic/contextual).
-- Именование «объект + свойство + роль»: `text.color.default`, `background.color.subtle` — однозначнее, чем короткое `text.primary`, и ближе к рекомендации Color Module не сокращать `background`.
-- Состояния кнопки как отдельные токены (`…color.default|hover|focus|active`) в contextual-слое, а не только в `components.json`.
-- `$deprecated` и явная замена в описании.
-- Закоммиченный generate + CI-проверка расхождения (у нас уже есть).
-- `$extensions` с Figma scopes, когда появится выгрузка в Variables.
-- Автотесты контраста пар токенов (текст/фон, акцент/холст) после появления реальных палитр. У Pajamas это сделано узко (графики); нам полезнее покрыть семантические пары, плюс уже принятый runtime-расчёт текста на бренде.
-- Предупреждение Pajamas: не решать тёмную тему ручными `dark:`-оверрайдами констант. Наши атрибуты `data-theme` + `data-contrast` и переопределения в `themes.*` как раз масштабируются к high contrast, которого у них ещё нет. Это оставлять.
-
-### Что не подходит
-
-- Писать режимы как `$value.default` / `$value.dark` — не DTCG Color и не Resolver; ломает «чистый» импорт в инструменты, которые ждут цветовой объект. Наш блок `themes` тоже огибающая, но `$value` токена остаётся стандартным. Так лучше, чем копировать приём Pajamas.
-- Code-first синк в Figma. У нас зафиксировано наоборот: сначала Figma (гайд 06), потом JSON (решение t9u).
-- Тип `string` и `clamp()` в токене размера — вне спеки.
-- Поля `color` / `marginTop` / `marginBottom` внутри typography-токена — вне Format. Наш гид 06 (атомарные Variables + Text styles) ближе к спеке и к ограничениям импорта Figma.
-- Только light/dark без high contrast — у нас standard/high уже зафиксированы.
-- Вставлять `var(...)` внутрь `fontFamily`.
-- Префикс `--gl-` совпадает с GitLab Pajamas (коллизия, если кто-то подключит оба). У нас он уже зафиксирован в 05; менять только если Евгений захочет.
-
-### Рекомендации изменений
-
-**Точно (схема и соответствие спеке, можно делать, не дожидаясь Figma):**
-
-1. Добавить в схему токена `$deprecated` (`true` | `false` | string).
-2. Выровнять enum `$type` с официальным списком: убрать `strokeWidth` и `borderRadius` (это `dimension`; ширину обводки и радиус хранить как dimension), при необходимости добавить `cubicBezier`, `border`, `strokeStyle`, `transition`, `gradient`. Для `typography` и `shadow` описать составные `$value`.
-3. Ограничить `dimension.unit` значениями `px` и `rem`.
-4. Цвет: `components` по числу каналов пространства (для srgb — 3), `alpha` отдельно; `hex` только 6 цифр; при желании разрешить `none`.
-5. В 04/05 явно зафиксировать: режимы не кладём внутрь `$value`; огибающая `themes` (или позже `resolver.json`) остаётся снаружи. Не перенимать `$value.default/$value.dark`.
-6. Правило для авторов: в компонентах и утилитах не ссылаться на `layers.base`, только на role/component.
-
-**Обсудить с Евгением (дизайн и продукт):**
-
-7. Семантические имена: перейти к образцу Pajamas/Color Module (`text.color.default`, `background.color.subtle`, `text.color.heading`) или оставить короткие placeholder-имена (`text.primary`, `background.canvas`) и утвердить словарь, когда он соберёт Figma.
-8. Один `tokens.json` vs набор `*.tokens.json` по категориям плюс (позже) официальный `resolver.json`. Для v0 огибающая удобнее и уже зафиксирована; дробление имеет смысл, когда токенов станет много и понадобится импорт/экспорт Figma по коллекциям (у нас в 06 как раз три коллекции: Base / Role / Component).
-9. Composite typography как в Pajamas или атомарные токены + Text styles, как в гиде 06. Второй вариант лучше стыкуется с официальным typography-типом и с импортом Figma (Figma Variables не принимают массив в font family; Text styles выгрузка Variables не забирает).
-10. Префикс CSS `--gl-`: оставить (уже в 05) или сменить, чтобы не пересекаться с `@gitlab/ui`.
-11. High contrast оставляем (у Pajamas его нет, и они сами пишут, что `dark:`-оверрайды к нему не готовы).
-12. Направление синка с Figma оставляем «сначала макет, потом JSON», как в 06 и t9u. Обратный code→Figma, как у Pajamas, сейчас не нужен.
+There is no high-contrast theme; system `prefers-contrast` is not used in the token layer.
 
 ---
 
-## D. Вопросы к Евгению
+## C. Comparison with Goodlam DS and recommendations
 
-1. Именование семантики: как у Pajamas (`text.color.default`, `background.color.subtle`) или короче, как в текущем placeholder (`text.primary`, `background.canvas`)?
-2. Когда токены приедут из Figma: оставляем один `tokens.json` или дробим на файлы по коллекциям/слоям?
-3. Подтверждаем направление Figma → JSON (гид 06), а не выгрузку из кода в Figma, как у Pajamas?
-4. Префикс `--gl-` совпадает с GitLab Pajamas. Оставляем или переименовываем?
-5. Типографику в JSON делаем составными токенами (`$type: typography`) или атомарными переменными плюс Text styles в Figma, как сейчас в гиде 06?
+References: `packages/spec/examples/tokens.json`, `packages/spec/schemas/tokens.schema.json`, `docs/04-json-source-of-truth.md`, `docs/05-codegen.md`, `docs/06-figma-to-json-guide.md`.
 
-High contrast и то, что режимы не живут внутри `$value` цвета, предлагаю не пересматривать: это уже зафиксировано и лучше стыкуется с DTCG Resolver, чем приём Pajamas.
+### Where we diverge from DTCG 2025.10
 
-## Решения t13u (1 декабря 2026, Europe/Berlin)
+1. The `meta` + `layers` + `themes` envelope in a single `tokens.json` is neither a Format document nor a Resolver. The inner token trees are generally aligned. This is already recorded in 04 as a v0 decision.
+2. The token schema has `additionalProperties: false` and no `$deprecated` — official `$deprecated` will be rejected by the schema.
+3. The `$type` enum includes non-spec `strokeWidth` and `borderRadius`. Official `cubicBezier`, `border`, `transition`, `gradient`, and `strokeStyle` are missing. `typography` and `shadow` are in the enum, but `typedValue` has no composite forms for them — such values are not currently validated by structure.
+4. `dimension.unit` in the schema is any string; in the spec only `px` and `rem`.
+5. `color.components` allows 4 numbers; in the spec the components depend on the space (3 for srgb), and alpha lives in `alpha`. The keyword `none` is not allowed by the schema.
+6. The validator understands only `{a.b}` aliases; JSON Pointer `$ref` is not described (curly-brace is enough for v0, but this differs from the MUST in Format).
+7. `$extends` exists in the group schema; `$root` as a reserved token name does not.
 
-Евгений ответил на открытые вопросы этого исследования; решения внесены в схемы, примеры, генератор и документы 04–06. Кратко:
+### What is worth adopting from Pajamas
 
-1. Имена ролевых и компонентных токенов — длинные и конкретные, в стиле Pajamas (`text.color.default`, `button.primary.background.color.hover`): так их проще искать в коде.
-2. Токены разбиты на коллекции и файлы `base`, `role`, `components`. В Figma — три коллекции Variables; коллекция components скрыта от публикации библиотеки.
-3. Синк Figma ↔ JSON двусторонний, но первичен JSON: при конфликте побеждает JSON, правки из Figma попадают в репозиторий только после проверки и ревью.
-4. Префикс CSS-переменных Goodlam — `--gd-` (не `--gl-`, чтобы не совпадать с Pajamas).
-5. Типографика: атомарные токены размеров в JSON, Text styles в Figma, шрифтовые пары и расстояния между ними — в `rules.json`. Конкретные значения задаёт Евгений; в примерах только placeholder / example.
+The constant/semantic/contextual layers already match our base/role/component in meaning. There is no need to repeat their names if we do not want to break the recorded envelope.
 
-Также принято из рекомендаций «точно»: `$deprecated` в схеме, выравнивание `$type` и форматов color/dimension со спецификацией DTCG 2025.10, правило «компоненты не ссылаются на base», заготовка тестов контраста пар.
+Useful:
 
-Исторические замечания выше про `--gl-` относятся к GitLab Pajamas, не к текущему префиксу Goodlam.
+- A ban on using primitives directly in components and utilities; UI only through role/component (in Pajamas — semantic/contextual).
+- Naming as “object + property + role”: `text.color.default`, `background.color.subtle` — more unambiguous than the short `text.primary`, and closer to the Color Module recommendation not to abbreviate `background`.
+- Button states as separate tokens (`…color.default|hover|focus|active`) in the contextual layer, not only in `components.json`.
+- `$deprecated` and an explicit replacement in the description.
+- A committed generate + a CI drift check (we already have this).
+- `$extensions` with Figma scopes, when an export to Variables appears.
+- Automated contrast tests of token pairs (text/background, accent/canvas) after real palettes arrive. Pajamas does this narrowly (charts); it is more useful for us to cover semantic pairs, plus the already accepted runtime calculation of on-brand text.
+- Pajamas’ warning: do not solve the dark theme with manual `dark:` overrides of constants. Our `data-theme` + `data-contrast` attributes and the overrides in `themes.*` scale to high contrast, which they do not have yet. Keep this.
 
+### What does not fit
+
+- Writing modes as `$value.default` / `$value.dark` — neither DTCG Color nor Resolver; it breaks a “clean” import into tools that expect a color object. Our `themes` block is also an envelope, but a token’s `$value` stays standard. That is better than copying the Pajamas approach.
+- Code-first sync into Figma. We have recorded the opposite: Figma first (guide 06), then JSON (decision t9u).
+- The `string` type and `clamp()` in a size token — outside the spec.
+- The `color` / `marginTop` / `marginBottom` fields inside a typography token — outside Format. Our guide 06 (atomic Variables + Text styles) is closer to the spec and to Figma import limits.
+- Only light/dark without high contrast — standard/high are already recorded for us.
+- Inserting `var(...)` inside `fontFamily`.
+- The `--gl-` prefix coincides with GitLab Pajamas (a collision if someone includes both). For us it is already recorded in 05; change it only if Evgeny wants to.
+
+### Recommended changes
+
+**Definite (schema and spec alignment; can be done without waiting for Figma):**
+
+1. Add `$deprecated` (`true` | `false` | string) to the token schema.
+2. Align the `$type` enum with the official list: remove `strokeWidth` and `borderRadius` (these are `dimension`; store stroke width and radius as dimension), and if needed add `cubicBezier`, `border`, `strokeStyle`, `transition`, `gradient`. Describe composite `$value` for `typography` and `shadow`.
+3. Restrict `dimension.unit` to `px` and `rem`.
+4. Color: `components` by the number of channels of the space (3 for srgb), `alpha` separately; `hex` only 6 digits; optionally allow `none`.
+5. In 04/05, record explicitly: modes are not placed inside `$value`; the `themes` envelope (or later `resolver.json`) stays outside. Do not adopt `$value.default/$value.dark`.
+6. Authoring rule: in components and utilities do not alias `layers.base`, only role/component.
+
+**Discuss with Evgeny (design and product):**
+
+7. Semantic names: move to the Pajamas/Color Module pattern (`text.color.default`, `background.color.subtle`, `text.color.heading`) or keep the short placeholder names (`text.primary`, `background.canvas`) and approve a vocabulary when he assembles Figma.
+8. One `tokens.json` vs a set of `*.tokens.json` by category plus (later) an official `resolver.json`. For v0 the envelope is more convenient and already recorded; splitting makes sense when there are many tokens and Figma import/export by collection is needed (in 06 we have exactly three collections: Base / Role / Component).
+9. Composite typography as in Pajamas, or atomic tokens + Text styles, as in guide 06. The second option fits the official typography type and Figma import better (Figma Variables do not accept an array in font family; Variables export does not capture Text styles).
+10. CSS prefix `--gl-`: keep it (already in 05) or change it so it does not collide with `@gitlab/ui`.
+11. Keep high contrast (Pajamas does not have it, and they themselves write that `dark:` overrides are not ready for it).
+12. Keep the Figma sync direction “mock first, then JSON”, as in 06 and t9u. The reverse code→Figma, as in Pajamas, is not needed now.
+
+---
+
+## D. Questions for Evgeny
+
+1. Semantic naming: like Pajamas (`text.color.default`, `background.color.subtle`) or shorter, as in the current placeholder (`text.primary`, `background.canvas`)?
+2. When tokens arrive from Figma: keep one `tokens.json`, or split into files by collection/layer?
+3. Confirm the Figma → JSON direction (guide 06), not an export from code into Figma, as in Pajamas?
+4. The `--gl-` prefix coincides with GitLab Pajamas. Keep it or rename?
+5. Do we do typography in JSON as composite tokens (`$type: typography`) or as atomic variables plus Text styles in Figma, as currently in guide 06?
+
+I suggest not revisiting high contrast and the fact that modes do not live inside a color `$value`: this is already recorded and fits the DTCG Resolver better than the Pajamas approach.
+
+## t13u decisions (1 December 2026, Europe/Berlin)
+
+Evgeny answered the open questions of this research; the decisions were applied to the schemas, examples, generator, and documents 04–06. In brief:
+
+1. Role and component token names are long and specific, in the Pajamas style (`text.color.default`, `button.primary.background.color.hover`): they are easier to search for in code.
+2. Tokens are split into the collections and files `base`, `role`, `components`. In Figma there are three Variables collections; the components collection is hidden from library publishing.
+3. Figma ↔ JSON sync is bidirectional, but JSON is primary: on a conflict, JSON wins; edits from Figma enter the repository only after review.
+4. The Goodlam CSS variable prefix is `--gd-` (not `--gl-`, so it does not coincide with Pajamas).
+5. Typography: atomic size tokens in JSON, Text styles in Figma, font pairings and the distances between them in `rules.json`. Evgeny sets the concrete values; the examples have only placeholder / example.
+
+Also accepted from the “definite” recommendations: `$deprecated` in the schema, alignment of `$type` and the color/dimension formats with the DTCG 2025.10 specification, the “components do not alias base” rule, and a draft of contrast-pair tests.
+
+Historical remarks above about `--gl-` refer to GitLab Pajamas, not to the current Goodlam prefix.

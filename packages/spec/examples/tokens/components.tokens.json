@@ -1,12 +1,12 @@
 {
   "$schema": "../../schemas/token-collection.schema.json",
-  "$description": "Component. Скрыта от публикации в Figma. Ссылки только на role, не на base.",
+  "$description": "Component. Hidden from publishing in Figma. Aliases role only, never base.",
   "button": {
     "border": {
       "radius": {
         "$type": "dimension",
         "$value": "{control.border.radius}",
-        "$description": "Радиус кнопки.",
+        "$description": "Button radius.",
         "$extensions": {
           "com.goodlam": {
             "source": "mapped",
@@ -18,7 +18,7 @@
     "padding-inline": {
       "$type": "dimension",
       "$value": "{control.padding-inline}",
-      "$description": "Горизонтальный паддинг кнопки.",
+      "$description": "Button horizontal padding.",
       "$extensions": {
         "com.goodlam": {
           "source": "mapped",
@@ -29,7 +29,7 @@
     "padding-block": {
       "$type": "dimension",
       "$value": "{control.padding-block}",
-      "$description": "Вертикальный паддинг кнопки.",
+      "$description": "Button vertical padding.",
       "$extensions": {
         "com.goodlam": {
           "source": "mapped",
@@ -41,7 +41,7 @@
       "size": {
         "$type": "dimension",
         "$value": "{text.font.size.sm}",
-        "$description": "Размер шрифта кнопки.",
+        "$description": "Button font size.",
         "$extensions": {
           "com.goodlam": {
             "source": "mapped",
@@ -52,7 +52,7 @@
       "weight": {
         "$type": "fontWeight",
         "$value": "{text.font.weight.medium}",
-        "$description": "Начертание кнопки.",
+        "$description": "Button font weight.",
         "$extensions": {
           "com.goodlam": {
             "source": "mapped",
@@ -63,7 +63,7 @@
       "family": {
         "$type": "fontFamily",
         "$value": "{text.font.family.sans}",
-        "$description": "Семейство шрифта кнопки.",
+        "$description": "Button font family.",
         "$extensions": {
           "com.goodlam": {
             "source": "mapped",
@@ -75,7 +75,7 @@
     "disabled-opacity": {
       "$type": "number",
       "$value": "{control.disabled-opacity}",
-      "$description": "Прозрачность disabled-состояния.",
+      "$description": "Disabled-state opacity.",
       "$extensions": {
         "com.goodlam": {
           "source": "mapped",
@@ -89,7 +89,7 @@
           "default": {
             "$type": "color",
             "$value": "{brand.color.default}",
-            "$description": "Заливка primary-кнопки — бренд.",
+            "$description": "Primary button fill — the brand color.",
             "$extensions": {
               "com.goodlam": {
                 "source": "mapped",
@@ -104,7 +104,7 @@
           "default": {
             "$type": "color",
             "$value": "{text.color.on-brand}",
-            "$description": "Текст primary-кнопки.",
+            "$description": "Primary button text.",
             "$extensions": {
               "com.goodlam": {
                 "source": "mapped",
@@ -121,7 +121,7 @@
           "default": {
             "$type": "color",
             "$value": "{background.color.transparent}",
-            "$description": "Заливка secondary.",
+            "$description": "Secondary fill.",
             "$extensions": {
               "com.goodlam": {
                 "source": "mapped",
@@ -136,7 +136,7 @@
           "default": {
             "$type": "color",
             "$value": "{text.color.default}",
-            "$description": "Текст secondary.",
+            "$description": "Secondary text.",
             "$extensions": {
               "com.goodlam": {
                 "source": "mapped",
@@ -151,7 +151,7 @@
           "default": {
             "$type": "color",
             "$value": "{text.color.secondary}",
-            "$description": "Обводка secondary.",
+            "$description": "Secondary border.",
             "$extensions": {
               "com.goodlam": {
                 "source": "mapped",
@@ -168,7 +168,7 @@
           "default": {
             "$type": "color",
             "$value": "{background.color.transparent}",
-            "$description": "Заливка ghost.",
+            "$description": "Ghost fill.",
             "$extensions": {
               "com.goodlam": {
                 "source": "mapped",
@@ -183,7 +183,7 @@
           "default": {
             "$type": "color",
             "$value": "{text.color.default}",
-            "$description": "Текст ghost.",
+            "$description": "Ghost text.",
             "$extensions": {
               "com.goodlam": {
                 "source": "mapped",

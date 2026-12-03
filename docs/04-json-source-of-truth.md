@@ -1,87 +1,87 @@
 # 0.3. JSON source of truth
 
-Схемы и JSON source of truth лежат в пакете `@goodlam/spec` (`packages/spec`), а не в `@goodlam/tokens`. SoT включает пять документов (tokens, components, rules, anti-slop, reasoning); пакет токенов — *потребитель* токенов (генерация CSS/TS и runtime-хелпер бренда), а не владелец всех схем.
+Schemas and the JSON source of truth live in the `@goodlam/spec` package (`packages/spec`), not in `@goodlam/tokens`. The source of truth includes five documents (tokens, components, rules, anti-slop, reasoning); the tokens package is a *consumer* of the tokens (CSS/TS generation and the runtime brand helper), not the owner of every schema.
 
-Валидация: JSON Schema draft 2020-12 и ajv 8. В карточке 0.3 как вариант указан и Zod; выбран один источник схем (JSON Schema), чтобы файлы можно было проверять вне TypeScript. Генерацию Zod из схем не делали — при необходимости позже.
+Validation: JSON Schema draft 2020-12 and ajv 8. Card 0.3 also named Zod as an option; a single schema source (JSON Schema) was chosen so the files can be checked outside TypeScript. Zod was not generated from the schemas — later, if needed.
 
-Проверка: `pnpm validate` (схемы и check генератора). Подключено в локальный CI.
+Check: `pnpm validate` (schemas and the generator check). Wired into local CI.
 
-## Токены: манифест и коллекции
+## Tokens: manifest and collections
 
-Значения токенов выровнены с [DTCG Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) и [Color Module](https://www.designtokens.org/tr/2025.10/color/) (зафиксировано):
+Token values are aligned with the [DTCG Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) and the [Color Module](https://www.designtokens.org/tr/2025.10/color/) (recorded):
 
-- токен — объект с `$value` (обязательно), опционально `$type`, `$description`, `$extensions`, `$deprecated` (`true`, `false` или строка с пояснением);
-- имена без `$` в начале и без символов `{`, `}`, `.`;
-- цвет — `{ "colorSpace", "components", "alpha"?, "hex"? }`, не «голая» hex-строка; `components` — только каналы цветового пространства (для sRGB три числа), прозрачность — в `alpha`, не четвёртым компонентом; `hex` — строго шесть цифр (`#ffffff`, не `#fff`);
-- размер — `{ "value", "unit" }`, единица только `px` или `rem`;
-- `$type` — официальные типы DTCG 2025.10 (атомарные `color`, `dimension`, `fontFamily`, `fontWeight`, `duration`, `cubicBezier`, `number` и составные `typography`, `shadow`, `border`, `strokeStyle`, `transition`, `gradient`). Неспековые `strokeWidth` / `borderRadius` не используем: это `dimension`;
-- составной `typography` содержит только `fontFamily`, `fontSize`, `fontWeight`, `letterSpacing`, `lineHeight` (без цвета и отступов);
-- ссылки — `{group.token}`.
+- a token is an object with `$value` (required) and optional `$type`, `$description`, `$extensions`, `$deprecated` (`true`, `false`, or a string with an explanation);
+- names must not start with `$` and must not contain `{`, `}`, or `.`;
+- color is `{ "colorSpace", "components", "alpha"?, "hex"? }`, not a “bare” hex string; `components` are only the color-space channels (three numbers for sRGB); transparency lives in `alpha`, not as a fourth component; `hex` is strictly six digits (`#ffffff`, not `#fff`);
+- dimension is `{ "value", "unit" }`, and the unit may only be `px` or `rem`;
+- `$type` uses the official DTCG 2025.10 types (atomic `color`, `dimension`, `fontFamily`, `fontWeight`, `duration`, `cubicBezier`, `number` and composite `typography`, `shadow`, `border`, `strokeStyle`, `transition`, `gradient`). Non-spec `strokeWidth` / `borderRadius` are not used: those are `dimension`;
+- a composite `typography` contains only `fontFamily`, `fontSize`, `fontWeight`, `letterSpacing`, `lineHeight` (no color or spacing);
+- references are `{group.token}`.
 
-Огибающая Goodlam: `examples/tokens.json` — это **манифест**. Он описывает `meta`, оси отображения (`axes`: theme, mode, viewport), ссылки на три коллекции и комбинации темы и режима. Сами деревья токенов лежат в отдельных файлах:
+The Goodlam envelope: `examples/tokens.json` is a **manifest**. It describes `meta`, the display axes (`axes`: theme, mode, viewport), links to the three collections, and the theme/mode combinations. The token trees themselves live in separate files:
 
 - `examples/tokens/base.tokens.json`
 - `examples/tokens/role.tokens.json`
 - `examples/tokens/components.tokens.json`
-- оверлеи: `examples/tokens/themes/dark-base.tokens.json`, `light-high-contrast.tokens.json`, `dark-high-contrast.tokens.json` (для light/base отдельного файла нет: это значения коллекций по умолчанию).
+- overlays: `examples/tokens/themes/dark-base.tokens.json`, `light-high-contrast.tokens.json`, `dark-high-contrast.tokens.json` (there is no separate file for light/base: those are the collection defaults).
 
-Ось `theme` — `light` | `dark`. Ось `mode` — `base` | `high-contrast` и задумана расширяемой (позже можно добавить инклюзивные режимы, например под типы дальтонизма). Старые имена `standard` / `high` в CSS сохранены как синонимы (`data-contrast`). В Format Module нет первоклассных слоёв; темы в стандарте описывает [Resolver Module 2025.10](https://www.designtokens.org/tr/2025.10/resolver/). Отдельный `resolver.json` в v0 не используем. Режимы **не** кладём внутрь `$value`.
+The `theme` axis is `light` | `dark`. The `mode` axis is `base` | `high-contrast` and is intended to be extensible (inclusive modes, for example for types of colour blindness, can be added later). The old CSS names `standard` / `high` are kept as synonyms (`data-contrast`). The Format Module has no first-class layers; themes in the standard are described by the [Resolver Module 2025.10](https://www.designtokens.org/tr/2025.10/resolver/). A separate `resolver.json` is not used in v0. Modes are **not** placed inside `$value`.
 
-### Слои и имена
+### Layers and names
 
-- **base** — примитивы (палитра, пространство, радиус, атомарная типографика). Не зависят от темы.
-- **role** — семантика. Здесь живёт сменяемый `brand.color.default` (`$extensions.com.goodlam.userEditable: true`), по умолчанию ссылка на `color.green.500`. Hover бренда в этом съёме Figma не задан, токена `brand.color.hover` нет. Имена длинные и конкретные, в стиле Pajamas: `text.color.default`, `background.color.subtle`. Их проще искать в коде.
-- **component** — привязки Button, тоже с длинными именами: `button.primary.background.color.hover`. Компонентные токены **не ссылаются на base**, только на role (или на другие component). Валидатор это проверяет. Поэтому в role есть прокси вроде `text.font.size.sm` и `control.border.radius`.
+- **base** — primitives (palette, space, radius, atomic typography). Theme-independent.
+- **role** — semantics. This is where the swappable `brand.color.default` lives (`$extensions.com.goodlam.userEditable: true`), aliased by default to `color.green.500`. Brand hover was not defined in this Figma intake, so there is no `brand.color.hover` token. Names are long and specific, in the Pajamas style: `text.color.default`, `background.color.subtle`. They are easier to search for in code.
+- **component** — Button bindings, also with long names: `button.primary.background.color.hover`. Component tokens **do not alias base**, only role (or other component tokens). The validator checks this. That is why role has proxies such as `text.font.size.sm` and `control.border.radius`.
 
-В Figma это три коллекции Variables (Base / Role / Component). Коллекция Component скрыта от публикации библиотеки (`hiddenFromPublishing`), чтобы дизайнеры в проектах не видели лишних компонентных переменных. Соответствие записано в манифесте (`collections.*.figma`).
+In Figma these are three Variables collections (Base / Role / Component). The Component collection is hidden from library publishing (`hiddenFromPublishing`) so designers in projects do not see extra component variables. The mapping is recorded in the manifest (`collections.*.figma`).
 
-### Типографика
+### Typography
 
-- Семейство по умолчанию — Inter variable с Google Fonts (`font.family.sans`), по решению t16u. В Figma CORE был Rooftop; в JSON используем Inter.
-- Пять начертаний: `font.weight.light|regular|medium|semibold|bold` (300–700).
-- 12 ролей с адаптивными `typography.size.*` и `typography.line-height.*` (desktop / tablet / mobile из переменных `.typography`). Адаптив лежит в `$extensions.com.goodlam.viewport`; CSS-брейкпоинты 768/1024 — черновик, в Figma их не было.
-- Трекинг — токены `letter-spacing.*` типа `number`: процент кегля (как в Figma). В CSS это `em` (`-2.3` → `-0.023em`).
-- Составные стили `text.style.{role}.{weight}` — официальный DTCG `typography` (12 ролей × 5 весов).
-- В `rules.json` — принятые правила пар (display/heading + `body-primary` medium), адаптивные отступы с доски 19:87 и формулы шкал. Подробности — в [07](07-token-scales-and-modes.md).
+- The default family is Inter variable from Google Fonts (`font.family.sans`), per the t16u decision. In Figma CORE it was Rooftop; the JSON uses Inter.
+- Five weights: `font.weight.light|regular|medium|semibold|bold` (300–700).
+- 12 roles with adaptive `typography.size.*` and `typography.line-height.*` (desktop / tablet / mobile from the `.typography` variables). Adaptivity lives in `$extensions.com.goodlam.viewport`; the 768/1024 CSS breakpoints are a draft and were not in Figma.
+- Tracking is the `letter-spacing.*` tokens of type `number`: a percent of the font size (as in Figma). In CSS this is `em` (`-2.3` → `-0.023em`).
+- Composite styles `text.style.{role}.{weight}` — official DTCG `typography` (12 roles × 5 weights).
+- `rules.json` holds the accepted pairing rules (display/heading + `body-primary` medium), adaptive gaps from board 19:87, and the scale formulas. Details are in [07](07-token-scales-and-modes.md).
 
-### Темы и бренд
+### Themes and brand
 
-Темы: `light` и `dark`. Режимы отображения: **base** и **high-contrast** (черновик, сгенерирован по правилам контраста). Значения коллекций соответствуют light / base (Figma day); остальные комбинации задают переопределения. Neutral берётся из Figma variables; расхождения с доской перечислены в [07](07-token-scales-and-modes.md) и во `figma-intake-notes.md`.
+Themes: `light` and `dark`. Display modes: **base** and **high-contrast** (a draft, generated from contrast rules). Collection values correspond to light / base (Figma day); the other combinations supply overrides. Neutral comes from Figma variables; discrepancies with the board are listed in [07](07-token-scales-and-modes.md) and in `figma-intake-notes.md`.
 
-`text.color.on-brand` в JSON — только запасное значение до расчёта в runtime (чёрный, потому что на `#00fb64` он контрастнее белого). Цвет текста на бренде считает `applyBrand` (см. [05](05-codegen.md)).
+`text.color.on-brand` in JSON is only a fallback until the runtime calculation (black, because on `#00fb64` it contrasts better than white). On-brand text color is computed by `applyBrand` (see [05](05-codegen.md)).
 
-RTL: зафиксирован в 0.1. Стратегия в `meta.rtl` — CSS logical properties. Отступы названы `padding-inline` / `padding-block`.
+RTL: recorded in 0.1. The strategy in `meta.rtl` is CSS logical properties. Spacing tokens are named `padding-inline` / `padding-block`.
 
-Базовый зелёный в base оставлен `#00fb64`. Бренд задаётся в role.
+The base green in base is kept as `#00fb64`. The brand is set in role.
 
-### Синхронизация с Figma
+### Sync with Figma
 
-Синк между Figma и JSON идёт в обе стороны, но **первичен JSON**: при конфликте побеждает JSON. Изменения из Figma попадают в JSON только после проверки и ревью. Правило записано в `meta.sync.figma`. Подробности процесса — в [06](06-figma-to-json-guide.md).
+Sync between Figma and JSON goes both ways, but **JSON is primary**: on a conflict, JSON wins. Changes from Figma enter the JSON only after review. The rule is recorded in `meta.sync.figma`. Process details are in [06](06-figma-to-json-guide.md).
 
 ## components.json
 
-Описан только существующий Button: anatomy (`root` — RAC `Button`, отдельных слотов иконки нет), варианты `primary` / `secondary` / `ghost` (как в коде), состояния RAC (`hovered`, `pressed`, `focused`, `focus-visible`, `disabled`, `pending`), привязки к токенам (включая hover), a11y, основание `react-aria-components/Button`.
+Only the existing Button is described: anatomy (`root` is the RAC `Button`; there are no separate icon slots), variants `primary` / `secondary` / `ghost` (as in the code), RAC states (`hovered`, `pressed`, `focused`, `focus-visible`, `disabled`, `pending`), token bindings (including hover), a11y, and the `react-aria-components/Button` primitive.
 
-Ось **size** в файле **нет**: размеры кнопки будут заданы в Figma, затем появятся в JSON. Выдуманные sm/md/lg убраны.
+There is **no size** axis in the file: button sizes will be defined in Figma and then appear in the JSON. Invented sm/md/lg values were removed.
 
 ## rules / anti-slop / reasoning
 
-В `rules.json` теперь принятые правила шкал, пар, отступов, режимов и контраста по съёму Figma и t16u. `anti-slop.json` и `reasoning.json` по-прежнему содержат заготовки со статусом example/proposal. Правила из отдельного продукта Antislop не переносились.
+`rules.json` now holds accepted rules for scales, pairings, gaps, modes, and contrast from the Figma intake and t16u. `anti-slop.json` and `reasoning.json` still contain drafts with example/proposal status. Rules from the separate Antislop product were not copied over.
 
-## Проверки сверх JSON Schema
+## Checks beyond JSON Schema
 
-Скрипт `packages/spec/scripts/validate.mjs` дополнительно:
+The script `packages/spec/scripts/validate.mjs` additionally:
 
-- собирает манифест, коллекции и файлы тем в один документ;
-- резолвит alias-ссылки по слоям и по каждой теме (ошибка, если цель не найдена или есть цикл);
-- требует `brand.color.default` с `userEditable: true`;
-- запрещает компонентным токенам ссылаться на base;
-- проверяет, что example/proposal записи в rules, anti-slop и reasoning явно помечены как EXAMPLE / PROPOSAL / PLACEHOLDER.
+- assembles the manifest, collections, and theme files into one document;
+- resolves alias references across layers and for each theme (an error if the target is missing or there is a cycle);
+- requires `brand.color.default` with `userEditable: true`;
+- forbids component tokens from aliasing base;
+- checks that example/proposal entries in rules, anti-slop, and reasoning are explicitly labelled EXAMPLE / PROPOSAL / PLACEHOLDER.
 
-Тесты контраста пар (текст на фоне, текст на бренде, primary-кнопка) гоняются для всех комбинаций theme × mode в `@goodlam/tokens` (`tests/contrast-pairs.test.ts`).
+Contrast-pair tests (text on background, text on brand, primary button) run for every theme × mode combination in `@goodlam/tokens` (`tests/contrast-pairs.test.ts`).
 
-## Отложено (не блокирует 0.3)
+## Deferred (does not block 0.3)
 
-- Постоянный URL в `$id` схем — вместе с доменом docs (карточка 0.2, домен пока не выбран).
-- Zod из JSON Schema — только если понадобится позже.
-- Полноценный DTCG `*.resolver.json` — если понадобится совместимость с внешними резолверами; в v0 достаточно манифеста и файлов тем.
+- A stable URL in the schema `$id` — together with the docs domain (card 0.2; the domain has not been chosen yet).
+- Zod from JSON Schema — only if it is needed later.
+- A full DTCG `*.resolver.json` — if compatibility with external resolvers is needed; in v0 the manifest and theme files are enough.

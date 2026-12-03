@@ -1,160 +1,160 @@
-# Как устроить Figma, чтобы она совпадала с JSON source of truth
+# How to set Figma up so it matches the JSON source of truth
 
-Этот гид для работы в Figma: палитры, шрифты, пары шрифтов, типографика, отступы, компоненты. Коллекции, режимы и имена должны совпадать с JSON. Значения в репозитории собраны из съёма Figma DS-for-agents и решений t16u. Дальнейшие правки в Figma попадают в JSON только после проверки; при конфликте побеждает JSON.
+This guide is for work in Figma: palettes, fonts, font pairings, typography, spacing, components. Collections, modes, and names must match the JSON. Values in the repository were assembled from the DS-for-agents Figma intake and the t16u decisions. Later edits in Figma enter the JSON only after review; on a conflict, JSON wins.
 
-Подробности формата JSON — в документе [04 — JSON source of truth](04-json-source-of-truth.md). Как из JSON получаются CSS-переменные и как считается текст на бренде — в [05 — Стандарт генерации](05-codegen.md).
+JSON format details are in [04 — JSON source of truth](04-json-source-of-truth.md). How CSS variables are produced from the JSON and how on-brand text is computed is in [05 — Codegen standard](05-codegen.md).
 
-## JSON первичнее, синк двусторонний
+## JSON is primary, sync is bidirectional
 
-Между Figma и JSON нужен синк в обе стороны, но **первичен JSON**. При конфликте побеждает JSON. Изменения, сделанные в Figma, попадают в репозиторий только после проверки и ревью — не автоматически и не в обход просмотра.
+Sync between Figma and JSON must go both ways, but **JSON is primary**. On a conflict, JSON wins. Changes made in Figma enter the repository only after review — not automatically and not by bypassing review.
 
-Практический порядок:
+Practical order:
 
-1. Источник правды — файлы в `@goodlam/spec` (`tokens.json` + `tokens/*.tokens.json` + `tokens/themes/*`).
-2. Из JSON можно импортировать переменные в Figma (встроенный импорт DTCG или плагин), чтобы библиотека совпала с репозиторием.
-3. Правки в Figma (новые режимы, hover бренда, typography values) выгружаются в DTCG-файлы, сверяются с манифестом и коллекциями и вливаются в JSON только после ревью.
-4. Если экспорт из Figma и текущий JSON расходятся, оставляем JSON, пока расхождение не принято сознательно.
+1. The source of truth is the files in `@goodlam/spec` (`tokens.json` + `tokens/*.tokens.json` + `tokens/themes/*`).
+2. Variables can be imported from the JSON into Figma (built-in DTCG import or a plugin) so the library matches the repository.
+3. Edits in Figma (new modes, brand hover, typography values) are exported to DTCG files, checked against the manifest and collections, and merged into the JSON only after review.
+4. If a Figma export and the current JSON diverge, keep the JSON until the divergence is accepted deliberately.
 
-Коллекция **Component** в библиотеке Figma должна быть **скрыта от публикации** (`hidden from publishing`), чтобы дизайнеры в проектных файлах не видели множество компонентных переменных. В манифесте это поле `collections.component.figma.hiddenFromPublishing: true`.
+The **Component** collection in the Figma library must be **hidden from publishing**, so designers in project files do not see a mass of component variables. In the manifest this is `collections.component.figma.hiddenFromPublishing: true`.
 
-## Три коллекции Variables
+## Three Variables collections
 
-В Figma одна коллекция переменных = один набор режимов (modes). Двух независимых осей «тема» и «контраст» в одной коллекции нет. Поэтому контрастные темы лучше заложить **четырьмя режимами**, а не двумя коллекциями «крест-накрест».
+In Figma one variable collection = one set of modes. Two independent “theme” and “contrast” axes cannot live in one collection. Therefore contrast themes are better laid out as **four modes**, not as two collections crossed against each other.
 
-Тема (light/dark, в Figma — day/night) и режим отображения (base / high-contrast) — разные оси. High contrast в JSON сгенерирован автоматически и помечен как черновик; в Figma его пока нет. Системный `prefers-contrast: more` подхватывается в CSS, если страница сама не задала режим. Позже в ось mode можно добавить инклюзивные режимы.
+Theme (light/dark, in Figma — day/night) and display mode (base / high-contrast) are different axes. High contrast in the JSON was generated automatically and is marked as a draft; it is not in Figma yet. System `prefers-contrast: more` is picked up in CSS if the page itself has not set a mode. Inclusive modes can later be added to the mode axis.
 
-Имена ролевых и компонентных переменных — **длинные и конкретные**, в стиле Pajamas: их проще искать в коде. В Figma группы разделяются `/`, в JSON — `.` (`text/color/default` → `text.color.default`).
+Role and component variable names are **long and specific**, in the Pajamas style: they are easier to search for in code. In Figma, groups are separated by `/`, in JSON by `.` (`text/color/default` → `text.color.default`).
 
-### 1. Base (примитивы)
+### 1. Base (primitives)
 
-Один режим, например `Default`. Здесь сырые значения, которые не меняются от светлой/тёмной темы:
+One mode, for example `Default`. Here are the raw values that do not change with the light/dark theme:
 
-- цвет: нейтральная шкала (`color/neutral/0` … `color/neutral/1000`), семя бренда (`color/accent`);
-- отступы и размеры (`space/1`, `space/2`, …);
-- радиус (`radius/md`);
-- атомарная типографика: размер, межстрочный интервал, трекинг, начертание, семейство (`font/size/sm`, `font/line-height/default`, `font/letter-spacing/default`, `font/weight/medium`, `font/family/sans` и отдельное семейство для заголовков, если будет пара шрифтов).
+- color: the neutral scale (`color/neutral/0` … `color/neutral/1000`), the brand seed (`color/accent`);
+- spacing and size (`space/1`, `space/2`, …);
+- radius (`radius/md`);
+- atomic typography: size, line height, tracking, weight, family (`font/size/sm`, `font/line-height/default`, `font/letter-spacing/default`, `font/weight/medium`, `font/family/sans`, and a separate heading family if there is a font pairing).
 
-В JSON это файл `tokens/base.tokens.json`. В Figma имена с `/` — это нормально: при экспорте в DTCG они обычно становятся вложенными группами (`color.neutral.900`). В именах нельзя использовать `{`, `}` и `.`.
+In JSON this is the file `tokens/base.tokens.json`. `/` in Figma names is fine: on export to DTCG they usually become nested groups (`color.neutral.900`). Names must not use `{`, `}`, or `.`.
 
-### 2. Role (смысл)
+### 2. Role (meaning)
 
-Четыре режима, слева направо (первый — режим по умолчанию):
+Four modes, left to right (the first is the default mode):
 
 1. `Light`
-2. `Light High` — высокий контраст
+2. `Light High` — high contrast
 3. `Dark`
-4. `Dark High` — высокий контраст
+4. `Dark High` — high contrast
 
-Здесь семантические цвета и ролевые прокси, на которые ссылаются компоненты:
+Here are the semantic colors and role proxies that components alias:
 
-- фон: `background/color/default`, `background/color/subtle`;
-- текст: `text/color/default`;
-- рамка и фокус: `border/color/default`, `focus/ring/color/default`;
-- **бренд и его hover**: `brand/color/default`, `brand/color/hover`;
-- типографика и контролы, чтобы компоненты не ссылались на Base: `text/font/size/sm`, `control/border/radius` и т.д.
+- background: `background/color/default`, `background/color/subtle`;
+- text: `text/color/default`;
+- border and focus: `border/color/default`, `focus/ring/color/default`;
+- **brand and its hover**: `brand/color/default`, `brand/color/hover`;
+- typography and controls, so components do not alias Base: `text/font/size/sm`, `control/border/radius`, and so on.
 
-Переменная бренда: `brand/color/default`. Это та, которую в продукте можно будет сменить одной настройкой. В JSON ей соответствует `brand.color.default` в коллекции role, с пометкой «можно менять».
+The brand variable: `brand/color/default`. This is the one that can later be changed in a product with a single setting. In JSON it corresponds to `brand.color.default` in the role collection, marked as editable.
 
-Hover: отдельная переменная `brand/color/hover` **во всех четырёх режимах**. Её задаёте вы в Figma; код формулой её не считает.
+Hover: a separate `brand/color/hover` variable **in all four modes**. You set it in Figma; the code does not compute it with a formula.
 
-**Не задавайте вручную** цвет текста на бренде (`text/color/on-brand` или аналог) как источник истины. В продукте он считается сам: чёрный или белый, что контрастнее к фактической заливке. Если такая переменная понадобится для макета в Figma, это только превью; в source of truth она не источник истины.
+**Do not set by hand** the on-brand text color (`text/color/on-brand` or an equivalent) as a source of truth. In a product it is computed automatically: black or white, whichever contrasts better against the actual fill. If such a variable is needed for a Figma mock, it is only a preview; it is not a source of truth in the source of truth.
 
-В тёмной теме продукт может слегка смягчить пользовательский бренд, если он слишком ярко светится на тёмном холсте (правило и числа — в документе 05). В режиме High это смягчение не включается. Для палитры в Figma рисуйте цвета как есть; смягчение — поведение runtime для пользовательского цвета, не замена ваших режимов.
+In the dark theme a product may slightly soften the user’s brand if it glows too brightly on a dark canvas (the rule and the numbers are in document 05). In High mode this softening is not applied. For the palette in Figma, draw the colors as they are; softening is runtime behaviour for a user color, not a replacement of your modes.
 
-В JSON светлый base лежит в `tokens/role.tokens.json`, остальные комбинации — в `tokens/themes/dark-base.tokens.json`, `light-high-contrast.tokens.json`, `dark-high-contrast.tokens.json`.
+In JSON, light base lives in `tokens/role.tokens.json`; the other combinations live in `tokens/themes/dark-base.tokens.json`, `light-high-contrast.tokens.json`, `dark-high-contrast.tokens.json`.
 
-### 3. Component (привязки компонентов)
+### 3. Component (component bindings)
 
-Те же четыре режима, что у Role. Коллекция **скрыта от публикации библиотеки**.
+The same four modes as Role. The collection is **hidden from library publishing**.
 
-Пока в JSON описана только кнопка: радиус, внутренние отступы, шрифт, цвета для `primary` / `secondary` / `ghost` в состояниях default и hover (`button/primary/background/color/hover`). Ссылайтесь только на переменные Role, не на Base и не на «сырые» hex.
+For now only the button is described in JSON: radius, padding, font, and colors for `primary` / `secondary` / `ghost` in the default and hover states (`button/primary/background/color/hover`). Alias only Role variables, not Base and not “raw” hex.
 
-## Типографика, пары шрифтов, шкала
+## Typography, font pairings, scale
 
-В Variables держим атомарные токены размеров:
+Keep atomic size tokens in Variables:
 
-- семейства шрифтов — тип String (одно имя, например `Inter`). Официальный импорт Figma **не принимает массив** вроде `["system-ui", "sans-serif"]`; запасной стек для CSS можно описать отдельно в документации, не в переменной;
-- размер, межстрочный интервал, трекинг — Number / Dimension в `px`;
-- начертание — Number (400, 500, 700) или String.
+- font families — String type (one name, for example `Inter`). Official Figma import **does not accept an array** such as `["system-ui", "sans-serif"]`; a CSS fallback stack can be described separately in documentation, not in the variable;
+- size, line height, tracking — Number / Dimension in `px`;
+- weight — Number (400, 500, 700) or String.
 
-Саму шкалу (Heading L, Body, Caption и т.д.) делайте **Text styles**, которые ссылаются на эти переменные. Так стиль «заголовок» подхватит семейство, размер и вес.
+Build the scale itself (Heading L, Body, Caption, and so on) as **Text styles** that reference these variables. That way a “heading” style will pick up the family, size, and weight.
 
-Шрифтовые пары и расстояния между ними (например, отступ между заголовком и текстом) описываются правилами в `rules.json`. Конкретные семейства, размеры и величины отступов задаёте вы в Figma; в репозитории для них только структура example-правил, без выдуманных чисел.
+Font pairings and the distances between them (for example, the gap between a heading and body text) are described as rules in `rules.json`. You set the concrete families, sizes, and gap amounts in Figma; the repository currently has only the structure of example rules for them, without invented numbers.
 
-Пара шрифтов в Variables: две переменные семейства (например `font/family/heading` и `font/family/body` или семантические `text/font/family/*`) плюс Text styles и правило пары в `rules.json`. Отдельного типа «font pairing» в Figma нет.
+A font pairing in Variables: two family variables (for example `font/family/heading` and `font/family/body`, or semantic `text/font/family/*`) plus Text styles and a pairing rule in `rules.json`. Figma has no separate “font pairing” type.
 
-## Отступы, радиус, «приподнятие»
+## Spacing, radius, “elevation”
 
-- Отступы и сетка — в коллекции Base, логические шаги (`space/1`, `space/2`, …), без отдельных «left/right»: в продукте это пойдёт в padding-inline / padding-block (у нас RTL).
-- Радиус — тоже Base (`radius/md` и дальше по мере появления); компоненты ссылаются на role-прокси (`control/border/radius`).
-- Тени и elevation: в Figma это обычно **Effect styles**. В наших примерах elevation пока нет — когда появится в макете, добавим в JSON, не раньше. Формат составной тени — DTCG `shadow`.
+- Spacing and grid live in the Base collection, as logical steps (`space/1`, `space/2`, …), without separate “left/right”: in the product this will go into padding-inline / padding-block (we have RTL).
+- Radius is also Base (`radius/md` and further as they appear); components alias a role proxy (`control/border/radius`).
+- Shadows and elevation: in Figma these are usually **Effect styles**. Our examples do not have elevation yet — when it appears in a mock, we will add it to the JSON, not earlier. The composite shadow format is DTCG `shadow`.
 
-## Компоненты в Figma
+## Components in Figma
 
-Имена свойств вариантов лучше сразу совпадать с `components.json`.
+Variant property names should already match `components.json`.
 
-Для Button (единственный описанный пока компонент):
+For Button (the only component described so far):
 
-- имя компонента: `Button`;
-- свойство `variant`: `primary`, `secondary`, `ghost` (как в коде и в JSON);
-- свойство `size`: задаёте в Figma сами. В JSON и в коде оси размера пока нет — когда размеры появятся в макете, перенесём имена один в один, без заранее выдуманных sm/md/lg.
+- component name: `Button`;
+- property `variant`: `primary`, `secondary`, `ghost` (as in the code and in the JSON);
+- property `size`: you set this in Figma. There is no size axis in the JSON or in the code yet — when sizes appear in the mock, we will transfer the names one-to-one, without pre-invented sm/md/lg.
 
-Состояния (hover, pressed, disabled, focus, pending) лучше показывать явно и по возможности опирать на те же переменные, что в JSON. Hover заливки primary опирайте на `brand/color/hover` (через `button/primary/background/color/hover`).
+States (hover, pressed, disabled, focus, pending) are better shown explicitly and, where possible, tied to the same variables as in the JSON. Primary fill hover should rest on `brand/color/hover` (via `button/primary/background/color/hover`).
 
-## Как синхронизировать Figma и JSON
+## How to sync Figma and JSON
 
-Проверено по официальным страницам на 30 ноября 2026 (Europe/Paris). Даты справки Figma не пересматривались в этом обновлении.
+Checked against official pages on 30 November 2026 (Europe/Paris). The Figma help dates were not revisited in this update.
 
-### Способ 1. Встроенный экспорт и импорт Figma
+### Method 1. Built-in Figma export and import
 
-Доступно на планах Professional, Education, Organization, Government и Enterprise. Справка: [Modes for variables](https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables).
+Available on Professional, Education, Organization, Government, and Enterprise plans. Help: [Modes for variables](https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables).
 
-Экспорт:
+Export:
 
-1. Откройте панель Variables.
-2. Один режим: правый клик по режиму → **Export mode**.
-3. Вся коллекция: правый клик по коллекции → **Export modes** (обычно архив, по файлу на каждый режим).
+1. Open the Variables panel.
+2. One mode: right-click the mode → **Export mode**.
+3. The whole collection: right-click the collection → **Export modes** (usually an archive, one file per mode).
 
-Импорт в Figma официально принимает JSON в формате Design Tokens Community Group (DTCG): `$value`, `$type`, цвет как объект с `colorSpace` / `components` / `hex`, размер как `{ "value": 16, "unit": "px" }`. Экспорт — официальный JSON режимов; файл стоит открыть и проверить, что формат тот же.
+Import into Figma officially accepts JSON in the Design Tokens Community Group (DTCG) format: `$value`, `$type`, color as an object with `colorSpace` / `components` / `hex`, dimension as `{ "value": 16, "unit": "px" }`. Export is official modes JSON; open the file and check that the format is the same.
 
-Ограничения импорта Figma (важно заранее):
+Figma import limits (important to know in advance):
 
-- цвет — только sRGB или HSL (не oklch в файле импорта);
-- размер — только единица `px`;
-- семейство шрифта — одна строка, не список;
-- длительность — единица `s`.
+- color — only sRGB or HSL (not oklch in the import file);
+- dimension — only the `px` unit;
+- font family — a single string, not a list;
+- duration — the `s` unit.
 
-**Что экспорт Variables не заберёт:** Text styles и Effect styles. Их нужно выгрузить отдельно или через плагин (ниже), иначе шкала, пары и тени не попадут в JSON / rules.
+**What Variables export will not capture:** Text styles and Effect styles. They need to be exported separately or through a plugin (below), otherwise the scale, pairings, and shadows will not reach the JSON / rules.
 
-После экспорта получится несколько DTCG-файлов (по режиму и коллекции). Наш source of truth — манифест плюс три коллекции и файлы тем, а не один гигантский `tokens.json` со всеми деревьями. Сборку экспорта Figma в эти файлы автоматикой пока не обещаем: сначала совпадают имена и режимы, затем можно написать преобразователь. Пока преобразователь не написан, перенос — ручная сверка и ревью, с приоритетом текущего JSON при конфликте.
+After export you will have several DTCG files (per mode and collection). Our source of truth is the manifest plus three collections and theme files, not one giant `tokens.json` with every tree. We do not yet promise automated assembly of a Figma export into these files: first the names and modes must match, then a converter can be written. Until a converter is written, the transfer is a manual check and review, with the current JSON taking priority on a conflict.
 
-### Способ 2. Tokens Studio (по желанию)
+### Method 2. Tokens Studio (optional)
 
-Плагин [Tokens Studio for Figma](https://docs.tokens.studio/manage-settings/token-format) умеет хранить токены в формате W3C DTCG (`$value`, `$type`, `$description`) или в своём старом («legacy») формате. Нужно явно включить DTCG.
+The [Tokens Studio for Figma](https://docs.tokens.studio/manage-settings/token-format) plugin can store tokens in the W3C DTCG format (`$value`, `$type`, `$description`) or in its older (“legacy”) format. DTCG must be turned on explicitly.
 
-Он полезен, если хотите вести и типографику (составные typography-токены → Text styles), и синхронизацию с репозиторием. Но:
+It is useful if you want to maintain typography as well (composite typography tokens → Text styles) and sync with the repository. But:
 
-- полная поддержка всех типов DTCG 2025.10 в плагине ещё не обещана (в документации: дополнительные типы «в будущих релизах»);
-- выгруженный JSON нужно так же проверить (иногда это более ранняя форма DTCG, не объект цвета);
-- экспорт *в* Figma (Styles & Variables) — обратное направление: из JSON/плагина в переменные и стили. Это как раз путь «JSON → Figma»; путь «Figma → JSON» после этого всё равно проходит ревью.
+- full support for every DTCG 2025.10 type is not yet promised in the plugin (the documentation says additional types will come “in future releases”);
+- the exported JSON still needs to be checked (sometimes it is an earlier form of DTCG, not a color object);
+- export *into* Figma (Styles & Variables) is the reverse direction: from JSON/the plugin into variables and styles. That is exactly the “JSON → Figma” path; the “Figma → JSON” path still goes through review after that.
 
-Для старта достаточно встроенного экспорта и импорта Figma. Tokens Studio — если не хватит стилей или понадобится более удобный двусторонний синк (с тем же правилом: JSON первичнее).
+For a start, built-in Figma export and import are enough. Tokens Studio is for when styles are not enough or a more convenient two-way sync is needed (with the same rule: JSON is primary).
 
-## Короткая памятка имён
+## Short name cheat sheet
 
-| В Figma | В JSON |
+| In Figma | In JSON |
 | --- | --- |
-| Коллекция Base, режим Default | `tokens/base.tokens.json` |
-| Коллекция Role, режим Light | `tokens/role.tokens.json` |
+| Base collection, Default mode | `tokens/base.tokens.json` |
+| Role collection, Light mode | `tokens/role.tokens.json` |
 | Role, Light High Contrast / Dark Base / Dark High Contrast | `tokens/themes/light-high-contrast.tokens.json` / `dark-base.tokens.json` / `dark-high-contrast.tokens.json` |
-| Коллекция Component, hidden from publishing | `tokens/components.tokens.json` |
+| Component collection, hidden from publishing | `tokens/components.tokens.json` |
 | `color/neutral/900` | `color.neutral.900` |
 | `text/color/default` | `text.color.default` |
 | `background/color/subtle` | `background.color.subtle` |
-| `brand/color/default` | `brand.color.default` (сменяемый бренд) |
-| `brand/color/hover` | `brand.color.hover` (задаёте вы, во всех режимах) |
+| `brand/color/default` | `brand.color.default` (swappable brand) |
+| `brand/color/hover` | `brand.color.hover` (you set it, in every mode) |
 | `button/primary/background/color/hover` | `button.primary.background.color.hover` |
-| Текст на бренде | не источник из Figma: чёрный или белый считает код |
-| Text styles + правила пар и отступов | атомарные typography-токены + `rules.json` |
-| Компонент Button, variant=primary | `components.json` → Button, variant `primary` |
-| Компонент Button, size | появится в JSON после макета, имена как в Figma |
+| Text on brand | not a source from Figma: the code chooses black or white |
+| Text styles + pairing and gap rules | atomic typography tokens + `rules.json` |
+| Button component, variant=primary | `components.json` → Button, variant `primary` |
+| Button component, size | will appear in the JSON after the mock, names as in Figma |

@@ -9,29 +9,30 @@ export function OverviewShowcase() {
         className="text-sm"
         style={{ color: "var(--gd-text-color-secondary)" }}
       >
-        Витрина читает токены из JSON `@goodlam/spec` и CSS `@goodlam/tokens`.
-        Значения на страницах не копируются вручную. Сверху — тема, режим
-        отображения и вьюпорт: они действуют на весь документ.
+        The showcase reads tokens from the `@goodlam/spec` JSON and CSS from
+        `@goodlam/tokens`. Values on these pages are not copied by hand. The
+        theme, display mode, and viewport controls above apply to the whole
+        document.
       </p>
-      <ShowcaseSection title="Состав">
+      <ShowcaseSection title="Contents">
         <ul className="list-disc space-y-1 pl-5 text-sm">
-          <li>Цветовых рядов: {HUES.length}</li>
-          <li>Ролей типографики: {roles.length} × 5 начертаний</li>
+          <li>Color rows: {HUES.length}</li>
+          <li>Typography roles: {roles.length} × 5 weights</li>
           <li>
-            Достроенный радиус:{" "}
+            Filled radius:{" "}
             {intakeReport.filledRadius.map((n) => `radius.${n}`).join(", ")}
           </li>
           <li>
-            Neutral без variable, с доски:{" "}
+            Neutral steps with no variable, taken from the board:{" "}
             {intakeReport.filledNeutralSteps.join(", ")}
           </li>
           <li>
-            Сомнительных цветов: {intakeReport.dirtyColors.length}{" "}
-            <Badge tone="warn">помечены</Badge>
+            Questionable colors: {intakeReport.dirtyColors.length}{" "}
+            <Badge tone="warn">flagged</Badge>
           </li>
         </ul>
       </ShowcaseSection>
-      <ShowcaseSection title="Бренд">
+      <ShowcaseSection title="Brand">
         <div
           className="inline-flex items-center gap-3 rounded-[var(--gd-radius-16)] px-4 py-3"
           style={{
@@ -41,15 +42,15 @@ export function OverviewShowcase() {
           }}
         >
           <span className="text-sm font-medium">brand.color.default</span>
-          <span className="text-sm">текст считает applyBrand</span>
+          <span className="text-sm">text color is computed by applyBrand</span>
         </div>
         <p
           className="mt-3 text-sm"
           style={{ color: "var(--gd-text-color-secondary)" }}
         >
-          В base зелёный остаётся `#00fb64`. Пользователь может сменить бренд; в
-          тёмной теме base слишком контрастный бренд приглушается, в high
-          contrast — нет.
+          In base, green stays `#00fb64`. The user can change the brand. In the
+          dark base theme a brand that is too contrasty is softened; in high
+          contrast it is not.
         </p>
       </ShowcaseSection>
     </div>

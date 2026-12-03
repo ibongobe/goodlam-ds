@@ -1,74 +1,74 @@
-# Шкалы, режимы и пометки съёма
+# Scales, modes, and intake notes
 
-Этот документ фиксирует, как собраны токены этапа 2: формулы прогрессивного роста, что взято из Figma как есть, что достроено, что сгенерировано как черновик, где Neutral расходится с доской и какие цвета выглядят сомнительно. Первичные значения — JSON в `@goodlam/spec`. Подробности съёма — в [figma-intake-notes.md](figma-intake-notes.md). Решения — ответы Евгения в t16u.
+This document records how Stage 2 tokens were assembled: progressive-growth formulas, what was taken from Figma as-is, what was filled in, what was generated as a draft, where Neutral diverges from the board, and which colors look questionable. The primary values are the JSON in `@goodlam/spec`. Intake details are in [figma-intake-notes.md](figma-intake-notes.md). Decisions are Evgeny’s answers in t16u.
 
-Сборщик: `packages/spec/scripts/build-intake-tokens.mjs`. Пересборка: `node packages/spec/scripts/build-intake-tokens.mjs`, затем `pnpm --filter @goodlam/tokens generate`.
+Builder: `packages/spec/scripts/build-intake-tokens.mjs`. Rebuild: `node packages/spec/scripts/build-intake-tokens.mjs`, then `pnpm --filter @goodlam/tokens generate`.
 
-## Что принято из t16u
+## What was accepted from t16u
 
-1. Neutral — из Figma variables, не из оверлея на доске. Расхождения ниже.
-2. Достроены все шаги всех цветовых рядов, включая Yellow `#f4c900`. Сомнительные цвета помечены.
-3. В base Green остаётся `#00fb64`. Бренд живёт в role: `brand.color.default` → `{color.green.500}`, `userEditable`.
-4. High contrast сгенерирован автоматически и помечен `draft`. В витрине есть режимы base и high contrast вместе с light/dark. Ось mode расширяема.
-5. Inter variable подключается с Google Fonts.
-6. Пять начертаний на все 12 ролей типографики.
-7. Адаптив desktop/tablet/mobile из `.typography` обязателен.
-8. Радиус 38 оставлен.
-9. У теней поднята альфа на одну ступень шкалы opacity, форма не тронута. В high contrast ещё на одну ступень.
-10. Закономерности шкал записаны в `rules.json`. Недостающие шаги достраиваются только если это нужно для правила; достроенное помечено. Значения Figma не менялись, кроме оговорённых правок.
+1. Neutral comes from Figma variables, not from the overlay on the board. Discrepancies are below.
+2. Every step of every color series was filled in, including Yellow `#f4c900`. Questionable colors are marked.
+3. In base, Green stays `#00fb64`. The brand lives in role: `brand.color.default` → `{color.green.500}`, `userEditable`.
+4. High contrast was generated automatically and is marked `draft`. The showcase has base and high contrast modes together with light/dark. The mode axis is extensible.
+5. Inter variable is loaded from Google Fonts.
+6. Five weights on all 12 typography roles.
+7. Desktop/tablet/mobile adaptivity from `.typography` is mandatory.
+8. Radius 38 is kept.
+9. Shadow alpha was raised by one step on the opacity scale; the shape was not touched. In high contrast, one more step.
+10. Scale regularities are recorded in `rules.json`. Missing steps are filled in only when the rule needs it; fills are marked. Figma values were not changed except for the agreed edits.
 
-## Шкалы
+## Scales
 
-Формулы повторяют `rules.json`. Они описывают уже существующий ряд и то, как добавить следующий шаг, не подменяя таблицу Figma.
+The formulas repeat `rules.json`. They describe the already existing series and how to add the next step, without replacing the Figma table.
 
 ### Size
 
-Кусочно-постоянный шаг, совпал с доской и variables. Достраивать не пришлось:
+A piecewise-constant step, matching the board and the variables. Nothing had to be filled in:
 
 - `0`
-- `2–24` шаг 2
-- `28–32` шаг 4
-- `40–80` шаг 8
-- `96–160` шаг 16
-- `192–256` шаг 32
+- `2–24` step 2
+- `28–32` step 4
+- `40–80` step 8
+- `96–160` step 16
+- `192–256` step 32
 
-`size.0` = `0px`: на доске есть подпись, переменной не было. Следующий шаг после 256 по той же формуле — 288, если понадобится.
+`size.0` = `0px`: the board has a label, but there was no variable. The next step after 256 under the same formula is 288, if needed.
 
-### Радиус
+### Radius
 
-Значения совпадают с `size` того же номера, кроме исключений. На доске: 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, **38**, 48, 56, 64 и 9999 (`radius.full`).
+Values match the `size` token of the same number, except for the exceptions. On the board: 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, **38**, 48, 56, 64, and 9999 (`radius.full`).
 
-Достроен и помечен `filled`: **`radius.28`** (чтобы шаг 4 шёл от 24 до 32 так же, как в size). В Figma этого радиуса не было.
+Filled in and marked `filled`: **`radius.28`** (so the step of 4 continues from 24 to 32, matching size). This radius was not in Figma.
 
-`radius.38` — исключение, не член шкалы size (шага 38 в size нет), поэтому это литерал `38px`, не алиас.
+`radius.38` is an exception, not a member of the size scale (there is no step 38 in size), so it is a literal `38px`, not an alias.
 
-Плавные углы: `--gd-radius-corner-shape` по умолчанию `round`; при `@supports (corner-shape: squircle)` — `squircle`. В Figma `cornerSmoothing` был 0. Это прогрессивное улучшение, ниже пола браузеров Goodlam.
+Smooth corners: `--gd-radius-corner-shape` defaults to `round`; under `@supports (corner-shape: squircle)` it becomes `squircle`. In Figma, `cornerSmoothing` was 0. This is a progressive enhancement, below the Goodlam browser floor.
 
-### Прозрачность
+### Opacity
 
-Фиксированный ряд процентов чёрного, не линейная и не геометрическая прогрессия: 1, 3, 5, 8, 13, 18, 25, 40, 50, 66, 77, 85, 95. Токены — `#000000` плюс `alpha`. 100% в шкале нет. Значения не подгонялись формулой.
+A fixed series of black percentages, neither a linear nor a geometric progression: 1, 3, 5, 8, 13, 18, 25, 40, 50, 66, 77, 85, 95. Tokens are `#000000` plus `alpha`. There is no 100% step on the scale. Values were not fitted with a formula.
 
-### Тени
+### Shadows
 
-Три слоя (ближний, hairline 0/0/blur 1, ambient), spread 0, x 0. До index-4 ближний y и blur удваиваются. Дальний blur почти всегда `2 × y`, кроме index-1 (6 вместо 4) и index-8 (**250** вместо 256). У index-8 вместо ближнего слоя стоит y=48, blur=96, opacity/8.
+Three layers (near, hairline 0/0/blur 1, ambient), spread 0, x 0. Through index-4, near y and blur double. Far blur is almost always `2 × y`, except index-1 (6 instead of 4) and index-8 (**250** instead of 256). Index-8 has y=48, blur=96, opacity/8 instead of a near layer.
 
-Альфа в base: исходная Figma плюс одна ступень opacity (`3→5`, `5→8`, `8→13`, `13→18`). В high contrast — плюс две ступени. Геометрию не меняли. Исходные альфы Figma остаются в съёме, в CSS не подставляются.
+Alpha in base: the original Figma value plus one opacity step (`3→5`, `5→8`, `8→13`, `13→18`). In high contrast, plus two steps. Geometry was not changed. Original Figma alphas stay in the intake notes and are not emitted into CSS.
 
-### Типографика и line-height
+### Typography and line height
 
-Таблица Figma первична. Отношение lh/size слегка падает с ростом кегля. Известные пары (px): 8→12, 10→16, 12→18, 14→20, 16→22, 18→24, 20→28, 24→32, 28→32, 32→40, 40→48, 48→56, 64→72, 80→96.
+The Figma table is authoritative. The lh/size ratio falls slightly as the font size grows. Known pairs (px): 8→12, 10→16, 12→18, 14→20, 16→22, 18→24, 20→28, 24→32, 28→32, 32→40, 40→48, 48→56, 64→72, 80→96.
 
-Для размера вне таблицы: линейная интерполяция отношения между соседними известными кеглями, округление lh до 4px при size ≥ 20 и до 2px при size < 20. Табличные значения этой формулой не подменять.
+For a size outside the table: linearly interpolate the ratio between neighbouring known sizes, then round lh to 4px when size ≥ 20 and to 2px when size < 20. Do not replace tabulated values with this formula.
 
-Адаптив 12 ролей — из `.typography` (desktop / tablet / mobile). Пороги 768 и 1024 px в Figma не были заданы и помечены `draft` в `tokens.json` → `axes.viewport`.
+Adaptivity of the 12 roles comes from `.typography` (desktop / tablet / mobile). The 768 and 1024 px thresholds were not defined in Figma and are marked `draft` in `tokens.json` → `axes.viewport`.
 
-Трекинг — процент кегля, как в Text styles. Пары и отступы — с доски 19:87: после display и heading идёт `body-primary` medium; gaps адаптивны у display/heading и одноразмерны у body.
+Tracking is a percent of the font size, as in the Text styles. Pairings and gaps come from board 19:87: a display or heading is followed by `body-primary` medium; gaps are adaptive for display/heading and one-size for body.
 
-## Neutral: variables против доски
+## Neutral: variables versus the board
 
-Берутся variables (t16u #1). Ниже шаги, где оверлей на доске отличается. В JSON стоит столбец «variable».
+Variables are used (t16u #1). Below are the steps where the overlay on the board differs. The JSON uses the “variable” column.
 
-| Шаг | Variable (в JSON) | Оверлей на доске |
+| Step | Variable (in JSON) | Overlay on the board |
 | --- | --- | --- |
 | 25 | `#f7f8f9` | `#f7f7f8` |
 | 50 | `#f0f1f2` | `#f0f0f1` |
@@ -78,44 +78,44 @@
 | 925 | `#0c0c0d` | `#0f0f11` |
 | 975 | `#050505` | `#050506` |
 
-Шаги без variable, взятые с доски (оверлей) и помеченные `filled`: **100, 150, 200, 700, 750, 850, 950**.
+Steps without a variable, taken from the board (overlay) and marked `filled`: **100, 150, 200, 700, 750, 850, 950**.
 
-## Достроенные ряды цвета
+## Filled-in color series
 
-Базы 500 из Figma (variable, кроме Yellow): green `#00fb64`, yellow `#f4c900` (литерал с доски, переменной не было), orange `#ff7f17`, red `#da3737`, violet `#8700f5`, blue `#473dff`.
+The 500 bases from Figma (variables, except Yellow): green `#00fb64`, yellow `#f4c900` (a literal from the board; there was no variable), orange `#ff7f17`, red `#da3737`, violet `#8700f5`, blue `#473dff`.
 
-Остальные шаги — sRGB-оверлей белого или чёрного в тех же долях, что на доске (25=95% белого, 50=90%, …, 400=20% белого, 600=20% чёрного, …, 975=95% чёрного). Они помечены `source: figma-overlay` и `filled`.
+The remaining steps are an sRGB overlay of white or black in the same fractions as on the board (25=95% white, 50=90%, …, 400=20% white, 600=20% black, …, 975=95% black). They are marked `source: figma-overlay` and `filled`.
 
-### Сомнительные (грязь / сдвиг оттенка)
+### Questionable (mud / hue shift)
 
-Проверка: OKLCH относительно базы 500 (сдвиг оттенка ≥ 12°, потеря цветности в середине, потемнение жёлтого/зелёного в оливковый). Это не исправление, только пометка `questionable` в `$extensions.com.goodlam`.
+Check: OKLCH relative to the 500 base (hue shift ≥ 12°, chroma loss in the mid range, dark yellow/green shifting toward olive). This is not a correction, only a `questionable` mark in `$extensions.com.goodlam`.
 
-- `color.green.950` `#00190a`, `color.green.975` `#000d05` — тёмный зелёный уходит в оливковый
-- `color.yellow.850` `#493c00`, `900` `#312800`, `925` `#251e00`, `950` `#181400`, `975` `#0c0a00` — тёмный жёлтый теряет чистоту, уходит в оливковый / коричневый
-- `color.orange.950` `#190d02`, `color.orange.975` `#0d0601` — сдвиг оттенка
-- `color.violet.975` `#07000c` — сдвиг оттенка
-- `color.blue.50` `#edecff`, `75` `#e3e2ff`, `100` `#dad8ff`, `150` `#c8c5ff`, `200` `#b5b1ff` — сдвиг оттенка в светлых ступенях (типичный эффект оверлея белого в sRGB)
-- `color.blue.975` `#04030d` — сдвиг оттенка
+- `color.green.950` `#00190a`, `color.green.975` `#000d05` — dark green shifts toward olive
+- `color.yellow.850` `#493c00`, `900` `#312800`, `925` `#251e00`, `950` `#181400`, `975` `#0c0a00` — dark yellow loses purity and shifts toward olive / brown
+- `color.orange.950` `#190d02`, `color.orange.975` `#0d0601` — hue shift
+- `color.violet.975` `#07000c` — hue shift
+- `color.blue.50` `#edecff`, `75` `#e3e2ff`, `100` `#dad8ff`, `150` `#c8c5ff`, `200` `#b5b1ff` — hue shift in the light steps (a typical effect of a white overlay in sRGB)
+- `color.blue.975` `#04030d` — hue shift
 
-## High contrast (черновик)
+## High contrast (draft)
 
-Сгенерирован, не из Figma. Цель: основной и инверсный текст ≥ 7:1, secondary и muted ≥ 4.5:1, наименее экстремальный шаг, который ещё проходит порог. Бренд не перекрашивается и в тёмной теме не приглушается. Тени на одну ступень жёстче, чем в base.
+Generated, not from Figma. Goal: primary and inverse text ≥ 7:1, secondary and muted ≥ 4.5:1, the least-extreme step that still meets the threshold. The brand is not recolored and is not softened in the dark theme. Shadows are one step harder than in base.
 
-| Тема | Холст | primary | secondary / muted | inverse text |
+| Theme | Canvas | primary | secondary / muted | inverse text |
 | --- | --- | --- | --- | --- |
-| light | `#ffffff` | neutral 600 (7.76:1) | neutral 500 (5.69:1) | 300 на чёрном |
-| dark | `#000000` | neutral 300 (8.36:1) | neutral 400 (5.87:1) | 600 на белом |
+| light | `#ffffff` | neutral 600 (7.76:1) | neutral 500 (5.69:1) | 300 on black |
+| dark | `#000000` | neutral 300 (8.36:1) | neutral 400 (5.87:1) | 600 on white |
 
-Фоновые index-2 / index-4 слегка отличаются от холста, чтобы слои читались. Статус файлов тем — `draft`.
+Background index-2 / index-4 differ slightly from the canvas so layers stay distinct. Theme-file status is `draft`.
 
-## Что не выдумано окончательно
+## What is not a final invention
 
-- **Брейкпоинты 768 / 1024** — draft. Значения кегля и lh при этом из Figma.
-- **`brand.color.hover`** в съёме не было, токен не добавлялся.
-- **Паддинги и радиус контролов** (`control.padding-inline` 12, `padding-block` 6, `control.border.radius` 6, `disabled-opacity` 0.5) перенесены из прежнего placeholder и привязаны к существующей шкале size; это не решение из макета кнопки.
-- **Hairline теней** на верхних индексах тоже подняты на ступень (как t16u #9). В съёме было отдельное осторожное предложение не поднимать hairline выше opacity/13 — не применялось, можно пересмотреть.
-- Кнопка `@goodlam/react` к переменным пока не подключена.
+- **Breakpoints 768 / 1024** — draft. Font-size and line-height values still come from Figma.
+- **`brand.color.hover`** was not in the intake; the token was not added.
+- **Control paddings and radius** (`control.padding-inline` 12, `padding-block` 6, `control.border.radius` 6, `disabled-opacity` 0.5) were carried over from the previous placeholder and bound to the existing size scale; this is not a decision from a button mock.
+- **Shadow hairlines** on the higher indexes were also raised by one step (as in t16u #9). The intake had a separate cautious suggestion not to raise hairline above opacity/13 — it was not applied and can be revisited.
+- The `@goodlam/react` button is not wired to the variables yet.
 
-## Витрина
+## Showcase
 
-Fumadocs в `apps/docs`: Обзор, Цвет, Размеры, Радиусы, Прозрачности, Тени, Типографика, Режимы отображения. Переключатели темы, режима и вьюпорта действуют на весь документ. Данные читаются из JSON и сгенерированных файлов.
+Fumadocs in `apps/docs`: Overview, Color, Size, Radius, Opacity, Shadow, Typography, Display modes. Theme, mode, and viewport switchers apply to the whole document. Data is read from the JSON and the generated files.

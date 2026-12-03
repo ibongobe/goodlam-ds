@@ -1,46 +1,46 @@
-# 0.2. Базовый стек
+# 0.2. Base stack
 
-Монорепозиторий `goodlam-ds` собран локально в `/workspace/goodlam-ds`. GitHub-репозиторий в этой задаче не создавался (есть отдельный запрет на создание remote). Публикация в npm не делалась.
+The `goodlam-ds` monorepository was assembled locally in `/workspace/goodlam-ds`. A GitHub repository was not created in this task (there is a separate ban on creating a remote). Nothing was published to npm.
 
-## Структура
+## Structure
 
-- `packages/tokens` — `@goodlam/tokens`. Генератор CSS/TS из `@goodlam/spec` (placeholder-токены) и JS-хелпер бренда. Компоненты к переменным пока не подключены.
-- `packages/react` — `@goodlam/react`. React 19, React Aria Components, Tailwind v4, `tailwind-variants`. В v0 для проверки пайплайна — только `Button`.
-- `apps/docs` — `@goodlam/docs`, Next.js + Fumadocs (шаблон `create-fumadocs-app`). На сайте есть превью `Button`.
-- pnpm workspaces, общий `tsconfig.base.json` (strict, `noUncheckedIndexedAccess`), общий Biome 2.6.
-- Локальный CI: `.github/workflows/ci.yml` (lint, typecheck, test, validate, build, size). До появления GitHub-репозитория workflow не запускается на remote.
+- `packages/tokens` — `@goodlam/tokens`. CSS/TS generator from `@goodlam/spec` (placeholder tokens) and a JS brand helper. Components are not wired to the variables yet.
+- `packages/react` — `@goodlam/react`. React 19, React Aria Components, Tailwind v4, `tailwind-variants`. In v0, only `Button` was added to prove the pipeline.
+- `apps/docs` — `@goodlam/docs`, Next.js + Fumadocs (`create-fumadocs-app` template). The site has a `Button` preview.
+- pnpm workspaces, a shared `tsconfig.base.json` (strict, `noUncheckedIndexedAccess`), shared Biome 2.6.
+- Local CI: `.github/workflows/ci.yml` (lint, typecheck, test, validate, build, size). Until a GitHub repository exists, the workflow does not run on a remote.
 
 ## Button
 
-Стили нейтральные, placeholder, не бренд. Варианты `primary` / `secondary` / `ghost`. Импорт: `@goodlam/react/button` (и из барреля `@goodlam/react`).
+Styles are a neutral placeholder, not the brand. Variants `primary` / `secondary` / `ghost`. Import: `@goodlam/react/button` (and from the `@goodlam/react` barrel).
 
-`I18nProvider` и синхронизация `lang` / `dir` подключены в `apps/docs`. Для равных горизонтальных отступов используется `px` (физические, но симметричные — RTL-безопасны).
+`I18nProvider` and `lang` / `dir` sync are wired in `apps/docs`. Equal horizontal padding uses `px` (physical, but symmetrical — RTL-safe).
 
-## Сборка пакетов
+## Package builds
 
-JS собирает tsup 9 (ESM). `.d.ts` пишет `tsc --emitDeclarationOnly`: TypeScript 7 не предоставляет compiler API, и `rollup-plugin-dts` внутри tsup из-за этого не работает (даже с tsup 9; предлагаемый fallback `@typescript/typescript6` не подключали).
+JS is built by tsup 9 (ESM). `.d.ts` is written by `tsc --emitDeclarationOnly`: TypeScript 7 does not provide a compiler API, and `rollup-plugin-dts` inside tsup therefore does not work (even with tsup 9; the suggested `@typescript/typescript6` fallback was not added).
 
-Директиву `"use client"` esbuild/tsup вырезает, поэтому она добавляется в `dist/*.js` скриптом `packages/react/scripts/prepend-use-client.mjs`.
+esbuild/tsup strips the `"use client"` directive, so it is prepended to `dist/*.js` by `packages/react/scripts/prepend-use-client.mjs`.
 
-## Размер
+## Size
 
-Бюджет простого компонента из [02](02-quality-and-performance.md): ≤ 20 kB gzip, React снаружи, RAC внутри.
+The simple-component budget from [02](02-quality-and-performance.md): ≤ 20 kB gzip, React external, RAC inside.
 
-size-limit 14 автоматически выносит из бандла все `peerDependencies`. У `@goodlam/react` в peers входят `react-aria-components` и `tailwind-variants`, поэтому size-limit мерял бы только обёртку (~540 B) и не проверял бюджет из документа 02. Фактическая проверка — `packages/react/scripts/check-size.mjs` (esbuild 0.28.2, minify ESM, gzip -9). `size-limit` оставлен как `size:wrapper`.
+size-limit 14 automatically externalizes all `peerDependencies`. `@goodlam/react` lists `react-aria-components` and `tailwind-variants` as peers, so size-limit would measure only the wrapper (~540 B) and would not check the budget from document 02. The actual check is `packages/react/scripts/check-size.mjs` (esbuild 0.28.2, minify ESM, gzip -9). `size-limit` is kept as `size:wrapper`.
 
-`tailwind-variants` v4, полный `tv()`: 17.7 kB gzip отдельно; вместе с RAC Button (~13.1 kB) это 30.9 kB и бюджет не выполняется. Поэтому в компонентах используется `tailwind-variants/lite` (5.7 kB gzip, без встроенного twMerge). Итог Button: **19.0 kB gzip / лимит 20 kB**.
+`tailwind-variants` v4, full `tv()`: 17.7 kB gzip on its own; together with RAC Button (~13.1 kB) that is 30.9 kB and the budget is missed. Components therefore use `tailwind-variants/lite` (5.7 kB gzip, without built-in twMerge). Button result: **19.0 kB gzip / 20 kB limit**.
 
-## Проверки (30 ноября 2026, Europe/Paris)
+## Checks (30 November 2026, Europe/Paris)
 
-Все команды с корня репозитория прошли:
+All commands from the repository root passed:
 
-- `pnpm lint` — Biome check, без ошибок
+- `pnpm lint` — Biome check, no errors
 - `pnpm typecheck` — tokens, react, docs (`next typegen && tsc --noEmit`)
-- `pnpm test` — 2 теста Button (рендер + axe-core), оба green
-- `pnpm build` — tokens, react, Next.js 16.4.6 docs (сборка успешна; предупреждение: не задан `metadataBase`, подставляется `http://localhost:3000`)
-- `pnpm size` — Button 19.0 kB gzip, лимит 20 kB, ok
+- `pnpm test` — 2 Button tests (render + axe-core), both green
+- `pnpm build` — tokens, react, Next.js 16.4.6 docs (build succeeded; warning: `metadataBase` is not set, so `http://localhost:3000` is used)
+- `pnpm size` — Button 19.0 kB gzip, 20 kB limit, ok
 
-## Как запустить docs
+## How to run docs
 
 ```bash
 pnpm install
@@ -48,8 +48,8 @@ pnpm build
 pnpm dev
 ```
 
-## Открытые вопросы
+## Open questions
 
-1. Push в GitHub отложен до появления настоящих токенов (решение: запушим уже вместе с токенами). Репозиторий `ibongobe/goodlam-ds` пока не создаём.
-2. Какой канонический URL сайта docs задать в `metadataBase`? Пока не решено. Next.js предупреждает и берёт `http://localhost:3000`.
-3. Инструменты и числовые лимиты документа 02 по-прежнему «приняты в работу», без явного «подтверждаю».
+1. A GitHub push is deferred until real tokens exist (decision: we will push together with the tokens). The `ibongobe/goodlam-ds` repository is not being created yet.
+2. What canonical docs-site URL should be set in `metadataBase`? Not decided yet. Next.js warns and uses `http://localhost:3000`.
+3. The tools and numeric limits from document 02 are still “accepted as working”, without an explicit “I confirm”.

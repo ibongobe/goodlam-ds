@@ -1,16 +1,16 @@
 # @goodlam/tokens
 
-Генератор CSS-переменных и TypeScript-типов из JSON source of truth (`@goodlam/spec`). Читает манифест `tokens.json` и коллекции `tokens/*.tokens.json`. Префикс CSS-переменных — `--gd-`.
+Generator of CSS variables and TypeScript types from the JSON source of truth (`@goodlam/spec`). It reads the `tokens.json` manifest and the `tokens/*.tokens.json` collections. The CSS variable prefix is `--gd-`.
 
-Сейчас это доказательство на placeholder-токенах. Компоненты к переменным пока не подключены: сначала стандарт и Figma, потом сборка компонентов.
+This currently proves the pipeline on the assembled tokens. Components are not wired to the variables yet: first the standard and Figma, then component assembly.
 
 ```bash
 pnpm --filter @goodlam/tokens generate
 pnpm --filter @goodlam/tokens check
 ```
 
-Сгенерированные файлы лежат в `generated/` и коммитятся. `check` ловит расхождение со схемой.
+Generated files live in `generated/` and are committed. `check` catches drift from the schema.
 
-Хелпер бренда (`resolveBrand`, `applyBrand`): считает чёрный/белый текст на заливке по WCAG 2 и в тёмной теме смягчает слишком контрастный цвет (предложение: потолок 10:1).
+Brand helper (`resolveBrand`, `applyBrand`): computes black or white text on a fill by WCAG 2, and in the dark theme softens a too-contrasty color (proposal: a 10:1 ceiling).
 
-Стандарт: [docs/05-codegen.md](../../docs/05-codegen.md).
+Standard: [docs/05-codegen.md](../../docs/05-codegen.md).

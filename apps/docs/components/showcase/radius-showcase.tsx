@@ -8,10 +8,10 @@ export function RadiusShowcase() {
         className="mb-4 text-sm"
         style={{ color: "var(--gd-text-color-secondary)" }}
       >
-        Радиусы из JSON. 38 — исключение, оставлен. 28 достроен по шкале size.
-        9999 — <code>radius.full</code>. Плавный угол включается только через{" "}
-        <code>@supports (corner-shape: squircle)</code>, иначе обычный{" "}
-        <code>border-radius</code>.
+        Radii from the JSON. 38 is an exception and is kept. 28 was filled in to
+        follow the size scale. 9999 is <code>radius.full</code>. Smooth corners
+        apply only inside <code>@supports (corner-shape: squircle)</code>.
+        Otherwise the fallback is a regular <code>border-radius</code>.
       </p>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
         {radiusTokens().map((item) => (

@@ -1,14 +1,14 @@
-# 0.4. Стандарт генерации CSS и TypeScript из JSON
+# 0.4. Standard for generating CSS and TypeScript from JSON
 
-Этот документ фиксирует, как JSON source of truth превращается в CSS-переменные и TypeScript-типы, и как в runtime считаются связанные с брендом цвета. Компоненты к этим переменным пока **не подключаем**: сначала стандарт и работа в Figma, потом сборка компонентов по макетам.
+This document records how the JSON source of truth becomes CSS variables and TypeScript types, and how brand-related colors are computed at runtime. Components are **not** wired to these variables yet: first the standard and the Figma work, then component assembly from the mocks.
 
-В `@goodlam/tokens` генератор читает манифест `tokens.json`, коллекции и файлы тем из `@goodlam/spec` (токены по съёму Figma и решениям t16u) и пишет CSS/TS. Рядом — JS-хелпер бренда `applyBrand`.
+In `@goodlam/tokens` the generator reads the `tokens.json` manifest, the collections, and the theme files from `@goodlam/spec` (tokens from the Figma intake and the t16u decisions) and writes CSS/TS. Alongside it is the JS brand helper `applyBrand`.
 
-## Имена CSS-переменных
+## CSS variable names
 
-Префикс `--gd-` (зафиксировано; раньше был `--gl-`). Точка в пути токена становится дефисом.
+The prefix is `--gd-` (recorded; it used to be `--gl-`). A dot in the token path becomes a hyphen.
 
-| Токен в JSON | CSS-переменная |
+| Token in JSON | CSS variable |
 | --- | --- |
 | `color.neutral.900` | `--gd-color-neutral-900` |
 | `brand.color.default` | `--gd-brand-color-default` |
@@ -17,92 +17,92 @@
 | `button.primary.background.color.hover` | `--gd-button-primary-background-color-hover` |
 | `button.padding-inline` | `--gd-button-padding-inline` |
 
-Ссылка `{color.neutral.900}` в JSON становится `var(--gd-color-neutral-900)`.
+A `{color.neutral.900}` reference in JSON becomes `var(--gd-color-neutral-900)`.
 
-Отдельно (договорённость для runtime, не путь токена):
+Separately (a runtime convention, not a token path):
 
-- `--gd-brand` — исходный цвет бренда, который задаёт пользователь (или дефолт из токенов);
-- `--gd-brand-used` — цвет, который реально идёт в заливку (в светлой теме совпадает с `--gd-brand`; в тёмной может быть смягчён, см. ниже);
-- `--gd-on-brand` — цвет текста на этой заливке (считается автоматически: чёрный или белый).
+- `--gd-brand` — the original brand color set by the user (or the default from the tokens);
+- `--gd-brand-used` — the color that actually goes into the fill (in the light theme it matches `--gd-brand`; in the dark theme it may be softened, see below);
+- `--gd-on-brand` — the text color on that fill (computed automatically: black or white).
 
-`brand.color.default` ссылается на `var(--gd-brand-used)`. `text.color.on-brand` ссылается на `var(--gd-on-brand)`.
+`brand.color.default` aliases `var(--gd-brand-used)`. `text.color.on-brand` aliases `var(--gd-on-brand)`.
 
-## Слои
+## Layers
 
-- **base** (примитивы: палитра, отступы, радиус, атомарная типографика) пишутся в `:root` и **не зависят от темы**.
-- **role** (смысл: фон, текст, рамка, фокус, бренд, семантические ссылки на типографику и радиус) и **component** (привязки кнопки) задаются для светлой стандартной темы в `:root`, а в других темах — только отличия.
+- **base** (primitives: palette, spacing, radius, atomic typography) is written to `:root` and is **theme-independent**.
+- **role** (meaning: background, text, border, focus, brand, semantic typography and radius aliases) and **component** (button bindings) are set for the light standard theme on `:root`, and in other themes only the differences are set.
 
-Это совпадает со слоями в манифесте и файлах коллекций. Компонентные токены не ссылаются на base.
+This matches the layers in the manifest and the collection files. Component tokens do not alias base.
 
-## Тема и режим отображения
+## Theme and display mode
 
-Тема переключается атрибутом `data-theme="light"` или `data-theme="dark"` на странице (например, на `<html>`). Для совместимости с тёмной темой Fumadocs/Tailwind учитывается также класс `html.dark`, если `data-theme` не стоит в `light`.
+The theme is switched with the `data-theme="light"` or `data-theme="dark"` attribute on the page (for example, on `<html>`). For compatibility with the Fumadocs/Tailwind dark theme, the `html.dark` class is also honoured if `data-theme` is not set to `light`.
 
-Режим отображения — отдельная ось:
+Display mode is a separate axis:
 
-- явно: `data-mode="base"` или `data-mode="high-contrast"`;
-- совместимость: `data-contrast="standard"` = base, `data-contrast="high"` = high-contrast;
-- системная настройка: `@media (prefers-contrast: more)` включает high-contrast, **если** страница сама не задала `data-mode` или `data-contrast`.
+- explicit: `data-mode="base"` or `data-mode="high-contrast"`;
+- compatibility: `data-contrast="standard"` = base, `data-contrast="high"` = high-contrast;
+- system setting: `@media (prefers-contrast: more)` enables high-contrast **if** the page itself has not set `data-mode` or `data-contrast`.
 
-Архитектура позволяет позже добавить значения mode (например, режимы под дальтонизм) без изменения оси theme.
+The architecture allows mode values (for example, modes for colour blindness) to be added later without changing the theme axis.
 
-Типографика и отступы пар адаптируются по `data-viewport` или по черновым брейкпоинтам: tablet `max-width: 1023px`, mobile `max-width: 767px`.
+Typography and pairing gaps adapt via `data-viewport` or the draft breakpoints: tablet `max-width: 1023px`, mobile `max-width: 767px`.
 
-Составные `typography` пишутся как значение `font` (weight size / line-height family) плюс `--gd-text-style-…-letter-spacing`. Тени — как `box-shadow`. `letter-spacing.*` в CSS — `em`. Плавные углы: `--gd-radius-corner-shape` равен `round` и становится `squircle` только внутри `@supports (corner-shape: squircle)`.
+Composite `typography` tokens are written as a `font` value (weight size / line-height family) plus `--gd-text-style-…-letter-spacing`. Shadows are written as `box-shadow`. `letter-spacing.*` in CSS is `em`. Smooth corners: `--gd-radius-corner-shape` is `round` and becomes `squircle` only inside `@supports (corner-shape: squircle)`.
 
-На нашем браузерном минимуме (Chrome 111+, Safari 16.4+, Firefox 128+) поддерживаются `color-mix()`, `oklch` и `prefers-contrast`. Не входят в минимум и поэтому **не используются**:
+On our browser floor (Chrome 111+, Safari 16.4+, Firefox 128+) `color-mix()`, `oklch`, and `prefers-contrast` are supported. The following are not in the floor and are therefore **not used**:
 
-- `contrast-color()` — нет на всём полу;
-- CSS relative color (`oklch(from var(--gd-brand) …)`) — с Chrome 119, то есть не с 111.
+- `contrast-color()` — missing across the entire floor;
+- CSS relative color (`oklch(from var(--gd-brand) …)`) — from Chrome 119, so not from 111.
 
-Поэтому расчёт текста на бренде и смягчение бренда в тёмной теме делаются **в JavaScript** (хелпер `resolveBrand` / `applyBrand` в `@goodlam/tokens`). Пока JS не отработал, в CSS остаются запасные значения из JSON.
+Therefore on-brand text and brand softening in the dark theme are computed **in JavaScript** (the `resolveBrand` / `applyBrand` helper in `@goodlam/tokens`). Until JS has run, the CSS keeps the fallback values from the JSON.
 
-## Бренд в runtime
+## Brand at runtime
 
-Как сменить бренд в продукте: вызвать `applyBrand` (или выставить переменные вручную по результату `resolveBrand`). Генератор **не перезаписывает** `--gd-brand` в тёмной и высококонтрастной теме: исходный выбор пользователя сохраняется. Меняться может только `--gd-brand-used`.
+How to change the brand in a product: call `applyBrand` (or set the variables by hand from the result of `resolveBrand`). The generator **does not overwrite** `--gd-brand` in the dark and high-contrast themes: the user’s original choice is preserved. Only `--gd-brand-used` may change.
 
 ### Hover
 
-Токена `brand.color.hover` в этом съёме Figma нет. Формулу hover мы не выдумываем. Когда появится значение в Figma, его можно добавить в role / темы отдельно. Если пользователь в runtime подменит `--gd-brand`, отдельный hover за ним автоматически не следует.
+There is no `brand.color.hover` token in this Figma intake. We do not invent a hover formula. When a value appears in Figma, it can be added to role / themes separately. If the user replaces `--gd-brand` at runtime, a separate hover does not automatically follow it.
 
-### Текст на бренде (зафиксировано)
+### Text on brand (recorded)
 
-Цвет текста на заливке бренда считается автоматически: **чёрный `#000000` или белый `#ffffff`**, что контрастнее.
+The text color on the brand fill is computed automatically: **black `#000000` or white `#ffffff`**, whichever is more contrasty.
 
-Выбор алгоритма — **WCAG 2 contrast ratio** (тот же, что в WCAG 2.1/2.2, критерий 1.4.3 / 1.4.6):
+The chosen algorithm is the **WCAG 2 contrast ratio** (the same as in WCAG 2.1/2.2, success criterion 1.4.3 / 1.4.6):
 
-1. Берём относительную яркость заливки (`--gd-brand-used`) и сравниваем с чёрным и с белым.
-2. Формула: `(L1 + 0.05) / (L2 + 0.05)`, где L — относительная яркость sRGB по WCAG 2, L1 ≥ L2.
-3. Побеждает больший коэффициент. При равенстве (яркость заливки ≈ 0.179) берём **чёрный**.
+1. Take the relative luminance of the fill (`--gd-brand-used`) and compare it with black and with white.
+2. Formula: `(L1 + 0.05) / (L2 + 0.05)`, where L is WCAG 2 sRGB relative luminance, L1 ≥ L2.
+3. The larger ratio wins. On a tie (fill luminance ≈ 0.179) we take **black**.
 
-Считать нужно в **runtime**, потому что бренд может сменить пользователь. Результат пишется в `--gd-on-brand`.
+This must be computed at **runtime**, because the user may change the brand. The result is written to `--gd-on-brand`.
 
-APCA (будущий WCAG 3) в v0 **не используем**: это не текущий нормативный критерий, и на большинстве цветов выбор чёрный/белый совпадает с WCAG 2. Можно вернуться позже, если понадобится более тонкая модель. Помечено как возможное уточнение, не как решение v0.
+APCA (future WCAG 3) is **not used** in v0: it is not the current normative criterion, and on most colors the black/white choice matches WCAG 2. We can come back to it later if a finer model is needed. This is marked as a possible later refinement, not as a v0 decision.
 
-Запасной CSS без JS: статичное значение из JSON (для текущего зелёного `#00fb64` — чёрный). CSS-порог по lightness `oklch` для живого `--gd-brand` на нашем браузерном минимуме недоступен (нужен relative color).
+Fallback CSS without JS: the static value from the JSON (for the current green `#00fb64` — black). A CSS lightness threshold in `oklch` for a live `--gd-brand` is not available on our browser floor (relative color is required).
 
-### Слишком контрастный бренд в тёмной теме (зафиксировано направление, цифры — предложение)
+### A too-contrasty brand in the dark theme (direction recorded, figures are a proposal)
 
-Если пользовательский бренд в **тёмной теме** и режиме **standard** слишком сильно светится на фоне холста, его нужно автоматически сделать менее контрастным. Исходный `--gd-brand` не трогаем; смягчённый цвет попадает в `--gd-brand-used`. Текст считается уже по смягчённой заливке.
+If the user’s brand in the **dark theme** and **standard** mode glows too strongly against the canvas, it must automatically be made less contrasty. The original `--gd-brand` is left alone; the softened color goes into `--gd-brand-used`. Text is then computed from the softened fill.
 
-Правило, цифры помечены как **предложение**:
+The rule, with figures marked as a **proposal**:
 
-- Фон: `background.color.default` текущей тёмной темы (в base night это `#0c0c0d`).
-- Метрика: тот же WCAG 2 contrast ratio.
-- Потолок: **10:1**. Если коэффициент бренда к холсту выше 10:1, уменьшаем лёгкость в **oklch** (оттенок и насыщенность те же, каналы обрезаются в sRGB), пока коэффициент не станет равен потолку.
-- Почему 10:1, а не 7:1: 7:1 — это *минимум* AAA для обычного текста, а не потолок для акцентной заливки. 10:1 отсекает «почти белое на почти чёрном» (~21:1), но оставляет достаточно сильный акцент. Точное число можно сдвинуть после живых палитр в Figma.
-- В режиме **high-contrast** смягчение **не применяется**: там как раз нужен максимальный контраст.
-- В светлой теме смягчения нет.
+- Background: `background.color.default` of the current dark theme (in base night this is `#0c0c0d`).
+- Metric: the same WCAG 2 contrast ratio.
+- Ceiling: **10:1**. If the brand-to-canvas ratio is above 10:1, lightness is reduced in **oklch** (hue and chroma stay the same, channels are clipped in sRGB) until the ratio equals the ceiling.
+- Why 10:1 and not 7:1: 7:1 is the AAA *minimum* for normal text, not a ceiling for an accent fill. 10:1 cuts off “almost white on almost black” (~21:1) but still leaves a strong enough accent. The exact number can be shifted after live palettes in Figma.
+- In **high-contrast** mode, softening is **not applied**: maximum contrast is exactly what is wanted there.
+- There is no softening in the light theme.
 
-Пока `applyBrand` не вызван, `--gd-brand-used` просто равен `--gd-brand` (смягчения нет — ограничение без JS).
+Until `applyBrand` has been called, `--gd-brand-used` is simply equal to `--gd-brand` (no softening — a limitation without JS).
 
 ## Tailwind v4
 
-Файл `generated/theme.css` импортирует `tokens.css` и объявляет `@theme inline`, чтобы утилиты Tailwind ссылались на те же CSS-переменные (тема и бренд меняются на лету). `--color-gd-brand` указывает на `--gd-brand-used`.
+The file `generated/theme.css` imports `tokens.css` and declares `@theme inline`, so Tailwind utilities point at the same CSS variables (theme and brand change on the fly). `--color-gd-brand` points at `--gd-brand-used`.
 
-Примеры:
+Examples:
 
-| CSS-переменная | Ключ `@theme` | Пример утилиты |
+| CSS variable | `@theme` key | Utility example |
 | --- | --- | --- |
 | `--gd-brand-used` | `--color-gd-brand` | `bg-gd-brand`, `text-gd-brand` |
 | `--gd-on-brand` | `--color-gd-on-brand` | `text-gd-on-brand` |
@@ -115,30 +115,30 @@ APCA (будущий WCAG 3) в v0 **не используем**: это не т
 
 ## TypeScript
 
-Генератор пишет:
+The generator writes:
 
-- `TokenName` — объединение имён токенов (`"color.neutral.900" | "brand.color.default" | …`);
-- `CssVarName` — объединение имён переменных;
-- `cssVars` и `tokens` — типизированные карты (имя → переменная / CSS-значение для темы по умолчанию);
-- из `components.json`: `ButtonVariant` (`"primary" | "secondary" | "ghost"`) и состояния Button. Оси размера в типах нет: размеры зададут в Figma.
+- `TokenName` — a union of token names (`"color.neutral.900" | "brand.color.default" | …`);
+- `CssVarName` — a union of variable names;
+- `cssVars` and `tokens` — typed maps (name → variable / CSS value for the default theme);
+- from `components.json`: `ButtonVariant` (`"primary" | "secondary" | "ghost"`) and Button states. There is no size axis in the types: sizes will be defined in Figma.
 
-Импорт сгенерированного: `@goodlam/tokens/tokens` и `@goodlam/tokens/components`. Стили: `@goodlam/tokens/theme` или `@goodlam/tokens/css`. Хелпер бренда: `@goodlam/tokens` (`resolveBrand`, `applyBrand`).
+Import of the generated files: `@goodlam/tokens/tokens` and `@goodlam/tokens/components`. Styles: `@goodlam/tokens/theme` or `@goodlam/tokens/css`. Brand helper: `@goodlam/tokens` (`resolveBrand`, `applyBrand`).
 
-## Контраст пар
+## Contrast pairs
 
-В `packages/tokens/tests/contrast-pairs.test.ts` для каждой комбинации theme × mode (`light`/`dark` × `base`/`high-contrast`) проверяется контраст пар `text.color.default` на `background.color.default` / `background.color.subtle`, `text.color.on-brand` на `brand.color.default` и соответствующих пар primary-кнопки (порог 4.5:1, WCAG 2 AA). High contrast дополнительно целится в 7:1 для основного текста, это черновик.
+In `packages/tokens/tests/contrast-pairs.test.ts`, every theme × mode combination (`light`/`dark` × `base`/`high-contrast`) checks the contrast of `text.color.default` on `background.color.default` / `background.color.subtle`, `text.color.on-brand` on `brand.color.default`, and the matching primary-button pairs (threshold 4.5:1, WCAG 2 AA). High contrast additionally targets 7:1 for primary text; that is a draft.
 
-## Файлы и проверка расхождений
+## Files and drift checks
 
-Сгенерированные файлы лежат в `packages/tokens/generated/` и **коммитятся**: так видно diff и не нужно гонять генератор, чтобы просто открыть репозиторий.
+Generated files live in `packages/tokens/generated/` and are **committed**: this makes the diff visible and means the generator does not have to be run just to open the repository.
 
-Если меняется манифест, коллекции, `components.json` или сам генератор, нужно выполнить `pnpm --filter @goodlam/tokens generate`. В CI команда `pnpm --filter @goodlam/tokens check` (входит в `pnpm validate`) сравнивает git-файлы с повторной генерацией и падает при расхождении.
+If the manifest, collections, `components.json`, or the generator itself changes, run `pnpm --filter @goodlam/tokens generate`. In CI, `pnpm --filter @goodlam/tokens check` (part of `pnpm validate`) compares the git files with a fresh generation and fails on drift.
 
 ```bash
 pnpm --filter @goodlam/tokens generate
 pnpm --filter @goodlam/tokens check
 ```
 
-## Что сознательно не делается в 0.4
+## What is deliberately not done in 0.4
 
-Кнопка `@goodlam/react` по-прежнему со своими placeholder-стилями и к сгенерированным переменным не подключена. Это по решению: сначала стандарт и Figma, компоненты — позже.
+The `@goodlam/react` button still has its own placeholder styles and is not wired to the generated variables. This is by decision: first the standard and Figma, components later.

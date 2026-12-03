@@ -1,12 +1,12 @@
 {
   "$schema": "../../schemas/token-collection.schema.json",
-  "$description": "Role (семантика). Значения по умолчанию — светлая тема / режим base (Figma day). Тёмная тема и high contrast — в tokens/themes/.",
+  "$description": "Role (semantics). Default values are the light theme / base mode (Figma day). Dark theme and high contrast live in tokens/themes/.",
   "background": {
     "color": {
       "default": {
         "$type": "color",
         "$value": "{background.color.index-1}",
-        "$description": "Основной фон страницы. Совпадает с bg/index-1 из Figma (в day это белый).",
+        "$description": "Default page background. Matches Figma bg/index-1 (white in day).",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -17,7 +17,7 @@
       "index-0": {
         "$type": "color",
         "$value": "{color.neutral.25}",
-        "$description": "Фон index-0, Figma day.",
+        "$description": "Background index-0, Figma day.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -29,7 +29,7 @@
       "index-1": {
         "$type": "color",
         "$value": "{color.neutral.0}",
-        "$description": "Фон index-1, Figma day.",
+        "$description": "Background index-1, Figma day.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -41,7 +41,7 @@
       "index-2": {
         "$type": "color",
         "$value": "{color.neutral.25}",
-        "$description": "Фон index-2, Figma day. В day совпадает с index-0.",
+        "$description": "Background index-2, Figma day. In day this matches index-0.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -53,7 +53,7 @@
       "index-4": {
         "$type": "color",
         "$value": "{color.neutral.75}",
-        "$description": "Фон index-4, Figma day.",
+        "$description": "Background index-4, Figma day.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -65,7 +65,7 @@
       "inverse": {
         "$type": "color",
         "$value": "{color.neutral.975}",
-        "$description": "Инверсный фон, Figma day.",
+        "$description": "Inverse background, Figma day.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -77,7 +77,7 @@
       "subtle": {
         "$type": "color",
         "$value": "{background.color.index-2}",
-        "$description": "Семантический тонкий фон, ссылка на index-2.",
+        "$description": "Semantic subtle background, aliased to index-2.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -93,7 +93,7 @@
           "hex": "#000000",
           "alpha": 0
         },
-        "$description": "Полностью прозрачный цвет.",
+        "$description": "Fully transparent color.",
         "$extensions": {
           "com.goodlam": {
             "source": "utility",
@@ -108,7 +108,7 @@
       "default": {
         "$type": "color",
         "$value": "{color.neutral.975}",
-        "$description": "Основной текст, Figma fg/primary (day).",
+        "$description": "Primary text, Figma fg/primary (day).",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -120,7 +120,7 @@
       "secondary": {
         "$type": "color",
         "$value": "{color.neutral.600}",
-        "$description": "Вторичный текст, Figma fg/secondary (day).",
+        "$description": "Secondary text, Figma fg/secondary (day).",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -132,7 +132,7 @@
       "muted": {
         "$type": "color",
         "$value": "{color.neutral.400}",
-        "$description": "Приглушённый текст, Figma fg/muted (day).",
+        "$description": "Muted text, Figma fg/muted (day).",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -144,7 +144,7 @@
       "on-brand": {
         "$type": "color",
         "$value": "{color.neutral.1000}",
-        "$description": "Запасное значение. В продукте цвет считает applyBrand: чёрный или белый по контрасту WCAG 2.",
+        "$description": "Fallback value. In a product, applyBrand chooses black or white from WCAG 2 contrast.",
         "$extensions": {
           "com.goodlam": {
             "source": "runtime-fallback",
@@ -155,7 +155,7 @@
       "inverse": {
         "$type": "color",
         "$value": "{color.neutral.50}",
-        "$description": "Текст на инверсном фоне. В day это светлый текст, как fg/primary ночи.",
+        "$description": "Text on the inverse background. In day this is light text, like night fg/primary.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -175,7 +175,7 @@
             "letterSpacing": "{letter-spacing.display-xl}",
             "lineHeight": "{typography.line-height.display-xl}"
           },
-          "$description": "Стиль display-xl / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "display-xl / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -192,7 +192,7 @@
             "letterSpacing": "{letter-spacing.display-xl}",
             "lineHeight": "{typography.line-height.display-xl}"
           },
-          "$description": "Стиль display-xl / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "display-xl / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -209,7 +209,7 @@
             "letterSpacing": "{letter-spacing.display-xl}",
             "lineHeight": "{typography.line-height.display-xl}"
           },
-          "$description": "Стиль display-xl / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "display-xl / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -226,7 +226,7 @@
             "letterSpacing": "{letter-spacing.display-xl}",
             "lineHeight": "{typography.line-height.display-xl}"
           },
-          "$description": "Стиль display-xl / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "display-xl / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -243,7 +243,7 @@
             "letterSpacing": "{letter-spacing.display-xl}",
             "lineHeight": "{typography.line-height.display-xl}"
           },
-          "$description": "Стиль display-xl / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "display-xl / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -262,7 +262,7 @@
             "letterSpacing": "{letter-spacing.display-lg}",
             "lineHeight": "{typography.line-height.display-lg}"
           },
-          "$description": "Стиль display-lg / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "display-lg / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -279,7 +279,7 @@
             "letterSpacing": "{letter-spacing.display-lg}",
             "lineHeight": "{typography.line-height.display-lg}"
           },
-          "$description": "Стиль display-lg / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "display-lg / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -296,7 +296,7 @@
             "letterSpacing": "{letter-spacing.display-lg}",
             "lineHeight": "{typography.line-height.display-lg}"
           },
-          "$description": "Стиль display-lg / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "display-lg / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -313,7 +313,7 @@
             "letterSpacing": "{letter-spacing.display-lg}",
             "lineHeight": "{typography.line-height.display-lg}"
           },
-          "$description": "Стиль display-lg / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "display-lg / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -330,7 +330,7 @@
             "letterSpacing": "{letter-spacing.display-lg}",
             "lineHeight": "{typography.line-height.display-lg}"
           },
-          "$description": "Стиль display-lg / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "display-lg / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -349,7 +349,7 @@
             "letterSpacing": "{letter-spacing.display-md}",
             "lineHeight": "{typography.line-height.display-md}"
           },
-          "$description": "Стиль display-md / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "display-md / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -366,7 +366,7 @@
             "letterSpacing": "{letter-spacing.display-md}",
             "lineHeight": "{typography.line-height.display-md}"
           },
-          "$description": "Стиль display-md / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "display-md / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -383,7 +383,7 @@
             "letterSpacing": "{letter-spacing.display-md}",
             "lineHeight": "{typography.line-height.display-md}"
           },
-          "$description": "Стиль display-md / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "display-md / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -400,7 +400,7 @@
             "letterSpacing": "{letter-spacing.display-md}",
             "lineHeight": "{typography.line-height.display-md}"
           },
-          "$description": "Стиль display-md / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "display-md / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -417,7 +417,7 @@
             "letterSpacing": "{letter-spacing.display-md}",
             "lineHeight": "{typography.line-height.display-md}"
           },
-          "$description": "Стиль display-md / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "display-md / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -436,7 +436,7 @@
             "letterSpacing": "{letter-spacing.display-sm}",
             "lineHeight": "{typography.line-height.display-sm}"
           },
-          "$description": "Стиль display-sm / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "display-sm / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -453,7 +453,7 @@
             "letterSpacing": "{letter-spacing.display-sm}",
             "lineHeight": "{typography.line-height.display-sm}"
           },
-          "$description": "Стиль display-sm / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "display-sm / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -470,7 +470,7 @@
             "letterSpacing": "{letter-spacing.display-sm}",
             "lineHeight": "{typography.line-height.display-sm}"
           },
-          "$description": "Стиль display-sm / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "display-sm / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -487,7 +487,7 @@
             "letterSpacing": "{letter-spacing.display-sm}",
             "lineHeight": "{typography.line-height.display-sm}"
           },
-          "$description": "Стиль display-sm / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "display-sm / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -504,7 +504,7 @@
             "letterSpacing": "{letter-spacing.display-sm}",
             "lineHeight": "{typography.line-height.display-sm}"
           },
-          "$description": "Стиль display-sm / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "display-sm / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -523,7 +523,7 @@
             "letterSpacing": "{letter-spacing.heading-xl}",
             "lineHeight": "{typography.line-height.heading-xl}"
           },
-          "$description": "Стиль heading-xl / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "heading-xl / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -540,7 +540,7 @@
             "letterSpacing": "{letter-spacing.heading-xl}",
             "lineHeight": "{typography.line-height.heading-xl}"
           },
-          "$description": "Стиль heading-xl / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "heading-xl / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -557,7 +557,7 @@
             "letterSpacing": "{letter-spacing.heading-xl}",
             "lineHeight": "{typography.line-height.heading-xl}"
           },
-          "$description": "Стиль heading-xl / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "heading-xl / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -574,7 +574,7 @@
             "letterSpacing": "{letter-spacing.heading-xl}",
             "lineHeight": "{typography.line-height.heading-xl}"
           },
-          "$description": "Стиль heading-xl / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "heading-xl / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -591,7 +591,7 @@
             "letterSpacing": "{letter-spacing.heading-xl}",
             "lineHeight": "{typography.line-height.heading-xl}"
           },
-          "$description": "Стиль heading-xl / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "heading-xl / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -610,7 +610,7 @@
             "letterSpacing": "{letter-spacing.heading-lg}",
             "lineHeight": "{typography.line-height.heading-lg}"
           },
-          "$description": "Стиль heading-lg / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "heading-lg / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -627,7 +627,7 @@
             "letterSpacing": "{letter-spacing.heading-lg}",
             "lineHeight": "{typography.line-height.heading-lg}"
           },
-          "$description": "Стиль heading-lg / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "heading-lg / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -644,7 +644,7 @@
             "letterSpacing": "{letter-spacing.heading-lg}",
             "lineHeight": "{typography.line-height.heading-lg}"
           },
-          "$description": "Стиль heading-lg / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "heading-lg / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -661,7 +661,7 @@
             "letterSpacing": "{letter-spacing.heading-lg}",
             "lineHeight": "{typography.line-height.heading-lg}"
           },
-          "$description": "Стиль heading-lg / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "heading-lg / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -678,7 +678,7 @@
             "letterSpacing": "{letter-spacing.heading-lg}",
             "lineHeight": "{typography.line-height.heading-lg}"
           },
-          "$description": "Стиль heading-lg / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "heading-lg / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -697,7 +697,7 @@
             "letterSpacing": "{letter-spacing.heading-md}",
             "lineHeight": "{typography.line-height.heading-md}"
           },
-          "$description": "Стиль heading-md / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "heading-md / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -714,7 +714,7 @@
             "letterSpacing": "{letter-spacing.heading-md}",
             "lineHeight": "{typography.line-height.heading-md}"
           },
-          "$description": "Стиль heading-md / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "heading-md / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -731,7 +731,7 @@
             "letterSpacing": "{letter-spacing.heading-md}",
             "lineHeight": "{typography.line-height.heading-md}"
           },
-          "$description": "Стиль heading-md / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "heading-md / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -748,7 +748,7 @@
             "letterSpacing": "{letter-spacing.heading-md}",
             "lineHeight": "{typography.line-height.heading-md}"
           },
-          "$description": "Стиль heading-md / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "heading-md / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -765,7 +765,7 @@
             "letterSpacing": "{letter-spacing.heading-md}",
             "lineHeight": "{typography.line-height.heading-md}"
           },
-          "$description": "Стиль heading-md / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "heading-md / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -784,7 +784,7 @@
             "letterSpacing": "{letter-spacing.body-marketing}",
             "lineHeight": "{typography.line-height.body-marketing}"
           },
-          "$description": "Стиль body-marketing / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-marketing / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -801,7 +801,7 @@
             "letterSpacing": "{letter-spacing.body-marketing}",
             "lineHeight": "{typography.line-height.body-marketing}"
           },
-          "$description": "Стиль body-marketing / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-marketing / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -818,7 +818,7 @@
             "letterSpacing": "{letter-spacing.body-marketing}",
             "lineHeight": "{typography.line-height.body-marketing}"
           },
-          "$description": "Стиль body-marketing / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-marketing / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -835,7 +835,7 @@
             "letterSpacing": "{letter-spacing.body-marketing}",
             "lineHeight": "{typography.line-height.body-marketing}"
           },
-          "$description": "Стиль body-marketing / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-marketing / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -852,7 +852,7 @@
             "letterSpacing": "{letter-spacing.body-marketing}",
             "lineHeight": "{typography.line-height.body-marketing}"
           },
-          "$description": "Стиль body-marketing / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-marketing / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -871,7 +871,7 @@
             "letterSpacing": "{letter-spacing.body-primary}",
             "lineHeight": "{typography.line-height.body-primary}"
           },
-          "$description": "Стиль body-primary / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-primary / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -888,7 +888,7 @@
             "letterSpacing": "{letter-spacing.body-primary}",
             "lineHeight": "{typography.line-height.body-primary}"
           },
-          "$description": "Стиль body-primary / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-primary / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -905,7 +905,7 @@
             "letterSpacing": "{letter-spacing.body-primary}",
             "lineHeight": "{typography.line-height.body-primary}"
           },
-          "$description": "Стиль body-primary / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-primary / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -922,7 +922,7 @@
             "letterSpacing": "{letter-spacing.body-primary}",
             "lineHeight": "{typography.line-height.body-primary}"
           },
-          "$description": "Стиль body-primary / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-primary / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -939,7 +939,7 @@
             "letterSpacing": "{letter-spacing.body-primary}",
             "lineHeight": "{typography.line-height.body-primary}"
           },
-          "$description": "Стиль body-primary / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-primary / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -958,7 +958,7 @@
             "letterSpacing": "{letter-spacing.body-secondary}",
             "lineHeight": "{typography.line-height.body-secondary}"
           },
-          "$description": "Стиль body-secondary / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-secondary / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -975,7 +975,7 @@
             "letterSpacing": "{letter-spacing.body-secondary}",
             "lineHeight": "{typography.line-height.body-secondary}"
           },
-          "$description": "Стиль body-secondary / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-secondary / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -992,7 +992,7 @@
             "letterSpacing": "{letter-spacing.body-secondary}",
             "lineHeight": "{typography.line-height.body-secondary}"
           },
-          "$description": "Стиль body-secondary / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-secondary / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -1009,7 +1009,7 @@
             "letterSpacing": "{letter-spacing.body-secondary}",
             "lineHeight": "{typography.line-height.body-secondary}"
           },
-          "$description": "Стиль body-secondary / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-secondary / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -1026,7 +1026,7 @@
             "letterSpacing": "{letter-spacing.body-secondary}",
             "lineHeight": "{typography.line-height.body-secondary}"
           },
-          "$description": "Стиль body-secondary / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-secondary / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -1045,7 +1045,7 @@
             "letterSpacing": "{letter-spacing.body-small}",
             "lineHeight": "{typography.line-height.body-small}"
           },
-          "$description": "Стиль body-small / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-small / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -1062,7 +1062,7 @@
             "letterSpacing": "{letter-spacing.body-small}",
             "lineHeight": "{typography.line-height.body-small}"
           },
-          "$description": "Стиль body-small / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-small / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -1079,7 +1079,7 @@
             "letterSpacing": "{letter-spacing.body-small}",
             "lineHeight": "{typography.line-height.body-small}"
           },
-          "$description": "Стиль body-small / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-small / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -1096,7 +1096,7 @@
             "letterSpacing": "{letter-spacing.body-small}",
             "lineHeight": "{typography.line-height.body-small}"
           },
-          "$description": "Стиль body-small / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-small / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -1113,7 +1113,7 @@
             "letterSpacing": "{letter-spacing.body-small}",
             "lineHeight": "{typography.line-height.body-small}"
           },
-          "$description": "Стиль body-small / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-small / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -1132,7 +1132,7 @@
             "letterSpacing": "{letter-spacing.body-micro}",
             "lineHeight": "{typography.line-height.body-micro}"
           },
-          "$description": "Стиль body-micro / light. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-micro / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -1149,7 +1149,7 @@
             "letterSpacing": "{letter-spacing.body-micro}",
             "lineHeight": "{typography.line-height.body-micro}"
           },
-          "$description": "Стиль body-micro / regular. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-micro / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -1166,7 +1166,7 @@
             "letterSpacing": "{letter-spacing.body-micro}",
             "lineHeight": "{typography.line-height.body-micro}"
           },
-          "$description": "Стиль body-micro / medium. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-micro / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -1183,7 +1183,7 @@
             "letterSpacing": "{letter-spacing.body-micro}",
             "lineHeight": "{typography.line-height.body-micro}"
           },
-          "$description": "Стиль body-micro / semibold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-micro / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -1200,7 +1200,7 @@
             "letterSpacing": "{letter-spacing.body-micro}",
             "lineHeight": "{typography.line-height.body-micro}"
           },
-          "$description": "Стиль body-micro / bold. Адаптив размера и межстрочного — в typography.size/line-height.",
+          "$description": "body-micro / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -1215,7 +1215,7 @@
         "sans": {
           "$type": "fontFamily",
           "$value": "{font.family.sans}",
-          "$description": "Семейство sans (Inter).",
+          "$description": "Sans family (Inter).",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -1228,7 +1228,7 @@
         "medium": {
           "$type": "fontWeight",
           "$value": "{font.weight.medium}",
-          "$description": "Семантическое начертание medium.",
+          "$description": "Semantic medium weight.",
           "$extensions": {
             "com.goodlam": {
               "source": "decision-t16u",
@@ -1241,7 +1241,7 @@
         "sm": {
           "$type": "dimension",
           "$value": "{typography.size.body-secondary}",
-          "$description": "Компактный размер текста, совпадает с body-secondary (14px на desktop).",
+          "$description": "Compact text size, matches body-secondary (14px on desktop).",
           "$extensions": {
             "com.goodlam": {
               "source": "figma-variable",
@@ -1257,7 +1257,7 @@
       "display-xl": {
         "$type": "dimension",
         "$value": "{size.80}",
-        "$description": "size роли display-xl. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "size for the display-xl role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1273,7 +1273,7 @@
       "display-lg": {
         "$type": "dimension",
         "$value": "{size.64}",
-        "$description": "size роли display-lg. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "size for the display-lg role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1289,7 +1289,7 @@
       "display-md": {
         "$type": "dimension",
         "$value": "{size.48}",
-        "$description": "size роли display-md. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "size for the display-md role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1305,7 +1305,7 @@
       "display-sm": {
         "$type": "dimension",
         "$value": "{size.40}",
-        "$description": "size роли display-sm. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "size for the display-sm role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1321,7 +1321,7 @@
       "heading-xl": {
         "$type": "dimension",
         "$value": "{size.32}",
-        "$description": "size роли heading-xl. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "size for the heading-xl role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1337,7 +1337,7 @@
       "heading-lg": {
         "$type": "dimension",
         "$value": "{size.24}",
-        "$description": "size роли heading-lg. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "size for the heading-lg role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1353,7 +1353,7 @@
       "heading-md": {
         "$type": "dimension",
         "$value": "{size.20}",
-        "$description": "size роли heading-md. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "size for the heading-md role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1369,7 +1369,7 @@
       "body-marketing": {
         "$type": "dimension",
         "$value": "{size.18}",
-        "$description": "size роли body-marketing. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "size for the body-marketing role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1385,7 +1385,7 @@
       "body-primary": {
         "$type": "dimension",
         "$value": "{size.16}",
-        "$description": "size роли body-primary. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "size for the body-primary role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1401,7 +1401,7 @@
       "body-secondary": {
         "$type": "dimension",
         "$value": "{size.14}",
-        "$description": "size роли body-secondary. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "size for the body-secondary role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1417,7 +1417,7 @@
       "body-small": {
         "$type": "dimension",
         "$value": "{size.12}",
-        "$description": "size роли body-small. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "size for the body-small role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1433,7 +1433,7 @@
       "body-micro": {
         "$type": "dimension",
         "$value": "{size.10}",
-        "$description": "size роли body-micro. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "size for the body-micro role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1451,7 +1451,7 @@
       "display-xl": {
         "$type": "dimension",
         "$value": "{size.96}",
-        "$description": "line-height роли display-xl. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "line-height for the display-xl role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1467,7 +1467,7 @@
       "display-lg": {
         "$type": "dimension",
         "$value": "{size.72}",
-        "$description": "line-height роли display-lg. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "line-height for the display-lg role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1483,7 +1483,7 @@
       "display-md": {
         "$type": "dimension",
         "$value": "{size.56}",
-        "$description": "line-height роли display-md. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "line-height for the display-md role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1499,7 +1499,7 @@
       "display-sm": {
         "$type": "dimension",
         "$value": "{size.48}",
-        "$description": "line-height роли display-sm. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "line-height for the display-sm role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1515,7 +1515,7 @@
       "heading-xl": {
         "$type": "dimension",
         "$value": "{size.40}",
-        "$description": "line-height роли heading-xl. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "line-height for the heading-xl role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1531,7 +1531,7 @@
       "heading-lg": {
         "$type": "dimension",
         "$value": "{size.32}",
-        "$description": "line-height роли heading-lg. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "line-height for the heading-lg role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1547,7 +1547,7 @@
       "heading-md": {
         "$type": "dimension",
         "$value": "{size.28}",
-        "$description": "line-height роли heading-md. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "line-height for the heading-md role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1563,7 +1563,7 @@
       "body-marketing": {
         "$type": "dimension",
         "$value": "{size.24}",
-        "$description": "line-height роли body-marketing. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "line-height for the body-marketing role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1579,7 +1579,7 @@
       "body-primary": {
         "$type": "dimension",
         "$value": "{size.22}",
-        "$description": "line-height роли body-primary. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "line-height for the body-primary role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1595,7 +1595,7 @@
       "body-secondary": {
         "$type": "dimension",
         "$value": "{size.20}",
-        "$description": "line-height роли body-secondary. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "line-height for the body-secondary role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1611,7 +1611,7 @@
       "body-small": {
         "$type": "dimension",
         "$value": "{size.18}",
-        "$description": "line-height роли body-small. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "line-height for the body-small role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1627,7 +1627,7 @@
       "body-micro": {
         "$type": "dimension",
         "$value": "{size.16}",
-        "$description": "line-height роли body-micro. Desktop по умолчанию; tablet и mobile переключаются медиа-запросом или data-viewport.",
+        "$description": "line-height for the body-micro role. Desktop is the default; tablet and mobile switch via a media query or data-viewport.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1645,7 +1645,7 @@
       "display-xl": {
         "$type": "dimension",
         "$value": "{size.48}",
-        "$description": "Рекомендованный отступ после display-xl до следующего элемента. На доске Type group gap не был variable.",
+        "$description": "Recommended gap after display-xl before the next element. The Type group gap on the board was not a variable.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-board",
@@ -1662,7 +1662,7 @@
       "display-lg": {
         "$type": "dimension",
         "$value": "{size.40}",
-        "$description": "Рекомендованный отступ после display-lg до следующего элемента. На доске Type group gap не был variable.",
+        "$description": "Recommended gap after display-lg before the next element. The Type group gap on the board was not a variable.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-board",
@@ -1679,7 +1679,7 @@
       "display-md": {
         "$type": "dimension",
         "$value": "{size.32}",
-        "$description": "Рекомендованный отступ после display-md до следующего элемента. На доске Type group gap не был variable.",
+        "$description": "Recommended gap after display-md before the next element. The Type group gap on the board was not a variable.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-board",
@@ -1696,7 +1696,7 @@
       "display-sm": {
         "$type": "dimension",
         "$value": "{size.24}",
-        "$description": "Рекомендованный отступ после display-sm до следующего элемента. На доске Type group gap не был variable.",
+        "$description": "Recommended gap after display-sm before the next element. The Type group gap on the board was not a variable.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-board",
@@ -1713,7 +1713,7 @@
       "heading-xl": {
         "$type": "dimension",
         "$value": "{size.16}",
-        "$description": "Рекомендованный отступ после heading-xl до следующего элемента. На доске Type group gap не был variable.",
+        "$description": "Recommended gap after heading-xl before the next element. The Type group gap on the board was not a variable.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-board",
@@ -1730,7 +1730,7 @@
       "heading-lg": {
         "$type": "dimension",
         "$value": "{size.16}",
-        "$description": "Рекомендованный отступ после heading-lg до следующего элемента. На доске Type group gap не был variable.",
+        "$description": "Recommended gap after heading-lg before the next element. The Type group gap on the board was not a variable.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-board",
@@ -1747,7 +1747,7 @@
       "heading-md": {
         "$type": "dimension",
         "$value": "{size.12}",
-        "$description": "Рекомендованный отступ после heading-md до следующего элемента. На доске Type group gap не был variable.",
+        "$description": "Recommended gap after heading-md before the next element. The Type group gap on the board was not a variable.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-board",
@@ -1764,7 +1764,7 @@
       "body-marketing": {
         "$type": "dimension",
         "$value": "{size.16}",
-        "$description": "Рекомендованный отступ после body-marketing до следующего элемента. На доске Type group gap не был variable.",
+        "$description": "Recommended gap after body-marketing before the next element. The Type group gap on the board was not a variable.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-board",
@@ -1781,7 +1781,7 @@
       "body-primary": {
         "$type": "dimension",
         "$value": "{size.8}",
-        "$description": "Рекомендованный отступ после body-primary до следующего элемента. На доске Type group gap не был variable.",
+        "$description": "Recommended gap after body-primary before the next element. The Type group gap on the board was not a variable.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-board",
@@ -1798,7 +1798,7 @@
       "body-secondary": {
         "$type": "dimension",
         "$value": "{size.6}",
-        "$description": "Рекомендованный отступ после body-secondary до следующего элемента. На доске Type group gap не был variable.",
+        "$description": "Recommended gap after body-secondary before the next element. The Type group gap on the board was not a variable.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-board",
@@ -1815,7 +1815,7 @@
       "body-small": {
         "$type": "dimension",
         "$value": "{size.2}",
-        "$description": "Рекомендованный отступ после body-small до следующего элемента. На доске Type group gap не был variable.",
+        "$description": "Recommended gap after body-small before the next element. The Type group gap on the board was not a variable.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-board",
@@ -1832,7 +1832,7 @@
       "body-micro": {
         "$type": "dimension",
         "$value": "{size.0}",
-        "$description": "Рекомендованный отступ после body-micro до следующего элемента. На доске Type group gap не был variable.",
+        "$description": "Recommended gap after body-micro before the next element. The Type group gap on the board was not a variable.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-board",
@@ -1853,7 +1853,7 @@
       "default": {
         "$type": "color",
         "$value": "{color.green.500}",
-        "$description": "Брендовый цвет. Пользователь может менять. По умолчанию ссылается на color.green.500 (#00fb64). Hover в этом съёме Figma не задан.",
+        "$description": "Brand color. The user can change it. By default it aliases color.green.500 (#00fb64). Hover was not defined in this Figma intake.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -1869,7 +1869,7 @@
       "radius": {
         "$type": "dimension",
         "$value": "{radius.6}",
-        "$description": "Радиус контролов по умолчанию. В этом съёме отдельного токена не было; 6 есть в шкале радиусов (Data dense UI). Не считать окончательным компонентным решением.",
+        "$description": "Default control radius. This intake had no dedicated token; 6 exists on the radius scale (Data dense UI). Do not treat this as a final component decision.",
         "$extensions": {
           "com.goodlam": {
             "source": "placeholder-mapped",
@@ -1881,31 +1881,31 @@
     "padding-inline": {
       "$type": "dimension",
       "$value": "{size.12}",
-      "$description": "Горизонтальный паддинг контролов, пока 12px из шкалы size.",
+      "$description": "Horizontal control padding, currently 12px from the size scale.",
       "$extensions": {
         "com.goodlam": {
           "source": "placeholder-mapped",
           "layer": "role",
-          "notes": "В съёме Figma паддинга кнопки не было. 12px совпадает с прежним placeholder и есть в шкале size. Не утверждённый компонент."
+          "notes": "This Figma intake had no button padding. 12px matches the previous placeholder and exists on the size scale. Not an approved component decision."
         }
       }
     },
     "padding-block": {
       "$type": "dimension",
       "$value": "{size.6}",
-      "$description": "Вертикальный паддинг контролов, пока 6px из шкалы size.",
+      "$description": "Vertical control padding, currently 6px from the size scale.",
       "$extensions": {
         "com.goodlam": {
           "source": "placeholder-mapped",
           "layer": "role",
-          "notes": "В съёме паддинга кнопки не было. 6px есть в шкале size."
+          "notes": "This intake had no button padding. 6px exists on the size scale."
         }
       }
     },
     "disabled-opacity": {
       "$type": "number",
       "$value": 0.5,
-      "$description": "Прозрачность disabled. В съёме не задана; 0.5 оставлено как прежний placeholder и совпадает с opacity/50.",
+      "$description": "Disabled opacity. Not defined in the intake; 0.5 is kept from the previous placeholder and matches opacity/50.",
       "$extensions": {
         "com.goodlam": {
           "source": "placeholder",

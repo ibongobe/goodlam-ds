@@ -1,6 +1,6 @@
 {
   "$schema": "../../../schemas/token-theme-overrides.schema.json",
-  "$description": "Тёмная тема / режим base. Соответствует Figma color mode night.",
+  "$description": "Dark theme / base mode. Matches Figma color mode night.",
   "layers": {
     "role": {
       "background": {
@@ -8,7 +8,7 @@
           "default": {
             "$type": "color",
             "$value": "{background.color.index-1}",
-            "$description": "Основной фон страницы в night — bg/index-1 (#0c0c0d).",
+            "$description": "Default page background in night — bg/index-1 (#0c0c0d).",
             "$extensions": {
               "com.goodlam": {
                 "source": "figma-variable",
@@ -111,7 +111,7 @@
           "on-brand": {
             "$type": "color",
             "$value": "{color.neutral.1000}",
-            "$description": "Запасной текст на бренде. Фактически считает applyBrand.",
+            "$description": "Fallback on-brand text. applyBrand computes the actual color.",
             "$extensions": {
               "com.goodlam": {
                 "source": "runtime-fallback",
@@ -122,7 +122,7 @@
           "inverse": {
             "$type": "color",
             "$value": "{color.neutral.975}",
-            "$description": "Текст на инверсном (светлом) фоне в тёмной теме.",
+            "$description": "Text on the inverse (light) background in the dark theme.",
             "$extensions": {
               "com.goodlam": {
                 "source": "figma-variable",

@@ -11,7 +11,7 @@ const inter = Inter({
 export default function Layout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="ru"
+      lang="en"
       className={`${inter.variable} ${inter.className}`}
       suppressHydrationWarning
     >

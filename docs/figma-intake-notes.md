@@ -1,129 +1,129 @@
 # Figma intake notes — DS-for-agents
 
-Дата съёма: 3 декабря 2026, Europe/Moscow (UTC+3).  
-Файл: [DS-for-agents](https://www.figma.com/design/wVDQaEtzfyGyyr1sN6pUz5/DS-for-agents), fileKey `wVDQaEtzfyGyyr1sN6pUz5`.  
-Страницы: `Page 1` (0:1) и `CORE` (6:2). Все запрошенные ноды лежат на `CORE`.  
-Этап: только чтение. Код, коммиты и Notion не менялись, кроме этого файла и скриншотов.
+Intake date: 3 December 2026, Europe/Moscow (UTC+3).  
+File: [DS-for-agents](https://www.figma.com/design/wVDQaEtzfyGyyr1sN6pUz5/DS-for-agents), fileKey `wVDQaEtzfyGyyr1sN6pUz5`.  
+Pages: `Page 1` (0:1) and `CORE` (6:2). All requested nodes sit on `CORE`.  
+Stage: read-only. Code, commits, and Notion were not changed, except for this file and the screenshots.
 
-Скриншоты: `figma-snapshots/19-460-palette.png`, `19-671-sizes.png`, `19-763-radii.png`, `19-809-opacity.png`, `19-842-shadows.png`, `19-87-type-group-gap.png`.
+Screenshots: `figma-snapshots/19-460-palette.png`, `19-671-sizes.png`, `19-763-radii.png`, `19-809-opacity.png`, `19-842-shadows.png`, `19-87-type-group-gap.png`.
 
-## Как устроен файл
+## How the file is structured
 
-В самом файле **нет локальных** variables, text styles, paint styles и effect styles (`getLocal*Async` вернул пусто). Токены и стили приходят из библиотек. Через использованные привязки удалось прочитать три коллекции:
+The file itself has **no local** variables, text styles, paint styles, or effect styles (`getLocal*Async` returned empty). Tokens and styles come from libraries. Through the bindings in use, three collections could be read:
 
-| Коллекция | Режимы | Что внутри |
+| Collection | Modes | What is inside |
 |---|---|---|
-| `.base` | один режим, `Mode 1` | примитивы: часть палитры, `opacity/*` как COLOR, плюс `size/*` (значения читаются, полный список ID коллекции API отдал неполный) |
-| `color` | `night` (default), `day` | ролевые `fg/*`, `bg/index-*`, `misc/brand/base` |
-| `.typography` | `desktop`, `tablet`, `mobile` | 12 `size/*` ролей шрифта и 12 `line-height/*`, все алиасы на `size/*` из `.base` |
+| `.base` | one mode, `Mode 1` | primitives: part of the palette, `opacity/*` as COLOR, plus `size/*` (values can be read; the full list of collection IDs returned by the API was incomplete) |
+| `color` | `night` (default), `day` | role tokens `fg/*`, `bg/index-*`, `misc/brand/base` |
+| `.typography` | `desktop`, `tablet`, `mobile` | 12 `size/*` type roles and 12 `line-height/*`, all aliases of `size/*` from `.base` |
 
-Режимов высокой контрастности в файле нет. Коллекции и переменных радиусов нет.
+There are no high-contrast modes in the file. There are no radius collections or variables.
 
-На `Page 1` лежит компонент «Карточка идеи» на Geist / Geist Mono. К токенным фреймам на `CORE` он не относится.
+On `Page 1` there is an “Idea card” component in Geist / Geist Mono. It is not related to the token frames on `CORE`.
 
 ---
 
 ## 19:460 — Color base tokens
 
-Заголовок: «Базовые цветовые токены для использования в ролевых переменных».
+Heading: “Base color tokens for use in role variables”.
 
-Семь рядов. Подписи слева: Neutral, Green, Yellow, Orange, Red, Violet, Blue.  
-Шаги Neutral: `0 25 50 75 100 150 200 300 400 Basic 600 700 750 800 850 900 925 950 975 1000`.  
-Остальные ряды без `0` и `1000`: с `25` до `975`, середина тоже подписана `Basic`.
+Seven series. Labels on the left: Neutral, Green, Yellow, Orange, Red, Violet, Blue.  
+Neutral steps: `0 25 50 75 100 150 200 300 400 Basic 600 700 750 800 850 900 925 950 975 1000`.  
+The other series omit `0` and `1000`: from `25` to `975`, with the middle also labelled `Basic`.
 
-### Как нарисована шкала
+### How the scale is drawn
 
-Это не набор отдельных заливок на каждый шаг. Каждый сваtch — инстанс с базовым цветом `Basic` (это 500) и оверлеем `.Overlay`:
+This is not a set of separate fills for each step. Every swatch is an instance with a `Basic` base color (this is 500) and a `.Overlay`:
 
-- `Type=Lighter` — белый `#ffffff` поверх базы;
-- `Type=Darker` — чёрный `#000000` поверх базы;
-- вариант `Opacity` задаёт непрозрачность оверлея.
+- `Type=Lighter` — white `#ffffff` over the base;
+- `Type=Darker` — black `#000000` over the base;
+- the `Opacity` variant sets the overlay opacity.
 
-Оверлейные проценты:
+Overlay percentages:
 
-- светлее базы: 100, 95, 90, 85, 80, 70, 60, 40, 20, 0;
-- темнее базы: 20, 40, 50, 60, 70, 80, 85, 90, 95, 100.
+- lighter than the base: 100, 95, 90, 85, 80, 70, 60, 40, 20, 0;
+- darker than the base: 20, 40, 50, 60, 70, 80, 85, 90, 95, 100.
 
-У Neutral есть края 0 (= 100% белого) и 1000 (= 100% чёрного). У цветных рядов их нет. На светлой стороне нет шага с 50% белого (был бы между 200 и 300); на тёмной стороне шаг 750 как раз 50% чёрного.
+Neutral has the edges 0 (= 100% white) and 1000 (= 100% black). The hue series do not. On the light side there is no step with 50% white (it would sit between 200 and 300); on the dark side, step 750 is exactly 50% black.
 
-Сваtchи **не привязаны** к переменным шагов. Привязан только базовый прямоугольник `Basic`, и то не у всех рядов.
+The swatches are **not bound** to step variables. Only the `Basic` rectangle is bound, and not in every series.
 
-### Базовые (500 / Basic)
+### Bases (500 / Basic)
 
-| Ряд | Hex | Variable |
+| Series | Hex | Variable |
 |---|---|---|
 | Neutral | `#66666e` | `color/neutral/500` |
 | Green | `#00fb64` | `color/green/500` |
-| Yellow | `#f4c900` | нет, заливка литералом |
+| Yellow | `#f4c900` | none, a literal fill |
 | Orange | `#ff7f17` | `color/orange/500` |
 | Red | `#da3737` | `color/red/500` |
 | Violet | `#8700f5` | `color/violet/500` |
 | Blue | `#473dff` | `color/blue/500` |
 
-У цветных рядов в `.base` есть только шаг 500. У Yellow переменной нет вообще.
+In `.base`, the hue series have only step 500. Yellow has no variable at all.
 
-### Neutral: оверлей на холсте vs сохранённые variables
+### Neutral: overlay on the canvas vs saved variables
 
-В `.base` сохранены не все шаги Neutral, и часть значений **не совпадает** с композитом оверлея на доске (простое смешение в sRGB).
+Not every Neutral step is saved in `.base`, and some values **do not match** the overlay composite on the board (simple mixing in sRGB).
 
-| Шаг | Оверлей, % | Hex на доске (композит) | Variable `color/neutral/*` |
+| Step | Overlay, % | Hex on the board (composite) | Variable `color/neutral/*` |
 |---|---|---|---|
 | 0 | Lighter 100 | `#ffffff` | `#ffffff` |
 | 25 | Lighter 95 | `#f7f7f8` | `#f7f8f9` |
 | 50 | Lighter 90 | `#f0f0f1` | `#f0f1f2` |
 | 75 | Lighter 85 | `#e8e8e9` | `#e7e7e9` |
-| 100 | Lighter 80 | `#e0e0e2` | нет |
-| 150 | Lighter 70 | `#d1d1d4` | нет |
-| 200 | Lighter 60 | `#c2c2c5` | нет |
+| 100 | Lighter 80 | `#e0e0e2` | none |
+| 150 | Lighter 70 | `#d1d1d4` | none |
+| 200 | Lighter 60 | `#c2c2c5` | none |
 | 300 | Lighter 40 | `#a3a3a8` | `#a3a3a8` |
 | 400 | Lighter 20 | `#85858b` | `#87878b` |
 | 500 / Basic | 0 | `#66666e` | `#66666e` |
 | 600 | Darker 20 | `#525258` | `#525258` |
-| 700 | Darker 40 | `#3d3d42` | нет |
-| 750 | Darker 50 | `#333337` | нет |
+| 700 | Darker 40 | `#3d3d42` | none |
+| 750 | Darker 50 | `#333337` | none |
 | 800 | Darker 60 | `#29292c` | `#29292c` |
-| 850 | Darker 70 | `#1f1f21` | нет |
+| 850 | Darker 70 | `#1f1f21` | none |
 | 900 | Darker 80 | `#141416` | `#131314` |
 | 925 | Darker 85 | `#0f0f11` | `#0c0c0d` |
-| 950 | Darker 90 | `#0a0a0b` | нет |
+| 950 | Darker 90 | `#0a0a0b` | none |
 | 975 | Darker 95 | `#050506` | `#050505` |
 | 1000 | Darker 100 | `#000000` | `#000000` |
 
-Расхождения, скорее всего, из ручной подстройки или другого цветового пространства. Какой источник считать главным — вопрос к Евгению.
+The discrepancies are most likely from a manual tweak or a different color space. Which source should be treated as canonical is a question for Evgeny.
 
-### Цветные ряды — только композит оверлея
+### Hue series — overlay composite only
 
-Отдельных variables шагов нет. Hex ниже — расчёт оверлея в sRGB, округление каналов до 8 бит.
+There are no separate step variables. The hex values below are the overlay computed in sRGB, with channels rounded to 8 bits.
 
-**Green**, база `#00fb64`:
+**Green**, base `#00fb64`:
 
 25 `#f2fff7`, 50 `#e5fff0`, 75 `#d9fee8`, 100 `#ccfee0`, 150 `#b2fed1`, 200 `#99fdc1`, 300 `#66fda2`, 400 `#33fc83`, 500 `#00fb64`, 600 `#00c950`, 700 `#00973c`, 750 `#007e32`, 800 `#006428`, 850 `#004b1e`, 900 `#003214`, 925 `#00260f`, 950 `#00190a`, 975 `#000d05`.
 
-**Yellow**, база `#f4c900`:
+**Yellow**, base `#f4c900`:
 
 25 `#fefcf2`, 50 `#fefae5`, 75 `#fdf7d9`, 100 `#fdf4cc`, 150 `#fcefb2`, 200 `#fbe999`, 300 `#f9df66`, 400 `#f6d433`, 500 `#f4c900`, 600 `#c3a100`, 700 `#937900`, 750 `#7a6400`, 800 `#625000`, 850 `#493c00`, 900 `#312800`, 925 `#251e00`, 950 `#181400`, 975 `#0c0a00`.
 
-**Orange**, база `#ff7f17`:
+**Orange**, base `#ff7f17`:
 
 25 `#fff9f3`, 50 `#fff2e8`, 75 `#ffecdc`, 100 `#ffe5d1`, 150 `#ffd9b9`, 200 `#ffcca2`, 300 `#ffb274`, 400 `#ff9945`, 500 `#ff7f17`, 600 `#cc6612`, 700 `#994c0e`, 750 `#803f0b`, 800 `#663309`, 850 `#4d2607`, 900 `#331905`, 925 `#261303`, 950 `#1a0d02`, 975 `#0d0601`.
 
-**Red**, база `#da3737`:
+**Red**, base `#da3737`:
 
 25 `#fdf5f5`, 50 `#fbebeb`, 75 `#f9e1e1`, 100 `#f8d7d7`, 150 `#f4c3c3`, 200 `#f0afaf`, 300 `#e98787`, 400 `#e15f5f`, 500 `#da3737`, 600 `#ae2c2c`, 700 `#832121`, 750 `#6d1b1b`, 800 `#571616`, 850 `#411010`, 900 `#2c0b0b`, 925 `#210808`, 950 `#160505`, 975 `#0b0303`.
 
-**Violet**, база `#8700f5`:
+**Violet**, base `#8700f5`:
 
 25 `#f9f2fe`, 50 `#f3e5fe`, 75 `#edd9fd`, 100 `#e7ccfd`, 150 `#dbb2fc`, 200 `#cf99fb`, 300 `#b766f9`, 400 `#9f33f7`, 500 `#8700f5`, 600 `#6c00c4`, 700 `#510093`, 750 `#43007a`, 800 `#360062`, 850 `#280049`, 900 `#1b0031`, 925 `#140025`, 950 `#0d0018`, 975 `#07000c`.
 
-**Blue**, база `#473dff`:
+**Blue**, base `#473dff`:
 
 25 `#f6f5ff`, 50 `#edecff`, 75 `#e3e2ff`, 100 `#dad8ff`, 150 `#c8c5ff`, 200 `#b5b1ff`, 300 `#908aff`, 400 `#6b64ff`, 500 `#473dff`, 600 `#3831cc`, 700 `#2a2499`, 750 `#231e80`, 800 `#1c1866`, 850 `#15124d`, 900 `#0e0c33`, 925 `#0b0926`, 950 `#07061a`, 975 `#04030d`.
 
-### Ролевые цвета, коллекция `color`
+### Role colors, `color` collection
 
-Бренд в обоих режимах — алиас на `color/green/500` (`#00fb64`).
+In both modes the brand is an alias of `color/green/500` (`#00fb64`).
 
-| Токен | night | day |
+| Token | night | day |
 |---|---|---|
 | `fg/primary` | `color/neutral/50` → `#f0f1f2` | `color/neutral/975` → `#050505` |
 | `fg/secondary` | `color/neutral/300` → `#a3a3a8` | `color/neutral/600` → `#525258` |
@@ -133,80 +133,80 @@
 | `bg/index-2` | `color/neutral/900` → `#131314` | `color/neutral/25` → `#f7f8f9` |
 | `bg/index-4` | `color/neutral/800` → `#29292c` | `color/neutral/75` → `#e7e7e9` |
 | `bg/index-inverse` | `color/neutral/25` → `#f7f8f9` | `color/neutral/975` → `#050505` |
-| `misc/brand/base` | `color/green/500` → `#00fb64` | то же |
+| `misc/brand/base` | `color/green/500` → `#00fb64` | same |
 
-В day `bg/index-0` и `bg/index-2` указывают на один и тот же `color/neutral/25`. В night шкала фонов идёт от чёрного вверх; в day `index-1` белее, чем `index-0`.
+In day, `bg/index-0` and `bg/index-2` point at the same `color/neutral/25`. In night the background scale goes up from black; in day `index-1` is whiter than `index-0`.
 
 ---
 
 ## 19:671 — Size base token
 
-Заголовок: «Токены размера. Применяются абсолютно везде, в шрифтах, в gap, паддинги и т д».
+Heading: “Size tokens. Used absolutely everywhere: in type, in gap, paddings, and so on”.
 
-29 подписей. Полоски привязаны к variables `size/{n}` (кроме `size-0`). Заливка полосок — `misc/brand/base`.
+29 labels. The bars are bound to `size/{n}` variables (except `size-0`). The bar fill is `misc/brand/base`.
 
-| Имя | Значение, px | Variable |
+| Name | Value, px | Variable |
 |---|---|---|
-| size-0 | 0, полоски нет | нет |
+| size-0 | 0, no bar | none |
 | size-2 … size-24 | 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24 | `size/2` … `size/24` |
-| size-28, size-32 | 28, 32 | да |
-| size-40 … size-80 | 40, 48, 56, 64, 72, 80 | да |
-| size-96 … size-160 | 96, 112, 128, 144, 160 | да |
-| size-192, size-224, size-256 | 192, 224, 256 | да |
+| size-28, size-32 | 28, 32 | yes |
+| size-40 … size-80 | 40, 48, 56, 64, 72, 80 | yes |
+| size-96 … size-160 | 96, 112, 128, 144, 160 | yes |
+| size-192, size-224, size-256 | 192, 224, 256 | yes |
 
-Фактическая математика — кусочная арифметика, не одна геометрическая прогрессия:
+The actual math is piecewise arithmetic, not a single geometric progression:
 
-- 0…24: шаг 2;
-- 24…32: шаг 4 (28, 32);
-- 32…80: шаг 8;
-- 80…160: шаг 16;
-- 160…256: шаг 32.
+- 0…24: step 2;
+- 24…32: step 4 (28, 32);
+- 32…80: step 8;
+- 80…160: step 16;
+- 160…256: step 32.
 
-Шаг удваивается после 24, 32, 80 и 160 (возле степеней двойки). Отклонений внутри этих отрезков нет. `size-0` на доске есть, переменной нет.
+The step doubles after 24, 32, 80, and 160 (near powers of two). There are no deviations inside these ranges. `size-0` is on the board; there is no variable.
 
-### Предложение формул
+### Formula proposal
 
-Оставить шкалу как есть и зафиксировать правило для будущих размерностей:
+Keep the scale as it is and record a rule for future sizes:
 
-`шаг(n) = 2`, пока `n < 24`; далее 4 до 32; 8 до 80; 16 до 160; 32 дальше. Новое значение должно попадать на текущий шаг своего диапазона.
+`step(n) = 2` while `n < 24`; then 4 up to 32; 8 up to 80; 16 up to 160; 32 after that. A new value should land on the current step of its range.
 
-Вариант с меньшим шагом «для контроля» (не утверждён): продлить шаг 4 до 64 (добавить 36, 44, 52, 60) и шаг 8 до 128 (добавить 88, 104, 120). Крайние 160, 192, 224, 256 не трогать. Ещё более мелкий вариант — вести шаг 2 до 32 (добавить 26, 30). По умолчанию я бы взял первый, более скромный.
+A finer “for control” option (not approved): extend step 4 to 64 (add 36, 44, 52, 60) and step 8 to 128 (add 88, 104, 120). Leave the extremes 160, 192, 224, 256 alone. An even finer option is to keep step 2 until 32 (add 26, 30). By default I would take the first, more modest one.
 
 ---
 
 ## 19:763 — Radius
 
-Заголовок: «Доступные радиусы скругления».
+Heading: “Available rounding radii”.
 
-15 образцов 160×160, значения совпадают с подписями и с `cornerRadius`. **Variables нет**, значения зашиты в узлы. `cornerSmoothing` у всех **0**. Smooth corners в файле не включены.
+15 samples at 160×160; the values match the labels and `cornerRadius`. There are **no variables**; the values are baked into the nodes. `cornerSmoothing` is **0** on all of them. Smooth corners are not enabled in the file.
 
-Шкала: `2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 38, 48, 56, 64, 9999`.
+Scale: `2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 38, 48, 56, 64, 9999`.
 
-Группы по рамкам подписей (координаты узлов):
+Groups by the label frames (node coordinates):
 
-- без группы: `2`;
+- no group: `2`;
 - Data dense UI: `4, 6, 8, 10, 12`;
 - Modern UI: `16, 20, 24, 32, 38, 48, 56`;
-- без группы: `64`;
-- Rounded: только `9999` (pill).
+- no group: `64`;
+- Rounded: only `9999` (pill).
 
-`64` стоит между концом рамки Modern UI и началом Rounded. Визуально скобка Modern UI к нему близко, по ширине фрейма он в группу не входит.
+`64` sits between the end of the Modern UI frame and the start of Rounded. Visually the Modern UI bracket is close to it; by the frame width it is not in the group.
 
-Математика: 2…12 шаг 2; 12…24 шаг 4; дальше неровно — 32 (шаг 8), **38 (шаг 6, выбивается)**, 48 (шаг 10), 56 и 64 (шаг 8), 9999 как полное скругление.
+Math: 2…12 step 2; 12…24 step 4; after that it is uneven — 32 (step 8), **38 (step 6, an outlier)**, 48 (step 10), 56 and 64 (step 8), 9999 as full rounding.
 
-### Предложение формул
+### Formula proposal
 
-За основу взять эту шкалу. Выбивается только 38. Вариант выровнять: заменить 38 на 40, при желании добавить 28, чтобы после 24 шёл шаг 8. Более мелкий шаг: 2…16 через 2, затем 20, 24, 28, 32, 40, 48, 56, 64, pill. По умолчанию: оставить значения Евгения, включая 38, и завести их как tokens, несмотря на отсутствие variables в файле.
+Take this scale as the baseline. The only outlier is 38. An alignment option: replace 38 with 40, and if desired add 28 so that after 24 the step is 8. A finer step: 2…16 by 2, then 20, 24, 28, 32, 40, 48, 56, 64, pill. Default: keep Evgeny’s values, including 38, and introduce them as tokens, despite the absence of variables in the file.
 
 ---
 
 ## 19:809 — Opacity
 
-Заголовок: «Прогрессия прозрачности».
+Heading: “Opacity progression”.
 
-13 ступеней. Это не float-токены прозрачности, а **COLOR**-переменные: чёрный с альфой, имена `opacity/{n}`. Привязаны к заливкам квадратов. Отдельной привязки `opacity` узла нет. 100% в шкале нет.
+13 steps. These are not float opacity tokens, but **COLOR** variables: black with alpha, named `opacity/{n}`. They are bound to the square fills. There is no separate node `opacity` binding. There is no 100% step on the scale.
 
-| Имя | Заявлено, % | alpha (float) | Hex (чёрный + A) | Variable |
+| Name | Stated, % | alpha (float) | Hex (black + A) | Variable |
 |---|---|---|---|---|
 | 1 | 1 | 0.01 | `#00000003` | `opacity/1` |
 | 3 | 3 | 0.03 | `#00000008` | `opacity/3` |
@@ -222,34 +222,34 @@
 | 85 | 85 | 0.85 | `#000000d9` | `opacity/85` |
 | 95 | 95 | 0.95 | `#000000f2` | `opacity/95` |
 
-Альфа в файле задана десятичной дробью (0.01, 0.03, …), в hex она округлена до 1/255. Например 1% → 3/255 ≈ 1.18%.
+Alpha in the file is a decimal fraction (0.01, 0.03, …); in hex it is rounded to 1/255. For example 1% → 3/255 ≈ 1.18%.
 
-Приращения: +2, +2, +3, +5, +5, +7, +15, +10, +16, +11, +8, +10. В начале похоже на Фибоначчи (1, 3, 5, 8, 13), дальше расходится (следующим было бы 21, здесь 18). Это ручная кривая: мельче у краёв, крупнее в середине. Постоянного коэффициента нет.
+Increments: +2, +2, +3, +5, +5, +7, +15, +10, +16, +11, +8, +10. At the start it looks like Fibonacci (1, 3, 5, 8, 13), then it diverges (the next would be 21, here it is 18). This is a hand-drawn curve: finer at the edges, coarser in the middle. There is no constant coefficient.
 
-Оверлеи палитры используют другой набор процентов (100, 90, 80, 70, 60, 20 и т.д.) и с этой шкалой пересекаются только частично (40, 50, 85, 95).
+Palette overlays use a different set of percentages (100, 90, 80, 70, 60, 20, and so on) and only partially overlap this scale (40, 50, 85, 95).
 
-Предложение: шкалу оставить как есть. Мельче «для контроля» можно добавить 30 и 35 в разрыв 25→40, и 100 как непрозрачный край. По умолчанию не добавлять, только завести текущие 13 значений. Для CSS логичнее хранить их и как COLOR (чёрный с альфой, для теней), и как отдельный float `opacity.{n}` в долях или процентах.
+Proposal: keep the scale as it is. A finer “for control” option could add 30 and 35 in the 25→40 gap, and 100 as an opaque edge. By default do not add them; only introduce the current 13 values. For CSS it is more natural to store them both as COLOR (black with alpha, for shadows) and as a separate float `opacity.{n}` in fractions or percents.
 
 ---
 
 ## 19:842 — Shadow
 
-Заголовок: «Разные тени».
+Heading: “Various shadows”.
 
-9 карточек на светлой заливке `#f7f8f9` (`bg/index-inverse` в night / `color/neutral/25`). Радиус карточки 48, `cornerSmoothing` 0. Это **Effect styles** из библиотеки: `inner shadow/index-1` и `drop shadow/index-1` … `index-8`. Цвета теней привязаны к `opacity/*`. Spread везде 0, сдвиг по X везде 0, `blendMode: NORMAL`.
+9 cards on a light fill `#f7f8f9` (`bg/index-inverse` in night / `color/neutral/25`). Card radius 48, `cornerSmoothing` 0. These are **Effect styles** from a library: `inner shadow/index-1` and `drop shadow/index-1` … `index-8`. Shadow colors are bound to `opacity/*`. Spread is 0 everywhere, X offset is 0 everywhere, `blendMode: NORMAL`.
 
 ### inner-shadow index-1
 
 1. INNER_SHADOW, y=1, blur=2, `opacity/5` (`#0000000d`, a=0.05)
 2. INNER_SHADOW, y=0, blur=1, `opacity/8` (`#00000014`, a=0.08)
 
-Других inner-shadow в файле нет.
+There are no other inner-shadows in the file.
 
 ### drop-shadow index-1…8
 
-У каждого три слоя: ближний, hairline 0/0/blur 1, дальний (ambient).
+Each has three layers: near, hairline 0/0/blur 1, far (ambient).
 
-| Index | Ближний (y, blur, opacity) | Hairline (y, blur, opacity) | Дальний (y, blur, opacity) |
+| Index | Near (y, blur, opacity) | Hairline (y, blur, opacity) | Far (y, blur, opacity) |
 |---|---|---|---|
 | 1 | 1, 2, 5 | 0, 1, 5 | 2, 6, 3 |
 | 2 | 2, 4, 5 | 0, 1, 5 | 6, 12, 3 |
@@ -258,34 +258,34 @@
 | 5 | 12, 24, 5 | 0, 1, 8 | 32, 64, 5 |
 | 6 | 16, 32, 5 | 0, 1, 13 | 48, 96, 8 |
 | 7 | 24, 48, 8 | 0, 1, 13 | 64, 128, 5 |
-| 8 | нет такого слоя; вместо него y=48, blur=96, 8 | 0, 1, 13 | 128, **250**, 8 |
+| 8 | no such layer; instead y=48, blur=96, 8 | 0, 1, 13 | 128, **250**, 8 |
 
-До index-4 ближний слой удваивается (y и blur). Дальний blur почти всегда `2 * y`, кроме index-1 (6 вместо 4) и index-8 (250 вместо 256). На index-5…8 непрозрачность постепенно растёт, но не монотонно: дальний слой index-7 снова `opacity/5`, хотя у index-6 уже `opacity/8`.
+Through index-4 the near layer doubles (y and blur). Far blur is almost always `2 * y`, except index-1 (6 instead of 4) and index-8 (250 instead of 256). On index-5…8 opacity gradually grows, but not monotonically: the index-7 far layer returns to `opacity/5`, even though index-6 already uses `opacity/8`.
 
-Евгений просил оставить тени мягкими, но чуть контрастнее. Предложение, не утверждено: не трогать y/blur/spread, поднять альфу на одну ступень шкалы (`3→5`, `5→8`, `8→13`, `13→18`). Hairline на верхних индексах не поднимать выше `opacity/13`, чтобы край не стал жёстким. По умолчанию так и сделать на этапе кодирования, исходные значения Figma сохранить рядом для сравнения.
+Evgeny asked to keep the shadows soft, but slightly more contrasty. Proposal, not approved: do not touch y/blur/spread; raise alpha by one step on the scale (`3→5`, `5→8`, `8→13`, `13→18`). Do not raise hairline on the higher indexes above `opacity/13`, so the edge does not become hard. By default do that at the encoding stage, and keep the original Figma values nearby for comparison.
 
 ---
 
-## 19:87 — Type group gap и типографика
+## 19:87 — Type group gap and typography
 
-Заголовок фрейма: «Type group gap». Подзаголовок: «Рекомендованное расстояние от стиля шрифта до следующего элемента».
+Frame heading: “Type group gap”. Subheading: “Recommended distance from a type style to the next element”.
 
-Это не пары разных гарнитур в смысле Google Fonts, а вертикальные зазоры и адаптивная шкала внутри одного семейства. Крупный заголовок секции на доске — «Display». Дальше три колонки Display (Desktop / Tablet / Mobile), три колонки Heading (Desktop / Tablet / Mobile) и один ряд Body с подписью «One size».
+This is not a pairing of different typefaces in the Google Fonts sense, but vertical gaps and an adaptive scale inside one family. The large section heading on the board is “Display”. Then come three Display columns (Desktop / Tablet / Mobile), three Heading columns (Desktop / Tablet / Mobile), and one Body row labelled “One size”.
 
-Во всех карточках один и тот же пример текста «Watch live · This weekend». Под заголовком — body primary medium, внизу та же подпись как мета. Между заголовком и текстом зелёный бар — это gap. Gaps **не привязаны** к variables, но их высоты совпадают со шкалой `size/*`.
+Every card uses the same sample text “Watch live · This weekend”. Under the heading is body primary medium; at the bottom the same line appears as meta. The green bar between the heading and the text is the gap. Gaps are **not bound** to variables, but their heights match the `size/*` scale.
 
-### Шрифт на доске
+### Type on the board
 
-Продуктовая шкала на `CORE` набрана **Rooftop**, не Inter. Секционные подписи Desktop/Tablet/Mobile/One size — стиль `heading md/regular` на **Roobert PRO**.  
-Евгений в t15u просил Inter variable по умолчанию. В файле Inter встречается (в общем скане шрифтов есть Inter Medium), но не как система на этих фреймах. Карточка на Page 1 набрана Geist variable и Geist Mono.
+The product scale on `CORE` is set in **Rooftop**, not Inter. The section labels Desktop/Tablet/Mobile/One size use the `heading md/regular` style in **Roobert PRO**.  
+In t15u Evgeny asked for Inter variable as the default. Inter does appear in the file (the general font scan includes Inter Medium), but not as the system on these frames. The card on Page 1 is set in Geist variable and Geist Mono.
 
-### Text styles, найденные в файле
+### Text styles found in the file
 
-Локальных стилей нет. Через использованные `textStyleId` нашлись 16 библиотечных стилей. У скриншота Евгения у группы `display xl 80p` раскрыты веса light, regular, medium, semibold, bold. На холсте из `display xl` используется только light. Остальные веса этой группы и большинства других в этом файле не встречаются, подтвердить их наличие в библиотеке из этой среды нельзя.
+There are no local styles. Through the `textStyleId` values in use, 16 library styles were found. In Evgeny’s screenshot, the `display xl 80p` group shows the weights light, regular, medium, semibold, bold. On the canvas, only light is used from `display xl`. The other weights of this group and of most other groups do not appear in this file; their presence in the library cannot be confirmed from this environment.
 
-Найденные стили (все `textCase: ORIGINAL`, `textDecoration: NONE`). Letter-spacing в **процентах** от кегля (в CSS это `em`, например −2.3% = `-0.023em`).
+Styles found (all `textCase: ORIGINAL`, `textDecoration: NONE`). Letter-spacing is in **percent** of the font size (in CSS this is `em`, for example −2.3% = `-0.023em`).
 
-| Стиль | Семейство | Вес | Size / LH, desktop | Tracking | Description |
+| Style | Family | Weight | Size / LH, desktop | Tracking | Description |
 |---|---|---|---|---|---|
 | display xl 80p/light | Rooftop Light | 300 | 80 / 96 | −2.3% | giant marketing hero |
 | display lg 64p/light | Rooftop Light | 300 | 64 / 72 | −1.2% | hero statement |
@@ -304,15 +304,15 @@
 | body small 12p/regular | Rooftop Regular | 400 | 12 / 18 | 0 | helper text |
 | body micro 10p/regular | Rooftop Regular | 400 | 10 / 16 | +0.4% | captions |
 
-Имена стилей совпадают со скриншотом панели: display xl 80p, display lg 64p, display md 48p, display sm 40p, heading xl 32p, heading lg 24p, heading md 20p, body marketing 18p, body primary 16p, body regular 14p, body small 12p, body micro 10p.
+Style names match the panel screenshot: display xl 80p, display lg 64p, display md 48p, display sm 40p, heading xl 32p, heading lg 24p, heading md 20p, body marketing 18p, body primary 16p, body regular 14p, body small 12p, body micro 10p.
 
-У `body regular 14p` переменная размера называется `size/body-secondary`, не `body-regular`.
+For `body regular 14p` the size variable is named `size/body-secondary`, not `body-regular`.
 
 ### Line height
 
-Для всех 12 ролей значения есть, выдумывать не пришлось. На desktop:
+Values exist for all 12 roles; nothing had to be invented. On desktop:
 
-| Роль | Size | LH | LH / size |
+| Role | Size | LH | LH / size |
 |---|---|---|---|
 | display xl | 80 | 96 | 1.20 |
 | display lg | 64 | 72 | 1.125 |
@@ -327,15 +327,15 @@
 | body small | 12 | 18 | 1.50 |
 | body micro | 10 | 16 | 1.60 |
 
-Тренд «чуть теснее с ростом кегля» в целом есть, но не монотонный: `display lg` (1.125) теснее соседей, `body marketing` (1.333) чуть свободнее, чем продолжение кривой после heading md.
+The “slightly tighter as the size grows” trend is generally there, but it is not monotonic: `display lg` (1.125) is tighter than its neighbours, and `body marketing` (1.333) is slightly looser than a continuation of the curve after heading md.
 
-Для возможных промежуточных кеглей, не утверждая, можно ориентироваться на отношение от ~1.60 при 10px к ~1.20 при 80px и округлять LH до 4px для display/heading и до 2px для body. Готовые 12 пар лучше не пересчитывать по формуле — формула их точно не воспроизведёт.
+For possible intermediate sizes, without treating this as approved, one can aim at a ratio from ~1.60 at 10px to ~1.20 at 80px and round LH to 4px for display/heading and to 2px for body. It is better not to recompute the ready 12 pairs with a formula — the formula will not reproduce them exactly.
 
-### Адаптивные значения, коллекция `.typography`
+### Adaptive values, `.typography` collection
 
-Все `size/{роль}` и `line-height/{роль}` — алиасы на `size/{px}` из `.base`. Режимы desktop / tablet / mobile. На доске Type group gap как раз показаны эти три ширины для Display и Heading.
+All `size/{role}` and `line-height/{role}` are aliases of `size/{px}` from `.base`. Modes: desktop / tablet / mobile. The Type group gap board shows exactly these three widths for Display and Heading.
 
-| Роль | Desktop size/LH | Tablet size/LH | Mobile size/LH |
+| Role | Desktop size/LH | Tablet size/LH | Mobile size/LH |
 |---|---|---|---|
 | display xl | 80 / 96 | 64 / 72 | 48 / 56 |
 | display lg | 64 / 72 | 48 / 56 | 40 / 48 |
@@ -350,15 +350,15 @@
 | body small | 12 / 18 | 12 / 18 | 10 / 16 |
 | body micro | 10 / 16 | 10 / 16 | 8 / 12 |
 
-У body на доске только колонка «One size» с desktop-значениями. В variables у body tablet = desktop, а mobile уже меньше. Что считать правилом для body — «один размер» с доски или mobile-ступень из variables — нужно спросить.
+On the board, body has only the “One size” column with desktop values. In the variables, body tablet = desktop, and mobile is already smaller. What to treat as the body rule — the board’s “one size” or the mobile step from the variables — needs to be asked.
 
-На tablet/mobile текстовый стиль часто остаётся десктопным (например `display xl 80p/light` на 64/72), tracking тоже остаётся от крупного стиля (−2.3% у уменьшенного display xl). Это следствие привязки стиля, не отдельный tablet-стиль.
+On tablet/mobile the text style often stays the desktop one (for example `display xl 80p/light` at 64/72), and tracking also stays from the large style (−2.3% on the reduced display xl). This is a consequence of the style binding, not a separate tablet style.
 
-### Gaps (расстояния до следующего элемента)
+### Gaps (distance to the next element)
 
-Не токены, только числа на холсте:
+Not tokens, only numbers on the canvas:
 
-| Группа | Зазоры, px |
+| Group | Gaps, px |
 |---|---|
 | Display / Desktop | xl 48, lg 40, md 32, sm 24 |
 | Display / Tablet | xl 40, lg 32, md 24, sm 20 |
@@ -366,26 +366,26 @@
 | Heading / Desktop | xl 16, lg 16, md 12 |
 | Heading / Tablet | xl 16, lg 12, md 10 |
 | Heading / Mobile | xl 16, lg 10, md 8 |
-| Body / One size | marketing 16, primary 8, regular 6, small 2, micro нет бара |
+| Body / One size | marketing 16, primary 8, regular 6, small 2, micro has no bar |
 
 ---
 
-## Smooth corners: поддержка и фолбэк
+## Smooth corners: support and fallback
 
-В Figma у радиусов `cornerSmoothing = 0`, squircle в макете не заложен. Если всё же включать в код:
+In Figma the radii have `cornerSmoothing = 0`; a squircle is not designed into the mock. If it is still turned on in code:
 
-- CSS: `corner-shape: squircle` при ненулевом `border-radius`. По MDN `squircle` = `superellipse(2)`. Спецификация: CSS Borders and Box Decorations Level 4. Свойство не Baseline.
-- Источники: [MDN `corner-shape`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/corner-shape), [MDN `superellipse()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/superellipse), [Can I use: `corner-shape: squircle`](https://caniuse.com/mdn-css_properties_corner-shape_squircle), [Can I use: `superellipse()`](https://caniuse.com/mdn-css_types_corner-shape-value_superellipse). Данные caniuse на дату съёма, декабрь 2026.
+- CSS: `corner-shape: squircle` with a non-zero `border-radius`. Per MDN, `squircle` = `superellipse(2)`. Spec: CSS Borders and Box Decorations Level 4. The property is not Baseline.
+- Sources: [MDN `corner-shape`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/corner-shape), [MDN `superellipse()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/superellipse), [Can I use: `corner-shape: squircle`](https://caniuse.com/mdn-css_properties_corner-shape_squircle), [Can I use: `superellipse()`](https://caniuse.com/mdn-css_types_corner-shape-value_superellipse). Caniuse data as of the intake date, December 2026.
 
-Поддержка по caniuse (декабрь 2026):
+Support per caniuse (December 2026):
 
-- Chrome / Edge: с 139;
-- Firefox: с 164;
-- Safari: `corner-shape: squircle` с 27.3, функция `superellipse()` в таблице caniuse — только Technology Preview, Safari 27.3 для неё ещё отмечен как нет;
-- Safari iOS: в таблице caniuse поддержки нет (есть только «нет» до 27.2, строки 27.3 нет);
-- Samsung Internet: с 30.
+- Chrome / Edge: from 139;
+- Firefox: from 164;
+- Safari: `corner-shape: squircle` from 27.3; the `superellipse()` function in the caniuse table is Technology Preview only, and Safari 27.3 is still marked no for it;
+- Safari iOS: the caniuse table shows no support (there is only “no” through 27.2; there is no 27.3 row);
+- Samsung Internet: from 30.
 
-Минимум Goodlam — Chrome 111+, Safari 16.4+, Firefox 128+. Во всех трёх нижних границах `corner-shape` **не работает**. Фолбэк: обычный `border-radius` (это и есть начальное значение `corner-shape: round`). Progressive enhancement:
+The Goodlam floor is Chrome 111+, Safari 16.4+, Firefox 128+. On all three lower bounds, `corner-shape` **does not work**. Fallback: a regular `border-radius` (that is also the initial value `corner-shape: round`). Progressive enhancement:
 
 ```css
 border-radius: var(--gd-radius-24);
@@ -394,58 +394,58 @@ border-radius: var(--gd-radius-24);
 }
 ```
 
-Без `@supports` вид в поддерживаемых браузерах не сломает старые: неизвестное свойство они просто пропустят. `@supports` нужен, если позже появятся разные значения для squircle и обычного скругления.
+Without `@supports`, the look in supporting browsers will not break older ones: they will simply skip an unknown property. `@supports` is needed if different values for squircle and regular rounding appear later.
 
 ---
 
-## Google Fonts, логика пар
+## Google Fonts, pairing logic
 
-Статья [Pairing typefaces](https://fonts.google.com/knowledge/choosing_type/pairing_typefaces) (Elliot Jay Stocks, Fonts Knowledge):
+The article [Pairing typefaces](https://fonts.google.com/knowledge/choosing_type/pairing_typefaces) (Elliot Jay Stocks, Fonts Knowledge):
 
-1. Сначала выжать основную гарнитуру: веса, начертания, ширина, optical size, кегль, регистр, трекинг.
-2. Вторую гарнитуру брать только если первой не хватает (другой тон, данные vs текст, нет нужного веса или языка).
-3. Искать родство (x-height, контраст, ширина, настроение), но не ставить два слишком похожих гротеска.
-4. Если сомневаешься — sans + serif.
-5. Каждой гарнитуре — своя роль.
+1. First squeeze the primary typeface: weights, styles, width, optical size, size, case, tracking.
+2. Take a second typeface only if the first is not enough (a different tone, data vs text, a missing weight or language).
+3. Look for kinship (x-height, contrast, width, mood), but do not set two too-similar grotesques.
+4. If in doubt — sans + serif.
+5. Give each typeface its own role.
 
-Доска 19:87 как раз про первый пункт: одна семья, роли, кегли, трекинг, вертикальные зазоры. Это ближе к [pairing within a family](https://fonts.google.com/knowledge/choosing_type/pairing_typefaces_within_a_family_superfamily), чем к паре двух лиц.
+Board 19:87 is exactly about the first point: one family, roles, sizes, tracking, vertical gaps. This is closer to [pairing within a family](https://fonts.google.com/knowledge/choosing_type/pairing_typefaces_within_a_family_superfamily) than to a pairing of two faces.
 
-Если по умолчанию берём Inter variable, Google Fonts и гайды по Inter советуют иерархию тем же семейством: заголовки 600/700 с чуть отрицательным трекингом, текст 400, optical size сам подчищает крупные кегли. Вторую гарнитуру (например моно для кода) — только по роли.
+If Inter variable is the default, Google Fonts and Inter guides recommend a hierarchy in the same family: headings 600/700 with slightly negative tracking, body 400, optical size itself tidies up large sizes. A second face (for example mono for code) — only by role.
 
 ---
 
-## Что заведено как Variables / Styles, а что только нарисовано
+## What is stored as Variables / Styles, and what is only drawn
 
-**Variables (библиотека):** часть Neutral и базы цветных рядов (кроме Yellow); `opacity/*`; `size/{2…256}` без нуля; ролевые `fg/*`, `bg/index-*`, `misc/brand/base`; типографические `size/*` и `line-height/*` с режимами desktop/tablet/mobile.
+**Variables (library):** part of Neutral and the hue-series bases (except Yellow); `opacity/*`; `size/{2…256}` without zero; role tokens `fg/*`, `bg/index-*`, `misc/brand/base`; typographic `size/*` and `line-height/*` with desktop/tablet/mobile modes.
 
-**Styles (библиотека):** 16 text styles, перечисленных выше; 9 effect styles теней.
+**Styles (library):** the 16 text styles listed above; 9 shadow effect styles.
 
-**Только на холсте, без variable/style:**
+**On the canvas only, with no variable/style:**
 
-- шаги палитры, кроме сохранённых Neutral и баз 500;
-- вся Yellow, включая базу `#f4c900`;
-- все радиусы, включая 9999, и группировка Data dense / Modern / Rounded;
+- palette steps other than the saved Neutral steps and the 500 bases;
+- all of Yellow, including the `#f4c900` base;
+- all radii, including 9999, and the Data dense / Modern / Rounded grouping;
 - `size-0`;
-- gaps Type group gap;
-- `cornerSmoothing` не используется (везде 0);
-- веса text styles, которые есть на скриншоте панели, но не встречаются в файле.
+- Type group gap gaps;
+- `cornerSmoothing` is unused (0 everywhere);
+- text-style weights that appear in the panel screenshot but do not occur in the file.
 
 ---
 
-## Вопросы к Евгению
+## Questions for Evgeny
 
-У каждого вопроса вариант по умолчанию, если не ответит иначе.
+Each question has a default if he does not answer otherwise.
 
-1. **Главный источник Neutral.** На доске цвета — оверлей, в variables часть шагов другая или отсутствует. Что брать в JSON? По умолчанию: сохранённые variables там, где они есть; недостающие шаги — композит оверлея; расхождения (25, 50, 75, 400, 900, 925, 975) явно показать и не «исправлять» молча.
-2. **Достраивать ли variables для всех шагов всех рядов, включая Yellow `#f4c900`?** По умолчанию: да, в `base`, имена `color.{hue}.{step}`, Yellow завести как `color.yellow.500`.
-3. **Бренд.** Сейчас `misc/brand/base` = green `#00fb64` в night и day. Это и есть бренд Goodlam, который пользователь сможет менять? По умолчанию: да, стартовое значение такое, роль остаётся `brand.default` / `misc.brand.base`.
-4. **Тёмная / светлая / high contrast.** В `color` только `night` и `day`, high contrast нет. По умолчанию: перенести night/day как Dark/Light; Light High и Dark High не выдумывать, заложить пустые режимы и спросить палитры отдельно.
-5. **Роли фонов в day.** `bg/index-0` и `bg/index-2` оба алиасятся на `neutral/25`, а `index-1` белее (`neutral/0`). Так и закладывать? По умолчанию: да, как в файле, без перестановки.
-6. **Шрифт по умолчанию.** На доске Rooftop, в задаче Inter variable, на Page 1 — Geist. По умолчанию: Inter variable, как в t15u; Rooftop и Roobert PRO не переносим, пока не скажешь иначе. Нужны ли ещё лица (моно, Geist)? По умолчанию: только Inter, моно не заводить, пока не появится в Figma Goodlam.
-7. **Веса text styles.** На скриншоте у display xl пять весов, в файле виден в основном один. Строить все пять (light 300, regular 400, medium 500, semibold 600, bold 700) для каждой из 12 групп, с общими size/lh/tracking? По умолчанию: да.
-8. **Body «One size» vs mobile-ступень в variables.** На доске body один размер, в `.typography` на mobile он уменьшается (16→14, 10→8 и т.д.). По умолчанию: слушаться variables, включая mobile.
-9. **Как назвать шкалы в JSON / CSS.** Сейчас в Figma: `size/16`, `opacity/5`, `color/neutral/500`, `drop shadow/index-3`, `display xl 80p/light`. По умолчанию длинные имена Goodlam: `size.16`, `opacity.5`, `color.neutral.500`, `shadow.drop.index-3`, `text.display-xl.light`, CSS `--gd-…`.
-10. **Радиус 38 и группы.** Оставляем 38? Куда отнести 2 и 64? По умолчанию: 38 оставить, 2 — отдельный мелкий радиус вне групп, 64 включить в Modern UI, 9999 публиковать как `radius.full`.
-11. **Немного контрастнее тени.** Согласен поднять альфу на одну ступень, геометрию не трогать? По умолчанию: да, исходные Figma-значения сохранить как комментарий/альтернативу.
-12. **Smooth corners в коде**, хотя в макете `cornerSmoothing = 0`. По умолчанию: заложить `corner-shape: squircle` через `@supports`, в поддерживаемых браузерах; для Chrome 111 / Safari 16.4 / Firefox 128 оставить обычный `border-radius`.
-13. **Прогрессии с меньшим шагом.** Применять уже сейчас или сначала закодировать шкалы 1:1? По умолчанию: 1:1 как в файле, более мелкий шаг только как правило генерации будущих значений, без добавления лишних стопов в витрину.
+1. **Canonical Neutral source.** On the board the colors are an overlay; in the variables some steps differ or are missing. What should go into the JSON? Default: the saved variables where they exist; missing steps from the overlay composite; show the discrepancies (25, 50, 75, 400, 900, 925, 975) explicitly and do not “fix” them silently.
+2. **Should variables be filled in for every step of every series, including Yellow `#f4c900`?** Default: yes, in `base`, names `color.{hue}.{step}`, introduce Yellow as `color.yellow.500`.
+3. **Brand.** Right now `misc/brand/base` = green `#00fb64` in night and day. Is this the Goodlam brand that the user will be able to change? Default: yes, that is the starting value; the role remains `brand.default` / `misc.brand.base`.
+4. **Dark / light / high contrast.** In `color` there are only `night` and `day`; there is no high contrast. Default: transfer night/day as Dark/Light; do not invent Light High and Dark High; leave empty modes and ask for the palettes separately.
+5. **Background roles in day.** `bg/index-0` and `bg/index-2` both alias `neutral/25`, and `index-1` is whiter (`neutral/0`). Should it be encoded that way? Default: yes, as in the file, without rearranging.
+6. **Default font.** On the board it is Rooftop, in the task it is Inter variable, on Page 1 it is Geist. Default: Inter variable, as in t15u; do not transfer Rooftop and Roobert PRO unless you say otherwise. Are more faces needed (mono, Geist)? Default: Inter only; do not introduce mono until it appears in Goodlam Figma.
+7. **Text style weights.** In the screenshot, display xl has five weights; in the file mostly one is visible. Build all five (light 300, regular 400, medium 500, semibold 600, bold 700) for each of the 12 groups, with shared size/lh/tracking? Default: yes.
+8. **Body “One size” vs the mobile step in the variables.** On the board, body is one size; in `.typography` it shrinks on mobile (16→14, 10→8, and so on). Default: follow the variables, including mobile.
+9. **How to name the scales in JSON / CSS.** Currently in Figma: `size/16`, `opacity/5`, `color/neutral/500`, `drop shadow/index-3`, `display xl 80p/light`. Default: long Goodlam names: `size.16`, `opacity.5`, `color.neutral.500`, `shadow.drop.index-3`, `text.display-xl.light`, CSS `--gd-…`.
+10. **Radius 38 and the groups.** Keep 38? Where do 2 and 64 belong? Default: keep 38, treat 2 as a separate small radius outside the groups, include 64 in Modern UI, publish 9999 as `radius.full`.
+11. **Slightly more contrasty shadows.** Agree to raise alpha by one step and leave the geometry alone? Default: yes, keep the original Figma values as a comment/alternative.
+12. **Smooth corners in code**, even though the mock has `cornerSmoothing = 0`. Default: set `corner-shape: squircle` through `@supports` in supporting browsers; for Chrome 111 / Safari 16.4 / Firefox 128 keep a regular `border-radius`.
+13. **Finer-step progressions.** Apply them now, or first encode the scales 1:1? Default: 1:1 as in the file; a finer step only as a rule for generating future values, without adding extra stops to the showcase.

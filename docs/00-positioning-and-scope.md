@@ -1,112 +1,112 @@
-# Goodlam DS — позиционирование и scope
+# Goodlam DS — positioning and scope
 
-Документ задачи 0.1 (Этап 0). Обновлён 30 ноября 2026 (Europe/Paris). Задача 0.1 закрыта по решениям Евгения: репозиторий `goodlam-ds`, npm-scope `@goodlam`, Next.js + Fumadocs, i18n только встроенный React Aria, браузерный минимум Tailwind v4. Инструменты и лимиты из [02-quality-and-performance.md](02-quality-and-performance.md) приняты в работу (ответ «а», без явного «подтверждаю»). Точная цена Pro — позже, предварительный ориентир $199 разово.
+Document for task 0.1 (Stage 0). Updated 30 November 2026 (Europe/Paris). Task 0.1 was closed on Evgeny’s decisions: repository `goodlam-ds`, npm scope `@goodlam`, Next.js + Fumadocs, i18n is only what is built into React Aria, and the Tailwind v4 browser floor. The tools and limits from [02-quality-and-performance.md](02-quality-and-performance.md) were accepted as the working baseline (reply “a”, without an explicit “I confirm”). The exact Pro price comes later; the preliminary ballpark is $199 one-time.
 
-Правило работы: не фиксировать факты и решения, которых нет в брифе, в Notion или в явных ответах Евгения. Предложения помечены отдельно.
+Working rule: do not record facts or decisions that are not in the brief, in Notion, or in Evgeny’s explicit answers. Proposals are marked separately.
 
-Источники:
+Sources:
 
-- бриф Евгения и ответы на вопросы 0.1 (чат, 30 ноября 2026);
-- Notion: [Goodlam DS](https://app.notion.com/p/428878d5c99d8041b580f7027c0ddc18), задача [0.1](https://app.notion.com/p/428878d5c99d81088537c71300cb05cf), задачи [Этапа 0](https://app.notion.com/p/428878d5c99d81cab7daff5af89702e1);
-- сравнение аналогов и рекомендации: [01-recommendations.md](01-recommendations.md);
-- стандарт качества и производительности: [02-quality-and-performance.md](02-quality-and-performance.md);
-- Google Drive: релевантных документов не найдено.
+- Evgeny’s brief and answers to the 0.1 questions (chat, 30 November 2026);
+- Notion: [Goodlam DS](https://app.notion.com/p/428878d5c99d8041b580f7027c0ddc18), task [0.1](https://app.notion.com/p/428878d5c99d81088537c71300cb05cf), [Stage 0](https://app.notion.com/p/428878d5c99d81cab7daff5af89702e1) tasks;
+- comparison of analogues and recommendations: [01-recommendations.md](01-recommendations.md);
+- quality and performance standard: [02-quality-and-performance.md](02-quality-and-performance.md);
+- Google Drive: no relevant documents were found.
 
-Роли (зафиксировано из брифа): Евгений — дизайн и менеджмент; разработка — отдельная ответственность. Недостающие решения не придумываются, а задаются Евгению.
+Roles (recorded from the brief): Evgeny owns design and management; engineering is a separate responsibility. Missing decisions are not invented; they are asked of Evgeny.
 
-## Что это
+## What this is
 
-Goodlam DS — коммерческая AI-first дизайн-система только для React. Единый source of truth — JSON (`tokens.json`, `components.json`, `rules.json`, `anti-slop.json`, `reasoning.json`). Стек: React, Tailwind v4 и React Aria Components. Главный дифференциатор — anti-slop правила и AI-агенты (MCP / skills): агенты берут токены, компоненты и состояния только из системы и не выдумывают недостающее. Модель продукта — OSS core + Pro; целевая аудитория — AI-first стартапы и новые проекты.
+Goodlam DS is a commercial AI-first design system for React only. JSON is the single source of truth (`tokens.json`, `components.json`, `rules.json`, `anti-slop.json`, `reasoning.json`). Stack: React, Tailwind v4, and React Aria Components. The main differentiator is anti-slop rules and AI agents (MCP / skills): agents take tokens, components, and states only from the system and do not invent what is missing. The product model is OSS core + Pro; the target audience is AI-first startups and new projects.
 
-## Позиционирование и дифференциаторы
+## Positioning and differentiators
 
-- AI-first дизайн-система, а не «обычная» библиотека компонентов с документацией постфактум.
-- React only — другие UI-фреймворки в продукт не входят.
-- JSON как единый source of truth для токенов, компонентов, правил, anti-slop и reasoning.
-- Дифференциатор: anti-slop правила + агенты (MCP / skills).
-- Коммерческий продукт с моделью OSS core + Pro. Лицензия: MIT для core, проприетарная для Pro; оплата — разовый perpetual-платёж с годом обновлений в цене и опциональным продлением. — зафиксировано (из ответа Евгения). Точная цена и схема сидений будут решены позже; предварительный ориентир — $199 разово (не зафиксировано).
-- Аудитория верхнего уровня: AI-first стартапы и новые проекты (детали ICP не заданы).
+- An AI-first design system, not an “ordinary” component library with documentation added after the fact.
+- React only — other UI frameworks are not part of the product.
+- JSON as the single source of truth for tokens, components, rules, anti-slop, and reasoning.
+- Differentiator: anti-slop rules + agents (MCP / skills).
+- A commercial product with an OSS core + Pro model. License: MIT for core, proprietary for Pro; payment is a one-time perpetual fee with a year of updates included and optional renewal. — recorded (from Evgeny’s answer). The exact price and seat scheme will be decided later; the preliminary ballpark is $199 one-time (not recorded as a decision).
+- Top-level audience: AI-first startups and new projects (ICP details are not specified).
 
-Сравнительные претензии к конкретным конкурентам не формулируются. Репозиторий [ibongobe/Antislop-design-system](https://github.com/ibongobe/Antislop-design-system) — отдельный продукт, к Goodlam DS сейчас отношения не имеет.
+Comparative claims against specific competitors are not made. The repository [ibongobe/Antislop-design-system](https://github.com/ibongobe/Antislop-design-system) is a separate product and currently has no relationship to Goodlam DS.
 
-## Решения Евгения (зафиксировано)
+## Evgeny’s decisions (recorded)
 
-1. Лицензионная модель: MIT для публичного core, проприетарная лицензия для Pro; разовый perpetual-платёж, 1 год обновлений в цене, далее опциональное продление. — зафиксировано (из ответа Евгения). Состав core/Pro — как в [01-recommendations.md](01-recommendations.md). Точная цена и сиденья — позже; ориентир $199 разово (не зафиксировано).
-2. `Antislop-design-system` — отдельный продукт, сейчас связи нет.
-3. Репозиторий: имя `goodlam-ds`, npm-scope `@goodlam`, аккаунт GitHub `ibongobe`; core — публичный, PRO — приватный. — зафиксировано (из ответа Евгения). Создавать GitHub-репозиторий в этой итерации ещё не нужно.
-4. Стартовый набор компонентов v0 из [01-recommendations.md](01-recommendations.md) принят. — зафиксировано (из ответа Евгения).
-5. Бренд-токенов и Figma-источника пока нет; их подготовит Евгений. В v0 используется нейтральный placeholder-набор.
-6. В v0 нужны светлая и тёмная темы, с разными уровнями контраста (например, standard и high contrast). Токены в слоях: base (primitive), role (semantic), component. В слое role есть brand color, который конечный пользователь может менять.
-7. Demo/docs: Next.js + Fumadocs; пакеты собираются Vite/tsup; Storybook в v0 не входит. — зафиксировано (из ответа Евгения).
-8. RTL входит в scope v0. i18n в v0 — только встроенный locale-aware i18n React Aria (`I18nProvider`, локаль, направление письма), без каталогов продуктовых строк. — зафиксировано (из ответа Евгения).
+1. License model: MIT for the public core, a proprietary license for Pro; a one-time perpetual payment, 1 year of updates included, then optional renewal. — recorded (from Evgeny’s answer). The core/Pro split is as in [01-recommendations.md](01-recommendations.md). Exact price and seats come later; ballpark $199 one-time (not recorded as a decision).
+2. `Antislop-design-system` is a separate product; there is no current relationship.
+3. Repository: name `goodlam-ds`, npm scope `@goodlam`, GitHub account `ibongobe`; core is public, PRO is private. — recorded (from Evgeny’s answer). A GitHub repository does not need to be created in this iteration.
+4. The v0 starter component set from [01-recommendations.md](01-recommendations.md) was accepted. — recorded (from Evgeny’s answer).
+5. There are no brand tokens or a Figma source yet; Evgeny will prepare them. v0 uses a neutral placeholder set.
+6. v0 needs light and dark themes, with different contrast levels (for example, standard and high contrast). Tokens live in layers: base (primitive), role (semantic), component. The role layer has a brand color that the end user can change.
+7. Demo/docs: Next.js + Fumadocs; packages are built with Vite/tsup; Storybook is not part of v0. — recorded (from Evgeny’s answer).
+8. RTL is in v0 scope. i18n in v0 is only React Aria’s built-in locale-aware i18n (`I18nProvider`, locale, writing direction), without catalogs of product strings. — recorded (from Evgeny’s answer).
 
 ## In scope v0
 
-Под «v0» понимается объём Этапа 0 (Foundation & Setup) из Notion плюс решения Евгения выше. Задачи 0.2–0.8 ещё не выполняются.
+“v0” means the scope of Stage 0 (Foundation & Setup) from Notion plus Evgeny’s decisions above. Tasks 0.2–0.8 are not being executed yet.
 
-- Позиционирование и scope (эта задача 0.1). — зафиксировано (из брифа)
-- Базовый стек: репозиторий, React + Tailwind v4 + React Aria Components, TypeScript, CI, базовый `package.json`. — зафиксировано (из брифа)
-- JSON source of truth: схемы пяти файлов и валидация (в задаче 0.3 названы Zod / JSON Schema, конкретный выбор не сделан). — зафиксировано (из брифа)
-- Генерация CSS-переменных и TypeScript-типов из JSON, интеграция в сборку. — зафиксировано (из брифа)
-- Минимальный набор foundation-токенов: color (semantic + raw), spacing, typography, radius, shadow, border; anti-slop правила на уровне токенов. — зафиксировано (из брифа)
-- Слои токенов base / role / component; в role — изменяемый brand color; темы light / dark и уровни контраста. — зафиксировано (из ответа Евгения)
-- Нейтральный placeholder-набор токенов до появления бренда Евгения. — зафиксировано (из ответа Евгения)
-- RTL в v0. — зафиксировано (из ответа Евгения)
-- Базовый MCP / Agent Skill скелет: чтение JSON, отдача правил и anti-slop агентам, поведение stop-on-missing-data. — зафиксировано (из брифа)
-- Документация и принципы: DESIGN.md, AGENTS.md, списки must / must-not, правила поведения агентов. — зафиксировано (из брифа)
-- Первый публичный скелет: landing / docs-страница, базовые примеры компонентов, фидбек-петля. — зафиксировано (из брифа)
-- Встроенный i18n React Aria (`I18nProvider`, locale, `dir`) как поведение по умолчанию в v0; полных каталогов продуктовых строк нет. — зафиксировано (из ответа Евгения)
-- Стартовый набор компонентов v0 из [01-recommendations.md](01-recommendations.md). — зафиксировано (из ответа Евгения)
-- Лицензия: MIT для core, проприетарная для Pro; perpetual с годом обновлений. — зафиксировано (из ответа Евгения)
-- Высокий стандарт кода, минимальный размер и быстрый рендер; конкретные лимиты и инструменты — в [02-quality-and-performance.md](02-quality-and-performance.md). Требование зафиксировано (из ответа Евгения); инструменты и лимиты приняты в работу как рабочие (ответ «а», не явно подтверждены).
-- Docs/demo на Next.js + Fumadocs; сборка пакетов в монорепозитории (Vite/tsup). — зафиксировано (из ответа Евгения)
-- Браузерный минимум v0: Chrome 111+, Safari 16.4+, Firefox 128+ (официальный пол Tailwind v4). — зафиксировано (из ответа Евгения)
+- Positioning and scope (this task 0.1). — recorded (from the brief)
+- Base stack: repository, React + Tailwind v4 + React Aria Components, TypeScript, CI, a basic `package.json`. — recorded (from the brief)
+- JSON source of truth: schemas for the five files and validation (task 0.3 names Zod / JSON Schema; a concrete choice has not been made). — recorded (from the brief)
+- Generation of CSS variables and TypeScript types from JSON, integrated into the build. — recorded (from the brief)
+- A minimal foundation token set: color (semantic + raw), spacing, typography, radius, shadow, border; anti-slop rules at the token level. — recorded (from the brief)
+- Token layers base / role / component; a swappable brand color in role; light / dark themes and contrast levels. — recorded (from Evgeny’s answer)
+- A neutral placeholder token set until Evgeny’s brand arrives. — recorded (from Evgeny’s answer)
+- RTL in v0. — recorded (from Evgeny’s answer)
+- A basic MCP / Agent Skill skeleton: reading JSON, serving rules and anti-slop to agents, and stop-on-missing-data behaviour. — recorded (from the brief)
+- Documentation and principles: DESIGN.md, AGENTS.md, must / must-not lists, agent behaviour rules. — recorded (from the brief)
+- A first public skeleton: landing / docs page, basic component examples, a feedback loop. — recorded (from the brief)
+- React Aria’s built-in i18n (`I18nProvider`, locale, `dir`) as default v0 behaviour; there are no full catalogs of product strings. — recorded (from Evgeny’s answer)
+- The v0 starter component set from [01-recommendations.md](01-recommendations.md). — recorded (from Evgeny’s answer)
+- License: MIT for core, proprietary for Pro; perpetual with a year of updates. — recorded (from Evgeny’s answer)
+- A high code standard, a small bundle, and fast render; concrete limits and tools are in [02-quality-and-performance.md](02-quality-and-performance.md). The requirement is recorded (from Evgeny’s answer); the tools and limits were accepted as the working baseline (reply “a”, not explicitly confirmed).
+- Docs/demo on Next.js + Fumadocs; package builds in the monorepo (Vite/tsup). — recorded (from Evgeny’s answer)
+- v0 browser floor: Chrome 111+, Safari 16.4+, Firefox 128+ (the official Tailwind v4 floor). — recorded (from Evgeny’s answer)
 
 ## Out of scope
 
-- Любые UI-фреймворки кроме React (Vue, Svelte, Angular и т.д.). — зафиксировано (из брифа): продукт React only
-- Связь или миграция с [ibongobe/Antislop-design-system](https://github.com/ibongobe/Antislop-design-system). — зафиксировано (из ответа Евгения): отдельный продукт
-- Публикация, деплой и создание/push GitHub-репозитория в рамках текущей работы над 0.1. — зафиксировано (из брифа текущей сессии)
-- Бренд-токены и Figma-источник в v0 (появятся позже, от Евгения). — зафиксировано (из ответа Евгения)
-- Выдумывание недостающих решений без подтверждения Евгения. — зафиксировано (из брифа)
-- Figma-плагин и Storybook как обязательная часть Этапа 0. — предложение, требует подтверждения (рекомендация: не включать в v0)
-- Нативные платформы (iOS / Android) и кросс-платформенные обёртки. — предложение, требует подтверждения
-- Полные каталоги продуктовых строк (i18next / аналог) в v0 — сверх встроенного i18n React Aria. — зафиксировано как out of scope v0 (из ответа Евгения)
+- Any UI frameworks other than React (Vue, Svelte, Angular, and so on). — recorded (from the brief): the product is React only
+- A relationship or migration with [ibongobe/Antislop-design-system](https://github.com/ibongobe/Antislop-design-system). — recorded (from Evgeny’s answer): a separate product
+- Publishing, deploying, and creating or pushing a GitHub repository as part of the current 0.1 work. — recorded (from the brief of the current session)
+- Brand tokens and a Figma source in v0 (they will come later, from Evgeny). — recorded (from Evgeny’s answer)
+- Inventing missing decisions without Evgeny’s confirmation. — recorded (from the brief)
+- A Figma plugin and Storybook as a required part of Stage 0. — proposal, needs confirmation (recommendation: do not include in v0)
+- Native platforms (iOS / Android) and cross-platform wrappers. — proposal, needs confirmation
+- Full catalogs of product strings (i18next / equivalent) in v0 — beyond React Aria’s built-in i18n. — recorded as out of scope for v0 (from Evgeny’s answer)
 
-## Технические принципы
+## Technical principles
 
-- JSON — единственный source of truth; из него работают генераторы, которые производят CSS-переменные и TypeScript-типы.
-- Токены подключаются в Tailwind v4 через `@theme`.
-- Токены живут в трёх слоях: base (primitive) → role (semantic, включая изменяемый brand color) → component.
-- Темы: light и dark, каждая с уровнями контраста (standard / high contrast).
-- Доступность интерактивных компонентов строится на React Aria Components, а не на самописном a11y-слое.
-- Схемы JSON валидируются (в задаче 0.3 названы Zod / JSON Schema; инструмент не выбран).
-- Для агентов действует stop-on-missing-data: если данных в source of truth нет, агент останавливается и спрашивает, а не выдумывает.
-- Вёрстка учитывает RTL (логические CSS-свойства, `dir` из локали). — зафиксировано
-- В v0 включён `I18nProvider` React Aria (локаль, направление, встроенные строки компонентов). — зафиксировано (из ответа Евгения)
+- JSON is the only source of truth; generators produce CSS variables and TypeScript types from it.
+- Tokens are wired into Tailwind v4 through `@theme`.
+- Tokens live in three layers: base (primitive) → role (semantic, including the swappable brand color) → component.
+- Themes: light and dark, each with contrast levels (standard / high contrast).
+- Accessibility of interactive components is built on React Aria Components, not a custom a11y layer.
+- JSON schemas are validated (task 0.3 names Zod / JSON Schema; the tool has not been chosen).
+- For agents, stop-on-missing-data applies: if the source of truth has no data, the agent stops and asks rather than inventing.
+- Layout accounts for RTL (CSS logical properties, `dir` from the locale). — recorded
+- v0 includes React Aria’s `I18nProvider` (locale, direction, built-in component strings). — recorded (from Evgeny’s answer)
 
-## Назначение пяти JSON-файлов
+## Purpose of the five JSON files
 
-Имена файлов зафиксированы (из брифа). Однострочные описания назначения — предложение, требует подтверждения; детальная схема — задача 0.3, здесь не проектируется.
+The file names are recorded (from the brief). One-line purpose descriptions are a proposal and need confirmation; the detailed schema is task 0.3 and is not designed here.
 
-- `tokens.json` — предложение, требует подтверждения: дизайн-токены в слоях base / role / component (цвет, отступы, типографика, радиус, тень, граница, темы и контраст).
-- `components.json` — предложение, требует подтверждения: контракт компонентов (API, варианты, состояния).
-- `rules.json` — предложение, требует подтверждения: правила использования системы (must / must-not, ограничения композиции).
-- `anti-slop.json` — предложение, требует подтверждения: запреты и паттерны, которые не дают агентам порождать типичный AI-slop и выдумывать UI вне системы.
-- `reasoning.json` — предложение, требует подтверждения: обоснования решений, чтобы агент мог объяснить выбор, а не импровизировать.
+- `tokens.json` — proposal, needs confirmation: design tokens in the base / role / component layers (color, spacing, typography, radius, shadow, border, themes, and contrast).
+- `components.json` — proposal, needs confirmation: component contracts (API, variants, states).
+- `rules.json` — proposal, needs confirmation: system usage rules (must / must-not, composition limits).
+- `anti-slop.json` — proposal, needs confirmation: prohibitions and patterns that keep agents from producing typical AI slop and inventing UI outside the system.
+- `reasoning.json` — proposal, needs confirmation: justifications for decisions, so an agent can explain a choice instead of improvising.
 
-## Краткие пояснения (к неподтверждённым пунктам)
+## Short explanations (for the unconfirmed points)
 
-Евгений спрашивал, что значат MIT, монорепо, Vite, tsup и Fumadocs.
+Evgeny asked what MIT, monorepo, Vite, tsup, and Fumadocs mean.
 
-- **MIT** — открытая разрешительная лицензия: можно свободно использовать, менять и продавать код, в том числе в коммерческих продуктах; нужно сохранить уведомление об авторском праве. Без гарантий. Это стандарт для открытого core.
-- **Монорепозиторий (монорепо)** — один git-репозиторий, внутри которого несколько пакетов (токены, React-компоненты, позже MCP) и приложение документации. Так проще держать JSON, компоненты и docs в одной версии.
-- **Vite** и **tsup** — инструменты сборки npm-пакетов: из исходников TypeScript получается то, что ставят через `npm install`. Это не сайт документации.
-- **Fumadocs** — готовый каркас документации и лендинга поверх Next.js (страницы, поиск, MDX). В v0 принят для demo/docs.
+- **MIT** — an open permissive license: the code may be used, changed, and sold freely, including in commercial products; the copyright notice must be preserved. No warranty. This is the standard for an open core.
+- **Monorepository (monorepo)** — one git repository that contains several packages (tokens, React components, later MCP) and the documentation app. This makes it easier to keep JSON, components, and docs on one version.
+- **Vite** and **tsup** — tools for building npm packages: TypeScript sources become what people get from `npm install`. This is not the documentation site.
+- **Fumadocs** — a ready-made documentation and landing framework on top of Next.js (pages, search, MDX). It was accepted for demo/docs in v0.
 
-## Оставшиеся вопросы
+## Remaining questions
 
-Задача 0.1 по позиционированию и scope закрыта. Осталось вне 0.1:
+Task 0.1 on positioning and scope is closed. Left outside 0.1:
 
-1. Точная цена и схема сидений Pro — решим позже; предварительный ориентир Евгения: $199 разово (не зафиксировано).
-2. Инструменты и лимиты из [02-quality-and-performance.md](02-quality-and-performance.md) приняты в работу как рабочие; явного «подтверждаю» не было (ответ «а»).
+1. The exact Pro price and seat scheme — to be decided later; Evgeny’s preliminary ballpark: $199 one-time (not recorded as a decision).
+2. The tools and limits from [02-quality-and-performance.md](02-quality-and-performance.md) were accepted as the working baseline; there was no explicit “I confirm” (reply “a”).

@@ -4,35 +4,35 @@
     "documentType": "reasoning",
     "version": "0.0.0",
     "status": "example",
-    "notes": "EXAMPLE — 2–3 записи рассуждений для ревью. Не полный журнал решений продукта."
+    "notes": "EXAMPLE — 2–3 reasoning entries for review. Not a complete product decision log."
   },
   "entries": [
     {
       "id": "example-brand-lives-in-role-layer",
       "status": "example",
-      "summary": "EXAMPLE (ревью): сменяемый brand color хранится в role-слое.",
-      "decision": "Токен brand.color.default (role) помечен userEditable; примитив color.accent остаётся в base как семя.",
-      "rationale": "Смена бренда конечным пользователем не должна переписывать палитру примитивов и каждый компонент. Компоненты ссылаются на role, role — на base.",
+      "summary": "EXAMPLE (review): the swappable brand color lives in the role layer.",
+      "decision": "The brand.color.default (role) token is marked userEditable; the color.accent primitive stays in base as the seed.",
+      "rationale": "A brand change by the end user must not rewrite the primitive palette or every component. Components alias role; role aliases base.",
       "appliesTo": ["tokens.layers.role.brand"],
-      "notes": "Направление совпадает с уже принятыми слоями токенов; формулировка записи — example."
+      "notes": "The direction matches the already accepted token layers; the wording of this entry is an example."
     },
     {
       "id": "example-contrast-as-separate-axis",
       "status": "proposal",
-      "summary": "PROPOSAL / EXAMPLE (ревью): высокий контраст — отдельная ось от light/dark.",
-      "decision": "Темы: light и dark, у каждой contrast standard и high (4 комбинации).",
-      "rationale": "Так обе темы могут иметь более контрастный набор, не подменяя «dark» значением «high contrast». В DTCG Resolver Module 2025.10 контексты тем как раз моделируются отдельно. Само разбиение standard/high ещё не подтверждено.",
+      "summary": "PROPOSAL / EXAMPLE (review): high contrast is a separate axis from light/dark.",
+      "decision": "Themes: light and dark, each with contrast standard and high (4 combinations).",
+      "rationale": "This way both themes can have a higher-contrast set without substituting “high contrast” for “dark”. In the DTCG Resolver Module 2025.10, theme contexts are modelled separately. The standard/high split itself has not yet been confirmed.",
       "appliesTo": ["tokens.themes"],
-      "notes": "Предложение."
+      "notes": "Proposal."
     },
     {
       "id": "example-align-values-with-dtcg-2025-10",
       "status": "proposal",
-      "summary": "PROPOSAL / EXAMPLE (ревью): значения токенов писать в формате DTCG 2025.10.",
-      "decision": "Использовать $value / $type / $description / $extensions; цвет — объект {colorSpace, components, hex}; размер — {value, unit}; ссылки — {group.token}.",
-      "rationale": "Так файлы можно обменивать с внешними токен-тулами. Слои и themes остаются огибающей Goodlam, потому что в Format Module нет первоклассных слоёв, а темы описаны в отдельном Resolver Module. Выравнивание не подтверждено.",
+      "summary": "PROPOSAL / EXAMPLE (review): write token values in the DTCG 2025.10 format.",
+      "decision": "Use $value / $type / $description / $extensions; color is an object {colorSpace, components, hex}; dimension is {value, unit}; references are {group.token}.",
+      "rationale": "This way the files can be exchanged with external token tools. Layers and themes remain a Goodlam envelope, because the Format Module has no first-class layers and themes are described in a separate Resolver Module. The alignment has not been confirmed.",
       "appliesTo": ["tokens"],
-      "notes": "Предложение. Официальные отчёты: https://www.designtokens.org/tr/2025.10/format/ и https://www.designtokens.org/tr/2025.10/resolver/"
+      "notes": "Proposal. Official reports: https://www.designtokens.org/tr/2025.10/format/ and https://www.designtokens.org/tr/2025.10/resolver/"
     }
   ]
 }

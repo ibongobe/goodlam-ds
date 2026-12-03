@@ -1,6 +1,6 @@
 {
   "$schema": "../../schemas/token-collection.schema.json",
-  "$description": "Base-примитивы Goodlam DS по съёму Figma DS-for-agents (декабрь 2026) и решениям t16u. Не зависят от темы.",
+  "$description": "Goodlam DS base primitives from the DS-for-agents Figma intake (December 2026) and the t16u decisions. Theme-independent.",
   "color": {
     "neutral": {
       "0": {
@@ -81,7 +81,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шага нет среди Figma variables, взят композит оверлея с доски",
+            "filledBecause": "this step is missing from Figma variables; the board overlay composite was used",
             "source": "figma-overlay"
           }
         }
@@ -98,7 +98,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шага нет среди Figma variables, взят композит оверлея с доски",
+            "filledBecause": "this step is missing from Figma variables; the board overlay composite was used",
             "source": "figma-overlay"
           }
         }
@@ -115,7 +115,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шага нет среди Figma variables, взят композит оверлея с доски",
+            "filledBecause": "this step is missing from Figma variables; the board overlay composite was used",
             "source": "figma-overlay"
           }
         }
@@ -194,7 +194,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шага нет среди Figma variables, взят композит оверлея с доски",
+            "filledBecause": "this step is missing from Figma variables; the board overlay composite was used",
             "source": "figma-overlay"
           }
         }
@@ -211,7 +211,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шага нет среди Figma variables, взят композит оверлея с доски",
+            "filledBecause": "this step is missing from Figma variables; the board overlay composite was used",
             "source": "figma-overlay"
           }
         }
@@ -243,7 +243,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шага нет среди Figma variables, взят композит оверлея с доски",
+            "filledBecause": "this step is missing from Figma variables; the board overlay composite was used",
             "source": "figma-overlay"
           }
         }
@@ -294,7 +294,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шага нет среди Figma variables, взят композит оверлея с доски",
+            "filledBecause": "this step is missing from Figma variables; the board overlay composite was used",
             "source": "figma-overlay"
           }
         }
@@ -345,7 +345,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -362,7 +362,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -379,7 +379,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -396,7 +396,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -413,7 +413,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -430,7 +430,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -447,7 +447,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -464,7 +464,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -496,7 +496,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -513,7 +513,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -530,7 +530,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -547,7 +547,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -564,7 +564,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -581,7 +581,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -598,7 +598,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -615,10 +615,10 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay",
             "questionable": true,
-            "questionableReasons": ["тёмный зелёный уходит в оливковый"]
+            "questionableReasons": ["dark green shifts toward olive"]
           }
         }
       },
@@ -634,10 +634,10 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay",
             "questionable": true,
-            "questionableReasons": ["тёмный зелёный уходит в оливковый"]
+            "questionableReasons": ["dark green shifts toward olive"]
           }
         }
       }
@@ -655,7 +655,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -672,7 +672,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -689,7 +689,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -706,7 +706,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -723,7 +723,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -740,7 +740,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -757,7 +757,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -774,7 +774,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -791,7 +791,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "база Yellow в Figma не была переменной, взята заливка #f4c900",
+            "filledBecause": "the Yellow base was not a Figma variable; the #f4c900 fill from the board was used",
             "source": "figma-board-literal"
           }
         }
@@ -808,7 +808,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -825,7 +825,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -842,7 +842,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -859,7 +859,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -876,11 +876,11 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay",
             "questionable": true,
             "questionableReasons": [
-              "тёмный жёлтый теряет чистоту и уходит в оливковый / коричневый"
+              "dark yellow loses purity and shifts toward olive / brown"
             ]
           }
         }
@@ -897,11 +897,11 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay",
             "questionable": true,
             "questionableReasons": [
-              "тёмный жёлтый теряет чистоту и уходит в оливковый / коричневый"
+              "dark yellow loses purity and shifts toward olive / brown"
             ]
           }
         }
@@ -918,11 +918,11 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay",
             "questionable": true,
             "questionableReasons": [
-              "тёмный жёлтый теряет чистоту и уходит в оливковый / коричневый"
+              "dark yellow loses purity and shifts toward olive / brown"
             ]
           }
         }
@@ -939,11 +939,11 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay",
             "questionable": true,
             "questionableReasons": [
-              "тёмный жёлтый теряет чистоту и уходит в оливковый / коричневый"
+              "dark yellow loses purity and shifts toward olive / brown"
             ]
           }
         }
@@ -960,11 +960,11 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay",
             "questionable": true,
             "questionableReasons": [
-              "тёмный жёлтый теряет чистоту и уходит в оливковый / коричневый"
+              "dark yellow loses purity and shifts toward olive / brown"
             ]
           }
         }
@@ -983,7 +983,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1000,7 +1000,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1017,7 +1017,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1034,7 +1034,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1051,7 +1051,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1068,7 +1068,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1085,7 +1085,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1102,7 +1102,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1134,7 +1134,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1151,7 +1151,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1168,7 +1168,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1185,7 +1185,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1202,7 +1202,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1219,7 +1219,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1236,7 +1236,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1253,12 +1253,10 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay",
             "questionable": true,
-            "questionableReasons": [
-              "сдвиг оттенка 16.7° относительно базы #ff7f17"
-            ]
+            "questionableReasons": ["hue shift of 16.7° from the #ff7f17 base"]
           }
         }
       },
@@ -1274,12 +1272,10 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay",
             "questionable": true,
-            "questionableReasons": [
-              "сдвиг оттенка 19.8° относительно базы #ff7f17"
-            ]
+            "questionableReasons": ["hue shift of 19.8° from the #ff7f17 base"]
           }
         }
       }
@@ -1297,7 +1293,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1314,7 +1310,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1331,7 +1327,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1348,7 +1344,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1365,7 +1361,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1382,7 +1378,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1399,7 +1395,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1416,7 +1412,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1448,7 +1444,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1465,7 +1461,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1482,7 +1478,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1499,7 +1495,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1516,7 +1512,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1533,7 +1529,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1550,7 +1546,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1567,7 +1563,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1584,7 +1580,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1603,7 +1599,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1620,7 +1616,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1637,7 +1633,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1654,7 +1650,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1671,7 +1667,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1688,7 +1684,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1705,7 +1701,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1722,7 +1718,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1754,7 +1750,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1771,7 +1767,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1788,7 +1784,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1805,7 +1801,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1822,7 +1818,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1839,7 +1835,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1856,7 +1852,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1873,7 +1869,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1890,12 +1886,10 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay",
             "questionable": true,
-            "questionableReasons": [
-              "сдвиг оттенка 17.3° относительно базы #8700f5"
-            ]
+            "questionableReasons": ["hue shift of 17.3° from the #8700f5 base"]
           }
         }
       }
@@ -1913,7 +1907,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -1930,12 +1924,10 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay",
             "questionable": true,
-            "questionableReasons": [
-              "сдвиг оттенка 14.5° относительно базы #473dff"
-            ]
+            "questionableReasons": ["hue shift of 14.5° from the #473dff base"]
           }
         }
       },
@@ -1951,12 +1943,10 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay",
             "questionable": true,
-            "questionableReasons": [
-              "сдвиг оттенка 13.4° относительно базы #473dff"
-            ]
+            "questionableReasons": ["hue shift of 13.4° from the #473dff base"]
           }
         }
       },
@@ -1972,12 +1962,10 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay",
             "questionable": true,
-            "questionableReasons": [
-              "сдвиг оттенка 13.8° относительно базы #473dff"
-            ]
+            "questionableReasons": ["hue shift of 13.8° from the #473dff base"]
           }
         }
       },
@@ -1993,12 +1981,10 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay",
             "questionable": true,
-            "questionableReasons": [
-              "сдвиг оттенка 13.1° относительно базы #473dff"
-            ]
+            "questionableReasons": ["hue shift of 13.1° from the #473dff base"]
           }
         }
       },
@@ -2014,12 +2000,10 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay",
             "questionable": true,
-            "questionableReasons": [
-              "сдвиг оттенка 12.1° относительно базы #473dff"
-            ]
+            "questionableReasons": ["hue shift of 12.1° from the #473dff base"]
           }
         }
       },
@@ -2035,7 +2019,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -2052,7 +2036,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -2084,7 +2068,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -2101,7 +2085,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -2118,7 +2102,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -2135,7 +2119,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -2152,7 +2136,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -2169,7 +2153,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -2186,7 +2170,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -2203,7 +2187,7 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay"
           }
         }
@@ -2220,12 +2204,10 @@
           "com.goodlam": {
             "layer": "base",
             "filled": true,
-            "filledBecause": "шаг достроен оверлеем белого или чёрного на базе 500",
+            "filledBecause": "step filled in by overlaying white or black on the 500 base",
             "source": "figma-overlay",
             "questionable": true,
-            "questionableReasons": [
-              "сдвиг оттенка 13.7° относительно базы #473dff"
-            ]
+            "questionableReasons": ["hue shift of 13.7° from the #473dff base"]
           }
         }
       }
@@ -2240,7 +2222,7 @@
         "hex": "#000000",
         "alpha": 0.01
       },
-      "$description": "Чёрный с альфой 1% (Figma opacity/1).",
+      "$description": "Black with 1% alpha (Figma opacity/1).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2256,7 +2238,7 @@
         "hex": "#000000",
         "alpha": 0.03
       },
-      "$description": "Чёрный с альфой 3% (Figma opacity/3).",
+      "$description": "Black with 3% alpha (Figma opacity/3).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2272,7 +2254,7 @@
         "hex": "#000000",
         "alpha": 0.05
       },
-      "$description": "Чёрный с альфой 5% (Figma opacity/5).",
+      "$description": "Black with 5% alpha (Figma opacity/5).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2288,7 +2270,7 @@
         "hex": "#000000",
         "alpha": 0.08
       },
-      "$description": "Чёрный с альфой 8% (Figma opacity/8).",
+      "$description": "Black with 8% alpha (Figma opacity/8).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2304,7 +2286,7 @@
         "hex": "#000000",
         "alpha": 0.13
       },
-      "$description": "Чёрный с альфой 13% (Figma opacity/13).",
+      "$description": "Black with 13% alpha (Figma opacity/13).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2320,7 +2302,7 @@
         "hex": "#000000",
         "alpha": 0.18
       },
-      "$description": "Чёрный с альфой 18% (Figma opacity/18).",
+      "$description": "Black with 18% alpha (Figma opacity/18).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2336,7 +2318,7 @@
         "hex": "#000000",
         "alpha": 0.25
       },
-      "$description": "Чёрный с альфой 25% (Figma opacity/25).",
+      "$description": "Black with 25% alpha (Figma opacity/25).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2352,7 +2334,7 @@
         "hex": "#000000",
         "alpha": 0.4
       },
-      "$description": "Чёрный с альфой 40% (Figma opacity/40).",
+      "$description": "Black with 40% alpha (Figma opacity/40).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2368,7 +2350,7 @@
         "hex": "#000000",
         "alpha": 0.5
       },
-      "$description": "Чёрный с альфой 50% (Figma opacity/50).",
+      "$description": "Black with 50% alpha (Figma opacity/50).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2384,7 +2366,7 @@
         "hex": "#000000",
         "alpha": 0.66
       },
-      "$description": "Чёрный с альфой 66% (Figma opacity/66).",
+      "$description": "Black with 66% alpha (Figma opacity/66).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2400,7 +2382,7 @@
         "hex": "#000000",
         "alpha": 0.77
       },
-      "$description": "Чёрный с альфой 77% (Figma opacity/77).",
+      "$description": "Black with 77% alpha (Figma opacity/77).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2416,7 +2398,7 @@
         "hex": "#000000",
         "alpha": 0.85
       },
-      "$description": "Чёрный с альфой 85% (Figma opacity/85).",
+      "$description": "Black with 85% alpha (Figma opacity/85).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2432,7 +2414,7 @@
         "hex": "#000000",
         "alpha": 0.95
       },
-      "$description": "Чёрный с альфой 95% (Figma opacity/95).",
+      "$description": "Black with 95% alpha (Figma opacity/95).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2448,13 +2430,13 @@
         "value": 0,
         "unit": "px"
       },
-      "$description": "Размер 0px.",
+      "$description": "Size 0px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-board",
           "layer": "base",
           "filled": false,
-          "notes": "на доске есть подпись size-0, переменной не было"
+          "notes": "the board has a size-0 label, but there was no variable"
         }
       }
     },
@@ -2464,7 +2446,7 @@
         "value": 2,
         "unit": "px"
       },
-      "$description": "Размер 2px.",
+      "$description": "Size 2px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2478,7 +2460,7 @@
         "value": 4,
         "unit": "px"
       },
-      "$description": "Размер 4px.",
+      "$description": "Size 4px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2492,7 +2474,7 @@
         "value": 6,
         "unit": "px"
       },
-      "$description": "Размер 6px.",
+      "$description": "Size 6px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2506,7 +2488,7 @@
         "value": 8,
         "unit": "px"
       },
-      "$description": "Размер 8px.",
+      "$description": "Size 8px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2520,7 +2502,7 @@
         "value": 10,
         "unit": "px"
       },
-      "$description": "Размер 10px.",
+      "$description": "Size 10px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2534,7 +2516,7 @@
         "value": 12,
         "unit": "px"
       },
-      "$description": "Размер 12px.",
+      "$description": "Size 12px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2548,7 +2530,7 @@
         "value": 14,
         "unit": "px"
       },
-      "$description": "Размер 14px.",
+      "$description": "Size 14px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2562,7 +2544,7 @@
         "value": 16,
         "unit": "px"
       },
-      "$description": "Размер 16px.",
+      "$description": "Size 16px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2576,7 +2558,7 @@
         "value": 18,
         "unit": "px"
       },
-      "$description": "Размер 18px.",
+      "$description": "Size 18px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2590,7 +2572,7 @@
         "value": 20,
         "unit": "px"
       },
-      "$description": "Размер 20px.",
+      "$description": "Size 20px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2604,7 +2586,7 @@
         "value": 22,
         "unit": "px"
       },
-      "$description": "Размер 22px.",
+      "$description": "Size 22px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2618,7 +2600,7 @@
         "value": 24,
         "unit": "px"
       },
-      "$description": "Размер 24px.",
+      "$description": "Size 24px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2632,7 +2614,7 @@
         "value": 28,
         "unit": "px"
       },
-      "$description": "Размер 28px.",
+      "$description": "Size 28px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2646,7 +2628,7 @@
         "value": 32,
         "unit": "px"
       },
-      "$description": "Размер 32px.",
+      "$description": "Size 32px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2660,7 +2642,7 @@
         "value": 40,
         "unit": "px"
       },
-      "$description": "Размер 40px.",
+      "$description": "Size 40px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2674,7 +2656,7 @@
         "value": 48,
         "unit": "px"
       },
-      "$description": "Размер 48px.",
+      "$description": "Size 48px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2688,7 +2670,7 @@
         "value": 56,
         "unit": "px"
       },
-      "$description": "Размер 56px.",
+      "$description": "Size 56px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2702,7 +2684,7 @@
         "value": 64,
         "unit": "px"
       },
-      "$description": "Размер 64px.",
+      "$description": "Size 64px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2716,7 +2698,7 @@
         "value": 72,
         "unit": "px"
       },
-      "$description": "Размер 72px.",
+      "$description": "Size 72px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2730,7 +2712,7 @@
         "value": 80,
         "unit": "px"
       },
-      "$description": "Размер 80px.",
+      "$description": "Size 80px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2744,7 +2726,7 @@
         "value": 96,
         "unit": "px"
       },
-      "$description": "Размер 96px.",
+      "$description": "Size 96px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2758,7 +2740,7 @@
         "value": 112,
         "unit": "px"
       },
-      "$description": "Размер 112px.",
+      "$description": "Size 112px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2772,7 +2754,7 @@
         "value": 128,
         "unit": "px"
       },
-      "$description": "Размер 128px.",
+      "$description": "Size 128px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2786,7 +2768,7 @@
         "value": 144,
         "unit": "px"
       },
-      "$description": "Размер 144px.",
+      "$description": "Size 144px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2800,7 +2782,7 @@
         "value": 160,
         "unit": "px"
       },
-      "$description": "Размер 160px.",
+      "$description": "Size 160px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2814,7 +2796,7 @@
         "value": 192,
         "unit": "px"
       },
-      "$description": "Размер 192px.",
+      "$description": "Size 192px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2828,7 +2810,7 @@
         "value": 224,
         "unit": "px"
       },
-      "$description": "Размер 224px.",
+      "$description": "Size 224px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2842,7 +2824,7 @@
         "value": 256,
         "unit": "px"
       },
-      "$description": "Размер 256px.",
+      "$description": "Size 256px.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-variable",
@@ -2855,7 +2837,7 @@
     "2": {
       "$type": "dimension",
       "$value": "{size.2}",
-      "$description": "Радиус 2px с доски Figma (значение было литералом, не variable).",
+      "$description": "Radius 2px from the Figma board (the value was a literal, not a variable).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-board",
@@ -2867,7 +2849,7 @@
     "4": {
       "$type": "dimension",
       "$value": "{size.4}",
-      "$description": "Радиус 4px с доски Figma (значение было литералом, не variable).",
+      "$description": "Radius 4px from the Figma board (the value was a literal, not a variable).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-board",
@@ -2879,7 +2861,7 @@
     "6": {
       "$type": "dimension",
       "$value": "{size.6}",
-      "$description": "Радиус 6px с доски Figma (значение было литералом, не variable).",
+      "$description": "Radius 6px from the Figma board (the value was a literal, not a variable).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-board",
@@ -2891,7 +2873,7 @@
     "8": {
       "$type": "dimension",
       "$value": "{size.8}",
-      "$description": "Радиус 8px с доски Figma (значение было литералом, не variable).",
+      "$description": "Radius 8px from the Figma board (the value was a literal, not a variable).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-board",
@@ -2903,7 +2885,7 @@
     "10": {
       "$type": "dimension",
       "$value": "{size.10}",
-      "$description": "Радиус 10px с доски Figma (значение было литералом, не variable).",
+      "$description": "Radius 10px from the Figma board (the value was a literal, not a variable).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-board",
@@ -2915,7 +2897,7 @@
     "12": {
       "$type": "dimension",
       "$value": "{size.12}",
-      "$description": "Радиус 12px с доски Figma (значение было литералом, не variable).",
+      "$description": "Radius 12px from the Figma board (the value was a literal, not a variable).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-board",
@@ -2927,7 +2909,7 @@
     "16": {
       "$type": "dimension",
       "$value": "{size.16}",
-      "$description": "Радиус 16px с доски Figma (значение было литералом, не variable).",
+      "$description": "Radius 16px from the Figma board (the value was a literal, not a variable).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-board",
@@ -2939,7 +2921,7 @@
     "20": {
       "$type": "dimension",
       "$value": "{size.20}",
-      "$description": "Радиус 20px с доски Figma (значение было литералом, не variable).",
+      "$description": "Radius 20px from the Figma board (the value was a literal, not a variable).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-board",
@@ -2951,7 +2933,7 @@
     "24": {
       "$type": "dimension",
       "$value": "{size.24}",
-      "$description": "Радиус 24px с доски Figma (значение было литералом, не variable).",
+      "$description": "Radius 24px from the Figma board (the value was a literal, not a variable).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-board",
@@ -2963,20 +2945,20 @@
     "28": {
       "$type": "dimension",
       "$value": "{size.28}",
-      "$description": "Радиус 28px, достроен по правилу шкалы size.",
+      "$description": "Radius 28px, filled in to follow the size scale.",
       "$extensions": {
         "com.goodlam": {
           "source": "derived",
           "layer": "base",
           "filled": true,
-          "filledBecause": "добавлен, чтобы шаг 4 шёл от 24 до 32 так же, как в шкале size; в Figma этого радиуса не было"
+          "filledBecause": "added so the step of 4 continues from 24 to 32, matching the size scale; this radius was not in Figma"
         }
       }
     },
     "32": {
       "$type": "dimension",
       "$value": "{size.32}",
-      "$description": "Радиус 32px с доски Figma (значение было литералом, не variable).",
+      "$description": "Radius 32px from the Figma board (the value was a literal, not a variable).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-board",
@@ -2991,7 +2973,7 @@
         "value": 38,
         "unit": "px"
       },
-      "$description": "Радиус 38px с доски Figma (значение было литералом, не variable). Исключение: такого шага в шкале size нет.",
+      "$description": "Radius 38px from the Figma board (the value was a literal, not a variable). Exception: this step does not exist on the size scale.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-board",
@@ -3004,7 +2986,7 @@
     "48": {
       "$type": "dimension",
       "$value": "{size.48}",
-      "$description": "Радиус 48px с доски Figma (значение было литералом, не variable).",
+      "$description": "Radius 48px from the Figma board (the value was a literal, not a variable).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-board",
@@ -3016,7 +2998,7 @@
     "56": {
       "$type": "dimension",
       "$value": "{size.56}",
-      "$description": "Радиус 56px с доски Figma (значение было литералом, не variable).",
+      "$description": "Radius 56px from the Figma board (the value was a literal, not a variable).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-board",
@@ -3028,7 +3010,7 @@
     "64": {
       "$type": "dimension",
       "$value": "{size.64}",
-      "$description": "Радиус 64px с доски Figma (значение было литералом, не variable).",
+      "$description": "Radius 64px from the Figma board (the value was a literal, not a variable).",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-board",
@@ -3043,7 +3025,7 @@
         "value": 9999,
         "unit": "px"
       },
-      "$description": "Полное скругление (pill), на доске подписано 9999.",
+      "$description": "Full (pill) rounding; labelled 9999 on the board.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-board",
@@ -3055,7 +3037,7 @@
     "corner-shape": {
       "$type": "number",
       "$value": 0,
-      "$description": "Заглушка. Фактическая форма угла задаётся в CSS: по умолчанию обычный border-radius, при поддержке — corner-shape: squircle через @supports. В Figma cornerSmoothing был 0.",
+      "$description": "Placeholder. The actual corner shape is set in CSS: a regular border-radius by default, and corner-shape: squircle inside @supports. In Figma, cornerSmoothing was 0.",
       "$extensions": {
         "com.goodlam": {
           "source": "css-progressive-enhancement",
@@ -3071,7 +3053,7 @@
       "sans": {
         "$type": "fontFamily",
         "$value": ["Inter", "system-ui", "sans-serif"],
-        "$description": "Inter variable с Google Fonts, по решению t16u. В витрине подключается через next/font/google.",
+        "$description": "Inter variable from Google Fonts, per the t16u decision. The showcase loads it with next/font/google.",
         "$extensions": {
           "com.goodlam": {
             "source": "decision-t16u",
@@ -3084,7 +3066,7 @@
       "light": {
         "$type": "fontWeight",
         "$value": 300,
-        "$description": "Начертание light (300).",
+        "$description": "Weight light (300).",
         "$extensions": {
           "com.goodlam": {
             "source": "decision-t16u",
@@ -3095,7 +3077,7 @@
       "regular": {
         "$type": "fontWeight",
         "$value": 400,
-        "$description": "Начертание regular (400).",
+        "$description": "Weight regular (400).",
         "$extensions": {
           "com.goodlam": {
             "source": "decision-t16u",
@@ -3106,7 +3088,7 @@
       "medium": {
         "$type": "fontWeight",
         "$value": 500,
-        "$description": "Начертание medium (500).",
+        "$description": "Weight medium (500).",
         "$extensions": {
           "com.goodlam": {
             "source": "decision-t16u",
@@ -3117,7 +3099,7 @@
       "semibold": {
         "$type": "fontWeight",
         "$value": 600,
-        "$description": "Начертание semibold (600).",
+        "$description": "Weight semibold (600).",
         "$extensions": {
           "com.goodlam": {
             "source": "decision-t16u",
@@ -3128,7 +3110,7 @@
       "bold": {
         "$type": "fontWeight",
         "$value": 700,
-        "$description": "Начертание bold (700).",
+        "$description": "Weight bold (700).",
         "$extensions": {
           "com.goodlam": {
             "source": "decision-t16u",
@@ -3142,7 +3124,7 @@
     "display-xl": {
       "$type": "number",
       "$value": -2.3,
-      "$description": "Трекинг -2.3% кегля (как в Figma Text styles). В CSS это -0.023em.",
+      "$description": "Tracking -2.3% of the font size (as in the Figma text styles). In CSS this is -0.023em.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-text-style",
@@ -3154,7 +3136,7 @@
     "display-lg": {
       "$type": "number",
       "$value": -1.2,
-      "$description": "Трекинг -1.2% кегля (как в Figma Text styles). В CSS это -0.012em.",
+      "$description": "Tracking -1.2% of the font size (as in the Figma text styles). In CSS this is -0.012em.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-text-style",
@@ -3166,7 +3148,7 @@
     "display-md": {
       "$type": "number",
       "$value": -1,
-      "$description": "Трекинг -1% кегля (как в Figma Text styles). В CSS это -0.01em.",
+      "$description": "Tracking -1% of the font size (as in the Figma text styles). In CSS this is -0.01em.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-text-style",
@@ -3178,7 +3160,7 @@
     "display-sm": {
       "$type": "number",
       "$value": -0.8,
-      "$description": "Трекинг -0.8% кегля (как в Figma Text styles). В CSS это -0.008em.",
+      "$description": "Tracking -0.8% of the font size (as in the Figma text styles). In CSS this is -0.008em.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-text-style",
@@ -3190,7 +3172,7 @@
     "heading-xl": {
       "$type": "number",
       "$value": -0.3,
-      "$description": "Трекинг -0.3% кегля (как в Figma Text styles). В CSS это -0.003em.",
+      "$description": "Tracking -0.3% of the font size (as in the Figma text styles). In CSS this is -0.003em.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-text-style",
@@ -3202,7 +3184,7 @@
     "heading-lg": {
       "$type": "number",
       "$value": -0.2,
-      "$description": "Трекинг -0.2% кегля (как в Figma Text styles). В CSS это -0.002em.",
+      "$description": "Tracking -0.2% of the font size (as in the Figma text styles). In CSS this is -0.002em.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-text-style",
@@ -3214,7 +3196,7 @@
     "heading-md": {
       "$type": "number",
       "$value": 0,
-      "$description": "Трекинг 0% кегля (как в Figma Text styles). В CSS это 0em.",
+      "$description": "Tracking 0% of the font size (as in the Figma text styles). In CSS this is 0em.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-text-style",
@@ -3226,7 +3208,7 @@
     "body-marketing": {
       "$type": "number",
       "$value": 0,
-      "$description": "Трекинг 0% кегля (как в Figma Text styles). В CSS это 0em.",
+      "$description": "Tracking 0% of the font size (as in the Figma text styles). In CSS this is 0em.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-text-style",
@@ -3238,7 +3220,7 @@
     "body-primary": {
       "$type": "number",
       "$value": 0,
-      "$description": "Трекинг 0% кегля (как в Figma Text styles). В CSS это 0em.",
+      "$description": "Tracking 0% of the font size (as in the Figma text styles). In CSS this is 0em.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-text-style",
@@ -3250,7 +3232,7 @@
     "body-secondary": {
       "$type": "number",
       "$value": 0,
-      "$description": "Трекинг 0% кегля (как в Figma Text styles). В CSS это 0em.",
+      "$description": "Tracking 0% of the font size (as in the Figma text styles). In CSS this is 0em.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-text-style",
@@ -3262,7 +3244,7 @@
     "body-small": {
       "$type": "number",
       "$value": 0,
-      "$description": "Трекинг 0% кегля (как в Figma Text styles). В CSS это 0em.",
+      "$description": "Tracking 0% of the font size (as in the Figma text styles). In CSS this is 0em.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-text-style",
@@ -3274,7 +3256,7 @@
     "body-micro": {
       "$type": "number",
       "$value": 0.4,
-      "$description": "Трекинг 0.4% кегля (как в Figma Text styles). В CSS это 0.004em.",
+      "$description": "Tracking 0.4% of the font size (as in the Figma text styles). In CSS this is 0.004em.",
       "$extensions": {
         "com.goodlam": {
           "source": "figma-text-style",
@@ -3347,13 +3329,13 @@
             }
           }
         ],
-        "$description": "Тень drop-shadow index-1, альфа +1 ступень.",
+        "$description": "Drop-shadow index-1, alpha raised by one step.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-effect-style",
             "layer": "base",
             "opacityBump": 1,
-            "notes": "Геометрия как в Figma, альфа поднята на одну ступень шкалы opacity (t16u #9)."
+            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale (t16u #9)."
           }
         }
       },
@@ -3418,13 +3400,13 @@
             }
           }
         ],
-        "$description": "Тень drop-shadow index-2, альфа +1 ступень.",
+        "$description": "Drop-shadow index-2, alpha raised by one step.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-effect-style",
             "layer": "base",
             "opacityBump": 1,
-            "notes": "Геометрия как в Figma, альфа поднята на одну ступень шкалы opacity (t16u #9)."
+            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale (t16u #9)."
           }
         }
       },
@@ -3489,13 +3471,13 @@
             }
           }
         ],
-        "$description": "Тень drop-shadow index-3, альфа +1 ступень.",
+        "$description": "Drop-shadow index-3, alpha raised by one step.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-effect-style",
             "layer": "base",
             "opacityBump": 1,
-            "notes": "Геометрия как в Figma, альфа поднята на одну ступень шкалы opacity (t16u #9)."
+            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale (t16u #9)."
           }
         }
       },
@@ -3560,13 +3542,13 @@
             }
           }
         ],
-        "$description": "Тень drop-shadow index-4, альфа +1 ступень.",
+        "$description": "Drop-shadow index-4, alpha raised by one step.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-effect-style",
             "layer": "base",
             "opacityBump": 1,
-            "notes": "Геометрия как в Figma, альфа поднята на одну ступень шкалы opacity (t16u #9)."
+            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale (t16u #9)."
           }
         }
       },
@@ -3631,13 +3613,13 @@
             }
           }
         ],
-        "$description": "Тень drop-shadow index-5, альфа +1 ступень.",
+        "$description": "Drop-shadow index-5, alpha raised by one step.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-effect-style",
             "layer": "base",
             "opacityBump": 1,
-            "notes": "Геометрия как в Figma, альфа поднята на одну ступень шкалы opacity (t16u #9)."
+            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale (t16u #9)."
           }
         }
       },
@@ -3702,13 +3684,13 @@
             }
           }
         ],
-        "$description": "Тень drop-shadow index-6, альфа +1 ступень.",
+        "$description": "Drop-shadow index-6, alpha raised by one step.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-effect-style",
             "layer": "base",
             "opacityBump": 1,
-            "notes": "Геометрия как в Figma, альфа поднята на одну ступень шкалы opacity (t16u #9)."
+            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale (t16u #9)."
           }
         }
       },
@@ -3773,13 +3755,13 @@
             }
           }
         ],
-        "$description": "Тень drop-shadow index-7, альфа +1 ступень.",
+        "$description": "Drop-shadow index-7, alpha raised by one step.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-effect-style",
             "layer": "base",
             "opacityBump": 1,
-            "notes": "Геометрия как в Figma, альфа поднята на одну ступень шкалы opacity (t16u #9)."
+            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale (t16u #9)."
           }
         }
       },
@@ -3844,13 +3826,13 @@
             }
           }
         ],
-        "$description": "Тень drop-shadow index-8, альфа +1 ступень.",
+        "$description": "Drop-shadow index-8, alpha raised by one step.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-effect-style",
             "layer": "base",
             "opacityBump": 1,
-            "notes": "Геометрия как в Figma, альфа поднята на одну ступень шкалы opacity (t16u #9)."
+            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale (t16u #9)."
           }
         }
       }
@@ -3900,7 +3882,7 @@
             "inset": true
           }
         ],
-        "$description": "Внутренняя тень index-1, альфа +1 ступень.",
+        "$description": "Inner shadow index-1, alpha raised by one step.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-effect-style",

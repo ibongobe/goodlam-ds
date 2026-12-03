@@ -4,14 +4,14 @@
     "documentType": "components",
     "version": "0.0.0",
     "status": "placeholder",
-    "notes": "Описан только существующий компонент Button. Ось размера будет задана в Figma позже (в коде и в этом файле её пока нет). Привязки токенов и значения — placeholder, не бренд."
+    "notes": "Only the existing Button component is described. The size axis will be defined in Figma later (it is not in the code or in this file yet). Token bindings and values are placeholders, not brand."
   },
   "components": [
     {
       "id": "button",
       "name": "Button",
       "status": "placeholder",
-      "notes": "Единственный компонент в @goodlam/react на момент 0.3. Стили в коде пока hardcoded placeholder; bindings описывают целевую схему. Размеры кнопки будут заданы в Figma, в variants.size их пока нет.",
+      "notes": "The only component in @goodlam/react as of 0.3. Styles in code are still a hardcoded placeholder; the bindings describe the target scheme. Button sizes will be defined in Figma; they are not in variants.size yet.",
       "package": "@goodlam/react",
       "exportName": "Button",
       "import": "@goodlam/react/button",
@@ -19,12 +19,12 @@
         "library": "react-aria-components",
         "exportName": "Button",
         "import": "react-aria-components/Button",
-        "notes": "Обёртка над RAC Button, ref как проп React 19."
+        "notes": "A wrapper around RAC Button; ref is a React 19 prop."
       },
       "anatomy": [
         {
           "id": "root",
-          "description": "Единственный существующий узел: сам RAC Button (нативный button). Отдельных слотов иконки в текущей реализации нет — не добавлялись.",
+          "description": "The only existing node: the RAC Button itself (a native button). There are no separate icon slots in the current implementation — none were added.",
           "element": "button",
           "required": true
         }
@@ -34,14 +34,14 @@
           "values": ["primary", "secondary", "ghost"],
           "default": "primary",
           "status": "placeholder",
-          "notes": "Оси совпадают с текущим tailwind-variants у Button."
+          "notes": "The axes match the current tailwind-variants on Button."
         }
       },
       "states": [
         {
           "id": "default",
           "source": "implicit",
-          "description": "Покой."
+          "description": "Rest."
         },
         {
           "id": "hovered",
@@ -86,7 +86,7 @@
           "property": "padding-inline",
           "token": "{button.padding-inline}",
           "status": "placeholder",
-          "notes": "Logical property, RTL-безопасно."
+          "notes": "Logical property, RTL-safe."
         },
         {
           "part": "root",
@@ -310,11 +310,11 @@
       ],
       "a11y": {
         "role": "button",
-        "name": "Доступное имя из children или aria-label / aria-labelledby (RAC).",
-        "keyboard": "Активация с клавиатуры обеспечивается RAC Button (Space / Enter).",
-        "focus": "Видимое кольцо на isFocusVisible, ширина и цвет из токенов focus.",
-        "disabled": "isDisabled: RAC выставляет доступное disabled/aria-disabled, клик и press гасятся.",
-        "pending": "isPending: RAC сохраняет focusability и сообщает pending скринридеру."
+        "name": "Accessible name from children or aria-label / aria-labelledby (RAC).",
+        "keyboard": "Keyboard activation is provided by RAC Button (Space / Enter).",
+        "focus": "A visible ring on isFocusVisible; width and color come from the focus tokens.",
+        "disabled": "isDisabled: RAC exposes the accessible disabled/aria-disabled state; click and press are suppressed.",
+        "pending": "isPending: RAC keeps the control focusable and announces pending to the screen reader."
       }
     }
   ]

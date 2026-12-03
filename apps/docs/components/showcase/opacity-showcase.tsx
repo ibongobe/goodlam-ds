@@ -8,8 +8,8 @@ export function OpacityShowcase() {
         className="mb-4 text-sm"
         style={{ color: "var(--gd-text-color-secondary)" }}
       >
-        Токены прозрачности — чёрный плюс alpha, как в Figma. Шкала: 1, 3, 5, 8,
-        13, 18, 25, 40, 50, 66, 77, 85, 95. Ста шагов нет.
+        Opacity tokens are black plus alpha, as in Figma. The scale is 1, 3, 5,
+        8, 13, 18, 25, 40, 50, 66, 77, 85, 95. There is no 100 step.
       </p>
       <div
         className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-5"
