@@ -1,7 +1,6 @@
 {
   "name": "@goodlam/mcp",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "license": "MIT",
   "type": "module",
   "description": "stdio MCP server that serves Goodlam DS tokens, rules, anti-slop, and stop-on-missing-data to agents.",
@@ -15,13 +14,17 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsup && tsc -p tsconfig.build.json",
     "start": "node dist/cli.js",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepack": "node scripts/copy-skill.mjs"
   },
   "dependencies": {
     "@goodlam/spec": "workspace:*",
@@ -33,5 +36,26 @@
     "tsup": "^9.0.0",
     "typescript": "^7.0.2",
     "vitest": "^4.0.8"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ibongobe/goodlam-ds.git",
+    "directory": "packages/mcp"
+  },
+  "homepage": "https://goodlam-ds.vercel.app/docs",
+  "bugs": {
+    "url": "https://github.com/ibongobe/goodlam-ds/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "design-system",
+    "react",
+    "tailwindcss",
+    "react-aria",
+    "design-tokens",
+    "ai-agents",
+    "mcp"
+  ]
 }

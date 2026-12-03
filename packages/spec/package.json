@@ -1,10 +1,9 @@
 {
   "name": "@goodlam/spec",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "license": "MIT",
   "type": "module",
-  "description": "JSON Schema (draft 2020-12) and source-of-truth examples for Goodlam DS.",
+  "description": "Goodlam DS source of truth: JSON Schemas (draft 2020-12), DTCG tokens, component contracts, rules, anti-slop, reasoning, and the per-component agent rules MD.",
   "scripts": {
     "validate": "node scripts/validate.mjs",
     "test": "vitest run",
@@ -26,5 +25,33 @@
     "./examples/reasoning.json": "./examples/reasoning.json",
     "./examples/component-rules/*": "./examples/component-rules/*",
     "./rules/*": "./rules/*"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ibongobe/goodlam-ds.git",
+    "directory": "packages/spec"
+  },
+  "homepage": "https://goodlam-ds.vercel.app/docs",
+  "bugs": {
+    "url": "https://github.com/ibongobe/goodlam-ds/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "design-system",
+    "react",
+    "tailwindcss",
+    "react-aria",
+    "design-tokens",
+    "ai-agents",
+    "mcp"
+  ],
+  "files": [
+    "schemas",
+    "examples",
+    "rules",
+    "README.md",
+    "LICENSE"
+  ]
 }

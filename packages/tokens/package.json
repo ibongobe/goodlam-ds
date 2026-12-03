@@ -1,7 +1,6 @@
 {
   "name": "@goodlam/tokens",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "license": "MIT",
   "type": "module",
   "sideEffects": [
@@ -20,7 +19,9 @@
   },
   "files": [
     "dist",
-    "generated"
+    "generated",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "generate": "node --experimental-strip-types src/cli.ts",
@@ -34,5 +35,26 @@
     "typescript": "^7.0.2",
     "tsup": "^9.0.0",
     "vitest": "^4.0.8"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ibongobe/goodlam-ds.git",
+    "directory": "packages/tokens"
+  },
+  "homepage": "https://goodlam-ds.vercel.app/docs",
+  "bugs": {
+    "url": "https://github.com/ibongobe/goodlam-ds/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "design-system",
+    "react",
+    "tailwindcss",
+    "react-aria",
+    "design-tokens",
+    "ai-agents",
+    "mcp"
+  ]
 }

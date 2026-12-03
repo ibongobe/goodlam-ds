@@ -1,7 +1,6 @@
 {
   "name": "@goodlam/react",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -16,7 +15,9 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsup && tsc -p tsconfig.build.json && node scripts/prepend-use-client.mjs",
@@ -29,7 +30,8 @@
     "react": "^19.0.0",
     "react-aria-components": "^1.22.0",
     "react-dom": "^19.0.0",
-    "tailwind-variants": "^4.0.0"
+    "tailwind-variants": "^4.0.0",
+    "@tabler/icons-react": "^3.0.0"
   },
   "devDependencies": {
     "@size-limit/file": "^14.3.0",
@@ -50,5 +52,32 @@
     "axe-core": "^4.11.0",
     "@size-limit/esbuild": "^14.3.0",
     "esbuild": "^0.28.2"
-  }
+  },
+  "peerDependenciesMeta": {
+    "@tabler/icons-react": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ibongobe/goodlam-ds.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://goodlam-ds.vercel.app/docs",
+  "bugs": {
+    "url": "https://github.com/ibongobe/goodlam-ds/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "design-system",
+    "react",
+    "tailwindcss",
+    "react-aria",
+    "design-tokens",
+    "ai-agents",
+    "mcp"
+  ],
+  "description": "Goodlam DS React components (React 19, React Aria Components, Tailwind v4) on generated --gd-* tokens."
 }

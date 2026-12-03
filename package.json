@@ -11,10 +11,14 @@
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck",
     "size": "pnpm --filter @goodlam/react size",
-    "validate": "pnpm --filter @goodlam/spec validate && pnpm --filter @goodlam/tokens check"
+    "validate": "pnpm --filter @goodlam/spec validate && pnpm --filter @goodlam/tokens check",
+    "changeset": "changeset",
+    "version:packages": "changeset version",
+    "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.6",
+    "@changesets/cli": "^3.1.0",
     "typescript": "^7.0.2"
   },
   "pnpm": {
