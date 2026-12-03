@@ -109,7 +109,7 @@ export interface ButtonProps
   className?: string;
   /** primary, accent, secondary, outline, danger, or ghost. Default accent. */
   variant?: ButtonVariant;
-  /** Height in px: 48, 44, 40, 36, 32, or 28. Default 40. */
+  /** Height in px: 48, 44, 40, 36, 32, or 28. Default 48. */
   size?: ButtonSize;
   /** Label. Omit for an icon-only button, and then pass aria-label. */
   children?: ReactNode;
@@ -138,7 +138,7 @@ export function Button({
   className,
   style,
   variant = "accent",
-  size = "40",
+  size = "48",
   children,
   iconBefore,
   iconAfter,

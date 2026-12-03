@@ -450,6 +450,88 @@ export async function validateComponentRules(ajv = createAjv()) {
   return results;
 }
 
+/**
+ * Component defaults in the React code must match components.json (and the
+ * generated components.ts). t46u: default Button size = 48.
+ */
+const REACT_SOURCES = {
+  button: "button.tsx",
+};
+
+function readDestructuredDefaults(source, componentName) {
+  const start = source.search(
+    new RegExp(`export function ${componentName}\\s*\\(`),
+  );
+  if (start === -1) return null;
+  const open = source.indexOf("{", start);
+  const close = source.indexOf("}", open);
+  if (open === -1 || close === -1) return null;
+  const params = source.slice(open + 1, close);
+  const defaults = {};
+  for (const m of params.matchAll(
+    /(?:^|,)\s*([A-Za-z_$][\w$]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|(-?\d+(?:\.\d+)?))\s*(?=,|$)/g,
+  )) {
+    defaults[m[1]] = m[2] ?? m[3] ?? m[4];
+  }
+  return defaults;
+}
+
+export async function validateComponentDefaults() {
+  const errors = [];
+  const components = await readJson(join(EXAMPLES_DIR, "components.json"));
+  const reactSrc = join(SPEC_ROOT, "..", "react", "src");
+  const generated = await readFile(
+    join(SPEC_ROOT, "..", "tokens", "generated", "components.ts"),
+    "utf8",
+  ).catch(() => "");
+  for (const comp of components.components ?? []) {
+    const file = REACT_SOURCES[comp.id];
+    if (!file) continue;
+    const source = await readFile(join(reactSrc, file), "utf8").catch(
+      () => null,
+    );
+    if (source === null) {
+      errors.push(`missing packages/react/src/${file}`);
+      continue;
+    }
+    const codeDefaults = readDestructuredDefaults(source, comp.exportName);
+    if (!codeDefaults) {
+      errors.push(`cannot find export function ${comp.exportName} in ${file}`);
+      continue;
+    }
+    for (const [axis, spec] of Object.entries(comp.variants ?? {})) {
+      if (spec?.default === undefined) continue;
+      const expected = String(spec.default);
+      const actual = codeDefaults[axis];
+      if (actual === undefined) {
+        errors.push(
+          `${comp.id}: prop "${axis}" has no default in packages/react/src/${file} (components.json default "${expected}")`,
+        );
+      } else if (String(actual) !== expected) {
+        errors.push(
+          `${comp.id}: default ${axis} is "${actual}" in packages/react/src/${file}, but components.json says "${expected}"`,
+        );
+      }
+      const cap = axis[0].toUpperCase() + axis.slice(1);
+      const gen = generated.match(
+        new RegExp(`export const default${comp.exportName}${cap} = "([^"]*)"`),
+      );
+      if (gen && gen[1] !== expected) {
+        errors.push(
+          `${comp.id}: generated components.ts default${comp.exportName}${cap} is "${gen[1]}", but components.json says "${expected}"`,
+        );
+      }
+    }
+  }
+  return [
+    {
+      file: "component defaults (code vs components.json)",
+      ok: errors.length === 0,
+      errors,
+    },
+  ];
+}
+
 export async function listInvalidFixtures() {
   const dir = join(SPEC_ROOT, "tests/fixtures/invalid");
   const names = await readdir(dir);
@@ -461,6 +543,7 @@ async function main() {
   const results = [
     ...(await validateExamples(validators)),
     ...(await validateComponentRules()),
+    ...(await validateComponentDefaults()),
   ];
   let failed = false;
   for (const result of results) {

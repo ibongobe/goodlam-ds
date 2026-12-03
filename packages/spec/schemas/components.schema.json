@@ -41,6 +41,37 @@
       "items": {
         "$ref": "#/$defs/component"
       }
+    },
+    "icons": {
+      "type": "object",
+      "description": "Icon set used by component icon slots (t46u: Tabler).",
+      "required": ["library", "package", "dependency", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "library": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        },
+        "dependency": {
+          "type": "string",
+          "enum": ["peer-optional", "peer", "dependency"]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "example",
+            "proposal",
+            "accepted",
+            "deprecated",
+            "placeholder"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
     }
   },
   "$defs": {

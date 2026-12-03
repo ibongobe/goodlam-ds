@@ -139,3 +139,13 @@ describe("JSON source of truth", () => {
     expect(ajv.opts).toBeDefined();
   });
 });
+
+describe("component defaults (code vs components.json)", () => {
+  it("React Button defaults match components.json (size 48, variant accent)", async () => {
+    const { validateComponentDefaults } = await import(
+      "../scripts/validate.mjs"
+    );
+    const results = await validateComponentDefaults();
+    expect(results[0]?.errors).toEqual([]);
+  });
+});
