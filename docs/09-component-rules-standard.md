@@ -1,14 +1,16 @@
 # 09 — Component rules standard
 
-**Status: PROPOSAL.** Written 3 December 2026 (Europe/Moscow) for Stage 2, after Evgeny asked for per-component usage rules and prohibitions (t23u). This is not an accepted decision. Do not wire the draft schema into `validate.mjs`, MCP, or the Fumadocs build until Evgeny accepts it.
+Updated 3 December 2026 (Europe/Moscow) after t23u, t24u, and t25u.
 
-The goal is to keep agents and humans consistent, and to make anti-slop enforceable at the component level, without inventing variants, sizes, or visuals before Figma is ready.
+**Status**
 
-## Why a file per component
+- Per-component sibling rules files: **accepted** (t24u).
+- Shared layout and composition JSON: **structure only, pending review**. No rule content has been written.
+- Do not register the draft schemas in `validate.mjs`, MCP, or the Fumadocs build until the layout document is agreed.
 
-Global catalogs already exist: `rules.json` (scales, pairings, layers, contrast) and `anti-slop.json` (system-wide prohibitions). `components.json` already describes structure: anatomy, variants, states, token bindings, and accessibility.
+The goal is to keep agents and humans consistent, and to make anti-slop enforceable at the component level, without inventing variants, sizes, or visuals before the Figma workflow below is complete.
 
-That is not enough once components are built. An agent still needs to know when to use Button versus Link, what content is allowed in EmptyState, and which decorations are forbidden. Evgeny’s request was a usage-and-prohibitions file for each component. That helps if the file is JSON (source of truth), validated, referenced from MCP, and rendered into a docs page — not if it is a free-form markdown note that can drift from the code.
+Stage 1 covers primitives, ordered from most primitive to most complex. Complex components and widgets belong in Pro.
 
 ## What stays where
 
@@ -16,51 +18,78 @@ Do not duplicate structural facts.
 
 | Concern | Source of truth | Notes |
 | --- | --- | --- |
-| Anatomy, variants, states, token bindings, RAC primitive, a11y contract | `packages/spec/examples/components.json` (existing schema) | Variants and sizes are taken from Evgeny’s Figma. Do not pre-invent `sm` / `md` / `lg` or other axes. |
-| System rules (layers, typography pairings, modes, contrast) | `packages/spec/examples/rules.json` | Component files may cite rule ids; they do not copy the rule text. |
-| System anti-slop | `packages/spec/examples/anti-slop.json` | Component files cite accepted ids (for example `no-decoration-without-binding`, `no-generic-lorem-in-states`) and say how the rule applies here. |
-| Usage, when not to use, content rules, do / don’t, component-specific prohibitions, agent instructions | One file per component, proposed path `packages/spec/examples/component-rules/<id>.rules.json` | Validated by the draft schema below. |
-| Generated docs page | Fumadocs output, not the source | Built from `components.json` + the component rules file. |
-| React implementation | `@goodlam/react`, only after Evgeny says the Figma for that component is ready | Tokens in the components layer alias role, never base. |
+| Anatomy, variants, states, token bindings, RAC primitive, a11y contract | `packages/spec/examples/components.json` (existing schema) | Axes come from the Figma workflow below. Do not pre-invent `sm` / `md` / `lg` or other axes. |
+| System rules (layers, typography pairings, modes, contrast) | `packages/spec/examples/rules.json` | Component and layout files may cite rule ids; they do not copy the rule text. |
+| System anti-slop | `packages/spec/examples/anti-slop.json` | Files cite accepted ids (for example `no-decoration-without-binding`, `no-generic-lorem-in-states`) and say how the rule applies. |
+| Usage, when not to use, content rules, do / don’t, component-specific prohibitions, agent instructions | One file per component: `packages/spec/examples/component-rules/<id>.rules.json` | **Accepted** (t24u). Validated by the draft schema below, once registered. |
+| Layout, composition, and other cross-component rules and prohibitions | One shared file, proposed path `packages/spec/examples/layout-rules.json` | **Structure only.** Draft schema below. No entries until rules are formed with Evgeny. |
+| Generated docs page | Fumadocs output, not the source | Built from `components.json`, the component rules file, and relevant layout-rules entries. |
+| React implementation | `@goodlam/react` | Follows the Figma workflow below. Tokens in the components layer alias role, never base. Providers are an exception: see below. |
 
-`components.json` is not replaced. The rules file points at a `componentId` that must already exist (or be added in the same change) in `components.json`.
+`components.json` is not replaced. A component rules file points at a `componentId` that must already exist (or be added in the same change) in `components.json`.
 
-## Proposed file shape
+## Per-component rules file (accepted)
 
 Draft schema (not registered in validation): [`packages/spec/schemas/drafts/component-rules.schema.json`](../packages/spec/schemas/drafts/component-rules.schema.json).
 
 Each file is one component. Required sections:
 
-- `meta` — `documentType: "component-rules"`, `status` (`proposal` until accepted), `version`, `notes`. Example or proposal entries must be labelled as such, same as the other catalogs.
+- `meta` — `documentType: "component-rules"`, `status` (`proposal` until that file’s rules are accepted), `version`, `notes`. Example or proposal entries must be labelled as such, same as the other catalogs.
 - `componentId` — kebab-case id matching `components.json`.
 - `purpose` — short summary and `whenToUse`.
-- `whenNotToUse` — cases plus, when known, a `useInstead` component id. If the alternative is not in the approved v0 set, say so and stop; do not invent a substitute.
+- `whenNotToUse` — cases plus, when known, a `useInstead` component id. If the alternative is not in the approved set, say so and stop; do not invent a substitute.
 - `contentRules` — allowed and forbidden content (labels, titles, descriptions, icons, invented data).
 - `do` / `dont` — short, testable bullets for authors and agents.
 - `antiSlop` — references to ids in `anti-slop.json`, with `howItApplies` for this component.
-- `prohibitions` — component-specific bans, each with `id`, `status`, `severity`, and `summary`. Ids should be prefixed with the component id (for example `button-no-…`) so they do not collide with the global catalog.
-- `agentInstructions` — `must`, `mustNot`, and `stopWhen` (missing Figma, missing tokens, missing copy, or an unconfirmed variant). `"stop": true` remains the standing product rule: do not invent.
+- `prohibitions` — component-specific bans, each with `id`, `status`, `severity`, and `summary`. Ids should be prefixed with the component id (for example `button-no-…`) so they do not collide with the global catalog or with `layout-rules.json`.
+- `agentInstructions` — `must`, `mustNot`, and `stopWhen` (incomplete Figma, missing tokens, missing copy, or an unconfirmed variant). `"stop": true` remains the standing product rule: do not invent.
 - `docs` — intended Fumadocs path, for example `/docs/components/button`.
 
 The generated docs page also includes, from `components.json`, anatomy, variants / sizes / states, token bindings (role or components layer only), and the RAC accessibility contract. Those blocks are not repeated in the rules file.
 
-No filled example is checked in for Button or any other component: the current Button entry is still a placeholder, and usage rules would be invented. After this standard is accepted and Figma for a component is ready, the first real file is written as part of that component’s Stage 2 card.
+No filled example is checked in for Button or any other component: the current Button entry is still a placeholder, and usage rules would be invented. The first real file is written when that component’s rules are formed with Evgeny.
 
-## Validation and MCP (after acceptance only)
+## Shared layout and composition JSON (structure only)
 
-Proposal, not implemented:
+Evgeny also asked for one shared JSON for layouts, composition rules, prohibitions, and other cross-component rules (t24u). This is not a substitute for the per-component files, and it is not a second copy of `rules.json` (token scales, pairings, modes, contrast).
 
-- Register the schema in `@goodlam/spec` and require one rules file per accepted component.
-- Check that `componentId` exists, that `antiSlop[].id` and cited `rules.json` ids exist, that `useInstead` ids exist, and that token bindings in `components.json` still alias role or components, never base.
-- Expose the file through MCP (for example `get_component_rules`) and through `check_violations` / `stop_on_missing_data`. A missing rules file for a component being implemented is missing data, not a cue to improvise.
-- Generate the Fumadocs page from the JSON. Do not hand-edit the generated page.
+Draft schema (not registered in validation): [`packages/spec/schemas/drafts/layout-rules.schema.json`](../packages/spec/schemas/drafts/layout-rules.schema.json).
 
-## Figma dependency
+Proposed document shape, with no rule entries yet:
 
-Components are coded only from Evgeny’s Figma, and only when he says that component is ready. The rules file may be drafted from the same Figma (purpose, anatomy names, variants, content) in the same card, but values, axes, and visuals are not guessed in advance. Intake follows [06 — How to set Figma up so it matches the JSON](06-figma-to-json-guide.md): variant property names match the JSON; JSON stays primary on a conflict.
+- `meta` — `documentType: "layout-rules"`, `status`, `version`, `notes`.
+- `layouts` — rules about arrangement, spacing, and alignment between components or regions. Each entry has `id`, `status`, `summary`, optional `appliesTo` (component ids or region names), optional `notes`.
+- `composition` — what may or may not be combined or nested. Each entry has `id`, `status`, `summary`, optional `components`, optional `allowed` / `forbidden` lists of component ids, optional `notes`.
+- `prohibitions` — cross-component bans, with `id`, `status`, `severity`, `summary`, optional `appliesTo`, optional `notes`. Ids should be prefixed `layout-` so they do not collide with `anti-slop.json` or per-component prohibitions.
+- `rules` — other shared rules that are not layouts, composition, or prohibitions, same field shape as `prohibitions`.
 
-## Open on this proposal
+Arrays may be empty until Evgeny and the developer write the rules together. No example values are included, so composition policy is not invented here.
 
-- Accept this standard and the draft schema as written?
-- One file per component, as above, versus extending `components.json` with the same fields?
-- Priority order for writing the first files is a Stage 2 question, not decided here.
+After this structure is accepted, validation should check that cited component ids exist, that cited `anti-slop.json` / `rules.json` ids exist, and that prohibition ids are unique across catalogs. MCP can expose the document (for example `get_layout_rules`) and treat a missing needed entry as missing data.
+
+## Validation and MCP (after the layout structure is accepted)
+
+Not implemented yet:
+
+- Register both draft schemas in `@goodlam/spec` and require one rules file per accepted component.
+- Check `componentId`, cited ids, unique prohibition ids, and that token bindings in `components.json` still alias role or components, never base.
+- Expose the files through MCP (`get_component_rules`, `get_layout_rules`) and through `check_violations` / `stop_on_missing_data`.
+- Generate Fumadocs pages from the JSON. Do not hand-edit generated pages.
+
+## Figma and implementation workflow
+
+Recorded (t24u), for components that have a visual Figma step:
+
+1. Evgeny draws the visual look of the component.
+2. The developer builds states and variants on Goodlam variables in Figma.
+3. Evgeny and the developer form the rules together (the per-component file, and any new shared layout entries).
+4. Then the component is coded (tokens in the components layer, React, tests, docs, MCP).
+
+Do not invent visuals, states, or variants before those steps. Intake details still follow [06 — How to set Figma up so it matches the JSON](06-figma-to-json-guide.md): property names match the JSON; JSON stays primary on a conflict.
+
+**Providers** (`ThemeProvider`, `I18nProvider`) use a light checklist (t25u): API, usage rules, tests, and a Fumadocs page. There is no Figma intake and no component-layer tokens for them.
+
+## Open
+
+- Accept the `layout-rules.json` draft structure as written, or amend the sections?
+- Whether Popover, Select, Menu, and Dialog stay in Stage 1 (kept for now) or move to Pro is listed on those cards and in the Stage 1 plan, not decided here.

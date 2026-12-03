@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://goodlam-ds.vercel.app/schemas/drafts/layout-rules.schema.json",
+  "$comment": "DRAFT structure only. No rule content. Not registered in packages/spec/scripts/validate.mjs. See docs/09-component-rules-standard.md.",
+  "title": "Goodlam DS layout and composition rules (DRAFT structure)",
+  "type": "object",
+  "required": [
+    "$schema",
+    "meta",
+    "layouts",
+    "composition",
+    "prohibitions",
+    "rules"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "documentType",
+        "version",
+        "status",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "documentType": {
+          "const": "layout-rules"
+        },
+        "version": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "example",
+            "proposal",
+            "accepted",
+            "deprecated",
+            "placeholder"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "layouts": {
+      "type": "array",
+      "description": "Arrangement, spacing, and alignment between components or regions. Empty until rules are written with Evgeny.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "summary"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "example",
+              "proposal",
+              "accepted",
+              "deprecated",
+              "placeholder"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "appliesTo": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Component ids or region names. Entries are added when rules are written; none are invented here."
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "composition": {
+      "type": "array",
+      "description": "What may or may not be combined or nested. Empty until rules are written with Evgeny.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "summary"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "example",
+              "proposal",
+              "accepted",
+              "deprecated",
+              "placeholder"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$",
+              "description": "Must match an id in components.json once an entry is written."
+            }
+          },
+          "allowed": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$",
+              "description": "Must match an id in components.json once an entry is written."
+            },
+            "description": "Component ids that may be combined or nested, once a rule is written."
+          },
+          "forbidden": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$",
+              "description": "Must match an id in components.json once an entry is written."
+            },
+            "description": "Component ids that must not be combined or nested, once a rule is written."
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "prohibitions": {
+      "type": "array",
+      "description": "Cross-component bans. Empty until rules are written with Evgeny.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "severity",
+          "summary"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Prefixed with layout- to avoid colliding with anti-slop.json or per-component prohibitions."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "example",
+              "proposal",
+              "accepted",
+              "deprecated",
+              "placeholder"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "error",
+              "warning",
+              "info"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "appliesTo": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Component ids or region names. Entries are added when rules are written; none are invented here."
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "description": "Other shared cross-component rules that are not layouts, composition, or prohibitions. Empty until rules are written with Evgeny.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "severity",
+          "summary"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Prefixed with layout- to avoid colliding with anti-slop.json or per-component prohibitions."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "example",
+              "proposal",
+              "accepted",
+              "deprecated",
+              "placeholder"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "error",
+              "warning",
+              "info"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "appliesTo": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Component ids or region names. Entries are added when rules are written; none are invented here."
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
