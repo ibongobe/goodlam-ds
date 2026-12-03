@@ -20,7 +20,7 @@ Tokens follow DTCG 2025.10 and are organized in three layers:
 
 1. **base** — primitives (palette, size, radius, and so on). Theme-independent.
 2. **role** — semantic tokens, including the user-editable brand color.
-3. **component** — bindings for a component. These alias role tokens, never base.
+3. **component** — bindings for a component. These alias base or role tokens. Scenarios and screens never use base tokens directly: only components or role tokens.
 
 Display has two independent axes: **theme** (`light` | `dark`) and **mode** (`base` | `high-contrast`). High contrast was generated from contrast rules and remains a draft.
 

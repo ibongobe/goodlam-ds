@@ -151,24 +151,23 @@ function layerPaths(layer) {
   return acc;
 }
 
-export function checkComponentDoesNotReferenceBase(doc) {
-  const basePaths = new Set(layerPaths(doc.layers?.base).keys());
+/**
+ * Component layer rule (decision 2026-12-03, t27u/t28u): component tokens alias
+ * base or role tokens (or other component tokens). They must never hold raw
+ * values. Scenario use of base is checked by the MCP check_violations tool.
+ */
+export function checkComponentTokensAreAliases(doc) {
   const problems = [];
-
   const check = (layer, label) => {
     if (!layer) return;
     for (const [path, token] of layerPaths(layer)) {
-      for (const ref of collectAliasStrings(token.$value)) {
-        const target = ALIAS.exec(ref)[1];
-        if (basePaths.has(target)) {
-          problems.push(
-            `${label}${path}: component tokens must not alias base (${ref}); use a role token`,
-          );
-        }
+      if (collectAliasStrings(token.$value).length === 0) {
+        problems.push(
+          `${label}${path}: component tokens must alias a base or role token (or another component token), not hold a raw value`,
+        );
       }
     }
   };
-
   check(doc.layers?.component, "");
   const themes = doc.themes ?? {};
   for (const [themeName, theme] of Object.entries(themes)) {
@@ -196,7 +195,7 @@ export function checkTokensDocument(doc) {
   }
 
   problems.push(...checkAliases(defaults));
-  problems.push(...checkComponentDoesNotReferenceBase(doc));
+  problems.push(...checkComponentTokensAreAliases(doc));
 
   const themes = doc.themes ?? {};
   for (const [themeName, theme] of Object.entries(themes)) {

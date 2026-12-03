@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Describe the component and the problem it solves. New work should follow DESIGN.md and AGENTS.md: no invented tokens, and components alias role, not base.
+        Describe the component and the problem it solves. New work should follow DESIGN.md and AGENTS.md: no invented tokens, and scenarios use components or role tokens, never base directly.
   - type: input
     id: name
     attributes:

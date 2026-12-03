@@ -16,12 +16,12 @@
       "notes": "Standing product rule from the brief and from Evgeny’s working rule “invent nothing, always ask.”"
     },
     {
-      "id": "components-must-not-alias-base",
+      "id": "scenarios-must-not-use-base",
       "status": "accepted",
       "severity": "error",
-      "summary": "Component tokens may alias role (or other component tokens), never a base primitive.",
-      "appliesTo": ["tokens", "components", "agents"],
-      "notes": "Enforced by pnpm validate. Role tokens may alias base."
+      "summary": "Scenarios and screens use components or role tokens only, never base tokens directly. Components may alias base or role; role aliases base; component tokens never hold raw values.",
+      "appliesTo": ["tokens", "components", "agents", "docs"],
+      "notes": "Component-layer aliasing is enforced by pnpm validate; scenario use of base is reported by the MCP check_violations tool (scope scenario). Decision change 2026-12-03 (t27u, clarified t28u): replaces components-must-not-alias-base, under which components aliased role only."
     },
     {
       "id": "use-tokens-not-raw-values",

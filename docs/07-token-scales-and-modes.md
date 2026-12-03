@@ -33,12 +33,12 @@ The formulas repeat `rules.json`. They describe the already existing series and 
 
 ### Size
 
-A piecewise-constant step, matching the board and the variables. Nothing had to be filled in:
+A piecewise-constant step. The step doubles as the range roughly doubles (2, 4, 8, 16, 32), with bands ending at 24, 48, 80, 160 and 256. 36 and 44 were filled in at Evgeny's request (t27u) to complete the step-4 band; that is the logic for any future step: extend the band at its own step, never add an off-band value:
 
 - `0`
 - `2–24` step 2
-- `28–32` step 4
-- `40–80` step 8
+- `28–48` step 4 (36 and 44 added by t27u for Button heights)
+- `56–80` step 8
 - `96–160` step 16
 - `192–256` step 32
 

@@ -24,7 +24,7 @@ Do not duplicate structural facts.
 | Usage, when not to use, content rules, do / don’t, component-specific prohibitions, agent instructions | One file per component: `packages/spec/examples/component-rules/<id>.rules.json` | **Accepted** (t24u). Validated by the draft schema below, once registered. |
 | Layout, composition, and other cross-component rules and prohibitions | One shared file, proposed path `packages/spec/examples/layout-rules.json` | **Structure only.** Draft schema below. No entries until rules are formed with Evgeny. |
 | Generated docs page | Fumadocs output, not the source | Built from `components.json`, the component rules file, and relevant layout-rules entries. |
-| React implementation | `@goodlam/react` | Follows the Figma workflow below. Tokens in the components layer alias role, never base. Providers are an exception: see below. |
+| React implementation | `@goodlam/react` | Follows the Figma workflow below. Tokens in the components layer alias base or role. Providers are an exception: see below. |
 
 `components.json` is not replaced. A component rules file points at a `componentId` that must already exist (or be added in the same change) in `components.json`.
 
@@ -72,7 +72,7 @@ After this structure is accepted, validation should check that cited component i
 Not implemented yet:
 
 - Register both draft schemas in `@goodlam/spec` and require one rules file per accepted component.
-- Check `componentId`, cited ids, unique prohibition ids, and that token bindings in `components.json` still alias role or components, never base.
+- Check `componentId`, cited ids, unique prohibition ids, and that token bindings in `components.json` still alias base, role, or components.
 - Expose the files through MCP (`get_component_rules`, `get_layout_rules`) and through `check_violations` / `stop_on_missing_data`.
 - Generate Fumadocs pages from the JSON. Do not hand-edit generated pages.
 

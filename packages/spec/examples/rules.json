@@ -13,7 +13,7 @@
       "severity": "error",
       "summary": "Use token references in component styles, not raw hex/px values.",
       "appliesTo": ["components", "packages/react"],
-      "notes": "Standing layer rule: a component aliases role only; role may alias base."
+      "notes": "Standing layer rule: components alias base or role; role aliases base; scenarios and screens use components or role only, never base (decision change 2026-12-03, t27u/t28u)."
     },
     {
       "id": "use-declared-rac-base",
@@ -35,11 +35,11 @@
       "status": "accepted",
       "severity": "info",
       "kind": "scale",
-      "summary": "The size scale uses a piecewise-constant step and matches the Figma board and variables. No missing steps had to be filled in.",
+      "summary": "The size scale uses a piecewise-constant step; the step doubles as the range grows. 36 and 44 were added (t27u) to complete the step-4 band 28-48.",
       "appliesTo": ["tokens", "figma"],
       "formula": {
         "id": "size-piecewise",
-        "expression": "0; then 2–24 step 2; 28–32 step 4; 40–80 step 8; 96–160 step 16; 192–256 step 32. Unit is px.",
+        "expression": "0; then 2–24 step 2; 28–48 step 4; 56–80 step 8; 96–160 step 16; 192–256 step 32. Unit is px. The step doubles each time the range roughly doubles (2, 4, 8, 16, 32): bands end at 24, 48, 80/96, 160, 256.",
         "outputs": [
           "size.0",
           "size.2",
@@ -56,7 +56,9 @@
           "size.24",
           "size.28",
           "size.32",
+          "size.36",
           "size.40",
+          "size.44",
           "size.48",
           "size.56",
           "size.64",
@@ -71,9 +73,10 @@
           "size.224",
           "size.256"
         ],
-        "filled": [],
+        "filled": ["size.36", "size.44"],
         "exceptions": [
-          "size.0 appears as a label on the board; there was no Figma variable; the 0px value was taken from the board"
+          "size.0 appears as a label on the board; there was no Figma variable; the 0px value was taken from the board",
+          "size.36 and size.44 were added at Evgeny's request (t27u) for Button heights 36/44; they extend the step-4 band that ran 28-32 to 28-48"
         ]
       },
       "notes": "The next step after 256 under the same formula is 288, if needed."
@@ -450,7 +453,7 @@
       "status": "accepted",
       "severity": "error",
       "kind": "contrast",
-      "summary": "The pairs text.color.default on background.color.default and subtle, text.color.on-brand on brand.color.default, and the matching primary-button pairs must meet WCAG 2 of at least 4.5:1 in every theme × mode combination. High contrast targets 7:1 for primary text (draft).",
+      "summary": "The pairs text.color.default on background.color.default and subtle, text.color.on-brand on brand.color.default, and the matching accent-button pairs must meet WCAG 2 of at least 4.5:1 in every theme × mode combination. High contrast targets 7:1 for primary text (draft).",
       "appliesTo": ["tokens", "packages/tokens"],
       "notes": "On-brand text color is computed by applyBrand: black or white, whichever is more contrasty. In dark + base the brand is softened if its contrast against the canvas is above 10:1; in high contrast there is no softening."
     }

@@ -13,13 +13,13 @@ This document records accepted design principles. Details of scales, intake mark
 
 ## Token layers
 
-Three layers, with long, specific names (for example `text.color.default`, `button.primary.background.color.default`):
+Three layers, with long, specific names (for example `text.color.default`, `button.accent.background.color.default`):
 
 1. **base** — primitives (palette, size, radius, border-width, breakpoints, font, shadows). Theme-independent.
 2. **role** — semantic tokens, including the user-editable brand color (`brand.color.default`, default `{color.green.500}`).
 3. **component** — bindings for a component. Hidden from Figma library publishing.
 
-A component token must alias a **role** token (or another component token), never a base token. Role may alias base.
+Role tokens (scenarios: backgrounds, foregrounds, brand) alias base. A component token aliases a **base** or **role** token (or another component token) and never holds a raw value. Scenarios and screens use components or role tokens only, never base tokens directly. *Decision change 2026-12-03 (t27u, clarified t28u): this replaces the earlier rule “components alias role only, never base.”*
 
 ## Color, type, and scales
 

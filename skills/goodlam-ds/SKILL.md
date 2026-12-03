@@ -31,7 +31,7 @@ This includes names that look obvious, such as `brand.color.hover` — that toke
 
 ## Must
 
-- Use role tokens from components (or component tokens that alias role). Never alias a component token to a base primitive such as `color.green.500`.
+- In scenarios and screens use components or role tokens, never base primitives such as `color.green.500` directly. Component tokens may alias base or role; role aliases base.
 - Use long, specific names and the `--gd-` CSS prefix (or the generated TypeScript map).
 - Treat `accepted` rules as binding. Treat `proposal`, `draft`, `questionable`, `generated`, and `placeholder-mapped` as not final.
 - Ask before adding a token, scale step, theme, or component variant.

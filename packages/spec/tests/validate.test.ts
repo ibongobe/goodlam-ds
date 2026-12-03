@@ -81,7 +81,7 @@ describe("JSON source of truth", () => {
     ).toBe(true);
   });
 
-  it("rejects component tokens that alias base", async () => {
+  it("accepts component tokens that alias base and rejects raw values", async () => {
     const { document } = await loadTokensBundle();
     const layers = document.layers as Record<string, Record<string, unknown>>;
     const component = layers.component ?? {};
@@ -93,18 +93,22 @@ describe("JSON source of truth", () => {
           ...component,
           button: {
             ...(component.button as Record<string, unknown>),
-            "illegal-base-ref": {
+            "base-ref": {
               $type: "color",
               $value: "{color.green.500}",
-              $description: "invalid: component must not alias base",
+              $description: "valid: component aliases base",
+            },
+            "illegal-raw": {
+              $type: "color",
+              $value: "#00fb64",
+              $description: "invalid: component holds a raw value",
             },
           },
         },
       },
     });
-    expect(problems.some((item) => item.includes("must not alias base"))).toBe(
-      true,
-    );
+    expect(problems.some((item) => item.includes("illegal-raw"))).toBe(true);
+    expect(problems.some((item) => item.includes("base-ref"))).toBe(false);
   });
 
   it("accepts $deprecated on a token", async () => {

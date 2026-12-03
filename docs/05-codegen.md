@@ -14,7 +14,7 @@ The prefix is `--gd-` (recorded; it used to be `--gl-`). A dot in the token path
 | `brand.color.default` | `--gd-brand-color-default` |
 | `text.color.default` | `--gd-text-color-default` |
 | `text.color.on-brand` | `--gd-text-color-on-brand` |
-| `button.primary.background.color.hover` | `--gd-button-primary-background-color-hover` |
+| `button.accent.background.color.hover` | `--gd-button-primary-background-color-hover` |
 | `button.padding-inline` | `--gd-button-padding-inline` |
 
 A `{color.neutral.900}` reference in JSON becomes `var(--gd-color-neutral-900)`.
@@ -32,7 +32,7 @@ Separately (a runtime convention, not a token path):
 - **base** (primitives: palette, spacing, radius, atomic typography) is written to `:root` and is **theme-independent**.
 - **role** (meaning: background, text, border, focus, brand, semantic typography and radius aliases) and **component** (button bindings) are set for the light standard theme on `:root`, and in other themes only the differences are set.
 
-This matches the layers in the manifest and the collection files. Component tokens do not alias base.
+This matches the layers in the manifest and the collection files. Component tokens alias base or role; scenarios use components or role only (decision 2026-12-03).
 
 ## Theme and display mode
 
@@ -126,7 +126,7 @@ Import of the generated files: `@goodlam/tokens/tokens` and `@goodlam/tokens/com
 
 ## Contrast pairs
 
-In `packages/tokens/tests/contrast-pairs.test.ts`, every theme × mode combination (`light`/`dark` × `base`/`high-contrast`) checks the contrast of `text.color.default` on `background.color.default` / `background.color.subtle`, `text.color.on-brand` on `brand.color.default`, and the matching primary-button pairs (threshold 4.5:1, WCAG 2 AA). High contrast additionally targets 7:1 for primary text; that is a draft.
+In `packages/tokens/tests/contrast-pairs.test.ts`, every theme × mode combination (`light`/`dark` × `base`/`high-contrast`) checks the contrast of `text.color.default` on `background.color.default` / `background.color.subtle`, `text.color.on-brand` on `brand.color.default`, and the matching accent-button pairs (threshold 4.5:1, WCAG 2 AA). High contrast additionally targets 7:1 for primary text; that is a draft.
 
 ## Files and drift checks
 

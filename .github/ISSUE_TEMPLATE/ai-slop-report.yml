@@ -24,7 +24,7 @@ body:
     id: rule
     attributes:
       label: anti-slop.json or AGENTS.md rule (if known)
-      placeholder: "stop-on-missing-data, components-must-not-alias-base, …"
+      placeholder: "stop-on-missing-data, scenarios-must-not-use-base, …"
   - type: textarea
     id: where
     attributes:

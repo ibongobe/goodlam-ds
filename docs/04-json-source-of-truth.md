@@ -31,9 +31,9 @@ The `theme` axis is `light` | `dark`. The `mode` axis is `base` | `high-contrast
 
 - **base** — primitives (palette, size, radius, border-width, breakpoints, atomic typography, shadows). Theme-independent.
 - **role** — semantics. This is where the swappable `brand.color.default` lives (`$extensions.com.goodlam.userEditable: true`), aliased by default to `color.green.500`. Brand hover was not defined in this Figma intake, so there is no `brand.color.hover` token. Names are long and specific, in the Pajamas style: `text.color.default`, `background.color.subtle`. They are easier to search for in code.
-- **component** — Button bindings, also with long names: `button.primary.background.color.hover`. Component tokens **do not alias base**, only role (or other component tokens). The validator checks this. That is why role has proxies such as `text.font.size.sm` and `control.border.radius`.
+- **component** — Button bindings, also with long names: `button.accent.background.color.hover`. Component tokens **alias base or role** (decision change 2026-12-03, t27u/t28u; they used to alias role only). The validator checks that component tokens are aliases, never raw values. Role tokens are scenario tokens (backgrounds, foregrounds, brand) and alias base. Scenarios and screens use components or role tokens only, never base directly (rule `scenarios-must-not-use-base`, checked by the MCP `check_violations` tool with `scope: scenario`).
 
-In Figma these are three Variables collections (Base / Role / Component). The Component collection is hidden from library publishing (`hiddenFromPublishing`) so designers in projects do not see extra component variables. The mapping is recorded in the manifest (`collections.*.figma`).
+In Figma these are three Variables collections (`base` / `role` / `components`). The Component collection is hidden from library publishing (`hiddenFromPublishing`) so designers in projects do not see extra component variables. The mapping is recorded in the manifest (`collections.*.figma`).
 
 ### Typography
 

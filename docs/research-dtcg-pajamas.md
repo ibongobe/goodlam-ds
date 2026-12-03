@@ -319,7 +319,7 @@ I suggest not revisiting high contrast and the fact that modes do not live insid
 
 Evgeny answered the open questions of this research; the decisions were applied to the schemas, examples, generator, and documents 04–06. In brief:
 
-1. Role and component token names are long and specific, in the Pajamas style (`text.color.default`, `button.primary.background.color.hover`): they are easier to search for in code.
+1. Role and component token names are long and specific, in the Pajamas style (`text.color.default`, `button.accent.background.color.hover`): they are easier to search for in code.
 2. Tokens are split into the collections and files `base`, `role`, `components`. In Figma there are three Variables collections; the components collection is hidden from library publishing.
 3. Figma ↔ JSON sync is bidirectional, but JSON is primary: on a conflict, JSON wins; edits from Figma enter the repository only after review.
 4. The Goodlam CSS variable prefix is `--gd-` (not `--gl-`, so it does not coincide with Pajamas).

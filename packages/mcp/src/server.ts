@@ -151,7 +151,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
     "check_violations",
     {
       description:
-        "Check current component tokens, and an optional proposed alias or raw value, against accepted anti-slop and layering rules. Does not invent a fix.",
+        "Check current component tokens, and an optional proposed alias or raw value, against accepted anti-slop and layering rules (components alias base or role; scenarios use components or role, never base). Does not invent a fix.",
       inputSchema: z.object({
         tokenPath: z.string().optional(),
         alias: z
@@ -164,11 +164,19 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
           .string()
           .optional()
           .describe("A raw CSS value to check, for example #00ff00 or 16px"),
+        scope: z
+          .enum(["scenario", "component"])
+          .optional()
+          .describe(
+            "scenario: a screen or scenario using a token. Base tokens are reported (scenarios-must-not-use-base). component: a component token definition, which may alias base or role.",
+          ),
       }),
       ...readOnly,
     },
-    async ({ tokenPath, alias, rawValue }) =>
-      jsonResult(checkViolations(catalog, { tokenPath, alias, rawValue })),
+    async ({ tokenPath, alias, rawValue, scope }) =>
+      jsonResult(
+        checkViolations(catalog, { tokenPath, alias, rawValue, scope }),
+      ),
   );
 
   server.registerTool(

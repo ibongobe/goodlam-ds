@@ -1,51 +1,27 @@
 {
   "$schema": "../../schemas/token-collection.schema.json",
-  "$description": "Component. Hidden from publishing in Figma. Aliases role only, never base.",
+  "$description": "Component. Hidden from publishing in Figma. Aliases base or role (decision 2026-12-03, t27u/t28u). Scenarios and screens use components or role, never base directly.",
   "button": {
-    "border": {
-      "radius": {
-        "$type": "dimension",
-        "$value": "{control.border.radius-full}",
-        "$description": "Button radius: full pill (Figma 27:6062).",
-        "$extensions": {
-          "com.goodlam": {
-            "layer": "component",
-            "source": "mapped"
-          }
-        }
-      },
-      "width": {
-        "$type": "dimension",
-        "$value": "{control.border.width}",
-        "$description": "Button hairline border width.",
-        "$extensions": {
-          "com.goodlam": {
-            "layer": "component",
-            "source": "mapped"
-          }
-        }
-      }
-    },
     "font": {
       "weight": {
         "$type": "fontWeight",
-        "$value": "{text.font.weight.medium}",
+        "$value": "{font.weight.medium}",
         "$description": "Button font weight.",
         "$extensions": {
           "com.goodlam": {
-            "source": "mapped",
-            "layer": "component"
+            "layer": "component",
+            "source": "decision-t27u"
           }
         }
       },
       "family": {
         "$type": "fontFamily",
-        "$value": "{text.font.family.sans}",
-        "$description": "Button font family.",
+        "$value": "{font.family.sans}",
+        "$description": "Button font family (Inter).",
         "$extensions": {
           "com.goodlam": {
-            "source": "mapped",
-            "layer": "component"
+            "layer": "component",
+            "source": "decision-t27u"
           }
         }
       }
@@ -58,38 +34,6 @@
         "com.goodlam": {
           "source": "mapped",
           "layer": "component"
-        }
-      }
-    },
-    "primary": {
-      "background": {
-        "color": {
-          "default": {
-            "$type": "color",
-            "$value": "{control.accent.background.color.default}",
-            "$description": "Primary button fill (Figma component/control/accent/bg-default).",
-            "$extensions": {
-              "com.goodlam": {
-                "layer": "component",
-                "source": "mapped"
-              }
-            }
-          }
-        }
-      },
-      "foreground": {
-        "color": {
-          "default": {
-            "$type": "color",
-            "$value": "{control.accent.foreground.color.default}",
-            "$description": "Primary button text (Figma fg/inverse).",
-            "$extensions": {
-              "com.goodlam": {
-                "layer": "component",
-                "source": "mapped"
-              }
-            }
-          }
         }
       }
     },
@@ -173,62 +117,67 @@
       }
     },
     "size": {
-      "28": {
+      "48": {
         "height": {
           "$type": "dimension",
-          "$value": "{control.size.28.height}",
-          "$description": "Button height, size 28.",
+          "$value": "{size.48}",
+          "$description": "Button height, size 48.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "mapped"
+              "source": "decision-t27u",
+              "progression": "accepted"
             }
           }
         },
         "padding-inline": {
           "$type": "dimension",
-          "$value": "{control.size.28.padding-inline}",
-          "$description": "Button horizontal padding, size 28.",
+          "$value": "{size.16}",
+          "$description": "Horizontal padding, size 48.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "mapped"
+              "source": "decision-t27u",
+              "progression": "accepted"
             }
           }
         },
         "label": {
           "padding-inline": {
             "$type": "dimension",
-            "$value": "{control.size.28.label-padding-inline}",
-            "$description": "Label inset, size 28.",
+            "$value": "{size.6}",
+            "$description": "Label inset, size 48.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "mapped"
+                "source": "decision-t27u",
+                "progression": "accepted"
               }
             }
           }
         },
         "gap": {
           "$type": "dimension",
-          "$value": "{control.size.28.gap}",
-          "$description": "Icon slot gap, size 28.",
+          "$value": "{size.8}",
+          "$description": "Icon slot gap, size 48.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "mapped"
+              "source": "decision-t27u",
+              "progression": "accepted"
             }
           }
         },
         "icon": {
           "size": {
             "$type": "dimension",
-            "$value": "{control.size.28.icon-size}",
-            "$description": "Icon size, size 28.",
+            "$value": "{size.22}",
+            "$description": "Icon size, size 48.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "mapped"
+                "source": "decision-t27u",
+                "progression": "accepted"
               }
             }
           }
@@ -236,293 +185,26 @@
         "font": {
           "size": {
             "$type": "dimension",
-            "$value": "{control.size.28.font-size}",
-            "$description": "Label font size, size 28.",
+            "$value": "{size.16}",
+            "$description": "Label font size, size 48.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "mapped"
+                "source": "decision-t27u",
+                "progression": "accepted"
               }
             }
           }
         },
         "line-height": {
           "$type": "dimension",
-          "$value": "{control.size.28.line-height}",
-          "$description": "Label line height, size 28.",
+          "$value": "{size.22}",
+          "$description": "Label line height, size 48.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "mapped"
-            }
-          }
-        }
-      },
-      "32": {
-        "height": {
-          "$type": "dimension",
-          "$value": "{control.size.32.height}",
-          "$description": "Button height, size 32.",
-          "$extensions": {
-            "com.goodlam": {
-              "layer": "component",
-              "source": "mapped"
-            }
-          }
-        },
-        "padding-inline": {
-          "$type": "dimension",
-          "$value": "{control.size.32.padding-inline}",
-          "$description": "Button horizontal padding, size 32.",
-          "$extensions": {
-            "com.goodlam": {
-              "layer": "component",
-              "source": "mapped"
-            }
-          }
-        },
-        "label": {
-          "padding-inline": {
-            "$type": "dimension",
-            "$value": "{control.size.32.label-padding-inline}",
-            "$description": "Label inset, size 32.",
-            "$extensions": {
-              "com.goodlam": {
-                "layer": "component",
-                "source": "mapped"
-              }
-            }
-          }
-        },
-        "gap": {
-          "$type": "dimension",
-          "$value": "{control.size.32.gap}",
-          "$description": "Icon slot gap, size 32.",
-          "$extensions": {
-            "com.goodlam": {
-              "layer": "component",
-              "source": "mapped"
-            }
-          }
-        },
-        "icon": {
-          "size": {
-            "$type": "dimension",
-            "$value": "{control.size.32.icon-size}",
-            "$description": "Icon size, size 32.",
-            "$extensions": {
-              "com.goodlam": {
-                "layer": "component",
-                "source": "mapped"
-              }
-            }
-          }
-        },
-        "font": {
-          "size": {
-            "$type": "dimension",
-            "$value": "{control.size.32.font-size}",
-            "$description": "Label font size, size 32.",
-            "$extensions": {
-              "com.goodlam": {
-                "layer": "component",
-                "source": "mapped"
-              }
-            }
-          }
-        },
-        "line-height": {
-          "$type": "dimension",
-          "$value": "{control.size.32.line-height}",
-          "$description": "Label line height, size 32.",
-          "$extensions": {
-            "com.goodlam": {
-              "layer": "component",
-              "source": "mapped"
-            }
-          }
-        }
-      },
-      "36": {
-        "height": {
-          "$type": "dimension",
-          "$value": "{control.size.36.height}",
-          "$description": "Button height, size 36.",
-          "$extensions": {
-            "com.goodlam": {
-              "layer": "component",
-              "source": "mapped",
-              "generated": true,
-              "pendingApproval": true
-            }
-          }
-        },
-        "padding-inline": {
-          "$type": "dimension",
-          "$value": "{control.size.36.padding-inline}",
-          "$description": "Button horizontal padding, size 36.",
-          "$extensions": {
-            "com.goodlam": {
-              "layer": "component",
-              "source": "mapped",
-              "generated": true,
-              "pendingApproval": true
-            }
-          }
-        },
-        "label": {
-          "padding-inline": {
-            "$type": "dimension",
-            "$value": "{control.size.36.label-padding-inline}",
-            "$description": "Label inset, size 36.",
-            "$extensions": {
-              "com.goodlam": {
-                "layer": "component",
-                "source": "mapped",
-                "generated": true,
-                "pendingApproval": true
-              }
-            }
-          }
-        },
-        "gap": {
-          "$type": "dimension",
-          "$value": "{control.size.36.gap}",
-          "$description": "Icon slot gap, size 36.",
-          "$extensions": {
-            "com.goodlam": {
-              "layer": "component",
-              "source": "mapped",
-              "generated": true,
-              "pendingApproval": true
-            }
-          }
-        },
-        "icon": {
-          "size": {
-            "$type": "dimension",
-            "$value": "{control.size.36.icon-size}",
-            "$description": "Icon size, size 36.",
-            "$extensions": {
-              "com.goodlam": {
-                "layer": "component",
-                "source": "mapped",
-                "generated": true,
-                "pendingApproval": true
-              }
-            }
-          }
-        },
-        "font": {
-          "size": {
-            "$type": "dimension",
-            "$value": "{control.size.36.font-size}",
-            "$description": "Label font size, size 36.",
-            "$extensions": {
-              "com.goodlam": {
-                "layer": "component",
-                "source": "mapped",
-                "generated": true,
-                "pendingApproval": true
-              }
-            }
-          }
-        },
-        "line-height": {
-          "$type": "dimension",
-          "$value": "{control.size.36.line-height}",
-          "$description": "Label line height, size 36.",
-          "$extensions": {
-            "com.goodlam": {
-              "layer": "component",
-              "source": "mapped",
-              "generated": true,
-              "pendingApproval": true
-            }
-          }
-        }
-      },
-      "40": {
-        "height": {
-          "$type": "dimension",
-          "$value": "{control.size.40.height}",
-          "$description": "Button height, size 40.",
-          "$extensions": {
-            "com.goodlam": {
-              "layer": "component",
-              "source": "mapped"
-            }
-          }
-        },
-        "padding-inline": {
-          "$type": "dimension",
-          "$value": "{control.size.40.padding-inline}",
-          "$description": "Button horizontal padding, size 40.",
-          "$extensions": {
-            "com.goodlam": {
-              "layer": "component",
-              "source": "mapped"
-            }
-          }
-        },
-        "label": {
-          "padding-inline": {
-            "$type": "dimension",
-            "$value": "{control.size.40.label-padding-inline}",
-            "$description": "Label inset, size 40.",
-            "$extensions": {
-              "com.goodlam": {
-                "layer": "component",
-                "source": "mapped"
-              }
-            }
-          }
-        },
-        "gap": {
-          "$type": "dimension",
-          "$value": "{control.size.40.gap}",
-          "$description": "Icon slot gap, size 40.",
-          "$extensions": {
-            "com.goodlam": {
-              "layer": "component",
-              "source": "mapped"
-            }
-          }
-        },
-        "icon": {
-          "size": {
-            "$type": "dimension",
-            "$value": "{control.size.40.icon-size}",
-            "$description": "Icon size, size 40.",
-            "$extensions": {
-              "com.goodlam": {
-                "layer": "component",
-                "source": "mapped"
-              }
-            }
-          }
-        },
-        "font": {
-          "size": {
-            "$type": "dimension",
-            "$value": "{control.size.40.font-size}",
-            "$description": "Label font size, size 40.",
-            "$extensions": {
-              "com.goodlam": {
-                "layer": "component",
-                "source": "mapped"
-              }
-            }
-          }
-        },
-        "line-height": {
-          "$type": "dimension",
-          "$value": "{control.size.40.line-height}",
-          "$description": "Label line height, size 40.",
-          "$extensions": {
-            "com.goodlam": {
-              "layer": "component",
-              "source": "mapped"
+              "source": "decision-t27u",
+              "progression": "accepted"
             }
           }
         }
@@ -530,69 +212,64 @@
       "44": {
         "height": {
           "$type": "dimension",
-          "$value": "{control.size.44.height}",
+          "$value": "{size.44}",
           "$description": "Button height, size 44.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "mapped",
-              "generated": true,
-              "pendingApproval": true
+              "source": "decision-t27u",
+              "progression": "accepted"
             }
           }
         },
         "padding-inline": {
           "$type": "dimension",
-          "$value": "{control.size.44.padding-inline}",
-          "$description": "Button horizontal padding, size 44.",
+          "$value": "{size.16}",
+          "$description": "Horizontal padding, size 44.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "mapped",
-              "generated": true,
-              "pendingApproval": true
+              "source": "decision-t27u",
+              "progression": "accepted"
             }
           }
         },
         "label": {
           "padding-inline": {
             "$type": "dimension",
-            "$value": "{control.size.44.label-padding-inline}",
+            "$value": "{size.6}",
             "$description": "Label inset, size 44.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "mapped",
-                "generated": true,
-                "pendingApproval": true
+                "source": "decision-t27u",
+                "progression": "accepted"
               }
             }
           }
         },
         "gap": {
           "$type": "dimension",
-          "$value": "{control.size.44.gap}",
+          "$value": "{size.8}",
           "$description": "Icon slot gap, size 44.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "mapped",
-              "generated": true,
-              "pendingApproval": true
+              "source": "decision-t27u",
+              "progression": "accepted"
             }
           }
         },
         "icon": {
           "size": {
             "$type": "dimension",
-            "$value": "{control.size.44.icon-size}",
+            "$value": "{size.22}",
             "$description": "Icon size, size 44.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "mapped",
-                "generated": true,
-                "pendingApproval": true
+                "source": "decision-t27u",
+                "progression": "accepted"
               }
             }
           }
@@ -600,88 +277,91 @@
         "font": {
           "size": {
             "$type": "dimension",
-            "$value": "{control.size.44.font-size}",
+            "$value": "{size.16}",
             "$description": "Label font size, size 44.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "mapped",
-                "generated": true,
-                "pendingApproval": true
+                "source": "decision-t27u",
+                "progression": "accepted"
               }
             }
           }
         },
         "line-height": {
           "$type": "dimension",
-          "$value": "{control.size.44.line-height}",
+          "$value": "{size.22}",
           "$description": "Label line height, size 44.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "mapped",
-              "generated": true,
-              "pendingApproval": true
+              "source": "decision-t27u",
+              "progression": "accepted"
             }
           }
         }
       },
-      "48": {
+      "40": {
         "height": {
           "$type": "dimension",
-          "$value": "{control.size.48.height}",
-          "$description": "Button height, size 48.",
+          "$value": "{size.40}",
+          "$description": "Button height, size 40.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "mapped"
+              "source": "decision-t27u",
+              "progression": "accepted"
             }
           }
         },
         "padding-inline": {
           "$type": "dimension",
-          "$value": "{control.size.48.padding-inline}",
-          "$description": "Button horizontal padding, size 48.",
+          "$value": "{size.14}",
+          "$description": "Horizontal padding, size 40.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "mapped"
+              "source": "decision-t27u",
+              "progression": "accepted"
             }
           }
         },
         "label": {
           "padding-inline": {
             "$type": "dimension",
-            "$value": "{control.size.48.label-padding-inline}",
-            "$description": "Label inset, size 48.",
+            "$value": "{size.6}",
+            "$description": "Label inset, size 40.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "mapped"
+                "source": "decision-t27u",
+                "progression": "accepted"
               }
             }
           }
         },
         "gap": {
           "$type": "dimension",
-          "$value": "{control.size.48.gap}",
-          "$description": "Icon slot gap, size 48.",
+          "$value": "{size.8}",
+          "$description": "Icon slot gap, size 40.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "mapped"
+              "source": "decision-t27u",
+              "progression": "accepted"
             }
           }
         },
         "icon": {
           "size": {
             "$type": "dimension",
-            "$value": "{control.size.48.icon-size}",
-            "$description": "Icon size, size 48.",
+            "$value": "{size.20}",
+            "$description": "Icon size, size 40.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "mapped"
+                "source": "decision-t27u",
+                "progression": "accepted"
               }
             }
           }
@@ -689,24 +369,347 @@
         "font": {
           "size": {
             "$type": "dimension",
-            "$value": "{control.size.48.font-size}",
-            "$description": "Label font size, size 48.",
+            "$value": "{size.14}",
+            "$description": "Label font size, size 40.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "mapped"
+                "source": "decision-t27u",
+                "progression": "accepted"
               }
             }
           }
         },
         "line-height": {
           "$type": "dimension",
-          "$value": "{control.size.48.line-height}",
-          "$description": "Label line height, size 48.",
+          "$value": "{size.20}",
+          "$description": "Label line height, size 40.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "mapped"
+              "source": "decision-t27u",
+              "progression": "accepted"
+            }
+          }
+        }
+      },
+      "36": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.36}",
+          "$description": "Button height, size 36.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "decision-t27u",
+              "progression": "accepted"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.12}",
+          "$description": "Horizontal padding, size 36.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "decision-t27u",
+              "progression": "accepted"
+            }
+          }
+        },
+        "label": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{size.4}",
+            "$description": "Label inset, size 36.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "decision-t27u",
+                "progression": "accepted"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Icon slot gap, size 36.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "decision-t27u",
+              "progression": "accepted"
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.20}",
+            "$description": "Icon size, size 36.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "decision-t27u",
+                "progression": "accepted"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.14}",
+            "$description": "Label font size, size 36.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "decision-t27u",
+                "progression": "accepted"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{size.20}",
+          "$description": "Label line height, size 36.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "decision-t27u",
+              "progression": "accepted"
+            }
+          }
+        }
+      },
+      "32": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.32}",
+          "$description": "Button height, size 32.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "decision-t27u",
+              "progression": "accepted"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.12}",
+          "$description": "Horizontal padding, size 32.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "decision-t27u",
+              "progression": "accepted"
+            }
+          }
+        },
+        "label": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{size.4}",
+            "$description": "Label inset, size 32.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "decision-t27u",
+                "progression": "accepted"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Icon slot gap, size 32.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "decision-t27u",
+              "progression": "accepted"
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.18}",
+            "$description": "Icon size, size 32.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "decision-t27u",
+                "progression": "accepted"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.14}",
+            "$description": "Label font size, size 32.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "decision-t27u",
+                "progression": "accepted"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{size.20}",
+          "$description": "Label line height, size 32.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "decision-t27u",
+              "progression": "accepted"
+            }
+          }
+        }
+      },
+      "28": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.28}",
+          "$description": "Button height, size 28.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "decision-t27u",
+              "progression": "accepted"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.10}",
+          "$description": "Horizontal padding, size 28.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "decision-t27u",
+              "progression": "accepted"
+            }
+          }
+        },
+        "label": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{size.4}",
+            "$description": "Label inset, size 28.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "decision-t27u",
+                "progression": "accepted"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.4}",
+          "$description": "Icon slot gap, size 28.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "decision-t27u",
+              "progression": "accepted"
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "Icon size, size 28.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "decision-t27u",
+                "progression": "accepted"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.12}",
+            "$description": "Label font size, size 28.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "decision-t27u",
+                "progression": "accepted"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{size.18}",
+          "$description": "Label line height, size 28.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "decision-t27u",
+              "progression": "accepted"
+            }
+          }
+        }
+      }
+    },
+    "border": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.full}",
+        "$description": "Button radius: full pill.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "decision-t27u"
+          }
+        }
+      }
+    },
+    "accent": {
+      "background": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.neutral.975}",
+            "$description": "Accent button fill (black in light). Dark theme override inverts it.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "decision-t27u"
+              }
+            }
+          }
+        }
+      },
+      "foreground": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.neutral.25}",
+            "$description": "Accent button text. Dark theme override inverts it.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "decision-t27u"
+              }
             }
           }
         }

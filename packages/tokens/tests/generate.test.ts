@@ -62,10 +62,10 @@ describe("token codegen proof", () => {
     );
     expect(files["tokens.ts"]).toContain("export type TokenName");
     expect(files["tokens.ts"]).toContain(
-      '"button.primary.background.color.default"',
+      '"button.accent.background.color.default"',
     );
     expect(files["components.ts"]).toContain(
-      'export type ButtonVariant = "primary" | "secondary" | "ghost"',
+      'export type ButtonVariant = "accent" | "secondary" | "ghost"',
     );
     expect(files["components.ts"]).toContain(
       'export type ButtonSize = "48" | "44" | "40" | "36" | "32" | "28"',

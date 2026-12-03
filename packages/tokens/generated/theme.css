@@ -284,13 +284,11 @@
   --spacing-gd-gap-body-small: var(--gd-typography-gap-body-small);
   --spacing-gd-gap-body-micro: var(--gd-typography-gap-body-micro);
   --color-gd-brand-color-default: var(--gd-brand-color-default);
-  --color-gd-control-accent-background-color-default: var(--gd-control-accent-background-color-default);
-  --color-gd-control-accent-foreground-color-default: var(--gd-control-accent-foreground-color-default);
-  --color-gd-button-primary-background-color-default: var(--gd-button-primary-background-color-default);
-  --color-gd-button-primary-foreground-color-default: var(--gd-button-primary-foreground-color-default);
   --color-gd-button-secondary-background-color-default: var(--gd-button-secondary-background-color-default);
   --color-gd-button-secondary-foreground-color-default: var(--gd-button-secondary-foreground-color-default);
   --color-gd-button-secondary-border-color-default: var(--gd-button-secondary-border-color-default);
   --color-gd-button-ghost-background-color-default: var(--gd-button-ghost-background-color-default);
   --color-gd-button-ghost-foreground-color-default: var(--gd-button-ghost-foreground-color-default);
+  --color-gd-button-accent-background-color-default: var(--gd-button-accent-background-color-default);
+  --color-gd-button-accent-foreground-color-default: var(--gd-button-accent-foreground-color-default);
 }

@@ -33,6 +33,40 @@
       "rationale": "This way the files can be exchanged with external token tools. Layers and themes remain a Goodlam envelope, because the Format Module has no first-class layers and themes are described in a separate Resolver Module. The alignment has not been confirmed.",
       "appliesTo": ["tokens"],
       "notes": "Proposal. Official reports: https://www.designtokens.org/tr/2025.10/format/ and https://www.designtokens.org/tr/2025.10/resolver/"
+    },
+    {
+      "id": "layering-components-base-or-role-2026-12-03",
+      "status": "accepted",
+      "summary": "Decision change 2026-12-03 (t27u, clarified t28u): components alias base or role; scenarios and screens never use base directly.",
+      "decision": "Layers: base holds all primitives. Role holds scenario tokens (backgrounds, foregrounds, brand) and aliases base. Component tokens alias base or role (or other component tokens) and never hold raw values. Scenarios and screens use components or role tokens only, never base. Figma mirrors this with three collections: base, role, components (components hidden from publishing). Role and components have modes light, dark, light-high-contrast, dark-high-contrast.",
+      "rationale": "Evgeny (t27u, t28u): one unbreakable logic. Components may inherit base or role under the hood; the real constraint is on consumers: a designer or agent building a scenario picks a component or a role token, never a base primitive. This replaces the earlier rule (t13u/t16u) that components alias role only and never base, which forced proxy tokens such as control.size.*.",
+      "appliesTo": [
+        "tokens.layers.component",
+        "tokens.layers.role",
+        "figma",
+        "AGENTS.md",
+        "DESIGN.md",
+        "docs/04-json-source-of-truth.md",
+        "packages/spec/scripts/validate.mjs",
+        "packages/mcp",
+        "README.md",
+        "skills/goodlam-ds/SKILL.md",
+        "packages/mcp"
+      ],
+      "notes": "Date of change: 2026-12-03. Supersedes anti-slop rule components-must-not-alias-base (now scenarios-must-not-use-base)."
+    },
+    {
+      "id": "button-accent-not-primary-2026-12-03",
+      "status": "accepted",
+      "summary": "The black Button is the accent variant; there is no primary color before components.",
+      "decision": "Rename button.primary.* to button.accent.* and variant primary to accent. A green brand button comes later as a brand variant. Button has no border: no stroke and no border-width token.",
+      "rationale": "Evgeny (t27u): do not define a primary color ahead of components; the black button is the accent button.",
+      "appliesTo": [
+        "tokens.layers.component.button",
+        "components.button",
+        "packages/react"
+      ],
+      "notes": "Date: 2026-12-03."
     }
   ]
 }

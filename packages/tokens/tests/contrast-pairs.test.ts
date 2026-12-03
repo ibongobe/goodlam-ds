@@ -35,8 +35,8 @@ const CONTRAST_PAIRS: Array<{
     minimum: 4.5,
   },
   {
-    foreground: "button.primary.foreground.color.default",
-    background: "button.primary.background.color.default",
+    foreground: "button.accent.foreground.color.default",
+    background: "button.accent.background.color.default",
     minimum: 4.5,
   },
 ];

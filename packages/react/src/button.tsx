@@ -16,7 +16,7 @@ const button = tv({
   base: "inline-flex items-center justify-center gap-2 rounded-md border border-transparent px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50",
   variants: {
     variant: {
-      primary:
+      accent:
         "bg-neutral-900 text-neutral-50 outline-neutral-900 dark:bg-neutral-100 dark:text-neutral-900",
       secondary:
         "border-neutral-300 bg-transparent text-neutral-900 outline-neutral-400 dark:border-neutral-600 dark:text-neutral-100",
@@ -25,7 +25,7 @@ const button = tv({
     },
   },
   defaultVariants: {
-    variant: "primary",
+    variant: "accent",
   },
 });
 

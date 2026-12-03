@@ -270,44 +270,30 @@ function isLikelyRawValue(value: string): boolean {
 
 export function checkViolations(
   catalog: Catalog,
-  input: { tokenPath?: string; alias?: string; rawValue?: string } = {},
+  input: {
+    tokenPath?: string;
+    alias?: string;
+    rawValue?: string;
+    scope?: "scenario" | "component";
+  } = {},
 ): { violations: Violation[]; missing?: StopResponse } {
   const violations: Violation[] = [];
+  const allPaths = new Set(catalog.tokens.map((token) => token.path));
+
   const basePaths = new Set(
     catalog.tokens
       .filter((token) => token.layer === "base")
       .map((token) => token.path),
   );
-  const roleOrComponent = new Set(
-    catalog.tokens
-      .filter((token) => token.layer === "role" || token.layer === "component")
-      .map((token) => token.path),
-  );
-
-  const auditAlias = (path: string, target: string, proposed: boolean) => {
-    if (basePaths.has(target)) {
-      violations.push({
-        rule: "components-must-not-alias-base",
-        severity: "error",
-        path,
-        message: `Component token ${path} aliases base {${target}}. Use a role token.`,
-      });
-    } else if (
-      proposed &&
-      !roleOrComponent.has(target) &&
-      !basePaths.has(target)
-    ) {
+  // Decision 2026-12-03 (t27u/t28u): components alias base or role; scenarios
+  // and screens use components or role only, never base. An alias is valid when
+  // its target exists in any layer; otherwise the caller must stop.
+  const auditAlias = (_path: string, target: string, proposed: boolean) => {
+    if (proposed && !allPaths.has(target)) {
       return stopResponse("token", target);
     }
     return undefined;
   };
-
-  for (const token of catalog.tokens.filter(
-    (item) => item.layer === "component",
-  )) {
-    const target = aliasTarget(token.value);
-    if (target) auditAlias(token.path, target, false);
-  }
 
   if (input.tokenPath) {
     const existing = findToken(catalog, input.tokenPath);
@@ -325,6 +311,24 @@ export function checkViolations(
       return { violations, missing };
     }
     if (missing) return { violations, missing };
+  }
+
+  if (input.scope === "scenario") {
+    const used = [
+      input.alias &&
+        (aliasTarget(input.alias) ?? input.alias.replace(/^\s*\{|\}\s*$/g, "")),
+      input.tokenPath,
+    ].filter((item): item is string => Boolean(item));
+    for (const target of used) {
+      if (basePaths.has(target)) {
+        violations.push({
+          rule: "scenarios-must-not-use-base",
+          severity: "error",
+          path: input.tokenPath,
+          message: `Scenario uses base token {${target}} directly. Use a component or a role token.`,
+        });
+      }
+    }
   }
 
   if (input.rawValue && isLikelyRawValue(input.rawValue)) {

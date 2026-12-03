@@ -31,27 +31,16 @@
       ],
       "variants": {
         "variant": {
-          "values": [
-            "primary",
-            "secondary",
-            "ghost"
-          ],
-          "default": "primary",
+          "values": ["accent", "secondary", "ghost"],
+          "default": "accent",
           "status": "placeholder",
           "notes": "The axes match the current tailwind-variants on Button."
         },
         "size": {
-          "values": [
-            "48",
-            "44",
-            "40",
-            "36",
-            "32",
-            "28"
-          ],
+          "values": ["48", "44", "40", "36", "32", "28"],
           "default": "48",
-          "status": "proposal",
-          "notes": "Heights in px. 44 and 36 use generated base sizes pending Evgeny's approval. Per-size padding, gap, icon, and font are a derived progression."
+          "status": "accepted",
+          "notes": "Heights in px. 36 and 44 were added to the size scale (t27u). Per-size padding, gap, icon, and font progression accepted (t27u). Font size and line height alias base size steps; they do not follow the viewport axis."
         }
       },
       "states": [
@@ -107,31 +96,31 @@
         {
           "part": "root",
           "variant": {
-            "variant": "primary"
+            "variant": "accent"
           },
           "state": "default",
           "property": "background",
-          "token": "{button.primary.background.color.default}",
+          "token": "{button.accent.background.color.default}",
           "status": "placeholder"
         },
         {
           "part": "root",
           "variant": {
-            "variant": "primary"
+            "variant": "accent"
           },
           "state": "default",
           "property": "color",
-          "token": "{button.primary.foreground.color.default}",
+          "token": "{button.accent.foreground.color.default}",
           "status": "placeholder"
         },
         {
           "part": "root",
           "variant": {
-            "variant": "primary"
+            "variant": "accent"
           },
           "state": "default",
           "property": "border-color",
-          "token": "{button.primary.border.color.default}",
+          "token": "{button.accent.border.color.default}",
           "status": "placeholder"
         },
         {
@@ -197,31 +186,31 @@
         {
           "part": "root",
           "variant": {
-            "variant": "primary"
+            "variant": "accent"
           },
           "state": "hovered",
           "property": "background",
-          "token": "{button.primary.background.color.hover}",
+          "token": "{button.accent.background.color.hover}",
           "status": "placeholder"
         },
         {
           "part": "root",
           "variant": {
-            "variant": "primary"
+            "variant": "accent"
           },
           "state": "hovered",
           "property": "color",
-          "token": "{button.primary.foreground.color.hover}",
+          "token": "{button.accent.foreground.color.hover}",
           "status": "placeholder"
         },
         {
           "part": "root",
           "variant": {
-            "variant": "primary"
+            "variant": "accent"
           },
           "state": "hovered",
           "property": "border-color",
-          "token": "{button.primary.border.color.hover}",
+          "token": "{button.accent.border.color.hover}",
           "status": "placeholder"
         },
         {
@@ -312,7 +301,7 @@
           },
           "property": "height",
           "token": "{button.size.48.height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -321,7 +310,7 @@
           },
           "property": "padding-inline",
           "token": "{button.size.48.padding-inline}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -330,7 +319,7 @@
           },
           "property": "font-size",
           "token": "{button.size.48.font.size}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -339,7 +328,7 @@
           },
           "property": "line-height",
           "token": "{button.size.48.line-height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -348,7 +337,7 @@
           },
           "property": "gap",
           "token": "{button.size.48.gap}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -357,7 +346,7 @@
           },
           "property": "height",
           "token": "{button.size.44.height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -366,7 +355,7 @@
           },
           "property": "padding-inline",
           "token": "{button.size.44.padding-inline}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -375,7 +364,7 @@
           },
           "property": "font-size",
           "token": "{button.size.44.font.size}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -384,7 +373,7 @@
           },
           "property": "line-height",
           "token": "{button.size.44.line-height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -393,7 +382,7 @@
           },
           "property": "gap",
           "token": "{button.size.44.gap}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -402,7 +391,7 @@
           },
           "property": "height",
           "token": "{button.size.40.height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -411,7 +400,7 @@
           },
           "property": "padding-inline",
           "token": "{button.size.40.padding-inline}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -420,7 +409,7 @@
           },
           "property": "font-size",
           "token": "{button.size.40.font.size}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -429,7 +418,7 @@
           },
           "property": "line-height",
           "token": "{button.size.40.line-height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -438,7 +427,7 @@
           },
           "property": "gap",
           "token": "{button.size.40.gap}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -447,7 +436,7 @@
           },
           "property": "height",
           "token": "{button.size.36.height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -456,7 +445,7 @@
           },
           "property": "padding-inline",
           "token": "{button.size.36.padding-inline}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -465,7 +454,7 @@
           },
           "property": "font-size",
           "token": "{button.size.36.font.size}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -474,7 +463,7 @@
           },
           "property": "line-height",
           "token": "{button.size.36.line-height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -483,7 +472,7 @@
           },
           "property": "gap",
           "token": "{button.size.36.gap}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -492,7 +481,7 @@
           },
           "property": "height",
           "token": "{button.size.32.height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -501,7 +490,7 @@
           },
           "property": "padding-inline",
           "token": "{button.size.32.padding-inline}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -510,7 +499,7 @@
           },
           "property": "font-size",
           "token": "{button.size.32.font.size}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -519,7 +508,7 @@
           },
           "property": "line-height",
           "token": "{button.size.32.line-height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -528,7 +517,7 @@
           },
           "property": "gap",
           "token": "{button.size.32.gap}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -537,7 +526,7 @@
           },
           "property": "height",
           "token": "{button.size.28.height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -546,7 +535,7 @@
           },
           "property": "padding-inline",
           "token": "{button.size.28.padding-inline}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -555,7 +544,7 @@
           },
           "property": "font-size",
           "token": "{button.size.28.font.size}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -564,7 +553,7 @@
           },
           "property": "line-height",
           "token": "{button.size.28.line-height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -573,7 +562,7 @@
           },
           "property": "gap",
           "token": "{button.size.28.gap}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -582,7 +571,7 @@
           },
           "property": "height",
           "token": "{button.size.48.height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -591,7 +580,7 @@
           },
           "property": "padding-inline",
           "token": "{button.size.48.padding-inline}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -600,7 +589,7 @@
           },
           "property": "font-size",
           "token": "{button.size.48.font.size}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -609,7 +598,7 @@
           },
           "property": "line-height",
           "token": "{button.size.48.line-height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -618,7 +607,7 @@
           },
           "property": "gap",
           "token": "{button.size.48.gap}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -627,7 +616,7 @@
           },
           "property": "height",
           "token": "{button.size.44.height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -636,7 +625,7 @@
           },
           "property": "padding-inline",
           "token": "{button.size.44.padding-inline}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -645,7 +634,7 @@
           },
           "property": "font-size",
           "token": "{button.size.44.font.size}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -654,7 +643,7 @@
           },
           "property": "line-height",
           "token": "{button.size.44.line-height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -663,7 +652,7 @@
           },
           "property": "gap",
           "token": "{button.size.44.gap}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -672,7 +661,7 @@
           },
           "property": "height",
           "token": "{button.size.40.height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -681,7 +670,7 @@
           },
           "property": "padding-inline",
           "token": "{button.size.40.padding-inline}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -690,7 +679,7 @@
           },
           "property": "font-size",
           "token": "{button.size.40.font.size}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -699,7 +688,7 @@
           },
           "property": "line-height",
           "token": "{button.size.40.line-height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -708,7 +697,7 @@
           },
           "property": "gap",
           "token": "{button.size.40.gap}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -717,7 +706,7 @@
           },
           "property": "height",
           "token": "{button.size.36.height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -726,7 +715,7 @@
           },
           "property": "padding-inline",
           "token": "{button.size.36.padding-inline}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -735,7 +724,7 @@
           },
           "property": "font-size",
           "token": "{button.size.36.font.size}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -744,7 +733,7 @@
           },
           "property": "line-height",
           "token": "{button.size.36.line-height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -753,7 +742,7 @@
           },
           "property": "gap",
           "token": "{button.size.36.gap}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -762,7 +751,7 @@
           },
           "property": "height",
           "token": "{button.size.32.height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -771,7 +760,7 @@
           },
           "property": "padding-inline",
           "token": "{button.size.32.padding-inline}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -780,7 +769,7 @@
           },
           "property": "font-size",
           "token": "{button.size.32.font.size}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -789,7 +778,7 @@
           },
           "property": "line-height",
           "token": "{button.size.32.line-height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -798,7 +787,7 @@
           },
           "property": "gap",
           "token": "{button.size.32.gap}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -807,7 +796,7 @@
           },
           "property": "height",
           "token": "{button.size.28.height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -816,7 +805,7 @@
           },
           "property": "padding-inline",
           "token": "{button.size.28.padding-inline}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -825,7 +814,7 @@
           },
           "property": "font-size",
           "token": "{button.size.28.font.size}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -834,7 +823,7 @@
           },
           "property": "line-height",
           "token": "{button.size.28.line-height}",
-          "status": "proposal"
+          "status": "accepted"
         },
         {
           "part": "root",
@@ -843,7 +832,7 @@
           },
           "property": "gap",
           "token": "{button.size.28.gap}",
-          "status": "proposal"
+          "status": "accepted"
         }
       ],
       "a11y": {

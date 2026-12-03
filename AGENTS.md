@@ -27,8 +27,8 @@ The same applies to drafts and marks: `draft`, `questionable`, `generated`, and 
 ## Must
 
 - Read the JSON (or a Goodlam MCP / skill that reads it) before choosing a token or a component variant.
-- Use role tokens in components (or component tokens that alias role). Reference them as CSS variables with the `--gd-` prefix, or through the generated TypeScript map.
-- Keep layering: base → role → component. Components never alias base.
+- Scenarios and screens use components or role tokens only, never base tokens directly (decision 2026-12-03, t27u/t28u). Reference tokens as CSS variables with the `--gd-` prefix, or through the generated TypeScript map.
+- Keep layering: role aliases base; component tokens alias base or role and never hold raw values; scenarios and screens consume only components or role.
 - Follow `rules.json` and `anti-slop.json`. Rules with status `accepted` are binding. Rules with status `proposal` need confirmation before you treat them as required.
 - Ask before adding a token, a scale step, a theme, or a component variant that is not already specified.
 - After token or schema changes, run `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm validate`, `pnpm build`, and `pnpm size`.
@@ -46,7 +46,7 @@ The same applies to drafts and marks: `draft`, `questionable`, `generated`, and 
 
 ## How to pick a token
 
-1. Prefer a **component** token if the component already has one (for example `button.primary.background.color.default`).
+1. Prefer a **component** token if the component already has one (for example `button.accent.background.color.default`).
 2. Otherwise use a **role** token (for example `text.color.default`, `background.color.default`).
 3. Do not reach into **base** from a component (`color.green.500`, `size.12`) unless you are authoring a role token.
 4. If the name you want does not exist, stop and ask. Do not invent `brand.color.hover` or extra border-width steps.

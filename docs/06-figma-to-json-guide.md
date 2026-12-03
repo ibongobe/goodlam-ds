@@ -51,7 +51,7 @@ Here are the semantic colors and role proxies that components alias:
 - text: `text/color/default`;
 - border and focus: `border/color/default`, `focus/ring/color/default`;
 - **brand and its hover**: `brand/color/default`, `brand/color/hover`;
-- typography and controls, so components do not alias Base: `text/font/size/sm`, `control/border/radius`, and so on.
+- typography and controls (role proxies kept from the intake): `text/font/size/sm`, `control/border/radius`, and so on. Since 2026-12-03 components alias `base` or `role` variables; scenarios and screens use components or role variables, never `base`.
 
 The brand variable: `brand/color/default`. This is the one that can later be changed in a product with a single setting. In JSON it corresponds to `brand.color.default` in the role collection, marked as editable.
 
@@ -153,7 +153,7 @@ For a start, built-in Figma export and import are enough. Tokens Studio is for w
 | `background/color/subtle` | `background.color.subtle` |
 | `brand/color/default` | `brand.color.default` (swappable brand) |
 | `brand/color/hover` | `brand.color.hover` (you set it, in every mode) |
-| `button/primary/background/color/hover` | `button.primary.background.color.hover` |
+| `button/primary/background/color/hover` | `button.accent.background.color.hover` |
 | Text on brand | not a source from Figma: the code chooses black or white |
 | Text styles + pairing and gap rules | atomic typography tokens + `rules.json` |
 | Button component, variant=primary | `components.json` → Button, variant `primary` |
