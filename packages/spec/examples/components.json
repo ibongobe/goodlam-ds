@@ -31,10 +31,17 @@
       ],
       "variants": {
         "variant": {
-          "values": ["accent", "secondary", "ghost"],
+          "values": [
+            "primary",
+            "accent",
+            "secondary",
+            "outline",
+            "destructive",
+            "ghost"
+          ],
           "default": "accent",
           "status": "placeholder",
-          "notes": "The axes match the current tailwind-variants on Button."
+          "notes": "Types added in t32u from Evgeny's frame 36:6459: primary (brand), secondary, outline (bordered), destructive (his frame calls it danger), ghost. Accent is the black/white button. Figma axis name: Type."
         },
         "size": {
           "values": ["48", "44", "40", "36", "32", "28"],
@@ -117,126 +124,6 @@
           "state": "default",
           "property": "color",
           "token": "{button.accent.foreground.color.default}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "secondary"
-          },
-          "state": "default",
-          "property": "background",
-          "token": "{button.secondary.background.color.default}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "secondary"
-          },
-          "state": "default",
-          "property": "color",
-          "token": "{button.secondary.foreground.color.default}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "secondary"
-          },
-          "state": "default",
-          "property": "border-color",
-          "token": "{button.secondary.border.color.default}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "ghost"
-          },
-          "state": "default",
-          "property": "background",
-          "token": "{button.ghost.background.color.default}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "ghost"
-          },
-          "state": "default",
-          "property": "color",
-          "token": "{button.ghost.foreground.color.default}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "ghost"
-          },
-          "state": "default",
-          "property": "border-color",
-          "token": "{button.ghost.border.color.default}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "secondary"
-          },
-          "state": "hovered",
-          "property": "background",
-          "token": "{button.secondary.background.color.hover}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "secondary"
-          },
-          "state": "hovered",
-          "property": "color",
-          "token": "{button.secondary.foreground.color.hover}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "secondary"
-          },
-          "state": "hovered",
-          "property": "border-color",
-          "token": "{button.secondary.border.color.hover}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "ghost"
-          },
-          "state": "hovered",
-          "property": "background",
-          "token": "{button.ghost.background.color.hover}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "ghost"
-          },
-          "state": "hovered",
-          "property": "color",
-          "token": "{button.ghost.foreground.color.hover}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "ghost"
-          },
-          "state": "hovered",
-          "property": "border-color",
-          "token": "{button.ghost.border.color.hover}",
           "status": "placeholder"
         },
         {
@@ -915,6 +802,696 @@
           "property": "opacity",
           "token": "{button.accent.state-layer.opacity.pressed}",
           "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "primary"
+          },
+          "state": "default",
+          "property": "background",
+          "token": "{button.primary.background.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "primary"
+          },
+          "state": "default",
+          "property": "color",
+          "token": "{button.primary.foreground.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "primary"
+          },
+          "state": "hovered",
+          "property": "background",
+          "token": "{button.primary.state-layer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "primary"
+          },
+          "state": "hovered",
+          "property": "opacity",
+          "token": "{button.primary.state-layer.opacity.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "primary"
+          },
+          "state": "pressed",
+          "property": "background",
+          "token": "{button.primary.state-layer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "primary"
+          },
+          "state": "pressed",
+          "property": "opacity",
+          "token": "{button.primary.state-layer.opacity.pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "primary"
+          },
+          "state": "disabled",
+          "property": "background",
+          "token": "{button.primary.background.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "primary"
+          },
+          "state": "disabled",
+          "property": "color",
+          "token": "{button.primary.foreground.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "primary"
+          },
+          "state": "skeleton",
+          "property": "background",
+          "token": "{button.primary.background.color.skeleton}",
+          "status": "placeholder",
+          "notes": "Label and icons invisible; space kept."
+        },
+        {
+          "part": "spinner",
+          "variant": {
+            "variant": "primary"
+          },
+          "state": "pending",
+          "property": "color",
+          "token": "{button.primary.spinner.color.default}",
+          "status": "placeholder",
+          "notes": "Static in Figma; gradient spinner in code."
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "primary"
+          },
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{button.primary.focus.ring.inner.color}",
+          "status": "placeholder",
+          "notes": "Inner ring; width {button.primary.focus.ring.inner.width}."
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "primary"
+          },
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{button.primary.focus.ring.outer.color}",
+          "status": "placeholder",
+          "notes": "Outer ring; width {button.primary.focus.ring.outer.width}."
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "default",
+          "property": "background",
+          "token": "{button.secondary.background.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "default",
+          "property": "color",
+          "token": "{button.secondary.foreground.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "hovered",
+          "property": "background",
+          "token": "{button.secondary.state-layer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "hovered",
+          "property": "opacity",
+          "token": "{button.secondary.state-layer.opacity.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "pressed",
+          "property": "background",
+          "token": "{button.secondary.state-layer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "pressed",
+          "property": "opacity",
+          "token": "{button.secondary.state-layer.opacity.pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "disabled",
+          "property": "background",
+          "token": "{button.secondary.background.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "disabled",
+          "property": "color",
+          "token": "{button.secondary.foreground.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "skeleton",
+          "property": "background",
+          "token": "{button.secondary.background.color.skeleton}",
+          "status": "placeholder",
+          "notes": "Label and icons invisible; space kept."
+        },
+        {
+          "part": "spinner",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "pending",
+          "property": "color",
+          "token": "{button.secondary.spinner.color.default}",
+          "status": "placeholder",
+          "notes": "Static in Figma; gradient spinner in code."
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{button.secondary.focus.ring.inner.color}",
+          "status": "placeholder",
+          "notes": "Inner ring; width {button.secondary.focus.ring.inner.width}."
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{button.secondary.focus.ring.outer.color}",
+          "status": "placeholder",
+          "notes": "Outer ring; width {button.secondary.focus.ring.outer.width}."
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "outline"
+          },
+          "state": "default",
+          "property": "background",
+          "token": "{button.outline.background.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "outline"
+          },
+          "state": "default",
+          "property": "color",
+          "token": "{button.outline.foreground.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "outline"
+          },
+          "state": "default",
+          "property": "border-color",
+          "token": "{button.outline.border.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "outline"
+          },
+          "state": "default",
+          "property": "border-width",
+          "token": "{button.outline.border.width.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "outline"
+          },
+          "state": "hovered",
+          "property": "border-color",
+          "token": "{button.outline.border.color.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "outline"
+          },
+          "state": "pressed",
+          "property": "border-color",
+          "token": "{button.outline.border.color.pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "outline"
+          },
+          "state": "disabled",
+          "property": "border-color",
+          "token": "{button.outline.border.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "outline"
+          },
+          "state": "hovered",
+          "property": "color",
+          "token": "{button.outline.foreground.color.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "outline"
+          },
+          "state": "pressed",
+          "property": "color",
+          "token": "{button.outline.foreground.color.pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "outline"
+          },
+          "state": "hovered",
+          "property": "background",
+          "token": "{button.outline.state-layer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "outline"
+          },
+          "state": "hovered",
+          "property": "opacity",
+          "token": "{button.outline.state-layer.opacity.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "outline"
+          },
+          "state": "pressed",
+          "property": "background",
+          "token": "{button.outline.state-layer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "outline"
+          },
+          "state": "pressed",
+          "property": "opacity",
+          "token": "{button.outline.state-layer.opacity.pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "outline"
+          },
+          "state": "disabled",
+          "property": "color",
+          "token": "{button.outline.foreground.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "outline"
+          },
+          "state": "skeleton",
+          "property": "background",
+          "token": "{button.outline.background.color.skeleton}",
+          "status": "placeholder",
+          "notes": "Label and icons invisible; space kept."
+        },
+        {
+          "part": "spinner",
+          "variant": {
+            "variant": "outline"
+          },
+          "state": "pending",
+          "property": "color",
+          "token": "{button.outline.spinner.color.default}",
+          "status": "placeholder",
+          "notes": "Static in Figma; gradient spinner in code."
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "outline"
+          },
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{button.outline.focus.ring.inner.color}",
+          "status": "placeholder",
+          "notes": "Inner ring; width {button.outline.focus.ring.inner.width}."
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "outline"
+          },
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{button.outline.focus.ring.outer.color}",
+          "status": "placeholder",
+          "notes": "Outer ring; width {button.outline.focus.ring.outer.width}."
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "destructive"
+          },
+          "state": "default",
+          "property": "background",
+          "token": "{button.destructive.background.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "destructive"
+          },
+          "state": "default",
+          "property": "color",
+          "token": "{button.destructive.foreground.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "destructive"
+          },
+          "state": "hovered",
+          "property": "background",
+          "token": "{button.destructive.state-layer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "destructive"
+          },
+          "state": "hovered",
+          "property": "opacity",
+          "token": "{button.destructive.state-layer.opacity.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "destructive"
+          },
+          "state": "pressed",
+          "property": "background",
+          "token": "{button.destructive.state-layer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "destructive"
+          },
+          "state": "pressed",
+          "property": "opacity",
+          "token": "{button.destructive.state-layer.opacity.pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "destructive"
+          },
+          "state": "disabled",
+          "property": "background",
+          "token": "{button.destructive.background.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "destructive"
+          },
+          "state": "disabled",
+          "property": "color",
+          "token": "{button.destructive.foreground.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "destructive"
+          },
+          "state": "skeleton",
+          "property": "background",
+          "token": "{button.destructive.background.color.skeleton}",
+          "status": "placeholder",
+          "notes": "Label and icons invisible; space kept."
+        },
+        {
+          "part": "spinner",
+          "variant": {
+            "variant": "destructive"
+          },
+          "state": "pending",
+          "property": "color",
+          "token": "{button.destructive.spinner.color.default}",
+          "status": "placeholder",
+          "notes": "Static in Figma; gradient spinner in code."
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "destructive"
+          },
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{button.destructive.focus.ring.inner.color}",
+          "status": "placeholder",
+          "notes": "Inner ring; width {button.destructive.focus.ring.inner.width}."
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "destructive"
+          },
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{button.destructive.focus.ring.outer.color}",
+          "status": "placeholder",
+          "notes": "Outer ring; width {button.destructive.focus.ring.outer.width}."
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "ghost"
+          },
+          "state": "default",
+          "property": "background",
+          "token": "{button.ghost.background.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "ghost"
+          },
+          "state": "default",
+          "property": "color",
+          "token": "{button.ghost.foreground.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "ghost"
+          },
+          "state": "hovered",
+          "property": "color",
+          "token": "{button.ghost.foreground.color.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "ghost"
+          },
+          "state": "pressed",
+          "property": "color",
+          "token": "{button.ghost.foreground.color.pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "ghost"
+          },
+          "state": "hovered",
+          "property": "background",
+          "token": "{button.ghost.state-layer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "ghost"
+          },
+          "state": "hovered",
+          "property": "opacity",
+          "token": "{button.ghost.state-layer.opacity.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "ghost"
+          },
+          "state": "pressed",
+          "property": "background",
+          "token": "{button.ghost.state-layer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "ghost"
+          },
+          "state": "pressed",
+          "property": "opacity",
+          "token": "{button.ghost.state-layer.opacity.pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "ghost"
+          },
+          "state": "disabled",
+          "property": "color",
+          "token": "{button.ghost.foreground.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "ghost"
+          },
+          "state": "skeleton",
+          "property": "background",
+          "token": "{button.ghost.background.color.skeleton}",
+          "status": "placeholder",
+          "notes": "Label and icons invisible; space kept."
+        },
+        {
+          "part": "spinner",
+          "variant": {
+            "variant": "ghost"
+          },
+          "state": "pending",
+          "property": "color",
+          "token": "{button.ghost.spinner.color.default}",
+          "status": "placeholder",
+          "notes": "Static in Figma; gradient spinner in code."
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "ghost"
+          },
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{button.ghost.focus.ring.inner.color}",
+          "status": "placeholder",
+          "notes": "Inner ring; width {button.ghost.focus.ring.inner.width}."
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "ghost"
+          },
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{button.ghost.focus.ring.outer.color}",
+          "status": "placeholder",
+          "notes": "Outer ring; width {button.ghost.focus.ring.outer.width}."
         }
       ],
       "a11y": {

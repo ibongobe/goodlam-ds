@@ -212,6 +212,198 @@
               }
             }
           }
+        },
+        "primary": {
+          "state-layer": {
+            "color": {
+              "$type": "color",
+              "$value": "{color.neutral.0}",
+              "$description": "State-layer overlay color. Same overlay opacity steps as every type (0.13 hover, 0.18 pressed).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            }
+          }
+        },
+        "secondary": {
+          "background": {
+            "color": {
+              "default": {
+                "$type": "color",
+                "$value": "{color.neutral.800}",
+                "$description": "background color default (t32u).",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "derived-t32u"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "outline": {
+          "foreground": {
+            "color": {
+              "default": {
+                "$type": "color",
+                "$value": "{color.neutral.150}",
+                "$description": "foreground color default (t32u).",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "derived-t32u"
+                  }
+                }
+              },
+              "hover": {
+                "$type": "color",
+                "$value": "{color.neutral.50}",
+                "$description": "foreground color hover (t32u).",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "derived-t32u"
+                  }
+                }
+              },
+              "pressed": {
+                "$type": "color",
+                "$value": "{color.neutral.300}",
+                "$description": "foreground color pressed (t32u).",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "derived-t32u"
+                  }
+                }
+              }
+            }
+          },
+          "border": {
+            "color": {
+              "default": {
+                "$type": "color",
+                "$value": "{color.neutral.750}",
+                "$description": "border color default (t32u).",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "derived-t32u"
+                  }
+                }
+              },
+              "hover": {
+                "$type": "color",
+                "$value": "{color.neutral.800}",
+                "$description": "border color hover (t32u).",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "derived-t32u"
+                  }
+                }
+              },
+              "pressed": {
+                "$type": "color",
+                "$value": "{color.neutral.850}",
+                "$description": "border color pressed (t32u).",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "derived-t32u"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "destructive": {
+          "background": {
+            "color": {
+              "default": {
+                "$type": "color",
+                "$value": "{color.red.850}",
+                "$description": "background color default (t32u).",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "derived-t32u"
+                  }
+                }
+              }
+            }
+          },
+          "foreground": {
+            "color": {
+              "default": {
+                "$type": "color",
+                "$value": "{color.red.400}",
+                "$description": "foreground color default (t32u).",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "derived-t32u"
+                  }
+                }
+              }
+            }
+          },
+          "state-layer": {
+            "color": {
+              "$type": "color",
+              "$value": "{color.red.500}",
+              "$description": "State-layer overlay color. Same overlay opacity steps as every type (0.13 hover, 0.18 pressed).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            }
+          }
+        },
+        "ghost": {
+          "foreground": {
+            "color": {
+              "default": {
+                "$type": "color",
+                "$value": "{color.neutral.150}",
+                "$description": "foreground color default (t32u).",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "derived-t32u"
+                  }
+                }
+              },
+              "hover": {
+                "$type": "color",
+                "$value": "{color.neutral.50}",
+                "$description": "foreground color hover (t32u).",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "derived-t32u"
+                  }
+                }
+              },
+              "pressed": {
+                "$type": "color",
+                "$value": "{color.neutral.300}",
+                "$description": "foreground color pressed (t32u).",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "derived-t32u"
+                  }
+                }
+              }
+            }
+          }
         }
       }
     }

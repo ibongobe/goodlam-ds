@@ -106,3 +106,8 @@ Hover and pressed are not new solid fills and must not use off-palette hex value
 The same overlay mechanism will be used for later variants such as secondary: a different overlay color, the same opacity steps. Do not invent a per-state solid color when an overlay on the default fill is enough.
 
 In Figma the state-layer is a full-size rectangle inside the component, corner radius bound to the button radius, fill and opacity bound to the tokens, stacked under the label and icons. In code, implement the same stack (for example a pseudo-element); do not bake a flattened hover hex into a single background token.
+
+### Button types (t32u, t33u)
+
+The Figma Button set has a Type axis: Accent, Primary, Secondary, Outline, Destructive, Ghost. Each type has six sizes and seven states. Every type reuses the state-layer pattern above with its own overlay color token (`button.<type>.state-layer.color`). Primary takes its fill from `brand.color.default` and its text from `text.color.on-brand`. Outline adds `button.outline.border.color.*` and `button.outline.border.width.default`. Disabled, skeleton, and focus-ring tokens of the other types alias the accent tokens.
+

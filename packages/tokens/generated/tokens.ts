@@ -355,11 +355,6 @@ export type TokenName =
   | "button.font.weight"
   | "button.font.family"
   | "button.disabled-opacity"
-  | "button.secondary.background.color.default"
-  | "button.secondary.foreground.color.default"
-  | "button.secondary.border.color.default"
-  | "button.ghost.background.color.default"
-  | "button.ghost.foreground.color.default"
   | "button.size.28.height"
   | "button.size.28.padding-inline"
   | "button.size.28.label.padding-inline"
@@ -415,7 +410,79 @@ export type TokenName =
   | "button.accent.focus.ring.outer.width"
   | "button.accent.state-layer.color"
   | "button.accent.state-layer.opacity.hover"
-  | "button.accent.state-layer.opacity.pressed";
+  | "button.accent.state-layer.opacity.pressed"
+  | "button.primary.background.color.default"
+  | "button.primary.background.color.skeleton"
+  | "button.primary.background.color.disabled"
+  | "button.primary.foreground.color.default"
+  | "button.primary.foreground.color.disabled"
+  | "button.primary.state-layer.color"
+  | "button.primary.state-layer.opacity.hover"
+  | "button.primary.state-layer.opacity.pressed"
+  | "button.primary.spinner.color.default"
+  | "button.primary.focus.ring.inner.color"
+  | "button.primary.focus.ring.inner.width"
+  | "button.primary.focus.ring.outer.color"
+  | "button.primary.focus.ring.outer.width"
+  | "button.secondary.background.color.default"
+  | "button.secondary.background.color.skeleton"
+  | "button.secondary.background.color.disabled"
+  | "button.secondary.foreground.color.default"
+  | "button.secondary.foreground.color.disabled"
+  | "button.secondary.state-layer.color"
+  | "button.secondary.state-layer.opacity.hover"
+  | "button.secondary.state-layer.opacity.pressed"
+  | "button.secondary.spinner.color.default"
+  | "button.secondary.focus.ring.inner.color"
+  | "button.secondary.focus.ring.inner.width"
+  | "button.secondary.focus.ring.outer.color"
+  | "button.secondary.focus.ring.outer.width"
+  | "button.outline.background.color.default"
+  | "button.outline.background.color.skeleton"
+  | "button.outline.foreground.color.default"
+  | "button.outline.foreground.color.hover"
+  | "button.outline.foreground.color.pressed"
+  | "button.outline.foreground.color.disabled"
+  | "button.outline.border.color.default"
+  | "button.outline.border.color.hover"
+  | "button.outline.border.color.pressed"
+  | "button.outline.border.color.disabled"
+  | "button.outline.border.width.default"
+  | "button.outline.state-layer.color"
+  | "button.outline.state-layer.opacity.hover"
+  | "button.outline.state-layer.opacity.pressed"
+  | "button.outline.spinner.color.default"
+  | "button.outline.focus.ring.inner.color"
+  | "button.outline.focus.ring.inner.width"
+  | "button.outline.focus.ring.outer.color"
+  | "button.outline.focus.ring.outer.width"
+  | "button.destructive.background.color.default"
+  | "button.destructive.background.color.skeleton"
+  | "button.destructive.background.color.disabled"
+  | "button.destructive.foreground.color.default"
+  | "button.destructive.foreground.color.disabled"
+  | "button.destructive.state-layer.color"
+  | "button.destructive.state-layer.opacity.hover"
+  | "button.destructive.state-layer.opacity.pressed"
+  | "button.destructive.spinner.color.default"
+  | "button.destructive.focus.ring.inner.color"
+  | "button.destructive.focus.ring.inner.width"
+  | "button.destructive.focus.ring.outer.color"
+  | "button.destructive.focus.ring.outer.width"
+  | "button.ghost.background.color.default"
+  | "button.ghost.background.color.skeleton"
+  | "button.ghost.foreground.color.default"
+  | "button.ghost.foreground.color.hover"
+  | "button.ghost.foreground.color.pressed"
+  | "button.ghost.foreground.color.disabled"
+  | "button.ghost.state-layer.color"
+  | "button.ghost.state-layer.opacity.hover"
+  | "button.ghost.state-layer.opacity.pressed"
+  | "button.ghost.spinner.color.default"
+  | "button.ghost.focus.ring.inner.color"
+  | "button.ghost.focus.ring.inner.width"
+  | "button.ghost.focus.ring.outer.color"
+  | "button.ghost.focus.ring.outer.width";
 
 export type CssVarName =
   | "--gd-color-neutral-0"
@@ -765,11 +832,6 @@ export type CssVarName =
   | "--gd-button-font-weight"
   | "--gd-button-font-family"
   | "--gd-button-disabled-opacity"
-  | "--gd-button-secondary-background-color-default"
-  | "--gd-button-secondary-foreground-color-default"
-  | "--gd-button-secondary-border-color-default"
-  | "--gd-button-ghost-background-color-default"
-  | "--gd-button-ghost-foreground-color-default"
   | "--gd-button-size-28-height"
   | "--gd-button-size-28-padding-inline"
   | "--gd-button-size-28-label-padding-inline"
@@ -825,7 +887,79 @@ export type CssVarName =
   | "--gd-button-accent-focus-ring-outer-width"
   | "--gd-button-accent-state-layer-color"
   | "--gd-button-accent-state-layer-opacity-hover"
-  | "--gd-button-accent-state-layer-opacity-pressed";
+  | "--gd-button-accent-state-layer-opacity-pressed"
+  | "--gd-button-primary-background-color-default"
+  | "--gd-button-primary-background-color-skeleton"
+  | "--gd-button-primary-background-color-disabled"
+  | "--gd-button-primary-foreground-color-default"
+  | "--gd-button-primary-foreground-color-disabled"
+  | "--gd-button-primary-state-layer-color"
+  | "--gd-button-primary-state-layer-opacity-hover"
+  | "--gd-button-primary-state-layer-opacity-pressed"
+  | "--gd-button-primary-spinner-color-default"
+  | "--gd-button-primary-focus-ring-inner-color"
+  | "--gd-button-primary-focus-ring-inner-width"
+  | "--gd-button-primary-focus-ring-outer-color"
+  | "--gd-button-primary-focus-ring-outer-width"
+  | "--gd-button-secondary-background-color-default"
+  | "--gd-button-secondary-background-color-skeleton"
+  | "--gd-button-secondary-background-color-disabled"
+  | "--gd-button-secondary-foreground-color-default"
+  | "--gd-button-secondary-foreground-color-disabled"
+  | "--gd-button-secondary-state-layer-color"
+  | "--gd-button-secondary-state-layer-opacity-hover"
+  | "--gd-button-secondary-state-layer-opacity-pressed"
+  | "--gd-button-secondary-spinner-color-default"
+  | "--gd-button-secondary-focus-ring-inner-color"
+  | "--gd-button-secondary-focus-ring-inner-width"
+  | "--gd-button-secondary-focus-ring-outer-color"
+  | "--gd-button-secondary-focus-ring-outer-width"
+  | "--gd-button-outline-background-color-default"
+  | "--gd-button-outline-background-color-skeleton"
+  | "--gd-button-outline-foreground-color-default"
+  | "--gd-button-outline-foreground-color-hover"
+  | "--gd-button-outline-foreground-color-pressed"
+  | "--gd-button-outline-foreground-color-disabled"
+  | "--gd-button-outline-border-color-default"
+  | "--gd-button-outline-border-color-hover"
+  | "--gd-button-outline-border-color-pressed"
+  | "--gd-button-outline-border-color-disabled"
+  | "--gd-button-outline-border-width-default"
+  | "--gd-button-outline-state-layer-color"
+  | "--gd-button-outline-state-layer-opacity-hover"
+  | "--gd-button-outline-state-layer-opacity-pressed"
+  | "--gd-button-outline-spinner-color-default"
+  | "--gd-button-outline-focus-ring-inner-color"
+  | "--gd-button-outline-focus-ring-inner-width"
+  | "--gd-button-outline-focus-ring-outer-color"
+  | "--gd-button-outline-focus-ring-outer-width"
+  | "--gd-button-destructive-background-color-default"
+  | "--gd-button-destructive-background-color-skeleton"
+  | "--gd-button-destructive-background-color-disabled"
+  | "--gd-button-destructive-foreground-color-default"
+  | "--gd-button-destructive-foreground-color-disabled"
+  | "--gd-button-destructive-state-layer-color"
+  | "--gd-button-destructive-state-layer-opacity-hover"
+  | "--gd-button-destructive-state-layer-opacity-pressed"
+  | "--gd-button-destructive-spinner-color-default"
+  | "--gd-button-destructive-focus-ring-inner-color"
+  | "--gd-button-destructive-focus-ring-inner-width"
+  | "--gd-button-destructive-focus-ring-outer-color"
+  | "--gd-button-destructive-focus-ring-outer-width"
+  | "--gd-button-ghost-background-color-default"
+  | "--gd-button-ghost-background-color-skeleton"
+  | "--gd-button-ghost-foreground-color-default"
+  | "--gd-button-ghost-foreground-color-hover"
+  | "--gd-button-ghost-foreground-color-pressed"
+  | "--gd-button-ghost-foreground-color-disabled"
+  | "--gd-button-ghost-state-layer-color"
+  | "--gd-button-ghost-state-layer-opacity-hover"
+  | "--gd-button-ghost-state-layer-opacity-pressed"
+  | "--gd-button-ghost-spinner-color-default"
+  | "--gd-button-ghost-focus-ring-inner-color"
+  | "--gd-button-ghost-focus-ring-inner-width"
+  | "--gd-button-ghost-focus-ring-outer-color"
+  | "--gd-button-ghost-focus-ring-outer-width";
 
 export const cssVars = {
   "color.neutral.0": "--gd-color-neutral-0",
@@ -1175,11 +1309,6 @@ export const cssVars = {
   "button.font.weight": "--gd-button-font-weight",
   "button.font.family": "--gd-button-font-family",
   "button.disabled-opacity": "--gd-button-disabled-opacity",
-  "button.secondary.background.color.default": "--gd-button-secondary-background-color-default",
-  "button.secondary.foreground.color.default": "--gd-button-secondary-foreground-color-default",
-  "button.secondary.border.color.default": "--gd-button-secondary-border-color-default",
-  "button.ghost.background.color.default": "--gd-button-ghost-background-color-default",
-  "button.ghost.foreground.color.default": "--gd-button-ghost-foreground-color-default",
   "button.size.28.height": "--gd-button-size-28-height",
   "button.size.28.padding-inline": "--gd-button-size-28-padding-inline",
   "button.size.28.label.padding-inline": "--gd-button-size-28-label-padding-inline",
@@ -1236,6 +1365,78 @@ export const cssVars = {
   "button.accent.state-layer.color": "--gd-button-accent-state-layer-color",
   "button.accent.state-layer.opacity.hover": "--gd-button-accent-state-layer-opacity-hover",
   "button.accent.state-layer.opacity.pressed": "--gd-button-accent-state-layer-opacity-pressed",
+  "button.primary.background.color.default": "--gd-button-primary-background-color-default",
+  "button.primary.background.color.skeleton": "--gd-button-primary-background-color-skeleton",
+  "button.primary.background.color.disabled": "--gd-button-primary-background-color-disabled",
+  "button.primary.foreground.color.default": "--gd-button-primary-foreground-color-default",
+  "button.primary.foreground.color.disabled": "--gd-button-primary-foreground-color-disabled",
+  "button.primary.state-layer.color": "--gd-button-primary-state-layer-color",
+  "button.primary.state-layer.opacity.hover": "--gd-button-primary-state-layer-opacity-hover",
+  "button.primary.state-layer.opacity.pressed": "--gd-button-primary-state-layer-opacity-pressed",
+  "button.primary.spinner.color.default": "--gd-button-primary-spinner-color-default",
+  "button.primary.focus.ring.inner.color": "--gd-button-primary-focus-ring-inner-color",
+  "button.primary.focus.ring.inner.width": "--gd-button-primary-focus-ring-inner-width",
+  "button.primary.focus.ring.outer.color": "--gd-button-primary-focus-ring-outer-color",
+  "button.primary.focus.ring.outer.width": "--gd-button-primary-focus-ring-outer-width",
+  "button.secondary.background.color.default": "--gd-button-secondary-background-color-default",
+  "button.secondary.background.color.skeleton": "--gd-button-secondary-background-color-skeleton",
+  "button.secondary.background.color.disabled": "--gd-button-secondary-background-color-disabled",
+  "button.secondary.foreground.color.default": "--gd-button-secondary-foreground-color-default",
+  "button.secondary.foreground.color.disabled": "--gd-button-secondary-foreground-color-disabled",
+  "button.secondary.state-layer.color": "--gd-button-secondary-state-layer-color",
+  "button.secondary.state-layer.opacity.hover": "--gd-button-secondary-state-layer-opacity-hover",
+  "button.secondary.state-layer.opacity.pressed": "--gd-button-secondary-state-layer-opacity-pressed",
+  "button.secondary.spinner.color.default": "--gd-button-secondary-spinner-color-default",
+  "button.secondary.focus.ring.inner.color": "--gd-button-secondary-focus-ring-inner-color",
+  "button.secondary.focus.ring.inner.width": "--gd-button-secondary-focus-ring-inner-width",
+  "button.secondary.focus.ring.outer.color": "--gd-button-secondary-focus-ring-outer-color",
+  "button.secondary.focus.ring.outer.width": "--gd-button-secondary-focus-ring-outer-width",
+  "button.outline.background.color.default": "--gd-button-outline-background-color-default",
+  "button.outline.background.color.skeleton": "--gd-button-outline-background-color-skeleton",
+  "button.outline.foreground.color.default": "--gd-button-outline-foreground-color-default",
+  "button.outline.foreground.color.hover": "--gd-button-outline-foreground-color-hover",
+  "button.outline.foreground.color.pressed": "--gd-button-outline-foreground-color-pressed",
+  "button.outline.foreground.color.disabled": "--gd-button-outline-foreground-color-disabled",
+  "button.outline.border.color.default": "--gd-button-outline-border-color-default",
+  "button.outline.border.color.hover": "--gd-button-outline-border-color-hover",
+  "button.outline.border.color.pressed": "--gd-button-outline-border-color-pressed",
+  "button.outline.border.color.disabled": "--gd-button-outline-border-color-disabled",
+  "button.outline.border.width.default": "--gd-button-outline-border-width-default",
+  "button.outline.state-layer.color": "--gd-button-outline-state-layer-color",
+  "button.outline.state-layer.opacity.hover": "--gd-button-outline-state-layer-opacity-hover",
+  "button.outline.state-layer.opacity.pressed": "--gd-button-outline-state-layer-opacity-pressed",
+  "button.outline.spinner.color.default": "--gd-button-outline-spinner-color-default",
+  "button.outline.focus.ring.inner.color": "--gd-button-outline-focus-ring-inner-color",
+  "button.outline.focus.ring.inner.width": "--gd-button-outline-focus-ring-inner-width",
+  "button.outline.focus.ring.outer.color": "--gd-button-outline-focus-ring-outer-color",
+  "button.outline.focus.ring.outer.width": "--gd-button-outline-focus-ring-outer-width",
+  "button.destructive.background.color.default": "--gd-button-destructive-background-color-default",
+  "button.destructive.background.color.skeleton": "--gd-button-destructive-background-color-skeleton",
+  "button.destructive.background.color.disabled": "--gd-button-destructive-background-color-disabled",
+  "button.destructive.foreground.color.default": "--gd-button-destructive-foreground-color-default",
+  "button.destructive.foreground.color.disabled": "--gd-button-destructive-foreground-color-disabled",
+  "button.destructive.state-layer.color": "--gd-button-destructive-state-layer-color",
+  "button.destructive.state-layer.opacity.hover": "--gd-button-destructive-state-layer-opacity-hover",
+  "button.destructive.state-layer.opacity.pressed": "--gd-button-destructive-state-layer-opacity-pressed",
+  "button.destructive.spinner.color.default": "--gd-button-destructive-spinner-color-default",
+  "button.destructive.focus.ring.inner.color": "--gd-button-destructive-focus-ring-inner-color",
+  "button.destructive.focus.ring.inner.width": "--gd-button-destructive-focus-ring-inner-width",
+  "button.destructive.focus.ring.outer.color": "--gd-button-destructive-focus-ring-outer-color",
+  "button.destructive.focus.ring.outer.width": "--gd-button-destructive-focus-ring-outer-width",
+  "button.ghost.background.color.default": "--gd-button-ghost-background-color-default",
+  "button.ghost.background.color.skeleton": "--gd-button-ghost-background-color-skeleton",
+  "button.ghost.foreground.color.default": "--gd-button-ghost-foreground-color-default",
+  "button.ghost.foreground.color.hover": "--gd-button-ghost-foreground-color-hover",
+  "button.ghost.foreground.color.pressed": "--gd-button-ghost-foreground-color-pressed",
+  "button.ghost.foreground.color.disabled": "--gd-button-ghost-foreground-color-disabled",
+  "button.ghost.state-layer.color": "--gd-button-ghost-state-layer-color",
+  "button.ghost.state-layer.opacity.hover": "--gd-button-ghost-state-layer-opacity-hover",
+  "button.ghost.state-layer.opacity.pressed": "--gd-button-ghost-state-layer-opacity-pressed",
+  "button.ghost.spinner.color.default": "--gd-button-ghost-spinner-color-default",
+  "button.ghost.focus.ring.inner.color": "--gd-button-ghost-focus-ring-inner-color",
+  "button.ghost.focus.ring.inner.width": "--gd-button-ghost-focus-ring-inner-width",
+  "button.ghost.focus.ring.outer.color": "--gd-button-ghost-focus-ring-outer-color",
+  "button.ghost.focus.ring.outer.width": "--gd-button-ghost-focus-ring-outer-width",
 } as const satisfies Record<TokenName, CssVarName>;
 
 export const tokens = {
@@ -1586,11 +1787,6 @@ export const tokens = {
   "button.font.weight": "var(--gd-font-weight-medium)",
   "button.font.family": "var(--gd-font-family-sans)",
   "button.disabled-opacity": "var(--gd-control-disabled-opacity)",
-  "button.secondary.background.color.default": "var(--gd-background-color-transparent)",
-  "button.secondary.foreground.color.default": "var(--gd-text-color-default)",
-  "button.secondary.border.color.default": "var(--gd-text-color-secondary)",
-  "button.ghost.background.color.default": "var(--gd-background-color-transparent)",
-  "button.ghost.foreground.color.default": "var(--gd-text-color-default)",
   "button.size.28.height": "var(--gd-size-28)",
   "button.size.28.padding-inline": "var(--gd-size-10)",
   "button.size.28.label.padding-inline": "var(--gd-size-4)",
@@ -1647,6 +1843,78 @@ export const tokens = {
   "button.accent.state-layer.color": "var(--gd-color-neutral-0)",
   "button.accent.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
   "button.accent.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
+  "button.primary.background.color.default": "var(--gd-brand-color-default)",
+  "button.primary.background.color.skeleton": "var(--gd-button-accent-background-color-skeleton)",
+  "button.primary.background.color.disabled": "var(--gd-button-accent-background-color-disabled)",
+  "button.primary.foreground.color.default": "var(--gd-text-color-on-brand)",
+  "button.primary.foreground.color.disabled": "var(--gd-button-accent-foreground-color-disabled)",
+  "button.primary.state-layer.color": "var(--gd-color-neutral-500)",
+  "button.primary.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
+  "button.primary.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
+  "button.primary.spinner.color.default": "var(--gd-button-primary-foreground-color-default)",
+  "button.primary.focus.ring.inner.color": "var(--gd-button-accent-focus-ring-inner-color)",
+  "button.primary.focus.ring.inner.width": "var(--gd-button-accent-focus-ring-inner-width)",
+  "button.primary.focus.ring.outer.color": "var(--gd-button-accent-focus-ring-outer-color)",
+  "button.primary.focus.ring.outer.width": "var(--gd-button-accent-focus-ring-outer-width)",
+  "button.secondary.background.color.default": "var(--gd-color-neutral-75)",
+  "button.secondary.background.color.skeleton": "var(--gd-button-accent-background-color-skeleton)",
+  "button.secondary.background.color.disabled": "var(--gd-button-accent-background-color-disabled)",
+  "button.secondary.foreground.color.default": "var(--gd-text-color-default)",
+  "button.secondary.foreground.color.disabled": "var(--gd-button-accent-foreground-color-disabled)",
+  "button.secondary.state-layer.color": "var(--gd-color-neutral-300)",
+  "button.secondary.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
+  "button.secondary.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
+  "button.secondary.spinner.color.default": "var(--gd-button-secondary-foreground-color-default)",
+  "button.secondary.focus.ring.inner.color": "var(--gd-button-accent-focus-ring-inner-color)",
+  "button.secondary.focus.ring.inner.width": "var(--gd-button-accent-focus-ring-inner-width)",
+  "button.secondary.focus.ring.outer.color": "var(--gd-button-accent-focus-ring-outer-color)",
+  "button.secondary.focus.ring.outer.width": "var(--gd-button-accent-focus-ring-outer-width)",
+  "button.outline.background.color.default": "var(--gd-background-color-transparent)",
+  "button.outline.background.color.skeleton": "var(--gd-button-accent-background-color-skeleton)",
+  "button.outline.foreground.color.default": "var(--gd-color-neutral-600)",
+  "button.outline.foreground.color.hover": "var(--gd-color-neutral-975)",
+  "button.outline.foreground.color.pressed": "var(--gd-color-neutral-600)",
+  "button.outline.foreground.color.disabled": "var(--gd-button-accent-foreground-color-disabled)",
+  "button.outline.border.color.default": "var(--gd-color-neutral-75)",
+  "button.outline.border.color.hover": "var(--gd-color-neutral-100)",
+  "button.outline.border.color.pressed": "var(--gd-color-neutral-150)",
+  "button.outline.border.color.disabled": "var(--gd-button-accent-background-color-disabled)",
+  "button.outline.border.width.default": "var(--gd-border-width-1)",
+  "button.outline.state-layer.color": "var(--gd-color-neutral-300)",
+  "button.outline.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
+  "button.outline.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
+  "button.outline.spinner.color.default": "var(--gd-button-outline-foreground-color-default)",
+  "button.outline.focus.ring.inner.color": "var(--gd-button-accent-focus-ring-inner-color)",
+  "button.outline.focus.ring.inner.width": "var(--gd-button-accent-focus-ring-inner-width)",
+  "button.outline.focus.ring.outer.color": "var(--gd-button-accent-focus-ring-outer-color)",
+  "button.outline.focus.ring.outer.width": "var(--gd-button-accent-focus-ring-outer-width)",
+  "button.destructive.background.color.default": "var(--gd-color-red-75)",
+  "button.destructive.background.color.skeleton": "var(--gd-button-accent-background-color-skeleton)",
+  "button.destructive.background.color.disabled": "var(--gd-button-accent-background-color-disabled)",
+  "button.destructive.foreground.color.default": "var(--gd-color-red-500)",
+  "button.destructive.foreground.color.disabled": "var(--gd-button-accent-foreground-color-disabled)",
+  "button.destructive.state-layer.color": "var(--gd-color-red-300)",
+  "button.destructive.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
+  "button.destructive.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
+  "button.destructive.spinner.color.default": "var(--gd-button-destructive-foreground-color-default)",
+  "button.destructive.focus.ring.inner.color": "var(--gd-button-accent-focus-ring-inner-color)",
+  "button.destructive.focus.ring.inner.width": "var(--gd-button-accent-focus-ring-inner-width)",
+  "button.destructive.focus.ring.outer.color": "var(--gd-button-accent-focus-ring-outer-color)",
+  "button.destructive.focus.ring.outer.width": "var(--gd-button-accent-focus-ring-outer-width)",
+  "button.ghost.background.color.default": "var(--gd-background-color-transparent)",
+  "button.ghost.background.color.skeleton": "var(--gd-button-accent-background-color-skeleton)",
+  "button.ghost.foreground.color.default": "var(--gd-color-neutral-600)",
+  "button.ghost.foreground.color.hover": "var(--gd-color-neutral-975)",
+  "button.ghost.foreground.color.pressed": "var(--gd-color-neutral-600)",
+  "button.ghost.foreground.color.disabled": "var(--gd-button-accent-foreground-color-disabled)",
+  "button.ghost.state-layer.color": "var(--gd-color-neutral-300)",
+  "button.ghost.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
+  "button.ghost.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
+  "button.ghost.spinner.color.default": "var(--gd-button-ghost-foreground-color-default)",
+  "button.ghost.focus.ring.inner.color": "var(--gd-button-accent-focus-ring-inner-color)",
+  "button.ghost.focus.ring.inner.width": "var(--gd-button-accent-focus-ring-inner-width)",
+  "button.ghost.focus.ring.outer.color": "var(--gd-button-accent-focus-ring-outer-color)",
+  "button.ghost.focus.ring.outer.width": "var(--gd-button-accent-focus-ring-outer-width)",
 } as const satisfies Record<TokenName, string>;
 
 export type TokenMap = typeof tokens;

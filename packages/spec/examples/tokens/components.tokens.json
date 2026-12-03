@@ -37,85 +37,6 @@
         }
       }
     },
-    "secondary": {
-      "background": {
-        "color": {
-          "default": {
-            "$type": "color",
-            "$value": "{background.color.transparent}",
-            "$description": "Secondary fill.",
-            "$extensions": {
-              "com.goodlam": {
-                "source": "mapped",
-                "layer": "component"
-              }
-            }
-          }
-        }
-      },
-      "foreground": {
-        "color": {
-          "default": {
-            "$type": "color",
-            "$value": "{text.color.default}",
-            "$description": "Secondary text.",
-            "$extensions": {
-              "com.goodlam": {
-                "source": "mapped",
-                "layer": "component"
-              }
-            }
-          }
-        }
-      },
-      "border": {
-        "color": {
-          "default": {
-            "$type": "color",
-            "$value": "{text.color.secondary}",
-            "$description": "Secondary border.",
-            "$extensions": {
-              "com.goodlam": {
-                "source": "mapped",
-                "layer": "component"
-              }
-            }
-          }
-        }
-      }
-    },
-    "ghost": {
-      "background": {
-        "color": {
-          "default": {
-            "$type": "color",
-            "$value": "{background.color.transparent}",
-            "$description": "Ghost fill.",
-            "$extensions": {
-              "com.goodlam": {
-                "source": "mapped",
-                "layer": "component"
-              }
-            }
-          }
-        }
-      },
-      "foreground": {
-        "color": {
-          "default": {
-            "$type": "color",
-            "$value": "{text.color.default}",
-            "$description": "Ghost text.",
-            "$extensions": {
-              "com.goodlam": {
-                "source": "mapped",
-                "layer": "component"
-              }
-            }
-          }
-        }
-      }
-    },
     "size": {
       "48": {
         "height": {
@@ -846,6 +767,934 @@
               "com.goodlam": {
                 "layer": "component",
                 "source": "decision-t31u"
+              }
+            }
+          }
+        }
+      }
+    },
+    "primary": {
+      "background": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{brand.color.default}",
+            "$description": "background color default (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "frame-t32u"
+              }
+            }
+          },
+          "skeleton": {
+            "$type": "color",
+            "$value": "{button.accent.background.color.skeleton}",
+            "$description": "Skeleton fill. Same as accent: pill in the disabled color, content invisible. Derived from accent.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{button.accent.background.color.disabled}",
+            "$description": "Disabled fill. Same as accent (original frame: disabled looked identical for every type).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "foreground": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{text.color.on-brand}",
+            "$description": "foreground color default (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "frame-t32u"
+              }
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{button.accent.foreground.color.disabled}",
+            "$description": "Disabled label color. Same as accent.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "state-layer": {
+        "color": {
+          "$type": "color",
+          "$value": "{color.neutral.500}",
+          "$description": "State-layer overlay color. Same overlay opacity steps as every type (0.13 hover, 0.18 pressed).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t32u"
+            }
+          }
+        },
+        "opacity": {
+          "hover": {
+            "$type": "number",
+            "$value": "{state-layer.opacity.hover}",
+            "$description": "state-layer opacity hover (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          },
+          "pressed": {
+            "$type": "number",
+            "$value": "{state-layer.opacity.pressed}",
+            "$description": "state-layer opacity pressed (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "spinner": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{button.primary.foreground.color.default}",
+            "$description": "Loading spinner color: same as button text.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "focus": {
+        "ring": {
+          "inner": {
+            "color": {
+              "$type": "color",
+              "$value": "{button.accent.focus.ring.inner.color}",
+              "$description": "focus ring inner color (t32u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            },
+            "width": {
+              "$type": "dimension",
+              "$value": "{button.accent.focus.ring.inner.width}",
+              "$description": "focus ring inner width (t32u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            }
+          },
+          "outer": {
+            "color": {
+              "$type": "color",
+              "$value": "{button.accent.focus.ring.outer.color}",
+              "$description": "focus ring outer color (t32u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            },
+            "width": {
+              "$type": "dimension",
+              "$value": "{button.accent.focus.ring.outer.width}",
+              "$description": "focus ring outer width (t32u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "secondary": {
+      "background": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.neutral.75}",
+            "$description": "background color default (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "frame-t32u"
+              }
+            }
+          },
+          "skeleton": {
+            "$type": "color",
+            "$value": "{button.accent.background.color.skeleton}",
+            "$description": "Skeleton fill. Same as accent: pill in the disabled color, content invisible. Derived from accent.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{button.accent.background.color.disabled}",
+            "$description": "Disabled fill. Same as accent (original frame: disabled looked identical for every type).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "foreground": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{text.color.default}",
+            "$description": "foreground color default (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "frame-t32u"
+              }
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{button.accent.foreground.color.disabled}",
+            "$description": "Disabled label color. Same as accent.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "state-layer": {
+        "color": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "State-layer overlay color. Same overlay opacity steps as every type (0.13 hover, 0.18 pressed).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t32u"
+            }
+          }
+        },
+        "opacity": {
+          "hover": {
+            "$type": "number",
+            "$value": "{state-layer.opacity.hover}",
+            "$description": "state-layer opacity hover (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          },
+          "pressed": {
+            "$type": "number",
+            "$value": "{state-layer.opacity.pressed}",
+            "$description": "state-layer opacity pressed (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "spinner": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{button.secondary.foreground.color.default}",
+            "$description": "Loading spinner color: same as button text.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "focus": {
+        "ring": {
+          "inner": {
+            "color": {
+              "$type": "color",
+              "$value": "{button.accent.focus.ring.inner.color}",
+              "$description": "focus ring inner color (t32u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            },
+            "width": {
+              "$type": "dimension",
+              "$value": "{button.accent.focus.ring.inner.width}",
+              "$description": "focus ring inner width (t32u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            }
+          },
+          "outer": {
+            "color": {
+              "$type": "color",
+              "$value": "{button.accent.focus.ring.outer.color}",
+              "$description": "focus ring outer color (t32u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            },
+            "width": {
+              "$type": "dimension",
+              "$value": "{button.accent.focus.ring.outer.width}",
+              "$description": "focus ring outer width (t32u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "outline": {
+      "background": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{background.color.transparent}",
+            "$description": "background color default (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          },
+          "skeleton": {
+            "$type": "color",
+            "$value": "{button.accent.background.color.skeleton}",
+            "$description": "Skeleton fill. Same as accent: pill in the disabled color, content invisible. Derived from accent.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "foreground": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.neutral.600}",
+            "$description": "foreground color default (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "frame-t32u"
+              }
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{color.neutral.975}",
+            "$description": "foreground color hover (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": "{color.neutral.600}",
+            "$description": "foreground color pressed (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{button.accent.foreground.color.disabled}",
+            "$description": "Disabled label color. Same as accent.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "border": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.neutral.75}",
+            "$description": "border color default (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "frame-t32u"
+              }
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{color.neutral.100}",
+            "$description": "border color hover (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": "{color.neutral.150}",
+            "$description": "border color pressed (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{button.accent.background.color.disabled}",
+            "$description": "border color disabled (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        },
+        "width": {
+          "default": {
+            "$type": "dimension",
+            "$value": "{border-width.1}",
+            "$description": "border width default (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "state-layer": {
+        "color": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "State-layer overlay color. Same overlay opacity steps as every type (0.13 hover, 0.18 pressed).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t32u"
+            }
+          }
+        },
+        "opacity": {
+          "hover": {
+            "$type": "number",
+            "$value": "{state-layer.opacity.hover}",
+            "$description": "state-layer opacity hover (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          },
+          "pressed": {
+            "$type": "number",
+            "$value": "{state-layer.opacity.pressed}",
+            "$description": "state-layer opacity pressed (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "spinner": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{button.outline.foreground.color.default}",
+            "$description": "Loading spinner color: same as button text.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "focus": {
+        "ring": {
+          "inner": {
+            "color": {
+              "$type": "color",
+              "$value": "{button.accent.focus.ring.inner.color}",
+              "$description": "focus ring inner color (t32u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            },
+            "width": {
+              "$type": "dimension",
+              "$value": "{button.accent.focus.ring.inner.width}",
+              "$description": "focus ring inner width (t32u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            }
+          },
+          "outer": {
+            "color": {
+              "$type": "color",
+              "$value": "{button.accent.focus.ring.outer.color}",
+              "$description": "focus ring outer color (t32u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            },
+            "width": {
+              "$type": "dimension",
+              "$value": "{button.accent.focus.ring.outer.width}",
+              "$description": "focus ring outer width (t32u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "destructive": {
+      "background": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.red.75}",
+            "$description": "background color default (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "frame-t32u"
+              }
+            }
+          },
+          "skeleton": {
+            "$type": "color",
+            "$value": "{button.accent.background.color.skeleton}",
+            "$description": "Skeleton fill. Same as accent: pill in the disabled color, content invisible. Derived from accent.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{button.accent.background.color.disabled}",
+            "$description": "Disabled fill. Same as accent (original frame: disabled looked identical for every type).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "foreground": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.red.500}",
+            "$description": "foreground color default (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "frame-t32u"
+              }
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{button.accent.foreground.color.disabled}",
+            "$description": "Disabled label color. Same as accent.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "state-layer": {
+        "color": {
+          "$type": "color",
+          "$value": "{color.red.300}",
+          "$description": "State-layer overlay color. Same overlay opacity steps as every type (0.13 hover, 0.18 pressed).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t32u"
+            }
+          }
+        },
+        "opacity": {
+          "hover": {
+            "$type": "number",
+            "$value": "{state-layer.opacity.hover}",
+            "$description": "state-layer opacity hover (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          },
+          "pressed": {
+            "$type": "number",
+            "$value": "{state-layer.opacity.pressed}",
+            "$description": "state-layer opacity pressed (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "spinner": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{button.destructive.foreground.color.default}",
+            "$description": "Loading spinner color: same as button text.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "focus": {
+        "ring": {
+          "inner": {
+            "color": {
+              "$type": "color",
+              "$value": "{button.accent.focus.ring.inner.color}",
+              "$description": "focus ring inner color (t32u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            },
+            "width": {
+              "$type": "dimension",
+              "$value": "{button.accent.focus.ring.inner.width}",
+              "$description": "focus ring inner width (t32u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            }
+          },
+          "outer": {
+            "color": {
+              "$type": "color",
+              "$value": "{button.accent.focus.ring.outer.color}",
+              "$description": "focus ring outer color (t32u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            },
+            "width": {
+              "$type": "dimension",
+              "$value": "{button.accent.focus.ring.outer.width}",
+              "$description": "focus ring outer width (t32u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ghost": {
+      "background": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{background.color.transparent}",
+            "$description": "background color default (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          },
+          "skeleton": {
+            "$type": "color",
+            "$value": "{button.accent.background.color.skeleton}",
+            "$description": "Skeleton fill. Same as accent: pill in the disabled color, content invisible. Derived from accent.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "foreground": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.neutral.600}",
+            "$description": "foreground color default (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "frame-t32u"
+              }
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{color.neutral.975}",
+            "$description": "foreground color hover (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": "{color.neutral.600}",
+            "$description": "foreground color pressed (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{button.accent.foreground.color.disabled}",
+            "$description": "Disabled label color. Same as accent.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "state-layer": {
+        "color": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "State-layer overlay color. Same overlay opacity steps as every type (0.13 hover, 0.18 pressed).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t32u"
+            }
+          }
+        },
+        "opacity": {
+          "hover": {
+            "$type": "number",
+            "$value": "{state-layer.opacity.hover}",
+            "$description": "state-layer opacity hover (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          },
+          "pressed": {
+            "$type": "number",
+            "$value": "{state-layer.opacity.pressed}",
+            "$description": "state-layer opacity pressed (t32u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "spinner": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{button.ghost.foreground.color.default}",
+            "$description": "Loading spinner color: same as button text.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t32u"
+              }
+            }
+          }
+        }
+      },
+      "focus": {
+        "ring": {
+          "inner": {
+            "color": {
+              "$type": "color",
+              "$value": "{button.accent.focus.ring.inner.color}",
+              "$description": "focus ring inner color (t32u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            },
+            "width": {
+              "$type": "dimension",
+              "$value": "{button.accent.focus.ring.inner.width}",
+              "$description": "focus ring inner width (t32u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            }
+          },
+          "outer": {
+            "color": {
+              "$type": "color",
+              "$value": "{button.accent.focus.ring.outer.color}",
+              "$description": "focus ring outer color (t32u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
+              }
+            },
+            "width": {
+              "$type": "dimension",
+              "$value": "{button.accent.focus.ring.outer.width}",
+              "$description": "focus ring outer width (t32u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t32u"
+                }
               }
             }
           }
