@@ -12,6 +12,7 @@
     "modes",
     "principles",
     "agents",
-    "anti-slop"
+    "anti-slop",
+    "mcp"
   ]
 }

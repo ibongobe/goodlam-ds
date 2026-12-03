@@ -16,6 +16,8 @@ Use only these documents, in `@goodlam/spec`:
 
 CSS and TypeScript in `@goodlam/tokens/generated` are outputs. After a JSON change, run `pnpm --filter @goodlam/tokens generate`. Do not edit generated files by hand.
 
+When a host can call MCP, use `@goodlam/mcp` (stdio: `node packages/mcp/dist/cli.js`). Tools: `get_tokens`, `get_roles`, `get_rules`, `get_anti_slop`, `get_reasoning`, `check_violations`, `stop_on_missing_data`. A result with `"stop": true` means stop and ask. The Agent Skill at `skills/goodlam-ds/SKILL.md` reads the same JSON or those tools. Details are in [docs/08-mcp-and-skill.md](docs/08-mcp-and-skill.md).
+
 ## Stop on missing data
 
 If a token, component contract, rule, or other fact is not in the source of truth, **stop and ask**. Do not invent a color, font, spacing, copy, state, or API. This is a standing product rule, not a style preference.

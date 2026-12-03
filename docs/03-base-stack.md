@@ -6,6 +6,7 @@ The `goodlam-ds` monorepository was assembled locally in `/workspace/goodlam-ds`
 
 - `packages/tokens` — `@goodlam/tokens`. CSS/TS generator from `@goodlam/spec` (placeholder tokens) and a JS brand helper. Components are not wired to the variables yet.
 - `packages/react` — `@goodlam/react`. React 19, React Aria Components, Tailwind v4, `tailwind-variants`. In v0, only `Button` was added to prove the pipeline.
+- `packages/mcp` — `@goodlam/mcp`. Official TypeScript MCP SDK over stdio, plus the Agent Skill at `skills/goodlam-ds/SKILL.md`. Both are in core (t18u).
 - `apps/docs` — `@goodlam/docs`, Next.js + Fumadocs (`create-fumadocs-app` template). The site has a `Button` preview.
 - pnpm workspaces, a shared `tsconfig.base.json` (strict, `noUncheckedIndexedAccess`), shared Biome 2.6.
 - Local CI: `.github/workflows/ci.yml` (lint, typecheck, test, validate, build, size). Until a GitHub repository exists, the workflow does not run on a remote.
