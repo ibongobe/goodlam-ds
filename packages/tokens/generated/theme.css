@@ -165,7 +165,9 @@
   --spacing-gd-24: var(--gd-size-24);
   --spacing-gd-28: var(--gd-size-28);
   --spacing-gd-32: var(--gd-size-32);
+  --spacing-gd-36: var(--gd-size-36);
   --spacing-gd-40: var(--gd-size-40);
+  --spacing-gd-44: var(--gd-size-44);
   --spacing-gd-48: var(--gd-size-48);
   --spacing-gd-56: var(--gd-size-56);
   --spacing-gd-64: var(--gd-size-64);
@@ -282,6 +284,8 @@
   --spacing-gd-gap-body-small: var(--gd-typography-gap-body-small);
   --spacing-gd-gap-body-micro: var(--gd-typography-gap-body-micro);
   --color-gd-brand-color-default: var(--gd-brand-color-default);
+  --color-gd-control-accent-background-color-default: var(--gd-control-accent-background-color-default);
+  --color-gd-control-accent-foreground-color-default: var(--gd-control-accent-foreground-color-default);
   --color-gd-button-primary-background-color-default: var(--gd-button-primary-background-color-default);
   --color-gd-button-primary-foreground-color-default: var(--gd-button-primary-foreground-color-default);
   --color-gd-button-secondary-background-color-default: var(--gd-button-secondary-background-color-default);

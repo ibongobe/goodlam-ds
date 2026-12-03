@@ -67,7 +67,10 @@ describe("token codegen proof", () => {
     expect(files["components.ts"]).toContain(
       'export type ButtonVariant = "primary" | "secondary" | "ghost"',
     );
-    expect(files["components.ts"]).not.toContain("ButtonSize");
+    expect(files["components.ts"]).toContain(
+      'export type ButtonSize = "48" | "44" | "40" | "36" | "32" | "28"',
+    );
+    expect(files["components.ts"]).toContain('defaultButtonSize = "48"');
     expect(files["theme.css"]).toContain("@theme inline");
     expect(files["theme.css"]).toContain("--color-gd-brand:");
     expect(files["theme.css"]).toContain("--gd-brand-used");

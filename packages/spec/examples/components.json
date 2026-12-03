@@ -31,10 +31,27 @@
       ],
       "variants": {
         "variant": {
-          "values": ["primary", "secondary", "ghost"],
+          "values": [
+            "primary",
+            "secondary",
+            "ghost"
+          ],
           "default": "primary",
           "status": "placeholder",
           "notes": "The axes match the current tailwind-variants on Button."
+        },
+        "size": {
+          "values": [
+            "48",
+            "44",
+            "40",
+            "36",
+            "32",
+            "28"
+          ],
+          "default": "48",
+          "status": "proposal",
+          "notes": "Heights in px. 44 and 36 use generated base sizes pending Evgeny's approval. Per-size padding, gap, icon, and font are a derived progression."
         }
       },
       "states": [
@@ -79,25 +96,6 @@
           "part": "root",
           "property": "border-radius",
           "token": "{button.border.radius}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "property": "padding-inline",
-          "token": "{button.padding-inline}",
-          "status": "placeholder",
-          "notes": "Logical property, RTL-safe."
-        },
-        {
-          "part": "root",
-          "property": "padding-block",
-          "token": "{button.padding-block}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "property": "font-size",
-          "token": "{button.font.size}",
           "status": "placeholder"
         },
         {
@@ -306,6 +304,546 @@
           "property": "outline-color",
           "token": "{focus.ring.color.default}",
           "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "48"
+          },
+          "property": "height",
+          "token": "{button.size.48.height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "48"
+          },
+          "property": "padding-inline",
+          "token": "{button.size.48.padding-inline}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "48"
+          },
+          "property": "font-size",
+          "token": "{button.size.48.font.size}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "48"
+          },
+          "property": "line-height",
+          "token": "{button.size.48.line-height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "48"
+          },
+          "property": "gap",
+          "token": "{button.size.48.gap}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "44"
+          },
+          "property": "height",
+          "token": "{button.size.44.height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "44"
+          },
+          "property": "padding-inline",
+          "token": "{button.size.44.padding-inline}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "44"
+          },
+          "property": "font-size",
+          "token": "{button.size.44.font.size}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "44"
+          },
+          "property": "line-height",
+          "token": "{button.size.44.line-height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "44"
+          },
+          "property": "gap",
+          "token": "{button.size.44.gap}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "height",
+          "token": "{button.size.40.height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "padding-inline",
+          "token": "{button.size.40.padding-inline}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "font-size",
+          "token": "{button.size.40.font.size}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "line-height",
+          "token": "{button.size.40.line-height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "gap",
+          "token": "{button.size.40.gap}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36"
+          },
+          "property": "height",
+          "token": "{button.size.36.height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36"
+          },
+          "property": "padding-inline",
+          "token": "{button.size.36.padding-inline}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36"
+          },
+          "property": "font-size",
+          "token": "{button.size.36.font.size}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36"
+          },
+          "property": "line-height",
+          "token": "{button.size.36.line-height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36"
+          },
+          "property": "gap",
+          "token": "{button.size.36.gap}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "height",
+          "token": "{button.size.32.height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "padding-inline",
+          "token": "{button.size.32.padding-inline}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "font-size",
+          "token": "{button.size.32.font.size}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "line-height",
+          "token": "{button.size.32.line-height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "gap",
+          "token": "{button.size.32.gap}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "height",
+          "token": "{button.size.28.height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "padding-inline",
+          "token": "{button.size.28.padding-inline}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "font-size",
+          "token": "{button.size.28.font.size}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "line-height",
+          "token": "{button.size.28.line-height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "gap",
+          "token": "{button.size.28.gap}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "48"
+          },
+          "property": "height",
+          "token": "{button.size.48.height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "48"
+          },
+          "property": "padding-inline",
+          "token": "{button.size.48.padding-inline}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "48"
+          },
+          "property": "font-size",
+          "token": "{button.size.48.font.size}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "48"
+          },
+          "property": "line-height",
+          "token": "{button.size.48.line-height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "48"
+          },
+          "property": "gap",
+          "token": "{button.size.48.gap}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "44"
+          },
+          "property": "height",
+          "token": "{button.size.44.height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "44"
+          },
+          "property": "padding-inline",
+          "token": "{button.size.44.padding-inline}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "44"
+          },
+          "property": "font-size",
+          "token": "{button.size.44.font.size}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "44"
+          },
+          "property": "line-height",
+          "token": "{button.size.44.line-height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "44"
+          },
+          "property": "gap",
+          "token": "{button.size.44.gap}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "height",
+          "token": "{button.size.40.height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "padding-inline",
+          "token": "{button.size.40.padding-inline}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "font-size",
+          "token": "{button.size.40.font.size}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "line-height",
+          "token": "{button.size.40.line-height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "gap",
+          "token": "{button.size.40.gap}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36"
+          },
+          "property": "height",
+          "token": "{button.size.36.height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36"
+          },
+          "property": "padding-inline",
+          "token": "{button.size.36.padding-inline}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36"
+          },
+          "property": "font-size",
+          "token": "{button.size.36.font.size}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36"
+          },
+          "property": "line-height",
+          "token": "{button.size.36.line-height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36"
+          },
+          "property": "gap",
+          "token": "{button.size.36.gap}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "height",
+          "token": "{button.size.32.height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "padding-inline",
+          "token": "{button.size.32.padding-inline}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "font-size",
+          "token": "{button.size.32.font.size}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "line-height",
+          "token": "{button.size.32.line-height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "gap",
+          "token": "{button.size.32.gap}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "height",
+          "token": "{button.size.28.height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "padding-inline",
+          "token": "{button.size.28.padding-inline}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "font-size",
+          "token": "{button.size.28.font.size}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "line-height",
+          "token": "{button.size.28.line-height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "gap",
+          "token": "{button.size.28.gap}",
+          "status": "proposal"
         }
       ],
       "a11y": {

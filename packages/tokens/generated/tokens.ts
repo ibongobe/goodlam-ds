@@ -164,7 +164,9 @@ export type TokenName =
   | "size.24"
   | "size.28"
   | "size.32"
+  | "size.36"
   | "size.40"
+  | "size.44"
   | "size.48"
   | "size.56"
   | "size.64"
@@ -345,13 +347,57 @@ export type TokenName =
   | "typography.gap.body-micro"
   | "brand.color.default"
   | "control.border.radius"
+  | "control.border.radius-full"
+  | "control.border.width"
   | "control.padding-inline"
   | "control.padding-block"
   | "control.disabled-opacity"
+  | "control.accent.background.color.default"
+  | "control.accent.foreground.color.default"
+  | "control.size.28.height"
+  | "control.size.28.padding-inline"
+  | "control.size.28.label-padding-inline"
+  | "control.size.28.gap"
+  | "control.size.28.icon-size"
+  | "control.size.28.font-size"
+  | "control.size.28.line-height"
+  | "control.size.32.height"
+  | "control.size.32.padding-inline"
+  | "control.size.32.label-padding-inline"
+  | "control.size.32.gap"
+  | "control.size.32.icon-size"
+  | "control.size.32.font-size"
+  | "control.size.32.line-height"
+  | "control.size.36.height"
+  | "control.size.36.padding-inline"
+  | "control.size.36.label-padding-inline"
+  | "control.size.36.gap"
+  | "control.size.36.icon-size"
+  | "control.size.36.font-size"
+  | "control.size.36.line-height"
+  | "control.size.40.height"
+  | "control.size.40.padding-inline"
+  | "control.size.40.label-padding-inline"
+  | "control.size.40.gap"
+  | "control.size.40.icon-size"
+  | "control.size.40.font-size"
+  | "control.size.40.line-height"
+  | "control.size.44.height"
+  | "control.size.44.padding-inline"
+  | "control.size.44.label-padding-inline"
+  | "control.size.44.gap"
+  | "control.size.44.icon-size"
+  | "control.size.44.font-size"
+  | "control.size.44.line-height"
+  | "control.size.48.height"
+  | "control.size.48.padding-inline"
+  | "control.size.48.label-padding-inline"
+  | "control.size.48.gap"
+  | "control.size.48.icon-size"
+  | "control.size.48.font-size"
+  | "control.size.48.line-height"
   | "button.border.radius"
-  | "button.padding-inline"
-  | "button.padding-block"
-  | "button.font.size"
+  | "button.border.width"
   | "button.font.weight"
   | "button.font.family"
   | "button.disabled-opacity"
@@ -361,7 +407,49 @@ export type TokenName =
   | "button.secondary.foreground.color.default"
   | "button.secondary.border.color.default"
   | "button.ghost.background.color.default"
-  | "button.ghost.foreground.color.default";
+  | "button.ghost.foreground.color.default"
+  | "button.size.28.height"
+  | "button.size.28.padding-inline"
+  | "button.size.28.label.padding-inline"
+  | "button.size.28.gap"
+  | "button.size.28.icon.size"
+  | "button.size.28.font.size"
+  | "button.size.28.line-height"
+  | "button.size.32.height"
+  | "button.size.32.padding-inline"
+  | "button.size.32.label.padding-inline"
+  | "button.size.32.gap"
+  | "button.size.32.icon.size"
+  | "button.size.32.font.size"
+  | "button.size.32.line-height"
+  | "button.size.36.height"
+  | "button.size.36.padding-inline"
+  | "button.size.36.label.padding-inline"
+  | "button.size.36.gap"
+  | "button.size.36.icon.size"
+  | "button.size.36.font.size"
+  | "button.size.36.line-height"
+  | "button.size.40.height"
+  | "button.size.40.padding-inline"
+  | "button.size.40.label.padding-inline"
+  | "button.size.40.gap"
+  | "button.size.40.icon.size"
+  | "button.size.40.font.size"
+  | "button.size.40.line-height"
+  | "button.size.44.height"
+  | "button.size.44.padding-inline"
+  | "button.size.44.label.padding-inline"
+  | "button.size.44.gap"
+  | "button.size.44.icon.size"
+  | "button.size.44.font.size"
+  | "button.size.44.line-height"
+  | "button.size.48.height"
+  | "button.size.48.padding-inline"
+  | "button.size.48.label.padding-inline"
+  | "button.size.48.gap"
+  | "button.size.48.icon.size"
+  | "button.size.48.font.size"
+  | "button.size.48.line-height";
 
 export type CssVarName =
   | "--gd-color-neutral-0"
@@ -520,7 +608,9 @@ export type CssVarName =
   | "--gd-size-24"
   | "--gd-size-28"
   | "--gd-size-32"
+  | "--gd-size-36"
   | "--gd-size-40"
+  | "--gd-size-44"
   | "--gd-size-48"
   | "--gd-size-56"
   | "--gd-size-64"
@@ -701,13 +791,57 @@ export type CssVarName =
   | "--gd-typography-gap-body-micro"
   | "--gd-brand-color-default"
   | "--gd-control-border-radius"
+  | "--gd-control-border-radius-full"
+  | "--gd-control-border-width"
   | "--gd-control-padding-inline"
   | "--gd-control-padding-block"
   | "--gd-control-disabled-opacity"
+  | "--gd-control-accent-background-color-default"
+  | "--gd-control-accent-foreground-color-default"
+  | "--gd-control-size-28-height"
+  | "--gd-control-size-28-padding-inline"
+  | "--gd-control-size-28-label-padding-inline"
+  | "--gd-control-size-28-gap"
+  | "--gd-control-size-28-icon-size"
+  | "--gd-control-size-28-font-size"
+  | "--gd-control-size-28-line-height"
+  | "--gd-control-size-32-height"
+  | "--gd-control-size-32-padding-inline"
+  | "--gd-control-size-32-label-padding-inline"
+  | "--gd-control-size-32-gap"
+  | "--gd-control-size-32-icon-size"
+  | "--gd-control-size-32-font-size"
+  | "--gd-control-size-32-line-height"
+  | "--gd-control-size-36-height"
+  | "--gd-control-size-36-padding-inline"
+  | "--gd-control-size-36-label-padding-inline"
+  | "--gd-control-size-36-gap"
+  | "--gd-control-size-36-icon-size"
+  | "--gd-control-size-36-font-size"
+  | "--gd-control-size-36-line-height"
+  | "--gd-control-size-40-height"
+  | "--gd-control-size-40-padding-inline"
+  | "--gd-control-size-40-label-padding-inline"
+  | "--gd-control-size-40-gap"
+  | "--gd-control-size-40-icon-size"
+  | "--gd-control-size-40-font-size"
+  | "--gd-control-size-40-line-height"
+  | "--gd-control-size-44-height"
+  | "--gd-control-size-44-padding-inline"
+  | "--gd-control-size-44-label-padding-inline"
+  | "--gd-control-size-44-gap"
+  | "--gd-control-size-44-icon-size"
+  | "--gd-control-size-44-font-size"
+  | "--gd-control-size-44-line-height"
+  | "--gd-control-size-48-height"
+  | "--gd-control-size-48-padding-inline"
+  | "--gd-control-size-48-label-padding-inline"
+  | "--gd-control-size-48-gap"
+  | "--gd-control-size-48-icon-size"
+  | "--gd-control-size-48-font-size"
+  | "--gd-control-size-48-line-height"
   | "--gd-button-border-radius"
-  | "--gd-button-padding-inline"
-  | "--gd-button-padding-block"
-  | "--gd-button-font-size"
+  | "--gd-button-border-width"
   | "--gd-button-font-weight"
   | "--gd-button-font-family"
   | "--gd-button-disabled-opacity"
@@ -717,7 +851,49 @@ export type CssVarName =
   | "--gd-button-secondary-foreground-color-default"
   | "--gd-button-secondary-border-color-default"
   | "--gd-button-ghost-background-color-default"
-  | "--gd-button-ghost-foreground-color-default";
+  | "--gd-button-ghost-foreground-color-default"
+  | "--gd-button-size-28-height"
+  | "--gd-button-size-28-padding-inline"
+  | "--gd-button-size-28-label-padding-inline"
+  | "--gd-button-size-28-gap"
+  | "--gd-button-size-28-icon-size"
+  | "--gd-button-size-28-font-size"
+  | "--gd-button-size-28-line-height"
+  | "--gd-button-size-32-height"
+  | "--gd-button-size-32-padding-inline"
+  | "--gd-button-size-32-label-padding-inline"
+  | "--gd-button-size-32-gap"
+  | "--gd-button-size-32-icon-size"
+  | "--gd-button-size-32-font-size"
+  | "--gd-button-size-32-line-height"
+  | "--gd-button-size-36-height"
+  | "--gd-button-size-36-padding-inline"
+  | "--gd-button-size-36-label-padding-inline"
+  | "--gd-button-size-36-gap"
+  | "--gd-button-size-36-icon-size"
+  | "--gd-button-size-36-font-size"
+  | "--gd-button-size-36-line-height"
+  | "--gd-button-size-40-height"
+  | "--gd-button-size-40-padding-inline"
+  | "--gd-button-size-40-label-padding-inline"
+  | "--gd-button-size-40-gap"
+  | "--gd-button-size-40-icon-size"
+  | "--gd-button-size-40-font-size"
+  | "--gd-button-size-40-line-height"
+  | "--gd-button-size-44-height"
+  | "--gd-button-size-44-padding-inline"
+  | "--gd-button-size-44-label-padding-inline"
+  | "--gd-button-size-44-gap"
+  | "--gd-button-size-44-icon-size"
+  | "--gd-button-size-44-font-size"
+  | "--gd-button-size-44-line-height"
+  | "--gd-button-size-48-height"
+  | "--gd-button-size-48-padding-inline"
+  | "--gd-button-size-48-label-padding-inline"
+  | "--gd-button-size-48-gap"
+  | "--gd-button-size-48-icon-size"
+  | "--gd-button-size-48-font-size"
+  | "--gd-button-size-48-line-height";
 
 export const cssVars = {
   "color.neutral.0": "--gd-color-neutral-0",
@@ -876,7 +1052,9 @@ export const cssVars = {
   "size.24": "--gd-size-24",
   "size.28": "--gd-size-28",
   "size.32": "--gd-size-32",
+  "size.36": "--gd-size-36",
   "size.40": "--gd-size-40",
+  "size.44": "--gd-size-44",
   "size.48": "--gd-size-48",
   "size.56": "--gd-size-56",
   "size.64": "--gd-size-64",
@@ -1057,13 +1235,57 @@ export const cssVars = {
   "typography.gap.body-micro": "--gd-typography-gap-body-micro",
   "brand.color.default": "--gd-brand-color-default",
   "control.border.radius": "--gd-control-border-radius",
+  "control.border.radius-full": "--gd-control-border-radius-full",
+  "control.border.width": "--gd-control-border-width",
   "control.padding-inline": "--gd-control-padding-inline",
   "control.padding-block": "--gd-control-padding-block",
   "control.disabled-opacity": "--gd-control-disabled-opacity",
+  "control.accent.background.color.default": "--gd-control-accent-background-color-default",
+  "control.accent.foreground.color.default": "--gd-control-accent-foreground-color-default",
+  "control.size.28.height": "--gd-control-size-28-height",
+  "control.size.28.padding-inline": "--gd-control-size-28-padding-inline",
+  "control.size.28.label-padding-inline": "--gd-control-size-28-label-padding-inline",
+  "control.size.28.gap": "--gd-control-size-28-gap",
+  "control.size.28.icon-size": "--gd-control-size-28-icon-size",
+  "control.size.28.font-size": "--gd-control-size-28-font-size",
+  "control.size.28.line-height": "--gd-control-size-28-line-height",
+  "control.size.32.height": "--gd-control-size-32-height",
+  "control.size.32.padding-inline": "--gd-control-size-32-padding-inline",
+  "control.size.32.label-padding-inline": "--gd-control-size-32-label-padding-inline",
+  "control.size.32.gap": "--gd-control-size-32-gap",
+  "control.size.32.icon-size": "--gd-control-size-32-icon-size",
+  "control.size.32.font-size": "--gd-control-size-32-font-size",
+  "control.size.32.line-height": "--gd-control-size-32-line-height",
+  "control.size.36.height": "--gd-control-size-36-height",
+  "control.size.36.padding-inline": "--gd-control-size-36-padding-inline",
+  "control.size.36.label-padding-inline": "--gd-control-size-36-label-padding-inline",
+  "control.size.36.gap": "--gd-control-size-36-gap",
+  "control.size.36.icon-size": "--gd-control-size-36-icon-size",
+  "control.size.36.font-size": "--gd-control-size-36-font-size",
+  "control.size.36.line-height": "--gd-control-size-36-line-height",
+  "control.size.40.height": "--gd-control-size-40-height",
+  "control.size.40.padding-inline": "--gd-control-size-40-padding-inline",
+  "control.size.40.label-padding-inline": "--gd-control-size-40-label-padding-inline",
+  "control.size.40.gap": "--gd-control-size-40-gap",
+  "control.size.40.icon-size": "--gd-control-size-40-icon-size",
+  "control.size.40.font-size": "--gd-control-size-40-font-size",
+  "control.size.40.line-height": "--gd-control-size-40-line-height",
+  "control.size.44.height": "--gd-control-size-44-height",
+  "control.size.44.padding-inline": "--gd-control-size-44-padding-inline",
+  "control.size.44.label-padding-inline": "--gd-control-size-44-label-padding-inline",
+  "control.size.44.gap": "--gd-control-size-44-gap",
+  "control.size.44.icon-size": "--gd-control-size-44-icon-size",
+  "control.size.44.font-size": "--gd-control-size-44-font-size",
+  "control.size.44.line-height": "--gd-control-size-44-line-height",
+  "control.size.48.height": "--gd-control-size-48-height",
+  "control.size.48.padding-inline": "--gd-control-size-48-padding-inline",
+  "control.size.48.label-padding-inline": "--gd-control-size-48-label-padding-inline",
+  "control.size.48.gap": "--gd-control-size-48-gap",
+  "control.size.48.icon-size": "--gd-control-size-48-icon-size",
+  "control.size.48.font-size": "--gd-control-size-48-font-size",
+  "control.size.48.line-height": "--gd-control-size-48-line-height",
   "button.border.radius": "--gd-button-border-radius",
-  "button.padding-inline": "--gd-button-padding-inline",
-  "button.padding-block": "--gd-button-padding-block",
-  "button.font.size": "--gd-button-font-size",
+  "button.border.width": "--gd-button-border-width",
   "button.font.weight": "--gd-button-font-weight",
   "button.font.family": "--gd-button-font-family",
   "button.disabled-opacity": "--gd-button-disabled-opacity",
@@ -1074,6 +1296,48 @@ export const cssVars = {
   "button.secondary.border.color.default": "--gd-button-secondary-border-color-default",
   "button.ghost.background.color.default": "--gd-button-ghost-background-color-default",
   "button.ghost.foreground.color.default": "--gd-button-ghost-foreground-color-default",
+  "button.size.28.height": "--gd-button-size-28-height",
+  "button.size.28.padding-inline": "--gd-button-size-28-padding-inline",
+  "button.size.28.label.padding-inline": "--gd-button-size-28-label-padding-inline",
+  "button.size.28.gap": "--gd-button-size-28-gap",
+  "button.size.28.icon.size": "--gd-button-size-28-icon-size",
+  "button.size.28.font.size": "--gd-button-size-28-font-size",
+  "button.size.28.line-height": "--gd-button-size-28-line-height",
+  "button.size.32.height": "--gd-button-size-32-height",
+  "button.size.32.padding-inline": "--gd-button-size-32-padding-inline",
+  "button.size.32.label.padding-inline": "--gd-button-size-32-label-padding-inline",
+  "button.size.32.gap": "--gd-button-size-32-gap",
+  "button.size.32.icon.size": "--gd-button-size-32-icon-size",
+  "button.size.32.font.size": "--gd-button-size-32-font-size",
+  "button.size.32.line-height": "--gd-button-size-32-line-height",
+  "button.size.36.height": "--gd-button-size-36-height",
+  "button.size.36.padding-inline": "--gd-button-size-36-padding-inline",
+  "button.size.36.label.padding-inline": "--gd-button-size-36-label-padding-inline",
+  "button.size.36.gap": "--gd-button-size-36-gap",
+  "button.size.36.icon.size": "--gd-button-size-36-icon-size",
+  "button.size.36.font.size": "--gd-button-size-36-font-size",
+  "button.size.36.line-height": "--gd-button-size-36-line-height",
+  "button.size.40.height": "--gd-button-size-40-height",
+  "button.size.40.padding-inline": "--gd-button-size-40-padding-inline",
+  "button.size.40.label.padding-inline": "--gd-button-size-40-label-padding-inline",
+  "button.size.40.gap": "--gd-button-size-40-gap",
+  "button.size.40.icon.size": "--gd-button-size-40-icon-size",
+  "button.size.40.font.size": "--gd-button-size-40-font-size",
+  "button.size.40.line-height": "--gd-button-size-40-line-height",
+  "button.size.44.height": "--gd-button-size-44-height",
+  "button.size.44.padding-inline": "--gd-button-size-44-padding-inline",
+  "button.size.44.label.padding-inline": "--gd-button-size-44-label-padding-inline",
+  "button.size.44.gap": "--gd-button-size-44-gap",
+  "button.size.44.icon.size": "--gd-button-size-44-icon-size",
+  "button.size.44.font.size": "--gd-button-size-44-font-size",
+  "button.size.44.line-height": "--gd-button-size-44-line-height",
+  "button.size.48.height": "--gd-button-size-48-height",
+  "button.size.48.padding-inline": "--gd-button-size-48-padding-inline",
+  "button.size.48.label.padding-inline": "--gd-button-size-48-label-padding-inline",
+  "button.size.48.gap": "--gd-button-size-48-gap",
+  "button.size.48.icon.size": "--gd-button-size-48-icon-size",
+  "button.size.48.font.size": "--gd-button-size-48-font-size",
+  "button.size.48.line-height": "--gd-button-size-48-line-height",
 } as const satisfies Record<TokenName, CssVarName>;
 
 export const tokens = {
@@ -1233,7 +1497,9 @@ export const tokens = {
   "size.24": "24px",
   "size.28": "28px",
   "size.32": "32px",
+  "size.36": "36px",
   "size.40": "40px",
+  "size.44": "44px",
   "size.48": "48px",
   "size.56": "56px",
   "size.64": "64px",
@@ -1414,23 +1680,109 @@ export const tokens = {
   "typography.gap.body-micro": "var(--gd-size-0)",
   "brand.color.default": "var(--gd-brand-used)",
   "control.border.radius": "var(--gd-radius-6)",
+  "control.border.radius-full": "var(--gd-radius-full)",
+  "control.border.width": "var(--gd-border-width-1)",
   "control.padding-inline": "var(--gd-size-12)",
   "control.padding-block": "var(--gd-size-6)",
   "control.disabled-opacity": "0.5",
-  "button.border.radius": "var(--gd-control-border-radius)",
-  "button.padding-inline": "var(--gd-control-padding-inline)",
-  "button.padding-block": "var(--gd-control-padding-block)",
-  "button.font.size": "var(--gd-text-font-size-sm)",
+  "control.accent.background.color.default": "var(--gd-color-neutral-975)",
+  "control.accent.foreground.color.default": "var(--gd-color-neutral-25)",
+  "control.size.28.height": "var(--gd-size-28)",
+  "control.size.28.padding-inline": "var(--gd-size-10)",
+  "control.size.28.label-padding-inline": "var(--gd-size-4)",
+  "control.size.28.gap": "var(--gd-size-4)",
+  "control.size.28.icon-size": "var(--gd-size-16)",
+  "control.size.28.font-size": "var(--gd-typography-size-body-small)",
+  "control.size.28.line-height": "var(--gd-typography-line-height-body-small)",
+  "control.size.32.height": "var(--gd-size-32)",
+  "control.size.32.padding-inline": "var(--gd-size-12)",
+  "control.size.32.label-padding-inline": "var(--gd-size-4)",
+  "control.size.32.gap": "var(--gd-size-6)",
+  "control.size.32.icon-size": "var(--gd-size-18)",
+  "control.size.32.font-size": "var(--gd-typography-size-body-secondary)",
+  "control.size.32.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "control.size.36.height": "var(--gd-size-36)",
+  "control.size.36.padding-inline": "var(--gd-size-12)",
+  "control.size.36.label-padding-inline": "var(--gd-size-4)",
+  "control.size.36.gap": "var(--gd-size-6)",
+  "control.size.36.icon-size": "var(--gd-size-20)",
+  "control.size.36.font-size": "var(--gd-typography-size-body-secondary)",
+  "control.size.36.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "control.size.40.height": "var(--gd-size-40)",
+  "control.size.40.padding-inline": "var(--gd-size-14)",
+  "control.size.40.label-padding-inline": "var(--gd-size-6)",
+  "control.size.40.gap": "var(--gd-size-8)",
+  "control.size.40.icon-size": "var(--gd-size-20)",
+  "control.size.40.font-size": "var(--gd-typography-size-body-secondary)",
+  "control.size.40.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "control.size.44.height": "var(--gd-size-44)",
+  "control.size.44.padding-inline": "var(--gd-size-16)",
+  "control.size.44.label-padding-inline": "var(--gd-size-6)",
+  "control.size.44.gap": "var(--gd-size-8)",
+  "control.size.44.icon-size": "var(--gd-size-22)",
+  "control.size.44.font-size": "var(--gd-typography-size-body-primary)",
+  "control.size.44.line-height": "var(--gd-typography-line-height-body-primary)",
+  "control.size.48.height": "var(--gd-size-48)",
+  "control.size.48.padding-inline": "var(--gd-size-16)",
+  "control.size.48.label-padding-inline": "var(--gd-size-6)",
+  "control.size.48.gap": "var(--gd-size-8)",
+  "control.size.48.icon-size": "var(--gd-size-22)",
+  "control.size.48.font-size": "var(--gd-typography-size-body-primary)",
+  "control.size.48.line-height": "var(--gd-typography-line-height-body-primary)",
+  "button.border.radius": "var(--gd-control-border-radius-full)",
+  "button.border.width": "var(--gd-control-border-width)",
   "button.font.weight": "var(--gd-text-font-weight-medium)",
   "button.font.family": "var(--gd-text-font-family-sans)",
   "button.disabled-opacity": "var(--gd-control-disabled-opacity)",
-  "button.primary.background.color.default": "var(--gd-brand-color-default)",
-  "button.primary.foreground.color.default": "var(--gd-text-color-on-brand)",
+  "button.primary.background.color.default": "var(--gd-control-accent-background-color-default)",
+  "button.primary.foreground.color.default": "var(--gd-control-accent-foreground-color-default)",
   "button.secondary.background.color.default": "var(--gd-background-color-transparent)",
   "button.secondary.foreground.color.default": "var(--gd-text-color-default)",
   "button.secondary.border.color.default": "var(--gd-text-color-secondary)",
   "button.ghost.background.color.default": "var(--gd-background-color-transparent)",
   "button.ghost.foreground.color.default": "var(--gd-text-color-default)",
+  "button.size.28.height": "var(--gd-control-size-28-height)",
+  "button.size.28.padding-inline": "var(--gd-control-size-28-padding-inline)",
+  "button.size.28.label.padding-inline": "var(--gd-control-size-28-label-padding-inline)",
+  "button.size.28.gap": "var(--gd-control-size-28-gap)",
+  "button.size.28.icon.size": "var(--gd-control-size-28-icon-size)",
+  "button.size.28.font.size": "var(--gd-control-size-28-font-size)",
+  "button.size.28.line-height": "var(--gd-control-size-28-line-height)",
+  "button.size.32.height": "var(--gd-control-size-32-height)",
+  "button.size.32.padding-inline": "var(--gd-control-size-32-padding-inline)",
+  "button.size.32.label.padding-inline": "var(--gd-control-size-32-label-padding-inline)",
+  "button.size.32.gap": "var(--gd-control-size-32-gap)",
+  "button.size.32.icon.size": "var(--gd-control-size-32-icon-size)",
+  "button.size.32.font.size": "var(--gd-control-size-32-font-size)",
+  "button.size.32.line-height": "var(--gd-control-size-32-line-height)",
+  "button.size.36.height": "var(--gd-control-size-36-height)",
+  "button.size.36.padding-inline": "var(--gd-control-size-36-padding-inline)",
+  "button.size.36.label.padding-inline": "var(--gd-control-size-36-label-padding-inline)",
+  "button.size.36.gap": "var(--gd-control-size-36-gap)",
+  "button.size.36.icon.size": "var(--gd-control-size-36-icon-size)",
+  "button.size.36.font.size": "var(--gd-control-size-36-font-size)",
+  "button.size.36.line-height": "var(--gd-control-size-36-line-height)",
+  "button.size.40.height": "var(--gd-control-size-40-height)",
+  "button.size.40.padding-inline": "var(--gd-control-size-40-padding-inline)",
+  "button.size.40.label.padding-inline": "var(--gd-control-size-40-label-padding-inline)",
+  "button.size.40.gap": "var(--gd-control-size-40-gap)",
+  "button.size.40.icon.size": "var(--gd-control-size-40-icon-size)",
+  "button.size.40.font.size": "var(--gd-control-size-40-font-size)",
+  "button.size.40.line-height": "var(--gd-control-size-40-line-height)",
+  "button.size.44.height": "var(--gd-control-size-44-height)",
+  "button.size.44.padding-inline": "var(--gd-control-size-44-padding-inline)",
+  "button.size.44.label.padding-inline": "var(--gd-control-size-44-label-padding-inline)",
+  "button.size.44.gap": "var(--gd-control-size-44-gap)",
+  "button.size.44.icon.size": "var(--gd-control-size-44-icon-size)",
+  "button.size.44.font.size": "var(--gd-control-size-44-font-size)",
+  "button.size.44.line-height": "var(--gd-control-size-44-line-height)",
+  "button.size.48.height": "var(--gd-control-size-48-height)",
+  "button.size.48.padding-inline": "var(--gd-control-size-48-padding-inline)",
+  "button.size.48.label.padding-inline": "var(--gd-control-size-48-label-padding-inline)",
+  "button.size.48.gap": "var(--gd-control-size-48-gap)",
+  "button.size.48.icon.size": "var(--gd-control-size-48-icon-size)",
+  "button.size.48.font.size": "var(--gd-control-size-48-font-size)",
+  "button.size.48.line-height": "var(--gd-control-size-48-line-height)",
 } as const satisfies Record<TokenName, string>;
 
 export type TokenMap = typeof tokens;

@@ -131,6 +131,42 @@
             }
           }
         }
+      },
+      "control": {
+        "accent": {
+          "background": {
+            "color": {
+              "default": {
+                "$type": "color",
+                "$value": "{color.neutral.25}",
+                "$description": "Accent control fill in dark: inverted.",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "role",
+                    "source": "figma-component",
+                    "figma": "component/control/accent/*"
+                  }
+                }
+              }
+            }
+          },
+          "foreground": {
+            "color": {
+              "default": {
+                "$type": "color",
+                "$value": "{color.neutral.975}",
+                "$description": "Accent control text in dark: inverted.",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "role",
+                    "source": "figma-component",
+                    "figma": "component/control/accent/*"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

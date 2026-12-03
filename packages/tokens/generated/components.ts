@@ -8,6 +8,11 @@ export type ButtonVariant = "primary" | "secondary" | "ghost";
 export const buttonVariants = ["primary", "secondary", "ghost"] as const;
 export const defaultButtonVariant = "primary";
 
+/** Proposal: Heights in px. 44 and 36 use generated base sizes pending Evgeny's approval. Per-size padding, gap, icon, and font are a derived progression. */
+export type ButtonSize = "48" | "44" | "40" | "36" | "32" | "28";
+export const buttonSizes = ["48", "44", "40", "36", "32", "28"] as const;
+export const defaultButtonSize = "48";
+
 export type ButtonState = "default" | "hovered" | "pressed" | "focused" | "focus-visible" | "disabled" | "pending";
 
 export type ComponentId = "button";

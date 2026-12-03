@@ -19,12 +19,7 @@
     },
     "meta": {
       "type": "object",
-      "required": [
-        "documentType",
-        "version",
-        "status",
-        "notes"
-      ],
+      "required": ["documentType", "version", "status", "notes"],
       "additionalProperties": false,
       "properties": {
         "documentType": {
@@ -53,11 +48,7 @@
       "description": "Arrangement, spacing, and alignment between components or regions. Empty until rules are written with Evgeny.",
       "items": {
         "type": "object",
-        "required": [
-          "id",
-          "status",
-          "summary"
-        ],
+        "required": ["id", "status", "summary"],
         "additionalProperties": false,
         "properties": {
           "id": {
@@ -97,11 +88,7 @@
       "description": "What may or may not be combined or nested. Empty until rules are written with Evgeny.",
       "items": {
         "type": "object",
-        "required": [
-          "id",
-          "status",
-          "summary"
-        ],
+        "required": ["id", "status", "summary"],
         "additionalProperties": false,
         "properties": {
           "id": {
@@ -159,12 +146,7 @@
       "description": "Cross-component bans. Empty until rules are written with Evgeny.",
       "items": {
         "type": "object",
-        "required": [
-          "id",
-          "status",
-          "severity",
-          "summary"
-        ],
+        "required": ["id", "status", "severity", "summary"],
         "additionalProperties": false,
         "properties": {
           "id": {
@@ -184,11 +166,7 @@
           },
           "severity": {
             "type": "string",
-            "enum": [
-              "error",
-              "warning",
-              "info"
-            ]
+            "enum": ["error", "warning", "info"]
           },
           "summary": {
             "type": "string",
@@ -213,12 +191,7 @@
       "description": "Other shared cross-component rules that are not layouts, composition, or prohibitions. Empty until rules are written with Evgeny.",
       "items": {
         "type": "object",
-        "required": [
-          "id",
-          "status",
-          "severity",
-          "summary"
-        ],
+        "required": ["id", "status", "severity", "summary"],
         "additionalProperties": false,
         "properties": {
           "id": {
@@ -238,11 +211,7 @@
           },
           "severity": {
             "type": "string",
-            "enum": [
-              "error",
-              "warning",
-              "info"
-            ]
+            "enum": ["error", "warning", "info"]
           },
           "summary": {
             "type": "string",

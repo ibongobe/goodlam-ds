@@ -24,12 +24,7 @@
     },
     "meta": {
       "type": "object",
-      "required": [
-        "documentType",
-        "version",
-        "status",
-        "notes"
-      ],
+      "required": ["documentType", "version", "status", "notes"],
       "additionalProperties": false,
       "properties": {
         "documentType": {
@@ -60,10 +55,7 @@
     },
     "purpose": {
       "type": "object",
-      "required": [
-        "summary",
-        "whenToUse"
-      ],
+      "required": ["summary", "whenToUse"],
       "additionalProperties": false,
       "properties": {
         "summary": {
@@ -85,9 +77,7 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": [
-          "case"
-        ],
+        "required": ["case"],
         "additionalProperties": false,
         "properties": {
           "case": {
@@ -107,10 +97,7 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": [
-          "id",
-          "summary"
-        ],
+        "required": ["id", "summary"],
         "additionalProperties": false,
         "properties": {
           "id": {
@@ -123,11 +110,7 @@
           },
           "severity": {
             "type": "string",
-            "enum": [
-              "error",
-              "warning",
-              "info"
-            ]
+            "enum": ["error", "warning", "info"]
           },
           "notes": {
             "type": "string"
@@ -156,10 +139,7 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": [
-          "id",
-          "howItApplies"
-        ],
+        "required": ["id", "howItApplies"],
         "additionalProperties": false,
         "properties": {
           "id": {
@@ -179,12 +159,7 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": [
-          "id",
-          "status",
-          "severity",
-          "summary"
-        ],
+        "required": ["id", "status", "severity", "summary"],
         "additionalProperties": false,
         "properties": {
           "id": {
@@ -204,11 +179,7 @@
           },
           "severity": {
             "type": "string",
-            "enum": [
-              "error",
-              "warning",
-              "info"
-            ]
+            "enum": ["error", "warning", "info"]
           },
           "summary": {
             "type": "string",
@@ -222,11 +193,7 @@
     },
     "agentInstructions": {
       "type": "object",
-      "required": [
-        "must",
-        "mustNot",
-        "stopWhen"
-      ],
+      "required": ["must", "mustNot", "stopWhen"],
       "additionalProperties": false,
       "properties": {
         "must": {
