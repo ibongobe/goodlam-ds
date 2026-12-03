@@ -73,19 +73,19 @@
     },
     {
       "id": "no-decoration-without-binding",
-      "status": "proposal",
+      "status": "accepted",
       "severity": "warning",
       "summary": "Do not add decorative UI that has no entry in the component anatomy and no token binding.",
       "appliesTo": ["components", "agents"],
-      "notes": "PROPOSAL. Carried forward from the earlier example catalog; not separately confirmed."
+      "notes": "Accepted by Evgeny on 2026-12-03."
     },
     {
       "id": "no-generic-lorem-in-states",
-      "status": "proposal",
+      "status": "accepted",
       "severity": "warning",
       "summary": "Do not fill empty, loading, or error states with generic lorem ipsum or invented data.",
       "appliesTo": ["components", "docs", "agents"],
-      "notes": "PROPOSAL. Carried forward from the earlier example catalog. In v0 these states are not yet implemented as components."
+      "notes": "Accepted by Evgeny on 2026-12-03. In v0 these states are not yet implemented as components."
     }
   ]
 }
