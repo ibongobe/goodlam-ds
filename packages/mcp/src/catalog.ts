@@ -43,6 +43,8 @@ export type Catalog = {
   antiSlop: Array<Record<string, unknown>>;
   reasoning: Array<Record<string, unknown>>;
   componentRules: Record<string, Record<string, unknown>>;
+  /** Agent rules MD (packages/spec/rules/<id>.rules.md), keyed by component id. */
+  componentRulesMd: Record<string, string>;
 };
 
 const LAYERS: TokenLayer[] = ["base", "typography", "role", "component"];
@@ -138,6 +140,7 @@ export function loadCatalog(examplesDir = defaultExamplesDir()): Catalog {
     antiSlop: asRecordArray(antiSlopDoc, "rules"),
     reasoning: asRecordArray(reasoningDoc, "entries"),
     componentRules: loadComponentRules(examplesDir),
+    componentRulesMd: loadComponentRulesMd(examplesDir),
   };
 }
 
@@ -155,6 +158,67 @@ function loadComponentRules(
     }
   }
   return out;
+}
+
+function loadComponentRulesMd(examplesDir: string): Record<string, string> {
+  const dir = join(examplesDir, "..", "rules");
+  const out: Record<string, string> = {};
+  if (!existsSync(dir)) return out;
+  for (const name of readdirSync(dir)) {
+    if (!name.endsWith(".rules.md")) continue;
+    out[name.slice(0, -".rules.md".length)] = readFileSync(
+      join(dir, name),
+      "utf8",
+    );
+  }
+  return out;
+}
+
+/** Component ids known to the source of truth (components.json). */
+export function listComponentIds(catalog: Catalog): string[] {
+  return catalog.components
+    .map((c) => (typeof c.id === "string" ? c.id : undefined))
+    .filter((id): id is string => Boolean(id));
+}
+
+export type ComponentRulesResult =
+  | StopResponse
+  | {
+      stop: false;
+      componentId: string;
+      sourceOfTruth: string;
+      rulesMarkdown: string | null;
+      rulesJson: Record<string, unknown> | null;
+      api: Record<string, unknown> | null;
+    };
+
+/**
+ * Rules (agent rules MD = source of truth, JSON = machine mirror) and the API
+ * contract (components.json entry) of one component.
+ */
+export function getComponentRules(
+  catalog: Catalog,
+  componentId: string,
+): ComponentRulesResult {
+  const id = componentId.trim().toLowerCase();
+  const component = findComponent(catalog, id);
+  const rulesJson = catalog.componentRules[id] ?? null;
+  const rulesMarkdown = catalog.componentRulesMd[id] ?? null;
+  if (!component && !rulesJson && !rulesMarkdown) {
+    const known = listComponentIds(catalog);
+    return {
+      ...stopResponse("component", componentId),
+      message: `component "${componentId}" is not in the Goodlam DS source of truth. Stop and ask. Do not invent it. Known components: ${known.join(", ") || "(none)"}.`,
+    };
+  }
+  return {
+    stop: false,
+    componentId: id,
+    sourceOfTruth: `packages/spec/rules/${id}.rules.md`,
+    rulesMarkdown,
+    rulesJson,
+    api: component ?? null,
+  };
 }
 
 export type ButtonInGroup = {

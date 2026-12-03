@@ -11,7 +11,7 @@ Document for task 0.6. The basic MCP server and the Agent Skill both live in the
 
 ## Behaviour
 
-- Tools: `get_tokens`, `get_roles`, `get_rules`, `get_anti_slop`, `get_reasoning`, `check_violations`, `stop_on_missing_data`.
+- Tools: `get_tokens`, `get_roles`, `get_rules`, `get_anti_slop`, `get_reasoning`, `get_component_rules`, `list_components`, `check_violations`, `stop_on_missing_data`. `get_component_rules` returns a component's agent rules MD (`rules/<id>.rules.md`, the source of truth for placement), its JSON mirror, and the API contract. `get_tokens` is paged (`detail`, `limit`, `offset`) and its `layer` filter accepts `typography`.
 - A missing token, component, rule, or reasoning entry returns a structured stop (`reason: "missing-data"`). The server does not invent a color, name, or rationale.
 - `check_violations` can flag a component alias to a base token and a raw hex / px value. It does not rewrite tokens.
 - `reasoning.json` is still an example/proposal draft. If nothing matches a query, the tool stops rather than fabricating a justification.

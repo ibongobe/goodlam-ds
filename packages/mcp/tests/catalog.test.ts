@@ -6,6 +6,7 @@ import {
   checkViolations,
   findComponent,
   findToken,
+  getComponentRules,
   listTokens,
   loadCatalog,
   resolveOrStop,
@@ -247,5 +248,29 @@ describe("checkViolations group (button group STRICT rules, t34u)", () => {
     expect(rules({ buttons: [{ variant: "tertiary", size: "40" }] })).toContain(
       "stop-on-missing-data",
     );
+  });
+});
+
+describe("getComponentRules (t46u)", () => {
+  it("returns the agent rules MD, the JSON mirror, and the API contract", () => {
+    const result = getComponentRules(catalog, "button");
+    expect(result.stop).toBe(false);
+    if (result.stop) return;
+    expect(result.rulesMarkdown).toContain("# Button rules for agents");
+    expect(result.rulesJson?.componentId).toBe("button");
+    expect(result.api?.id).toBe("button");
+  });
+
+  it("stops for an unknown component and lists known components", () => {
+    const result = getComponentRules(catalog, "dialog");
+    expect(result.stop).toBe(true);
+    if (!result.stop) return;
+    expect(result.message).toContain("Known components: button");
+  });
+
+  it("lists typography tokens when filtering by the typography layer", () => {
+    const tokens = listTokens(catalog, "typography");
+    expect(tokens.length).toBeGreaterThan(0);
+    expect(tokens.every((t) => t.layer === "typography")).toBe(true);
   });
 });

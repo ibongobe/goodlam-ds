@@ -8,6 +8,8 @@ export {
   findComponent,
   findReasoning,
   findToken,
+  getComponentRules,
+  listComponentIds,
   listTokens,
   loadCatalog,
   resolveOrStop,

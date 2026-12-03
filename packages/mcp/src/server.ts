@@ -3,15 +3,20 @@ import * as z from "zod/v4";
 import {
   type Catalog,
   type CatalogKind,
+  type ComponentRulesResult,
   checkViolations,
+  findComponent,
   findReasoning,
+  getComponentRules,
+  listComponentIds,
   listTokens,
   loadCatalog,
   resolveOrStop,
   type TokenLayer,
+  type TokenRecord,
 } from "./catalog";
 
-const layerSchema = z.enum(["base", "role", "component"]);
+const layerSchema = z.enum(["base", "typography", "role", "component"]);
 const kindSchema = z.enum([
   "token",
   "component",
@@ -19,6 +24,16 @@ const kindSchema = z.enum([
   "anti-slop",
   "reasoning",
 ]);
+
+function summarizeToken(token: TokenRecord, full: boolean) {
+  if (full) return token;
+  return {
+    path: token.path,
+    layer: token.layer,
+    type: token.type,
+    value: token.value,
+  };
+}
 
 function jsonResult(data: unknown) {
   return {
@@ -32,6 +47,8 @@ export const TOOL_NAMES = [
   "get_rules",
   "get_anti_slop",
   "get_reasoning",
+  "get_component_rules",
+  "list_components",
   "check_violations",
   "stop_on_missing_data",
 ] as const;
@@ -39,7 +56,7 @@ export const TOOL_NAMES = [
 export function createServer(catalog: Catalog = loadCatalog()): McpServer {
   const server = new McpServer({
     name: "goodlam-ds",
-    version: "0.0.0",
+    version: "0.1.0",
   });
 
   const readOnly = {
@@ -54,34 +71,82 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
     "get_tokens",
     {
       description:
-        "Return Goodlam DS tokens from the JSON source of truth. Optionally filter by layer (base, role, component) or token path prefix.",
+        'Return Goodlam DS tokens from the JSON source of truth. Filter by layer (base, typography, role, component) or token path prefix. Responses are paged: `detail: "summary"` (default) returns path, layer, type and alias/value only; `detail: "full"` adds description and extensions. Use `limit` (default 100, max 500) and `offset` to page; the result includes `total` and `nextOffset`.',
       inputSchema: z.object({
         layer: layerSchema.optional(),
         path: z
           .string()
           .optional()
           .describe("Exact token path or prefix, for example brand.color"),
+        detail: z
+          .enum(["summary", "full"])
+          .optional()
+          .describe(
+            "summary (default): compact records. full: include description and extensions.",
+          ),
+        limit: z
+          .number()
+          .int()
+          .min(1)
+          .max(500)
+          .optional()
+          .describe("Page size, default 100, max 500"),
+        offset: z
+          .number()
+          .int()
+          .min(0)
+          .optional()
+          .describe(
+            "Start index, default 0. Use nextOffset from the previous page.",
+          ),
       }),
       ...readOnly,
     },
-    async ({ layer, path }) =>
-      jsonResult({
-        tokens: listTokens(catalog, layer as TokenLayer | undefined, path),
-      }),
+    async ({ layer, path, detail, limit, offset }) => {
+      const all = listTokens(catalog, layer as TokenLayer | undefined, path);
+      const start = offset ?? 0;
+      const size = limit ?? 100;
+      const page = all.slice(start, start + size);
+      const full = detail === "full";
+      return jsonResult({
+        total: all.length,
+        offset: start,
+        limit: size,
+        nextOffset: start + size < all.length ? start + size : null,
+        detail: full ? "full" : "summary",
+        tokens: page.map((token) => summarizeToken(token, full)),
+      });
+    },
   );
 
   server.registerTool(
     "get_roles",
     {
       description:
-        "Return role-layer (semantic) tokens. Components should use these, not base primitives.",
+        "Return role-layer (semantic) tokens. Scenarios and screens use these or components, not base primitives. Paged like get_tokens (detail, limit, offset).",
       inputSchema: z.object({
         path: z.string().optional().describe("Exact token path or prefix"),
+        detail: z.enum(["summary", "full"]).optional(),
+        limit: z.number().int().min(1).max(500).optional(),
+        offset: z.number().int().min(0).optional(),
       }),
       ...readOnly,
     },
-    async ({ path }) =>
-      jsonResult({ tokens: listTokens(catalog, "role", path) }),
+    async ({ path, detail, limit, offset }) => {
+      const all = listTokens(catalog, "role", path);
+      const start = offset ?? 0;
+      const size = limit ?? 100;
+      const page = all.slice(start, start + size);
+      const full = detail === "full";
+      return jsonResult({
+        total: all.length,
+        offset: start,
+        limit: size,
+        nextOffset: start + size < all.length ? start + size : null,
+        detail: full ? "full" : "summary",
+        tokens: page.map((token) => summarizeToken(token, full)),
+      });
+    },
   );
 
   server.registerTool(
@@ -145,6 +210,66 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
       }
       return jsonResult({ entries });
     },
+  );
+
+  server.registerTool(
+    "get_component_rules",
+    {
+      description:
+        "Return one component's placement rules and API contract: the agent rules MD (packages/spec/rules/<id>.rules.md, the source of truth for placement: when to use, allowed, forbidden STRICT, recommendations, anti-patterns), its machine JSON mirror (component-rules/<id>.rules.json), and the components.json entry (anatomy, variants and defaults, states, token bindings, a11y, package import). Use `include` to return only some parts. Unknown component: stop-on-missing-data with the list of known components.",
+      inputSchema: z.object({
+        component: z.string().describe("Component id, for example button"),
+        include: z
+          .array(z.enum(["markdown", "json", "api"]))
+          .optional()
+          .describe("Parts to return. Default: all three."),
+      }),
+      ...readOnly,
+    },
+    async ({ component, include }) => {
+      const result: ComponentRulesResult = getComponentRules(
+        catalog,
+        component,
+      );
+      if (result.stop || !include) return jsonResult(result);
+      const want = new Set(include);
+      return jsonResult({
+        ...result,
+        rulesMarkdown: want.has("markdown") ? result.rulesMarkdown : undefined,
+        rulesJson: want.has("json") ? result.rulesJson : undefined,
+        api: want.has("api") ? result.api : undefined,
+      });
+    },
+  );
+
+  server.registerTool(
+    "list_components",
+    {
+      description:
+        "List the component ids in components.json, with package import and whether an agent rules MD exists.",
+      inputSchema: z.object({}),
+      ...readOnly,
+    },
+    async () =>
+      jsonResult({
+        components: listComponentIds(catalog).map((id) => {
+          const c = findComponent(catalog, id) as
+            | Record<string, unknown>
+            | undefined;
+          return {
+            id,
+            name: c?.name,
+            status: c?.status,
+            import: c?.import,
+            rulesMarkdown: catalog.componentRulesMd[id]
+              ? `packages/spec/rules/${id}.rules.md`
+              : null,
+            rulesJson: catalog.componentRules[id]
+              ? `packages/spec/examples/component-rules/${id}.rules.json`
+              : null,
+          };
+        }),
+      }),
   );
 
   server.registerTool(
