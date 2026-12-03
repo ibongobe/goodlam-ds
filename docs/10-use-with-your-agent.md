@@ -67,7 +67,7 @@ export function Actions() {
 }
 ```
 
-Button defaults: variant `accent`, size `48` (t46u).
+Button defaults: variant `accent`, size `40` (t47u).
 
 ## 5. MCP server
 

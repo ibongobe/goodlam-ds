@@ -154,16 +154,16 @@
     },
     {
       "id": "button-default-size-48-2026-12-04",
-      "status": "accepted",
-      "summary": "Default Button size is 48 (t46u).",
-      "decision": "The React Button default size changes from 40 to 48, matching components.json variants.size.default and generated components.ts defaultButtonSize. pnpm validate checks that React default props match components.json.",
-      "rationale": "Evgeny (t46u): \"По умолчанию 48\".",
+      "status": "deprecated",
+      "summary": "Default Button size 48 (t46u) was superseded by t47u: the default is 40.",
+      "decision": "t46u set the React Button default size from 40 to 48 to match components.json. t47u supersedes that: the default is 40 in React, components.json, and generated components.ts. pnpm validate still checks that React default props match components.json.",
+      "rationale": "Evgeny (t46u) chose 48. Evgeny (t47u): \"Давай 40 тогда\". The default is 40.",
       "appliesTo": [
         "@goodlam/react",
         "components.json",
         "packages/spec/scripts/validate.mjs"
       ],
-      "notes": "Date: 2026-12-04."
+      "notes": "Date: 2026-12-04. Superseded by t47u (default 40)."
     },
     {
       "id": "strict-proposal-rules-binding-2026-12-04",
@@ -187,6 +187,20 @@
       "rationale": "Evgeny (t46u): \"Нпм раздаем\".",
       "appliesTo": ["packages", "release"],
       "notes": "Date: 2026-12-04."
+    },
+    {
+      "id": "button-default-size-40-2026-12-04",
+      "status": "accepted",
+      "summary": "Default Button size is 40 (t47u).",
+      "decision": "The React Button default size is 40, matching components.json variants.size.default and generated components.ts defaultButtonSize. The button.rules.md size-40 row (\"Default size for desktop forms, dialogs, and page actions\") is accepted, not a proposal. Token binding statuses in components.json stay placeholder until Evgeny approves them one by one.",
+      "rationale": "Evgeny (t47u): \"Давай 40 тогда\".",
+      "appliesTo": [
+        "@goodlam/react",
+        "components.json",
+        "packages/spec/rules/button.rules.md",
+        "packages/spec/scripts/validate.mjs"
+      ],
+      "notes": "Date: 2026-12-04. Supersedes button-default-size-48-2026-12-04 (t46u)."
     }
   ]
 }

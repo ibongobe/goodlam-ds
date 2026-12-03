@@ -10,7 +10,7 @@ This is a pnpm monorepo under the `@goodlam` npm scope.
 
 - `@goodlam/spec` — JSON Schema (draft 2020-12) and the source of truth: the token manifest and the base / typography / role / components collections, plus `components.json`, `rules.json`, `anti-slop.json`, `reasoning.json`, the per-component rules MD (`rules/<id>.rules.md`, the source of truth for placement rules) and its machine mirror (`examples/component-rules/<id>.rules.json`).
 - `@goodlam/tokens` — CSS variables and TypeScript types generated from `@goodlam/spec`, using the `--gd-` prefix, plus the `applyBrand` helper.
-- `@goodlam/react` — React components on React Aria Components, styled only by the generated `--gd-*` variables. Currently: `Button` (6 types × 6 sizes × 7 states, default size 48).
+- `@goodlam/react` — React components on React Aria Components, styled only by the generated `--gd-*` variables. Currently: `Button` (6 types × 6 sizes × 7 states, default size 40).
 - `@goodlam/mcp` — a stdio MCP server in the open core. It serves tokens, rules, anti-slop, and stop-on-missing-data to agents. The Agent Skill lives at `skills/goodlam-ds`.
 - `apps/docs` (`@goodlam/docs`) — the token showcase, built with Next.js and Fumadocs.
 

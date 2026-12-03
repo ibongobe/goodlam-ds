@@ -24,11 +24,11 @@ describe("Button", () => {
     expect(screen.getByRole("button", { name: "Save" })).toBeInTheDocument();
   });
 
-  it("defaults to variant accent and size 48 (t46u)", () => {
+  it("defaults to variant accent and size 40 (t47u)", () => {
     render(<Button>Save</Button>);
     const style = screen.getByRole("button").getAttribute("style") ?? "";
     expect(style).toContain("--gd-button-accent-background-color-default");
-    expect(style).toContain("--gd-button-size-48-height");
+    expect(style).toContain("--gd-button-size-40-height");
   });
 
   it("maps every variant and size to its --gd-button tokens", () => {

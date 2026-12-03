@@ -141,7 +141,7 @@ describe("JSON source of truth", () => {
 });
 
 describe("component defaults (code vs components.json)", () => {
-  it("React Button defaults match components.json (size 48, variant accent)", async () => {
+  it("React Button defaults match components.json (size 40, variant accent)", async () => {
     const { validateComponentDefaults } = await import(
       "../scripts/validate.mjs"
     );

@@ -4,7 +4,7 @@
     "documentType": "component-rules",
     "version": "0.1.0",
     "status": "proposal",
-    "notes": "Machine mirror of packages/spec/rules/button.rules.md, which is the source of truth for button placement rules (allowed, forbidden, anti-patterns). Used by MCP check_violations (input: group) and by the live Do / Don't examples in the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny (t34u, t44u); the rest are proposals for review. Button styles live in tokens and components.json, not here."
+    "notes": "Machine mirror of packages/spec/rules/button.rules.md, which is the source of truth for button placement rules (allowed, forbidden, anti-patterns). Used by MCP check_violations (input: group) and by the live Do / Don't examples in the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny (t34u, t44u, t47u). The default size 40 is accepted (t47u); the rest of the size and variant usage rows are proposals for review. Button styles live in tokens and components.json, not here."
   },
   "componentId": "button",
   "purpose": {
@@ -781,7 +781,7 @@
     {
       "size": "40",
       "use": "Default size for desktop forms, dialogs, and page actions.",
-      "status": "proposal"
+      "status": "accepted"
     },
     {
       "size": "36",

@@ -4,7 +4,7 @@
 > Button **styles** (types, sizes, colors, states, gap values) are not described here: they live in the tokens (`button.*`) and `components.json`.
 > `packages/spec/examples/component-rules/button.rules.json` is the machine mirror of this file for MCP `check_violations` and the live showcase examples; `pnpm validate` fails if the two disagree.
 
-Status: rules marked **accepted** come from Evgeny (t34u, t44u). Everything marked **proposal** is derived from UX heuristics and waits for review.
+Status: rules marked **accepted** come from Evgeny (t34u, t44u, t47u). Everything marked **proposal** is derived from UX heuristics and waits for review.
 
 ## When to use
 
@@ -33,7 +33,7 @@ Status: rules marked **accepted** come from Evgeny (t34u, t44u). Everything mark
 | --- | --- | --- | --- |
 | 48 | Touch-first and mobile layouts, full-width stacked actions, hero calls to action. |  | proposal |
 | 44 | Large forms and dialogs on touch devices. |  | proposal |
-| 40 | Default size for desktop forms, dialogs, and page actions. |  | proposal |
+| 40 | Default size for desktop forms, dialogs, and page actions. |  | accepted |
 | 36 | Compact forms, cards, and side panels. |  | proposal |
 | 32 | Dense UI: toolbars, filters, table headers. |  | proposal |
 | 28 | Very dense UI: table rows, inline actions, chips next to text. | Primary touch targets (too small for touch). | proposal |
