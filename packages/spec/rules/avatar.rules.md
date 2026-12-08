@@ -62,11 +62,11 @@ Correct — Named: `<Avatar name="Anna Petrova" type="image" src=… />`.
 
 ### `avatar-crypto-library` — RECOMMENDATION · proposal
 
-Crypto avatars use coin icons from web3icons (@web3icons/react, MIT, 2,000+ tokens, branded variant) passed as icon; the Avatar does not bundle a coin set. Coin logos remain the trademarks of their projects.
+Crypto avatars use coin icons from web3icons (@web3icons/react, MIT, 2,000+ tokens; the background variant fills the circle) passed as icon; the Avatar does not bundle a coin set. Coin logos remain the trademarks of their projects.
 
 Why: One maintained, MIT-licensed source; tree-shakeable per icon so only used coins ship. Alternative: cryptocurrency-icons (CC0) but unmaintained since 2022.
 
-Correct — Library coin: `<Avatar type="crypto" name="Bitcoin" icon={<TokenBTC variant="branded" />} />`.
+Correct — Library coin: `<Avatar type="crypto" name="Bitcoin" icon={<TokenBTC variant="background" />} />`.
 
 ### `avatar-high-contrast` — RECOMMENDATION · accepted
 
