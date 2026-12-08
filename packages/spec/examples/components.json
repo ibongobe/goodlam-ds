@@ -2582,7 +2582,7 @@
       "id": "text-area",
       "name": "Textarea",
       "status": "placeholder",
-      "notes": "Implemented in @goodlam/react (t68u): the TextField, taller. RAC TextField + TextArea + Label + Group + Text (description) + FieldError, styled only by --gd-text-area-* variables. Spec from Evgeny: the TextField states (hover, focus, loading, skeleton, disabled, danger), placeholder and filled, sizes 48/44/40/36/32/28 with the TextField paddings, radius and type, label 13 and helper 11, high contrast, an adjustable height with a drag handle at the bottom-right, min and max height as props and tokens, a character counter at the right of the helper row when maxLength is set. Most tokens alias text-field.* so the two stay identical in every theme; new: height.min / height.max, padding-block, handle.*, counter.*, transition.* (motion tokens). The height range, the handle visuals, the soft limit and the keyboard step are proposals. Figma component set Textarea on its own page: Size x State x Content, with Label and Helper / counter booleans. Rules: packages/spec/rules/text-area.rules.md.",
+      "notes": "Implemented in @goodlam/react (t68u): the TextField, taller. RAC TextField + TextArea + Label + Group + Text (description) + FieldError, styled only by --gd-text-area-* variables. Spec from Evgeny: the TextField states (hover, focus, loading, skeleton, disabled, danger), placeholder and filled, sizes 48/44/40/36/32/28 with the TextField paddings, radius and type, label 13 and helper 11, high contrast, an adjustable height with a drag handle at the bottom-right, min and max height as props and tokens, a character counter at the right of the helper row when maxLength is set. Most tokens alias text-field.* so the two stay identical in every theme; new: height.min / height.max, padding-block, handle.*, counter.*, transition.* (motion tokens). The height range, the handle visuals, the soft limit and the keyboard step are proposals. Figma component set Textarea (node 136:1051) on its own page Textarea (136:2): Size x State x Content (84 variants) bound to text-area/* variables, with boolean properties Show label, Show helper, Show counter and Show handle and text properties Label, Placeholder, Value, Helper and Counter; the resize grip is the local component icon/resize-grip (136:6). Rules: packages/spec/rules/text-area.rules.md.",
       "package": "@goodlam/react",
       "exportName": "TextArea",
       "import": "@goodlam/react/textarea",
@@ -2643,7 +2643,7 @@
         },
         {
           "id": "counter",
-          "description": "Character counter at the right of the helper row, for example 42/200. Shown when maxLength is set; danger color while the text is longer than the limit (Figma boolean Helper / counter).",
+          "description": "Character counter at the right of the helper row, for example 42/200. Shown when maxLength is set; danger color while the text is longer than the limit (Figma boolean Show counter).",
           "element": "span",
           "required": false
         }
