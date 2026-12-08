@@ -61,7 +61,7 @@ Correct — Button aligned to the field box: row, gap 8 px: field “Email” (s
 
 An input and a button in one row are separated by the button group gap of their size (form.gap.row = button.group.gap.N): 8 px at size 40 (48: 10, 44 and 36: 8, 32 and 28: 6). Use the same size for both.
 
-Why: Evgeny (t66u): the row gap is the button group gap. He remembered it as 10; the existing token button.group.gap.40 is 8 (10 is the gap of 48 px button groups), so the existing value 8 is used.
+Why: Evgeny (t66u, confirmed t69u): the row gap is the button group gap, and it stays 8 px at size 40 to keep the spacing grids intact (10 is the gap of 48 px button groups).
 
 Correct — Field and button in a row, 8 px apart at size 40: row, gap 8 px: field “Email” (size 40) · accent button “Subscribe” (size 40, rounded)
 

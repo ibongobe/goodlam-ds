@@ -337,7 +337,7 @@
       "id": "form-layout-t66u-2026-12-08",
       "summary": "Form layout t66u: accepted gaps and row alignment; solid clear circle.",
       "decision": "Accepted by Evgeny (t66u): input + button row gap = the button group gap (form.gap.row = button.group.gap.N: 8 px at 40; 48: 10; 44 and 36: 8; 32 and 28: 6); input + text in a row at least 16 px (form.gap.input-text); the 16 px vertical gap is measured between whole field blocks including helper text; last field to form actions 32 px (form.gap.actions); sections 32 px (form.gap.section); in a row the button always aligns to the field box, never to the label (STRICT); clear circle = nearest solid gray, no transparency (light neutral 150, dark neutral 700; HC fg.color.muted kept); Figma slot-after hidden by default. Still proposal: label-to-field margin owned by the field.",
-      "rationale": "Evgeny remembered the button group gap as 10, but button.group.gap.40 is 8 (10 is the gap of 48 px button groups). The existing token is used and the mismatch is reported. Clear target = bg inverse at 20% over the field: light about #cdcdcd -> neutral 150 #d1d1d4; dark about #414143 -> neutral 700 #3c3d43. HC text colors are fixed on feat/primitives and not touched here.",
+      "rationale": "The row gap stays the button group gap, 8 px at size 40 (10 is the gap of 48 px button groups). Evgeny confirmed this in t69u to keep the spacing grids intact, so there is no open mismatch. Clear target = bg inverse at 20% over the field: light about #cdcdcd -> neutral 150 #d1d1d4; dark about #414143 -> neutral 700 #3c3d43. HC text colors are fixed on feat/primitives and not touched here.",
       "status": "accepted"
     }
   ]

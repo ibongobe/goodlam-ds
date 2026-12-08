@@ -2989,7 +2989,7 @@
       "row": {
         "$type": "dimension",
         "$value": "{button.group.gap.40}",
-        "$description": "Input + button in one row: the button group gap of the size (8 px at 40; 48: 10, 44/36: 8, 32/28: 6). Evgeny (t66u) accepted the button group gap and remembered 10, but button.group.gap.40 is 8.",
+        "$description": "Input + button in one row: the button group gap of the size (8 px at 40; 48: 10, 44/36: 8, 32/28: 6). Evgeny (t66u, t69u) accepted the button group gap; it stays 8 at size 40 to keep the spacing grids intact.",
         "$extensions": {
           "com.goodlam": {
             "layer": "component",
