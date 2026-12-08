@@ -16,7 +16,7 @@
   },
   "whenNotToUse": [
     {
-      "case": "Multi-line text such as comments or descriptions (no TextArea component yet, stop and ask)."
+      "case": "Multi-line text such as comments or descriptions: use the Textarea (see text-area.rules.md)."
     },
     {
       "case": "Choosing from a fixed list of options (no Select or ComboBox component yet, stop and ask)."
@@ -103,7 +103,7 @@
       "Use the placeholder as the only label (proposal)."
     ],
     "stopWhen": [
-      "The design needs a size outside 48-28, a multi-line field, or an action inside the field (other than clear).",
+      "The design needs a size outside 48-28 or an action inside the field (other than clear).",
       "Spacing between stacked fields is needed beyond the accepted 16 px (see form-layout.rules.md); the other gaps are proposals.",
       "The label, helper or error copy is not provided and cannot be taken from the product copy."
     ]

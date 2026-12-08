@@ -140,6 +140,7 @@ const PAGE_EXTRAS: Record<string, () => string> = {
       "- MCP server: `@goodlam/mcp` (stdio). Tools: `get_tokens`, `get_roles`, `get_rules`, `get_anti_slop`, `get_reasoning`, `get_component_rules`, `list_components`, `check_violations`, `stop_on_missing_data`.",
       "- Button placement rules for agents (source of truth): [/rules/button.rules.md](/rules/button.rules.md) (JSON mirror: [/rules/button.rules.json](/rules/button.rules.json)).",
       "- TextField rules for agents (source of truth): [/rules/text-field.rules.md](/rules/text-field.rules.md) (JSON mirror: [/rules/text-field.rules.json](/rules/text-field.rules.json)).",
+      "- Textarea rules for agents (source of truth): [/rules/text-area.rules.md](/rules/text-area.rules.md) (JSON mirror: [/rules/text-area.rules.json](/rules/text-area.rules.json)).",
       "- Form layout rules for agents (source of truth): [/rules/form-layout.rules.md](/rules/form-layout.rules.md) (JSON mirror: [/rules/form-layout.rules.json](/rules/form-layout.rules.json)).",
     ].join("\n"),
   "/docs/button": () => `## Button rules for agents\n\n${buttonRulesMd()}`,
@@ -147,6 +148,8 @@ const PAGE_EXTRAS: Record<string, () => string> = {
     `## Button rules for agents\n\n${buttonRulesMd()}`,
   "/docs/text-field": () =>
     `## TextField rules for agents\n\n${componentRulesMd("text-field")}`,
+  "/docs/textarea": () =>
+    `## Textarea rules for agents\n\n${componentRulesMd("text-area")}`,
   "/docs/form-layout": () =>
     `## Form layout rules for agents\n\n${componentRulesMd("form-layout")}`,
   "/docs/agents": () =>
@@ -232,6 +235,8 @@ export function llmsIndexExtras(): string {
     "- [Button rules machine mirror (.json)](/rules/button.rules.json): used by MCP `check_violations`",
     "- [TextField rules for agents (.md)](/rules/text-field.rules.md): source of truth for TextField usage rules — when to use, allowed, forbidden (STRICT), recommendations, anti-patterns",
     "- [TextField rules machine mirror (.json)](/rules/text-field.rules.json): used by MCP `check_violations`",
+    "- [Textarea rules for agents (.md)](/rules/text-area.rules.md): source of truth for Textarea usage rules — when to use, allowed, forbidden (STRICT), recommendations, anti-patterns",
+    "- [Textarea rules machine mirror (.json)](/rules/text-area.rules.json): used by MCP `check_violations`",
     "- [Form layout rules for agents (.md)](/rules/form-layout.rules.md): source of truth for how inputs, text and buttons are laid out in forms — accepted 16 px vertical gap, proposals, rules, anti-patterns",
     "- [Form layout rules machine mirror (.json)](/rules/form-layout.rules.json): used by MCP `check_violations`",
     "- [Full text of all pages](/llms-full.txt)",

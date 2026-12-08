@@ -12,5 +12,12 @@
     "limit": "20 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Textarea",
+    "path": "dist/textarea.js",
+    "limit": "20 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
   }
 ]

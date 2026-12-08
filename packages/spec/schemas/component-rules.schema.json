@@ -450,6 +450,73 @@
               "gap": {
                 "type": "integer",
                 "description": "Gap in px between the items of stack."
+              },
+              "areas": {
+                "type": "array",
+                "description": "Textarea examples (t68u).",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "ariaLabel": {
+                      "type": "string"
+                    },
+                    "hideLabel": {
+                      "type": "boolean"
+                    },
+                    "placeholder": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "errorMessage": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "default",
+                        "hover",
+                        "focus",
+                        "loading",
+                        "skeleton",
+                        "disabled",
+                        "danger"
+                      ]
+                    },
+                    "maxLength": {
+                      "type": "number"
+                    },
+                    "enforceLimit": {
+                      "type": "boolean"
+                    },
+                    "minHeight": {
+                      "type": "number"
+                    },
+                    "maxHeight": {
+                      "type": "number"
+                    },
+                    "height": {
+                      "type": "number"
+                    },
+                    "resizable": {
+                      "type": "boolean"
+                    },
+                    "notes": {
+                      "type": "string"
+                    }
+                  }
+                }
               }
             }
           },
@@ -618,6 +685,73 @@
               "gap": {
                 "type": "integer",
                 "description": "Gap in px between the items of stack."
+              },
+              "areas": {
+                "type": "array",
+                "description": "Textarea examples (t68u).",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "ariaLabel": {
+                      "type": "string"
+                    },
+                    "hideLabel": {
+                      "type": "boolean"
+                    },
+                    "placeholder": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "errorMessage": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "default",
+                        "hover",
+                        "focus",
+                        "loading",
+                        "skeleton",
+                        "disabled",
+                        "danger"
+                      ]
+                    },
+                    "maxLength": {
+                      "type": "number"
+                    },
+                    "enforceLimit": {
+                      "type": "boolean"
+                    },
+                    "minHeight": {
+                      "type": "number"
+                    },
+                    "maxHeight": {
+                      "type": "number"
+                    },
+                    "height": {
+                      "type": "number"
+                    },
+                    "resizable": {
+                      "type": "boolean"
+                    },
+                    "notes": {
+                      "type": "string"
+                    }
+                  }
+                }
               }
             }
           }

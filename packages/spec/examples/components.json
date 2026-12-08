@@ -4,7 +4,7 @@
     "documentType": "components",
     "version": "0.0.0",
     "status": "placeholder",
-    "notes": "Button (t34u) and TextField (t57u, sizes t59u) are described so far, both implemented in @goodlam/react. Button type axis: accent (default), primary, secondary, outline, danger, ghost. Size axis (Button and TextField): 48, 44, 40 (default, t47u), 36, 32, 28. Button shape axis: pill (default), rounded (t59u). Shared size dependencies: sizeScale. Placement rules for agents: packages/spec/rules/<id>.rules.md. Token binding statuses stay placeholder until Evgeny approves them one by one (t47u)."
+    "notes": "Button (t34u), TextField (t57u, sizes t59u) and Textarea (t68u) are described so far, all implemented in @goodlam/react. Button type axis: accent (default), primary, secondary, outline, danger, ghost. Size axis (Button, TextField and Textarea): 48, 44, 40 (default, t47u), 36, 32, 28. Button shape axis: pill (default), rounded (t59u). Shared size dependencies: sizeScale. Placement rules for agents: packages/spec/rules/<id>.rules.md. Token binding statuses stay placeholder until Evgeny approves them one by one (t47u)."
   },
   "icons": {
     "library": "Tabler Icons",
@@ -15,7 +15,7 @@
   },
   "sizeScale": {
     "status": "accepted",
-    "notes": "Shared size dependencies (t59u, t60u): component size -> text -> icon -> padding -> radius. Stated by Evgeny: body text is 13 px, 13 px text pairs with an 18 px icon, TextField uses the Button heights, Button shape=rounded uses the TextField radii (and may be used anywhere), the label is 13 px (body-secondary), the icon sits about 8 px from the label at size 40. Evgeny accepted the derived icon pairs (11 -> 16, 15 -> 20), paddings and radii (t60u). Still derived: the other text steps and line heights, the gap at sizes other than 40. pnpm validate checks button.size.* and text-field.size.* tokens against this table.",
+    "notes": "Shared size dependencies (t59u, t60u): component size -> text -> icon -> padding -> radius. Stated by Evgeny: body text is 13 px, 13 px text pairs with an 18 px icon, TextField uses the Button heights, Button shape=rounded uses the TextField radii (and may be used anywhere), the label is 13 px (body-secondary), the icon sits about 8 px from the label at size 40. Evgeny accepted the derived icon pairs (11 -> 16, 15 -> 20), paddings and radii (t60u). Still derived: the other text steps and line heights, the gap at sizes other than 40. pnpm validate checks button.size.* and text-field.size.* tokens against this table. Textarea (t68u): the same row values as TextField; its block padding equals the TextField inline padding (textArea.paddingBlock).",
     "textToIcon": {
       "rule": "13 px text pairs with an 18 px icon (Evgeny, t59u). Other text sizes keep the 18/13 ratio, rounded to the 2 px grid.",
       "pairs": {
@@ -50,6 +50,9 @@
           "paddingInline": 12,
           "inputPaddingInline": 6,
           "contentGap": 2
+        },
+        "textArea": {
+          "paddingBlock": 12
         }
       },
       "44": {
@@ -71,6 +74,9 @@
           "paddingInline": 12,
           "inputPaddingInline": 6,
           "contentGap": 2
+        },
+        "textArea": {
+          "paddingBlock": 12
         }
       },
       "40": {
@@ -92,6 +98,9 @@
           "paddingInline": 10,
           "inputPaddingInline": 6,
           "contentGap": 2
+        },
+        "textArea": {
+          "paddingBlock": 10
         }
       },
       "36": {
@@ -113,6 +122,9 @@
           "paddingInline": 8,
           "inputPaddingInline": 4,
           "contentGap": 2
+        },
+        "textArea": {
+          "paddingBlock": 8
         }
       },
       "32": {
@@ -134,6 +146,9 @@
           "paddingInline": 8,
           "inputPaddingInline": 4,
           "contentGap": 2
+        },
+        "textArea": {
+          "paddingBlock": 8
         }
       },
       "28": {
@@ -155,6 +170,9 @@
           "paddingInline": 6,
           "inputPaddingInline": 4,
           "contentGap": 2
+        },
+        "textArea": {
+          "paddingBlock": 6
         }
       }
     },
@@ -2558,6 +2576,769 @@
         "disabled": "isDisabled disables the native input; skeleton is disabled and aria-hidden.",
         "pending": "isPending sets aria-busy on the input and shows a spinner in the icon-after place; the input stays editable.",
         "clear": "The clear button is a plain <button type=\"button\" aria-label=\"Clear\"> in the tab order only while visible; it clears the value (onChange(\"\")) and moves focus back to the input. Mouse press does not take focus from the input. The hit area is 24 x 24 px."
+      }
+    },
+    {
+      "id": "text-area",
+      "name": "Textarea",
+      "status": "placeholder",
+      "notes": "Implemented in @goodlam/react (t68u): the TextField, taller. RAC TextField + TextArea + Label + Group + Text (description) + FieldError, styled only by --gd-text-area-* variables. Spec from Evgeny: the TextField states (hover, focus, loading, skeleton, disabled, danger), placeholder and filled, sizes 48/44/40/36/32/28 with the TextField paddings, radius and type, label 13 and helper 11, high contrast, an adjustable height with a drag handle at the bottom-right, min and max height as props and tokens, a character counter at the right of the helper row when maxLength is set. Most tokens alias text-field.* so the two stay identical in every theme; new: height.min / height.max, padding-block, handle.*, counter.*, transition.* (motion tokens). The height range, the handle visuals, the soft limit and the keyboard step are proposals. Figma component set Textarea on its own page: Size x State x Content, with Label and Helper / counter booleans. Rules: packages/spec/rules/text-area.rules.md.",
+      "package": "@goodlam/react",
+      "exportName": "TextArea",
+      "import": "@goodlam/react/textarea",
+      "base": {
+        "library": "react-aria-components",
+        "exportName": "TextField",
+        "import": "react-aria-components/TextField",
+        "notes": "Wraps RAC TextField with Label, Group (role presentation, for hover and focus-within), TextArea, Text slot=description and FieldError. ref goes to the textarea (React 19 prop)."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "RAC TextField: a vertical stack (text-area.gap).",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "label",
+          "description": "RAC Label, associated with the textarea. Optional: hide it visually with isLabelHidden, or omit it and pass aria-label (Figma boolean Label).",
+          "element": "label",
+          "required": false
+        },
+        {
+          "id": "field",
+          "description": "RAC Group: the box with fill, outside stroke and radius. Height between text-area.height.min and text-area.height.max (default: min); overflow hidden.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "layer",
+          "description": "State-layer overlay; opacity follows hover (role state-layer.opacity.hover).",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "input",
+          "description": "RAC TextArea: value, placeholder and caret. Fills the field; scrolls inside it when the text is longer.",
+          "element": "textarea",
+          "required": true
+        },
+        {
+          "id": "spinner",
+          "description": "Loading spinner at the top-right of the field.",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "handle",
+          "description": "Resize handle at the bottom-right: a focusable separator with two diagonal strokes (text-area.handle.size) in a 24 x 24 hit area (text-area.handle.hit-size). Drag changes the height between min and max. Hidden while disabled or skeleton, and with isResizable={false}.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "helper",
+          "description": "Helper text (description) or, while invalid, the error message (errorMessage, RAC FieldError). Left of the helper row.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "counter",
+          "description": "Character counter at the right of the helper row, for example 42/200. Shown when maxLength is set; danger color while the text is longer than the limit (Figma boolean Helper / counter).",
+          "element": "span",
+          "required": false
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["48", "44", "40", "36", "32", "28"],
+          "default": "40",
+          "status": "placeholder",
+          "notes": "t68u (Evgeny): the same sizes as TextField and Button. The size sets text, paddings and radius; the height is set by the min / max range and the handle."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "text-field",
+          "description": "Rest."
+        },
+        {
+          "id": "hovered",
+          "source": "react-aria-components",
+          "prop": "isHovered",
+          "description": "State-layer overlay, like TextField."
+        },
+        {
+          "id": "focus-within",
+          "source": "text-field",
+          "prop": "isFocusWithin",
+          "description": "The stroke turns text-area.border.color.focus; the caret is brand."
+        },
+        {
+          "id": "disabled",
+          "source": "react-aria-components",
+          "prop": "isDisabled",
+          "description": "Disabled fill and text; the handle is hidden."
+        },
+        {
+          "id": "pending",
+          "source": "text-field",
+          "prop": "isPending",
+          "description": "Figma state name: Loading. Spinner at the top-right, aria-busy; the field stays editable."
+        },
+        {
+          "id": "skeleton",
+          "source": "text-field",
+          "prop": "isSkeleton",
+          "description": "Figma state name: Skeleton. Box, label, helper and counter in the skeleton fill; disabled and aria-hidden."
+        },
+        {
+          "id": "invalid",
+          "source": "react-aria-components",
+          "prop": "isInvalid",
+          "description": "Figma state name: Danger. Danger stroke and helper / error color; aria-invalid. Also set automatically when the text is longer than maxLength."
+        },
+        {
+          "id": "exceeded",
+          "source": "evgeny-t68u",
+          "description": "The text is longer than maxLength (soft limit): the counter turns danger and the field becomes invalid. Not reachable with isLimitEnforced."
+        },
+        {
+          "id": "resizing",
+          "source": "derived-t68u",
+          "description": "The handle is dragged or focused: the grip turns text-area.handle.color.active."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "gap",
+          "token": "{text-area.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "font-family",
+          "token": "{text-area.font.family}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "font-weight",
+          "token": "{text-area.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "property": "font-size",
+          "token": "{text-area.label.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "property": "line-height",
+          "token": "{text-area.label.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "property": "color",
+          "token": "{text-area.label.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "property": "border-width",
+          "token": "{text-area.border.width}",
+          "status": "placeholder",
+          "notes": "Outside stroke (box-shadow), as in Figma."
+        },
+        {
+          "part": "field",
+          "property": "background",
+          "token": "{text-area.background.color.default}",
+          "status": "placeholder",
+          "state": "default"
+        },
+        {
+          "part": "field",
+          "property": "border-color",
+          "token": "{text-area.border.color.default}",
+          "status": "placeholder",
+          "state": "default"
+        },
+        {
+          "part": "field",
+          "property": "border-color",
+          "token": "{text-area.border.color.focus}",
+          "status": "placeholder",
+          "state": "focus-within"
+        },
+        {
+          "part": "field",
+          "property": "min-height",
+          "token": "{text-area.height.min}",
+          "status": "placeholder",
+          "notes": "Also the default height. The minHeight prop overrides it."
+        },
+        {
+          "part": "field",
+          "property": "max-height",
+          "token": "{text-area.height.max}",
+          "status": "placeholder",
+          "notes": "The maxHeight prop overrides it."
+        },
+        {
+          "part": "layer",
+          "property": "background",
+          "token": "{text-area.state-layer.color}",
+          "status": "placeholder",
+          "state": "hovered"
+        },
+        {
+          "part": "layer",
+          "property": "opacity",
+          "token": "{text-area.state-layer.opacity.hover}",
+          "status": "placeholder",
+          "state": "hovered"
+        },
+        {
+          "part": "field",
+          "property": "background",
+          "token": "{text-area.background.color.disabled}",
+          "status": "placeholder",
+          "state": "disabled"
+        },
+        {
+          "part": "field",
+          "property": "background",
+          "token": "{text-area.background.color.skeleton}",
+          "status": "placeholder",
+          "state": "skeleton"
+        },
+        {
+          "part": "field",
+          "property": "border-color",
+          "token": "{text-area.danger.border.color}",
+          "status": "placeholder",
+          "state": "invalid"
+        },
+        {
+          "part": "field",
+          "property": "transition-duration",
+          "token": "{text-area.transition.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "property": "transition-timing-function",
+          "token": "{text-area.transition.easing}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "property": "color",
+          "token": "{text-area.value.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "property": "placeholder-color",
+          "token": "{text-area.placeholder.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "property": "caret-color",
+          "token": "{text-area.caret.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "property": "color",
+          "token": "{text-area.foreground.color.disabled}",
+          "status": "placeholder",
+          "state": "disabled"
+        },
+        {
+          "part": "spinner",
+          "property": "color",
+          "token": "{text-area.spinner.color}",
+          "status": "placeholder",
+          "state": "pending"
+        },
+        {
+          "part": "handle",
+          "property": "size",
+          "token": "{text-area.handle.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "handle",
+          "property": "hit-size",
+          "token": "{text-area.handle.hit-size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "handle",
+          "property": "color",
+          "token": "{text-area.handle.color.default}",
+          "status": "placeholder",
+          "state": "default"
+        },
+        {
+          "part": "handle",
+          "property": "color",
+          "token": "{text-area.handle.color.active}",
+          "status": "placeholder",
+          "state": "active"
+        },
+        {
+          "part": "helper",
+          "property": "font-size",
+          "token": "{text-area.helper.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "helper",
+          "property": "line-height",
+          "token": "{text-area.helper.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "helper",
+          "property": "color",
+          "token": "{text-area.helper.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "helper",
+          "property": "color",
+          "token": "{text-area.danger.helper.color}",
+          "status": "placeholder",
+          "state": "invalid"
+        },
+        {
+          "part": "counter",
+          "property": "font-size",
+          "token": "{text-area.counter.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "counter",
+          "property": "line-height",
+          "token": "{text-area.counter.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "counter",
+          "property": "gap",
+          "token": "{text-area.counter.gap}",
+          "status": "placeholder",
+          "notes": "Smallest gap between the helper text and the counter."
+        },
+        {
+          "part": "counter",
+          "property": "color",
+          "token": "{text-area.counter.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "counter",
+          "property": "color",
+          "token": "{text-area.counter.color.exceeded}",
+          "status": "placeholder",
+          "state": "exceeded"
+        },
+        {
+          "part": "field",
+          "property": "padding-inline",
+          "token": "{text-area.size.48.padding-inline}",
+          "status": "placeholder",
+          "variant": {
+            "size": "48"
+          }
+        },
+        {
+          "part": "input",
+          "property": "padding-inline",
+          "token": "{text-area.size.48.input.padding-inline}",
+          "status": "placeholder",
+          "variant": {
+            "size": "48"
+          }
+        },
+        {
+          "part": "input",
+          "property": "padding-block",
+          "token": "{text-area.size.48.padding-block}",
+          "status": "placeholder",
+          "variant": {
+            "size": "48"
+          }
+        },
+        {
+          "part": "field",
+          "property": "border-radius",
+          "token": "{text-area.size.48.border.radius}",
+          "status": "placeholder",
+          "variant": {
+            "size": "48"
+          }
+        },
+        {
+          "part": "input",
+          "property": "font-size",
+          "token": "{text-area.size.48.font.size}",
+          "status": "placeholder",
+          "variant": {
+            "size": "48"
+          }
+        },
+        {
+          "part": "input",
+          "property": "line-height",
+          "token": "{text-area.size.48.line-height}",
+          "status": "placeholder",
+          "variant": {
+            "size": "48"
+          }
+        },
+        {
+          "part": "spinner",
+          "property": "size",
+          "token": "{text-area.size.48.icon.size}",
+          "status": "placeholder",
+          "variant": {
+            "size": "48"
+          }
+        },
+        {
+          "part": "field",
+          "property": "padding-inline",
+          "token": "{text-area.size.44.padding-inline}",
+          "status": "placeholder",
+          "variant": {
+            "size": "44"
+          }
+        },
+        {
+          "part": "input",
+          "property": "padding-inline",
+          "token": "{text-area.size.44.input.padding-inline}",
+          "status": "placeholder",
+          "variant": {
+            "size": "44"
+          }
+        },
+        {
+          "part": "input",
+          "property": "padding-block",
+          "token": "{text-area.size.44.padding-block}",
+          "status": "placeholder",
+          "variant": {
+            "size": "44"
+          }
+        },
+        {
+          "part": "field",
+          "property": "border-radius",
+          "token": "{text-area.size.44.border.radius}",
+          "status": "placeholder",
+          "variant": {
+            "size": "44"
+          }
+        },
+        {
+          "part": "input",
+          "property": "font-size",
+          "token": "{text-area.size.44.font.size}",
+          "status": "placeholder",
+          "variant": {
+            "size": "44"
+          }
+        },
+        {
+          "part": "input",
+          "property": "line-height",
+          "token": "{text-area.size.44.line-height}",
+          "status": "placeholder",
+          "variant": {
+            "size": "44"
+          }
+        },
+        {
+          "part": "spinner",
+          "property": "size",
+          "token": "{text-area.size.44.icon.size}",
+          "status": "placeholder",
+          "variant": {
+            "size": "44"
+          }
+        },
+        {
+          "part": "field",
+          "property": "padding-inline",
+          "token": "{text-area.size.40.padding-inline}",
+          "status": "placeholder",
+          "variant": {
+            "size": "40"
+          }
+        },
+        {
+          "part": "input",
+          "property": "padding-inline",
+          "token": "{text-area.size.40.input.padding-inline}",
+          "status": "placeholder",
+          "variant": {
+            "size": "40"
+          }
+        },
+        {
+          "part": "input",
+          "property": "padding-block",
+          "token": "{text-area.size.40.padding-block}",
+          "status": "placeholder",
+          "variant": {
+            "size": "40"
+          }
+        },
+        {
+          "part": "field",
+          "property": "border-radius",
+          "token": "{text-area.size.40.border.radius}",
+          "status": "placeholder",
+          "variant": {
+            "size": "40"
+          }
+        },
+        {
+          "part": "input",
+          "property": "font-size",
+          "token": "{text-area.size.40.font.size}",
+          "status": "placeholder",
+          "variant": {
+            "size": "40"
+          }
+        },
+        {
+          "part": "input",
+          "property": "line-height",
+          "token": "{text-area.size.40.line-height}",
+          "status": "placeholder",
+          "variant": {
+            "size": "40"
+          }
+        },
+        {
+          "part": "spinner",
+          "property": "size",
+          "token": "{text-area.size.40.icon.size}",
+          "status": "placeholder",
+          "variant": {
+            "size": "40"
+          }
+        },
+        {
+          "part": "field",
+          "property": "padding-inline",
+          "token": "{text-area.size.36.padding-inline}",
+          "status": "placeholder",
+          "variant": {
+            "size": "36"
+          }
+        },
+        {
+          "part": "input",
+          "property": "padding-inline",
+          "token": "{text-area.size.36.input.padding-inline}",
+          "status": "placeholder",
+          "variant": {
+            "size": "36"
+          }
+        },
+        {
+          "part": "input",
+          "property": "padding-block",
+          "token": "{text-area.size.36.padding-block}",
+          "status": "placeholder",
+          "variant": {
+            "size": "36"
+          }
+        },
+        {
+          "part": "field",
+          "property": "border-radius",
+          "token": "{text-area.size.36.border.radius}",
+          "status": "placeholder",
+          "variant": {
+            "size": "36"
+          }
+        },
+        {
+          "part": "input",
+          "property": "font-size",
+          "token": "{text-area.size.36.font.size}",
+          "status": "placeholder",
+          "variant": {
+            "size": "36"
+          }
+        },
+        {
+          "part": "input",
+          "property": "line-height",
+          "token": "{text-area.size.36.line-height}",
+          "status": "placeholder",
+          "variant": {
+            "size": "36"
+          }
+        },
+        {
+          "part": "spinner",
+          "property": "size",
+          "token": "{text-area.size.36.icon.size}",
+          "status": "placeholder",
+          "variant": {
+            "size": "36"
+          }
+        },
+        {
+          "part": "field",
+          "property": "padding-inline",
+          "token": "{text-area.size.32.padding-inline}",
+          "status": "placeholder",
+          "variant": {
+            "size": "32"
+          }
+        },
+        {
+          "part": "input",
+          "property": "padding-inline",
+          "token": "{text-area.size.32.input.padding-inline}",
+          "status": "placeholder",
+          "variant": {
+            "size": "32"
+          }
+        },
+        {
+          "part": "input",
+          "property": "padding-block",
+          "token": "{text-area.size.32.padding-block}",
+          "status": "placeholder",
+          "variant": {
+            "size": "32"
+          }
+        },
+        {
+          "part": "field",
+          "property": "border-radius",
+          "token": "{text-area.size.32.border.radius}",
+          "status": "placeholder",
+          "variant": {
+            "size": "32"
+          }
+        },
+        {
+          "part": "input",
+          "property": "font-size",
+          "token": "{text-area.size.32.font.size}",
+          "status": "placeholder",
+          "variant": {
+            "size": "32"
+          }
+        },
+        {
+          "part": "input",
+          "property": "line-height",
+          "token": "{text-area.size.32.line-height}",
+          "status": "placeholder",
+          "variant": {
+            "size": "32"
+          }
+        },
+        {
+          "part": "spinner",
+          "property": "size",
+          "token": "{text-area.size.32.icon.size}",
+          "status": "placeholder",
+          "variant": {
+            "size": "32"
+          }
+        },
+        {
+          "part": "field",
+          "property": "padding-inline",
+          "token": "{text-area.size.28.padding-inline}",
+          "status": "placeholder",
+          "variant": {
+            "size": "28"
+          }
+        },
+        {
+          "part": "input",
+          "property": "padding-inline",
+          "token": "{text-area.size.28.input.padding-inline}",
+          "status": "placeholder",
+          "variant": {
+            "size": "28"
+          }
+        },
+        {
+          "part": "input",
+          "property": "padding-block",
+          "token": "{text-area.size.28.padding-block}",
+          "status": "placeholder",
+          "variant": {
+            "size": "28"
+          }
+        },
+        {
+          "part": "field",
+          "property": "border-radius",
+          "token": "{text-area.size.28.border.radius}",
+          "status": "placeholder",
+          "variant": {
+            "size": "28"
+          }
+        },
+        {
+          "part": "input",
+          "property": "font-size",
+          "token": "{text-area.size.28.font.size}",
+          "status": "placeholder",
+          "variant": {
+            "size": "28"
+          }
+        },
+        {
+          "part": "input",
+          "property": "line-height",
+          "token": "{text-area.size.28.line-height}",
+          "status": "placeholder",
+          "variant": {
+            "size": "28"
+          }
+        },
+        {
+          "part": "spinner",
+          "property": "size",
+          "token": "{text-area.size.28.icon.size}",
+          "status": "placeholder",
+          "variant": {
+            "size": "28"
+          }
+        }
+      ],
+      "a11y": {
+        "role": "textbox (multi-line)",
+        "name": "Accessible name from the label (RAC Label, associated automatically; isLabelHidden keeps it for assistive tech), or aria-label / aria-labelledby when there is no label.",
+        "keyboard": "Native textarea editing; Tab moves focus in and out. The resize handle is a Tab stop: ArrowDown / ArrowUp change the height by one line, Home / End jump to the minimum / maximum (proposal).",
+        "focus": "Focus-within turns the field stroke text-area.border.color.focus; the caret uses text-area.caret.color. The focused handle draws an inset focus stroke.",
+        "disabled": "isDisabled disables the native textarea and removes the handle; skeleton is disabled and aria-hidden.",
+        "pending": "isPending sets aria-busy on the textarea and shows a spinner; the textarea stays editable.",
+        "handle": "The handle is role=separator aria-orientation=horizontal with aria-label Resize and aria-valuemin / aria-valuemax / aria-valuenow in px (the window splitter pattern). Pointer capture keeps the drag going outside the handle; touch-action none.",
+        "counter": "The counter is a description of the textarea (aria-describedby), read on focus as '42 of 200 characters', not on every key stroke. The visible '42/200' is aria-hidden.",
+        "motion": "State changes animate over text-area.transition.* (aliases of motion.duration.fast and motion.easing.standard); height changes by the handle are not animated; prefers-reduced-motion collapses the durations to 0ms."
       }
     }
   ]

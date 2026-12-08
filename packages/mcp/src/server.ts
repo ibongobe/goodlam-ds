@@ -354,6 +354,42 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
           })
           .optional()
           .describe("A TextField to check against the STRICT TextField rules"),
+        textArea: z
+          .object({
+            size: z
+              .string()
+              .optional()
+              .describe("Textarea size: 48, 44, 40, 36, 32, or 28"),
+            cssHeight: z
+              .union([z.string(), z.number()])
+              .optional()
+              .describe(
+                "Any height, min-height, max-height or rows set with CSS on the field",
+              ),
+            minHeight: z.number().optional().describe("minHeight prop, px"),
+            maxHeight: z.number().optional().describe("maxHeight prop, px"),
+            hasLabel: z
+              .boolean()
+              .optional()
+              .describe("A visible or visually hidden label is present"),
+            ariaLabel: z.boolean().optional().describe("aria-label is present"),
+            customCounter: z
+              .boolean()
+              .optional()
+              .describe("A limit is shown without the maxLength prop"),
+            customTransition: z
+              .boolean()
+              .optional()
+              .describe("Own transition, animation, duration or easing"),
+            highContrastOverride: z
+              .boolean()
+              .optional()
+              .describe(
+                "Colors, borders or shadows set on the field to fake high contrast",
+              ),
+          })
+          .optional()
+          .describe("A Textarea to check against the STRICT Textarea rules"),
         formLayout: z
           .object({
             direction: z.enum(["vertical", "horizontal"]).optional(),
@@ -402,6 +438,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
       scope,
       group,
       textField,
+      textArea,
       formLayout,
     }) =>
       jsonResult(
@@ -412,6 +449,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
           scope,
           group,
           textField,
+          textArea,
           formLayout,
         }),
       ),

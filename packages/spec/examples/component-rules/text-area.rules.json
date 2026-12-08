@@ -1,0 +1,518 @@
+{
+  "$schema": "../../schemas/component-rules.schema.json",
+  "meta": {
+    "documentType": "component-rules",
+    "version": "0.1.0",
+    "status": "proposal",
+    "notes": "Machine mirror of packages/spec/rules/text-area.rules.md, which is the source of truth for Textarea placement rules. Used by MCP check_violations (input: textArea) and by the live Do / Don't examples in the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny (t60u, t62u, t68u); the rest are proposals for review."
+  },
+  "componentId": "text-area",
+  "purpose": {
+    "summary": "Multi-line text input: the TextField, taller, with an optional label, helper text, a character counter at the right of the helper row (when maxLength is set) and a drag handle at the bottom-right. Sizes 48, 44, 40 (default), 36, 32, 28. States: default, hover, focus, loading, skeleton, disabled, danger.",
+    "whenToUse": [
+      "Text that runs over more than one line: comments, descriptions, messages, feedback, notes.",
+      "When the user may need room to write a long answer and to make the field larger."
+    ]
+  },
+  "whenNotToUse": [
+    {
+      "case": "A single line such as a name, an email, an ID or a search term: use the TextField."
+    },
+    {
+      "case": "Rich text, mentions or formatting (no editor component yet, stop and ask)."
+    },
+    {
+      "case": "A field that grows with its content without limit (auto-grow is not designed yet, stop and ask)."
+    }
+  ],
+  "contentRules": [
+    {
+      "id": "text-area-content-real-copy",
+      "summary": "Labels, placeholders, helper and error texts come from the product copy. No lorem, no “Placeholder” or “Label” in shipped UI or in state examples.",
+      "severity": "error"
+    },
+    {
+      "id": "text-area-content-counter-limit",
+      "summary": "Set maxLength to the real limit of the product or the API, not to a round number that looks good (proposal).",
+      "severity": "warning"
+    }
+  ],
+  "do": [
+    "Put a visible label above the field, or hide it with isLabelHidden and keep the accessible name (proposal).",
+    "Show a character limit with maxLength; keep the helper text for guidance (proposal).",
+    "Leave the height range and the handle to the component; pass minHeight, maxHeight or defaultHeight only when the content needs another range (proposal).",
+    "Take every style from text-area.* tokens; the component already does this."
+  ],
+  "dont": [
+    "Do not use the placeholder as the label (proposal).",
+    "Do not override the field height, padding, radius, colors, font, transition or handle.",
+    "Do not invent sizes, a second resize handle or a second counter."
+  ],
+  "antiSlop": [
+    {
+      "id": "use-tokens-not-raw-values",
+      "howItApplies": "Every Textarea style comes from text-area.* tokens; no raw px, hex or ms in scenarios."
+    },
+    {
+      "id": "no-generic-lorem-in-states",
+      "howItApplies": "State examples use real labels, values and error messages."
+    },
+    {
+      "id": "stop-on-missing-data",
+      "howItApplies": "If a needed size, state, limit or copy is not in the system, stop and ask."
+    }
+  ],
+  "prohibitions": [
+    {
+      "id": "text-area-designed-sizes",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Use one of the Textarea sizes 48, 44, 40, 36, 32 or 28 (the TextField and Button sizes). The size sets text, paddings and radius; do not restyle the field to look smaller or larger."
+    },
+    {
+      "id": "text-area-height-range",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Set the height only through the minHeight, maxHeight and defaultHeight props (px) or the text-area.height.* tokens. Never set height, min-height, max-height, rows or CSS resize on the field, and keep minHeight not larger than maxHeight."
+    },
+    {
+      "id": "text-area-accessible-name",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Give every Textarea an accessible name: a visible label, a visually hidden label (isLabelHidden), or aria-label. The placeholder is never the only name."
+    },
+    {
+      "id": "text-area-counter-from-max-length",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Show a character limit with the maxLength prop. The counter at the right of the helper row, the danger color past the limit and the screen-reader text come with it. Do not build a separate counter or put the count in the helper text."
+    },
+    {
+      "id": "text-area-high-contrast",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows. The Textarea follows the theme: never set colors, borders or shadows on it to fake or to switch off high contrast."
+    },
+    {
+      "id": "text-area-motion-tokens",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Animate only through the text-area.transition.* tokens (motion.duration.fast with motion.easing.standard). Do not add transition, animation, duration or easing classes, and do not animate the height."
+    }
+  ],
+  "agentInstructions": {
+    "must": [
+      "Give every Textarea an accessible name: a visible label, isLabelHidden with a label, or aria-label (proposal).",
+      "Pass isInvalid together with an errorMessage that says how to fix the text (proposal).",
+      "Use maxLength for a character limit and let the component show the counter (proposal).",
+      "Pick the size from the row: the same size as the other fields and buttons around it (proposal)."
+    ],
+    "mustNot": [
+      "Set a height, padding, radius, color, font, transition or resize on the field.",
+      "Use the placeholder as the only label (proposal).",
+      "Build a custom counter, handle or high-contrast style."
+    ],
+    "stopWhen": [
+      "The design needs a size outside 48-28, a field that grows without limit (auto-grow), rich text or an action inside the field.",
+      "Spacing between stacked fields is needed beyond the accepted 16 px (see form-layout.rules.md); the other gaps are proposals.",
+      "The label, helper, counter limit or error copy is not provided and cannot be taken from the product copy."
+    ]
+  },
+  "groupRules": [
+    {
+      "id": "text-area-designed-sizes",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Use one of the Textarea sizes 48, 44, 40, 36, 32 or 28 (the TextField and Button sizes). The size sets text, paddings and radius; do not restyle the field to look smaller or larger.",
+      "rationale": "Evgeny (t68u): the Textarea has the same sizes, paddings, radius and type as the TextField. The height is not part of the size: it comes from the height range and the handle.",
+      "mcpCheck": "text-area-designed-sizes",
+      "do": {
+        "label": "A 36 px Textarea in a compact panel",
+        "areas": [
+          {
+            "label": "Comment",
+            "placeholder": "Add a comment",
+            "size": "36"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Textarea squeezed to a 30 px size with a custom class",
+        "notes": "Not rendered: 30 is not a Textarea size, and a class that changes the text, paddings or radius breaks the token contract."
+      }
+    },
+    {
+      "id": "text-area-height-range",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Set the height only through the minHeight, maxHeight and defaultHeight props (px) or the text-area.height.* tokens. Never set height, min-height, max-height, rows or CSS resize on the field, and keep minHeight not larger than maxHeight.",
+      "rationale": "The field starts at text-area.height.min (80 px) and the user drags the handle up to text-area.height.max (256 px); beyond that the text scrolls inside. A second height mechanism fights the handle and the tokens. Defaults are a proposal.",
+      "mcpCheck": "text-area-height-range",
+      "do": {
+        "label": "A taller field for long answers",
+        "areas": [
+          {
+            "label": "Describe the problem",
+            "placeholder": "What happened?",
+            "minHeight": 120,
+            "maxHeight": 320
+          }
+        ]
+      },
+      "dont": {
+        "label": "Fixed height set with a class, handle dragged past it",
+        "notes": "Not rendered: a class such as h-[300px] or an inline height breaks the handle range and ignores the tokens."
+      }
+    },
+    {
+      "id": "text-area-accessible-name",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Give every Textarea an accessible name: a visible label, a visually hidden label (isLabelHidden), or aria-label. The placeholder is never the only name.",
+      "rationale": "Evgeny (t67u) wants the label to be optional, so the name has to come from somewhere else when it is hidden (WCAG 1.3.1, 4.1.2). The placeholder disappears as soon as the user types.",
+      "mcpCheck": "text-area-accessible-name",
+      "do": {
+        "label": "Hidden label that is still named",
+        "areas": [
+          {
+            "label": "Reply",
+            "hideLabel": true,
+            "placeholder": "Write a reply"
+          }
+        ]
+      },
+      "dont": {
+        "label": "No label, no aria-label",
+        "areas": [
+          {
+            "placeholder": "Write a reply",
+            "notes": "The textarea has no accessible name."
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-area-counter-from-max-length",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Show a character limit with the maxLength prop. The counter at the right of the helper row, the danger color past the limit and the screen-reader text come with it. Do not build a separate counter or put the count in the helper text.",
+      "rationale": "Evgeny (t68u): the counter sits in the description row at the right, like 42/200, and turns danger when exceeded. One counter keeps the format, the colors and the announcement the same everywhere.",
+      "mcpCheck": "text-area-counter-from-max-length",
+      "do": {
+        "label": "Counter from maxLength",
+        "areas": [
+          {
+            "label": "Bio",
+            "value": "Product designer in Berlin.",
+            "maxLength": 200,
+            "description": "Shown on your public profile."
+          }
+        ]
+      },
+      "dont": {
+        "label": "Count typed into the helper text",
+        "areas": [
+          {
+            "label": "Bio",
+            "value": "Product designer in Berlin.",
+            "description": "27 of 200 characters",
+            "notes": "A hand-made counter does not turn danger or reach assistive tech."
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-area-high-contrast",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows. The Textarea follows the theme: never set colors, borders or shadows on it to fake or to switch off high contrast.",
+      "rationale": "Evgeny (t60u): high contrast is an accessibility mode of the whole theme (data-mode=high-contrast on the root), not a per-component prop. The Textarea tokens alias the TextField tokens, so the stroke, handle, counter and text colors follow the HC theme with no extra override.",
+      "mcpCheck": "text-area-high-contrast",
+      "do": {
+        "label": "Plain Textarea; the theme switches it to high contrast",
+        "areas": [
+          {
+            "label": "Comment",
+            "placeholder": "Add a comment"
+          }
+        ]
+      },
+      "dont": {
+        "label": "A hard-coded border color or shadow to make one field look high contrast",
+        "notes": "Not rendered: a class or style that sets colors or shadows on the field breaks the token contract; set data-mode=high-contrast on the theme root instead."
+      }
+    },
+    {
+      "id": "text-area-motion-tokens",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Animate only through the text-area.transition.* tokens (motion.duration.fast with motion.easing.standard). Do not add transition, animation, duration or easing classes, and do not animate the height.",
+      "rationale": "Evgeny (t62u): components animate only through the motion tokens; standard easing is for color and state changes. The tokens are design tokens, not a user setting. The handle changes the height directly, so the field follows the pointer.",
+      "mcpCheck": "text-area-motion-tokens",
+      "do": {
+        "label": "Plain Textarea; hover, focus and danger fade by the tokens",
+        "areas": [
+          {
+            "label": "Comment",
+            "placeholder": "Add a comment",
+            "state": "focus"
+          }
+        ]
+      },
+      "dont": {
+        "label": "A custom 500 ms ease-in-out transition on the field",
+        "notes": "Not rendered: a class that sets its own duration or easing bypasses the motion tokens and ignores prefers-reduced-motion."
+      }
+    },
+    {
+      "id": "text-area-multi-line-only",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Use the Textarea for text that runs over more than one line (comments, descriptions, messages). A name, an email or a search term is a TextField.",
+      "rationale": "A tall box for a one-word answer wastes space and suggests a long answer is expected.",
+      "do": {
+        "label": "A comment is multi-line",
+        "areas": [
+          {
+            "label": "Comment",
+            "placeholder": "Add a comment"
+          }
+        ]
+      },
+      "dont": {
+        "label": "A first name in a Textarea",
+        "areas": [
+          {
+            "label": "First name",
+            "value": "Anna"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-area-keep-handle",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Keep the resize handle on (isResizable, default true). Turn it off only where the layout fixes the height, for example a composer docked to the bottom of a chat.",
+      "rationale": "People type longer answers than a designer expects, and the handle lets them see all of it. A fixed height with the handle off hides text behind a scrollbar.",
+      "do": {
+        "label": "Handle on for a free-form answer",
+        "areas": [
+          {
+            "label": "Feedback",
+            "placeholder": "Tell us more",
+            "value": "The export button is hard to find."
+          }
+        ]
+      },
+      "dont": {
+        "label": "Handle off on a long free-form answer",
+        "areas": [
+          {
+            "label": "Feedback",
+            "value": "The export button is hard to find.",
+            "resizable": false,
+            "notes": "The user cannot make the field larger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-area-soft-limit",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Prefer the soft limit (maxLength alone): the counter and the field turn danger when the text is too long and the user decides what to cut. Add isLimitEnforced only when the server cuts the text anyway.",
+      "rationale": "With the native limit, a long paste is cut silently and the counter never shows the overflow. The soft limit keeps the whole text visible and says by how much it is over.",
+      "do": {
+        "label": "Soft limit: the overflow is visible",
+        "areas": [
+          {
+            "label": "Summary",
+            "value": "A short summary that is a little too long for the field.",
+            "maxLength": 40,
+            "state": "danger",
+            "errorMessage": "Cut the summary to 40 characters."
+          }
+        ]
+      },
+      "dont": {
+        "label": "Hard limit that silently cuts a pasted text",
+        "areas": [
+          {
+            "label": "Summary",
+            "value": "A short summary that is a little too long for",
+            "maxLength": 40,
+            "enforceLimit": true,
+            "notes": "The pasted text was cut with no message."
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-area-hide-label-sparingly",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Hide the label only where the surrounding UI names the field (a reply box under a comment, a chat composer). Keep the visible label in forms.",
+      "rationale": "Evgeny (t67u): the label can be turned off. A visible label stays the best name for a field in a form (WCAG 3.3.2); a hidden one still needs isLabelHidden or aria-label.",
+      "do": {
+        "label": "Reply box under a comment, label hidden",
+        "areas": [
+          {
+            "label": "Reply",
+            "hideLabel": true,
+            "placeholder": "Write a reply"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Form field with the label hidden",
+        "areas": [
+          {
+            "label": "Shipping notes",
+            "hideLabel": true,
+            "placeholder": "Shipping notes",
+            "notes": "A form field without a visible name."
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-area-error-message",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "In the danger state, say what is wrong and how to fix it in errorMessage under the field. Do not rely on the red stroke or the red counter alone.",
+      "rationale": "Color alone does not explain the error (WCAG 1.4.1, 3.3.1). errorMessage is announced with the field.",
+      "do": {
+        "label": "Specific error message",
+        "areas": [
+          {
+            "label": "Comment",
+            "value": "ok",
+            "state": "danger",
+            "errorMessage": "Write at least 20 characters so we can act on it."
+          }
+        ]
+      },
+      "dont": {
+        "label": "Red stroke, no message",
+        "areas": [
+          {
+            "label": "Comment",
+            "value": "ok",
+            "state": "danger"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-area-disabled-needs-reason",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Do not disable a Textarea without saying why. Put the reason in the helper text.",
+      "rationale": "Disabled fields are not focusable and give no feedback. Same rule as TextField.",
+      "do": {
+        "label": "Disabled with a reason",
+        "areas": [
+          {
+            "label": "Notes",
+            "value": "Reviewed by finance.",
+            "state": "disabled",
+            "description": "Locked after approval."
+          }
+        ]
+      },
+      "dont": {
+        "label": "Disabled with no explanation",
+        "areas": [
+          {
+            "label": "Notes",
+            "value": "Reviewed by finance.",
+            "state": "disabled"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-area-skeleton-only-for-content",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Use skeleton only while the surrounding form is loading, never to show that a value is being checked (use loading).",
+      "rationale": "Skeleton means not yet loaded; loading means working. Same rule as TextField and Button.",
+      "do": {
+        "label": "Skeleton while the form loads",
+        "areas": [
+          {
+            "label": "Notes",
+            "state": "skeleton",
+            "description": "Shown while the profile loads."
+          }
+        ]
+      },
+      "dont": {
+        "label": "Skeleton after the user typed",
+        "areas": [
+          {
+            "label": "Notes",
+            "value": "Call back on Friday.",
+            "state": "skeleton"
+          }
+        ]
+      }
+    }
+  ],
+  "docs": {
+    "fumadocsPath": "/docs/textarea",
+    "notes": "Agent rules MD: packages/spec/rules/text-area.rules.md, served at /rules/text-area.rules.md; this JSON at /rules/text-area.rules.json."
+  },
+  "sizeUsage": [
+    {
+      "size": "48",
+      "use": "Touch-first and mobile forms (proposal, as TextField).",
+      "status": "proposal"
+    },
+    {
+      "size": "44",
+      "use": "Large forms and dialogs on touch devices (proposal, as TextField).",
+      "status": "proposal"
+    },
+    {
+      "size": "40",
+      "use": "Default size for desktop forms, dialogs and settings.",
+      "status": "accepted"
+    },
+    {
+      "size": "36",
+      "use": "Compact forms, cards and side panels (proposal, as TextField).",
+      "status": "proposal"
+    },
+    {
+      "size": "32",
+      "use": "Dense UI: comment boxes in tables and side panels (proposal, as TextField).",
+      "status": "proposal"
+    },
+    {
+      "size": "28",
+      "use": "Very dense UI: inline notes in table rows (proposal, as TextField).",
+      "status": "proposal"
+    }
+  ]
+}

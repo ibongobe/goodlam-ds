@@ -342,6 +342,72 @@ describe("TextField (t57u, t59u)", () => {
     ]);
   });
 
+  it("Textarea: rules, sizes and tokens are in the catalog", () => {
+    const result = getComponentRules(catalog, "text-area");
+    expect(result.stop).toBe(false);
+    if (result.stop) return;
+    expect(result.rulesMarkdown).toContain("# Textarea rules for agents");
+    expect(result.rulesJson?.componentId).toBe("text-area");
+    expect(result.api?.id).toBe("text-area");
+    expect(result.sizeScale).not.toBeNull();
+    const tokens = listTokens(catalog, "component").filter((t) =>
+      t.path.startsWith("text-area."),
+    );
+    expect(tokens.length).toBeGreaterThanOrEqual(80);
+    expect(tokens.map((t) => t.path)).toContain("text-area.height.min");
+    expect(tokens.map((t) => t.path)).toContain("text-area.counter.gap");
+  });
+
+  it("Textarea: every size is accepted, an undesigned size is not", () => {
+    for (const size of ["48", "44", "40", "36", "32", "28"]) {
+      const { violations } = checkViolations(catalog, { textArea: { size } });
+      expect(violations).toEqual([]);
+    }
+    const bad = checkViolations(catalog, { textArea: { size: "30" } });
+    expect(bad.violations.map((v) => v.rule)).toEqual([
+      "text-area-designed-sizes",
+    ]);
+  });
+
+  it("Textarea: reports height set with CSS and an inverted range", () => {
+    const ok = checkViolations(catalog, {
+      textArea: { minHeight: 120, maxHeight: 320 },
+    });
+    expect(ok.violations).toEqual([]);
+    const css = checkViolations(catalog, { textArea: { cssHeight: "300px" } });
+    expect(css.violations.map((v) => v.rule)).toEqual([
+      "text-area-height-range",
+    ]);
+    const inverted = checkViolations(catalog, {
+      textArea: { minHeight: 400, maxHeight: 120 },
+    });
+    expect(inverted.violations.map((v) => v.rule)).toEqual([
+      "text-area-height-range",
+    ]);
+  });
+
+  it("Textarea: needs an accessible name, maxLength for a counter, motion tokens and the HC theme", () => {
+    const named = checkViolations(catalog, {
+      textArea: { hasLabel: false, ariaLabel: true },
+    });
+    expect(named.violations).toEqual([]);
+    const result = checkViolations(catalog, {
+      textArea: {
+        hasLabel: false,
+        customCounter: true,
+        customTransition: true,
+        highContrastOverride: true,
+      },
+    });
+    expect(result.violations.map((v) => v.rule).sort()).toEqual([
+      "text-area-accessible-name",
+      "text-area-counter-from-max-length",
+      "text-area-high-contrast",
+      "text-area-motion-tokens",
+    ]);
+    for (const v of result.violations) expect(v.severity).toBe("error");
+  });
+
   it("button icon size follows the size table", () => {
     const bad = checkViolations(catalog, {
       group: { buttons: [{ variant: "accent", size: "40", iconSize: 20 }] },

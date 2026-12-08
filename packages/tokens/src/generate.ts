@@ -266,6 +266,14 @@ export function cssValue(value: unknown, token?: TokenNode): string {
     return isPercentOfFontSize(token) ? percentToEm(value) : String(value);
   }
   if (typeof value === "string") return value;
+  if (
+    Array.isArray(value) &&
+    value.length === 4 &&
+    value.every((item) => typeof item === "number")
+  ) {
+    // DTCG cubicBezier (motion easing tokens).
+    return `cubic-bezier(${value.join(", ")})`;
+  }
   if (Array.isArray(value) && value.every((item) => typeof item === "string")) {
     return value
       .map((name) => (name.includes(" ") ? `"${name}"` : name))
@@ -470,6 +478,23 @@ function generateCornerCss(): string {
 `;
 }
 
+/**
+ * prefers-reduced-motion: every motion.duration.* token collapses to 0ms, so
+ * components that animate through the motion tokens stop moving (proposal).
+ */
+function generateReducedMotionCss(defaults: Map<string, TokenNode>): string {
+  const paths = [...defaults.keys()].filter((path) =>
+    path.startsWith("motion.duration."),
+  );
+  if (paths.length === 0) return "";
+  const decls = paths.map((path) => `${cssVarName(path)}: 0ms;`);
+  return `/* Reduced motion: motion.duration.* tokens collapse to 0ms. */
+@media (prefers-reduced-motion: reduce) {
+${indentBlock(block(":root", decls))}
+}
+`;
+}
+
 export function generateTokensCss(doc: TokensDocument): string {
   const defaults = collectLayers(doc.layers);
   const typographyPaths = walkTokens(doc.layers.typography ?? {}).map(
@@ -504,6 +529,7 @@ export function generateTokensCss(doc: TokensDocument): string {
     block(":root", rootDecls).trimEnd(),
     "",
     generateCornerCss(),
+    generateReducedMotionCss(defaults),
     "/*",
     " * Theme and mode: data-theme=light|dark and data-mode=base|high-contrast.",
     " * data-contrast=standard|high is kept as a synonym (standard = base, high = high-contrast).",
@@ -623,6 +649,8 @@ function themeKey(
     return `--font-weight-gd-${path.slice("font.weight.".length)}`;
   if (path.startsWith("letter-spacing."))
     return `--tracking-gd-${path.slice("letter-spacing.".length)}`;
+  if (path.startsWith("motion.easing."))
+    return `--ease-gd-${path.slice("motion.easing.".length)}`;
   if (path.startsWith("shadow."))
     return `--shadow-gd-${path.slice("shadow.".length).replace(/\./g, "-")}`;
   if (type === "shadow") return `--shadow-gd-${tail}`;

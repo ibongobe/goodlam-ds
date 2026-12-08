@@ -248,6 +248,11 @@ export type TokenName =
   | "shadow.drop.7"
   | "shadow.drop.8"
   | "shadow.inner.1"
+  | "motion.duration.fast"
+  | "motion.duration.base"
+  | "motion.duration.slow"
+  | "motion.easing.standard"
+  | "motion.easing.emphasized"
   | "typography.size.display-xl"
   | "typography.size.display-lg"
   | "typography.size.display-md"
@@ -605,6 +610,86 @@ export type TokenName =
   | "text-field.clear.icon.color"
   | "text-field.clear.border.radius"
   | "text-field.clear.hit-size"
+  | "text-area.gap"
+  | "text-area.border.width"
+  | "text-area.border.color.default"
+  | "text-area.border.color.focus"
+  | "text-area.skeleton.radius"
+  | "text-area.font.family"
+  | "text-area.font.weight"
+  | "text-area.label.font.size"
+  | "text-area.label.line-height"
+  | "text-area.label.color"
+  | "text-area.helper.font.size"
+  | "text-area.helper.line-height"
+  | "text-area.helper.color"
+  | "text-area.value.color"
+  | "text-area.placeholder.color"
+  | "text-area.caret.color"
+  | "text-area.background.color.default"
+  | "text-area.background.color.disabled"
+  | "text-area.background.color.skeleton"
+  | "text-area.foreground.color.disabled"
+  | "text-area.state-layer.color"
+  | "text-area.state-layer.opacity.hover"
+  | "text-area.spinner.color"
+  | "text-area.danger.border.color"
+  | "text-area.danger.helper.color"
+  | "text-area.size.28.padding-inline"
+  | "text-area.size.28.input.padding-inline"
+  | "text-area.size.28.border.radius"
+  | "text-area.size.28.font.size"
+  | "text-area.size.28.line-height"
+  | "text-area.size.28.icon.size"
+  | "text-area.size.28.padding-block"
+  | "text-area.size.32.padding-inline"
+  | "text-area.size.32.input.padding-inline"
+  | "text-area.size.32.border.radius"
+  | "text-area.size.32.font.size"
+  | "text-area.size.32.line-height"
+  | "text-area.size.32.icon.size"
+  | "text-area.size.32.padding-block"
+  | "text-area.size.36.padding-inline"
+  | "text-area.size.36.input.padding-inline"
+  | "text-area.size.36.border.radius"
+  | "text-area.size.36.font.size"
+  | "text-area.size.36.line-height"
+  | "text-area.size.36.icon.size"
+  | "text-area.size.36.padding-block"
+  | "text-area.size.40.padding-inline"
+  | "text-area.size.40.input.padding-inline"
+  | "text-area.size.40.border.radius"
+  | "text-area.size.40.font.size"
+  | "text-area.size.40.line-height"
+  | "text-area.size.40.icon.size"
+  | "text-area.size.40.padding-block"
+  | "text-area.size.44.padding-inline"
+  | "text-area.size.44.input.padding-inline"
+  | "text-area.size.44.border.radius"
+  | "text-area.size.44.font.size"
+  | "text-area.size.44.line-height"
+  | "text-area.size.44.icon.size"
+  | "text-area.size.44.padding-block"
+  | "text-area.size.48.padding-inline"
+  | "text-area.size.48.input.padding-inline"
+  | "text-area.size.48.border.radius"
+  | "text-area.size.48.font.size"
+  | "text-area.size.48.line-height"
+  | "text-area.size.48.icon.size"
+  | "text-area.size.48.padding-block"
+  | "text-area.height.min"
+  | "text-area.height.max"
+  | "text-area.handle.size"
+  | "text-area.handle.hit-size"
+  | "text-area.handle.color.default"
+  | "text-area.handle.color.active"
+  | "text-area.counter.font.size"
+  | "text-area.counter.line-height"
+  | "text-area.counter.gap"
+  | "text-area.counter.color.default"
+  | "text-area.counter.color.exceeded"
+  | "text-area.transition.duration"
+  | "text-area.transition.easing"
   | "form.gap.vertical"
   | "form.gap.row"
   | "form.gap.input-text"
@@ -852,6 +937,11 @@ export type CssVarName =
   | "--gd-shadow-drop-7"
   | "--gd-shadow-drop-8"
   | "--gd-shadow-inner-1"
+  | "--gd-motion-duration-fast"
+  | "--gd-motion-duration-base"
+  | "--gd-motion-duration-slow"
+  | "--gd-motion-easing-standard"
+  | "--gd-motion-easing-emphasized"
   | "--gd-typography-size-display-xl"
   | "--gd-typography-size-display-lg"
   | "--gd-typography-size-display-md"
@@ -1209,6 +1299,86 @@ export type CssVarName =
   | "--gd-text-field-clear-icon-color"
   | "--gd-text-field-clear-border-radius"
   | "--gd-text-field-clear-hit-size"
+  | "--gd-text-area-gap"
+  | "--gd-text-area-border-width"
+  | "--gd-text-area-border-color-default"
+  | "--gd-text-area-border-color-focus"
+  | "--gd-text-area-skeleton-radius"
+  | "--gd-text-area-font-family"
+  | "--gd-text-area-font-weight"
+  | "--gd-text-area-label-font-size"
+  | "--gd-text-area-label-line-height"
+  | "--gd-text-area-label-color"
+  | "--gd-text-area-helper-font-size"
+  | "--gd-text-area-helper-line-height"
+  | "--gd-text-area-helper-color"
+  | "--gd-text-area-value-color"
+  | "--gd-text-area-placeholder-color"
+  | "--gd-text-area-caret-color"
+  | "--gd-text-area-background-color-default"
+  | "--gd-text-area-background-color-disabled"
+  | "--gd-text-area-background-color-skeleton"
+  | "--gd-text-area-foreground-color-disabled"
+  | "--gd-text-area-state-layer-color"
+  | "--gd-text-area-state-layer-opacity-hover"
+  | "--gd-text-area-spinner-color"
+  | "--gd-text-area-danger-border-color"
+  | "--gd-text-area-danger-helper-color"
+  | "--gd-text-area-size-28-padding-inline"
+  | "--gd-text-area-size-28-input-padding-inline"
+  | "--gd-text-area-size-28-border-radius"
+  | "--gd-text-area-size-28-font-size"
+  | "--gd-text-area-size-28-line-height"
+  | "--gd-text-area-size-28-icon-size"
+  | "--gd-text-area-size-28-padding-block"
+  | "--gd-text-area-size-32-padding-inline"
+  | "--gd-text-area-size-32-input-padding-inline"
+  | "--gd-text-area-size-32-border-radius"
+  | "--gd-text-area-size-32-font-size"
+  | "--gd-text-area-size-32-line-height"
+  | "--gd-text-area-size-32-icon-size"
+  | "--gd-text-area-size-32-padding-block"
+  | "--gd-text-area-size-36-padding-inline"
+  | "--gd-text-area-size-36-input-padding-inline"
+  | "--gd-text-area-size-36-border-radius"
+  | "--gd-text-area-size-36-font-size"
+  | "--gd-text-area-size-36-line-height"
+  | "--gd-text-area-size-36-icon-size"
+  | "--gd-text-area-size-36-padding-block"
+  | "--gd-text-area-size-40-padding-inline"
+  | "--gd-text-area-size-40-input-padding-inline"
+  | "--gd-text-area-size-40-border-radius"
+  | "--gd-text-area-size-40-font-size"
+  | "--gd-text-area-size-40-line-height"
+  | "--gd-text-area-size-40-icon-size"
+  | "--gd-text-area-size-40-padding-block"
+  | "--gd-text-area-size-44-padding-inline"
+  | "--gd-text-area-size-44-input-padding-inline"
+  | "--gd-text-area-size-44-border-radius"
+  | "--gd-text-area-size-44-font-size"
+  | "--gd-text-area-size-44-line-height"
+  | "--gd-text-area-size-44-icon-size"
+  | "--gd-text-area-size-44-padding-block"
+  | "--gd-text-area-size-48-padding-inline"
+  | "--gd-text-area-size-48-input-padding-inline"
+  | "--gd-text-area-size-48-border-radius"
+  | "--gd-text-area-size-48-font-size"
+  | "--gd-text-area-size-48-line-height"
+  | "--gd-text-area-size-48-icon-size"
+  | "--gd-text-area-size-48-padding-block"
+  | "--gd-text-area-height-min"
+  | "--gd-text-area-height-max"
+  | "--gd-text-area-handle-size"
+  | "--gd-text-area-handle-hit-size"
+  | "--gd-text-area-handle-color-default"
+  | "--gd-text-area-handle-color-active"
+  | "--gd-text-area-counter-font-size"
+  | "--gd-text-area-counter-line-height"
+  | "--gd-text-area-counter-gap"
+  | "--gd-text-area-counter-color-default"
+  | "--gd-text-area-counter-color-exceeded"
+  | "--gd-text-area-transition-duration"
+  | "--gd-text-area-transition-easing"
   | "--gd-form-gap-vertical"
   | "--gd-form-gap-row"
   | "--gd-form-gap-input-text"
@@ -1456,6 +1626,11 @@ export const cssVars = {
   "shadow.drop.7": "--gd-shadow-drop-7",
   "shadow.drop.8": "--gd-shadow-drop-8",
   "shadow.inner.1": "--gd-shadow-inner-1",
+  "motion.duration.fast": "--gd-motion-duration-fast",
+  "motion.duration.base": "--gd-motion-duration-base",
+  "motion.duration.slow": "--gd-motion-duration-slow",
+  "motion.easing.standard": "--gd-motion-easing-standard",
+  "motion.easing.emphasized": "--gd-motion-easing-emphasized",
   "typography.size.display-xl": "--gd-typography-size-display-xl",
   "typography.size.display-lg": "--gd-typography-size-display-lg",
   "typography.size.display-md": "--gd-typography-size-display-md",
@@ -1813,6 +1988,86 @@ export const cssVars = {
   "text-field.clear.icon.color": "--gd-text-field-clear-icon-color",
   "text-field.clear.border.radius": "--gd-text-field-clear-border-radius",
   "text-field.clear.hit-size": "--gd-text-field-clear-hit-size",
+  "text-area.gap": "--gd-text-area-gap",
+  "text-area.border.width": "--gd-text-area-border-width",
+  "text-area.border.color.default": "--gd-text-area-border-color-default",
+  "text-area.border.color.focus": "--gd-text-area-border-color-focus",
+  "text-area.skeleton.radius": "--gd-text-area-skeleton-radius",
+  "text-area.font.family": "--gd-text-area-font-family",
+  "text-area.font.weight": "--gd-text-area-font-weight",
+  "text-area.label.font.size": "--gd-text-area-label-font-size",
+  "text-area.label.line-height": "--gd-text-area-label-line-height",
+  "text-area.label.color": "--gd-text-area-label-color",
+  "text-area.helper.font.size": "--gd-text-area-helper-font-size",
+  "text-area.helper.line-height": "--gd-text-area-helper-line-height",
+  "text-area.helper.color": "--gd-text-area-helper-color",
+  "text-area.value.color": "--gd-text-area-value-color",
+  "text-area.placeholder.color": "--gd-text-area-placeholder-color",
+  "text-area.caret.color": "--gd-text-area-caret-color",
+  "text-area.background.color.default": "--gd-text-area-background-color-default",
+  "text-area.background.color.disabled": "--gd-text-area-background-color-disabled",
+  "text-area.background.color.skeleton": "--gd-text-area-background-color-skeleton",
+  "text-area.foreground.color.disabled": "--gd-text-area-foreground-color-disabled",
+  "text-area.state-layer.color": "--gd-text-area-state-layer-color",
+  "text-area.state-layer.opacity.hover": "--gd-text-area-state-layer-opacity-hover",
+  "text-area.spinner.color": "--gd-text-area-spinner-color",
+  "text-area.danger.border.color": "--gd-text-area-danger-border-color",
+  "text-area.danger.helper.color": "--gd-text-area-danger-helper-color",
+  "text-area.size.28.padding-inline": "--gd-text-area-size-28-padding-inline",
+  "text-area.size.28.input.padding-inline": "--gd-text-area-size-28-input-padding-inline",
+  "text-area.size.28.border.radius": "--gd-text-area-size-28-border-radius",
+  "text-area.size.28.font.size": "--gd-text-area-size-28-font-size",
+  "text-area.size.28.line-height": "--gd-text-area-size-28-line-height",
+  "text-area.size.28.icon.size": "--gd-text-area-size-28-icon-size",
+  "text-area.size.28.padding-block": "--gd-text-area-size-28-padding-block",
+  "text-area.size.32.padding-inline": "--gd-text-area-size-32-padding-inline",
+  "text-area.size.32.input.padding-inline": "--gd-text-area-size-32-input-padding-inline",
+  "text-area.size.32.border.radius": "--gd-text-area-size-32-border-radius",
+  "text-area.size.32.font.size": "--gd-text-area-size-32-font-size",
+  "text-area.size.32.line-height": "--gd-text-area-size-32-line-height",
+  "text-area.size.32.icon.size": "--gd-text-area-size-32-icon-size",
+  "text-area.size.32.padding-block": "--gd-text-area-size-32-padding-block",
+  "text-area.size.36.padding-inline": "--gd-text-area-size-36-padding-inline",
+  "text-area.size.36.input.padding-inline": "--gd-text-area-size-36-input-padding-inline",
+  "text-area.size.36.border.radius": "--gd-text-area-size-36-border-radius",
+  "text-area.size.36.font.size": "--gd-text-area-size-36-font-size",
+  "text-area.size.36.line-height": "--gd-text-area-size-36-line-height",
+  "text-area.size.36.icon.size": "--gd-text-area-size-36-icon-size",
+  "text-area.size.36.padding-block": "--gd-text-area-size-36-padding-block",
+  "text-area.size.40.padding-inline": "--gd-text-area-size-40-padding-inline",
+  "text-area.size.40.input.padding-inline": "--gd-text-area-size-40-input-padding-inline",
+  "text-area.size.40.border.radius": "--gd-text-area-size-40-border-radius",
+  "text-area.size.40.font.size": "--gd-text-area-size-40-font-size",
+  "text-area.size.40.line-height": "--gd-text-area-size-40-line-height",
+  "text-area.size.40.icon.size": "--gd-text-area-size-40-icon-size",
+  "text-area.size.40.padding-block": "--gd-text-area-size-40-padding-block",
+  "text-area.size.44.padding-inline": "--gd-text-area-size-44-padding-inline",
+  "text-area.size.44.input.padding-inline": "--gd-text-area-size-44-input-padding-inline",
+  "text-area.size.44.border.radius": "--gd-text-area-size-44-border-radius",
+  "text-area.size.44.font.size": "--gd-text-area-size-44-font-size",
+  "text-area.size.44.line-height": "--gd-text-area-size-44-line-height",
+  "text-area.size.44.icon.size": "--gd-text-area-size-44-icon-size",
+  "text-area.size.44.padding-block": "--gd-text-area-size-44-padding-block",
+  "text-area.size.48.padding-inline": "--gd-text-area-size-48-padding-inline",
+  "text-area.size.48.input.padding-inline": "--gd-text-area-size-48-input-padding-inline",
+  "text-area.size.48.border.radius": "--gd-text-area-size-48-border-radius",
+  "text-area.size.48.font.size": "--gd-text-area-size-48-font-size",
+  "text-area.size.48.line-height": "--gd-text-area-size-48-line-height",
+  "text-area.size.48.icon.size": "--gd-text-area-size-48-icon-size",
+  "text-area.size.48.padding-block": "--gd-text-area-size-48-padding-block",
+  "text-area.height.min": "--gd-text-area-height-min",
+  "text-area.height.max": "--gd-text-area-height-max",
+  "text-area.handle.size": "--gd-text-area-handle-size",
+  "text-area.handle.hit-size": "--gd-text-area-handle-hit-size",
+  "text-area.handle.color.default": "--gd-text-area-handle-color-default",
+  "text-area.handle.color.active": "--gd-text-area-handle-color-active",
+  "text-area.counter.font.size": "--gd-text-area-counter-font-size",
+  "text-area.counter.line-height": "--gd-text-area-counter-line-height",
+  "text-area.counter.gap": "--gd-text-area-counter-gap",
+  "text-area.counter.color.default": "--gd-text-area-counter-color-default",
+  "text-area.counter.color.exceeded": "--gd-text-area-counter-color-exceeded",
+  "text-area.transition.duration": "--gd-text-area-transition-duration",
+  "text-area.transition.easing": "--gd-text-area-transition-easing",
   "form.gap.vertical": "--gd-form-gap-vertical",
   "form.gap.row": "--gd-form-gap-row",
   "form.gap.input-text": "--gd-form-gap-input-text",
@@ -2061,6 +2316,11 @@ export const tokens = {
   "shadow.drop.7": "0px 24px 48px 0px var(--gd-opacity-13), 0px 0px 1px 0px var(--gd-opacity-18), 0px 64px 128px 0px var(--gd-opacity-8)",
   "shadow.drop.8": "0px 48px 96px 0px var(--gd-opacity-13), 0px 0px 1px 0px var(--gd-opacity-18), 0px 128px 250px 0px var(--gd-opacity-13)",
   "shadow.inner.1": "inset 0px 1px 2px 0px var(--gd-opacity-8), inset 0px 0px 1px 0px var(--gd-opacity-13)",
+  "motion.duration.fast": "120ms",
+  "motion.duration.base": "200ms",
+  "motion.duration.slow": "320ms",
+  "motion.easing.standard": "cubic-bezier(0.2, 0, 0, 1)",
+  "motion.easing.emphasized": "cubic-bezier(0.3, 1.4, 0.6, 1)",
   "typography.size.display-xl": "var(--gd-size-80)",
   "typography.size.display-lg": "var(--gd-size-64)",
   "typography.size.display-md": "var(--gd-size-48)",
@@ -2418,6 +2678,86 @@ export const tokens = {
   "text-field.clear.icon.color": "var(--gd-bg-color-default)",
   "text-field.clear.border.radius": "var(--gd-radius-full)",
   "text-field.clear.hit-size": "var(--gd-size-24)",
+  "text-area.gap": "var(--gd-text-field-gap)",
+  "text-area.border.width": "var(--gd-text-field-border-width)",
+  "text-area.border.color.default": "var(--gd-text-field-border-color-default)",
+  "text-area.border.color.focus": "var(--gd-text-field-border-color-focus)",
+  "text-area.skeleton.radius": "var(--gd-text-field-skeleton-radius)",
+  "text-area.font.family": "var(--gd-text-field-font-family)",
+  "text-area.font.weight": "var(--gd-text-field-font-weight)",
+  "text-area.label.font.size": "var(--gd-text-field-label-font-size)",
+  "text-area.label.line-height": "var(--gd-text-field-label-line-height)",
+  "text-area.label.color": "var(--gd-text-field-label-color)",
+  "text-area.helper.font.size": "var(--gd-text-field-helper-font-size)",
+  "text-area.helper.line-height": "var(--gd-text-field-helper-line-height)",
+  "text-area.helper.color": "var(--gd-text-field-helper-color)",
+  "text-area.value.color": "var(--gd-text-field-value-color)",
+  "text-area.placeholder.color": "var(--gd-text-field-placeholder-color)",
+  "text-area.caret.color": "var(--gd-text-field-caret-color)",
+  "text-area.background.color.default": "var(--gd-text-field-background-color-default)",
+  "text-area.background.color.disabled": "var(--gd-text-field-background-color-disabled)",
+  "text-area.background.color.skeleton": "var(--gd-text-field-background-color-skeleton)",
+  "text-area.foreground.color.disabled": "var(--gd-text-field-foreground-color-disabled)",
+  "text-area.state-layer.color": "var(--gd-text-field-state-layer-color)",
+  "text-area.state-layer.opacity.hover": "var(--gd-text-field-state-layer-opacity-hover)",
+  "text-area.spinner.color": "var(--gd-text-field-spinner-color)",
+  "text-area.danger.border.color": "var(--gd-text-field-danger-border-color)",
+  "text-area.danger.helper.color": "var(--gd-text-field-danger-helper-color)",
+  "text-area.size.28.padding-inline": "var(--gd-text-field-size-28-padding-inline)",
+  "text-area.size.28.input.padding-inline": "var(--gd-text-field-size-28-input-padding-inline)",
+  "text-area.size.28.border.radius": "var(--gd-text-field-size-28-border-radius)",
+  "text-area.size.28.font.size": "var(--gd-text-field-size-28-font-size)",
+  "text-area.size.28.line-height": "var(--gd-text-field-size-28-line-height)",
+  "text-area.size.28.icon.size": "var(--gd-text-field-size-28-icon-size)",
+  "text-area.size.28.padding-block": "var(--gd-text-field-size-28-padding-inline)",
+  "text-area.size.32.padding-inline": "var(--gd-text-field-size-32-padding-inline)",
+  "text-area.size.32.input.padding-inline": "var(--gd-text-field-size-32-input-padding-inline)",
+  "text-area.size.32.border.radius": "var(--gd-text-field-size-32-border-radius)",
+  "text-area.size.32.font.size": "var(--gd-text-field-size-32-font-size)",
+  "text-area.size.32.line-height": "var(--gd-text-field-size-32-line-height)",
+  "text-area.size.32.icon.size": "var(--gd-text-field-size-32-icon-size)",
+  "text-area.size.32.padding-block": "var(--gd-text-field-size-32-padding-inline)",
+  "text-area.size.36.padding-inline": "var(--gd-text-field-size-36-padding-inline)",
+  "text-area.size.36.input.padding-inline": "var(--gd-text-field-size-36-input-padding-inline)",
+  "text-area.size.36.border.radius": "var(--gd-text-field-size-36-border-radius)",
+  "text-area.size.36.font.size": "var(--gd-text-field-size-36-font-size)",
+  "text-area.size.36.line-height": "var(--gd-text-field-size-36-line-height)",
+  "text-area.size.36.icon.size": "var(--gd-text-field-size-36-icon-size)",
+  "text-area.size.36.padding-block": "var(--gd-text-field-size-36-padding-inline)",
+  "text-area.size.40.padding-inline": "var(--gd-text-field-size-40-padding-inline)",
+  "text-area.size.40.input.padding-inline": "var(--gd-text-field-size-40-input-padding-inline)",
+  "text-area.size.40.border.radius": "var(--gd-text-field-size-40-border-radius)",
+  "text-area.size.40.font.size": "var(--gd-text-field-size-40-font-size)",
+  "text-area.size.40.line-height": "var(--gd-text-field-size-40-line-height)",
+  "text-area.size.40.icon.size": "var(--gd-text-field-size-40-icon-size)",
+  "text-area.size.40.padding-block": "var(--gd-text-field-size-40-padding-inline)",
+  "text-area.size.44.padding-inline": "var(--gd-text-field-size-44-padding-inline)",
+  "text-area.size.44.input.padding-inline": "var(--gd-text-field-size-44-input-padding-inline)",
+  "text-area.size.44.border.radius": "var(--gd-text-field-size-44-border-radius)",
+  "text-area.size.44.font.size": "var(--gd-text-field-size-44-font-size)",
+  "text-area.size.44.line-height": "var(--gd-text-field-size-44-line-height)",
+  "text-area.size.44.icon.size": "var(--gd-text-field-size-44-icon-size)",
+  "text-area.size.44.padding-block": "var(--gd-text-field-size-44-padding-inline)",
+  "text-area.size.48.padding-inline": "var(--gd-text-field-size-48-padding-inline)",
+  "text-area.size.48.input.padding-inline": "var(--gd-text-field-size-48-input-padding-inline)",
+  "text-area.size.48.border.radius": "var(--gd-text-field-size-48-border-radius)",
+  "text-area.size.48.font.size": "var(--gd-text-field-size-48-font-size)",
+  "text-area.size.48.line-height": "var(--gd-text-field-size-48-line-height)",
+  "text-area.size.48.icon.size": "var(--gd-text-field-size-48-icon-size)",
+  "text-area.size.48.padding-block": "var(--gd-text-field-size-48-padding-inline)",
+  "text-area.height.min": "var(--gd-size-80)",
+  "text-area.height.max": "var(--gd-size-256)",
+  "text-area.handle.size": "var(--gd-size-12)",
+  "text-area.handle.hit-size": "var(--gd-size-24)",
+  "text-area.handle.color.default": "var(--gd-text-field-icon-color)",
+  "text-area.handle.color.active": "var(--gd-fg-color-secondary)",
+  "text-area.counter.font.size": "var(--gd-text-field-helper-font-size)",
+  "text-area.counter.line-height": "var(--gd-text-field-helper-line-height)",
+  "text-area.counter.gap": "var(--gd-size-8)",
+  "text-area.counter.color.default": "var(--gd-text-field-helper-color)",
+  "text-area.counter.color.exceeded": "var(--gd-text-field-danger-helper-color)",
+  "text-area.transition.duration": "var(--gd-motion-duration-fast)",
+  "text-area.transition.easing": "var(--gd-motion-easing-standard)",
   "form.gap.vertical": "var(--gd-size-16)",
   "form.gap.row": "var(--gd-button-group-gap-40)",
   "form.gap.input-text": "var(--gd-size-16)",

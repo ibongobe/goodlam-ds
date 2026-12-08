@@ -497,6 +497,7 @@ export async function validateComponentRules(ajv = createAjv()) {
 const REACT_SOURCES = {
   button: "button.tsx",
   "text-field": "text-field.tsx",
+  "text-area": "textarea.tsx",
 };
 
 function readDestructuredDefaults(source, componentName) {
@@ -690,6 +691,32 @@ export async function validateSizeScale() {
       `${f}.border.radius`,
       num(at(tokens, `${f}.border.radius`)),
       row.radius,
+    );
+  }
+  // Textarea (t68u): same text, paddings and radius as TextField; the block
+  // padding is the TextField inline padding. Every size token must alias the
+  // matching text-field.size.N token (no second source of truth).
+  for (const [n, row] of Object.entries(scale.sizes ?? {})) {
+    const a = `text-area.size.${n}`;
+    const f = `text-field.size.${n}`;
+    for (const p of [
+      "padding-inline",
+      "input.padding-inline",
+      "border.radius",
+      "font.size",
+      "line-height",
+      "icon.size",
+    ])
+      expect(`${a}.${p}`, at(tokens, `${a}.${p}`), `{${f}.${p}}`);
+    expect(
+      `${a}.padding-block`,
+      at(tokens, `${a}.padding-block`),
+      `{${f}.padding-inline}`,
+    );
+    expect(
+      `${a}.padding-block (sizeScale textArea.paddingBlock)`,
+      row.textArea?.paddingBlock,
+      row.textField?.paddingInline,
     );
   }
   return [

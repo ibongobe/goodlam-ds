@@ -24,4 +24,10 @@ export const defaultTextFieldSize = "40";
 
 export type TextFieldState = "default" | "hovered" | "focus-within" | "disabled" | "pending" | "skeleton" | "invalid" | "clear-visible";
 
-export type ComponentId = "button" | "text-field";
+export type TextAreaSize = "48" | "44" | "40" | "36" | "32" | "28";
+export const textAreaSizes = ["48", "44", "40", "36", "32", "28"] as const;
+export const defaultTextAreaSize = "40";
+
+export type TextAreaState = "default" | "hovered" | "focus-within" | "disabled" | "pending" | "skeleton" | "invalid" | "exceeded" | "resizing";
+
+export type ComponentId = "button" | "text-field" | "text-area";

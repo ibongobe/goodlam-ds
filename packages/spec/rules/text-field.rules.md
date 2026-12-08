@@ -13,7 +13,7 @@ Status: accepted rules come from Evgeny (t57u, t59u, t60u): the Button sizes, 13
 
 ## When not to use
 
-- Multi-line text such as comments or descriptions (no TextArea component yet, stop and ask).
+- Multi-line text such as comments or descriptions: use the Textarea (see text-area.rules.md).
 - Choosing from a fixed list of options (no Select or ComboBox component yet, stop and ask).
 - Dates, numbers with steppers, or passwords with a show / hide toggle (not designed yet, stop and ask).
 
@@ -189,6 +189,6 @@ Must not:
 - Use the placeholder as the only label (proposal).
 
 Stop and ask when:
-- The design needs a size outside 48-28, a multi-line field, or an action inside the field (other than clear).
+- The design needs a size outside 48-28 or an action inside the field (other than clear).
 - Spacing between stacked fields is needed beyond the accepted 16 px (see form-layout.rules.md); the other gaps are proposals.
 - The label, helper or error copy is not provided and cannot be taken from the product copy.

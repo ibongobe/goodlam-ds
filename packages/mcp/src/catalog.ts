@@ -230,7 +230,7 @@ export function getComponentRules(
   };
 }
 
-const SIZED = new Set(["button", "text-field"]);
+const SIZED = new Set(["button", "text-field", "text-area"]);
 
 type SizeRow = { icon?: number };
 /** Icon size (px) for a component size from components.json sizeScale. */
@@ -581,6 +581,99 @@ export function checkTextField(
   return v;
 }
 
+export type TextAreaInput = {
+  /** Textarea size: 48, 44, 40, 36, 32, or 28 (t68u: the TextField sizes). */
+  size?: string;
+  /** Any custom height, min-height, max-height or rows applied with CSS on top of the component. */
+  cssHeight?: string | number;
+  /** minHeight prop, px. */
+  minHeight?: number;
+  /** maxHeight prop, px. */
+  maxHeight?: number;
+  /** A visible label (or a hidden one with isLabelHidden) is present. */
+  hasLabel?: boolean;
+  /** aria-label is present. */
+  ariaLabel?: boolean;
+  /** A character limit is shown with something other than the maxLength prop (a hand-made counter or a count in the helper). */
+  customCounter?: boolean;
+  /** Own transition, animation, duration or easing set on the field. */
+  customTransition?: boolean;
+  /** Colors, borders or shadows set on the field to fake or switch off high contrast. */
+  highContrastOverride?: boolean;
+};
+
+/**
+ * STRICT Textarea rules from component-rules/text-area.rules.json (t68u).
+ * Rule ids match the prohibitions in that file; each violation uses the
+ * severity declared there.
+ */
+export function checkTextArea(
+  catalog: Catalog,
+  area: TextAreaInput,
+): Violation[] {
+  const v: Violation[] = [];
+  const rules = catalog.componentRules["text-area"];
+  const strict = new Map(
+    (Array.isArray(rules?.prohibitions) ? rules.prohibitions : [])
+      .filter(isObject)
+      .map(
+        (r) =>
+          [
+            String(r.id),
+            r.severity === "warning" ? "warning" : "error",
+          ] as const,
+      ),
+  );
+  const push = (rule: string, message: string) => {
+    const severity = strict.get(rule);
+    if (severity) v.push({ rule, severity, message });
+  };
+  const component = findComponent(catalog, "text-area") as
+    | { variants?: { size?: { values?: string[] } } }
+    | undefined;
+  const sizes = component?.variants?.size?.values ?? [];
+  if (area.size !== undefined && !sizes.includes(String(area.size)))
+    push(
+      "text-area-designed-sizes",
+      `Textarea size "${area.size}" is not designed. Use ${sizes.join(", ")}.`,
+    );
+  if (area.cssHeight !== undefined)
+    push(
+      "text-area-height-range",
+      `Height "${area.cssHeight}" set with CSS. Use the minHeight, maxHeight and defaultHeight props or the text-area.height.* tokens; the handle needs the range.`,
+    );
+  if (
+    area.minHeight !== undefined &&
+    area.maxHeight !== undefined &&
+    area.minHeight > area.maxHeight
+  )
+    push(
+      "text-area-height-range",
+      `minHeight ${area.minHeight} is larger than maxHeight ${area.maxHeight}.`,
+    );
+  if (area.hasLabel === false && !area.ariaLabel)
+    push(
+      "text-area-accessible-name",
+      "The Textarea has no accessible name. Add a label (isLabelHidden hides it visually) or aria-label; the placeholder is not a name.",
+    );
+  if (area.customCounter)
+    push(
+      "text-area-counter-from-max-length",
+      "A character limit is shown without the maxLength prop. Use maxLength: the counter, the danger color and the screen-reader text come with it.",
+    );
+  if (area.customTransition)
+    push(
+      "text-area-motion-tokens",
+      "Own transition, animation, duration or easing on the Textarea. Animate only through text-area.transition.* (the motion tokens).",
+    );
+  if (area.highContrastOverride)
+    push(
+      "text-area-high-contrast",
+      "Colors, borders or shadows set on the Textarea to fake or switch off high contrast. Set data-mode=high-contrast on the theme root instead.",
+    );
+  return v;
+}
+
 export type FormLayoutInput = {
   /** Vertical: stacked inputs and text (16 px). Horizontal: an input next to a button or text (t66u). */
   direction?: "vertical" | "horizontal";
@@ -742,6 +835,7 @@ export function checkViolations(
     scope?: "scenario" | "component";
     group?: ButtonGroupInput;
     textField?: TextFieldInput;
+    textArea?: TextAreaInput;
     formLayout?: FormLayoutInput;
   } = {},
 ): { violations: Violation[]; missing?: StopResponse } {
@@ -749,6 +843,8 @@ export function checkViolations(
   if (input.group) violations.push(...checkButtonGroup(catalog, input.group));
   if (input.textField)
     violations.push(...checkTextField(catalog, input.textField));
+  if (input.textArea)
+    violations.push(...checkTextArea(catalog, input.textArea));
   if (input.formLayout)
     violations.push(...checkFormLayout(catalog, input.formLayout));
   const allPaths = new Set(catalog.tokens.map((token) => token.path));

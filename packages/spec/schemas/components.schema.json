@@ -173,6 +173,19 @@
                     }
                   ]
                 }
+              },
+              "textArea": {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
               }
             }
           }
@@ -376,6 +389,15 @@
               "type": "string"
             },
             "clear": {
+              "type": "string"
+            },
+            "handle": {
+              "type": "string"
+            },
+            "counter": {
+              "type": "string"
+            },
+            "motion": {
               "type": "string"
             }
           }

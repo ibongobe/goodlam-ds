@@ -5,6 +5,7 @@ export default defineConfig({
     index: "src/index.ts",
     button: "src/button.tsx",
     "text-field": "src/text-field.tsx",
+    textarea: "src/textarea.tsx",
   },
   format: ["esm"],
   dts: false,

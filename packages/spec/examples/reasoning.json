@@ -339,6 +339,22 @@
       "decision": "Accepted by Evgeny (t66u): input + button row gap = the button group gap (form.gap.row = button.group.gap.N: 8 px at 40; 48: 10; 44 and 36: 8; 32 and 28: 6); input + text in a row at least 16 px (form.gap.input-text); the 16 px vertical gap is measured between whole field blocks including helper text; last field to form actions 32 px (form.gap.actions); sections 32 px (form.gap.section); in a row the button always aligns to the field box, never to the label (STRICT); clear circle = nearest solid gray, no transparency (light neutral 150, dark neutral 700; HC fg.color.muted kept); Figma slot-after hidden by default. Still proposal: label-to-field margin owned by the field.",
       "rationale": "The row gap stays the button group gap, 8 px at size 40 (10 is the gap of 48 px button groups). Evgeny confirmed this in t69u to keep the spacing grids intact, so there is no open mismatch. Clear target = bg inverse at 20% over the field: light about #cdcdcd -> neutral 150 #d1d1d4; dark about #414143 -> neutral 700 #3c3d43. HC text colors are fixed on feat/primitives and not touched here.",
       "status": "accepted"
+    },
+    {
+      "id": "text-area-t68u-2026-12-08",
+      "status": "proposal",
+      "summary": "PROPOSAL: Textarea (t68u): the TextField, taller, with a drag handle, a height range and a character counter.",
+      "decision": "Accepted by Evgeny (t68u): the TextField states, sizes 48-28 with the same paddings, radius and type, label 13 and helper 11, high contrast, a taller field with an adjustable height and a drag handle at the bottom-right, min and max height as props and tokens, a counter at the right of the helper row when maxLength is set (danger when exceeded), motion through the motion tokens, the label can be hidden. Proposals: height range 80 to 256 px for every size (text-area.height.min / max), handle = two diagonal strokes 12 px in a 24 px hit area, keyboard on the handle (ArrowUp / ArrowDown one line, Home / End), maxLength as a soft limit (isLimitEnforced for the native limit), the field turns invalid when exceeded, block padding = field padding. Tokens alias text-field.* wherever the two are the same, so a TextField or high-contrast change reaches the Textarea. The motion tokens are copied unchanged from feat/primitives (same names and values) with the generator support, so the branches merge without a conflict.",
+      "rationale": "Evgeny (t60u, t62u, t67u, t68u). One source of truth for what the two fields share; a separate token set only for what the Textarea adds.",
+      "appliesTo": [
+        "components",
+        "tokens.layers.component",
+        "component-rules",
+        "react",
+        "mcp",
+        "figma"
+      ],
+      "notes": "Date: 2026-12-08."
     }
   ]
 }

@@ -22,6 +22,12 @@ const COMPONENTS = [
     out: "text-field.js",
     limitKb: 20,
   },
+  {
+    name: "Textarea",
+    entry: "src/textarea.tsx",
+    out: "textarea.js",
+    limitKb: 20,
+  },
 ];
 const method =
   "esbuild minify ESM, gzip -9, external react/react-dom, RAC + tailwind-variants included";
