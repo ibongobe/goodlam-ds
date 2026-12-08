@@ -27,6 +27,7 @@
     "select",
     "multiselect",
     "tabs",
+    "layouts",
     "principles",
     "agents",
     "anti-slop",

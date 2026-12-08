@@ -211,6 +211,33 @@ describe("AppShell", () => {
     );
     expect(screen.getByTestId("probe")).toHaveTextContent("wide 32 rounded");
   });
+  it("page header adapts: overflow below 1024, no breadcrumbs or primary on phones", () => {
+    const header = (bp: LayoutBreakpoint) =>
+      render(
+        <AppShell breakpoint={bp}>
+          <PageHeader
+            title="Wallet"
+            breadcrumbs={[{ label: "accounts", href: "#" }, { label: "main" }]}
+            actions={<button type="button">Export</button>}
+            compactActions={<button type="button">More</button>}
+            primaryAction={<button type="button">Send</button>}
+          />
+        </AppShell>,
+      );
+    const names = (bp: LayoutBreakpoint) => {
+      const { container, unmount } = header(bp);
+      const out = [
+        ...[...container.querySelectorAll("button")].map((b) => b.textContent),
+        container.querySelector('nav[aria-label="Breadcrumb"]') ? "crumbs" : "",
+      ].join(" ");
+      unmount();
+      return out;
+    };
+    expect(names("desktop")).toBe("Export Send crumbs");
+    expect(names("tablet")).toBe("More Send crumbs");
+    // The empty name is the top bar menu button (icon only).
+    expect(names("mobile")).toBe(" More ");
+  });
   it("grid items clamp to the columns of the breakpoint", () => {
     const { container } = render(
       <AppShell breakpoint="mobile">

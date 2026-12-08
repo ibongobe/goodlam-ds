@@ -505,7 +505,7 @@ export function SidebarItem({
         {collapsed && count != null ? `, ${count}` : null}
       </span>
       {count != null && !collapsed && (
-        <Badge size="20" variant="neutral" appearance="filled">
+        <Badge size="20" variant="neutral" appearance="filled" bullet={false}>
           {count}
         </Badge>
       )}
@@ -607,7 +607,8 @@ export function PageHeader({
   const wide = breakpoint === "desktop" || breakpoint === "wide";
   return (
     <header className="flex flex-col gap-2 pb-(--gl-header-gap)">
-      {breadcrumbs && breadcrumbs.length > 0 && (
+      {/* Phones: the top bar back button replaces the breadcrumbs (small link targets). */}
+      {breadcrumbs && breadcrumbs.length > 0 && breakpoint !== "mobile" && (
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-(--gd-fg-color-secondary)">
             {breadcrumbs.map((b, i) => {
@@ -627,7 +628,7 @@ export function PageHeader({
                   ) : (
                     <a
                       href={b.href}
-                      className="hover:text-(--gd-fg-color-default)"
+                      className="inline-flex min-h-6 items-center hover:text-(--gd-fg-color-default)"
                     >
                       {b.label}
                     </a>

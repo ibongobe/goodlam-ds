@@ -165,6 +165,7 @@ const PAGE_EXTRAS: Record<string, () => string> = {
       "- TextField rules for agents (source of truth): [/rules/text-field.rules.md](/rules/text-field.rules.md) (JSON mirror: [/rules/text-field.rules.json](/rules/text-field.rules.json)).",
       "- Textarea rules for agents (source of truth): [/rules/text-area.rules.md](/rules/text-area.rules.md) (JSON mirror: [/rules/text-area.rules.json](/rules/text-area.rules.json)).",
       "- Form layout rules for agents (source of truth): [/rules/form-layout.rules.md](/rules/form-layout.rules.md) (JSON mirror: [/rules/form-layout.rules.json](/rules/form-layout.rules.json)).",
+      "- App layout rules for agents (proposals): [/rules/layout.rules.md](/rules/layout.rules.md) (JSON mirror: [/rules/layout.rules.json](/rules/layout.rules.json)).",
       ...PRIMITIVES.map(
         ([id, name]) =>
           `- ${name} rules for agents (source of truth): [/rules/${id}.rules.md](/rules/${id}.rules.md) (JSON mirror: [/rules/${id}.rules.json](/rules/${id}.rules.json)).`,
@@ -181,6 +182,8 @@ const PAGE_EXTRAS: Record<string, () => string> = {
     `## Textarea rules for agents\n\n${componentRulesMd("text-area")}`,
   "/docs/form-layout": () =>
     `## Form layout rules for agents\n\n${componentRulesMd("form-layout")}`,
+  "/docs/layouts": () =>
+    `## App layout rules for agents\n\n${componentRulesMd("layout")}`,
   "/docs/agents": () =>
     `## AGENTS.md\n\n${demoteHeadings(dropLeadingH1(stripFrontmatter(repoFile("AGENTS.md"))))}`,
   "/docs/principles": () =>
@@ -268,6 +271,8 @@ export function llmsIndexExtras(): string {
     "- [Textarea rules machine mirror (.json)](/rules/text-area.rules.json): used by MCP `check_violations`",
     "- [Form layout rules for agents (.md)](/rules/form-layout.rules.md): source of truth for how inputs, text and buttons are laid out in forms — accepted 16 px vertical gap, proposals, rules, anti-patterns",
     "- [Form layout rules machine mirror (.json)](/rules/form-layout.rules.json): used by MCP `check_violations`",
+    "- [App layout rules for agents (.md)](/rules/layout.rules.md): breakpoints, grid, sidebar, header, kanban, dashboard and table reflow, touch targets, styles and density (proposals)",
+    "- [App layout rules machine mirror (.json)](/rules/layout.rules.json): used by MCP `check_violations` (`layout` input)",
     ...PRIMITIVES.flatMap(([id, name]) => [
       `- [${name} rules for agents (.md)](/rules/${id}.rules.md): source of truth for ${name} usage rules`,
       `- [${name} rules machine mirror (.json)](/rules/${id}.rules.json): used by MCP \`check_violations\``,
