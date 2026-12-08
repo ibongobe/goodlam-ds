@@ -884,7 +884,9 @@
   --gd-switch-state-layer-opacity-hover: var(--gd-state-layer-opacity-hover);
   --gd-switch-state-layer-opacity-pressed: var(--gd-state-layer-opacity-pressed);
   --gd-switch-focus-ring-inner-color: var(--gd-bg-color-index-0);
+  --gd-switch-focus-ring-inner-width: var(--gd-border-width-2);
   --gd-switch-focus-ring-outer-color: var(--gd-brand-color-default);
+  --gd-switch-focus-ring-outer-width: var(--gd-border-width-2);
   --gd-switch-disabled-off-track: var(--gd-color-neutral-100);
   --gd-switch-disabled-on-track: var(--gd-color-neutral-300);
   --gd-switch-disabled-thumb: var(--gd-color-neutral-0);
@@ -1530,7 +1532,9 @@
   --gd-switch-state-layer-opacity-hover: var(--gd-state-layer-opacity-hover);
   --gd-switch-state-layer-opacity-pressed: var(--gd-state-layer-opacity-pressed);
   --gd-switch-focus-ring-inner-color: var(--gd-bg-color-index-0);
+  --gd-switch-focus-ring-inner-width: var(--gd-border-width-2);
   --gd-switch-focus-ring-outer-color: var(--gd-brand-color-default);
+  --gd-switch-focus-ring-outer-width: var(--gd-border-width-2);
   --gd-switch-disabled-off-track: var(--gd-color-neutral-100);
   --gd-switch-disabled-on-track: var(--gd-color-neutral-300);
   --gd-switch-disabled-thumb: var(--gd-color-neutral-0);

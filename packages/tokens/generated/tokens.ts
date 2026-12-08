@@ -822,7 +822,9 @@ export type TokenName =
   | "switch.state-layer.opacity.hover"
   | "switch.state-layer.opacity.pressed"
   | "switch.focus.ring.inner.color"
+  | "switch.focus.ring.inner.width"
   | "switch.focus.ring.outer.color"
+  | "switch.focus.ring.outer.width"
   | "switch.disabled.off.track"
   | "switch.disabled.on.track"
   | "switch.disabled.thumb"
@@ -1644,7 +1646,9 @@ export type CssVarName =
   | "--gd-switch-state-layer-opacity-hover"
   | "--gd-switch-state-layer-opacity-pressed"
   | "--gd-switch-focus-ring-inner-color"
+  | "--gd-switch-focus-ring-inner-width"
   | "--gd-switch-focus-ring-outer-color"
+  | "--gd-switch-focus-ring-outer-width"
   | "--gd-switch-disabled-off-track"
   | "--gd-switch-disabled-on-track"
   | "--gd-switch-disabled-thumb"
@@ -2466,7 +2470,9 @@ export const cssVars = {
   "switch.state-layer.opacity.hover": "--gd-switch-state-layer-opacity-hover",
   "switch.state-layer.opacity.pressed": "--gd-switch-state-layer-opacity-pressed",
   "switch.focus.ring.inner.color": "--gd-switch-focus-ring-inner-color",
+  "switch.focus.ring.inner.width": "--gd-switch-focus-ring-inner-width",
   "switch.focus.ring.outer.color": "--gd-switch-focus-ring-outer-color",
+  "switch.focus.ring.outer.width": "--gd-switch-focus-ring-outer-width",
   "switch.disabled.off.track": "--gd-switch-disabled-off-track",
   "switch.disabled.on.track": "--gd-switch-disabled-on-track",
   "switch.disabled.thumb": "--gd-switch-disabled-thumb",
@@ -3289,7 +3295,9 @@ export const tokens = {
   "switch.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
   "switch.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
   "switch.focus.ring.inner.color": "var(--gd-bg-color-index-0)",
+  "switch.focus.ring.inner.width": "var(--gd-border-width-2)",
   "switch.focus.ring.outer.color": "var(--gd-brand-color-default)",
+  "switch.focus.ring.outer.width": "var(--gd-border-width-2)",
   "switch.disabled.off.track": "var(--gd-color-neutral-100)",
   "switch.disabled.on.track": "var(--gd-color-neutral-300)",
   "switch.disabled.thumb": "var(--gd-color-neutral-0)",

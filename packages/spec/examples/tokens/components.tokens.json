@@ -5611,6 +5611,18 @@
                 "figma": "switch/focus/ring/inner/color"
               }
             }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Focus-visible inner ring width, as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "switch/focus/ring/inner/width"
+              }
+            }
           }
         },
         "outer": {
@@ -5623,6 +5635,18 @@
                 "layer": "component",
                 "source": "derived-primitives",
                 "figma": "switch/focus/ring/outer/color"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Focus-visible outer ring width, as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "switch/focus/ring/outer/width"
               }
             }
           }
