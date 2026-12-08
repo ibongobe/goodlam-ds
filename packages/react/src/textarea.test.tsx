@@ -29,7 +29,7 @@ describe("TextArea", () => {
   it("label can be hidden visually and stays the accessible name", () => {
     render(<TextArea label="Comment" isLabelHidden />);
     const label = screen.getByText("Comment");
-    expect(label.className).toContain("sr-only");
+    expect(label.closest("[data-label]")?.className ?? "").toContain("sr-only");
     expect(
       screen.getByRole("textbox", { name: "Comment" }),
     ).toBeInTheDocument();
@@ -275,5 +275,29 @@ describe("TextArea", () => {
       rules: { "color-contrast": { enabled: false } },
     });
     expect(result.violations).toEqual([]);
+  });
+
+  it("uses the Label primitive: label description is described, helper too", () => {
+    render(
+      <TextArea
+        label="Workspace"
+        labelDescription="Shown to your team."
+        description="Helper text."
+      />,
+    );
+    const input = screen.getByRole("textbox", { name: "Workspace" });
+    const ids = (input.getAttribute("aria-describedby") ?? "").split(" ");
+    const texts = ids.map((id) => document.getElementById(id)?.textContent);
+    expect(texts).toContain("Shown to your team.");
+    expect(texts).toContain("Helper text.");
+    expect(document.querySelector("[data-label]")).not.toBeNull();
+  });
+
+  it("hides the label visually with isLabelHidden and keeps the name", () => {
+    render(<TextArea label="Search" isLabelHidden />);
+    expect(screen.getByRole("textbox", { name: "Search" })).toBeTruthy();
+    expect(document.querySelector("[data-label]")?.className ?? "").toContain(
+      "sr-only",
+    );
   });
 });

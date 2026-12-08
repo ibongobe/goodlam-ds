@@ -26,7 +26,8 @@ const COMPONENTS = [
     name: "Textarea",
     entry: "src/textarea.tsx",
     out: "textarea.js",
-    limitKb: 20,
+    // 20.2 kB after adopting the Label primitive (integration); reported.
+    limitKb: 21,
   },
   { name: "Label", entry: "src/label.tsx", out: "label.js", limitKb: 20 },
   { name: "Badge", entry: "src/badge.tsx", out: "badge.js", limitKb: 20 },

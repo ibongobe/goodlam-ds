@@ -17,10 +17,10 @@ import {
   TextField as AriaTextField,
   type TextFieldProps as AriaTextFieldProps,
   FieldError,
-  Label,
   Text,
 } from "react-aria-components/TextField";
 import { tv } from "tailwind-variants/lite";
+import { Label } from "./label";
 
 /**
  * Goodlam Textarea (t68u): the TextField, taller, with an adjustable height, a
@@ -55,9 +55,7 @@ export const textArea = tv({
       "group/ta flex w-full flex-col gap-(--gd-text-area-gap)",
       "font-(family-name:--gd-text-area-font-family) font-(--gd-text-area-font-weight)",
     ],
-    label: [
-      "w-fit text-(length:--gd-text-area-label-font-size) leading-(--gd-text-area-label-line-height) text-(--gd-text-area-label-color)",
-    ],
+    label: "",
     field: [
       "group/field relative block overflow-hidden h-(--ta-h) min-h-(--ta-min) max-h-(--ta-max)",
       "rounded-(--ta-r) bg-(--gd-text-area-background-color-default) cursor-text",
@@ -111,7 +109,7 @@ export const textArea = tv({
     skeleton: {
       true: {
         label:
-          "rounded-(--gd-text-area-skeleton-radius) bg-(--gd-text-area-background-color-skeleton) text-transparent",
+          "*:rounded-(--gd-text-area-skeleton-radius) *:bg-(--gd-text-area-background-color-skeleton) *:text-transparent",
         helper:
           "rounded-(--gd-text-area-skeleton-radius) bg-(--gd-text-area-background-color-skeleton) text-transparent group-data-invalid/ta:text-transparent",
         counter:
@@ -150,6 +148,8 @@ export interface TextAreaProps
   label?: ReactNode;
   /** Hide the label visually and keep it for assistive tech (Figma boolean Label off). */
   isLabelHidden?: boolean;
+  /** One gray line under the label (Label description), added to aria-describedby. */
+  labelDescription?: ReactNode;
   /** Placeholder text shown while the field is empty. */
   placeholder?: string;
   /** Helper text under the field (RAC Text slot="description"). */
@@ -200,6 +200,7 @@ export function TextArea({
   style,
   label,
   isLabelHidden = false,
+  labelDescription,
   placeholder,
   description,
   errorMessage,
@@ -235,6 +236,7 @@ export function TextArea({
   const disabled = isDisabled || isSkeleton;
   const showError = Boolean(isInvalid) && errorMessage != null;
   const counterId = useId();
+  const labelDescId = useId();
 
   // Height: undefined = the minimum; a number once the user resizes.
   const fieldRef = useRef<HTMLDivElement | null>(null);
@@ -318,7 +320,11 @@ export function TextArea({
       isDisabled={disabled}
       isInvalid={invalid || undefined}
       aria-describedby={
-        [describedBy, hasLimit && !isSkeleton ? counterId : undefined]
+        [
+          labelDescription != null ? labelDescId : undefined,
+          describedBy,
+          hasLimit && !isSkeleton ? counterId : undefined,
+        ]
           .filter(Boolean)
           .join(" ") || undefined
       }
@@ -334,7 +340,16 @@ export function TextArea({
       className={s.root({ className })}
       style={{ ...textAreaVars(size), ...style }}
     >
-      {label != null && <Label className={s.label()}>{label}</Label>}
+      {label != null && (
+        <Label
+          className={s.label()}
+          description={labelDescription}
+          descriptionId={labelDescription != null ? labelDescId : undefined}
+          isDisabled={disabled}
+        >
+          {label}
+        </Label>
+      )}
       <Group
         ref={fieldRef}
         role="presentation"

@@ -16,7 +16,7 @@
   {
     "name": "Textarea",
     "path": "dist/textarea.js",
-    "limit": "20 kB",
+    "limit": "21 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
   },

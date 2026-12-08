@@ -246,7 +246,24 @@ function ExamplePanel({ kind, ex }: { kind: "do" | "dont"; ex: Example }) {
 }
 
 const PROPS: Array<[string, string, string, string]> = [
-  ["label", "ReactNode", "—", "Visible label, associated with the input."],
+  [
+    "label",
+    "ReactNode",
+    "—",
+    "Visible label, associated with the input (the Label primitive).",
+  ],
+  [
+    "labelDescription",
+    "ReactNode",
+    "—",
+    "Gray line under the label (Label description), added to aria-describedby.",
+  ],
+  [
+    "isLabelHidden",
+    "boolean",
+    "false",
+    "Hide the label visually; it still names the input.",
+  ],
   ["placeholder", "string", "—", "Hint or example while the field is empty."],
   ["description", "ReactNode", "—", "Helper text under the field."],
   [

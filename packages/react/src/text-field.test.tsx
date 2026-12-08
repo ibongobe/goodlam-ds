@@ -220,4 +220,28 @@ describe("TextField", () => {
     const results = await axe.run(container);
     expect(results.violations).toEqual([]);
   });
+
+  it("uses the Label primitive: label description is described, helper too", () => {
+    render(
+      <TextField
+        label="Workspace"
+        labelDescription="Shown to your team."
+        description="Helper text."
+      />,
+    );
+    const input = screen.getByRole("textbox", { name: "Workspace" });
+    const ids = (input.getAttribute("aria-describedby") ?? "").split(" ");
+    const texts = ids.map((id) => document.getElementById(id)?.textContent);
+    expect(texts).toContain("Shown to your team.");
+    expect(texts).toContain("Helper text.");
+    expect(document.querySelector("[data-label]")).not.toBeNull();
+  });
+
+  it("hides the label visually with isLabelHidden and keeps the name", () => {
+    render(<TextField label="Search" isLabelHidden />);
+    expect(screen.getByRole("textbox", { name: "Search" })).toBeTruthy();
+    expect(document.querySelector("[data-label]")?.className ?? "").toContain(
+      "sr-only",
+    );
+  });
 });

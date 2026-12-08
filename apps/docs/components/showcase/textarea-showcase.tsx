@@ -292,6 +292,12 @@ const PROPS: Array<[string, string, string, string]> = [
     "Hide the label visually and keep it for assistive tech (Figma: Label off).",
   ],
   ["placeholder", "string", "—", "Hint or example while the field is empty."],
+  [
+    "labelDescription",
+    "ReactNode",
+    "—",
+    "Gray line under the label (Label description), added to aria-describedby.",
+  ],
   ["description", "ReactNode", "—", "Helper text, left of the helper row."],
   [
     "errorMessage",

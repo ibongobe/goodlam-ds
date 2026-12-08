@@ -4,6 +4,7 @@ import {
   type CSSProperties,
   type ReactNode,
   type RefAttributes,
+  useId,
   useRef,
   useState,
 } from "react";
@@ -13,10 +14,10 @@ import {
   type TextFieldProps as AriaTextFieldProps,
   FieldError,
   Input,
-  Label,
   Text,
 } from "react-aria-components/TextField";
 import { tv } from "tailwind-variants/lite";
+import { Label } from "./label";
 
 /**
  * Goodlam TextField (t57u, t59u). Every visual value is a --gd-* CSS variable
@@ -44,9 +45,7 @@ export const textField = tv({
       "group/tf flex w-full flex-col gap-(--gd-text-field-gap)",
       "font-(family-name:--gd-text-field-font-family) font-(--gd-text-field-font-weight)",
     ],
-    label: [
-      "w-fit text-(length:--gd-text-field-label-font-size) leading-(--gd-text-field-label-line-height) text-(--gd-text-field-label-color)",
-    ],
+    label: "",
     field: [
       "group/field relative flex items-center h-(--tf-h) px-(--tf-px) gap-(--gd-text-field-content-gap)",
       "rounded-(--tf-r) bg-(--gd-text-field-background-color-default) cursor-text",
@@ -80,10 +79,13 @@ export const textField = tv({
       "w-fit text-(length:--gd-text-field-helper-font-size) leading-(--gd-text-field-helper-line-height) text-(--gd-text-field-helper-color) group-data-invalid/tf:text-(--gd-text-field-danger-helper-color)",
   },
   variants: {
+    hideLabel: {
+      true: { label: "sr-only" },
+    },
     skeleton: {
       true: {
         label:
-          "rounded-(--gd-text-field-skeleton-radius) bg-(--gd-text-field-background-color-skeleton) text-transparent",
+          "*:rounded-(--gd-text-field-skeleton-radius) *:bg-(--gd-text-field-background-color-skeleton) *:text-transparent",
         helper:
           "rounded-(--gd-text-field-skeleton-radius) bg-(--gd-text-field-background-color-skeleton) text-transparent group-data-invalid/tf:text-transparent",
         field:
@@ -113,8 +115,12 @@ export interface TextFieldProps
   extends Omit<AriaTextFieldProps, "className" | "style" | "children"> {
   className?: string;
   style?: CSSProperties;
-  /** Visible label, associated with the input (RAC Label). */
+  /** Visible label, associated with the input (the Goodlam Label primitive). Optional: without it pass aria-label. */
   label?: ReactNode;
+  /** One gray line under the label (Label description), added to aria-describedby. */
+  labelDescription?: ReactNode;
+  /** Hide the label visually and keep it for assistive tech (Figma boolean Label off). */
+  isLabelHidden?: boolean;
   /** Placeholder text shown while the field is empty. */
   placeholder?: string;
   /** Helper text under the field (RAC Text slot="description"). */
@@ -158,6 +164,8 @@ export function TextField({
   className,
   style,
   label,
+  labelDescription,
+  isLabelHidden = false,
   placeholder,
   description,
   errorMessage,
@@ -177,7 +185,8 @@ export function TextField({
   ref,
   ...props
 }: TextFieldProps & RefAttributes<HTMLInputElement>) {
-  const s = textField({ skeleton: isSkeleton });
+  const s = textField({ skeleton: isSkeleton, hideLabel: isLabelHidden });
+  const labelDescId = useId();
   const disabled = isDisabled || isSkeleton;
   const showError = Boolean(isInvalid) && errorMessage != null;
   const [inner, setInner] = useState(defaultValue ?? "");
@@ -190,6 +199,14 @@ export function TextField({
   return (
     <AriaTextField
       {...props}
+      aria-describedby={
+        [
+          labelDescription != null ? labelDescId : null,
+          props["aria-describedby"],
+        ]
+          .filter(Boolean)
+          .join(" ") || undefined
+      }
       value={current}
       onChange={setValue}
       isDisabled={disabled}
@@ -206,7 +223,16 @@ export function TextField({
       className={s.root({ className })}
       style={{ ...textFieldVars(size), ...style }}
     >
-      {label != null && <Label className={s.label()}>{label}</Label>}
+      {label != null && (
+        <Label
+          className={s.label()}
+          description={labelDescription}
+          descriptionId={labelDescription != null ? labelDescId : undefined}
+          isDisabled={disabled}
+        >
+          {label}
+        </Label>
+      )}
       <Group
         role="presentation"
         isDisabled={disabled}

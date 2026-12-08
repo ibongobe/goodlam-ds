@@ -47,6 +47,12 @@ export interface LabelProps
   showDescription?: boolean;
   /** Disabled colors, together with the disabled field or group. */
   isDisabled?: boolean;
+  /**
+   * Inside a field that has its own helper text (TextField, Textarea): the
+   * description leaves the RAC description slot and takes this id; the field
+   * adds it to aria-describedby.
+   */
+  descriptionId?: string;
 }
 
 export function Label({
@@ -56,6 +62,7 @@ export function Label({
   description,
   showDescription = true,
   isDisabled = false,
+  descriptionId,
   ...props
 }: LabelProps) {
   const s = label();
@@ -65,15 +72,25 @@ export function Label({
       <AriaLabel {...props} data-disabled={dis} className={s.title()}>
         {children}
       </AriaLabel>
-      {showDescription && description != null && (
-        <Text
-          slot="description"
-          data-disabled={dis}
-          className={s.description()}
-        >
-          {description}
-        </Text>
-      )}
+      {showDescription &&
+        description != null &&
+        (descriptionId ? (
+          <span
+            id={descriptionId}
+            data-disabled={dis}
+            className={s.description()}
+          >
+            {description}
+          </span>
+        ) : (
+          <Text
+            slot="description"
+            data-disabled={dis}
+            className={s.description()}
+          >
+            {description}
+          </Text>
+        ))}
     </div>
   );
 }
