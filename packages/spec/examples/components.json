@@ -3433,7 +3433,7 @@
         {
           "id": "default",
           "source": "evgeny-t62u",
-          "description": "Unselected: light gray outline (Evgeny reference)."
+          "description": "Unselected: the TextField stroke, 1 px (Evgeny, t70u); high contrast: darker (fg.color.muted), 1.5 px."
         },
         {
           "id": "hover",
@@ -3829,7 +3829,7 @@
       "id": "radio",
       "name": "Radio",
       "status": "placeholder",
-      "notes": "Radio and RadioGroup (Evgeny, t62u): selected is a black filled circle with a white dot; unselected is a light gray outlined circle. States like Button (default, hover, pressed, focus-visible, disabled) × selected / unselected, plus invalid. Optional text (Figma boolean Label). Sizes tied to text 11 / 13 / 15 (control 14 / 16 / 18). RadioGroup: the Label on top, then the items. Figma: Radio set and RadioGroup with 5 toggleable items and a slot for more. Rules: packages/spec/rules/radio.rules.md.",
+      "notes": "Radio and RadioGroup (Evgeny, t62u): selected is a black filled circle with a white dot; unselected is a circle with the TextField stroke (t70u). States like Button (default, hover, pressed, focus-visible, disabled) × selected / unselected, plus invalid. Optional text (Figma boolean Label). Sizes tied to text 11 / 13 / 15 (control 14 / 16 / 18). RadioGroup: the Label on top, then the items. Figma: Radio set and RadioGroup with 5 toggleable items and a slot for more. Rules: packages/spec/rules/radio.rules.md.",
       "package": "@goodlam/react",
       "exportName": "Radio",
       "import": "@goodlam/react/radio",
@@ -3889,7 +3889,7 @@
         {
           "id": "default",
           "source": "evgeny-t62u",
-          "description": "Unselected: light gray outline (Evgeny reference)."
+          "description": "Unselected: the TextField stroke, 1 px (Evgeny, t70u); high contrast: darker (fg.color.muted), 1.5 px."
         },
         {
           "id": "hover",
@@ -4245,6 +4245,343 @@
         "name": "The item text (children) or aria-label when the text is hidden.",
         "keyboard": "Tab focuses; Space toggles (checkbox) / arrow keys move the selection (radio group).",
         "focus": "focus-visible double ring, as Button.",
+        "disabled": "isDisabled: not focusable, muted colors."
+      }
+    },
+    {
+      "id": "switch",
+      "name": "Switch",
+      "status": "placeholder",
+      "notes": "Switch (Evgeny, t62u): an on/off toggle that applies immediately. Sizes 16 / 20 / 24 (track height; used with text 11 / 13 / 15). States like Button (default, hover, pressed, focus-visible, disabled) × off / on. No text in the component: name it with aria-label or a visible label next to it. The thumb slides with the emphasized easing and stretches while pressed. Figma: Switch set (Size × State × Value). Rules: packages/spec/rules/switch.rules.md.",
+      "package": "@goodlam/react",
+      "exportName": "Switch",
+      "import": "@goodlam/react/switch",
+      "base": {
+        "library": "react-aria-components",
+        "exportName": "Switch",
+        "import": "react-aria-components/Switch",
+        "notes": "RAC Switch (role switch via a hidden checkbox input, Space toggles, form value)."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "RAC Switch label element wrapping the hidden input and the track.",
+          "element": "label",
+          "required": true
+        },
+        {
+          "id": "track",
+          "description": "Pill track with the state layer and the focus ring.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "layer",
+          "description": "State-layer overlay for hover and pressed.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "thumb",
+          "description": "White pill thumb with drop-shadow 1; slides to the end when on and stretches while pressed.",
+          "element": "span",
+          "required": true
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["16", "20", "24"],
+          "default": "20",
+          "status": "accepted",
+          "notes": "Evgeny (t62u): sizes 16 / 20 / 24. Track widths 28 / 36 / 44, thumbs 12 / 16 / 20 and the default 20 are derived."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "evgeny-t62u",
+          "description": "Off: light gray track, white thumb at the start (colors derived)."
+        },
+        {
+          "id": "hover",
+          "source": "evgeny-t62u",
+          "description": "State-layer overlay on the track, as Button. Values derived."
+        },
+        {
+          "id": "pressed",
+          "source": "evgeny-t62u",
+          "description": "Stronger overlay and the thumb stretches by 4 px (derived)."
+        },
+        {
+          "id": "focus-visible",
+          "source": "evgeny-t62u",
+          "description": "Double focus ring (inner surface + outer brand), as Button."
+        },
+        {
+          "id": "disabled",
+          "source": "evgeny-t62u",
+          "prop": "isDisabled",
+          "description": "Muted track and thumb (values derived)."
+        },
+        {
+          "id": "selected",
+          "source": "evgeny-t62u",
+          "prop": "isSelected",
+          "description": "On: black track, the thumb at the end (colors derived)."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "track",
+          "property": "border-radius",
+          "token": "{switch.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "property": "border-radius",
+          "token": "{switch.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "property": "padding",
+          "token": "{switch.track.padding}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "variant": {
+            "size": "16"
+          },
+          "property": "height",
+          "token": "{switch.size.16.track.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "variant": {
+            "size": "16"
+          },
+          "property": "width",
+          "token": "{switch.size.16.track.width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "variant": {
+            "size": "16"
+          },
+          "property": "size",
+          "token": "{switch.size.16.thumb}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "variant": {
+            "size": "16"
+          },
+          "property": "pressed-width",
+          "token": "{switch.size.16.thumb-pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "variant": {
+            "size": "20"
+          },
+          "property": "height",
+          "token": "{switch.size.20.track.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "variant": {
+            "size": "20"
+          },
+          "property": "width",
+          "token": "{switch.size.20.track.width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "variant": {
+            "size": "20"
+          },
+          "property": "size",
+          "token": "{switch.size.20.thumb}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "variant": {
+            "size": "20"
+          },
+          "property": "pressed-width",
+          "token": "{switch.size.20.thumb-pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "variant": {
+            "size": "24"
+          },
+          "property": "height",
+          "token": "{switch.size.24.track.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "variant": {
+            "size": "24"
+          },
+          "property": "width",
+          "token": "{switch.size.24.track.width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "variant": {
+            "size": "24"
+          },
+          "property": "size",
+          "token": "{switch.size.24.thumb}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "variant": {
+            "size": "24"
+          },
+          "property": "pressed-width",
+          "token": "{switch.size.24.thumb-pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "property": "background-color",
+          "token": "{switch.off.track}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "state": "selected",
+          "property": "background-color",
+          "token": "{switch.on.track}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "property": "background-color",
+          "token": "{switch.off.thumb}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "state": "selected",
+          "property": "background-color",
+          "token": "{switch.on.thumb}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "property": "box-shadow",
+          "token": "{switch.thumb.shadow}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hover",
+          "property": "background-color",
+          "token": "{switch.off.state-layer}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hover",
+          "property": "background-color",
+          "token": "{switch.on.state-layer}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hover",
+          "property": "opacity",
+          "token": "{switch.state-layer.opacity.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "pressed",
+          "property": "opacity",
+          "token": "{switch.state-layer.opacity.pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{switch.focus.ring.inner.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{switch.focus.ring.outer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "state": "disabled",
+          "property": "background-color",
+          "token": "{switch.disabled.off.track}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "state": "disabled",
+          "property": "background-color",
+          "token": "{switch.disabled.on.track}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "state": "disabled",
+          "property": "background-color",
+          "token": "{switch.disabled.thumb}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "property": "transition-duration",
+          "token": "{switch.transition.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "property": "transition-timing-function",
+          "token": "{switch.transition.easing}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "property": "transition-duration",
+          "token": "{switch.thumb.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "property": "transition-timing-function",
+          "token": "{switch.thumb.easing}",
+          "status": "placeholder"
+        }
+      ],
+      "a11y": {
+        "role": "switch",
+        "name": "aria-label, or aria-labelledby pointing at the visible text next to the switch (the component has no text).",
+        "keyboard": "Tab focuses; Space toggles.",
+        "focus": "focus-visible double ring on the track, as Button.",
         "disabled": "isDisabled: not focusable, muted colors."
       }
     }

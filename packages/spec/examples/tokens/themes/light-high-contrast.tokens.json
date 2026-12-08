@@ -1143,12 +1143,12 @@
         "unchecked": {
           "border": {
             "$type": "color",
-            "$value": "{color.neutral.600}",
-            "$description": "Light HC: darker outline (3:1+ against the page). Derived (proposal).",
+            "$value": "{fg.color.muted}",
+            "$description": "Light HC: the stroke is just darker (fg.color.muted, as the TextField stroke in Figma). Evgeny, t70u (Figma 131:433). Accepted.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-primitives"
+                "source": "evgeny-t70u"
               }
             }
           }
@@ -1236,12 +1236,12 @@
         "border": {
           "width": {
             "$type": "dimension",
-            "$value": "{border-width.2}",
-            "$description": "Light HC: 2 px border so the outline is easy to see. Derived (proposal).",
+            "$value": "{border-width.1-5}",
+            "$description": "Light HC: 1.5 px stroke (Evgeny, t70u). Accepted.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-primitives"
+                "source": "evgeny-t70u"
               }
             }
           }
@@ -1251,12 +1251,12 @@
         "unchecked": {
           "border": {
             "$type": "color",
-            "$value": "{color.neutral.600}",
-            "$description": "Light HC: darker outline (3:1+ against the page). Derived (proposal).",
+            "$value": "{fg.color.muted}",
+            "$description": "Light HC: the stroke is just darker (fg.color.muted, as the TextField stroke in Figma). Evgeny, t70u (Figma 131:433). Accepted.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-primitives"
+                "source": "evgeny-t70u"
               }
             }
           }
@@ -1344,12 +1344,68 @@
         "border": {
           "width": {
             "$type": "dimension",
-            "$value": "{border-width.2}",
-            "$description": "Light HC: 2 px border so the outline is easy to see. Derived (proposal).",
+            "$value": "{border-width.1-5}",
+            "$description": "Light HC: 1.5 px stroke (Evgeny, t70u). Accepted.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t70u"
+              }
+            }
+          }
+        }
+      },
+      "switch": {
+        "off": {
+          "track": {
+            "$type": "color",
+            "$value": "{color.neutral.400}",
+            "$description": "Light HC: darker off track (3.7:1 against the page and the thumb). Derived (proposal).",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
                 "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "on": {
+          "track": {
+            "$type": "color",
+            "$value": "{color.neutral.1000}",
+            "$description": "Light HC: pure black on track. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "disabled": {
+          "off": {
+            "track": {
+              "$type": "color",
+              "$value": "{color.neutral.200}",
+              "$description": "Light HC: stronger disabled off track. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "on": {
+            "track": {
+              "$type": "color",
+              "$value": "{color.neutral.500}",
+              "$description": "Light HC: stronger disabled on track. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
               }
             }
           }

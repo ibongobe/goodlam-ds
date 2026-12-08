@@ -71,10 +71,11 @@ export function CheckboxShowcase() {
       <ShowcaseSection title="Contrast">
         <p className="text-sm" style={muted}>
           Selected fill vs page and white mark vs fill reach 3:1 in every mode.
-          The unselected light gray outline (Evgeny’s reference, neutral 300 /
-          dark 600) is 2.5:1 in light and dark — below the 3:1 non-text
-          requirement; high contrast uses a 2 px outline at 7.8:1+. Always show
-          the item text next to the control.
+          The unselected stroke is the TextField stroke (bg.color.index-4,
+          Evgeny t70u): 1.2:1 in light and 1.4:1 in dark, below the 3:1 non-text
+          requirement. In high contrast the stroke is just darker
+          (fg.color.muted) and 1.5 px: 7.8:1 and 8.4:1. Always show the item
+          text next to the control.
         </p>
       </ShowcaseSection>
       <StylesTable id="checkbox" />

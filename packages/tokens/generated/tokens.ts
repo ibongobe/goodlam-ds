@@ -233,6 +233,7 @@ export type TokenName =
   | "border-width.2"
   | "border-width.4"
   | "border-width.8"
+  | "border-width.1-5"
   | "breakpoint.sm"
   | "breakpoint.md"
   | "breakpoint.lg"
@@ -792,7 +793,39 @@ export type TokenName =
   | "radio.mark.easing"
   | "radio.group.gap"
   | "radio.group.gap-horizontal"
-  | "radio.radius";
+  | "radio.radius"
+  | "switch.size.16.track.height"
+  | "switch.size.16.track.width"
+  | "switch.size.16.thumb"
+  | "switch.size.16.thumb-pressed"
+  | "switch.size.20.track.height"
+  | "switch.size.20.track.width"
+  | "switch.size.20.thumb"
+  | "switch.size.20.thumb-pressed"
+  | "switch.size.24.track.height"
+  | "switch.size.24.track.width"
+  | "switch.size.24.thumb"
+  | "switch.size.24.thumb-pressed"
+  | "switch.track.padding"
+  | "switch.radius"
+  | "switch.off.track"
+  | "switch.off.thumb"
+  | "switch.off.state-layer"
+  | "switch.on.track"
+  | "switch.on.thumb"
+  | "switch.on.state-layer"
+  | "switch.thumb.shadow"
+  | "switch.thumb.duration"
+  | "switch.thumb.easing"
+  | "switch.state-layer.opacity.hover"
+  | "switch.state-layer.opacity.pressed"
+  | "switch.focus.ring.inner.color"
+  | "switch.focus.ring.outer.color"
+  | "switch.disabled.off.track"
+  | "switch.disabled.on.track"
+  | "switch.disabled.thumb"
+  | "switch.transition.duration"
+  | "switch.transition.easing";
 
 export type CssVarName =
   | "--gd-color-neutral-0"
@@ -1020,6 +1053,7 @@ export type CssVarName =
   | "--gd-border-width-2"
   | "--gd-border-width-4"
   | "--gd-border-width-8"
+  | "--gd-border-width-1-5"
   | "--gd-breakpoint-sm"
   | "--gd-breakpoint-md"
   | "--gd-breakpoint-lg"
@@ -1579,7 +1613,39 @@ export type CssVarName =
   | "--gd-radio-mark-easing"
   | "--gd-radio-group-gap"
   | "--gd-radio-group-gap-horizontal"
-  | "--gd-radio-radius";
+  | "--gd-radio-radius"
+  | "--gd-switch-size-16-track-height"
+  | "--gd-switch-size-16-track-width"
+  | "--gd-switch-size-16-thumb"
+  | "--gd-switch-size-16-thumb-pressed"
+  | "--gd-switch-size-20-track-height"
+  | "--gd-switch-size-20-track-width"
+  | "--gd-switch-size-20-thumb"
+  | "--gd-switch-size-20-thumb-pressed"
+  | "--gd-switch-size-24-track-height"
+  | "--gd-switch-size-24-track-width"
+  | "--gd-switch-size-24-thumb"
+  | "--gd-switch-size-24-thumb-pressed"
+  | "--gd-switch-track-padding"
+  | "--gd-switch-radius"
+  | "--gd-switch-off-track"
+  | "--gd-switch-off-thumb"
+  | "--gd-switch-off-state-layer"
+  | "--gd-switch-on-track"
+  | "--gd-switch-on-thumb"
+  | "--gd-switch-on-state-layer"
+  | "--gd-switch-thumb-shadow"
+  | "--gd-switch-thumb-duration"
+  | "--gd-switch-thumb-easing"
+  | "--gd-switch-state-layer-opacity-hover"
+  | "--gd-switch-state-layer-opacity-pressed"
+  | "--gd-switch-focus-ring-inner-color"
+  | "--gd-switch-focus-ring-outer-color"
+  | "--gd-switch-disabled-off-track"
+  | "--gd-switch-disabled-on-track"
+  | "--gd-switch-disabled-thumb"
+  | "--gd-switch-transition-duration"
+  | "--gd-switch-transition-easing";
 
 export const cssVars = {
   "color.neutral.0": "--gd-color-neutral-0",
@@ -1807,6 +1873,7 @@ export const cssVars = {
   "border-width.2": "--gd-border-width-2",
   "border-width.4": "--gd-border-width-4",
   "border-width.8": "--gd-border-width-8",
+  "border-width.1-5": "--gd-border-width-1-5",
   "breakpoint.sm": "--gd-breakpoint-sm",
   "breakpoint.md": "--gd-breakpoint-md",
   "breakpoint.lg": "--gd-breakpoint-lg",
@@ -2367,6 +2434,38 @@ export const cssVars = {
   "radio.group.gap": "--gd-radio-group-gap",
   "radio.group.gap-horizontal": "--gd-radio-group-gap-horizontal",
   "radio.radius": "--gd-radio-radius",
+  "switch.size.16.track.height": "--gd-switch-size-16-track-height",
+  "switch.size.16.track.width": "--gd-switch-size-16-track-width",
+  "switch.size.16.thumb": "--gd-switch-size-16-thumb",
+  "switch.size.16.thumb-pressed": "--gd-switch-size-16-thumb-pressed",
+  "switch.size.20.track.height": "--gd-switch-size-20-track-height",
+  "switch.size.20.track.width": "--gd-switch-size-20-track-width",
+  "switch.size.20.thumb": "--gd-switch-size-20-thumb",
+  "switch.size.20.thumb-pressed": "--gd-switch-size-20-thumb-pressed",
+  "switch.size.24.track.height": "--gd-switch-size-24-track-height",
+  "switch.size.24.track.width": "--gd-switch-size-24-track-width",
+  "switch.size.24.thumb": "--gd-switch-size-24-thumb",
+  "switch.size.24.thumb-pressed": "--gd-switch-size-24-thumb-pressed",
+  "switch.track.padding": "--gd-switch-track-padding",
+  "switch.radius": "--gd-switch-radius",
+  "switch.off.track": "--gd-switch-off-track",
+  "switch.off.thumb": "--gd-switch-off-thumb",
+  "switch.off.state-layer": "--gd-switch-off-state-layer",
+  "switch.on.track": "--gd-switch-on-track",
+  "switch.on.thumb": "--gd-switch-on-thumb",
+  "switch.on.state-layer": "--gd-switch-on-state-layer",
+  "switch.thumb.shadow": "--gd-switch-thumb-shadow",
+  "switch.thumb.duration": "--gd-switch-thumb-duration",
+  "switch.thumb.easing": "--gd-switch-thumb-easing",
+  "switch.state-layer.opacity.hover": "--gd-switch-state-layer-opacity-hover",
+  "switch.state-layer.opacity.pressed": "--gd-switch-state-layer-opacity-pressed",
+  "switch.focus.ring.inner.color": "--gd-switch-focus-ring-inner-color",
+  "switch.focus.ring.outer.color": "--gd-switch-focus-ring-outer-color",
+  "switch.disabled.off.track": "--gd-switch-disabled-off-track",
+  "switch.disabled.on.track": "--gd-switch-disabled-on-track",
+  "switch.disabled.thumb": "--gd-switch-disabled-thumb",
+  "switch.transition.duration": "--gd-switch-transition-duration",
+  "switch.transition.easing": "--gd-switch-transition-easing",
 } as const satisfies Record<TokenName, CssVarName>;
 
 export const tokens = {
@@ -2595,6 +2694,7 @@ export const tokens = {
   "border-width.2": "var(--gd-size-2)",
   "border-width.4": "var(--gd-size-4)",
   "border-width.8": "var(--gd-size-8)",
+  "border-width.1-5": "1.5px",
   "breakpoint.sm": "640px",
   "breakpoint.md": "768px",
   "breakpoint.lg": "1024px",
@@ -3084,7 +3184,7 @@ export const tokens = {
   "checkbox.size.15.radius": "var(--gd-radius-6)",
   "checkbox.size.15.mark": "var(--gd-size-14)",
   "checkbox.border.width": "var(--gd-border-width-1)",
-  "checkbox.unchecked.border": "var(--gd-color-neutral-300)",
+  "checkbox.unchecked.border": "var(--gd-bg-color-index-4)",
   "checkbox.unchecked.background": "var(--gd-bg-color-index-0)",
   "checkbox.unchecked.state-layer": "var(--gd-color-neutral-500)",
   "checkbox.checked.background": "var(--gd-color-neutral-975)",
@@ -3129,7 +3229,7 @@ export const tokens = {
   "radio.size.15.line-height": "var(--gd-typography-line-height-body-primary)",
   "radio.size.15.dot": "var(--gd-size-8)",
   "radio.border.width": "var(--gd-border-width-1)",
-  "radio.unchecked.border": "var(--gd-color-neutral-300)",
+  "radio.unchecked.border": "var(--gd-bg-color-index-4)",
   "radio.unchecked.background": "var(--gd-bg-color-index-0)",
   "radio.unchecked.state-layer": "var(--gd-color-neutral-500)",
   "radio.checked.background": "var(--gd-color-neutral-975)",
@@ -3155,6 +3255,38 @@ export const tokens = {
   "radio.group.gap": "var(--gd-size-8)",
   "radio.group.gap-horizontal": "var(--gd-size-16)",
   "radio.radius": "var(--gd-radius-full)",
+  "switch.size.16.track.height": "var(--gd-size-16)",
+  "switch.size.16.track.width": "var(--gd-size-28)",
+  "switch.size.16.thumb": "var(--gd-size-12)",
+  "switch.size.16.thumb-pressed": "var(--gd-size-16)",
+  "switch.size.20.track.height": "var(--gd-size-20)",
+  "switch.size.20.track.width": "var(--gd-size-36)",
+  "switch.size.20.thumb": "var(--gd-size-16)",
+  "switch.size.20.thumb-pressed": "var(--gd-size-20)",
+  "switch.size.24.track.height": "var(--gd-size-24)",
+  "switch.size.24.track.width": "var(--gd-size-44)",
+  "switch.size.24.thumb": "var(--gd-size-20)",
+  "switch.size.24.thumb-pressed": "var(--gd-size-24)",
+  "switch.track.padding": "var(--gd-size-2)",
+  "switch.radius": "var(--gd-radius-full)",
+  "switch.off.track": "var(--gd-color-neutral-150)",
+  "switch.off.thumb": "var(--gd-color-neutral-0)",
+  "switch.off.state-layer": "var(--gd-color-neutral-500)",
+  "switch.on.track": "var(--gd-color-neutral-975)",
+  "switch.on.thumb": "var(--gd-color-neutral-0)",
+  "switch.on.state-layer": "var(--gd-color-neutral-0)",
+  "switch.thumb.shadow": "var(--gd-shadow-drop-1)",
+  "switch.thumb.duration": "var(--gd-motion-duration-base)",
+  "switch.thumb.easing": "var(--gd-motion-easing-emphasized)",
+  "switch.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
+  "switch.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
+  "switch.focus.ring.inner.color": "var(--gd-bg-color-index-0)",
+  "switch.focus.ring.outer.color": "var(--gd-brand-color-default)",
+  "switch.disabled.off.track": "var(--gd-color-neutral-100)",
+  "switch.disabled.on.track": "var(--gd-color-neutral-300)",
+  "switch.disabled.thumb": "var(--gd-color-neutral-0)",
+  "switch.transition.duration": "var(--gd-motion-duration-fast)",
+  "switch.transition.easing": "var(--gd-motion-easing-standard)",
 } as const satisfies Record<TokenName, string>;
 
 export type TokenMap = typeof tokens;

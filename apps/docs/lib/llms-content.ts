@@ -136,6 +136,7 @@ const PRIMITIVES: Array<[id: string, name: string]> = [
   ["badge", "Badge"],
   ["checkbox", "Checkbox"],
   ["radio", "Radio"],
+  ["switch", "Switch"],
 ];
 
 const PAGE_EXTRAS: Record<string, () => string> = {

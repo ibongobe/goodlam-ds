@@ -20,6 +20,7 @@ import { Label } from "./label";
  * --gd-checkbox-* variable generated from checkbox.* tokens.
  * - States like Button: hover / pressed state layer, pressed shrink,
  *   focus-visible double ring, disabled; plus checked, indeterminate, invalid.
+ * - Unselected stroke = the TextField stroke; high contrast: darker, 1.5 px (t70u).
  * - Size follows the text: 11 | 13 | 15 (control 14 / 16 / 18).
  * - Motion: colors with the standard easing; the check mark draws
  *   (stroke-dashoffset) with the emphasized easing. Reduced motion → 0 ms.

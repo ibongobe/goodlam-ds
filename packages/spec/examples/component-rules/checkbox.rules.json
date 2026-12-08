@@ -153,12 +153,28 @@
       }
     },
     {
+      "id": "checkbox-stroke-as-field",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "The unselected Checkbox stroke is the TextField stroke (bg.color.index-4, 1 px). In high contrast the stroke is just darker (fg.color.muted) and 1.5 px wide; nothing else changes.",
+      "rationale": "Evgeny (t70u, Figma 131:327 and 131:433): the default stroke is lighter, the same as the input stroke; in HC it is darker and 1.5 px instead of 2.",
+      "do": {
+        "label": "Tokens only",
+        "notes": "The stroke comes from checkbox.unchecked.border and checkbox.border.width; the theme switches them."
+      },
+      "dont": {
+        "label": "Hand-set stroke",
+        "notes": "A 2 px gray border set with a class for “better visibility”."
+      }
+    },
+    {
       "id": "checkbox-outline-contrast",
       "class": "recommendation",
       "status": "proposal",
       "severity": "warning",
-      "summary": "The unselected light gray outline is below the 3:1 non-text contrast in light and dark (2.5:1); always show the text next to the control, and rely on high contrast for low-vision users (outline 2 px, 7.8:1).",
-      "rationale": "WCAG 1.4.11 asks 3:1 for control boundaries; Evgeny's reference uses a light gray outline (neutral 300). Reported for review.",
+      "summary": "The unselected stroke (the TextField stroke, bg.color.index-4) is far below the 3:1 non-text contrast in light and dark (1.2:1 and 1.4:1); always show the text next to the control, and rely on high contrast for low-vision users (fg.color.muted, 1.5 px: 7.8:1 light, 8.4:1 dark).",
+      "rationale": "WCAG 1.4.11 asks 3:1 for control boundaries; Evgeny chose the light field stroke (t70u). Reported for review.",
       "do": {
         "label": "Control with visible text",
         "notes": "Checkbox with “Email me updates”."

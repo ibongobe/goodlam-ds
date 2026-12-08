@@ -1527,12 +1527,12 @@
         "unchecked": {
           "border": {
             "$type": "color",
-            "$value": "{color.neutral.300}",
-            "$description": "Dark unselected outline. Derived. High contrast: stronger.",
+            "$value": "{fg.color.muted}",
+            "$description": "Dark HC: the stroke is just darker (fg.color.muted, as the TextField stroke in Figma). Evgeny, t70u (Figma 131:433). Accepted.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-primitives"
+                "source": "evgeny-t70u"
               }
             }
           },
@@ -1675,12 +1675,12 @@
         "border": {
           "width": {
             "$type": "dimension",
-            "$value": "{border-width.2}",
-            "$description": "Dark HC: 2 px border. Derived (proposal).",
+            "$value": "{border-width.1-5}",
+            "$description": "Dark HC: 1.5 px stroke (Evgeny, t70u). Accepted.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-primitives"
+                "source": "evgeny-t70u"
               }
             }
           }
@@ -1690,12 +1690,12 @@
         "unchecked": {
           "border": {
             "$type": "color",
-            "$value": "{color.neutral.300}",
-            "$description": "Dark unselected outline. Derived. High contrast: stronger.",
+            "$value": "{fg.color.muted}",
+            "$description": "Dark HC: the stroke is just darker (fg.color.muted, as the TextField stroke in Figma). Evgeny, t70u (Figma 131:433). Accepted.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-primitives"
+                "source": "evgeny-t70u"
               }
             }
           },
@@ -1838,8 +1838,108 @@
         "border": {
           "width": {
             "$type": "dimension",
-            "$value": "{border-width.2}",
-            "$description": "Dark HC: 2 px border. Derived (proposal).",
+            "$value": "{border-width.1-5}",
+            "$description": "Dark HC: 1.5 px stroke (Evgeny, t70u). Accepted.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t70u"
+              }
+            }
+          }
+        }
+      },
+      "switch": {
+        "off": {
+          "track": {
+            "$type": "color",
+            "$value": "{color.neutral.500}",
+            "$description": "Dark off track. Derived (proposal). High contrast: stronger.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "state-layer": {
+            "$type": "color",
+            "$value": "{color.neutral.0}",
+            "$description": "Dark hover overlay. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "on": {
+          "track": {
+            "$type": "color",
+            "$value": "{color.neutral.0}",
+            "$description": "Dark on: white track, like the dark accent Button. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "thumb": {
+            "$type": "color",
+            "$value": "{color.neutral.1000}",
+            "$description": "Dark on: black thumb on the white track. Derived (proposal). High contrast: stronger.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "state-layer": {
+            "$type": "color",
+            "$value": "{color.neutral.1000}",
+            "$description": "Dark hover overlay on the white track. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "disabled": {
+          "off": {
+            "track": {
+              "$type": "color",
+              "$value": "{color.neutral.700}",
+              "$description": "Dark disabled off track. Derived. High contrast: stronger.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "on": {
+            "track": {
+              "$type": "color",
+              "$value": "{color.neutral.500}",
+              "$description": "Dark disabled on track. Derived. High contrast: stronger.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "thumb": {
+            "$type": "color",
+            "$value": "{color.neutral.400}",
+            "$description": "Dark disabled thumb. Derived. High contrast: stronger.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",

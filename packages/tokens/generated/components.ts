@@ -60,4 +60,10 @@ export const defaultRadioSize = "13";
 
 export type RadioState = "default" | "hover" | "pressed" | "focus-visible" | "disabled" | "selected" | "invalid";
 
-export type ComponentId = "button" | "text-field" | "label" | "badge" | "checkbox" | "radio";
+export type SwitchSize = "16" | "20" | "24";
+export const switchSizes = ["16", "20", "24"] as const;
+export const defaultSwitchSize = "20";
+
+export type SwitchState = "default" | "hover" | "pressed" | "focus-visible" | "disabled" | "selected";
+
+export type ComponentId = "button" | "text-field" | "label" | "badge" | "checkbox" | "radio" | "switch";

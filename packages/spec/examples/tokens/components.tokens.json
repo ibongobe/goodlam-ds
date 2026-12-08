@@ -4285,11 +4285,11 @@
       "width": {
         "$type": "dimension",
         "$value": "{border-width.1}",
-        "$description": "Control border width. Derived (proposal).",
+        "$description": "Control stroke width 1 px, as the TextField stroke; 1.5 px in high contrast (Evgeny, t70u).",
         "$extensions": {
           "com.goodlam": {
             "layer": "component",
-            "source": "derived-primitives",
+            "source": "evgeny-t70u",
             "figma": "checkbox/border/width"
           }
         }
@@ -4298,12 +4298,12 @@
     "unchecked": {
       "border": {
         "$type": "color",
-        "$value": "{color.neutral.300}",
-        "$description": "Unselected: light gray outline (Evgeny, t62u reference).",
+        "$value": "{bg.color.index-4}",
+        "$description": "Unselected stroke: the same token as the TextField stroke (bg.color.index-4; neutral 75 light, 800 dark). Evgeny, t70u (Figma 131:327). Accepted.",
         "$extensions": {
           "com.goodlam": {
             "layer": "component",
-            "source": "evgeny-t62u",
+            "source": "evgeny-t70u",
             "figma": "checkbox/unchecked/border"
           }
         }
@@ -4883,11 +4883,11 @@
       "width": {
         "$type": "dimension",
         "$value": "{border-width.1}",
-        "$description": "Control border width. Derived (proposal).",
+        "$description": "Control stroke width 1 px, as the TextField stroke; 1.5 px in high contrast (Evgeny, t70u).",
         "$extensions": {
           "com.goodlam": {
             "layer": "component",
-            "source": "derived-primitives",
+            "source": "evgeny-t70u",
             "figma": "radio/border/width"
           }
         }
@@ -4896,12 +4896,12 @@
     "unchecked": {
       "border": {
         "$type": "color",
-        "$value": "{color.neutral.300}",
-        "$description": "Unselected: light gray outline (Evgeny, t62u reference).",
+        "$value": "{bg.color.index-4}",
+        "$description": "Unselected stroke: the same token as the TextField stroke (bg.color.index-4; neutral 75 light, 800 dark). Evgeny, t70u (Figma 131:327). Accepted.",
         "$extensions": {
           "com.goodlam": {
             "layer": "component",
-            "source": "evgeny-t62u",
+            "source": "evgeny-t70u",
             "figma": "radio/unchecked/border"
           }
         }
@@ -5234,6 +5234,434 @@
           "layer": "component",
           "source": "derived-primitives",
           "figma": "radio/radius"
+        }
+      }
+    }
+  },
+  "switch": {
+    "size": {
+      "16": {
+        "track": {
+          "height": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "Track height 16 (Evgeny, t62u: sizes 16 / 20 / 24).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "switch/size/16/track/height"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{size.28}",
+            "$description": "Track width for size 16. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "switch/size/16/track/width"
+              }
+            }
+          }
+        },
+        "thumb": {
+          "$type": "dimension",
+          "$value": "{size.12}",
+          "$description": "Thumb diameter for size 16 (2 px inset). Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "switch/size/16/thumb"
+            }
+          }
+        },
+        "thumb-pressed": {
+          "$type": "dimension",
+          "$value": "{size.16}",
+          "$description": "Pressed: the thumb stretches to this width (+4). Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "switch/size/16/thumb-pressed"
+            }
+          }
+        }
+      },
+      "20": {
+        "track": {
+          "height": {
+            "$type": "dimension",
+            "$value": "{size.20}",
+            "$description": "Track height 20 (Evgeny, t62u: sizes 16 / 20 / 24).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "switch/size/20/track/height"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{size.36}",
+            "$description": "Track width for size 20. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "switch/size/20/track/width"
+              }
+            }
+          }
+        },
+        "thumb": {
+          "$type": "dimension",
+          "$value": "{size.16}",
+          "$description": "Thumb diameter for size 20 (2 px inset). Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "switch/size/20/thumb"
+            }
+          }
+        },
+        "thumb-pressed": {
+          "$type": "dimension",
+          "$value": "{size.20}",
+          "$description": "Pressed: the thumb stretches to this width (+4). Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "switch/size/20/thumb-pressed"
+            }
+          }
+        }
+      },
+      "24": {
+        "track": {
+          "height": {
+            "$type": "dimension",
+            "$value": "{size.24}",
+            "$description": "Track height 24 (Evgeny, t62u: sizes 16 / 20 / 24).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "switch/size/24/track/height"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{size.44}",
+            "$description": "Track width for size 24. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "switch/size/24/track/width"
+              }
+            }
+          }
+        },
+        "thumb": {
+          "$type": "dimension",
+          "$value": "{size.20}",
+          "$description": "Thumb diameter for size 24 (2 px inset). Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "switch/size/24/thumb"
+            }
+          }
+        },
+        "thumb-pressed": {
+          "$type": "dimension",
+          "$value": "{size.24}",
+          "$description": "Pressed: the thumb stretches to this width (+4). Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "switch/size/24/thumb-pressed"
+            }
+          }
+        }
+      }
+    },
+    "track": {
+      "padding": {
+        "$type": "dimension",
+        "$value": "{size.2}",
+        "$description": "Inset between the track edge and the thumb. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/track/padding"
+          }
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}",
+      "$description": "Track and thumb are pills.",
+      "$extensions": {
+        "com.goodlam": {
+          "layer": "component",
+          "source": "derived-primitives",
+          "figma": "switch/radius"
+        }
+      }
+    },
+    "off": {
+      "track": {
+        "$type": "color",
+        "$value": "{color.neutral.150}",
+        "$description": "Off: light gray track. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/off/track"
+          }
+        }
+      },
+      "thumb": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Off: white thumb. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/off/thumb"
+          }
+        }
+      },
+      "state-layer": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$description": "Hover/pressed overlay on the off track, as Button. Derived.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/off/state-layer"
+          }
+        }
+      }
+    },
+    "on": {
+      "track": {
+        "$type": "color",
+        "$value": "{color.neutral.975}",
+        "$description": "On: black (accent) track, as the selected Checkbox. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/on/track"
+          }
+        }
+      },
+      "thumb": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "On: white thumb. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/on/thumb"
+          }
+        }
+      },
+      "state-layer": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Hover/pressed overlay on the on track (white, as the accent Button). Derived.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/on/state-layer"
+          }
+        }
+      }
+    },
+    "thumb": {
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{shadow.drop.1}",
+        "$description": "Thumb elevation (drop-shadow 1) so the white thumb reads on the light track; high contrast gets the harder drop-shadow 1 from the theme. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/thumb/shadow"
+          }
+        }
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.base}",
+        "$description": "The thumb slides and stretches (movement: emphasized easing).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/thumb/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.emphasized}",
+        "$description": "Emphasized easing for the thumb movement.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/thumb/easing"
+          }
+        }
+      }
+    },
+    "state-layer": {
+      "opacity": {
+        "hover": {
+          "$type": "number",
+          "$value": "{state-layer.opacity.hover}",
+          "$description": "Shared hover overlay opacity (as Button).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "switch/state-layer/opacity/hover"
+            }
+          }
+        },
+        "pressed": {
+          "$type": "number",
+          "$value": "{state-layer.opacity.pressed}",
+          "$description": "Shared pressed overlay opacity (as Button).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "switch/state-layer/opacity/pressed"
+            }
+          }
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "inner": {
+          "color": {
+            "$type": "color",
+            "$value": "{bg.color.index-0}",
+            "$description": "Focus-visible inner ring, as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "switch/focus/ring/inner/color"
+              }
+            }
+          }
+        },
+        "outer": {
+          "color": {
+            "$type": "color",
+            "$value": "{brand.color.default}",
+            "$description": "Focus-visible outer ring (brand), as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "switch/focus/ring/outer/color"
+              }
+            }
+          }
+        }
+      }
+    },
+    "disabled": {
+      "off": {
+        "track": {
+          "$type": "color",
+          "$value": "{color.neutral.100}",
+          "$description": "Disabled off track. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "switch/disabled/off/track"
+            }
+          }
+        }
+      },
+      "on": {
+        "track": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "Disabled on track. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "switch/disabled/on/track"
+            }
+          }
+        }
+      },
+      "thumb": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Disabled thumb. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/disabled/thumb"
+          }
+        }
+      }
+    },
+    "transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.fast}",
+        "$description": "Track color and state changes (standard easing).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/transition/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}",
+        "$description": "Standard easing for color and state changes.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/transition/easing"
+          }
         }
       }
     }

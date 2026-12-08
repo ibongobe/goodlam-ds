@@ -34,6 +34,7 @@ const COMPONENTS = [
     limitKb: 24,
   },
   { name: "Radio", entry: "src/radio.tsx", out: "radio.js", limitKb: 26 },
+  { name: "Switch", entry: "src/switch.tsx", out: "switch.js", limitKb: 21 },
 ];
 const method =
   "esbuild minify ESM, gzip -9, external react/react-dom, RAC + tailwind-variants included";

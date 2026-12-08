@@ -72,9 +72,10 @@ export function RadioShowcase() {
       <ShowcaseSection title="Contrast">
         <p className="text-sm" style={muted}>
           Selected fill vs page and the white dot vs fill reach 3:1 in every
-          mode. The unselected light gray outline is below 3:1 in base light and
-          dark (Evgeny’s reference); high contrast uses a 2 px outline that
-          passes. Always show the option text next to the control.
+          mode. The unselected stroke is the TextField stroke (bg.color.index-4,
+          Evgeny t70u), below 3:1 in base light and dark; in high contrast it is
+          just darker (fg.color.muted) and 1.5 px, and passes. Always show the
+          option text next to the control.
         </p>
       </ShowcaseSection>
       <StylesTable id="radio" />

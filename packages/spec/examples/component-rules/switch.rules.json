@@ -1,0 +1,234 @@
+{
+  "$schema": "../../schemas/component-rules.schema.json",
+  "meta": {
+    "documentType": "component-rules",
+    "version": "0.1.0",
+    "status": "proposal",
+    "notes": "Machine mirror of packages/spec/rules/switch.rules.md, which is the source of truth for Switch placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+  },
+  "componentId": "switch",
+  "purpose": {
+    "summary": "Switch: an on/off setting that applies immediately (no Save button). Off / on × states like Button. Sizes 16 / 20 / 24. No text inside: name it with aria-label or the visible text next to it.",
+    "whenToUse": [
+      "A setting that takes effect at once (“Notifications”, “Dark mode”).",
+      "A row in a settings list with the text on the left and the switch on the right (proposal)."
+    ]
+  },
+  "whenNotToUse": [
+    {
+      "case": "A choice that applies on submit in a form: use Checkbox."
+    },
+    {
+      "case": "Choosing one of several options: use RadioGroup."
+    },
+    {
+      "case": "Triggering an action (“Delete”): use Button."
+    }
+  ],
+  "contentRules": [
+    {
+      "id": "switch-content-name",
+      "summary": "The text that names a switch describes the setting, not the action (“Notifications”, not “Turn on notifications”) (proposal).",
+      "severity": "warning"
+    },
+    {
+      "id": "switch-content-no-state-text",
+      "summary": "Do not add “On” / “Off” text next to the switch; the position and color carry the state, and the role announces it (proposal).",
+      "severity": "warning"
+    }
+  ],
+  "do": [
+    "Apply the change as soon as the switch toggles.",
+    "Put the switch at the end of the row, aligned to the first line of the text (proposal).",
+    "Give every switch an accessible name."
+  ],
+  "dont": [
+    "Do not restyle the track or the thumb (size, colors, shadow).",
+    "Do not use a switch inside a form that needs Save.",
+    "Do not put text inside the track."
+  ],
+  "antiSlop": [
+    {
+      "id": "use-tokens-not-raw-values",
+      "howItApplies": "Every switch style comes from switch.* tokens; no raw px or hex in scenarios."
+    },
+    {
+      "id": "no-generic-lorem-in-states",
+      "howItApplies": "Examples use real product copy."
+    },
+    {
+      "id": "stop-on-missing-data",
+      "howItApplies": "If a needed size, state, color or copy is not in the system, stop and ask."
+    }
+  ],
+  "prohibitions": [
+    {
+      "id": "switch-accessible-name",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Switch has no text of its own, so every Switch gets aria-label or aria-labelledby that points at the visible text next to it."
+    },
+    {
+      "id": "switch-size-follows-text",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Switch size is 16, 20 or 24 only; match it to the text in the row (11 → 16, 13 → 20, 15 → 24, proposal pairing). Do not restyle it."
+    }
+  ],
+  "agentInstructions": {
+    "must": [
+      "Pass aria-label or aria-labelledby to every Switch.",
+      "Use size 16, 20 or 24 to match the row text."
+    ],
+    "mustNot": [
+      "Set colors or sizes with classes.",
+      "Use Switch for a value that is saved on submit."
+    ],
+    "stopWhen": [
+      "The change does not apply immediately: ask whether a Checkbox is meant.",
+      "A switch with visible text inside or a third state is requested."
+    ]
+  },
+  "groupRules": [
+    {
+      "id": "switch-accessible-name",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Switch has no text of its own, so every Switch gets aria-label or aria-labelledby that points at the visible text next to it.",
+      "rationale": "Evgeny (t62u): the switch is without text. WCAG 4.1.2 needs a name for every control.",
+      "mcpCheck": "switch-accessible-name",
+      "do": {
+        "label": "Named by the row text",
+        "notes": "`<Switch aria-labelledby=\"notif-label\" />` next to “Notifications”."
+      },
+      "dont": {
+        "label": "Bare switch",
+        "notes": "`<Switch />` with no name; a screen reader says only “switch, off”."
+      }
+    },
+    {
+      "id": "switch-size-follows-text",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Switch size is 16, 20 or 24 only; match it to the text in the row (11 → 16, 13 → 20, 15 → 24, proposal pairing). Do not restyle it.",
+      "rationale": "Evgeny (t62u): sizes 16 / 20 / 24.",
+      "mcpCheck": "switch-size-follows-text",
+      "do": {
+        "label": "20 next to 13 px text",
+        "notes": "size=\"20\" in a settings row."
+      },
+      "dont": {
+        "label": "Custom size",
+        "notes": "A 32 px switch built with classes."
+      }
+    },
+    {
+      "id": "switch-immediate",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Use Switch only when the change applies immediately; in a form with a submit button use Checkbox.",
+      "rationale": "A switch looks like a physical toggle; users expect the effect at once (NN/g, Apple HIG).",
+      "do": {
+        "label": "Instant setting",
+        "notes": "“Dark mode” switches the theme right away."
+      },
+      "dont": {
+        "label": "Switch in a form",
+        "notes": "“Accept terms” switch above a Submit button."
+      }
+    },
+    {
+      "id": "switch-off-contrast",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "The off track (neutral 150) is 1.5:1 against the page and the white thumb, below the 3:1 non-text contrast; the thumb shadow and the row text carry it. High contrast uses neutral 400 (3.7:1) and a harder shadow.",
+      "rationale": "WCAG 1.4.11 asks 3:1 for the parts needed to identify a control. Reported for review.",
+      "do": {
+        "label": "Switch in a labeled row",
+        "notes": "Text on the left, switch on the right."
+      },
+      "dont": {
+        "label": "Lone off switch on gray",
+        "notes": "An off switch on a gray surface without text."
+      }
+    },
+    {
+      "id": "switch-high-contrast-stroke",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Proposal (from Evgeny's Checkbox / Radio high-contrast stroke, t70u): in high contrast the off track could get the same control stroke, fg.color.muted at 1.5 px inside the track, so all controls share one high-contrast outline. Not built yet; today high contrast only darkens the off track (neutral 400 / 500).",
+      "rationale": "Consistency: Checkbox, Radio and TextField would share one high-contrast stroke. Waits for Evgeny.",
+      "do": {
+        "label": "One HC stroke for all controls",
+        "notes": "Off track with a 1.5 px fg.color.muted stroke in high contrast."
+      },
+      "dont": {
+        "label": "Per-component HC outlines",
+        "notes": "Each control picks its own HC border color and width."
+      }
+    },
+    {
+      "id": "switch-high-contrast",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
+      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). Switch has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
+      "do": {
+        "label": "Set the mode once on the root",
+        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
+      },
+      "dont": {
+        "label": "A per-component contrast prop",
+        "notes": "Not rendered: Switch has no contrast prop, and local color overrides break the theme-level mode."
+      }
+    },
+    {
+      "id": "switch-motion-tokens",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "Switch animates track color changes (standard easing), the thumb slide and the pressed stretch (emphasized easing) with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
+      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "do": {
+        "label": "Keep the built-in transitions",
+        "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
+      },
+      "dont": {
+        "label": "A custom transition class",
+        "notes": "Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion."
+      }
+    }
+  ],
+  "docs": {
+    "fumadocsPath": "/docs/switch",
+    "notes": "Agent rules MD: packages/spec/rules/switch.rules.md, served at /rules/switch.rules.md; this JSON at /rules/switch.rules.json."
+  },
+  "sizeUsage": [
+    {
+      "size": "16",
+      "use": "Dense rows with 11 px text.",
+      "avoid": "Touch-first layouts.",
+      "status": "proposal"
+    },
+    {
+      "size": "20",
+      "use": "Default: settings rows with 13 px text.",
+      "avoid": "",
+      "status": "proposal"
+    },
+    {
+      "size": "24",
+      "use": "Larger layouts with 15 px text, touch.",
+      "avoid": "Dense tables.",
+      "status": "proposal"
+    }
+  ]
+}

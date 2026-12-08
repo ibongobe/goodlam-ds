@@ -3548,6 +3548,22 @@
         }
       }
     },
+    "1-5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.5,
+        "unit": "px"
+      },
+      "$description": "Stroke 1.5px for controls in high contrast (Evgeny, t70u: checkbox / radio HC stroke is 1.5 px instead of 2). Accepted.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "evgeny-t70u",
+          "layer": "base",
+          "exception": true,
+          "notes": "Not a size-scale step; added for the high-contrast control stroke."
+        }
+      }
+    },
     "2": {
       "$type": "dimension",
       "$value": "{size.2}",

@@ -71,11 +71,19 @@ Why: A red border alone relies on color (WCAG 1.4.1).
 
 Correct — Invalid with a message: “Accept the terms to continue.” under the checkbox.
 
+### `checkbox-stroke-as-field` — RECOMMENDATION · accepted
+
+The unselected Checkbox stroke is the TextField stroke (bg.color.index-4, 1 px). In high contrast the stroke is just darker (fg.color.muted) and 1.5 px wide; nothing else changes.
+
+Why: Evgeny (t70u, Figma 131:327 and 131:433): the default stroke is lighter, the same as the input stroke; in HC it is darker and 1.5 px instead of 2.
+
+Correct — Tokens only: The stroke comes from checkbox.unchecked.border and checkbox.border.width; the theme switches them.
+
 ### `checkbox-outline-contrast` — RECOMMENDATION · proposal
 
-The unselected light gray outline is below the 3:1 non-text contrast in light and dark (2.5:1); always show the text next to the control, and rely on high contrast for low-vision users (outline 2 px, 7.8:1).
+The unselected stroke (the TextField stroke, bg.color.index-4) is far below the 3:1 non-text contrast in light and dark (1.2:1 and 1.4:1); always show the text next to the control, and rely on high contrast for low-vision users (fg.color.muted, 1.5 px: 7.8:1 light, 8.4:1 dark).
 
-Why: WCAG 1.4.11 asks 3:1 for control boundaries; Evgeny's reference uses a light gray outline (neutral 300). Reported for review.
+Why: WCAG 1.4.11 asks 3:1 for control boundaries; Evgeny chose the light field stroke (t70u). Reported for review.
 
 Correct — Control with visible text: Checkbox with “Email me updates”.
 
@@ -110,6 +118,7 @@ By rule (see /docs/checkbox):
 - `checkbox-group-label` (RECOMMENDATION) — Group without a name: Items floating under a plain paragraph.
 - `checkbox-indeterminate-parent` (RECOMMENDATION) — Tri-state setting: A standalone checkbox that cycles through three values.
 - `checkbox-invalid-with-message` (RECOMMENDATION) — Red border only: isInvalid with no text.
+- `checkbox-stroke-as-field` (RECOMMENDATION) — Hand-set stroke: A 2 px gray border set with a class for “better visibility”.
 - `checkbox-outline-contrast` (RECOMMENDATION) — Bare controls in a dense grid: A table of unlabeled checkboxes with no row text.
 - `checkbox-high-contrast` (RECOMMENDATION) — A per-component contrast prop: Not rendered: Checkbox has no contrast prop, and local color overrides break the theme-level mode.
 - `checkbox-motion-tokens` (RECOMMENDATION) — A custom transition class: Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion.

@@ -4,7 +4,7 @@
 > Radio **styles** (size, colors, states, typography, motion) are not described here: they live in the tokens (`radio.*`) and `components.json`.
 > `packages/spec/examples/component-rules/radio.rules.json` is the machine mirror of this file for MCP `check_violations` and the docs showcase; `pnpm validate` fails if the two disagree.
 
-Status: accepted rules come from Evgeny (t62u): selected is a black circle with a white dot, unselected a light gray outlined circle, states like Button, an optional text, sizes tied to text 11 / 13 / 15, groups with the Label on top and a slot for more items, theme-level high contrast and the motion tokens. Everything marked **proposal** is derived and waits for review.
+Status: accepted rules come from Evgeny (t62u): selected is a black circle with a white dot, unselected a circle with the light TextField stroke (t70u), states like Button, an optional text, sizes tied to text 11 / 13 / 15, groups with the Label on top and a slot for more items, theme-level high contrast and the motion tokens. Everything marked **proposal** is derived and waits for review.
 
 ## When to use
 
@@ -70,11 +70,19 @@ Why: A red border alone relies on color (WCAG 1.4.1).
 
 Correct — Invalid with a message: “Accept the terms to continue.” under the checkbox.
 
+### `radio-stroke-as-field` — RECOMMENDATION · accepted
+
+The unselected Radio stroke is the TextField stroke (bg.color.index-4, 1 px). In high contrast the stroke is just darker (fg.color.muted) and 1.5 px wide; nothing else changes.
+
+Why: Evgeny (t70u, Figma 131:327 and 131:433): the default stroke is lighter, the same as the input stroke; in HC it is darker and 1.5 px instead of 2.
+
+Correct — Tokens only: The stroke comes from radio.unchecked.border and radio.border.width; the theme switches them.
+
 ### `radio-outline-contrast` — RECOMMENDATION · proposal
 
-The unselected light gray outline is below the 3:1 non-text contrast in light and dark (2.5:1); always show the text next to the control, and rely on high contrast for low-vision users (outline 2 px, 7.8:1).
+The unselected stroke (the TextField stroke, bg.color.index-4) is far below the 3:1 non-text contrast in light and dark (1.2:1 and 1.4:1); always show the text next to the control, and rely on high contrast for low-vision users (fg.color.muted, 1.5 px: 7.8:1 light, 8.4:1 dark).
 
-Why: WCAG 1.4.11 asks 3:1 for control boundaries; Evgeny's reference uses a light gray outline (neutral 300). Reported for review.
+Why: WCAG 1.4.11 asks 3:1 for control boundaries; Evgeny chose the light field stroke (t70u). Reported for review.
 
 Correct — Control with visible text: Checkbox with “Email me updates”.
 
@@ -109,6 +117,7 @@ By rule (see /docs/radio):
 - `radio-group-label` (RECOMMENDATION) — Group without a name: Items floating under a plain paragraph.
 - `radio-two-or-more` (RECOMMENDATION) — One radio: A lone radio “I agree”.
 - `radio-invalid-with-message` (RECOMMENDATION) — Red border only: isInvalid with no text.
+- `radio-stroke-as-field` (RECOMMENDATION) — Hand-set stroke: A 2 px gray border set with a class for “better visibility”.
 - `radio-outline-contrast` (RECOMMENDATION) — Bare controls in a dense grid: A table of unlabeled checkboxes with no row text.
 - `radio-high-contrast` (RECOMMENDATION) — A per-component contrast prop: Not rendered: Radio has no contrast prop, and local color overrides break the theme-level mode.
 - `radio-motion-tokens` (RECOMMENDATION) — A custom transition class: Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion.

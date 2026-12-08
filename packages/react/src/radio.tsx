@@ -18,8 +18,8 @@ import { Label } from "./label";
 /**
  * Goodlam Radio and RadioGroup (t62u). Every visual value is a --gd-radio-*
  * variable generated from radio.* tokens.
- * - Selected: black circle with a white dot; unselected: light gray outline
- *   (Evgeny's reference). States like Button: hover / pressed state layer,
+ * - Selected: black circle with a white dot; unselected: the TextField stroke
+ *   (t70u; high contrast: darker, 1.5 px). States like Button: hover / pressed state layer,
  *   pressed shrink, focus-visible double ring, disabled; plus invalid.
  * - Size follows the text: 11 | 13 | 15 (control 14 / 16 / 18).
  * - Motion: colors with the standard easing; the dot pops in (scale) with the

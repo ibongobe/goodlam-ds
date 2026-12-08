@@ -633,6 +633,10 @@ export const STRICT_CHECKS: Record<string, StrictCheck> = {
     axes: { size: "radio-size-follows-text" },
     overrides: "radio-size-follows-text",
   },
+  switch: {
+    axes: { size: "switch-size-follows-text" },
+    overrides: "switch-size-follows-text",
+  },
 };
 
 /** Generic STRICT check for the primitives (input `component`). */

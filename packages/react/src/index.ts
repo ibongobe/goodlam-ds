@@ -34,6 +34,12 @@ export {
   radio as radioStyles,
 } from "./radio";
 export {
+  Switch,
+  type SwitchProps,
+  type SwitchSize,
+  switchStyles,
+} from "./switch";
+export {
   TextField,
   type TextFieldProps,
   type TextFieldSize,

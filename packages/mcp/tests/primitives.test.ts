@@ -15,7 +15,7 @@ const examplesDir = dirname(
 const catalog = loadCatalog(examplesDir);
 
 /** Primitives built after TextField: Label, Badge, Checkbox, Radio, Switch, Avatar. */
-const PRIMITIVES = ["label", "badge", "checkbox", "radio"];
+const PRIMITIVES = ["label", "badge", "checkbox", "radio", "switch"];
 
 describe.each(PRIMITIVES)("%s (primitives)", (id) => {
   it("returns the rules MD, JSON mirror and API contract", () => {
@@ -107,6 +107,20 @@ describe("check_violations component input", () => {
       expect(bad.violations[0]?.rule).toBe(`${id}-size-follows-text`);
     },
   );
+
+  it("switch: sizes 16, 20, 24 only (switch-size-follows-text)", () => {
+    const ok = checkViolations(catalog, {
+      component: { id: "switch", props: { size: "20" } },
+    });
+    expect(ok.violations).toEqual([]);
+    const bad = checkViolations(catalog, {
+      component: { id: "switch", props: { size: "32" }, overrides: ["width"] },
+    });
+    expect(bad.violations.map((v) => v.rule)).toEqual([
+      "switch-size-follows-text",
+      "switch-size-follows-text",
+    ]);
+  });
 
   it("unknown component stops", () => {
     const r = checkViolations(catalog, { component: { id: "carousel" } });

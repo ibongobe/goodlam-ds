@@ -40,5 +40,12 @@
     "limit": "26 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Switch",
+    "path": "dist/switch.js",
+    "limit": "21 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
   }
 ]

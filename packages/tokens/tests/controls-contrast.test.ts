@@ -54,8 +54,8 @@ function color(
 /**
  * Selection controls (t62u): non-text contrast (WCAG 1.4.11, 3:1). The
  * selected fill against the page, and the mark against the selected fill,
- * must reach 3:1 in every mode. The unselected light gray outline (Evgeny's
- * reference, neutral 300 / dark 600) is below 3:1 in base light and dark and
+ * must reach 3:1 in every mode. The unselected stroke (the TextField stroke,
+ * bg.color.index-4, Evgeny t70u) is below 3:1 in base light and dark and
  * is reported; high contrast must pass.
  */
 const CONTROLS = ["checkbox", "radio"] as const;
@@ -83,5 +83,36 @@ describe("selection control contrast (t62u)", () => {
         else expect(r).toBeGreaterThanOrEqual(3);
       });
     }
+  }
+});
+
+/**
+ * Switch (t62u): the on track against the page and the thumb against the on
+ * track must reach 3:1 in every mode. The off track (neutral 150 / dark 750)
+ * is below 3:1 in base light and dark and is reported; high contrast passes
+ * (track against the page and the thumb against the track).
+ */
+describe("switch contrast (t62u)", () => {
+  const doc = loadTokensDocument();
+  for (const [theme, mode] of THEMES) {
+    const table = merge(doc, theme, mode);
+    const page = color("bg.color.default", table).rgb;
+    const key = `${theme}/${mode}`;
+    it(`${key}: on track vs page and thumb vs on track ≥ 3:1`, () => {
+      const track = color("switch.on.track", table).rgb;
+      expect(contrastRatio(track, page)).toBeGreaterThanOrEqual(3);
+      expect(
+        contrastRatio(color("switch.on.thumb", table).rgb, track),
+      ).toBeGreaterThanOrEqual(3);
+    });
+    it(`${key}: off track ${OUTLINE_BELOW_3.has(key) ? "< 3:1 (reported)" : "≥ 3:1"}`, () => {
+      const track = color("switch.off.track", table).rgb;
+      const r = Math.min(
+        contrastRatio(track, page),
+        contrastRatio(color("switch.off.thumb", table).rgb, track),
+      );
+      if (OUTLINE_BELOW_3.has(key)) expect(r).toBeLessThan(3);
+      else expect(r).toBeGreaterThanOrEqual(3);
+    });
   }
 });

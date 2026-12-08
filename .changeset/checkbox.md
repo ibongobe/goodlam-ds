@@ -11,3 +11,4 @@ Add Checkbox and CheckboxGroup (t62u): the control size follows the text size (1
 - `@goodlam/react`: `Checkbox` and `CheckboxGroup` (Label on top, `size` cascades from the group, `orientation`), exported from `@goodlam/react` and `@goodlam/react/checkbox`.
 - `@goodlam/spec`: `checkbox` entry in `components.json`, `rules/checkbox.rules.md` with its JSON mirror.
 - `@goodlam/mcp`: `check_violations` component check for Checkbox (`checkbox-size-follows-text`).
+- t70u (Evgeny, accepted): the unselected Checkbox / Radio stroke is the TextField stroke (`bg.color.index-4`, 1 px); in high contrast it is just darker (`fg.color.muted`) and 1.5 px (new base `border-width.1-5`).
