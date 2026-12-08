@@ -1341,15 +1341,21 @@
   --gd-tabs-size-48-font-size: var(--gd-button-size-48-font-size);
   --gd-tabs-size-48-line-height: var(--gd-button-size-48-line-height);
   --gd-tabs-underline-size-28-gap: var(--gd-size-12);
+  --gd-tabs-underline-size-28-focus-ring-padding-inline: var(--gd-size-6);
   --gd-tabs-underline-size-32-gap: var(--gd-size-16);
+  --gd-tabs-underline-size-32-focus-ring-padding-inline: var(--gd-size-8);
   --gd-tabs-underline-size-36-gap: var(--gd-size-16);
+  --gd-tabs-underline-size-36-focus-ring-padding-inline: var(--gd-size-8);
   --gd-tabs-underline-size-40-gap: var(--gd-size-20);
+  --gd-tabs-underline-size-40-focus-ring-padding-inline: var(--gd-size-10);
   --gd-tabs-underline-size-44-gap: var(--gd-size-24);
+  --gd-tabs-underline-size-44-focus-ring-padding-inline: var(--gd-size-12);
   --gd-tabs-underline-size-48-gap: var(--gd-size-24);
+  --gd-tabs-underline-size-48-focus-ring-padding-inline: var(--gd-size-12);
   --gd-tabs-underline-foreground-color-default: var(--gd-fg-color-secondary);
   --gd-tabs-underline-foreground-color-hover: var(--gd-fg-color-default);
   --gd-tabs-underline-foreground-color-selected: var(--gd-fg-color-default);
-  --gd-tabs-underline-indicator-color: var(--gd-fg-color-default);
+  --gd-tabs-underline-indicator-color: var(--gd-brand-color-default);
   --gd-tabs-underline-indicator-width: var(--gd-border-width-2);
   --gd-tabs-underline-track-color: var(--gd-color-neutral-75);
   --gd-tabs-underline-track-width: var(--gd-border-width-1);
@@ -1368,6 +1374,7 @@
   --gd-tabs-pills-count-background-color-selected: var(--gd-button-accent-foreground-color-default);
   --gd-tabs-pills-count-foreground-color-selected: var(--gd-button-accent-background-color-default);
   --gd-tabs-slot-gap: var(--gd-size-8);
+  --gd-tabs-count-opacity-disabled: var(--gd-control-disabled-opacity);
   --gd-tabs-foreground-color-disabled: var(--gd-button-accent-foreground-color-disabled);
   --gd-tabs-state-layer-color: var(--gd-button-secondary-state-layer-color);
   --gd-tabs-state-layer-opacity-hover: var(--gd-state-layer-opacity-hover);
@@ -2474,15 +2481,21 @@
   --gd-tabs-size-48-font-size: var(--gd-button-size-48-font-size);
   --gd-tabs-size-48-line-height: var(--gd-button-size-48-line-height);
   --gd-tabs-underline-size-28-gap: var(--gd-size-12);
+  --gd-tabs-underline-size-28-focus-ring-padding-inline: var(--gd-size-6);
   --gd-tabs-underline-size-32-gap: var(--gd-size-16);
+  --gd-tabs-underline-size-32-focus-ring-padding-inline: var(--gd-size-8);
   --gd-tabs-underline-size-36-gap: var(--gd-size-16);
+  --gd-tabs-underline-size-36-focus-ring-padding-inline: var(--gd-size-8);
   --gd-tabs-underline-size-40-gap: var(--gd-size-20);
+  --gd-tabs-underline-size-40-focus-ring-padding-inline: var(--gd-size-10);
   --gd-tabs-underline-size-44-gap: var(--gd-size-24);
+  --gd-tabs-underline-size-44-focus-ring-padding-inline: var(--gd-size-12);
   --gd-tabs-underline-size-48-gap: var(--gd-size-24);
+  --gd-tabs-underline-size-48-focus-ring-padding-inline: var(--gd-size-12);
   --gd-tabs-underline-foreground-color-default: var(--gd-fg-color-secondary);
   --gd-tabs-underline-foreground-color-hover: var(--gd-fg-color-default);
   --gd-tabs-underline-foreground-color-selected: var(--gd-fg-color-default);
-  --gd-tabs-underline-indicator-color: var(--gd-fg-color-default);
+  --gd-tabs-underline-indicator-color: var(--gd-brand-color-default);
   --gd-tabs-underline-indicator-width: var(--gd-border-width-2);
   --gd-tabs-underline-track-color: var(--gd-color-neutral-75);
   --gd-tabs-underline-track-width: var(--gd-border-width-1);
@@ -2501,6 +2514,7 @@
   --gd-tabs-pills-count-background-color-selected: var(--gd-button-accent-foreground-color-default);
   --gd-tabs-pills-count-foreground-color-selected: var(--gd-button-accent-background-color-default);
   --gd-tabs-slot-gap: var(--gd-size-8);
+  --gd-tabs-count-opacity-disabled: var(--gd-control-disabled-opacity);
   --gd-tabs-foreground-color-disabled: var(--gd-button-accent-foreground-color-disabled);
   --gd-tabs-state-layer-color: var(--gd-button-secondary-state-layer-color);
   --gd-tabs-state-layer-opacity-hover: var(--gd-state-layer-opacity-hover);
@@ -2609,6 +2623,7 @@
   --gd-list-item-state-layer-color: var(--gd-color-neutral-500);
   --gd-popover-border-color: var(--gd-fg-color-muted);
   --gd-popover-divider-color: var(--gd-fg-color-muted);
+  --gd-tabs-underline-indicator-color: var(--gd-color-aqua-700);
   --gd-tabs-underline-track-color: var(--gd-fg-color-muted);
   --gd-bg-color-subtle: var(--gd-bg-color-index-2);
   --gd-button-accent-focus-ring-inner-color: var(--gd-bg-color-index-0);
@@ -2654,6 +2669,7 @@
   --gd-list-item-focus-ring-inner-color: var(--gd-bg-color-index-0);
   --gd-popover-background-color: var(--gd-bg-color-index-1);
   --gd-popover-shadow: var(--gd-shadow-drop-5);
+  --gd-popover-tabs-indicator-color: var(--gd-tabs-underline-indicator-color);
   --gd-popover-footer-foreground-color: var(--gd-fg-color-muted);
   --gd-popover-loading-spinner-color: var(--gd-fg-color-muted);
   --gd-popover-empty-foreground-color: var(--gd-fg-color-muted);
@@ -2671,12 +2687,10 @@
   --gd-tabs-underline-foreground-color-default: var(--gd-fg-color-secondary);
   --gd-tabs-underline-foreground-color-hover: var(--gd-fg-color-default);
   --gd-tabs-underline-foreground-color-selected: var(--gd-fg-color-default);
-  --gd-tabs-underline-indicator-color: var(--gd-fg-color-default);
   --gd-tabs-pills-foreground-color-default: var(--gd-button-secondary-foreground-color-default);
   --gd-tabs-focus-ring-inner-color: var(--gd-button-accent-focus-ring-inner-color);
   --gd-popover-tabs-foreground-color-default: var(--gd-tabs-underline-foreground-color-default);
   --gd-popover-tabs-foreground-color-selected: var(--gd-tabs-underline-foreground-color-selected);
-  --gd-popover-tabs-indicator-color: var(--gd-tabs-underline-indicator-color);
 }
 
 @media (prefers-contrast: more) {
@@ -2772,6 +2786,7 @@
     --gd-list-item-state-layer-color: var(--gd-color-neutral-500);
     --gd-popover-border-color: var(--gd-fg-color-muted);
     --gd-popover-divider-color: var(--gd-fg-color-muted);
+    --gd-tabs-underline-indicator-color: var(--gd-color-aqua-700);
     --gd-tabs-underline-track-color: var(--gd-fg-color-muted);
     --gd-bg-color-subtle: var(--gd-bg-color-index-2);
     --gd-button-accent-focus-ring-inner-color: var(--gd-bg-color-index-0);
@@ -2817,6 +2832,7 @@
     --gd-list-item-focus-ring-inner-color: var(--gd-bg-color-index-0);
     --gd-popover-background-color: var(--gd-bg-color-index-1);
     --gd-popover-shadow: var(--gd-shadow-drop-5);
+    --gd-popover-tabs-indicator-color: var(--gd-tabs-underline-indicator-color);
     --gd-popover-footer-foreground-color: var(--gd-fg-color-muted);
     --gd-popover-loading-spinner-color: var(--gd-fg-color-muted);
     --gd-popover-empty-foreground-color: var(--gd-fg-color-muted);
@@ -2834,12 +2850,10 @@
     --gd-tabs-underline-foreground-color-default: var(--gd-fg-color-secondary);
     --gd-tabs-underline-foreground-color-hover: var(--gd-fg-color-default);
     --gd-tabs-underline-foreground-color-selected: var(--gd-fg-color-default);
-    --gd-tabs-underline-indicator-color: var(--gd-fg-color-default);
     --gd-tabs-pills-foreground-color-default: var(--gd-button-secondary-foreground-color-default);
     --gd-tabs-focus-ring-inner-color: var(--gd-button-accent-focus-ring-inner-color);
     --gd-popover-tabs-foreground-color-default: var(--gd-tabs-underline-foreground-color-default);
     --gd-popover-tabs-foreground-color-selected: var(--gd-tabs-underline-foreground-color-selected);
-    --gd-popover-tabs-indicator-color: var(--gd-tabs-underline-indicator-color);
   }
 }
 
@@ -3049,7 +3063,6 @@ html.dark:not([data-theme='light']):not([data-mode='high-contrast']):not([data-c
   --gd-tabs-underline-foreground-color-default: var(--gd-fg-color-secondary);
   --gd-tabs-underline-foreground-color-hover: var(--gd-fg-color-default);
   --gd-tabs-underline-foreground-color-selected: var(--gd-fg-color-default);
-  --gd-tabs-underline-indicator-color: var(--gd-fg-color-default);
   --gd-tabs-pills-background-color-default: var(--gd-button-secondary-background-color-default);
   --gd-tabs-pills-background-color-selected: var(--gd-button-accent-background-color-default);
   --gd-tabs-pills-background-color-disabled: var(--gd-button-secondary-background-color-disabled);
@@ -3061,7 +3074,6 @@ html.dark:not([data-theme='light']):not([data-mode='high-contrast']):not([data-c
   --gd-tabs-focus-ring-inner-color: var(--gd-button-accent-focus-ring-inner-color);
   --gd-popover-tabs-foreground-color-default: var(--gd-tabs-underline-foreground-color-default);
   --gd-popover-tabs-foreground-color-selected: var(--gd-tabs-underline-foreground-color-selected);
-  --gd-popover-tabs-indicator-color: var(--gd-tabs-underline-indicator-color);
 }
 
 [data-theme='dark'][data-mode='high-contrast'],
@@ -3199,6 +3211,7 @@ html.dark:not([data-theme='light'])[data-contrast='high'] {
   --gd-popover-background-color: var(--gd-bg-color-index-2);
   --gd-popover-border-color: var(--gd-fg-color-muted);
   --gd-popover-divider-color: var(--gd-fg-color-muted);
+  --gd-tabs-underline-indicator-color: var(--gd-color-aqua-300);
   --gd-tabs-underline-track-color: var(--gd-fg-color-muted);
   --gd-bg-color-subtle: var(--gd-bg-color-index-2);
   --gd-button-accent-spinner-color-default: var(--gd-button-accent-foreground-color-default);
@@ -3266,6 +3279,7 @@ html.dark:not([data-theme='light'])[data-contrast='high'] {
   --gd-list-item-description-color-default: var(--gd-fg-color-secondary);
   --gd-list-item-focus-ring-inner-color: var(--gd-bg-color-index-0);
   --gd-popover-shadow: var(--gd-shadow-drop-5);
+  --gd-popover-tabs-indicator-color: var(--gd-tabs-underline-indicator-color);
   --gd-popover-footer-foreground-color: var(--gd-fg-color-muted);
   --gd-popover-loading-spinner-color: var(--gd-fg-color-muted);
   --gd-popover-empty-foreground-color: var(--gd-fg-color-muted);
@@ -3290,7 +3304,6 @@ html.dark:not([data-theme='light'])[data-contrast='high'] {
   --gd-tabs-underline-foreground-color-default: var(--gd-fg-color-secondary);
   --gd-tabs-underline-foreground-color-hover: var(--gd-fg-color-default);
   --gd-tabs-underline-foreground-color-selected: var(--gd-fg-color-default);
-  --gd-tabs-underline-indicator-color: var(--gd-fg-color-default);
   --gd-tabs-pills-background-color-default: var(--gd-button-secondary-background-color-default);
   --gd-tabs-pills-background-color-selected: var(--gd-button-accent-background-color-default);
   --gd-tabs-pills-background-color-disabled: var(--gd-button-secondary-background-color-disabled);
@@ -3302,7 +3315,6 @@ html.dark:not([data-theme='light'])[data-contrast='high'] {
   --gd-tabs-focus-ring-inner-color: var(--gd-button-accent-focus-ring-inner-color);
   --gd-popover-tabs-foreground-color-default: var(--gd-tabs-underline-foreground-color-default);
   --gd-popover-tabs-foreground-color-selected: var(--gd-tabs-underline-foreground-color-selected);
-  --gd-popover-tabs-indicator-color: var(--gd-tabs-underline-indicator-color);
 }
 
 @media (prefers-contrast: more) {
@@ -3439,6 +3451,7 @@ html.dark:not([data-theme='light'])[data-contrast='high'] {
     --gd-popover-background-color: var(--gd-bg-color-index-2);
     --gd-popover-border-color: var(--gd-fg-color-muted);
     --gd-popover-divider-color: var(--gd-fg-color-muted);
+    --gd-tabs-underline-indicator-color: var(--gd-color-aqua-300);
     --gd-tabs-underline-track-color: var(--gd-fg-color-muted);
     --gd-bg-color-subtle: var(--gd-bg-color-index-2);
     --gd-button-accent-spinner-color-default: var(--gd-button-accent-foreground-color-default);
@@ -3506,6 +3519,7 @@ html.dark:not([data-theme='light'])[data-contrast='high'] {
     --gd-list-item-description-color-default: var(--gd-fg-color-secondary);
     --gd-list-item-focus-ring-inner-color: var(--gd-bg-color-index-0);
     --gd-popover-shadow: var(--gd-shadow-drop-5);
+    --gd-popover-tabs-indicator-color: var(--gd-tabs-underline-indicator-color);
     --gd-popover-footer-foreground-color: var(--gd-fg-color-muted);
     --gd-popover-loading-spinner-color: var(--gd-fg-color-muted);
     --gd-popover-empty-foreground-color: var(--gd-fg-color-muted);
@@ -3530,7 +3544,6 @@ html.dark:not([data-theme='light'])[data-contrast='high'] {
     --gd-tabs-underline-foreground-color-default: var(--gd-fg-color-secondary);
     --gd-tabs-underline-foreground-color-hover: var(--gd-fg-color-default);
     --gd-tabs-underline-foreground-color-selected: var(--gd-fg-color-default);
-    --gd-tabs-underline-indicator-color: var(--gd-fg-color-default);
     --gd-tabs-pills-background-color-default: var(--gd-button-secondary-background-color-default);
     --gd-tabs-pills-background-color-selected: var(--gd-button-accent-background-color-default);
     --gd-tabs-pills-background-color-disabled: var(--gd-button-secondary-background-color-disabled);
@@ -3542,7 +3555,6 @@ html.dark:not([data-theme='light'])[data-contrast='high'] {
     --gd-tabs-focus-ring-inner-color: var(--gd-button-accent-focus-ring-inner-color);
     --gd-popover-tabs-foreground-color-default: var(--gd-tabs-underline-foreground-color-default);
     --gd-popover-tabs-foreground-color-selected: var(--gd-tabs-underline-foreground-color-selected);
-    --gd-popover-tabs-indicator-color: var(--gd-tabs-underline-indicator-color);
   }
 }
 

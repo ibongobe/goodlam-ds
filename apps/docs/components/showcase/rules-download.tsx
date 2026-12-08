@@ -36,7 +36,8 @@ export function RulesDownload({
           color: "var(--gd-button-accent-foreground-color-default)",
         }}
       >
-        <IconDownload size={16} aria-hidden /> Download rules for agents (.md)
+        <IconDownload stroke={1.5} size={16} aria-hidden /> Download rules for
+        agents (.md)
       </a>
       <a
         href={`/rules/${component}.rules.json`}
@@ -47,7 +48,7 @@ export function RulesDownload({
           color: "var(--gd-button-secondary-foreground-color-default)",
         }}
       >
-        <IconDownload size={16} aria-hidden /> JSON
+        <IconDownload stroke={1.5} size={16} aria-hidden /> JSON
       </a>
       {rulesPage ? (
         <a href={rulesHref} className="text-sm font-medium underline">

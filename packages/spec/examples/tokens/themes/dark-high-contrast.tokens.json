@@ -2240,6 +2240,19 @@
       },
       "tabs": {
         "underline": {
+          "indicator": {
+            "color": {
+              "$type": "color",
+              "$value": "{color.aqua.300}",
+              "$description": "High contrast: lighter aqua, 10.7:1 on black.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "evgeny-t76u"
+                }
+              }
+            }
+          },
           "track": {
             "color": {
               "$type": "color",

@@ -6,6 +6,7 @@ import { Autocomplete, useFilter } from "react-aria-components/Autocomplete";
 import { Dialog } from "react-aria-components/Dialog";
 import type { Selection } from "react-aria-components/Menu";
 import { tv } from "tailwind-variants/lite";
+import { ICON_SEARCH } from "./icons";
 import { ListItem } from "./list-item";
 import {
   Popover,
@@ -62,20 +63,7 @@ const FIELD: Record<PopoverSize, TextFieldSize> = {
   "28": "28",
 };
 
-const SEARCH_ICON = (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
-    <path d="M21 21l-6 -6" />
-  </svg>
-);
+const SEARCH_ICON = ICON_SEARCH;
 
 export interface ListPopoverItem {
   id: Key;
@@ -102,6 +90,8 @@ export interface ListPopoverContentProps {
   isSearchable?: boolean;
   /** "Selected" / "All items" tabs. Default true. */
   hasTabs?: boolean;
+  /** The divider line under the tabs (the Tabs track, popover.divider.*). Default true. */
+  hasTabsTrack?: boolean;
   /** Footer with the count. Default true. */
   hasFooter?: boolean;
   /** Footer text from the counts. Default "{shown} items". */
@@ -139,6 +129,7 @@ export function ListPopoverContent({
   onSelectionChange,
   isSearchable = true,
   hasTabs = true,
+  hasTabsTrack = true,
   hasFooter = true,
   footer,
   defaultTab = "all",
@@ -220,6 +211,7 @@ export function ListPopoverContent({
       {hasTabs ? (
         <Tabs
           variant="underline"
+          hasTrack={hasTabsTrack}
           size="36"
           selectedKey={tab}
           onSelectionChange={(k) => setTab(k as ListPopoverTab)}
@@ -281,6 +273,7 @@ const CONTENT_KEYS = [
   "onSelectionChange",
   "isSearchable",
   "hasTabs",
+  "hasTabsTrack",
   "hasFooter",
   "footer",
   "defaultTab",

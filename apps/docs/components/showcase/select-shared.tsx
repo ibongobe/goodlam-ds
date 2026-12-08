@@ -69,8 +69,8 @@ export const stateProps = (state: SelectDemoState) => ({
   errorMessage: state === "danger" ? "Choose at least one option." : undefined,
 });
 
-export const iconWorld = <IconWorldPin />;
-export const iconUsers = <IconUsers />;
+export const iconWorld = <IconWorldPin stroke={1.5} />;
+export const iconUsers = <IconUsers stroke={1.5} />;
 
 export const COUNTRIES = [
   { id: "ru", label: "Russia" },

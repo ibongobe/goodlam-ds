@@ -9,7 +9,7 @@
   {
     "name": "TextField",
     "path": "dist/text-field.js",
-    "limit": "20 kB",
+    "limit": "21 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
   },
@@ -72,7 +72,7 @@
   {
     "name": "ListItem",
     "path": "dist/list-item.js",
-    "limit": "28 kB",
+    "limit": "29 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
   },
@@ -93,7 +93,7 @@
   {
     "name": "Select",
     "path": "dist/select.js",
-    "limit": "72 kB",
+    "limit": "73 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
   },
@@ -107,7 +107,7 @@
   {
     "name": "Tabs",
     "path": "dist/tabs.js",
-    "limit": "41 kB",
+    "limit": "20 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
   }

@@ -117,11 +117,11 @@ const ATTR: Partial<Record<FieldState, string>> = {
 
 const icon = (name?: string) =>
   name === "world" ? (
-    <IconWorldPin />
+    <IconWorldPin stroke={1.5} />
   ) : name === "arrow" ? (
-    <IconArrowLeft />
+    <IconArrowLeft stroke={1.5} />
   ) : name === "x" ? (
-    <IconX />
+    <IconX stroke={1.5} />
   ) : name ? (
     <span className="text-(length:--tf-fs)">{name}</span>
   ) : undefined;
@@ -344,10 +344,10 @@ import { IconArrowLeft, IconWorldPin } from "@tabler/icons-react";
   size="40"
   placeholder="name@company.com"
   description="We send the invoice here."
-  iconBefore={<IconWorldPin />}
+  iconBefore={<IconWorldPin stroke={1.5} />}
   slotBefore="https://"
   slotAfter="USD"
-  iconAfter={<IconArrowLeft />}
+  iconAfter={<IconArrowLeft stroke={1.5} />}
   isInvalid={Boolean(error)}
   errorMessage={error}
 />
@@ -384,13 +384,13 @@ export function TextFieldShowcase() {
             label="Website"
             placeholder="example.com"
             description="Shown on your public profile."
-            iconBefore={<IconWorldPin />}
+            iconBefore={<IconWorldPin stroke={1.5} />}
           />
           <TextField
             label="Search"
             defaultValue="invoice 2024"
             description="Hover or focus to see the clear button."
-            iconAfter={<IconArrowLeft />}
+            iconAfter={<IconArrowLeft stroke={1.5} />}
           />
         </div>
         <div className="mt-6 flex max-w-[560px] items-end gap-(--gd-button-group-gap-40)">

@@ -44,11 +44,10 @@ export default defineConfig({
     "react-aria-components/ProgressBar",
     "react-aria-components/Separator",
     "react-aria-components/Autocomplete",
-    "react-aria-components/Tabs",
     "react-aria-components/Select",
     "react-aria-components/ListBox",
-    "react-aria-components/SelectionIndicator",
     "tailwind-variants",
     "tailwind-variants/lite",
+    /^@tabler\/icons-react/,
   ],
 });

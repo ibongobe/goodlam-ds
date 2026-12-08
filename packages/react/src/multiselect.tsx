@@ -50,6 +50,8 @@ export interface MultiselectProps extends SelectFieldProps {
   isSearchable?: boolean;
   /** Tabs in the popover. Default: with search. */
   hasTabs?: boolean;
+  /** The divider line under the popover tabs. Default true. */
+  hasTabsTrack?: boolean;
   /** Footer with the count. Default: with search. */
   hasFooter?: boolean;
   /** Show the count Badge in the field when something is selected. Default true. */
@@ -92,6 +94,7 @@ export function Multiselect({
   name,
   isSearchable = true,
   hasTabs,
+  hasTabsTrack,
   hasFooter,
   showCount = true,
   countLabel = (n) => `${n} selected`,
@@ -218,6 +221,7 @@ export function Multiselect({
           onSelectionChange={setSelected}
           isSearchable={isSearchable}
           hasTabs={hasTabs ?? isSearchable}
+          hasTabsTrack={hasTabsTrack}
           hasFooter={hasFooter ?? isSearchable}
           defaultTab={defaultTab}
           searchPlaceholder={searchPlaceholder}

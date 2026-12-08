@@ -1279,11 +1279,17 @@ export type TokenName =
   | "tabs.size.48.font.size"
   | "tabs.size.48.line-height"
   | "tabs.underline.size.28.gap"
+  | "tabs.underline.size.28.focus-ring.padding-inline"
   | "tabs.underline.size.32.gap"
+  | "tabs.underline.size.32.focus-ring.padding-inline"
   | "tabs.underline.size.36.gap"
+  | "tabs.underline.size.36.focus-ring.padding-inline"
   | "tabs.underline.size.40.gap"
+  | "tabs.underline.size.40.focus-ring.padding-inline"
   | "tabs.underline.size.44.gap"
+  | "tabs.underline.size.44.focus-ring.padding-inline"
   | "tabs.underline.size.48.gap"
+  | "tabs.underline.size.48.focus-ring.padding-inline"
   | "tabs.underline.foreground.color.default"
   | "tabs.underline.foreground.color.hover"
   | "tabs.underline.foreground.color.selected"
@@ -1306,6 +1312,7 @@ export type TokenName =
   | "tabs.pills.count.background.color.selected"
   | "tabs.pills.count.foreground.color.selected"
   | "tabs.slot.gap"
+  | "tabs.count.opacity.disabled"
   | "tabs.foreground.color.disabled"
   | "tabs.state-layer.color"
   | "tabs.state-layer.opacity.hover"
@@ -2591,11 +2598,17 @@ export type CssVarName =
   | "--gd-tabs-size-48-font-size"
   | "--gd-tabs-size-48-line-height"
   | "--gd-tabs-underline-size-28-gap"
+  | "--gd-tabs-underline-size-28-focus-ring-padding-inline"
   | "--gd-tabs-underline-size-32-gap"
+  | "--gd-tabs-underline-size-32-focus-ring-padding-inline"
   | "--gd-tabs-underline-size-36-gap"
+  | "--gd-tabs-underline-size-36-focus-ring-padding-inline"
   | "--gd-tabs-underline-size-40-gap"
+  | "--gd-tabs-underline-size-40-focus-ring-padding-inline"
   | "--gd-tabs-underline-size-44-gap"
+  | "--gd-tabs-underline-size-44-focus-ring-padding-inline"
   | "--gd-tabs-underline-size-48-gap"
+  | "--gd-tabs-underline-size-48-focus-ring-padding-inline"
   | "--gd-tabs-underline-foreground-color-default"
   | "--gd-tabs-underline-foreground-color-hover"
   | "--gd-tabs-underline-foreground-color-selected"
@@ -2618,6 +2631,7 @@ export type CssVarName =
   | "--gd-tabs-pills-count-background-color-selected"
   | "--gd-tabs-pills-count-foreground-color-selected"
   | "--gd-tabs-slot-gap"
+  | "--gd-tabs-count-opacity-disabled"
   | "--gd-tabs-foreground-color-disabled"
   | "--gd-tabs-state-layer-color"
   | "--gd-tabs-state-layer-opacity-hover"
@@ -3903,11 +3917,17 @@ export const cssVars = {
   "tabs.size.48.font.size": "--gd-tabs-size-48-font-size",
   "tabs.size.48.line-height": "--gd-tabs-size-48-line-height",
   "tabs.underline.size.28.gap": "--gd-tabs-underline-size-28-gap",
+  "tabs.underline.size.28.focus-ring.padding-inline": "--gd-tabs-underline-size-28-focus-ring-padding-inline",
   "tabs.underline.size.32.gap": "--gd-tabs-underline-size-32-gap",
+  "tabs.underline.size.32.focus-ring.padding-inline": "--gd-tabs-underline-size-32-focus-ring-padding-inline",
   "tabs.underline.size.36.gap": "--gd-tabs-underline-size-36-gap",
+  "tabs.underline.size.36.focus-ring.padding-inline": "--gd-tabs-underline-size-36-focus-ring-padding-inline",
   "tabs.underline.size.40.gap": "--gd-tabs-underline-size-40-gap",
+  "tabs.underline.size.40.focus-ring.padding-inline": "--gd-tabs-underline-size-40-focus-ring-padding-inline",
   "tabs.underline.size.44.gap": "--gd-tabs-underline-size-44-gap",
+  "tabs.underline.size.44.focus-ring.padding-inline": "--gd-tabs-underline-size-44-focus-ring-padding-inline",
   "tabs.underline.size.48.gap": "--gd-tabs-underline-size-48-gap",
+  "tabs.underline.size.48.focus-ring.padding-inline": "--gd-tabs-underline-size-48-focus-ring-padding-inline",
   "tabs.underline.foreground.color.default": "--gd-tabs-underline-foreground-color-default",
   "tabs.underline.foreground.color.hover": "--gd-tabs-underline-foreground-color-hover",
   "tabs.underline.foreground.color.selected": "--gd-tabs-underline-foreground-color-selected",
@@ -3930,6 +3950,7 @@ export const cssVars = {
   "tabs.pills.count.background.color.selected": "--gd-tabs-pills-count-background-color-selected",
   "tabs.pills.count.foreground.color.selected": "--gd-tabs-pills-count-foreground-color-selected",
   "tabs.slot.gap": "--gd-tabs-slot-gap",
+  "tabs.count.opacity.disabled": "--gd-tabs-count-opacity-disabled",
   "tabs.foreground.color.disabled": "--gd-tabs-foreground-color-disabled",
   "tabs.state-layer.color": "--gd-tabs-state-layer-color",
   "tabs.state-layer.opacity.hover": "--gd-tabs-state-layer-opacity-hover",
@@ -5216,15 +5237,21 @@ export const tokens = {
   "tabs.size.48.font.size": "var(--gd-button-size-48-font-size)",
   "tabs.size.48.line-height": "var(--gd-button-size-48-line-height)",
   "tabs.underline.size.28.gap": "var(--gd-size-12)",
+  "tabs.underline.size.28.focus-ring.padding-inline": "var(--gd-size-6)",
   "tabs.underline.size.32.gap": "var(--gd-size-16)",
+  "tabs.underline.size.32.focus-ring.padding-inline": "var(--gd-size-8)",
   "tabs.underline.size.36.gap": "var(--gd-size-16)",
+  "tabs.underline.size.36.focus-ring.padding-inline": "var(--gd-size-8)",
   "tabs.underline.size.40.gap": "var(--gd-size-20)",
+  "tabs.underline.size.40.focus-ring.padding-inline": "var(--gd-size-10)",
   "tabs.underline.size.44.gap": "var(--gd-size-24)",
+  "tabs.underline.size.44.focus-ring.padding-inline": "var(--gd-size-12)",
   "tabs.underline.size.48.gap": "var(--gd-size-24)",
+  "tabs.underline.size.48.focus-ring.padding-inline": "var(--gd-size-12)",
   "tabs.underline.foreground.color.default": "var(--gd-fg-color-secondary)",
   "tabs.underline.foreground.color.hover": "var(--gd-fg-color-default)",
   "tabs.underline.foreground.color.selected": "var(--gd-fg-color-default)",
-  "tabs.underline.indicator.color": "var(--gd-fg-color-default)",
+  "tabs.underline.indicator.color": "var(--gd-brand-color-default)",
   "tabs.underline.indicator.width": "var(--gd-border-width-2)",
   "tabs.underline.track.color": "var(--gd-color-neutral-75)",
   "tabs.underline.track.width": "var(--gd-border-width-1)",
@@ -5243,6 +5270,7 @@ export const tokens = {
   "tabs.pills.count.background.color.selected": "var(--gd-button-accent-foreground-color-default)",
   "tabs.pills.count.foreground.color.selected": "var(--gd-button-accent-background-color-default)",
   "tabs.slot.gap": "var(--gd-size-8)",
+  "tabs.count.opacity.disabled": "var(--gd-control-disabled-opacity)",
   "tabs.foreground.color.disabled": "var(--gd-button-accent-foreground-color-disabled)",
   "tabs.state-layer.color": "var(--gd-button-secondary-state-layer-color)",
   "tabs.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",

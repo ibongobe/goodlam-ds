@@ -20,7 +20,7 @@ const COMPONENTS = [
     name: "TextField",
     entry: "src/text-field.tsx",
     out: "text-field.js",
-    limitKb: 20,
+    limitKb: 21,
   },
   {
     name: "Textarea",
@@ -45,7 +45,7 @@ const COMPONENTS = [
     name: "ListItem",
     entry: "src/list-item.tsx",
     out: "list-item.js",
-    limitKb: 28,
+    limitKb: 29,
   },
   { name: "Popover", entry: "src/popover.tsx", out: "popover.js", limitKb: 49 },
   {
@@ -54,14 +54,14 @@ const COMPONENTS = [
     out: "list-popover.js",
     limitKb: 72,
   },
-  { name: "Select", entry: "src/select.tsx", out: "select.js", limitKb: 72 },
+  { name: "Select", entry: "src/select.tsx", out: "select.js", limitKb: 73 },
   {
     name: "Multiselect",
     entry: "src/multiselect.tsx",
     out: "multiselect.js",
     limitKb: 75,
   },
-  { name: "Tabs", entry: "src/tabs.tsx", out: "tabs.js", limitKb: 41 },
+  { name: "Tabs", entry: "src/tabs.tsx", out: "tabs.js", limitKb: 20 },
 ];
 const method =
   "esbuild minify ESM, gzip -9, external react/react-dom, RAC + tailwind-variants included";

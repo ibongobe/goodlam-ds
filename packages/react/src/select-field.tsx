@@ -2,6 +2,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { tv } from "tailwind-variants/lite";
+import { ICON_CHEVRON_DOWN } from "./icons";
 import type { PopoverSize } from "./popover";
 import type { TextFieldSize } from "./text-field";
 
@@ -115,12 +116,8 @@ export function selectPopoverStyle(size: PopoverSize): CSSProperties {
   } as CSSProperties;
 }
 
-/** The chevron from the Figma reference (node 113-1598, "select element"), 20 px grid. */
-export const SELECT_CHEVRON = (
-  <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor">
-    <path d="M14.5581 7.05812C14.8022 6.81404 15.1978 6.81404 15.4419 7.05812C15.6859 7.3022 15.686 7.69785 15.4419 7.94191L10.4419 12.9419C10.1978 13.186 9.8022 13.1859 9.55812 12.9419L4.55812 7.94191C4.31404 7.69783 4.31404 7.3022 4.55812 7.05812C4.8022 6.81404 5.19783 6.81404 5.44191 7.05812L10 11.6162L14.5581 7.05812Z" />
-  </svg>
-);
+/** The Select chevron: Tabler chevron-down (Figma icon/chevron-down, 163-6730), t76u. */
+export const SELECT_CHEVRON = ICON_CHEVRON_DOWN;
 
 /** Shared props of Select and Multiselect (the TextField set, t73u). */
 export interface SelectFieldProps {

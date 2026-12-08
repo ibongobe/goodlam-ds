@@ -17,6 +17,7 @@ import {
   Text,
 } from "react-aria-components/TextField";
 import { tv } from "tailwind-variants/lite";
+import { ICON_X } from "./icons";
 import { Label } from "./label";
 
 /**
@@ -69,7 +70,7 @@ export const textField = tv({
       "group-data-hovered/field:visible group-data-focus-within/field:visible",
     ],
     dot: [
-      "relative isolate flex size-(--gd-text-field-clear-size) rounded-(--gd-text-field-clear-border-radius) text-(--gd-text-field-clear-icon-color)",
+      "relative isolate flex size-(--gd-text-field-clear-size) *:size-full rounded-(--gd-text-field-clear-border-radius) text-(--gd-text-field-clear-icon-color)",
       "before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:bg-(--gd-text-field-clear-background-color) before:content-['']",
       "group-focus-visible/clear:shadow-[0_0_0_var(--gd-text-field-border-width)_var(--gd-text-field-border-color-focus)]",
     ],
@@ -145,20 +146,8 @@ export interface TextFieldProps
   size?: TextFieldSize;
 }
 
-// The x-small glyph from the Figma mock (14 px inverse circle), drawn inline:
-// no icon dependency.
-const ICON_X = (
-  <svg
-    viewBox="0 0 14 14"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth=".9"
-    strokeLinecap="round"
-    aria-hidden="true"
-  >
-    <path d="M4.7 4.7l4.6 4.6m0-4.6l-4.6 4.6" />
-  </svg>
-);
+// The clear glyph: Tabler x (Figma icon/x, 163-16927) filling the 14 px circle, t76u.
+const ICON_X_CLEAR = ICON_X;
 
 export function TextField({
   className,
@@ -272,7 +261,7 @@ export function TextField({
               inputRef.current?.focus();
             }}
           >
-            <span className={s.dot()}>{ICON_X}</span>
+            <span className={s.dot()}>{ICON_X_CLEAR}</span>
           </button>
         )}
         {slotAfter != null && (
