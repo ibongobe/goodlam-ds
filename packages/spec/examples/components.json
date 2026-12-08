@@ -7510,6 +7510,1923 @@
         "focus": "Focus moves into the popover on open and back to the trigger on close.",
         "disabled": "Disabled items inside are skipped."
       }
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "status": "placeholder",
+      "notes": "Select (Evgeny, t73u; Figma reference node 113-1598, the Multiselect): all properties of TextField — sizes 48 / 44 / 40 / 36 / 32 / 28, states hover, focus, loading, skeleton, disabled, danger, placeholder vs value, the Label (can be hidden), helper, slot before / after, icon. The same as Multiselect without the count badge. The trigger opens the Popover with a ListBox; rows are ListItem parts, plain or with a checkmark. The trailing chevron turns on open with the motion tokens. select.* tokens alias text-field.* wherever the TextField has the value; new: padding-inline-end, chevron.*, count.*, value.gap. Figma: page Select with the Select and Multiselect sets (Size × State × Content) on select/* variables. Rules: packages/spec/rules/select.rules.md.",
+      "package": "@goodlam/react",
+      "exportName": "Select",
+      "import": "@goodlam/react/select",
+      "base": {
+        "library": "react-aria-components",
+        "exportName": "Select",
+        "import": "react-aria-components/Select",
+        "notes": "RAC Select with Label, Button, SelectValue, Text slot=description, FieldError, the Goodlam Popover and a RAC ListBox of SelectOption (ListBoxItem). Typeahead on the trigger and a hidden native select for forms come from RAC."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "A vertical stack (select.gap): label, field, helper.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "label",
+          "description": "The Goodlam Label (title + optional description). Optional: hide it with isLabelHidden, or omit it and pass aria-label.",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "field",
+          "description": "RAC Button (the trigger): the TextField box with fill, outside stroke, radius and the state layer. End padding select.size.N.padding-inline-end (8 at 48, Figma node 113-1598).",
+          "element": "button",
+          "required": true
+        },
+        {
+          "id": "layer",
+          "description": "State-layer overlay; opacity follows hover.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "icon-before",
+          "description": "Optional leading icon (iconBefore), select.size.N.icon.size (sample: world-pin).",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "slot-before",
+          "description": "Optional slot before the value (slotBefore, any node).",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "value",
+          "description": "RAC SelectValue: the selected option text, or the placeholder.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "slot-after",
+          "description": "Optional slot after the value, before the chevron (slotAfter).",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "chevron",
+          "description": "The Figma chevron (\"select element\", node 113-1624) at the end; turns 180° while the popover is open (select.chevron.transition.*). Replaced by the spinner while loading.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "spinner",
+          "description": "Loading spinner in the chevron place; the popover shows its loading spinner.",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "helper",
+          "description": "Helper text or, while invalid, the error message.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "popover",
+          "description": "The Goodlam Popover with a RAC ListBox of SelectOption rows (ListItem look), plain or with a trailing checkmark. Item / popover size from the field size: 48 and 44 → 40, 40 and 36 → 36, 32 → 32, 28 → 28 (proposal). At least as wide as the trigger.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "option",
+          "description": "SelectOption: RAC ListBoxItem with the ListItem parts (icon, slots, text, description) and a trailing checkmark on the selected option (indicator=\"checkmark\", default; \"none\" for plain rows).",
+          "element": "div",
+          "required": true
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["48", "44", "40", "36", "32", "28"],
+          "default": "40",
+          "status": "placeholder",
+          "notes": "Evgeny (t73u): the same sizes as TextField; default 40 like TextField."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "figma-113-1598",
+          "description": "Rest: TextField stroke and fill."
+        },
+        {
+          "id": "hovered",
+          "source": "react-aria-components",
+          "prop": "isHovered",
+          "description": "State-layer overlay, like TextField."
+        },
+        {
+          "id": "focused",
+          "source": "evgeny-t73u",
+          "prop": "isFocused",
+          "description": "Focus or an open popover: the stroke turns select.border.color.focus (the TextField focus)."
+        },
+        {
+          "id": "open",
+          "source": "evgeny-t73u",
+          "prop": "isOpen",
+          "description": "Popover open: focus stroke and the chevron turned 180°."
+        },
+        {
+          "id": "pending",
+          "source": "evgeny-t73u",
+          "prop": "isPending",
+          "description": "Figma state name: Loading. Spinner in the chevron place; the popover shows its spinner. The trigger stays usable."
+        },
+        {
+          "id": "skeleton",
+          "source": "evgeny-t73u",
+          "prop": "isSkeleton",
+          "description": "Gray blocks for label, field and helper; not interactive, hidden from assistive tech."
+        },
+        {
+          "id": "disabled",
+          "source": "evgeny-t73u",
+          "prop": "isDisabled",
+          "description": "TextField disabled colors; does not open."
+        },
+        {
+          "id": "invalid",
+          "source": "evgeny-t73u",
+          "prop": "isInvalid",
+          "description": "Figma state name: Danger. Red stroke; errorMessage replaces the helper."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "gap",
+          "token": "{select.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "font-family",
+          "token": "{select.font.family}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "font-weight",
+          "token": "{select.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "property": "gap",
+          "token": "{select.content.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "property": "background-color",
+          "token": "{select.background.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "property": "border-width",
+          "token": "{select.border.width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "property": "border-color",
+          "token": "{select.border.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "state": "focus",
+          "property": "border-color",
+          "token": "{select.border.color.focus}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "state": "invalid",
+          "property": "border-color",
+          "token": "{select.danger.border.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "state": "disabled",
+          "property": "background-color",
+          "token": "{select.background.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "state": "skeleton",
+          "property": "background-color",
+          "token": "{select.background.color.skeleton}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "property": "transition-duration",
+          "token": "{select.transition.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "property": "transition-timing-function",
+          "token": "{select.transition.easing}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hover",
+          "property": "background-color",
+          "token": "{select.state-layer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hover",
+          "property": "opacity",
+          "token": "{select.state-layer.opacity.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "property": "color",
+          "token": "{select.icon.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "property": "color",
+          "token": "{select.value.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "state": "placeholder",
+          "property": "color",
+          "token": "{select.placeholder.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "state": "disabled",
+          "property": "color",
+          "token": "{select.foreground.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "property": "color",
+          "token": "{select.chevron.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "state": "disabled",
+          "property": "color",
+          "token": "{select.chevron.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "property": "transition-duration",
+          "token": "{select.chevron.transition.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "property": "transition-timing-function",
+          "token": "{select.chevron.transition.easing}",
+          "status": "placeholder"
+        },
+        {
+          "part": "spinner",
+          "property": "color",
+          "token": "{select.spinner.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "helper",
+          "property": "font-size",
+          "token": "{select.helper.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "helper",
+          "property": "line-height",
+          "token": "{select.helper.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "helper",
+          "property": "color",
+          "token": "{select.helper.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "helper",
+          "state": "invalid",
+          "property": "color",
+          "token": "{select.danger.helper.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "state": "skeleton",
+          "property": "border-radius",
+          "token": "{select.skeleton.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "option",
+          "state": "selected",
+          "property": "color",
+          "token": "{select.option.check.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "48"
+          },
+          "property": "height",
+          "token": "{select.size.48.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "48"
+          },
+          "property": "padding-inline-start",
+          "token": "{select.size.48.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "48"
+          },
+          "property": "padding-inline-end",
+          "token": "{select.size.48.padding-inline-end}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "48"
+          },
+          "property": "padding-inline",
+          "token": "{select.size.48.input.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "variant": {
+            "size": "48"
+          },
+          "property": "size",
+          "token": "{select.size.48.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "variant": {
+            "size": "48"
+          },
+          "property": "size",
+          "token": "{select.size.48.chevron.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "48"
+          },
+          "property": "border-radius",
+          "token": "{select.size.48.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "48"
+          },
+          "property": "font-size",
+          "token": "{select.size.48.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "48"
+          },
+          "property": "line-height",
+          "token": "{select.size.48.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "44"
+          },
+          "property": "height",
+          "token": "{select.size.44.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "44"
+          },
+          "property": "padding-inline-start",
+          "token": "{select.size.44.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "44"
+          },
+          "property": "padding-inline-end",
+          "token": "{select.size.44.padding-inline-end}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "44"
+          },
+          "property": "padding-inline",
+          "token": "{select.size.44.input.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "variant": {
+            "size": "44"
+          },
+          "property": "size",
+          "token": "{select.size.44.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "variant": {
+            "size": "44"
+          },
+          "property": "size",
+          "token": "{select.size.44.chevron.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "44"
+          },
+          "property": "border-radius",
+          "token": "{select.size.44.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "44"
+          },
+          "property": "font-size",
+          "token": "{select.size.44.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "44"
+          },
+          "property": "line-height",
+          "token": "{select.size.44.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "40"
+          },
+          "property": "height",
+          "token": "{select.size.40.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "40"
+          },
+          "property": "padding-inline-start",
+          "token": "{select.size.40.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "40"
+          },
+          "property": "padding-inline-end",
+          "token": "{select.size.40.padding-inline-end}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "40"
+          },
+          "property": "padding-inline",
+          "token": "{select.size.40.input.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "variant": {
+            "size": "40"
+          },
+          "property": "size",
+          "token": "{select.size.40.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "variant": {
+            "size": "40"
+          },
+          "property": "size",
+          "token": "{select.size.40.chevron.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "40"
+          },
+          "property": "border-radius",
+          "token": "{select.size.40.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "40"
+          },
+          "property": "font-size",
+          "token": "{select.size.40.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "40"
+          },
+          "property": "line-height",
+          "token": "{select.size.40.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "36"
+          },
+          "property": "height",
+          "token": "{select.size.36.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "36"
+          },
+          "property": "padding-inline-start",
+          "token": "{select.size.36.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "36"
+          },
+          "property": "padding-inline-end",
+          "token": "{select.size.36.padding-inline-end}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "36"
+          },
+          "property": "padding-inline",
+          "token": "{select.size.36.input.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "variant": {
+            "size": "36"
+          },
+          "property": "size",
+          "token": "{select.size.36.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "variant": {
+            "size": "36"
+          },
+          "property": "size",
+          "token": "{select.size.36.chevron.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "36"
+          },
+          "property": "border-radius",
+          "token": "{select.size.36.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "36"
+          },
+          "property": "font-size",
+          "token": "{select.size.36.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "36"
+          },
+          "property": "line-height",
+          "token": "{select.size.36.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "32"
+          },
+          "property": "height",
+          "token": "{select.size.32.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "32"
+          },
+          "property": "padding-inline-start",
+          "token": "{select.size.32.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "32"
+          },
+          "property": "padding-inline-end",
+          "token": "{select.size.32.padding-inline-end}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "32"
+          },
+          "property": "padding-inline",
+          "token": "{select.size.32.input.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "variant": {
+            "size": "32"
+          },
+          "property": "size",
+          "token": "{select.size.32.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "variant": {
+            "size": "32"
+          },
+          "property": "size",
+          "token": "{select.size.32.chevron.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "32"
+          },
+          "property": "border-radius",
+          "token": "{select.size.32.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "32"
+          },
+          "property": "font-size",
+          "token": "{select.size.32.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "32"
+          },
+          "property": "line-height",
+          "token": "{select.size.32.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "28"
+          },
+          "property": "height",
+          "token": "{select.size.28.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "28"
+          },
+          "property": "padding-inline-start",
+          "token": "{select.size.28.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "28"
+          },
+          "property": "padding-inline-end",
+          "token": "{select.size.28.padding-inline-end}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "28"
+          },
+          "property": "padding-inline",
+          "token": "{select.size.28.input.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "variant": {
+            "size": "28"
+          },
+          "property": "size",
+          "token": "{select.size.28.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "variant": {
+            "size": "28"
+          },
+          "property": "size",
+          "token": "{select.size.28.chevron.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "28"
+          },
+          "property": "border-radius",
+          "token": "{select.size.28.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "28"
+          },
+          "property": "font-size",
+          "token": "{select.size.28.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "28"
+          },
+          "property": "line-height",
+          "token": "{select.size.28.line-height}",
+          "status": "placeholder"
+        }
+      ],
+      "a11y": {
+        "role": "button with a listbox popup (RAC Select)",
+        "name": "The Label (or aria-label) and the selected value.",
+        "keyboard": "Enter / Space / Arrow keys open the listbox; arrow keys move, Enter selects and closes; typing on the closed trigger selects by first letters; Escape closes.",
+        "focus": "Focus stroke on the trigger while focused or open; focus moves into the listbox on open and back on close.",
+        "disabled": "isDisabled: not focusable, does not open, disabled colors; disabled options are skipped."
+      }
+    },
+    {
+      "id": "multiselect",
+      "name": "Multiselect",
+      "status": "placeholder",
+      "notes": "Multiselect (Evgeny, t73u; Figma reference node 113-1598, the Multiselect): all properties of TextField — sizes 48 / 44 / 40 / 36 / 32 / 28, states hover, focus, loading, skeleton, disabled, danger, placeholder vs value, the Label (can be hidden), helper, slot before / after, icon. Shows the selected labels comma-separated and a selected-count Badge (neutral accent, black) in the field. The trigger opens the ListPopover (ListItem with checkbox; search variant with Selected / All items tabs). The trailing chevron turns on open with the motion tokens. select.* tokens alias text-field.* wherever the TextField has the value; new: padding-inline-end, chevron.*, count.*, value.gap. Figma: page Select with the Select and Multiselect sets (Size × State × Content) on select/* variables. Rules: packages/spec/rules/multiselect.rules.md.",
+      "package": "@goodlam/react",
+      "exportName": "Multiselect",
+      "import": "@goodlam/react/multiselect",
+      "base": {
+        "library": "react-aria-components",
+        "exportName": "DialogTrigger",
+        "import": "react-aria-components/Dialog",
+        "notes": "A RAC Button in a DialogTrigger opens the Goodlam ListPopover (RAC Popover + Dialog + Autocomplete + Menu with multiple selection). The trigger name is the label, the value and a visually hidden count; hidden inputs carry the keys for forms."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "A vertical stack (select.gap): label, field, helper.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "label",
+          "description": "The Goodlam Label (title + optional description). Optional: hide it with isLabelHidden, or omit it and pass aria-label.",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "field",
+          "description": "RAC Button (the trigger): the TextField box with fill, outside stroke, radius and the state layer. End padding select.size.N.padding-inline-end (8 at 48, Figma node 113-1598).",
+          "element": "button",
+          "required": true
+        },
+        {
+          "id": "layer",
+          "description": "State-layer overlay; opacity follows hover.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "icon-before",
+          "description": "Optional leading icon (iconBefore), select.size.N.icon.size (sample: world-pin).",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "slot-before",
+          "description": "Optional slot before the value (slotBefore, any node).",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "value",
+          "description": "Selected labels, comma-separated, truncated with an ellipsis; the placeholder while nothing is selected.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "count",
+          "description": "Count Badge (neutral accent, black in light) 4 px after the value text (select.value.gap): the number selected. aria-hidden; a visually hidden \"N selected\" is in the trigger name. Geometry from select.size.N.count.* (18 px, 13 px text at 48, Figma node 113-1598).",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "slot-after",
+          "description": "Optional slot after the value, before the chevron (slotAfter).",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "chevron",
+          "description": "The Figma chevron (\"select element\", node 113-1624) at the end; turns 180° while the popover is open (select.chevron.transition.*). Replaced by the spinner while loading.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "spinner",
+          "description": "Loading spinner in the chevron place; the popover shows its loading spinner.",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "helper",
+          "description": "Helper text or, while invalid, the error message.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "popover",
+          "description": "The Goodlam ListPopover: ListItem rows with checkboxes; search, Selected / All items tabs and footer count by default. Item / popover size from the field size: 48 and 44 → 40, 40 and 36 → 36, 32 → 32, 28 → 28 (proposal). At least as wide as the trigger.",
+          "element": "div",
+          "required": true
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["48", "44", "40", "36", "32", "28"],
+          "default": "40",
+          "status": "placeholder",
+          "notes": "Evgeny (t73u): the same sizes as TextField; default 40 like TextField."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "figma-113-1598",
+          "description": "Rest: TextField stroke and fill."
+        },
+        {
+          "id": "hovered",
+          "source": "react-aria-components",
+          "prop": "isHovered",
+          "description": "State-layer overlay, like TextField."
+        },
+        {
+          "id": "focused",
+          "source": "evgeny-t73u",
+          "prop": "isFocused",
+          "description": "Focus or an open popover: the stroke turns select.border.color.focus (the TextField focus)."
+        },
+        {
+          "id": "open",
+          "source": "evgeny-t73u",
+          "prop": "isOpen",
+          "description": "Popover open: focus stroke and the chevron turned 180°."
+        },
+        {
+          "id": "pending",
+          "source": "evgeny-t73u",
+          "prop": "isPending",
+          "description": "Figma state name: Loading. Spinner in the chevron place; the popover shows its spinner. The trigger stays usable."
+        },
+        {
+          "id": "skeleton",
+          "source": "evgeny-t73u",
+          "prop": "isSkeleton",
+          "description": "Gray blocks for label, field and helper; not interactive, hidden from assistive tech."
+        },
+        {
+          "id": "disabled",
+          "source": "evgeny-t73u",
+          "prop": "isDisabled",
+          "description": "TextField disabled colors; does not open."
+        },
+        {
+          "id": "invalid",
+          "source": "evgeny-t73u",
+          "prop": "isInvalid",
+          "description": "Figma state name: Danger. Red stroke; errorMessage replaces the helper."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "gap",
+          "token": "{select.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "font-family",
+          "token": "{select.font.family}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "font-weight",
+          "token": "{select.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "property": "gap",
+          "token": "{select.content.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "property": "background-color",
+          "token": "{select.background.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "property": "border-width",
+          "token": "{select.border.width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "property": "border-color",
+          "token": "{select.border.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "state": "focus",
+          "property": "border-color",
+          "token": "{select.border.color.focus}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "state": "invalid",
+          "property": "border-color",
+          "token": "{select.danger.border.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "state": "disabled",
+          "property": "background-color",
+          "token": "{select.background.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "state": "skeleton",
+          "property": "background-color",
+          "token": "{select.background.color.skeleton}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "property": "transition-duration",
+          "token": "{select.transition.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "property": "transition-timing-function",
+          "token": "{select.transition.easing}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hover",
+          "property": "background-color",
+          "token": "{select.state-layer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hover",
+          "property": "opacity",
+          "token": "{select.state-layer.opacity.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "property": "color",
+          "token": "{select.icon.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "property": "color",
+          "token": "{select.value.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "state": "placeholder",
+          "property": "color",
+          "token": "{select.placeholder.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "state": "disabled",
+          "property": "color",
+          "token": "{select.foreground.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "property": "color",
+          "token": "{select.chevron.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "state": "disabled",
+          "property": "color",
+          "token": "{select.chevron.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "property": "transition-duration",
+          "token": "{select.chevron.transition.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "property": "transition-timing-function",
+          "token": "{select.chevron.transition.easing}",
+          "status": "placeholder"
+        },
+        {
+          "part": "spinner",
+          "property": "color",
+          "token": "{select.spinner.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "helper",
+          "property": "font-size",
+          "token": "{select.helper.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "helper",
+          "property": "line-height",
+          "token": "{select.helper.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "helper",
+          "property": "color",
+          "token": "{select.helper.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "helper",
+          "state": "invalid",
+          "property": "color",
+          "token": "{select.danger.helper.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "state": "skeleton",
+          "property": "border-radius",
+          "token": "{select.skeleton.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "property": "gap",
+          "token": "{select.value.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "property": "font-weight",
+          "token": "{select.count.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "property": "border-radius",
+          "token": "{select.count.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "property": "background-color",
+          "token": "{select.count.background.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "property": "color",
+          "token": "{select.count.foreground.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "48"
+          },
+          "property": "height",
+          "token": "{select.size.48.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "48"
+          },
+          "property": "padding-inline-start",
+          "token": "{select.size.48.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "48"
+          },
+          "property": "padding-inline-end",
+          "token": "{select.size.48.padding-inline-end}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "48"
+          },
+          "property": "padding-inline",
+          "token": "{select.size.48.input.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "variant": {
+            "size": "48"
+          },
+          "property": "size",
+          "token": "{select.size.48.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "variant": {
+            "size": "48"
+          },
+          "property": "size",
+          "token": "{select.size.48.chevron.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "48"
+          },
+          "property": "border-radius",
+          "token": "{select.size.48.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "48"
+          },
+          "property": "font-size",
+          "token": "{select.size.48.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "48"
+          },
+          "property": "line-height",
+          "token": "{select.size.48.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "48"
+          },
+          "property": "height",
+          "token": "{select.size.48.count.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "48"
+          },
+          "property": "padding-inline",
+          "token": "{select.size.48.count.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "48"
+          },
+          "property": "font-size",
+          "token": "{select.size.48.count.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "48"
+          },
+          "property": "line-height",
+          "token": "{select.size.48.count.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "44"
+          },
+          "property": "height",
+          "token": "{select.size.44.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "44"
+          },
+          "property": "padding-inline-start",
+          "token": "{select.size.44.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "44"
+          },
+          "property": "padding-inline-end",
+          "token": "{select.size.44.padding-inline-end}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "44"
+          },
+          "property": "padding-inline",
+          "token": "{select.size.44.input.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "variant": {
+            "size": "44"
+          },
+          "property": "size",
+          "token": "{select.size.44.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "variant": {
+            "size": "44"
+          },
+          "property": "size",
+          "token": "{select.size.44.chevron.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "44"
+          },
+          "property": "border-radius",
+          "token": "{select.size.44.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "44"
+          },
+          "property": "font-size",
+          "token": "{select.size.44.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "44"
+          },
+          "property": "line-height",
+          "token": "{select.size.44.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "44"
+          },
+          "property": "height",
+          "token": "{select.size.44.count.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "44"
+          },
+          "property": "padding-inline",
+          "token": "{select.size.44.count.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "44"
+          },
+          "property": "font-size",
+          "token": "{select.size.44.count.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "44"
+          },
+          "property": "line-height",
+          "token": "{select.size.44.count.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "40"
+          },
+          "property": "height",
+          "token": "{select.size.40.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "40"
+          },
+          "property": "padding-inline-start",
+          "token": "{select.size.40.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "40"
+          },
+          "property": "padding-inline-end",
+          "token": "{select.size.40.padding-inline-end}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "40"
+          },
+          "property": "padding-inline",
+          "token": "{select.size.40.input.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "variant": {
+            "size": "40"
+          },
+          "property": "size",
+          "token": "{select.size.40.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "variant": {
+            "size": "40"
+          },
+          "property": "size",
+          "token": "{select.size.40.chevron.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "40"
+          },
+          "property": "border-radius",
+          "token": "{select.size.40.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "40"
+          },
+          "property": "font-size",
+          "token": "{select.size.40.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "40"
+          },
+          "property": "line-height",
+          "token": "{select.size.40.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "40"
+          },
+          "property": "height",
+          "token": "{select.size.40.count.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "40"
+          },
+          "property": "padding-inline",
+          "token": "{select.size.40.count.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "40"
+          },
+          "property": "font-size",
+          "token": "{select.size.40.count.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "40"
+          },
+          "property": "line-height",
+          "token": "{select.size.40.count.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "36"
+          },
+          "property": "height",
+          "token": "{select.size.36.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "36"
+          },
+          "property": "padding-inline-start",
+          "token": "{select.size.36.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "36"
+          },
+          "property": "padding-inline-end",
+          "token": "{select.size.36.padding-inline-end}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "36"
+          },
+          "property": "padding-inline",
+          "token": "{select.size.36.input.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "variant": {
+            "size": "36"
+          },
+          "property": "size",
+          "token": "{select.size.36.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "variant": {
+            "size": "36"
+          },
+          "property": "size",
+          "token": "{select.size.36.chevron.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "36"
+          },
+          "property": "border-radius",
+          "token": "{select.size.36.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "36"
+          },
+          "property": "font-size",
+          "token": "{select.size.36.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "36"
+          },
+          "property": "line-height",
+          "token": "{select.size.36.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "36"
+          },
+          "property": "height",
+          "token": "{select.size.36.count.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "36"
+          },
+          "property": "padding-inline",
+          "token": "{select.size.36.count.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "36"
+          },
+          "property": "font-size",
+          "token": "{select.size.36.count.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "36"
+          },
+          "property": "line-height",
+          "token": "{select.size.36.count.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "32"
+          },
+          "property": "height",
+          "token": "{select.size.32.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "32"
+          },
+          "property": "padding-inline-start",
+          "token": "{select.size.32.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "32"
+          },
+          "property": "padding-inline-end",
+          "token": "{select.size.32.padding-inline-end}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "32"
+          },
+          "property": "padding-inline",
+          "token": "{select.size.32.input.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "variant": {
+            "size": "32"
+          },
+          "property": "size",
+          "token": "{select.size.32.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "variant": {
+            "size": "32"
+          },
+          "property": "size",
+          "token": "{select.size.32.chevron.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "32"
+          },
+          "property": "border-radius",
+          "token": "{select.size.32.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "32"
+          },
+          "property": "font-size",
+          "token": "{select.size.32.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "32"
+          },
+          "property": "line-height",
+          "token": "{select.size.32.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "32"
+          },
+          "property": "height",
+          "token": "{select.size.32.count.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "32"
+          },
+          "property": "padding-inline",
+          "token": "{select.size.32.count.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "32"
+          },
+          "property": "font-size",
+          "token": "{select.size.32.count.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "32"
+          },
+          "property": "line-height",
+          "token": "{select.size.32.count.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "28"
+          },
+          "property": "height",
+          "token": "{select.size.28.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "28"
+          },
+          "property": "padding-inline-start",
+          "token": "{select.size.28.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "28"
+          },
+          "property": "padding-inline-end",
+          "token": "{select.size.28.padding-inline-end}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "28"
+          },
+          "property": "padding-inline",
+          "token": "{select.size.28.input.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "variant": {
+            "size": "28"
+          },
+          "property": "size",
+          "token": "{select.size.28.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "variant": {
+            "size": "28"
+          },
+          "property": "size",
+          "token": "{select.size.28.chevron.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "28"
+          },
+          "property": "border-radius",
+          "token": "{select.size.28.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "28"
+          },
+          "property": "font-size",
+          "token": "{select.size.28.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "value",
+          "variant": {
+            "size": "28"
+          },
+          "property": "line-height",
+          "token": "{select.size.28.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "28"
+          },
+          "property": "height",
+          "token": "{select.size.28.count.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "28"
+          },
+          "property": "padding-inline",
+          "token": "{select.size.28.count.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "28"
+          },
+          "property": "font-size",
+          "token": "{select.size.28.count.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "variant": {
+            "size": "28"
+          },
+          "property": "line-height",
+          "token": "{select.size.28.count.line-height}",
+          "status": "placeholder"
+        }
+      ],
+      "a11y": {
+        "role": "button (aria-haspopup dialog, aria-expanded) that opens a dialog with a search field and a menu of checkbox items",
+        "name": "Label + selected labels + visually hidden \"N selected\" (aria-labelledby); the count Badge is aria-hidden.",
+        "keyboard": "Enter / Space / Arrow down open the popover; typing filters; arrow keys move through the list while focus stays in the search; Space toggles; Escape closes and returns focus to the trigger.",
+        "focus": "Focus stroke on the trigger while focused or open; focus moves to the search field on open.",
+        "disabled": "isDisabled: not focusable, does not open, disabled colors."
+      }
     }
   ]
 }

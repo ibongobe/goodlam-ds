@@ -230,7 +230,13 @@ export function getComponentRules(
   };
 }
 
-const SIZED = new Set(["button", "text-field", "text-area"]);
+const SIZED = new Set([
+  "button",
+  "text-field",
+  "text-area",
+  "select",
+  "multiselect",
+]);
 
 type SizeRow = { icon?: number };
 /** Icon size (px) for a component size from components.json sizeScale. */
@@ -894,6 +900,14 @@ export const STRICT_CHECKS: Record<string, StrictCheck> = {
   popover: {
     axes: { size: "popover-tokens-only" },
     overrides: "popover-tokens-only",
+  },
+  select: {
+    axes: { size: "select-field-tokens" },
+    overrides: "select-field-tokens",
+  },
+  multiselect: {
+    axes: { size: "multiselect-field-tokens" },
+    overrides: "multiselect-field-tokens",
   },
 };
 

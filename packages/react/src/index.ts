@@ -62,6 +62,10 @@ export {
   type ListPopoverTab,
 } from "./list-popover";
 export {
+  Multiselect,
+  type MultiselectProps,
+} from "./multiselect";
+export {
   POPOVER_MAX_HEIGHT,
   POPOVER_OFFSET,
   Popover,
@@ -88,6 +92,18 @@ export {
   type RadioSize,
   radio as radioStyles,
 } from "./radio";
+export {
+  SELECT_POPOVER_SIZE,
+  Select,
+  SelectOption,
+  type SelectOptionItem,
+  type SelectOptionProps,
+  type SelectProps,
+  SelectSection,
+  type SelectSize,
+  selectStyles,
+  selectVars,
+} from "./select";
 export {
   Switch,
   type SwitchProps,

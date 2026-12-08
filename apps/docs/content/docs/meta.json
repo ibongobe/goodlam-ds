@@ -24,6 +24,8 @@
     "hotkey",
     "list-item",
     "popover",
+    "select",
+    "multiselect",
     "principles",
     "agents",
     "anti-slop",

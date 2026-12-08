@@ -545,4 +545,23 @@
   --color-gd-popover-footer-foreground-color: var(--gd-popover-footer-foreground-color);
   --color-gd-popover-loading-spinner-color: var(--gd-popover-loading-spinner-color);
   --color-gd-popover-empty-foreground-color: var(--gd-popover-empty-foreground-color);
+  --color-gd-select-icon-color: var(--gd-select-icon-color);
+  --color-gd-select-border-color-default: var(--gd-select-border-color-default);
+  --color-gd-select-border-color-focus: var(--gd-select-border-color-focus);
+  --color-gd-select-helper-color: var(--gd-select-helper-color);
+  --color-gd-select-value-color: var(--gd-select-value-color);
+  --color-gd-select-placeholder-color: var(--gd-select-placeholder-color);
+  --color-gd-select-spinner-color: var(--gd-select-spinner-color);
+  --color-gd-select-background-color-default: var(--gd-select-background-color-default);
+  --color-gd-select-background-color-disabled: var(--gd-select-background-color-disabled);
+  --color-gd-select-background-color-skeleton: var(--gd-select-background-color-skeleton);
+  --color-gd-select-foreground-color-disabled: var(--gd-select-foreground-color-disabled);
+  --color-gd-select-state-layer-color: var(--gd-select-state-layer-color);
+  --color-gd-select-danger-border-color: var(--gd-select-danger-border-color);
+  --color-gd-select-danger-helper-color: var(--gd-select-danger-helper-color);
+  --color-gd-select-count-background-color: var(--gd-select-count-background-color);
+  --color-gd-select-count-foreground-color: var(--gd-select-count-foreground-color);
+  --color-gd-select-chevron-color-default: var(--gd-select-chevron-color-default);
+  --color-gd-select-chevron-color-disabled: var(--gd-select-chevron-color-disabled);
+  --color-gd-select-option-check-color: var(--gd-select-option-check-color);
 }

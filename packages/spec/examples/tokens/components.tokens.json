@@ -9570,5 +9570,1523 @@
         }
       }
     }
+  },
+  "select": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{text-field.gap}",
+      "$description": "Gap between label, field and helper: the TextField value (alias).",
+      "$extensions": {
+        "com.goodlam": {
+          "layer": "component",
+          "source": "derived-select",
+          "figma": "select/gap"
+        }
+      }
+    },
+    "content": {
+      "gap": {
+        "$type": "dimension",
+        "$value": "{text-field.content.gap}",
+        "$description": "Gap between the parts inside the field: the TextField value (alias).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t73u",
+            "figma": "select/content/gap"
+          }
+        }
+      }
+    },
+    "icon": {
+      "color": {
+        "$type": "color",
+        "$value": "{text-field.icon.color}",
+        "$description": "Leading icon color: the TextField icon color (alias).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t73u",
+            "figma": "select/icon/color"
+          }
+        }
+      }
+    },
+    "border": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{text-field.border.width}",
+        "$description": "Field stroke width (alias of TextField).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-select",
+            "figma": "select/border/width"
+          }
+        }
+      },
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{text-field.border.color.default}",
+          "$description": "Field stroke at rest (alias of TextField; Figma node 113-1598).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t73u",
+              "figma": "select/border/color/default"
+            }
+          }
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{text-field.border.color.focus}",
+          "$description": "Field stroke while focused or open (alias of TextField focus).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/border/color/focus"
+            }
+          }
+        }
+      }
+    },
+    "skeleton": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{text-field.skeleton.radius}",
+        "$description": "Skeleton blocks radius (alias of TextField).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-select",
+            "figma": "select/skeleton/radius"
+          }
+        }
+      }
+    },
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{text-field.font.family}",
+        "$description": "Inter (alias of TextField).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t73u",
+            "figma": "select/font/family"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{text-field.font.weight}",
+        "$description": "Value text weight (alias of TextField; Figma node 113-1598: regular).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t73u",
+            "figma": "select/font/weight"
+          }
+        }
+      }
+    },
+    "helper": {
+      "font": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{text-field.helper.font.size}",
+          "$description": "Helper text size (alias of TextField).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t73u",
+              "figma": "select/helper/font/size"
+            }
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{text-field.helper.line-height}",
+        "$description": "Helper line height (alias of TextField).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t73u",
+            "figma": "select/helper/line-height"
+          }
+        }
+      },
+      "color": {
+        "$type": "color",
+        "$value": "{text-field.helper.color}",
+        "$description": "Helper text color (alias of TextField).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t73u",
+            "figma": "select/helper/color"
+          }
+        }
+      }
+    },
+    "value": {
+      "color": {
+        "$type": "color",
+        "$value": "{text-field.value.color}",
+        "$description": "Selected value text (alias of TextField value).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t73u",
+            "figma": "select/value/color"
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{size.4}",
+        "$description": "Gap between the value text and the count badge (Figma node 113-1598).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t73u",
+            "figma": "select/value/gap"
+          }
+        }
+      }
+    },
+    "placeholder": {
+      "color": {
+        "$type": "color",
+        "$value": "{text-field.placeholder.color}",
+        "$description": "Placeholder while nothing is selected (alias of TextField).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-select",
+            "figma": "select/placeholder/color"
+          }
+        }
+      }
+    },
+    "spinner": {
+      "color": {
+        "$type": "color",
+        "$value": "{text-field.spinner.color}",
+        "$description": "Loading spinner (alias of TextField).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-select",
+            "figma": "select/spinner/color"
+          }
+        }
+      }
+    },
+    "background": {
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{text-field.background.color.default}",
+          "$description": "Field fill (alias of TextField; Figma node 113-1598).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t73u",
+              "figma": "select/background/color/default"
+            }
+          }
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text-field.background.color.disabled}",
+          "$description": "Disabled field fill (alias of TextField).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/background/color/disabled"
+            }
+          }
+        },
+        "skeleton": {
+          "$type": "color",
+          "$value": "{text-field.background.color.skeleton}",
+          "$description": "Skeleton blocks (alias of TextField).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/background/color/skeleton"
+            }
+          }
+        }
+      }
+    },
+    "foreground": {
+      "color": {
+        "disabled": {
+          "$type": "color",
+          "$value": "{text-field.foreground.color.disabled}",
+          "$description": "Disabled text, icons and chevron (alias of TextField).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/foreground/color/disabled"
+            }
+          }
+        }
+      }
+    },
+    "state-layer": {
+      "color": {
+        "$type": "color",
+        "$value": "{text-field.state-layer.color}",
+        "$description": "Hover overlay (alias of TextField).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-select",
+            "figma": "select/state-layer/color"
+          }
+        }
+      },
+      "opacity": {
+        "hover": {
+          "$type": "number",
+          "$value": "{text-field.state-layer.opacity.hover}",
+          "$description": "Hover overlay opacity (alias of TextField).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/state-layer/opacity/hover"
+            }
+          }
+        }
+      }
+    },
+    "danger": {
+      "border": {
+        "color": {
+          "$type": "color",
+          "$value": "{text-field.danger.border.color}",
+          "$description": "Danger stroke (alias of TextField).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/danger/border/color"
+            }
+          }
+        }
+      },
+      "helper": {
+        "color": {
+          "$type": "color",
+          "$value": "{text-field.danger.helper.color}",
+          "$description": "Danger helper / error text (alias of TextField).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/danger/helper/color"
+            }
+          }
+        }
+      }
+    },
+    "size": {
+      "48": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{text-field.size.48.height}",
+          "$description": "Size 48: the TextField size 48 height (alias; the same sizes as TextField, Evgeny t73u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t73u",
+              "figma": "select/size/48/height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{text-field.size.48.padding-inline}",
+          "$description": "Size 48: the TextField size 48 padding-inline (alias; the same sizes as TextField, Evgeny t73u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t73u",
+              "figma": "select/size/48/padding-inline"
+            }
+          }
+        },
+        "input": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{text-field.size.48.input.padding-inline}",
+            "$description": "Size 48: the TextField size 48 input padding-inline (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t73u",
+                "figma": "select/size/48/input/padding-inline"
+              }
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.48.icon.size}",
+            "$description": "Size 48: the TextField size 48 icon size (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t73u",
+                "figma": "select/size/48/icon/size"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{text-field.size.48.border.radius}",
+            "$description": "Size 48: the TextField size 48 border radius (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t73u",
+                "figma": "select/size/48/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.48.font.size}",
+            "$description": "Size 48: the TextField size 48 font size (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t73u",
+                "figma": "select/size/48/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{text-field.size.48.line-height}",
+          "$description": "Size 48: the TextField size 48 line-height (alias; the same sizes as TextField, Evgeny t73u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t73u",
+              "figma": "select/size/48/line-height"
+            }
+          }
+        },
+        "padding-inline-end": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Field end padding at the chevron, size 48: 8 px (Figma node 113-1598).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t73u",
+              "figma": "select/size/48/padding-inline-end"
+            }
+          }
+        },
+        "chevron": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.48.icon.size}",
+            "$description": "Chevron size 48: the TextField icon size (alias).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t73u",
+                "figma": "select/size/48/chevron/size"
+              }
+            }
+          }
+        },
+        "count": {
+          "height": {
+            "$type": "dimension",
+            "$value": "{size.18}",
+            "$description": "Count badge height at size 48: 18 px (Figma node 113-1598).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t73u",
+                "figma": "select/size/48/count/height"
+              }
+            }
+          },
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{size.6}",
+            "$description": "Count badge side padding at size 48: 6 px (Figma node 113-1598).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t73u",
+                "figma": "select/size/48/count/padding-inline"
+              }
+            }
+          },
+          "font": {
+            "size": {
+              "$type": "dimension",
+              "$value": "{typography.size.body-secondary}",
+              "$description": "Count text at size 48: 13 px, one step under the value (Figma node 113-1598).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "evgeny-t73u",
+                  "figma": "select/size/48/count/font/size"
+                }
+              }
+            }
+          },
+          "line-height": {
+            "$type": "dimension",
+            "$value": "{size.18}",
+            "$description": "Count line height = badge height, size 48.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t73u",
+                "figma": "select/size/48/count/line-height"
+              }
+            }
+          }
+        }
+      },
+      "44": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{text-field.size.44.height}",
+          "$description": "Size 44: the TextField size 44 height (alias; the same sizes as TextField, Evgeny t73u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/size/44/height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{text-field.size.44.padding-inline}",
+          "$description": "Size 44: the TextField size 44 padding-inline (alias; the same sizes as TextField, Evgeny t73u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/size/44/padding-inline"
+            }
+          }
+        },
+        "input": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{text-field.size.44.input.padding-inline}",
+            "$description": "Size 44: the TextField size 44 input padding-inline (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/44/input/padding-inline"
+              }
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.44.icon.size}",
+            "$description": "Size 44: the TextField size 44 icon size (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/44/icon/size"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{text-field.size.44.border.radius}",
+            "$description": "Size 44: the TextField size 44 border radius (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/44/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.44.font.size}",
+            "$description": "Size 44: the TextField size 44 font size (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/44/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{text-field.size.44.line-height}",
+          "$description": "Size 44: the TextField size 44 line-height (alias; the same sizes as TextField, Evgeny t73u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/size/44/line-height"
+            }
+          }
+        },
+        "padding-inline-end": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Field end padding at the chevron, size 44. Derived from size 48 (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/size/44/padding-inline-end"
+            }
+          }
+        },
+        "chevron": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.44.icon.size}",
+            "$description": "Chevron size 44: the TextField icon size (alias).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/44/chevron/size"
+              }
+            }
+          }
+        },
+        "count": {
+          "height": {
+            "$type": "dimension",
+            "$value": "{size.18}",
+            "$description": "Count badge height, size 44. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/44/count/height"
+              }
+            }
+          },
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{size.6}",
+            "$description": "Count badge side padding, size 44. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/44/count/padding-inline"
+              }
+            }
+          },
+          "font": {
+            "size": {
+              "$type": "dimension",
+              "$value": "{typography.size.body-secondary}",
+              "$description": "Count text, size 44: one step under the value. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-select",
+                  "figma": "select/size/44/count/font/size"
+                }
+              }
+            }
+          },
+          "line-height": {
+            "$type": "dimension",
+            "$value": "{size.18}",
+            "$description": "Count line height = badge height, size 44.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/44/count/line-height"
+              }
+            }
+          }
+        }
+      },
+      "40": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{text-field.size.40.height}",
+          "$description": "Size 40: the TextField size 40 height (alias; the same sizes as TextField, Evgeny t73u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/size/40/height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{text-field.size.40.padding-inline}",
+          "$description": "Size 40: the TextField size 40 padding-inline (alias; the same sizes as TextField, Evgeny t73u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/size/40/padding-inline"
+            }
+          }
+        },
+        "input": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{text-field.size.40.input.padding-inline}",
+            "$description": "Size 40: the TextField size 40 input padding-inline (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/40/input/padding-inline"
+              }
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.40.icon.size}",
+            "$description": "Size 40: the TextField size 40 icon size (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/40/icon/size"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{text-field.size.40.border.radius}",
+            "$description": "Size 40: the TextField size 40 border radius (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/40/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.40.font.size}",
+            "$description": "Size 40: the TextField size 40 font size (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/40/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{text-field.size.40.line-height}",
+          "$description": "Size 40: the TextField size 40 line-height (alias; the same sizes as TextField, Evgeny t73u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/size/40/line-height"
+            }
+          }
+        },
+        "padding-inline-end": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Field end padding at the chevron, size 40. Derived from size 48 (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/size/40/padding-inline-end"
+            }
+          }
+        },
+        "chevron": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.40.icon.size}",
+            "$description": "Chevron size 40: the TextField icon size (alias).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/40/chevron/size"
+              }
+            }
+          }
+        },
+        "count": {
+          "height": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "Count badge height, size 40. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/40/count/height"
+              }
+            }
+          },
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{size.4}",
+            "$description": "Count badge side padding, size 40. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/40/count/padding-inline"
+              }
+            }
+          },
+          "font": {
+            "size": {
+              "$type": "dimension",
+              "$value": "{typography.size.body-small}",
+              "$description": "Count text, size 40: one step under the value. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-select",
+                  "figma": "select/size/40/count/font/size"
+                }
+              }
+            }
+          },
+          "line-height": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "Count line height = badge height, size 40.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/40/count/line-height"
+              }
+            }
+          }
+        }
+      },
+      "36": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{text-field.size.36.height}",
+          "$description": "Size 36: the TextField size 36 height (alias; the same sizes as TextField, Evgeny t73u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/size/36/height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{text-field.size.36.padding-inline}",
+          "$description": "Size 36: the TextField size 36 padding-inline (alias; the same sizes as TextField, Evgeny t73u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/size/36/padding-inline"
+            }
+          }
+        },
+        "input": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{text-field.size.36.input.padding-inline}",
+            "$description": "Size 36: the TextField size 36 input padding-inline (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/36/input/padding-inline"
+              }
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.36.icon.size}",
+            "$description": "Size 36: the TextField size 36 icon size (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/36/icon/size"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{text-field.size.36.border.radius}",
+            "$description": "Size 36: the TextField size 36 border radius (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/36/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.36.font.size}",
+            "$description": "Size 36: the TextField size 36 font size (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/36/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{text-field.size.36.line-height}",
+          "$description": "Size 36: the TextField size 36 line-height (alias; the same sizes as TextField, Evgeny t73u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/size/36/line-height"
+            }
+          }
+        },
+        "padding-inline-end": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Field end padding at the chevron, size 36. Derived from size 48 (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/size/36/padding-inline-end"
+            }
+          }
+        },
+        "chevron": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.36.icon.size}",
+            "$description": "Chevron size 36: the TextField icon size (alias).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/36/chevron/size"
+              }
+            }
+          }
+        },
+        "count": {
+          "height": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "Count badge height, size 36. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/36/count/height"
+              }
+            }
+          },
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{size.4}",
+            "$description": "Count badge side padding, size 36. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/36/count/padding-inline"
+              }
+            }
+          },
+          "font": {
+            "size": {
+              "$type": "dimension",
+              "$value": "{typography.size.body-small}",
+              "$description": "Count text, size 36: one step under the value. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-select",
+                  "figma": "select/size/36/count/font/size"
+                }
+              }
+            }
+          },
+          "line-height": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "Count line height = badge height, size 36.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/36/count/line-height"
+              }
+            }
+          }
+        }
+      },
+      "32": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{text-field.size.32.height}",
+          "$description": "Size 32: the TextField size 32 height (alias; the same sizes as TextField, Evgeny t73u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/size/32/height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{text-field.size.32.padding-inline}",
+          "$description": "Size 32: the TextField size 32 padding-inline (alias; the same sizes as TextField, Evgeny t73u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/size/32/padding-inline"
+            }
+          }
+        },
+        "input": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{text-field.size.32.input.padding-inline}",
+            "$description": "Size 32: the TextField size 32 input padding-inline (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/32/input/padding-inline"
+              }
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.32.icon.size}",
+            "$description": "Size 32: the TextField size 32 icon size (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/32/icon/size"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{text-field.size.32.border.radius}",
+            "$description": "Size 32: the TextField size 32 border radius (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/32/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.32.font.size}",
+            "$description": "Size 32: the TextField size 32 font size (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/32/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{text-field.size.32.line-height}",
+          "$description": "Size 32: the TextField size 32 line-height (alias; the same sizes as TextField, Evgeny t73u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/size/32/line-height"
+            }
+          }
+        },
+        "padding-inline-end": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Field end padding at the chevron, size 32. Derived from size 48 (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/size/32/padding-inline-end"
+            }
+          }
+        },
+        "chevron": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.32.icon.size}",
+            "$description": "Chevron size 32: the TextField icon size (alias).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/32/chevron/size"
+              }
+            }
+          }
+        },
+        "count": {
+          "height": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "Count badge height, size 32. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/32/count/height"
+              }
+            }
+          },
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{size.4}",
+            "$description": "Count badge side padding, size 32. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/32/count/padding-inline"
+              }
+            }
+          },
+          "font": {
+            "size": {
+              "$type": "dimension",
+              "$value": "{typography.size.body-small}",
+              "$description": "Count text, size 32: one step under the value. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-select",
+                  "figma": "select/size/32/count/font/size"
+                }
+              }
+            }
+          },
+          "line-height": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "Count line height = badge height, size 32.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/32/count/line-height"
+              }
+            }
+          }
+        }
+      },
+      "28": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{text-field.size.28.height}",
+          "$description": "Size 28: the TextField size 28 height (alias; the same sizes as TextField, Evgeny t73u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/size/28/height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{text-field.size.28.padding-inline}",
+          "$description": "Size 28: the TextField size 28 padding-inline (alias; the same sizes as TextField, Evgeny t73u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/size/28/padding-inline"
+            }
+          }
+        },
+        "input": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{text-field.size.28.input.padding-inline}",
+            "$description": "Size 28: the TextField size 28 input padding-inline (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/28/input/padding-inline"
+              }
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.28.icon.size}",
+            "$description": "Size 28: the TextField size 28 icon size (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/28/icon/size"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{text-field.size.28.border.radius}",
+            "$description": "Size 28: the TextField size 28 border radius (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/28/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.28.font.size}",
+            "$description": "Size 28: the TextField size 28 font size (alias; the same sizes as TextField, Evgeny t73u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/28/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{text-field.size.28.line-height}",
+          "$description": "Size 28: the TextField size 28 line-height (alias; the same sizes as TextField, Evgeny t73u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/size/28/line-height"
+            }
+          }
+        },
+        "padding-inline-end": {
+          "$type": "dimension",
+          "$value": "{size.4}",
+          "$description": "Field end padding at the chevron, size 28. Derived from size 48 (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/size/28/padding-inline-end"
+            }
+          }
+        },
+        "chevron": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.28.icon.size}",
+            "$description": "Chevron size 28: the TextField icon size (alias).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/28/chevron/size"
+              }
+            }
+          }
+        },
+        "count": {
+          "height": {
+            "$type": "dimension",
+            "$value": "{size.14}",
+            "$description": "Count badge height, size 28. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/28/count/height"
+              }
+            }
+          },
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{size.4}",
+            "$description": "Count badge side padding, size 28. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/28/count/padding-inline"
+              }
+            }
+          },
+          "font": {
+            "size": {
+              "$type": "dimension",
+              "$value": "{typography.size.body-micro}",
+              "$description": "Count text, size 28: one step under the value. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-select",
+                  "figma": "select/size/28/count/font/size"
+                }
+              }
+            }
+          },
+          "line-height": {
+            "$type": "dimension",
+            "$value": "{size.14}",
+            "$description": "Count line height = badge height, size 28.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-select",
+                "figma": "select/size/28/count/line-height"
+              }
+            }
+          }
+        }
+      }
+    },
+    "count": {
+      "font": {
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{text-field.font.weight}",
+          "$description": "Count text weight: regular like the value (Figma node 113-1598).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t73u",
+              "figma": "select/count/font/weight"
+            }
+          }
+        }
+      },
+      "border": {
+        "radius": {
+          "$type": "dimension",
+          "$value": "{badge.radius}",
+          "$description": "Count badge pill (alias of Badge radius).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t73u",
+              "figma": "select/count/border/radius"
+            }
+          }
+        }
+      },
+      "background": {
+        "color": {
+          "$type": "color",
+          "$value": "{badge.neutral.filled.background}",
+          "$description": "Count badge fill: neutral accent Badge, black in light (Evgeny t73u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t73u",
+              "figma": "select/count/background/color"
+            }
+          }
+        }
+      },
+      "foreground": {
+        "color": {
+          "$type": "color",
+          "$value": "{badge.neutral.filled.foreground}",
+          "$description": "Count badge text: neutral accent Badge text (Evgeny t73u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t73u",
+              "figma": "select/count/foreground/color"
+            }
+          }
+        }
+      }
+    },
+    "chevron": {
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{text-field.icon.color}",
+          "$description": "Chevron color: the TextField icon color (Figma node 113-1598).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t73u",
+              "figma": "select/chevron/color/default"
+            }
+          }
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text-field.foreground.color.disabled}",
+          "$description": "Disabled chevron (alias of TextField disabled).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/chevron/color/disabled"
+            }
+          }
+        }
+      },
+      "transition": {
+        "duration": {
+          "$type": "duration",
+          "$value": "{motion.duration.base}",
+          "$description": "Chevron turns 180° on open: movement, base duration (Evgeny t73u: rotate with the motion tokens).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t73u",
+              "figma": "select/chevron/transition/duration"
+            }
+          }
+        },
+        "easing": {
+          "$type": "cubicBezier",
+          "$value": "{motion.easing.emphasized}",
+          "$description": "Emphasized easing: the turn is movement (motion rule).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t73u",
+              "figma": "select/chevron/transition/easing"
+            }
+          }
+        }
+      }
+    },
+    "transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.fast}",
+        "$description": "Stroke, fill and color changes.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-select",
+            "figma": "select/transition/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}",
+        "$description": "Standard easing for color and state changes.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-select",
+            "figma": "select/transition/easing"
+          }
+        }
+      }
+    },
+    "option": {
+      "check": {
+        "color": {
+          "$type": "color",
+          "$value": "{list-item.foreground.color.default}",
+          "$description": "Checkmark of the selected option in a single Select (alias of the item text). Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-select",
+              "figma": "select/option/check/color"
+            }
+          }
+        }
+      }
+    }
   }
 }

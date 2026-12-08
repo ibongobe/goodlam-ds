@@ -89,5 +89,19 @@
     "limit": "69 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Select",
+    "path": "dist/select.js",
+    "limit": "72 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Multiselect",
+    "path": "dist/multiselect.js",
+    "limit": "73 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
   }
 ]

@@ -121,4 +121,16 @@ export const defaultPopoverSize = "36";
 
 export type PopoverState = "default" | "loading" | "entering" | "exiting" | "selected";
 
-export type ComponentId = "button" | "text-field" | "text-area" | "label" | "badge" | "checkbox" | "radio" | "switch" | "avatar" | "avatar-group" | "hotkey" | "list-item" | "popover";
+export type SelectSize = "48" | "44" | "40" | "36" | "32" | "28";
+export const selectSizes = ["48", "44", "40", "36", "32", "28"] as const;
+export const defaultSelectSize = "40";
+
+export type SelectState = "default" | "hovered" | "focused" | "open" | "pending" | "skeleton" | "disabled" | "invalid";
+
+export type MultiselectSize = "48" | "44" | "40" | "36" | "32" | "28";
+export const multiselectSizes = ["48", "44", "40", "36", "32", "28"] as const;
+export const defaultMultiselectSize = "40";
+
+export type MultiselectState = "default" | "hovered" | "focused" | "open" | "pending" | "skeleton" | "disabled" | "invalid";
+
+export type ComponentId = "button" | "text-field" | "text-area" | "label" | "badge" | "checkbox" | "radio" | "switch" | "avatar" | "avatar-group" | "hotkey" | "list-item" | "popover" | "select" | "multiselect";

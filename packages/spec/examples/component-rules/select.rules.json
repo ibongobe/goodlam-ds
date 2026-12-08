@@ -1,0 +1,285 @@
+{
+  "$schema": "../../schemas/component-rules.schema.json",
+  "meta": {
+    "documentType": "component-rules",
+    "version": "0.1.0",
+    "status": "proposal",
+    "notes": "Machine mirror of packages/spec/rules/select.rules.md, which is the source of truth for Select placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+  },
+  "componentId": "select",
+  "purpose": {
+    "summary": "Select: pick one option from a list in a popover. The field is the TextField look; select.* tokens alias text-field.*.",
+    "whenToUse": [
+      "One choice from 4 or more known options in a form (country, role, currency).",
+      "A filter with one active value."
+    ]
+  },
+  "whenNotToUse": [
+    {
+      "case": "Several choices: use Multiselect."
+    },
+    {
+      "case": "2–3 options that should stay visible: use Radio."
+    },
+    {
+      "case": "On / off: use Switch or Checkbox."
+    },
+    {
+      "case": "Actions (Edit, Delete): use a Button with a PopoverMenu."
+    },
+    {
+      "case": "Free text with suggestions: use a TextField (a ComboBox comes later)."
+    }
+  ],
+  "contentRules": [
+    {
+      "id": "select-content-placeholder",
+      "summary": "The placeholder says what to pick (\"Choose a country\"), not \"Select\" alone (proposal).",
+      "severity": "warning"
+    },
+    {
+      "id": "select-content-options",
+      "summary": "Option labels are short nouns in one consistent form; sort them by meaning or alphabetically (proposal).",
+      "severity": "warning"
+    }
+  ],
+  "do": [
+    "Give every Select a label, visible or hidden (isLabelHidden), or aria-label.",
+    "Use the same size as the other fields in the form.",
+    "Put the helper under the field; errors replace it while invalid."
+  ],
+  "dont": [
+    "Do not put a clear button or other buttons inside the trigger.",
+    "Do not use Select for navigation or actions.",
+    "Do not restyle the trigger with classes."
+  ],
+  "antiSlop": [
+    {
+      "id": "use-tokens-not-raw-values",
+      "howItApplies": "Every select style comes from select.* tokens; no raw px or hex in scenarios."
+    },
+    {
+      "id": "no-generic-lorem-in-states",
+      "howItApplies": "Examples use real product copy."
+    },
+    {
+      "id": "stop-on-missing-data",
+      "howItApplies": "If a needed size, state, color or copy is not in the system, stop and ask."
+    }
+  ],
+  "prohibitions": [
+    {
+      "id": "select-field-tokens",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "The trigger is the TextField field: sizes 48 / 44 / 40 / 36 / 32 / 28 and every style from select.* tokens, which alias text-field.*; the same label, helper, icon and slots."
+    },
+    {
+      "id": "select-one-value",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Select holds one value and shows no count badge; for several values use Multiselect."
+    },
+    {
+      "id": "select-popover-size",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "The popover takes the item size from the field size (48 and 44 → 40, 40 and 36 → 36, 32 → 32, 28 → 28) and is at least as wide as the trigger."
+    }
+  ],
+  "agentInstructions": {
+    "must": [
+      "Use Select for one value and Multiselect for several.",
+      "Match the size of the other fields.",
+      "Label every Select."
+    ],
+    "mustNot": [
+      "Restyle the trigger or the popover with classes.",
+      "Put buttons inside the trigger.",
+      "Use Select for actions or navigation."
+    ],
+    "stopWhen": [
+      "Options must be typed or created (a ComboBox is not designed yet).",
+      "More than about 50 options without search.",
+      "A size outside 48–28 is requested."
+    ]
+  },
+  "groupRules": [
+    {
+      "id": "select-field-tokens",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "The trigger is the TextField field: sizes 48 / 44 / 40 / 36 / 32 / 28 and every style from select.* tokens, which alias text-field.*; the same label, helper, icon and slots.",
+      "rationale": "Evgeny (t73u): all properties are the same as TextField; reuse TextField tokens via aliases.",
+      "mcpCheck": "select-field-tokens",
+      "do": {
+        "label": "Same family",
+        "notes": "`<Select size=\"40\" label=\"Country\" items={…} />` next to a size 40 TextField."
+      },
+      "dont": {
+        "label": "Custom trigger",
+        "notes": "Not rendered: a gray pill trigger or a 38 px height set with classes."
+      }
+    },
+    {
+      "id": "select-one-value",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Select holds one value and shows no count badge; for several values use Multiselect.",
+      "rationale": "Evgeny (t73u): Select is the same without the count badge.",
+      "mcpCheck": "select-one-value",
+      "do": {
+        "label": "One value",
+        "notes": "`<Select defaultValue=\"ru\" …/>`."
+      },
+      "dont": {
+        "label": "Many values in Select",
+        "notes": "Not rendered: a count Badge or a comma list in a Select."
+      }
+    },
+    {
+      "id": "select-popover-size",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "The popover takes the item size from the field size (48 and 44 → 40, 40 and 36 → 36, 32 → 32, 28 → 28) and is at least as wide as the trigger.",
+      "rationale": "Evgeny (t73u): the trigger opens the Popover / ListPopover. The size mapping keeps rows close to the field type size; derived.",
+      "mcpCheck": "select-popover-size",
+      "do": {
+        "label": "Built-in popover",
+        "notes": "Use the component; it sizes the popover from size."
+      },
+      "dont": {
+        "label": "Mismatched popover",
+        "notes": "Not rendered: a size 28 list under a 48 field, or a popover narrower than the field."
+      }
+    },
+    {
+      "id": "select-indicator",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Show a trailing checkmark on the selected option (indicator=\"checkmark\", default); use indicator=\"none\" only when the rows already show the choice (for example a color swatch with a ring).",
+      "rationale": "Evgeny (t73u): plain or checkmark for single select. The default and the trailing place are derived (the leading place belongs to the checkbox in multiselect).",
+      "do": {
+        "label": "Checkmark",
+        "notes": "Default `indicator`."
+      },
+      "dont": {
+        "label": "Checkbox in a single Select",
+        "notes": "Not rendered: checkboxes suggest several values."
+      }
+    },
+    {
+      "id": "select-chevron-turn",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "The trailing chevron (the Figma \"select element\") turns 180° while the popover is open, with select.chevron.transition.* (base duration, emphasized easing); reduced motion turns it at once.",
+      "rationale": "Evgeny (t73u): the trailing chevron should rotate on open with motion tokens. Rotation is movement, so the emphasized easing applies (motion rule).",
+      "do": {
+        "label": "Built-in chevron",
+        "notes": "Use the component; do not pass iconAfter."
+      },
+      "dont": {
+        "label": "A second arrow",
+        "notes": "Not rendered: an extra arrow icon in slotAfter."
+      }
+    },
+    {
+      "id": "select-no-clear",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "No clear button inside the trigger (a button cannot hold a button); offer an explicit option such as \"Any\" when the value can be empty.",
+      "rationale": "The TextField clear needs a text input. Derived.",
+      "do": {
+        "label": "Empty option",
+        "notes": "An \"Any country\" option first."
+      },
+      "dont": {
+        "label": "An x in the trigger",
+        "notes": "Not rendered: a clear icon in slotAfter."
+      }
+    },
+    {
+      "id": "select-high-contrast",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
+      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). Select has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
+      "do": {
+        "label": "Set the mode once on the root",
+        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
+      },
+      "dont": {
+        "label": "A per-component contrast prop",
+        "notes": "Not rendered: Select has no contrast prop, and local color overrides break the theme-level mode."
+      }
+    },
+    {
+      "id": "select-motion-tokens",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "Select animates the stroke, the state layer and the chevron turn with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
+      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "do": {
+        "label": "Keep the built-in transitions",
+        "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
+      },
+      "dont": {
+        "label": "A custom transition class",
+        "notes": "Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion."
+      }
+    }
+  ],
+  "docs": {
+    "fumadocsPath": "/docs/select",
+    "notes": "Agent rules MD: packages/spec/rules/select.rules.md, served at /rules/select.rules.md; this JSON at /rules/select.rules.json."
+  },
+  "sizeUsage": [
+    {
+      "size": "48",
+      "use": "Large forms and touch screens; the Figma reference size.",
+      "avoid": "Dense tools.",
+      "status": "accepted"
+    },
+    {
+      "size": "44",
+      "use": "Large forms next to 44 buttons.",
+      "avoid": "Tables.",
+      "status": "accepted"
+    },
+    {
+      "size": "40",
+      "use": "Default: forms and settings.",
+      "avoid": "",
+      "status": "accepted"
+    },
+    {
+      "size": "36",
+      "use": "Compact forms and filters.",
+      "avoid": "",
+      "status": "accepted"
+    },
+    {
+      "size": "32",
+      "use": "Toolbars and filter bars.",
+      "avoid": "Touch.",
+      "status": "accepted"
+    },
+    {
+      "size": "28",
+      "use": "Dense tables and inline filters.",
+      "avoid": "Touch, primary forms.",
+      "status": "accepted"
+    }
+  ]
+}

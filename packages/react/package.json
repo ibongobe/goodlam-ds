@@ -60,6 +60,14 @@
     "./list-popover": {
       "types": "./dist/list-popover.d.ts",
       "import": "./dist/list-popover.js"
+    },
+    "./select": {
+      "types": "./dist/select.d.ts",
+      "import": "./dist/select.js"
+    },
+    "./multiselect": {
+      "types": "./dist/multiselect.d.ts",
+      "import": "./dist/multiselect.js"
     }
   },
   "files": [

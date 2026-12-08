@@ -20,7 +20,7 @@ import {
 import { ProgressBar } from "react-aria-components/ProgressBar";
 import { Separator } from "react-aria-components/Separator";
 import { tv } from "tailwind-variants/lite";
-import { type ListItemSize, ListItemSizeContext } from "./list-item";
+import { type ListItemSize, ListItemSizeContext } from "./list-size-context";
 
 /**
  * Goodlam Popover (t72u): a floating white panel (RAC Popover). Every visual

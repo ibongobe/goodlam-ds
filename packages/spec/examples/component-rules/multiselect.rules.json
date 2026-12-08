@@ -1,0 +1,327 @@
+{
+  "$schema": "../../schemas/component-rules.schema.json",
+  "meta": {
+    "documentType": "component-rules",
+    "version": "0.1.0",
+    "status": "proposal",
+    "notes": "Machine mirror of packages/spec/rules/multiselect.rules.md, which is the source of truth for Multiselect placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+  },
+  "componentId": "multiselect",
+  "purpose": {
+    "summary": "Multiselect: pick several options in a popover. The field shows the selected labels and a count Badge; select.* tokens alias text-field.*.",
+    "whenToUse": [
+      "Several choices from a known list in a form or filter (players, tags, regions).",
+      "Long lists where search and a Selected tab help."
+    ]
+  },
+  "whenNotToUse": [
+    {
+      "case": "One choice: use Select."
+    },
+    {
+      "case": "2–5 options that should stay visible: use Checkbox (CheckboxGroup)."
+    },
+    {
+      "case": "Free tags the user types: not designed yet (stop and ask)."
+    }
+  ],
+  "contentRules": [
+    {
+      "id": "multiselect-content-placeholder",
+      "summary": "The placeholder says what to pick (\"Choose players\") (proposal).",
+      "severity": "warning"
+    },
+    {
+      "id": "multiselect-content-labels",
+      "summary": "Option labels are short so the comma list reads; the count Badge tells the rest.",
+      "severity": "warning"
+    }
+  ],
+  "do": [
+    "Give every Multiselect a label, visible or hidden, or aria-label.",
+    "Keep the search variant for lists longer than about 7 options.",
+    "Use the same size as the other fields in the form."
+  ],
+  "dont": [
+    "Do not show chips or wrap the value onto several lines.",
+    "Do not recolor the count Badge.",
+    "Do not put buttons inside the trigger."
+  ],
+  "antiSlop": [
+    {
+      "id": "use-tokens-not-raw-values",
+      "howItApplies": "Every Multiselect style comes from select.* tokens (aliases of text-field.*) and the Badge / ListPopover tokens; no raw px or hex in scenarios."
+    },
+    {
+      "id": "no-generic-lorem-in-states",
+      "howItApplies": "Examples use real product copy."
+    },
+    {
+      "id": "stop-on-missing-data",
+      "howItApplies": "If a needed size, state, color or copy is not in the system, stop and ask."
+    }
+  ],
+  "prohibitions": [
+    {
+      "id": "multiselect-field-tokens",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "The trigger is the TextField field: sizes 48 / 44 / 40 / 36 / 32 / 28 and every style from select.* tokens (aliases of text-field.*); the same label, helper, icon and slots as Select."
+    },
+    {
+      "id": "multiselect-value-text",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "The value is the selected labels in list order, comma-separated, on one line, cut with an ellipsis; the placeholder while nothing is selected."
+    },
+    {
+      "id": "multiselect-count-badge",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "A count Badge (neutral accent: black in light, white in dark) 4 px after the value shows how many are selected; its size follows the field (18 px with 13 px text at 48, select.size.N.count.*). It is hidden from assistive tech; the trigger name says \"N selected\"."
+    },
+    {
+      "id": "multiselect-list-popover",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "The trigger opens the ListPopover: ListItem rows with checkboxes; the search variant adds the search field, \"Selected\" (count) / \"All items\" tabs and the footer count."
+    },
+    {
+      "id": "multiselect-popover-size",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "The popover takes the item size from the field size (48 and 44 → 40, 40 and 36 → 36, 32 → 32, 28 → 28) and is at least as wide as the trigger."
+    }
+  ],
+  "agentInstructions": {
+    "must": [
+      "Use Multiselect for several values and Select for one.",
+      "Keep the count Badge and the comma list.",
+      "Label every Multiselect."
+    ],
+    "mustNot": [
+      "Show chips or wrap the value.",
+      "Recolor the count Badge.",
+      "Restyle the trigger or the popover with classes."
+    ],
+    "stopWhen": [
+      "Users must create new options (tags).",
+      "A maximum number of selections is required (not designed).",
+      "A size outside 48–28 is requested."
+    ]
+  },
+  "groupRules": [
+    {
+      "id": "multiselect-field-tokens",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "The trigger is the TextField field: sizes 48 / 44 / 40 / 36 / 32 / 28 and every style from select.* tokens (aliases of text-field.*); the same label, helper, icon and slots as Select.",
+      "rationale": "Evgeny (t73u): all properties are the same as TextField; reuse TextField tokens via aliases.",
+      "mcpCheck": "multiselect-field-tokens",
+      "do": {
+        "label": "Same family",
+        "notes": "`<Multiselect size=\"48\" label=\"Players\" items={…} />`."
+      },
+      "dont": {
+        "label": "Custom trigger",
+        "notes": "Not rendered: a taller field that grows with chips."
+      }
+    },
+    {
+      "id": "multiselect-value-text",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "The value is the selected labels in list order, comma-separated, on one line, cut with an ellipsis; the placeholder while nothing is selected.",
+      "rationale": "Evgeny (t73u, Figma node 113-1598): \"Value, value2, val…\" in the field.",
+      "mcpCheck": "multiselect-value-text",
+      "do": {
+        "label": "Comma list",
+        "notes": "Built in."
+      },
+      "dont": {
+        "label": "Chips or wrapping",
+        "notes": "Not rendered: one chip per value or a second line."
+      }
+    },
+    {
+      "id": "multiselect-count-badge",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "A count Badge (neutral accent: black in light, white in dark) 4 px after the value shows how many are selected; its size follows the field (18 px with 13 px text at 48, select.size.N.count.*). It is hidden from assistive tech; the trigger name says \"N selected\".",
+      "rationale": "Evgeny (t73u): Multiselect shows a selected-count Badge (neutral accent, black) in the field; geometry from Figma node 113-1598 (18 px, 13 px regular, 6 px side padding). Other sizes derived (proposal).",
+      "mcpCheck": "multiselect-count-badge",
+      "do": {
+        "label": "Built-in count",
+        "notes": "`showCount` (default true)."
+      },
+      "dont": {
+        "label": "Colored or text count",
+        "notes": "Not rendered: a blue Badge, or \"3 selected\" as visible text."
+      }
+    },
+    {
+      "id": "multiselect-list-popover",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "The trigger opens the ListPopover: ListItem rows with checkboxes; the search variant adds the search field, \"Selected\" (count) / \"All items\" tabs and the footer count.",
+      "rationale": "Evgeny (t73u): ListItem with checkbox for multiselect; search variant with Selected / All items tabs.",
+      "mcpCheck": "multiselect-list-popover",
+      "do": {
+        "label": "ListPopover",
+        "notes": "`isSearchable` (default true); `isSearchable={false}` for a plain checkbox list."
+      },
+      "dont": {
+        "label": "Another popup",
+        "notes": "Not rendered: a modal dialog or a native select multiple."
+      }
+    },
+    {
+      "id": "multiselect-popover-size",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "The popover takes the item size from the field size (48 and 44 → 40, 40 and 36 → 36, 32 → 32, 28 → 28) and is at least as wide as the trigger.",
+      "rationale": "Evgeny (t73u): the trigger opens the Popover / ListPopover. The size mapping keeps rows close to the field type size; derived.",
+      "mcpCheck": "multiselect-popover-size",
+      "do": {
+        "label": "Built-in popover",
+        "notes": "Use the component; it sizes the popover from size."
+      },
+      "dont": {
+        "label": "Mismatched popover",
+        "notes": "Not rendered: a size 28 list under a 48 field, or a popover narrower than the field."
+      }
+    },
+    {
+      "id": "multiselect-search-threshold",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Use the plain variant (isSearchable={false}) for up to about 7 options and the search variant above that.",
+      "rationale": "Search and tabs cost space and a focus step; short lists read at a glance. Threshold derived.",
+      "do": {
+        "label": "Short list, plain",
+        "notes": "`<Multiselect isSearchable={false} items={five} />`."
+      },
+      "dont": {
+        "label": "Search over 3 items",
+        "notes": "A search field above a three-item list."
+      }
+    },
+    {
+      "id": "multiselect-tabs-swap",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "The popover tabs are the simple ListPopover tabs for now; when the Tabs component ships they become Tabs underline without a change to Multiselect props.",
+      "rationale": "Evgeny (t72u): a full Tabs component comes later (underline and pill).",
+      "do": {
+        "label": "Use the props",
+        "notes": "selectedTabLabel / allTabLabel / defaultTab."
+      },
+      "dont": {
+        "label": "Own tabs",
+        "notes": "Not rendered: custom tab markup inside the popover."
+      }
+    },
+    {
+      "id": "multiselect-chevron-turn",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "The trailing chevron turns 180° while the popover is open, with select.chevron.transition.* (base duration, emphasized easing); reduced motion turns it at once.",
+      "rationale": "Evgeny (t73u): the trailing chevron should rotate on open with motion tokens. Rotation is movement, so the emphasized easing applies.",
+      "do": {
+        "label": "Built-in chevron",
+        "notes": "Use the component."
+      },
+      "dont": {
+        "label": "A second arrow",
+        "notes": "Not rendered: an extra arrow icon in slotAfter."
+      }
+    },
+    {
+      "id": "multiselect-high-contrast",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
+      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). Multiselect has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
+      "do": {
+        "label": "Set the mode once on the root",
+        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
+      },
+      "dont": {
+        "label": "A per-component contrast prop",
+        "notes": "Not rendered: Multiselect has no contrast prop, and local color overrides break the theme-level mode."
+      }
+    },
+    {
+      "id": "multiselect-motion-tokens",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "Multiselect animates the stroke, the state layer, the count Badge entrance and the chevron turn with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
+      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "do": {
+        "label": "Keep the built-in transitions",
+        "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
+      },
+      "dont": {
+        "label": "A custom transition class",
+        "notes": "Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion."
+      }
+    }
+  ],
+  "docs": {
+    "fumadocsPath": "/docs/multiselect",
+    "notes": "Agent rules MD: packages/spec/rules/multiselect.rules.md, served at /rules/multiselect.rules.md; this JSON at /rules/multiselect.rules.json."
+  },
+  "sizeUsage": [
+    {
+      "size": "48",
+      "use": "Large forms and touch screens; the Figma reference size.",
+      "avoid": "Dense tools.",
+      "status": "accepted"
+    },
+    {
+      "size": "44",
+      "use": "Large forms next to 44 buttons.",
+      "avoid": "Tables.",
+      "status": "accepted"
+    },
+    {
+      "size": "40",
+      "use": "Default: forms and settings.",
+      "avoid": "",
+      "status": "accepted"
+    },
+    {
+      "size": "36",
+      "use": "Compact forms and filters.",
+      "avoid": "",
+      "status": "accepted"
+    },
+    {
+      "size": "32",
+      "use": "Toolbars and filter bars.",
+      "avoid": "Touch.",
+      "status": "accepted"
+    },
+    {
+      "size": "28",
+      "use": "Dense tables and inline filters.",
+      "avoid": "Touch, primary forms.",
+      "status": "accepted"
+    }
+  ]
+}
