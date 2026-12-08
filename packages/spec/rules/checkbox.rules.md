@@ -53,7 +53,7 @@ A CheckboxGroup has the Goodlam Label on top that names the choice; the items fo
 
 Why: Evgeny (t62u): groups have the new Label on top. One accessible name per group (WCAG 1.3.1).
 
-Correct — Label on top: <CheckboxGroup> with Label “Notifications”, items under it.
+Correct — Label on top: `<CheckboxGroup>` with Label “Notifications”, items under it.
 
 ### `checkbox-indeterminate-parent` — RECOMMENDATION · proposal
 

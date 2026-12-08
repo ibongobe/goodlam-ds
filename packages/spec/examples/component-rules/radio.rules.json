@@ -112,7 +112,7 @@
       "rationale": "Evgeny (t62u): groups have the new Label on top. One accessible name per group (WCAG 1.3.1).",
       "do": {
         "label": "Label on top",
-        "notes": "<RadioGroup> with Label “Notifications”, items under it."
+        "notes": "`<RadioGroup>` with Label “Notifications”, items under it."
       },
       "dont": {
         "label": "Group without a name",

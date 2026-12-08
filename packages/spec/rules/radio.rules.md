@@ -52,7 +52,7 @@ A RadioGroup has the Goodlam Label on top that names the choice; the items follo
 
 Why: Evgeny (t62u): groups have the new Label on top. One accessible name per group (WCAG 1.3.1).
 
-Correct — Label on top: <RadioGroup> with Label “Notifications”, items under it.
+Correct — Label on top: `<RadioGroup>` with Label “Notifications”, items under it.
 
 ### `radio-two-or-more` — RECOMMENDATION · proposal
 
