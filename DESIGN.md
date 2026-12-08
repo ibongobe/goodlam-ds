@@ -47,9 +47,13 @@ One table drives Button and TextField: component size → text → icon → padd
 
 - Font family is Inter everywhere (Evgeny, t59u).
 - Body text is 13 px (`typography.size.body-secondary`, Evgeny, t59u). The other body steps follow it: micro 9/14, small 11/18, body 13/20, primary 15/22, marketing 17/24. Odd font sizes live in base `font.size.*`, not on the spacing size scale.
-- **13 px text pairs with an 18 px icon** (Evgeny, t59u). 11 px text → 16 px icon and 15 px text → 20 px icon keep the same ratio (proposal).
+- **13 px text pairs with an 18 px icon** (Evgeny, t59u). 11 px text → 16 px icon and 15 px text → 20 px icon keep the same ratio (accepted by Evgeny, t60u). Paddings and radii per size are accepted too (t60u). The label is 13/20 at every size; the helper stays 11/18.
 - Do not resize icons inside a component; the size sets the icon (`button-icon-size-follows-text`, `text-field-icon-size-follows-text`, STRICT).
-- TextField uses the Button heights 48, 44, 40, 36, 32, 28 (default 40). Fields and buttons in one form row use one size (proposal). A button in one row with a field uses `shape="rounded"`, which has the field radius of the same size (proposal).
+- TextField uses the Button heights 48, 44, 40, 36, 32, 28 (default 40). Fields and buttons in one form row use one size (proposal). Button `shape="rounded"` has the field radius of the same size and may be used anywhere (Evgeny, t60u).
+- The icon sits closer to the label in a Button: distance = `gap` + label padding, about 8 px at size 40 (Evgeny, t60u; was 14). Gap tokens: 2, 2, 2, 2, 2, 0 for sizes 48, 44, 40, 36, 32, 28 (only 40 is Evgeny's value).
+- TextField element order (Figma node 111:578): icon before, slot before, input, clear, slot after, icon after. `iconAfter` (decorative icon) and `slotAfter` (any node) are separate.
+- **Form layout** (`rules/form-layout.rules.md`, t60u): in a vertical form the gap is 16 px (`form.gap.vertical`) from an input to the next input or text, and from text to an input. Other gaps in that file are proposals.
+- **High contrast** (t60u): when high contrast mode is enabled (it applies to the whole theme at the top level, `data-mode="high-contrast"`), components use higher-contrast colors and harder shadows. TextField and Button follow it through theme tokens (`layers.component` in the HC theme files); never set colors, borders or shadows on a component to fake or to switch it off. The HC component values are derived and wait for review.
 
 | Size | Text | Icon | Button padding | TextField padding | Radius (field, button rounded) |
 | --- | --- | --- | --- | --- | --- |
@@ -98,4 +102,4 @@ RTL is in v0. Use CSS logical properties (`padding-inline`, `margin-block`, `ins
 - Role tokens `control.padding-inline`, `control.padding-block`, and `control.border.radius` are marked `placeholder-mapped` (no Figma source) — not an approved component decision.
 - Button is wired to the generated variables (t34u); other components follow the same scheme once they are taken from Figma.
 - Button heuristic group rules (status proposal) await review.
-- t59u derived values: the body steps other than 13 px, the 11→16 and 15→20 px icon pairs, TextField paddings and radii outside 40, where to use Button `shape="rounded"`, and the TextField size budget (24 kB) await review.
+- t59u/t60u derived values still open: the body steps other than 13 px and their line heights, the Button icon-to-label gap at sizes other than 40, the clear circle token (color.neutral-alpha.30 stands in for the mock's 20% inverse layer) and the low contrast of its x, the label at 13 px on every size, and the form-layout proposals (row gap, input + text gap, actions, section gap, alignment).

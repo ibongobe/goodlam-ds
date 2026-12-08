@@ -501,6 +501,21 @@
               }
             }
           }
+        },
+        "clear": {
+          "background": {
+            "color": {
+              "$type": "color",
+              "$value": "{color.neutral-alpha.40}",
+              "$description": "Clear circle fill in dark: color.neutral-alpha.40 (40% of neutral 500 on the dark field), so the circle stays visible. Derived, waits for Evgeny.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t60u"
+                }
+              }
+            }
+          }
         }
       }
     }

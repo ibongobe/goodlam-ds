@@ -450,7 +450,7 @@
   --gd-button-size-28-height: var(--gd-size-28);
   --gd-button-size-28-padding-inline: var(--gd-size-10);
   --gd-button-size-28-label-padding-inline: var(--gd-size-4);
-  --gd-button-size-28-gap: var(--gd-size-4);
+  --gd-button-size-28-gap: var(--gd-size-0);
   --gd-button-size-28-icon-size: var(--gd-size-16);
   --gd-button-size-28-font-size: var(--gd-typography-size-body-small);
   --gd-button-size-28-line-height: var(--gd-typography-line-height-body-small);
@@ -459,7 +459,7 @@
   --gd-button-size-32-height: var(--gd-size-32);
   --gd-button-size-32-padding-inline: var(--gd-size-12);
   --gd-button-size-32-label-padding-inline: var(--gd-size-4);
-  --gd-button-size-32-gap: var(--gd-size-6);
+  --gd-button-size-32-gap: var(--gd-size-2);
   --gd-button-size-32-icon-size: var(--gd-size-18);
   --gd-button-size-32-font-size: var(--gd-typography-size-body-secondary);
   --gd-button-size-32-line-height: var(--gd-typography-line-height-body-secondary);
@@ -468,7 +468,7 @@
   --gd-button-size-36-height: var(--gd-size-36);
   --gd-button-size-36-padding-inline: var(--gd-size-12);
   --gd-button-size-36-label-padding-inline: var(--gd-size-4);
-  --gd-button-size-36-gap: var(--gd-size-6);
+  --gd-button-size-36-gap: var(--gd-size-2);
   --gd-button-size-36-icon-size: var(--gd-size-18);
   --gd-button-size-36-font-size: var(--gd-typography-size-body-secondary);
   --gd-button-size-36-line-height: var(--gd-typography-line-height-body-secondary);
@@ -477,7 +477,7 @@
   --gd-button-size-40-height: var(--gd-size-40);
   --gd-button-size-40-padding-inline: var(--gd-size-14);
   --gd-button-size-40-label-padding-inline: var(--gd-size-6);
-  --gd-button-size-40-gap: var(--gd-size-8);
+  --gd-button-size-40-gap: var(--gd-size-2);
   --gd-button-size-40-icon-size: var(--gd-size-18);
   --gd-button-size-40-font-size: var(--gd-typography-size-body-secondary);
   --gd-button-size-40-line-height: var(--gd-typography-line-height-body-secondary);
@@ -486,7 +486,7 @@
   --gd-button-size-44-height: var(--gd-size-44);
   --gd-button-size-44-padding-inline: var(--gd-size-16);
   --gd-button-size-44-label-padding-inline: var(--gd-size-6);
-  --gd-button-size-44-gap: var(--gd-size-8);
+  --gd-button-size-44-gap: var(--gd-size-2);
   --gd-button-size-44-icon-size: var(--gd-size-20);
   --gd-button-size-44-font-size: var(--gd-typography-size-body-primary);
   --gd-button-size-44-line-height: var(--gd-typography-line-height-body-primary);
@@ -495,7 +495,7 @@
   --gd-button-size-48-height: var(--gd-size-48);
   --gd-button-size-48-padding-inline: var(--gd-size-16);
   --gd-button-size-48-label-padding-inline: var(--gd-size-6);
-  --gd-button-size-48-gap: var(--gd-size-8);
+  --gd-button-size-48-gap: var(--gd-size-2);
   --gd-button-size-48-icon-size: var(--gd-size-20);
   --gd-button-size-48-font-size: var(--gd-typography-size-body-primary);
   --gd-button-size-48-line-height: var(--gd-typography-line-height-body-primary);
@@ -602,8 +602,8 @@
   --gd-text-field-skeleton-radius: var(--gd-radius-4);
   --gd-text-field-font-family: var(--gd-typography-font-family-sans);
   --gd-text-field-font-weight: var(--gd-font-weight-regular);
-  --gd-text-field-label-font-size: var(--gd-typography-size-body-small);
-  --gd-text-field-label-line-height: var(--gd-typography-line-height-body-small);
+  --gd-text-field-label-font-size: var(--gd-typography-size-body-secondary);
+  --gd-text-field-label-line-height: var(--gd-typography-line-height-body-secondary);
   --gd-text-field-label-color: var(--gd-fg-color-default);
   --gd-text-field-helper-font-size: var(--gd-typography-size-body-small);
   --gd-text-field-helper-line-height: var(--gd-typography-line-height-body-small);
@@ -663,9 +663,11 @@
   --gd-text-field-size-48-font-size: var(--gd-typography-size-body-primary);
   --gd-text-field-size-48-line-height: var(--gd-typography-line-height-body-primary);
   --gd-text-field-clear-size: var(--gd-size-14);
-  --gd-text-field-clear-background-color: var(--gd-bg-color-inverse);
+  --gd-text-field-clear-background-color: var(--gd-color-neutral-alpha-30);
   --gd-text-field-clear-icon-color: var(--gd-bg-color-default);
   --gd-text-field-clear-border-radius: var(--gd-radius-full);
+  --gd-text-field-clear-hit-size: var(--gd-size-24);
+  --gd-form-gap-vertical: var(--gd-size-16);
 }
 
 /* Smooth corners: squircle only when the engine supports it. Fallback is border-radius. */
@@ -880,7 +882,7 @@
   --gd-button-size-28-height: var(--gd-size-28);
   --gd-button-size-28-padding-inline: var(--gd-size-10);
   --gd-button-size-28-label-padding-inline: var(--gd-size-4);
-  --gd-button-size-28-gap: var(--gd-size-4);
+  --gd-button-size-28-gap: var(--gd-size-0);
   --gd-button-size-28-icon-size: var(--gd-size-16);
   --gd-button-size-28-font-size: var(--gd-typography-size-body-small);
   --gd-button-size-28-line-height: var(--gd-typography-line-height-body-small);
@@ -889,7 +891,7 @@
   --gd-button-size-32-height: var(--gd-size-32);
   --gd-button-size-32-padding-inline: var(--gd-size-12);
   --gd-button-size-32-label-padding-inline: var(--gd-size-4);
-  --gd-button-size-32-gap: var(--gd-size-6);
+  --gd-button-size-32-gap: var(--gd-size-2);
   --gd-button-size-32-icon-size: var(--gd-size-18);
   --gd-button-size-32-font-size: var(--gd-typography-size-body-secondary);
   --gd-button-size-32-line-height: var(--gd-typography-line-height-body-secondary);
@@ -898,7 +900,7 @@
   --gd-button-size-36-height: var(--gd-size-36);
   --gd-button-size-36-padding-inline: var(--gd-size-12);
   --gd-button-size-36-label-padding-inline: var(--gd-size-4);
-  --gd-button-size-36-gap: var(--gd-size-6);
+  --gd-button-size-36-gap: var(--gd-size-2);
   --gd-button-size-36-icon-size: var(--gd-size-18);
   --gd-button-size-36-font-size: var(--gd-typography-size-body-secondary);
   --gd-button-size-36-line-height: var(--gd-typography-line-height-body-secondary);
@@ -907,7 +909,7 @@
   --gd-button-size-40-height: var(--gd-size-40);
   --gd-button-size-40-padding-inline: var(--gd-size-14);
   --gd-button-size-40-label-padding-inline: var(--gd-size-6);
-  --gd-button-size-40-gap: var(--gd-size-8);
+  --gd-button-size-40-gap: var(--gd-size-2);
   --gd-button-size-40-icon-size: var(--gd-size-18);
   --gd-button-size-40-font-size: var(--gd-typography-size-body-secondary);
   --gd-button-size-40-line-height: var(--gd-typography-line-height-body-secondary);
@@ -916,7 +918,7 @@
   --gd-button-size-44-height: var(--gd-size-44);
   --gd-button-size-44-padding-inline: var(--gd-size-16);
   --gd-button-size-44-label-padding-inline: var(--gd-size-6);
-  --gd-button-size-44-gap: var(--gd-size-8);
+  --gd-button-size-44-gap: var(--gd-size-2);
   --gd-button-size-44-icon-size: var(--gd-size-20);
   --gd-button-size-44-font-size: var(--gd-typography-size-body-primary);
   --gd-button-size-44-line-height: var(--gd-typography-line-height-body-primary);
@@ -925,7 +927,7 @@
   --gd-button-size-48-height: var(--gd-size-48);
   --gd-button-size-48-padding-inline: var(--gd-size-16);
   --gd-button-size-48-label-padding-inline: var(--gd-size-6);
-  --gd-button-size-48-gap: var(--gd-size-8);
+  --gd-button-size-48-gap: var(--gd-size-2);
   --gd-button-size-48-icon-size: var(--gd-size-20);
   --gd-button-size-48-font-size: var(--gd-typography-size-body-primary);
   --gd-button-size-48-line-height: var(--gd-typography-line-height-body-primary);
@@ -1032,8 +1034,8 @@
   --gd-text-field-skeleton-radius: var(--gd-radius-4);
   --gd-text-field-font-family: var(--gd-typography-font-family-sans);
   --gd-text-field-font-weight: var(--gd-font-weight-regular);
-  --gd-text-field-label-font-size: var(--gd-typography-size-body-small);
-  --gd-text-field-label-line-height: var(--gd-typography-line-height-body-small);
+  --gd-text-field-label-font-size: var(--gd-typography-size-body-secondary);
+  --gd-text-field-label-line-height: var(--gd-typography-line-height-body-secondary);
   --gd-text-field-label-color: var(--gd-fg-color-default);
   --gd-text-field-helper-font-size: var(--gd-typography-size-body-small);
   --gd-text-field-helper-line-height: var(--gd-typography-line-height-body-small);
@@ -1093,9 +1095,11 @@
   --gd-text-field-size-48-font-size: var(--gd-typography-size-body-primary);
   --gd-text-field-size-48-line-height: var(--gd-typography-line-height-body-primary);
   --gd-text-field-clear-size: var(--gd-size-14);
-  --gd-text-field-clear-background-color: var(--gd-bg-color-inverse);
+  --gd-text-field-clear-background-color: var(--gd-color-neutral-alpha-30);
   --gd-text-field-clear-icon-color: var(--gd-bg-color-default);
   --gd-text-field-clear-border-radius: var(--gd-radius-full);
+  --gd-text-field-clear-hit-size: var(--gd-size-24);
+  --gd-form-gap-vertical: var(--gd-size-16);
 }
 
 :root:not([data-theme='dark'])[data-mode='high-contrast'],
@@ -1122,6 +1126,11 @@
   --gd-fg-color-secondary: var(--gd-color-neutral-500);
   --gd-fg-color-muted: var(--gd-color-neutral-500);
   --gd-fg-color-inverse: var(--gd-color-neutral-300);
+  --gd-text-field-border-color-default: var(--gd-fg-color-muted);
+  --gd-text-field-clear-background-color: var(--gd-fg-color-muted);
+  --gd-button-outline-border-color-default: var(--gd-fg-color-muted);
+  --gd-button-outline-border-color-hover: var(--gd-fg-color-secondary);
+  --gd-button-outline-border-color-pressed: var(--gd-fg-color-default);
 }
 
 @media (prefers-contrast: more) {
@@ -1147,6 +1156,11 @@
     --gd-fg-color-secondary: var(--gd-color-neutral-500);
     --gd-fg-color-muted: var(--gd-color-neutral-500);
     --gd-fg-color-inverse: var(--gd-color-neutral-300);
+    --gd-text-field-border-color-default: var(--gd-fg-color-muted);
+    --gd-text-field-clear-background-color: var(--gd-fg-color-muted);
+    --gd-button-outline-border-color-default: var(--gd-fg-color-muted);
+    --gd-button-outline-border-color-hover: var(--gd-fg-color-secondary);
+    --gd-button-outline-border-color-pressed: var(--gd-fg-color-default);
   }
 }
 
@@ -1190,6 +1204,7 @@ html.dark:not([data-theme='light']):not([data-mode='high-contrast']):not([data-c
   --gd-text-field-foreground-color-disabled: var(--gd-color-neutral-600);
   --gd-text-field-danger-border-color: var(--gd-color-red-300);
   --gd-text-field-danger-helper-color: var(--gd-color-red-300);
+  --gd-text-field-clear-background-color: var(--gd-color-neutral-alpha-40);
 }
 
 [data-theme='dark'][data-mode='high-contrast'],
@@ -1228,9 +1243,9 @@ html.dark:not([data-theme='light'])[data-contrast='high'] {
   --gd-button-outline-foreground-color-default: var(--gd-color-neutral-150);
   --gd-button-outline-foreground-color-hover: var(--gd-color-neutral-50);
   --gd-button-outline-foreground-color-pressed: var(--gd-color-neutral-300);
-  --gd-button-outline-border-color-default: var(--gd-color-neutral-750);
-  --gd-button-outline-border-color-hover: var(--gd-color-neutral-800);
-  --gd-button-outline-border-color-pressed: var(--gd-color-neutral-850);
+  --gd-button-outline-border-color-default: var(--gd-fg-color-muted);
+  --gd-button-outline-border-color-hover: var(--gd-fg-color-secondary);
+  --gd-button-outline-border-color-pressed: var(--gd-fg-color-default);
   --gd-button-danger-background-color-default: var(--gd-color-red-850);
   --gd-button-danger-foreground-color-default: var(--gd-color-red-300);
   --gd-button-danger-state-layer-color: var(--gd-color-red-500);
@@ -1238,12 +1253,14 @@ html.dark:not([data-theme='light'])[data-contrast='high'] {
   --gd-button-ghost-foreground-color-hover: var(--gd-color-neutral-50);
   --gd-button-ghost-foreground-color-pressed: var(--gd-color-neutral-300);
   --gd-text-field-border-color-focus: var(--gd-color-neutral-0);
+  --gd-text-field-border-color-default: var(--gd-fg-color-muted);
   --gd-text-field-background-color-disabled: var(--gd-color-neutral-800);
   --gd-text-field-background-color-skeleton: var(--gd-color-neutral-800);
   --gd-text-field-background-color-default: var(--gd-bg-color-subtle);
   --gd-text-field-foreground-color-disabled: var(--gd-color-neutral-600);
   --gd-text-field-danger-border-color: var(--gd-color-red-300);
   --gd-text-field-danger-helper-color: var(--gd-color-red-300);
+  --gd-text-field-clear-background-color: var(--gd-fg-color-muted);
 }
 
 @media (prefers-contrast: more) {
@@ -1281,9 +1298,9 @@ html.dark:not([data-theme='light'])[data-contrast='high'] {
     --gd-button-outline-foreground-color-default: var(--gd-color-neutral-150);
     --gd-button-outline-foreground-color-hover: var(--gd-color-neutral-50);
     --gd-button-outline-foreground-color-pressed: var(--gd-color-neutral-300);
-    --gd-button-outline-border-color-default: var(--gd-color-neutral-750);
-    --gd-button-outline-border-color-hover: var(--gd-color-neutral-800);
-    --gd-button-outline-border-color-pressed: var(--gd-color-neutral-850);
+    --gd-button-outline-border-color-default: var(--gd-fg-color-muted);
+    --gd-button-outline-border-color-hover: var(--gd-fg-color-secondary);
+    --gd-button-outline-border-color-pressed: var(--gd-fg-color-default);
     --gd-button-danger-background-color-default: var(--gd-color-red-850);
     --gd-button-danger-foreground-color-default: var(--gd-color-red-300);
     --gd-button-danger-state-layer-color: var(--gd-color-red-500);
@@ -1291,12 +1308,14 @@ html.dark:not([data-theme='light'])[data-contrast='high'] {
     --gd-button-ghost-foreground-color-hover: var(--gd-color-neutral-50);
     --gd-button-ghost-foreground-color-pressed: var(--gd-color-neutral-300);
     --gd-text-field-border-color-focus: var(--gd-color-neutral-0);
+    --gd-text-field-border-color-default: var(--gd-fg-color-muted);
     --gd-text-field-background-color-disabled: var(--gd-color-neutral-800);
     --gd-text-field-background-color-skeleton: var(--gd-color-neutral-800);
     --gd-text-field-background-color-default: var(--gd-bg-color-subtle);
     --gd-text-field-foreground-color-disabled: var(--gd-color-neutral-600);
     --gd-text-field-danger-border-color: var(--gd-color-red-300);
     --gd-text-field-danger-helper-color: var(--gd-color-red-300);
+    --gd-text-field-clear-background-color: var(--gd-fg-color-muted);
   }
 }
 

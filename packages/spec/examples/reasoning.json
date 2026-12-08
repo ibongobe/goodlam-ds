@@ -284,6 +284,54 @@
         "figma"
       ],
       "notes": "Date: 2026-12-08."
+    },
+    {
+      "id": "text-field-t60u-2026-12-08",
+      "status": "proposal",
+      "summary": "PROPOSAL: TextField t60u: label 13 px, plain clear button with a 24 px hit area, icon after separate from slot after, light gray clear circle.",
+      "decision": "Accepted by Evgeny: clear stays after the text and shows when there is a value (focus or hover); hit area 24 x 24 invisible, visual 14 px; label 13 px (body-secondary) at every size, helper stays 11 (his Figma mock still shows 11); clear is a plain <button type=button aria-label=Clear> and the TextField budget is back to 20 kB (18,996 B); derived icon pairs, paddings and radii accepted. Element order from Figma node 111:578: icon before, slot before, input, clear, slot after, icon after; the spinner takes the icon-after place. Clear circle: his mock draws bg.color.inverse at 20% layer opacity (light gray). Component tokens cannot hold a raw 20% and the opacity scale has no 20 step, so the nearest existing token is used: color.neutral-alpha.30 (dark: neutral-alpha.40; high contrast: fg.color.muted, solid); the x is bg.color.default as in the mock. The mapping and the low contrast of the x in the base themes (about 1.6:1) wait for his decision.",
+      "rationale": "Evgeny (t60u): the six answers to the t59 questions, the node 111-578 order, the light gray clear circle.",
+      "appliesTo": [
+        "components",
+        "tokens.layers.component",
+        "component-rules",
+        "react",
+        "mcp",
+        "figma"
+      ],
+      "notes": "Date: 2026-12-08."
+    },
+    {
+      "id": "button-icon-label-gap-2026-12-08",
+      "status": "proposal",
+      "summary": "PROPOSAL: Button icon-to-label distance about 8 px at size 40, other sizes scaled (t60u).",
+      "decision": "Icon-to-label distance = gap + label padding. Evgeny's reference shows about 8 px at size 40 (was 8 + 6 = 14). Gap tokens become 2, 2, 2, 2, 2, 0 for sizes 48, 44, 40, 36, 32, 28, so the distance is 8, 8, 8, 6, 6, 4 (old 14, 14, 14, 10, 10, 8: same 8/14 ratio on the 2 px grid). Only the 40 value is his; the rest wait for review. Label padding is unchanged, so text-only buttons keep their look.",
+      "rationale": "Evgeny (t60u): the icon is too far from the label; reference screenshot with Export and Add member.",
+      "appliesTo": [
+        "components",
+        "tokens.layers.component",
+        "component-rules",
+        "react",
+        "mcp",
+        "figma"
+      ],
+      "notes": "Date: 2026-12-08."
+    },
+    {
+      "id": "form-layout-2026-12-08",
+      "status": "proposal",
+      "summary": "PROPOSAL: form layout rules; only the 16 px vertical gap is accepted (t60u).",
+      "decision": "Accepted: in a vertical form the gap is 16 px from an input to the next input or text, and from text to an input (token form.gap.vertical). Proposals: input + button row gap = button group gap (8 at 40), input + text row 8, label to field owned by the field, actions 16 below the last input, section gap 32, row alignment to the field box.",
+      "rationale": "Evgeny (t60u): rules for the placement of input + button or text, for example 16 px between vertical inputs.",
+      "appliesTo": [
+        "components",
+        "tokens.layers.component",
+        "component-rules",
+        "react",
+        "mcp",
+        "figma"
+      ],
+      "notes": "Date: 2026-12-08."
     }
   ]
 }

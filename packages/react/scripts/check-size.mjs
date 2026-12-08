@@ -14,16 +14,13 @@ import { build } from "esbuild";
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL("..", import.meta.url));
 // Budget from docs/02: simple controls <= 20 kB gzip per entry.
-// TextField is raised to 24 kB on purpose (t59u) and waits for Evgeny's
-// confirmation: the clear button is a RAC Button (+5.0 kB for its press
-// handling); with a native <button> TextField is 18.9 kB.
 const COMPONENTS = [
   { name: "Button", entry: "src/button.tsx", out: "button.js", limitKb: 20 },
   {
     name: "TextField",
     entry: "src/text-field.tsx",
     out: "text-field.js",
-    limitKb: 24,
+    limitKb: 20,
   },
 ];
 const method =

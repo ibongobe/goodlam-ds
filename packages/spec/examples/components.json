@@ -14,8 +14,8 @@
     "notes": "Decision t46u (Evgeny): Tabler is the icon set. Component icon slots (for example Button iconBefore / iconAfter) accept any React node; pass Tabler icons, for example <IconPlus />. @tabler/icons-react is an optional peer dependency of @goodlam/react: it is not bundled, and consumers install it only when they use icons."
   },
   "sizeScale": {
-    "status": "proposal",
-    "notes": "Shared size dependencies (t59u): component size -> text -> icon -> padding -> radius. Stated by Evgeny: body text is 13 px, 13 px text pairs with an 18 px icon, TextField uses the Button heights, Button shape=rounded uses the TextField radii. Derived (waits for review): the other text steps, the icon for 11 / 15 px text, paddings and radii at sizes other than 40. pnpm validate checks button.size.* and text-field.size.* tokens against this table.",
+    "status": "accepted",
+    "notes": "Shared size dependencies (t59u, t60u): component size -> text -> icon -> padding -> radius. Stated by Evgeny: body text is 13 px, 13 px text pairs with an 18 px icon, TextField uses the Button heights, Button shape=rounded uses the TextField radii (and may be used anywhere), the label is 13 px (body-secondary), the icon sits about 8 px from the label at size 40. Evgeny accepted the derived icon pairs (11 -> 16, 15 -> 20), paddings and radii (t60u). Still derived: the other text steps and line heights, the gap at sizes other than 40. pnpm validate checks button.size.* and text-field.size.* tokens against this table.",
     "textToIcon": {
       "rule": "13 px text pairs with an 18 px icon (Evgeny, t59u). Other text sizes keep the 18/13 ratio, rounded to the 2 px grid.",
       "pairs": {
@@ -25,8 +25,8 @@
       },
       "status": {
         "13": "accepted",
-        "11": "proposal",
-        "15": "proposal"
+        "11": "accepted",
+        "15": "accepted"
       }
     },
     "radiusRule": "Radius = height x 0.3, rounded to the nearest radius step; 40 px = 12 (sample 91:14376).",
@@ -41,9 +41,10 @@
         "button": {
           "paddingInline": 16,
           "labelPaddingInline": 6,
-          "gap": 8,
+          "gap": 2,
           "radiusPill": "full",
-          "radiusRounded": 14
+          "radiusRounded": 14,
+          "iconLabelGap": 8
         },
         "textField": {
           "paddingInline": 12,
@@ -61,9 +62,10 @@
         "button": {
           "paddingInline": 16,
           "labelPaddingInline": 6,
-          "gap": 8,
+          "gap": 2,
           "radiusPill": "full",
-          "radiusRounded": 14
+          "radiusRounded": 14,
+          "iconLabelGap": 8
         },
         "textField": {
           "paddingInline": 12,
@@ -81,9 +83,10 @@
         "button": {
           "paddingInline": 14,
           "labelPaddingInline": 6,
-          "gap": 8,
+          "gap": 2,
           "radiusPill": "full",
-          "radiusRounded": 12
+          "radiusRounded": 12,
+          "iconLabelGap": 8
         },
         "textField": {
           "paddingInline": 10,
@@ -101,9 +104,10 @@
         "button": {
           "paddingInline": 12,
           "labelPaddingInline": 4,
-          "gap": 6,
+          "gap": 2,
           "radiusPill": "full",
-          "radiusRounded": 10
+          "radiusRounded": 10,
+          "iconLabelGap": 6
         },
         "textField": {
           "paddingInline": 8,
@@ -121,9 +125,10 @@
         "button": {
           "paddingInline": 12,
           "labelPaddingInline": 4,
-          "gap": 6,
+          "gap": 2,
           "radiusPill": "full",
-          "radiusRounded": 10
+          "radiusRounded": 10,
+          "iconLabelGap": 6
         },
         "textField": {
           "paddingInline": 8,
@@ -141,9 +146,10 @@
         "button": {
           "paddingInline": 10,
           "labelPaddingInline": 4,
-          "gap": 4,
+          "gap": 0,
           "radiusPill": "full",
-          "radiusRounded": 8
+          "radiusRounded": 8,
+          "iconLabelGap": 4
         },
         "textField": {
           "paddingInline": 6,
@@ -151,6 +157,20 @@
           "contentGap": 2
         }
       }
+    },
+    "iconLabelGapRule": "Effective icon-to-label distance in a Button = gap + label inset. Evgeny t60u: about 8 px at size 40 (was 14). Other sizes keep the old ratio (8/14) on the 2 px grid. 40 is accepted; the rest wait for review.",
+    "label": {
+      "typography": "body-secondary",
+      "fontSize": 13,
+      "lineHeight": 20,
+      "status": "accepted",
+      "note": "Label is 13/20 at every size (Evgeny t60u); the helper stays 11/18."
+    },
+    "clear": {
+      "size": 14,
+      "hitSize": 24,
+      "status": "accepted",
+      "note": "Visible circle 14 px, invisible hit area 24 x 24 (Evgeny t60u)."
     }
   },
   "components": [
@@ -158,7 +178,7 @@
       "id": "button",
       "name": "Button",
       "status": "placeholder",
-      "notes": "Implemented in @goodlam/react (t34u): RAC Button + tailwind-variants, styled only by --gd-button-* variables through local --b-* custom properties. Hover and pressed use the shared state-layer overlay (rules.state-layer-overlay); focus-visible is the double ring; isPending = Figma Loading (animated gradient spinner, label hidden with width kept, aria-busy); isSkeleton = Figma Skeleton (disabled, aria-hidden). The Figma spinner stays static; the gradient spinner is code-only. Placement rules for agents: packages/spec/rules/button.rules.md (machine mirror: component-rules/button.rules.json).",
+      "notes": "Implemented in @goodlam/react (t34u): RAC Button + tailwind-variants, styled only by --gd-button-* variables through local --b-* custom properties. Hover and pressed use the shared state-layer overlay (rules.state-layer-overlay); focus-visible is the double ring; isPending = Figma Loading (animated gradient spinner, label hidden with width kept, aria-busy); isSkeleton = Figma Skeleton (disabled, aria-hidden). The Figma spinner stays static; the gradient spinner is code-only. Placement rules for agents: packages/spec/rules/button.rules.md (machine mirror: component-rules/button.rules.json). Icon-to-label distance (t60u): gap + label inset, about 8 px at size 40 (components.json sizeScale.sizes.N.button.iconLabelGap).",
       "package": "@goodlam/react",
       "exportName": "Button",
       "import": "@goodlam/react/button",
@@ -1805,7 +1825,7 @@
       "id": "text-field",
       "name": "TextField",
       "status": "placeholder",
-      "notes": "Implemented in @goodlam/react: RAC TextField + Label + Group + Input + Button (clear) + Text (description) + FieldError, styled only by --gd-text-field-* variables. Source: Evgeny's Figma sample (node 91:14376) and his t59u feedback (Inter, 13 px body, page-color fill in light, clear button, slot before / after, Button sizes). Figma component set TextField (node 104:6): Size x State x Content. Hover, loading, skeleton, disabled and danger have no source and are derived from Button conventions; they wait for review. Rules: packages/spec/rules/text-field.rules.md.",
+      "notes": "Implemented in @goodlam/react: RAC TextField + Label + Group + Input + Text (description) + FieldError, plus a plain button for clear, styled only by --gd-text-field-* variables. Source: Evgeny's Figma sample (node 91:14376), his t59u feedback (Inter, 13 px body, page-color fill in light, clear button, slot before / after, Button sizes) and t60u (13 px label, 24 px clear hit area, icon after separate from slot after, element order from Figma node 111:578: icon before, slot before, input, clear, slot after, icon after; light gray clear circle). Figma component set TextField (node 104:6): Size x State x Content. Hover, loading, skeleton, disabled and danger have no source and are derived from Button conventions; they wait for review. Rules: packages/spec/rules/text-field.rules.md; form layout: packages/spec/rules/form-layout.rules.md.",
       "package": "@goodlam/react",
       "exportName": "TextField",
       "import": "@goodlam/react/text-field",
@@ -1860,19 +1880,25 @@
         },
         {
           "id": "clear",
-          "description": "Clear button (RAC Button, aria-label Clear): a 14 px inverse circle with an x, as in Evgeny's Figma mock. Shown when the field has a value and is focused or hovered; clears the value and returns focus to the input. After the text, before slot after.",
+          "description": "Clear button: a plain <button type=\"button\" aria-label=\"Clear\"> (not a RAC Button). A 14 px circle (text-field.clear.size) in a 24 x 24 invisible hit area (text-field.clear.hit-size). Shown when the field has a value and is focused or hovered; clears the value and returns focus to the input. After the text, before slot after.",
           "element": "button",
           "required": false
         },
         {
           "id": "slot-after",
-          "description": "Optional slot after the text (slotAfter, any node). The sample's trailing arrow goes here. Replaced by the spinner while loading.",
+          "description": "Slot after the clear button: any node (Figma SLOT \"[] slot after\"). Stays while loading.",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "icon-after",
+          "description": "Trailing icon, the last element (decorative, Figma instance \"icon-after\", for example the arrow). Separate from slot after (Evgeny, t60u, Figma node 111:578). Replaced by the spinner while loading.",
           "element": "span",
           "required": false
         },
         {
           "id": "spinner",
-          "description": "Loading only: conic-gradient spinner in the slot-after position (text-field.spinner.color).",
+          "description": "Loading spinner. Takes the icon-after place; slot after and clear stay.",
           "element": "span",
           "required": false
         },
@@ -2513,6 +2539,12 @@
         },
         {
           "part": "clear",
+          "property": "hit-size",
+          "token": "{text-field.clear.hit-size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "clear",
           "property": "border-radius",
           "token": "{text-field.clear.border.radius}",
           "status": "placeholder"
@@ -2524,8 +2556,8 @@
         "keyboard": "Native input editing; Tab moves focus in and out.",
         "focus": "Focus-within turns the field stroke text-field.border.color.focus (sample); the caret uses text-field.caret.color.",
         "disabled": "isDisabled disables the native input; skeleton is disabled and aria-hidden.",
-        "pending": "isPending sets aria-busy on the input and shows a spinner; the input stays editable.",
-        "clear": "The clear button is a RAC Button with aria-label \"Clear\"; it is in the tab order only while visible, clears the value (onChange(\"\")) and moves focus back to the input."
+        "pending": "isPending sets aria-busy on the input and shows a spinner in the icon-after place; the input stays editable.",
+        "clear": "The clear button is a plain <button type=\"button\" aria-label=\"Clear\"> in the tab order only while visible; it clears the value (onChange(\"\")) and moves focus back to the input. Mouse press does not take focus from the input. The hit area is 24 x 24 px."
       }
     }
   ]

@@ -781,6 +781,81 @@
           }
         }
       }
+    },
+    "component": {
+      "text-field": {
+        "border": {
+          "color": {
+            "default": {
+              "$type": "color",
+              "$value": "{fg.color.muted}",
+              "$description": "Field stroke in light high contrast: fg.color.muted (3:1 or more against the field). High contrast (t60u, derived, waits for Evgeny): non-text boundary of a control needs 3:1 against the surface, so it follows a role color of the HC theme instead of the pale base step.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t60u"
+                }
+              }
+            }
+          }
+        },
+        "clear": {
+          "background": {
+            "color": {
+              "$type": "color",
+              "$value": "{fg.color.muted}",
+              "$description": "Clear circle fill in light high contrast: fg.color.muted, a solid mid-gray (the x then reads at 3:1 or more against it). Derived, waits for Evgeny.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t60u"
+                }
+              }
+            }
+          }
+        }
+      },
+      "button": {
+        "outline": {
+          "border": {
+            "color": {
+              "default": {
+                "$type": "color",
+                "$value": "{fg.color.muted}",
+                "$description": "Outline button border default in light high contrast: fg.color.muted. High contrast (t60u, derived, waits for Evgeny): non-text boundary of a control needs 3:1 against the surface, so it follows a role color of the HC theme instead of the pale base step.",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "derived-t60u"
+                  }
+                }
+              },
+              "hover": {
+                "$type": "color",
+                "$value": "{fg.color.secondary}",
+                "$description": "Outline button border hover in light high contrast: fg.color.secondary. High contrast (t60u, derived, waits for Evgeny): non-text boundary of a control needs 3:1 against the surface, so it follows a role color of the HC theme instead of the pale base step.",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "derived-t60u"
+                  }
+                }
+              },
+              "pressed": {
+                "$type": "color",
+                "$value": "{fg.color.default}",
+                "$description": "Outline button border pressed in light high contrast: fg.color.default. High contrast (t60u, derived, waits for Evgeny): non-text boundary of a control needs 3:1 against the surface, so it follows a role color of the HC theme instead of the pale base step.",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "derived-t60u"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

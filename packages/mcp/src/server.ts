@@ -216,7 +216,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
     "get_component_rules",
     {
       description:
-        "Return one component's placement rules and API contract: the agent rules MD (packages/spec/rules/<id>.rules.md, the source of truth for placement: when to use, allowed, forbidden STRICT, recommendations, anti-patterns), its machine JSON mirror (component-rules/<id>.rules.json), the components.json entry (anatomy, variants and defaults, states, token bindings, a11y, package import), and for Button and TextField the shared size table (sizeScale: size -> text -> icon -> padding -> radius). Use `include` to return only some parts. Unknown component: stop-on-missing-data with the list of known components.",
+        "Return one component's (or the form-layout pattern's) placement rules and API contract: the agent rules MD (packages/spec/rules/<id>.rules.md, the source of truth for placement: when to use, allowed, forbidden STRICT, recommendations, anti-patterns), its machine JSON mirror (component-rules/<id>.rules.json), the components.json entry (anatomy, variants and defaults, states, token bindings, a11y, package import), and for Button and TextField the shared size table (sizeScale: size -> text -> icon -> padding -> radius). Use `include` to return only some parts. Unknown component: stop-on-missing-data with the list of known components.",
       inputSchema: z.object({
         component: z.string().describe("Component id, for example button"),
         include: z
@@ -276,7 +276,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
     "check_violations",
     {
       description:
-        "Check current component tokens, and an optional proposed alias or raw value, against accepted anti-slop and layering rules (components alias base or role; scenarios use components or role, never base). With `group`, check a button group against the STRICT rules in component-rules/button.rules.json (one emphasis per group, emphasis companions, single supporting style, same size, gap token by size, one danger, one loading). Icon-only buttons are allowed. With `textField`, check a TextField against the STRICT rules in component-rules/text-field.rules.json (designed sizes 48-28, icon size follows text, same size in a form row). Buttons in `group` may pass iconSize (button-icon-size-follows-text). Does not invent a fix.",
+        "Check current component tokens, and an optional proposed alias or raw value, against accepted anti-slop and layering rules (components alias base or role; scenarios use components or role, never base). With `group`, check a button group against the STRICT rules in component-rules/button.rules.json (one emphasis per group, emphasis companions, single supporting style, same size, gap token by size, one danger, one loading). Icon-only buttons are allowed. With `textField`, check a TextField against the STRICT rules in component-rules/text-field.rules.json (designed sizes 48-28, icon size follows text, same size in a form row). Buttons in `group` may pass iconSize (button-icon-size-follows-text). With `formLayout`, check the gaps of a vertical form against form-layout-vertical-gap (16 px between inputs and text, form.gap.vertical). Does not invent a fix.",
       inputSchema: z.object({
         tokenPath: z.string().optional(),
         alias: z
@@ -354,10 +354,32 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
           })
           .optional()
           .describe("A TextField to check against the STRICT TextField rules"),
+        formLayout: z
+          .object({
+            direction: z.enum(["vertical", "horizontal"]).optional(),
+            gaps: z
+              .array(z.union([z.string(), z.number()]))
+              .optional()
+              .describe(
+                "Gaps between stacked inputs and text, px or {form.gap.vertical}",
+              ),
+          })
+          .optional()
+          .describe(
+            "A form layout to check against the STRICT form-layout rule",
+          ),
       }),
       ...readOnly,
     },
-    async ({ tokenPath, alias, rawValue, scope, group, textField }) =>
+    async ({
+      tokenPath,
+      alias,
+      rawValue,
+      scope,
+      group,
+      textField,
+      formLayout,
+    }) =>
       jsonResult(
         checkViolations(catalog, {
           tokenPath,
@@ -366,6 +388,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
           scope,
           group,
           textField,
+          formLayout,
         }),
       ),
   );

@@ -403,6 +403,53 @@
                     }
                   }
                 }
+              },
+              "stack": {
+                "type": "array",
+                "description": "Ordered layout example (form-layout rules, t60u): fields, buttons and text blocks, with the gap between them.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["kind"],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": ["field", "button", "text"]
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "string"
+                    },
+                    "variant": {
+                      "type": "string"
+                    },
+                    "shape": {
+                      "type": "string",
+                      "enum": ["pill", "rounded"]
+                    },
+                    "iconBefore": {
+                      "type": "boolean"
+                    },
+                    "placeholder": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "gap": {
+                "type": "integer",
+                "description": "Gap in px between the items of stack."
               }
             }
           },
@@ -524,6 +571,53 @@
                     }
                   }
                 }
+              },
+              "stack": {
+                "type": "array",
+                "description": "Ordered layout example (form-layout rules, t60u): fields, buttons and text blocks, with the gap between them.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["kind"],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": ["field", "button", "text"]
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "string"
+                    },
+                    "variant": {
+                      "type": "string"
+                    },
+                    "shape": {
+                      "type": "string",
+                      "enum": ["pill", "rounded"]
+                    },
+                    "iconBefore": {
+                      "type": "boolean"
+                    },
+                    "placeholder": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "gap": {
+                "type": "integer",
+                "description": "Gap in px between the items of stack."
               }
             }
           }
@@ -577,6 +671,33 @@
         }
       },
       "description": "Optional. When to use each value of the size axis (values must exist in components.json)."
+    },
+    "layout": {
+      "type": "object",
+      "description": "Named layout values of a pattern rules file (form-layout), for example verticalGap. Checked against the tokens by pnpm validate.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["value", "status"],
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "token": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["proposal", "accepted"]
+          }
+        }
+      }
     }
   }
 }

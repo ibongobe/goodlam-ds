@@ -362,3 +362,43 @@ describe("TextField (t57u, t59u)", () => {
     expect(sizes["40"]).toMatchObject({ icon: 18, fontSize: 13 });
   });
 });
+
+describe("Form layout (t60u)", () => {
+  it("returns the form-layout rules MD and JSON through get_component_rules", () => {
+    const result = getComponentRules(catalog, "form-layout");
+    expect(result.stop).toBe(false);
+    if (result.stop) return;
+    expect(result.rulesMarkdown).toContain("# Form layout rules for agents");
+    expect(result.rulesJson?.componentId).toBe("form-layout");
+    expect(result.api).toBeNull();
+  });
+
+  it("accepts 16 px and the token, flags other vertical gaps (STRICT)", () => {
+    const ok = checkViolations(catalog, {
+      formLayout: {
+        direction: "vertical",
+        gaps: [16, "16px", "{form.gap.vertical}"],
+      },
+    });
+    expect(ok.violations).toHaveLength(0);
+    const bad = checkViolations(catalog, {
+      formLayout: { direction: "vertical", gaps: [16, 24, "12px"] },
+    });
+    expect(bad.violations.map((x) => x.rule)).toEqual([
+      "form-layout-vertical-gap",
+      "form-layout-vertical-gap",
+    ]);
+  });
+
+  it("does not check horizontal gaps (proposals only)", () => {
+    const r = checkViolations(catalog, {
+      formLayout: { direction: "horizontal", gaps: [8, 24] },
+    });
+    expect(r.violations).toHaveLength(0);
+  });
+
+  it("form.gap.vertical is a 16 px token", () => {
+    const t = catalog.tokens.find((x) => x.path === "form.gap.vertical");
+    expect(t?.value).toBe("{size.16}");
+  });
+});

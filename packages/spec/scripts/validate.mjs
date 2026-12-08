@@ -374,6 +374,9 @@ export async function validateExamples(validators) {
   return results;
 }
 
+/** Rules files for layout patterns, not components (t60u). */
+const PATTERN_IDS = new Set(["form-layout"]);
+
 export async function validateComponentRules(ajv = createAjv()) {
   const schema = await readJson(
     join(SCHEMA_DIR, "component-rules.schema.json"),
@@ -391,8 +394,35 @@ export async function validateComponentRules(ajv = createAjv()) {
       for (const e of validate.errors ?? [])
         errors.push(`${e.instancePath} ${e.message}`);
     }
-    if (!ids.has(data.componentId))
+    if (!ids.has(data.componentId) && !PATTERN_IDS.has(data.componentId))
       errors.push(`componentId ${data.componentId} is not in components.json`);
+    if (data.layout) {
+      // Layout values (form-layout) must match the tokens they name.
+      const lt = await readJson(
+        join(EXAMPLES_DIR, "tokens", "components.tokens.json"),
+      );
+      const bt = await readJson(
+        join(EXAMPLES_DIR, "tokens", "base.tokens.json"),
+      );
+      const find = (path) => {
+        const walk = (root) =>
+          path.split(".").reduce((o, k) => (o == null ? o : o[k]), root);
+        return walk(lt) ?? walk(bt);
+      };
+      for (const [key, l] of Object.entries(data.layout)) {
+        if (!l.token) continue;
+        const v = find(String(l.token).replace(/[{}]/g, ""))?.$value;
+        const px = /^\{size\.(\d+)\}$/.exec(String(v))
+          ? Number(RegExp.$1)
+          : typeof v === "object"
+            ? v?.value
+            : parseFloat(String(v));
+        if (px !== l.value)
+          errors.push(
+            `layout.${key}: token ${l.token} is ${v}, rules say ${l.value}`,
+          );
+      }
+    }
     const strict = new Set(
       (data.groupRules ?? [])
         .filter((r) => r.class === "strict")
@@ -555,6 +585,30 @@ export async function validateSizeScale() {
     if (actual !== wanted)
       errors.push(`${where} is ${actual}, sizeScale says ${wanted}`);
   };
+  if (scale.label) {
+    expect(
+      "text-field.label.font.size",
+      at(tokens, "text-field.label.font.size"),
+      `{typography.size.${scale.label.typography}}`,
+    );
+    expect(
+      "text-field.label.line-height",
+      at(tokens, "text-field.label.line-height"),
+      `{typography.line-height.${scale.label.typography}}`,
+    );
+  }
+  if (scale.clear) {
+    expect(
+      "text-field.clear.size",
+      num(at(tokens, "text-field.clear.size")),
+      scale.clear.size,
+    );
+    expect(
+      "text-field.clear.hit-size",
+      num(at(tokens, "text-field.clear.hit-size")),
+      scale.clear.hitSize,
+    );
+  }
   for (const [n, row] of Object.entries(scale.sizes ?? {})) {
     const t = row.typography;
     expect(
@@ -601,6 +655,11 @@ export async function validateSizeScale() {
       row.button?.labelPaddingInline,
     );
     expect(`${b}.gap`, num(at(tokens, `${b}.gap`)), row.button?.gap);
+    expect(
+      `${b}.gap + label inset (icon-to-label distance)`,
+      row.button?.gap + row.button?.labelPaddingInline,
+      row.button?.iconLabelGap,
+    );
     expect(
       `${b}.rounded.border.radius`,
       num(at(tokens, `${b}.rounded.border.radius`)),

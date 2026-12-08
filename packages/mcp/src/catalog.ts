@@ -581,6 +581,46 @@ export function checkTextField(
   return v;
 }
 
+export type FormLayoutInput = {
+  /** Only vertical forms have an accepted gap (t60u). */
+  direction?: "vertical" | "horizontal";
+  /** Gaps between stacked inputs and text: px numbers, "16px", or the token {form.gap.vertical}. */
+  gaps?: Array<string | number>;
+};
+
+/**
+ * STRICT form layout rule from component-rules/form-layout.rules.json (t60u):
+ * 16 px (form.gap.vertical) from an input to the next input or text, and from
+ * text to an input in a vertical form. Other gaps are proposals and not checked.
+ */
+export function checkFormLayout(
+  catalog: Catalog,
+  form: FormLayoutInput,
+): Violation[] {
+  const v: Violation[] = [];
+  const rules = catalog.componentRules["form-layout"];
+  const rule = (Array.isArray(rules?.prohibitions) ? rules.prohibitions : [])
+    .filter(isObject)
+    .find((r) => r.id === "form-layout-vertical-gap");
+  if (!rule || form.direction === "horizontal") return v;
+  const layout = (isObject(rules?.layout) ? rules.layout : {}) as {
+    verticalGap?: { value?: number; token?: string };
+  };
+  const want = layout.verticalGap?.value ?? 16;
+  const token = layout.verticalGap?.token ?? "{form.gap.vertical}";
+  for (const gap of form.gaps ?? []) {
+    const px = typeof gap === "number" ? gap : Number.parseFloat(String(gap));
+    const isToken = typeof gap === "string" && gap.trim() === token;
+    if (isToken || px === want) continue;
+    v.push({
+      rule: "form-layout-vertical-gap",
+      severity: rule.severity === "warning" ? "warning" : "error",
+      message: `Vertical form gap "${gap}". Use ${want} px (${token}) between inputs and text.`,
+    });
+  }
+  return v;
+}
+
 function isLikelyRawValue(value: string): boolean {
   return (
     /^#(?:[0-9a-fA-F]{3,8})$/.test(value) ||
@@ -599,12 +639,15 @@ export function checkViolations(
     scope?: "scenario" | "component";
     group?: ButtonGroupInput;
     textField?: TextFieldInput;
+    formLayout?: FormLayoutInput;
   } = {},
 ): { violations: Violation[]; missing?: StopResponse } {
   const violations: Violation[] = [];
   if (input.group) violations.push(...checkButtonGroup(catalog, input.group));
   if (input.textField)
     violations.push(...checkTextField(catalog, input.textField));
+  if (input.formLayout)
+    violations.push(...checkFormLayout(catalog, input.formLayout));
   const allPaths = new Set(catalog.tokens.map((token) => token.path));
 
   const basePaths = new Set(

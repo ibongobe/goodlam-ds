@@ -96,6 +96,34 @@ const RADII = Object.entries(
   .map(([size, row]) => `${size} → ${row.radius}px`)
   .join(", ");
 
+const GAPS = Object.entries(
+  (
+    components as unknown as {
+      sizeScale: {
+        sizes: Record<
+          string,
+          {
+            icon: number;
+            button: {
+              gap: number;
+              labelPaddingInline: number;
+              iconLabelGap: number;
+            };
+          }
+        >;
+      };
+    }
+  ).sizeScale.sizes,
+);
+const OLD_GAP: Record<string, number> = {
+  "48": 14,
+  "44": 14,
+  "40": 14,
+  "36": 10,
+  "32": 10,
+  "28": 8,
+};
+
 const USAGE = `import { Button } from "@goodlam/react";
 
 <div style={{ display: "flex", gap: "var(--gd-button-group-gap-40)" }}>
@@ -202,12 +230,76 @@ export function ButtonShowcase() {
         </div>
       </ShowcaseSection>
 
+      <ShowcaseSection title="Icon and label spacing">
+        <p className="mb-4 text-sm" style={muted}>
+          Since t60u the icon sits closer to the label: the distance is the icon
+          gap plus the label padding, about 8 px at size 40 (it was 14). Only
+          the 40 value is Evgeny&apos;s; the other sizes keep the old ratio
+          (8/14) and wait for review.
+        </p>
+        <div className="mb-6 overflow-x-auto">
+          <table className="text-xs">
+            <thead>
+              <tr style={muted}>
+                <th className="pr-4 pb-2 text-left font-medium">Size</th>
+                <th className="pr-4 pb-2 text-left font-medium">Icon</th>
+                <th className="pr-4 pb-2 text-left font-medium">Gap</th>
+                <th className="pr-4 pb-2 text-left font-medium">
+                  Label padding
+                </th>
+                <th className="pr-4 pb-2 text-left font-medium">
+                  Icon to label
+                </th>
+                <th className="pb-2 text-left font-medium">Was</th>
+              </tr>
+            </thead>
+            <tbody>
+              {GAPS.map(([size, row]) => (
+                <tr key={size} className="font-mono">
+                  <td className="py-1 pr-4">{size}</td>
+                  <td className="py-1 pr-4">{row.icon}</td>
+                  <td className="py-1 pr-4">{row.button.gap}</td>
+                  <td className="py-1 pr-4">{row.button.labelPaddingInline}</td>
+                  <td className="py-1 pr-4">{row.button.iconLabelGap}</td>
+                  <td className="py-1" style={muted}>
+                    {OLD_GAP[size]}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div id="button-icons" className="space-y-3">
+          {SIZES.map((size) => (
+            <div key={size} className="flex flex-wrap items-center gap-3">
+              <span className="w-10 font-mono text-xs" style={muted}>
+                {size}
+              </span>
+              <Button size={size} variant="secondary" iconBefore={<IconPlus />}>
+                Add member
+              </Button>
+              <Button size={size} variant="outline" iconBefore={<IconPlus />}>
+                Export
+              </Button>
+              <Button
+                size={size}
+                variant="accent"
+                iconAfter={<IconArrowRight />}
+              >
+                Continue
+              </Button>
+            </div>
+          ))}
+        </div>
+      </ShowcaseSection>
+
       <ShowcaseSection title="Shape: pill and rounded">
         <p className="mb-4 text-sm" style={muted}>
           <code>shape=&quot;rounded&quot;</code> (t59u) uses the TextField
-          corner radius of the same size, so a button and a field in one row
-          line up. Radius per size: {RADII}. Text and icon follow the shared
-          size table: 13 px text pairs with an 18 px icon.
+          corner radius of the same size and may be used anywhere (t60u); in a
+          row with a field it lines up with the field. Radius per size: {RADII}.
+          Text and icon follow the shared size table: 13 px text pairs with an
+          18 px icon.
         </p>
         <div className="space-y-3">
           {SIZES.map((size) => (

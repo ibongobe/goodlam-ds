@@ -7,7 +7,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { Button as AriaButton } from "react-aria-components/Button";
 import { Group } from "react-aria-components/Group";
 import {
   TextField as AriaTextField,
@@ -27,9 +26,12 @@ import { tv } from "tailwind-variants/lite";
  * - Figma sample (node 91:14376): default and focused field, size 40.
  * - Sizes 48 / 44 / 40 / 36 / 32 / 28 like Button (t59u); per-size values
  *   come from text-field.size.N.* (components.json sizeScale).
- * - Order inside the field: icon before, slot before, input, clear, slot
- *   after (the spinner takes the slot-after place while loading).
- * - Clear (t59u): shown when the field has a value and is focused or hovered.
+ * - Order inside the field (Figma node 111:578, t60u): icon before, slot
+ *   before, input, clear, slot after, icon after. The spinner takes the
+ *   icon-after place while loading; slot after and clear stay.
+ * - Clear (t59u, t60u): a plain button (aria-label "Clear"), shown when the
+ *   field has a value and is focused or hovered. The visible circle is 14 px;
+ *   the hit area is 24 x 24 (invisible).
  * - hover: state-layer overlay (rules.state-layer-overlay), like Button.
  * - focus: the stroke turns text-field.border.color.focus (outside stroke,
  *   drawn with a box-shadow as in Figma).
@@ -64,10 +66,13 @@ export const textField = tv({
       "data-disabled:text-(--gd-text-field-foreground-color-disabled) data-disabled:placeholder:text-(--gd-text-field-foreground-color-disabled)",
     ],
     clear: [
-      "invisible relative shrink-0 size-(--gd-text-field-clear-size) cursor-pointer outline-none rounded-(--gd-text-field-clear-border-radius)",
-      "bg-(--gd-text-field-clear-background-color) text-(--gd-text-field-clear-icon-color)",
+      "group/clear invisible relative -mx-[calc((var(--gd-text-field-clear-hit-size)_-_var(--gd-text-field-clear-size))/2)] flex shrink-0 size-(--gd-text-field-clear-hit-size) cursor-pointer items-center justify-center outline-none",
       "group-data-hovered/field:visible group-data-focus-within/field:visible",
-      "data-focus-visible:shadow-[0_0_0_var(--gd-text-field-border-width)_var(--gd-text-field-border-color-focus)]",
+    ],
+    dot: [
+      "relative isolate flex size-(--gd-text-field-clear-size) rounded-(--gd-text-field-clear-border-radius) text-(--gd-text-field-clear-icon-color)",
+      "before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:bg-(--gd-text-field-clear-background-color) before:content-['']",
+      "group-focus-visible/clear:shadow-[0_0_0_var(--gd-text-field-border-width)_var(--gd-text-field-border-color-focus)]",
     ],
     spinner:
       "relative shrink-0 size-(--tf-icon) animate-spin rounded-full motion-reduce:animate-none [background:conic-gradient(#0000,var(--gd-text-field-spinner-color))] [mask:radial-gradient(closest-side,#0000_78%,#000_80%)]",
@@ -120,11 +125,13 @@ export interface TextFieldProps
   iconBefore?: ReactNode;
   /** Slot before the text: any node (sample "[] slot before"). */
   slotBefore?: ReactNode;
-  /** Slot after the text, after the clear button: any node (the sample's trailing arrow). Replaced by the spinner while isPending. */
+  /** Slot after the text, after the clear button: any node. Stays while isPending. */
   slotAfter?: ReactNode;
+  /** Trailing icon (decorative), the last element, for example the sample's arrow. Sized by text-field.size.N.icon.size. Replaced by the spinner while isPending. */
+  iconAfter?: ReactNode;
   /** Show the clear button (x) when the field has a value and is focused or hovered. Default true (t59u). */
   isClearable?: boolean;
-  /** Loading: a spinner in the slot-after place and aria-busy on the input. The field stays editable. */
+  /** Loading: a spinner in the icon-after place and aria-busy on the input. Slot after and clear stay; the field stays editable. */
   isPending?: boolean;
   /** Placeholder while surrounding content loads. Not interactive, hidden from assistive tech. */
   isSkeleton?: boolean;
@@ -157,6 +164,7 @@ export function TextField({
   iconBefore,
   slotBefore,
   slotAfter,
+  iconAfter,
   isClearable = true,
   isPending = false,
   isSkeleton = false,
@@ -227,23 +235,31 @@ export function TextField({
           className={s.input()}
         />
         {isClearable && !disabled && current !== "" && (
-          <AriaButton
+          <button
+            type="button"
             aria-label="Clear"
             className={s.clear()}
-            onPress={() => {
+            // Keep the focus in the input on mouse press (no blur flicker).
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => {
               setValue("");
               inputRef.current?.focus();
             }}
           >
-            {ICON_X}
-          </AriaButton>
+            <span className={s.dot()}>{ICON_X}</span>
+          </button>
+        )}
+        {slotAfter != null && (
+          <span data-slot="after" className={s.slot()}>
+            {slotAfter}
+          </span>
         )}
         {isPending ? (
           <span aria-hidden data-spinner className={s.spinner()} />
         ) : (
-          slotAfter != null && (
-            <span data-slot="after" className={s.slot()}>
-              {slotAfter}
+          iconAfter != null && (
+            <span aria-hidden className={s.icon()}>
+              {iconAfter}
             </span>
           )
         )}

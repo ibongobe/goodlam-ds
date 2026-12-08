@@ -603,7 +603,9 @@ export type TokenName =
   | "text-field.clear.size"
   | "text-field.clear.background.color"
   | "text-field.clear.icon.color"
-  | "text-field.clear.border.radius";
+  | "text-field.clear.border.radius"
+  | "text-field.clear.hit-size"
+  | "form.gap.vertical";
 
 export type CssVarName =
   | "--gd-color-neutral-0"
@@ -1201,7 +1203,9 @@ export type CssVarName =
   | "--gd-text-field-clear-size"
   | "--gd-text-field-clear-background-color"
   | "--gd-text-field-clear-icon-color"
-  | "--gd-text-field-clear-border-radius";
+  | "--gd-text-field-clear-border-radius"
+  | "--gd-text-field-clear-hit-size"
+  | "--gd-form-gap-vertical";
 
 export const cssVars = {
   "color.neutral.0": "--gd-color-neutral-0",
@@ -1800,6 +1804,8 @@ export const cssVars = {
   "text-field.clear.background.color": "--gd-text-field-clear-background-color",
   "text-field.clear.icon.color": "--gd-text-field-clear-icon-color",
   "text-field.clear.border.radius": "--gd-text-field-clear-border-radius",
+  "text-field.clear.hit-size": "--gd-text-field-clear-hit-size",
+  "form.gap.vertical": "--gd-form-gap-vertical",
 } as const satisfies Record<TokenName, CssVarName>;
 
 export const tokens = {
@@ -2183,7 +2189,7 @@ export const tokens = {
   "button.size.28.height": "var(--gd-size-28)",
   "button.size.28.padding-inline": "var(--gd-size-10)",
   "button.size.28.label.padding-inline": "var(--gd-size-4)",
-  "button.size.28.gap": "var(--gd-size-4)",
+  "button.size.28.gap": "var(--gd-size-0)",
   "button.size.28.icon.size": "var(--gd-size-16)",
   "button.size.28.font.size": "var(--gd-typography-size-body-small)",
   "button.size.28.line-height": "var(--gd-typography-line-height-body-small)",
@@ -2192,7 +2198,7 @@ export const tokens = {
   "button.size.32.height": "var(--gd-size-32)",
   "button.size.32.padding-inline": "var(--gd-size-12)",
   "button.size.32.label.padding-inline": "var(--gd-size-4)",
-  "button.size.32.gap": "var(--gd-size-6)",
+  "button.size.32.gap": "var(--gd-size-2)",
   "button.size.32.icon.size": "var(--gd-size-18)",
   "button.size.32.font.size": "var(--gd-typography-size-body-secondary)",
   "button.size.32.line-height": "var(--gd-typography-line-height-body-secondary)",
@@ -2201,7 +2207,7 @@ export const tokens = {
   "button.size.36.height": "var(--gd-size-36)",
   "button.size.36.padding-inline": "var(--gd-size-12)",
   "button.size.36.label.padding-inline": "var(--gd-size-4)",
-  "button.size.36.gap": "var(--gd-size-6)",
+  "button.size.36.gap": "var(--gd-size-2)",
   "button.size.36.icon.size": "var(--gd-size-18)",
   "button.size.36.font.size": "var(--gd-typography-size-body-secondary)",
   "button.size.36.line-height": "var(--gd-typography-line-height-body-secondary)",
@@ -2210,7 +2216,7 @@ export const tokens = {
   "button.size.40.height": "var(--gd-size-40)",
   "button.size.40.padding-inline": "var(--gd-size-14)",
   "button.size.40.label.padding-inline": "var(--gd-size-6)",
-  "button.size.40.gap": "var(--gd-size-8)",
+  "button.size.40.gap": "var(--gd-size-2)",
   "button.size.40.icon.size": "var(--gd-size-18)",
   "button.size.40.font.size": "var(--gd-typography-size-body-secondary)",
   "button.size.40.line-height": "var(--gd-typography-line-height-body-secondary)",
@@ -2219,7 +2225,7 @@ export const tokens = {
   "button.size.44.height": "var(--gd-size-44)",
   "button.size.44.padding-inline": "var(--gd-size-16)",
   "button.size.44.label.padding-inline": "var(--gd-size-6)",
-  "button.size.44.gap": "var(--gd-size-8)",
+  "button.size.44.gap": "var(--gd-size-2)",
   "button.size.44.icon.size": "var(--gd-size-20)",
   "button.size.44.font.size": "var(--gd-typography-size-body-primary)",
   "button.size.44.line-height": "var(--gd-typography-line-height-body-primary)",
@@ -2228,7 +2234,7 @@ export const tokens = {
   "button.size.48.height": "var(--gd-size-48)",
   "button.size.48.padding-inline": "var(--gd-size-16)",
   "button.size.48.label.padding-inline": "var(--gd-size-6)",
-  "button.size.48.gap": "var(--gd-size-8)",
+  "button.size.48.gap": "var(--gd-size-2)",
   "button.size.48.icon.size": "var(--gd-size-20)",
   "button.size.48.font.size": "var(--gd-typography-size-body-primary)",
   "button.size.48.line-height": "var(--gd-typography-line-height-body-primary)",
@@ -2335,8 +2341,8 @@ export const tokens = {
   "text-field.skeleton.radius": "var(--gd-radius-4)",
   "text-field.font.family": "var(--gd-typography-font-family-sans)",
   "text-field.font.weight": "var(--gd-font-weight-regular)",
-  "text-field.label.font.size": "var(--gd-typography-size-body-small)",
-  "text-field.label.line-height": "var(--gd-typography-line-height-body-small)",
+  "text-field.label.font.size": "var(--gd-typography-size-body-secondary)",
+  "text-field.label.line-height": "var(--gd-typography-line-height-body-secondary)",
   "text-field.label.color": "var(--gd-fg-color-default)",
   "text-field.helper.font.size": "var(--gd-typography-size-body-small)",
   "text-field.helper.line-height": "var(--gd-typography-line-height-body-small)",
@@ -2396,9 +2402,11 @@ export const tokens = {
   "text-field.size.48.font.size": "var(--gd-typography-size-body-primary)",
   "text-field.size.48.line-height": "var(--gd-typography-line-height-body-primary)",
   "text-field.clear.size": "var(--gd-size-14)",
-  "text-field.clear.background.color": "var(--gd-bg-color-inverse)",
+  "text-field.clear.background.color": "var(--gd-color-neutral-alpha-30)",
   "text-field.clear.icon.color": "var(--gd-bg-color-default)",
   "text-field.clear.border.radius": "var(--gd-radius-full)",
+  "text-field.clear.hit-size": "var(--gd-size-24)",
+  "form.gap.vertical": "var(--gd-size-16)",
 } as const satisfies Record<TokenName, string>;
 
 export type TokenMap = typeof tokens;

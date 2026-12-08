@@ -4,7 +4,7 @@
 > TextField **styles** (size, colors, states, typography) are not described here: they live in the tokens (`text-field.*`) and `components.json`.
 > `packages/spec/examples/component-rules/text-field.rules.json` is the machine mirror of this file for MCP `check_violations` and the live showcase examples; `pnpm validate` fails if the two disagree.
 
-Status: accepted rules come from Evgeny (t57u, t59u): the Button sizes, 13 px text with an 18 px icon, the clear button. Everything marked **proposal** is derived from the accepted Button rules or from accessibility guidance and waits for review.
+Status: accepted rules come from Evgeny (t57u, t59u, t60u): the Button sizes, 13 px text with an 18 px icon, the paddings, icon sizes and radii per size, the 13 px label, the clear button. Everything marked **proposal** is derived from the accepted Button rules or from accessibility guidance and waits for review.
 
 ## When to use
 
@@ -30,7 +30,7 @@ Status: accepted rules come from Evgeny (t57u, t59u): the Button sizes, 13 px te
 
 ## Size dependencies
 
-Shared with Button (`components.json` → `sizeScale`; `pnpm validate` checks the tokens against it). 13 px text pairs with an 18 px icon (Evgeny, t59u); the other rows are derived and wait for review.
+Shared with Button (`components.json` → `sizeScale`; `pnpm validate` checks the tokens against it). 13 px text pairs with an 18 px icon (Evgeny, t59u); Evgeny accepted the other icon pairs, paddings and radii (t60u). The text steps other than 13 and their line heights are still derived.
 
 | Size | Text (size / line height) | Icon | Field padding | Text padding | Radius |
 | --- | --- | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ Shared with Button (`components.json` → `sizeScale`; `pnpm validate` checks th
 | 32 | body-secondary 13/20 | 18 | 8 | 4 | 10 |
 | 28 | body-small 11/18 | 16 | 6 | 4 | 8 |
 
-Label and helper text stay body-small (11/18) at every size. Inside the field: icon before, slot before, text, clear, slot after; while loading the spinner takes the slot-after place and clear stays available. The clear button is a 14 px inverse circle with an x (Evgeny's Figma mock).
+The label is 13/20 (body-secondary, the same as the body text) at every size, including 48 and 44 (input text 15) and 28 (input text 11); the helper stays 11/18 (Evgeny's Figma mock). Inside the field, in this order (Figma node 111:578): icon before, slot before, text, clear, slot after, icon after. While loading the spinner takes the icon-after place; slot after and clear stay available. The clear button is a light gray 14 px circle (color.neutral-alpha.30; the Figma mock draws bg.color.inverse at 20% layer opacity, which has no token, so the nearest existing token is used and waits for Evgeny) with a 24 x 24 px hit area.
 
 ## Allowed
 
@@ -65,7 +65,7 @@ Correct — A 36 px field in a compact panel: label “Email”, placeholder “
 
 Icons in the field use the icon size of the field size: 18 px with 13 px text (sizes 40, 36, 32). Do not resize icons inside the field.
 
-Why: Evgeny (t59u): 13 pt text pairs with an 18 px icon. The 16 px (11 px text, size 28) and 20 px (15 px text, sizes 48 and 44) pairs keep the same ratio (proposal).
+Why: Evgeny (t59u): 13 pt text pairs with an 18 px icon. The 16 px (11 px text, size 28) and 20 px (15 px text, sizes 48 and 44) pairs keep the same ratio; Evgeny accepted them (t60u).
 
 Correct — 18 px icon in a 40 px field: label “Website”, placeholder “example.com”, icon before: world, size 40
 
@@ -77,14 +77,22 @@ Why: Mixed heights in a row look broken and misalign the text baselines. Direct 
 
 Correct — Field and button at 40: label “Email”, placeholder “name@company.com”, size 40 · accent button “Subscribe”, size 40, shape rounded
 
+### `text-field-high-contrast` — STRICT · accepted
+
+When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows. The TextField follows the theme: never set colors, borders or shadows on it to fake or to switch off high contrast.
+
+Why: Evgeny (t60u): high contrast is an accessibility mode of the whole theme (data-mode=high-contrast on the root), not a per-component prop. In the theme the field stroke becomes fg.color.muted (3:1 or more), the clear circle becomes the solid fg.color.muted (the x then reads at 3:1 or more), and the roles for text, helper and placeholder follow the HC theme. The exact HC values are derived (t60u) and wait for review.
+
+Correct — Plain field; the theme switches it to high contrast: label “Email”, placeholder “name@company.com”
+
 
 ## Recommendations
 
 ### `text-field-clear-when-filled` — RECOMMENDATION · accepted
 
-A filled field shows the clear (x) button while it is focused or hovered. Keep it on (isClearable, default true); turn it off only where clearing makes no sense, such as a read-only value (proposal).
+A filled field shows the clear (x) button while it is focused or hovered, and only when there is a value to erase. Keep it on (isClearable, default true); turn it off only where clearing makes no sense, such as a read-only value (proposal).
 
-Why: Evgeny (t59u): add a clear button to the filled field on focus and hover.
+Why: Evgeny (t59u, t60u): the clear button sits after the text, appears when there is something to erase (on focus or hover), is a light gray 14 px circle with a 24 x 24 px hit area, and is a plain button with aria-label Clear.
 
 Correct — Filled and focused: clear button visible: label “Search”, value “invoice 2024”, focus
 
@@ -130,11 +138,19 @@ Correct — Disabled with a reason: label “Organization ID”, value “org-48
 
 ### `text-field-icons-decorative` — RECOMMENDATION · proposal
 
-iconBefore is a decorative hint (for example, a globe for a website). Slot before and slot after take any node; for an action in a slot (for example, the trailing arrow as a submit button), stop and ask.
+iconBefore and iconAfter are decorative hints (for example, a globe for a website, an arrow at the end). Slot before and slot after take any node; for an action in a slot or in the trailing icon (for example, the arrow as a submit button), stop and ask.
 
-Why: iconBefore is hidden from assistive tech and has no press behavior. Whether the sample's trailing arrow is an action is still open.
+Why: iconBefore and iconAfter are hidden from assistive tech and have no press behavior. Whether the sample's trailing arrow is an action is still open.
 
 Correct — Globe icon for a website field: label “Website”, placeholder “example.com”, icon before: world
+
+### `text-field-icon-after-vs-slot-after` — RECOMMENDATION · proposal
+
+Use iconAfter for a decorative trailing icon (arrow, chevron) and slotAfter for content (unit text, a badge, a small control). Do not put a plain icon in slotAfter, and do not put a unit or a badge in iconAfter.
+
+Why: Evgeny (t60u) split them in Figma (node 111:578): slot after is a slot after the clear button, icon after is the last element and is sized by the field icon size. The split of roles is derived and waits for review.
+
+Correct — Unit in slot after, arrow as icon after: label “Amount”, value “120”, icon after: arrow, slot after: USD
 
 
 ## Anti-patterns
@@ -157,13 +173,15 @@ By rule (live examples on /docs/text-field):
 - `text-field-skeleton-only-for-content` (RECOMMENDATION) — Skeleton after the user typed: label “Username”, value “anna.k”, skeleton
 - `text-field-disabled-needs-reason` (RECOMMENDATION) — Disabled with no explanation: label “Organization ID”, value “org-4821”, disabled
 - `text-field-icons-decorative` (RECOMMENDATION) — Arrow in slot after used as an unlabeled submit button: label “Website”, placeholder “example.com”, slot after: arrow
+- `text-field-high-contrast` (STRICT) — A hard-coded border color or shadow to make one field look high contrast: Not rendered: a class or style that sets colors or shadows on the field breaks the token contract; set data-mode=high-contrast on the theme root instead.
+- `text-field-icon-after-vs-slot-after` (RECOMMENDATION) — Arrow in slot after: label “Amount”, value “120”, slot after: arrow
 
 ## Agent instructions
 
 Must:
 - Give every field an accessible name: a visible label, or aria-label when the design has no visible label.
 - Pass isInvalid together with an errorMessage that says how to fix the value (proposal).
-- Use Tabler icons in iconBefore, slotBefore and slotAfter.
+- Use Tabler icons in iconBefore, iconAfter, slotBefore and slotAfter.
 - Pick the field size from the row: the same size as the other fields and buttons in it (proposal).
 
 Must not:
@@ -172,5 +190,5 @@ Must not:
 
 Stop and ask when:
 - The design needs a size outside 48-28, a multi-line field, or an action inside the field (other than clear).
-- Spacing between stacked fields is needed: there is no token for it yet.
+- Spacing between stacked fields is needed beyond the accepted 16 px (see form-layout.rules.md); the other gaps are proposals.
 - The label, helper or error copy is not provided and cannot be taken from the product copy.
