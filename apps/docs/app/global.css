@@ -30,3 +30,8 @@ html > body[data-scroll-locked] {
 .gd-smooth-corners {
   corner-shape: var(--gd-radius-corner-shape);
 }
+
+/* Fumadocs prose adds a vertical margin to every img; the Avatar image fills its circle. */
+.prose [data-avatar] img {
+  margin: 0;
+}

@@ -517,6 +517,770 @@
             }
           }
         }
+      },
+      "label": {
+        "title": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.600}",
+              "$description": "Disabled title in dark, same as the Button. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "description": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.600}",
+              "$description": "Disabled description in dark. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        }
+      },
+      "badge": {
+        "neutral": {
+          "filled": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.0}",
+              "$description": "Dark: white fill, like the dark accent Button. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.neutral.975}",
+              "$description": "Dark: black text on the white fill. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.neutral.975}",
+              "$description": "Dark: black bullet on the white fill. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "tinted": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral-alpha.30}",
+              "$description": "Dark neutral tint. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.neutral.150}",
+              "$description": "Dark neutral tinted text. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.neutral.400}",
+              "$description": "Dark neutral tinted bullet. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "danger": {
+          "tinted": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.red-alpha.25}",
+              "$description": "Dark: red tint at 25% so it reads on dark backgrounds. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.red.300}",
+              "$description": "Dark tinted text. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.red.500}",
+              "$description": "Dark tinted bullet. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "warning": {
+          "tinted": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.orange-alpha.25}",
+              "$description": "Dark: orange tint at 25% so it reads on dark backgrounds. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.orange.300}",
+              "$description": "Dark tinted text. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.orange.500}",
+              "$description": "Dark tinted bullet. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "success": {
+          "tinted": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.green-alpha.25}",
+              "$description": "Dark: green tint at 25% so it reads on dark backgrounds. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.green.300}",
+              "$description": "Dark tinted text. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.green.500}",
+              "$description": "Dark tinted bullet. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "violet": {
+          "tinted": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.violet-alpha.25}",
+              "$description": "Dark: violet tint at 25% so it reads on dark backgrounds. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.violet.300}",
+              "$description": "Dark tinted text. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.violet.500}",
+              "$description": "Dark tinted bullet. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "blue": {
+          "tinted": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.blue-alpha.25}",
+              "$description": "Dark: blue tint at 25% so it reads on dark backgrounds. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.blue.300}",
+              "$description": "Dark tinted text. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.blue.500}",
+              "$description": "Dark tinted bullet. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        }
+      },
+      "checkbox": {
+        "checked": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.0}",
+            "$description": "Dark selected: white fill, like the dark accent Button. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "mark": {
+            "$type": "color",
+            "$value": "{color.neutral.975}",
+            "$description": "Dark selected: black mark. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "state-layer": {
+            "$type": "color",
+            "$value": "{color.neutral.1000}",
+            "$description": "Dark hover overlay on the white fill. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "unchecked": {
+          "hover": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.800}",
+              "$description": "Dark unselected hover: the box is already the darkest step (neutral 1000), so hover lifts it to neutral 800, visible on the default and subtle dark backgrounds. Derived (proposal, t71u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.750}",
+              "$description": "Dark unselected pressed: neutral 750. Derived (proposal, t71u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "disabled": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.850}",
+            "$description": "Dark disabled fill. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.neutral.750}",
+            "$description": "Dark disabled border. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "checked": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.700}",
+              "$description": "Dark disabled selected fill. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "mark": {
+            "$type": "color",
+            "$value": "{color.neutral.950}",
+            "$description": "Dark disabled mark. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "invalid": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.red.300}",
+            "$description": "Dark invalid border. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "checked": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.red.300}",
+              "$description": "Dark invalid selected fill. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "label": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.600}",
+              "$description": "Dark disabled item text, as Label. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        }
+      },
+      "radio": {
+        "checked": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.0}",
+            "$description": "Dark selected: white fill, like the dark accent Button. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "mark": {
+            "$type": "color",
+            "$value": "{color.neutral.975}",
+            "$description": "Dark selected: black mark. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "state-layer": {
+            "$type": "color",
+            "$value": "{color.neutral.1000}",
+            "$description": "Dark hover overlay on the white fill. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "unchecked": {
+          "hover": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.800}",
+              "$description": "Dark unselected hover: the box is already the darkest step (neutral 1000), so hover lifts it to neutral 800, visible on the default and subtle dark backgrounds. Derived (proposal, t71u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.750}",
+              "$description": "Dark unselected pressed: neutral 750. Derived (proposal, t71u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "disabled": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.850}",
+            "$description": "Dark disabled fill. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.neutral.750}",
+            "$description": "Dark disabled border. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "checked": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.700}",
+              "$description": "Dark disabled selected fill. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "mark": {
+            "$type": "color",
+            "$value": "{color.neutral.950}",
+            "$description": "Dark disabled mark. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "invalid": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.red.300}",
+            "$description": "Dark invalid border. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "checked": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.red.300}",
+              "$description": "Dark invalid selected fill. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "label": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.600}",
+              "$description": "Dark disabled item text, as Label. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        }
+      },
+      "switch": {
+        "off": {
+          "track": {
+            "$type": "color",
+            "$value": "{color.neutral.750}",
+            "$description": "Dark off track. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "state-layer": {
+            "$type": "color",
+            "$value": "{color.neutral.0}",
+            "$description": "Dark hover overlay. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "on": {
+          "track": {
+            "$type": "color",
+            "$value": "{color.neutral.0}",
+            "$description": "Dark on: white track, like the dark accent Button. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "thumb": {
+            "$type": "color",
+            "$value": "{color.neutral.975}",
+            "$description": "Dark on: black thumb on the white track. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "state-layer": {
+            "$type": "color",
+            "$value": "{color.neutral.1000}",
+            "$description": "Dark hover overlay on the white track. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "disabled": {
+          "off": {
+            "track": {
+              "$type": "color",
+              "$value": "{color.neutral.850}",
+              "$description": "Dark disabled off track. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "on": {
+            "track": {
+              "$type": "color",
+              "$value": "{color.neutral.700}",
+              "$description": "Dark disabled on track. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "thumb": {
+            "$type": "color",
+            "$value": "{color.neutral.600}",
+            "$description": "Dark disabled thumb. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        }
+      },
+      "avatar": {
+        "accent": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.0}",
+            "$description": "Dark accent: white fill, as the dark accent Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.neutral.975}",
+            "$description": "Dark accent: black letter / icon.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "secondary": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral-alpha.30}",
+            "$description": "Dark secondary, as the dark secondary Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "image": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral-alpha.30}",
+            "$description": "Dark image placeholder. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "more": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.800}",
+            "$description": "Dark +N circle. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        }
       }
     }
   }

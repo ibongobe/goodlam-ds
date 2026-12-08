@@ -4120,5 +4120,3555 @@
         }
       }
     }
+  },
+  "label": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{size.2}",
+      "$description": "Gap between the title and the description (Evgeny, t62u follow-up).",
+      "$extensions": {
+        "com.goodlam": {
+          "layer": "component",
+          "source": "evgeny-t62u",
+          "figma": "label/gap"
+        }
+      }
+    },
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{typography.font.family.sans}",
+        "$description": "Inter (t59u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "label/font/family"
+          }
+        }
+      }
+    },
+    "title": {
+      "font": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{typography.size.body-secondary}",
+          "$description": "Title 13 px (Evgeny, t62u: dark 13).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "label/title/font/size"
+            }
+          }
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{font.weight.medium}",
+          "$description": "Title weight medium (Evgeny, t62u follow-up).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "label/title/font/weight"
+            }
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{typography.line-height.body-secondary}",
+        "$description": "Title line height 20 (body-secondary).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "label/title/line-height"
+          }
+        }
+      },
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{fg.color.default}",
+          "$description": "Title color: dark text (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "label/title/color/default"
+            }
+          }
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "Title color while the field is disabled, same as the Button disabled text. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "label/title/color/disabled"
+            }
+          }
+        }
+      }
+    },
+    "description": {
+      "font": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{typography.size.body-small}",
+          "$description": "Description 11 px (Evgeny, t62u: gray 11).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "label/description/font/size"
+            }
+          }
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{font.weight.regular}",
+          "$description": "Description weight regular. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "label/description/font/weight"
+            }
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{typography.line-height.body-small}",
+        "$description": "Description line height 18 (body-small).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "label/description/line-height"
+          }
+        }
+      },
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{fg.color.secondary}",
+          "$description": "Description color: gray (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "label/description/color/default"
+            }
+          }
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "Description color while disabled. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "label/description/color/disabled"
+            }
+          }
+        }
+      }
+    },
+    "transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.fast}",
+        "$description": "Color transition when the field becomes disabled.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "label/transition/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}",
+        "$description": "Color transition easing.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "label/transition/easing"
+          }
+        }
+      }
+    }
+  },
+  "badge": {
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{typography.font.family.sans}",
+        "$description": "Inter (t59u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "badge/font/family"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.medium}",
+        "$description": "Badge text weight medium. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "badge/font/weight"
+          }
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}",
+      "$description": "Rounded pill (Evgeny, t62u: badges are rounded pills).",
+      "$extensions": {
+        "com.goodlam": {
+          "layer": "component",
+          "source": "evgeny-t62u",
+          "figma": "badge/radius"
+        }
+      }
+    },
+    "size": {
+      "16": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.16}",
+          "$description": "Badge height 16 (Evgeny, t62u: sizes 16, 20, 24, 28).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/size/16/height"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-micro}",
+            "$description": "Text size for the 16 badge (body-micro). Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "badge/size/16/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-micro}",
+          "$description": "Line height for the 16 badge. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/16/line-height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.4}",
+          "$description": "Horizontal padding for the 16 badge. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/16/padding-inline"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.2}",
+          "$description": "Gap between bullet and text for the 16 badge. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/16/gap"
+            }
+          }
+        },
+        "bullet": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.4}",
+            "$description": "Bullet diameter for the 16 badge. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "badge/size/16/bullet/size"
+              }
+            }
+          }
+        }
+      },
+      "20": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.20}",
+          "$description": "Badge height 20 (Evgeny, t62u: sizes 16, 20, 24, 28).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/size/20/height"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-small}",
+            "$description": "Text size for the 20 badge (body-small). Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "badge/size/20/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-small}",
+          "$description": "Line height for the 20 badge. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/20/line-height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Horizontal padding for the 20 badge. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/20/padding-inline"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.4}",
+          "$description": "Gap between bullet and text for the 20 badge. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/20/gap"
+            }
+          }
+        },
+        "bullet": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.6}",
+            "$description": "Bullet diameter for the 20 badge. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "badge/size/20/bullet/size"
+              }
+            }
+          }
+        }
+      },
+      "24": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.24}",
+          "$description": "Badge height 24 (Evgeny, t62u: sizes 16, 20, 24, 28).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/size/24/height"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-small}",
+            "$description": "Text size for the 24 badge (body-small). Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "badge/size/24/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-small}",
+          "$description": "Line height for the 24 badge. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/24/line-height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Horizontal padding for the 24 badge. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/24/padding-inline"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.4}",
+          "$description": "Gap between bullet and text for the 24 badge. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/24/gap"
+            }
+          }
+        },
+        "bullet": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.6}",
+            "$description": "Bullet diameter for the 24 badge. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "badge/size/24/bullet/size"
+              }
+            }
+          }
+        }
+      },
+      "28": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.28}",
+          "$description": "Badge height 28 (Evgeny, t62u: sizes 16, 20, 24, 28).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/size/28/height"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-secondary}",
+            "$description": "Text size for the 28 badge (body-secondary). Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "badge/size/28/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-secondary}",
+          "$description": "Line height for the 28 badge. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/28/line-height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.10}",
+          "$description": "Horizontal padding for the 28 badge. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/28/padding-inline"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Gap between bullet and text for the 28 badge. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/28/gap"
+            }
+          }
+        },
+        "bullet": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.8}",
+            "$description": "Bullet diameter for the 28 badge. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "badge/size/28/bullet/size"
+              }
+            }
+          }
+        }
+      }
+    },
+    "neutral": {
+      "filled": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral.975}",
+          "$description": "Neutral filled: accent black, as in the multiselect counter (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/neutral/filled/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.neutral.25}",
+          "$description": "White text on the neutral fill.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/neutral/filled/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.neutral.25}",
+          "$description": "White bullet on filled badges (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/neutral/filled/bullet"
+            }
+          }
+        }
+      },
+      "tinted": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral-alpha.15}",
+          "$description": "Neutral tinted: translucent gray. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/neutral/tinted/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.neutral.800}",
+          "$description": "Neutral tinted text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/neutral/tinted/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.neutral.500}",
+          "$description": "Neutral tinted bullet. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/neutral/tinted/bullet"
+            }
+          }
+        }
+      }
+    },
+    "danger": {
+      "filled": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.red.600}",
+          "$description": "Danger filled: solid red (Evgeny, t62u). Step 600 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/danger/filled/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "White text on a solid fill (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/danger/filled/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "White bullet on filled badges (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/danger/filled/bullet"
+            }
+          }
+        }
+      },
+      "tinted": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.red-alpha.15}",
+          "$description": "Danger tinted: translucent red (Evgeny, t62u). Alpha 15 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/danger/tinted/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.red.700}",
+          "$description": "Tinted text in the color (Evgeny, t62u). Step 700 so it passes AA on the tint (derived).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/danger/tinted/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.red.500}",
+          "$description": "Solid colored bullet on tinted badges (Evgeny, t62u). Step 500 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/danger/tinted/bullet"
+            }
+          }
+        }
+      }
+    },
+    "warning": {
+      "filled": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.orange.600}",
+          "$description": "Warning filled: solid orange (Evgeny, t62u). Step 600 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/warning/filled/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "White text on a solid fill (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/warning/filled/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "White bullet on filled badges (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/warning/filled/bullet"
+            }
+          }
+        }
+      },
+      "tinted": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.orange-alpha.15}",
+          "$description": "Warning tinted: translucent orange (Evgeny, t62u). Alpha 15 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/warning/tinted/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.orange.700}",
+          "$description": "Tinted text in the color (Evgeny, t62u). Step 700 so it passes AA on the tint (derived).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/warning/tinted/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.orange.500}",
+          "$description": "Solid colored bullet on tinted badges (Evgeny, t62u). Step 500 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/warning/tinted/bullet"
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "filled": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.green.600}",
+          "$description": "Success filled: solid green (Evgeny, t62u). Step 600 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/success/filled/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "White text on a solid fill (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/success/filled/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "White bullet on filled badges (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/success/filled/bullet"
+            }
+          }
+        }
+      },
+      "tinted": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.green-alpha.15}",
+          "$description": "Success tinted: translucent green (Evgeny, t62u). Alpha 15 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/success/tinted/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.green.700}",
+          "$description": "Tinted text in the color (Evgeny, t62u). Step 700 so it passes AA on the tint (derived).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/success/tinted/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.green.500}",
+          "$description": "Solid colored bullet on tinted badges (Evgeny, t62u). Step 500 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/success/tinted/bullet"
+            }
+          }
+        }
+      }
+    },
+    "violet": {
+      "filled": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.violet.600}",
+          "$description": "Violet filled: solid violet (Evgeny, t62u). Step 600 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/violet/filled/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "White text on a solid fill (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/violet/filled/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "White bullet on filled badges (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/violet/filled/bullet"
+            }
+          }
+        }
+      },
+      "tinted": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.violet-alpha.15}",
+          "$description": "Violet tinted: translucent violet (Evgeny, t62u). Alpha 15 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/violet/tinted/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.violet.700}",
+          "$description": "Tinted text in the color (Evgeny, t62u). Step 700 so it passes AA on the tint (derived).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/violet/tinted/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.violet.500}",
+          "$description": "Solid colored bullet on tinted badges (Evgeny, t62u). Step 500 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/violet/tinted/bullet"
+            }
+          }
+        }
+      }
+    },
+    "blue": {
+      "filled": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.blue.600}",
+          "$description": "Blue filled: solid blue (Evgeny, t62u). Step 600 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/blue/filled/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "White text on a solid fill (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/blue/filled/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "White bullet on filled badges (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/blue/filled/bullet"
+            }
+          }
+        }
+      },
+      "tinted": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.blue-alpha.15}",
+          "$description": "Blue tinted: translucent blue (Evgeny, t62u). Alpha 15 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/blue/tinted/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.blue.700}",
+          "$description": "Tinted text in the color (Evgeny, t62u). Step 700 so it passes AA on the tint (derived).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/blue/tinted/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.blue.500}",
+          "$description": "Solid colored bullet on tinted badges (Evgeny, t62u). Step 500 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/blue/tinted/bullet"
+            }
+          }
+        }
+      }
+    },
+    "transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.base}",
+        "$description": "Appearance (fade + scale from 0.8) and color changes.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "badge/transition/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.emphasized}",
+        "$description": "Appearance easing (slight overshoot).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "badge/transition/easing"
+          }
+        }
+      }
+    }
+  },
+  "checkbox": {
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{typography.font.family.sans}",
+        "$description": "Inter (t59u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/font/family"
+          }
+        }
+      }
+    },
+    "label": {
+      "font": {
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{font.weight.regular}",
+          "$description": "Item text weight regular. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/label/font/weight"
+            }
+          }
+        }
+      },
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{fg.color.default}",
+          "$description": "Item text: default text color.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/label/color/default"
+            }
+          }
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "Disabled item text, as Label. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/label/color/disabled"
+            }
+          }
+        }
+      }
+    },
+    "size": {
+      "11": {
+        "control": {
+          "$type": "dimension",
+          "$value": "{size.14}",
+          "$description": "Control size for 11 px text: tied to the text so it looks right (Evgeny, t62u). Value 14 derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/11/control"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Gap between control and text, 11 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/11/gap"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-small}",
+            "$description": "Item text 11 px (Evgeny, t62u: sizes tied to text 11/13/15).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "checkbox/size/11/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-small}",
+          "$description": "Item line height for 11 px text.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/11/line-height"
+            }
+          }
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.4}",
+          "$description": "Checkbox corner radius, 11 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/11/radius"
+            }
+          }
+        },
+        "mark": {
+          "$type": "dimension",
+          "$value": "{size.10}",
+          "$description": "Check mark / dash icon size, 11 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/11/mark"
+            }
+          }
+        }
+      },
+      "13": {
+        "control": {
+          "$type": "dimension",
+          "$value": "{size.16}",
+          "$description": "Control size for 13 px text: tied to the text so it looks right (Evgeny, t62u). Value 16 derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/13/control"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Gap between control and text, 13 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/13/gap"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-secondary}",
+            "$description": "Item text 13 px (Evgeny, t62u: sizes tied to text 11/13/15).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "checkbox/size/13/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-secondary}",
+          "$description": "Item line height for 13 px text.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/13/line-height"
+            }
+          }
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.4}",
+          "$description": "Checkbox corner radius, 13 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/13/radius"
+            }
+          }
+        },
+        "mark": {
+          "$type": "dimension",
+          "$value": "{size.12}",
+          "$description": "Check mark / dash icon size, 13 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/13/mark"
+            }
+          }
+        }
+      },
+      "15": {
+        "control": {
+          "$type": "dimension",
+          "$value": "{size.18}",
+          "$description": "Control size for 15 px text: tied to the text so it looks right (Evgeny, t62u). Value 18 derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/15/control"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Gap between control and text, 15 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/15/gap"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-primary}",
+            "$description": "Item text 15 px (Evgeny, t62u: sizes tied to text 11/13/15).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "checkbox/size/15/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-primary}",
+          "$description": "Item line height for 15 px text.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/15/line-height"
+            }
+          }
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.6}",
+          "$description": "Checkbox corner radius, 15 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/15/radius"
+            }
+          }
+        },
+        "mark": {
+          "$type": "dimension",
+          "$value": "{size.14}",
+          "$description": "Check mark / dash icon size, 15 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/15/mark"
+            }
+          }
+        }
+      }
+    },
+    "border": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{border-width.1}",
+        "$description": "Control stroke width 1 px, as the TextField stroke; 1.5 px in high contrast (Evgeny, t70u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t70u",
+            "figma": "checkbox/border/width"
+          }
+        }
+      }
+    },
+    "unchecked": {
+      "border": {
+        "$type": "color",
+        "$value": "{bg.color.index-4}",
+        "$description": "Unselected stroke: the same token as the TextField stroke (bg.color.index-4; neutral 75 light, 800 dark). Evgeny, t70u (Figma 131:327). Accepted.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t70u",
+            "figma": "checkbox/unchecked/border"
+          }
+        }
+      },
+      "background": {
+        "$type": "color",
+        "$value": "{bg.color.index-0}",
+        "$description": "Unselected fill: the page surface.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/unchecked/background"
+          }
+        }
+      },
+      "hover": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral.100}",
+          "$description": "Unselected hover: solid fill, visibly darker than the default and subtle backgrounds (Evgeny, t71u). Step derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t71u",
+              "figma": "checkbox/unchecked/hover/background"
+            }
+          }
+        }
+      },
+      "pressed": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral.150}",
+          "$description": "Unselected pressed: solid fill, darker still (Evgeny, t71u). Step derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t71u",
+              "figma": "checkbox/unchecked/pressed/background"
+            }
+          }
+        }
+      }
+    },
+    "checked": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.neutral.975}",
+        "$description": "Selected: black (accent) fill (Evgeny, t62u reference).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "checkbox/checked/background"
+          }
+        }
+      },
+      "mark": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Selected: white mark / dot (Evgeny, t62u reference).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "checkbox/checked/mark"
+          }
+        }
+      },
+      "state-layer": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Hover/pressed overlay on a selected control (white, as the accent Button). Derived.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/checked/state-layer"
+          }
+        }
+      }
+    },
+    "state-layer": {
+      "opacity": {
+        "hover": {
+          "$type": "number",
+          "$value": "{state-layer.opacity.hover}",
+          "$description": "Shared hover overlay opacity (as Button).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/state-layer/opacity/hover"
+            }
+          }
+        },
+        "pressed": {
+          "$type": "number",
+          "$value": "{state-layer.opacity.pressed}",
+          "$description": "Shared pressed overlay opacity (as Button).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/state-layer/opacity/pressed"
+            }
+          }
+        }
+      }
+    },
+    "pressed": {
+      "scale": {
+        "$type": "number",
+        "$value": "{motion.scale.pressed}",
+        "$description": "Pressed: the control shrinks slightly. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/pressed/scale"
+          }
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "inner": {
+          "color": {
+            "$type": "color",
+            "$value": "{bg.color.index-0}",
+            "$description": "Focus-visible inner ring, as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "checkbox/focus/ring/inner/color"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Focus-visible inner ring width, as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "checkbox/focus/ring/inner/width"
+              }
+            }
+          }
+        },
+        "outer": {
+          "color": {
+            "$type": "color",
+            "$value": "{brand.color.default}",
+            "$description": "Focus-visible outer ring (brand), as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "checkbox/focus/ring/outer/color"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Focus-visible outer ring width, as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "checkbox/focus/ring/outer/width"
+              }
+            }
+          }
+        }
+      }
+    },
+    "disabled": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "Disabled unselected fill. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/disabled/background"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.neutral.200}",
+        "$description": "Disabled border. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/disabled/border"
+          }
+        }
+      },
+      "checked": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "Disabled selected fill. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/disabled/checked/background"
+            }
+          }
+        }
+      },
+      "mark": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Disabled mark. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/disabled/mark"
+          }
+        }
+      }
+    },
+    "invalid": {
+      "border": {
+        "$type": "color",
+        "$value": "{color.red.600}",
+        "$description": "Invalid: red border. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/invalid/border"
+          }
+        }
+      },
+      "checked": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.red.600}",
+          "$description": "Invalid and selected: red fill. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/invalid/checked/background"
+            }
+          }
+        }
+      }
+    },
+    "transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.fast}",
+        "$description": "Color and state changes (standard easing).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/transition/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}",
+        "$description": "Standard easing for color and state changes.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/transition/easing"
+          }
+        }
+      }
+    },
+    "mark": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.base}",
+        "$description": "The check mark draws (emphasized easing).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/mark/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.emphasized}",
+        "$description": "Emphasized easing for the mark appearance.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/mark/easing"
+          }
+        }
+      }
+    },
+    "group": {
+      "gap": {
+        "$type": "dimension",
+        "$value": "{size.8}",
+        "$description": "Group: gap between the Label and the items, and between items. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/group/gap"
+          }
+        }
+      },
+      "gap-horizontal": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "Group, horizontal orientation: gap between items. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/group/gap-horizontal"
+          }
+        }
+      }
+    }
+  },
+  "radio": {
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{typography.font.family.sans}",
+        "$description": "Inter (t59u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/font/family"
+          }
+        }
+      }
+    },
+    "label": {
+      "font": {
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{font.weight.regular}",
+          "$description": "Item text weight regular. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/label/font/weight"
+            }
+          }
+        }
+      },
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{fg.color.default}",
+          "$description": "Item text: default text color.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/label/color/default"
+            }
+          }
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "Disabled item text, as Label. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/label/color/disabled"
+            }
+          }
+        }
+      }
+    },
+    "size": {
+      "11": {
+        "control": {
+          "$type": "dimension",
+          "$value": "{size.14}",
+          "$description": "Control size for 11 px text: tied to the text so it looks right (Evgeny, t62u). Value 14 derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/11/control"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Gap between control and text, 11 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/11/gap"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-small}",
+            "$description": "Item text 11 px (Evgeny, t62u: sizes tied to text 11/13/15).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "radio/size/11/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-small}",
+          "$description": "Item line height for 11 px text.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/11/line-height"
+            }
+          }
+        },
+        "dot": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Selected dot diameter, 11 px text (white dot in a black circle, Evgeny t62u reference). Value derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/11/dot"
+            }
+          }
+        }
+      },
+      "13": {
+        "control": {
+          "$type": "dimension",
+          "$value": "{size.16}",
+          "$description": "Control size for 13 px text: tied to the text so it looks right (Evgeny, t62u). Value 16 derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/13/control"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Gap between control and text, 13 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/13/gap"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-secondary}",
+            "$description": "Item text 13 px (Evgeny, t62u: sizes tied to text 11/13/15).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "radio/size/13/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-secondary}",
+          "$description": "Item line height for 13 px text.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/13/line-height"
+            }
+          }
+        },
+        "dot": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Selected dot diameter, 13 px text (white dot in a black circle, Evgeny t62u reference). Value derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/13/dot"
+            }
+          }
+        }
+      },
+      "15": {
+        "control": {
+          "$type": "dimension",
+          "$value": "{size.18}",
+          "$description": "Control size for 15 px text: tied to the text so it looks right (Evgeny, t62u). Value 18 derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/15/control"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Gap between control and text, 15 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/15/gap"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-primary}",
+            "$description": "Item text 15 px (Evgeny, t62u: sizes tied to text 11/13/15).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "radio/size/15/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-primary}",
+          "$description": "Item line height for 15 px text.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/15/line-height"
+            }
+          }
+        },
+        "dot": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Selected dot diameter, 15 px text (white dot in a black circle, Evgeny t62u reference). Value derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/15/dot"
+            }
+          }
+        }
+      }
+    },
+    "border": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{border-width.1}",
+        "$description": "Control stroke width 1 px, as the TextField stroke; 1.5 px in high contrast (Evgeny, t70u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t70u",
+            "figma": "radio/border/width"
+          }
+        }
+      }
+    },
+    "unchecked": {
+      "border": {
+        "$type": "color",
+        "$value": "{bg.color.index-4}",
+        "$description": "Unselected stroke: the same token as the TextField stroke (bg.color.index-4; neutral 75 light, 800 dark). Evgeny, t70u (Figma 131:327). Accepted.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t70u",
+            "figma": "radio/unchecked/border"
+          }
+        }
+      },
+      "background": {
+        "$type": "color",
+        "$value": "{bg.color.index-0}",
+        "$description": "Unselected fill: the page surface.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/unchecked/background"
+          }
+        }
+      },
+      "hover": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral.100}",
+          "$description": "Unselected hover: solid fill, visibly darker than the default and subtle backgrounds (Evgeny, t71u). Step derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t71u",
+              "figma": "radio/unchecked/hover/background"
+            }
+          }
+        }
+      },
+      "pressed": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral.150}",
+          "$description": "Unselected pressed: solid fill, darker still (Evgeny, t71u). Step derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t71u",
+              "figma": "radio/unchecked/pressed/background"
+            }
+          }
+        }
+      }
+    },
+    "checked": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.neutral.975}",
+        "$description": "Selected: black (accent) fill (Evgeny, t62u reference).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "radio/checked/background"
+          }
+        }
+      },
+      "mark": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Selected: white mark / dot (Evgeny, t62u reference).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "radio/checked/mark"
+          }
+        }
+      },
+      "state-layer": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Hover/pressed overlay on a selected control (white, as the accent Button). Derived.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/checked/state-layer"
+          }
+        }
+      }
+    },
+    "state-layer": {
+      "opacity": {
+        "hover": {
+          "$type": "number",
+          "$value": "{state-layer.opacity.hover}",
+          "$description": "Shared hover overlay opacity (as Button).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/state-layer/opacity/hover"
+            }
+          }
+        },
+        "pressed": {
+          "$type": "number",
+          "$value": "{state-layer.opacity.pressed}",
+          "$description": "Shared pressed overlay opacity (as Button).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/state-layer/opacity/pressed"
+            }
+          }
+        }
+      }
+    },
+    "pressed": {
+      "scale": {
+        "$type": "number",
+        "$value": "{motion.scale.pressed}",
+        "$description": "Pressed: the control shrinks slightly. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/pressed/scale"
+          }
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "inner": {
+          "color": {
+            "$type": "color",
+            "$value": "{bg.color.index-0}",
+            "$description": "Focus-visible inner ring, as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "radio/focus/ring/inner/color"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Focus-visible inner ring width, as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "radio/focus/ring/inner/width"
+              }
+            }
+          }
+        },
+        "outer": {
+          "color": {
+            "$type": "color",
+            "$value": "{brand.color.default}",
+            "$description": "Focus-visible outer ring (brand), as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "radio/focus/ring/outer/color"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Focus-visible outer ring width, as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "radio/focus/ring/outer/width"
+              }
+            }
+          }
+        }
+      }
+    },
+    "disabled": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "Disabled unselected fill. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/disabled/background"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.neutral.200}",
+        "$description": "Disabled border. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/disabled/border"
+          }
+        }
+      },
+      "checked": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "Disabled selected fill. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/disabled/checked/background"
+            }
+          }
+        }
+      },
+      "mark": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Disabled mark. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/disabled/mark"
+          }
+        }
+      }
+    },
+    "invalid": {
+      "border": {
+        "$type": "color",
+        "$value": "{color.red.600}",
+        "$description": "Invalid: red border. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/invalid/border"
+          }
+        }
+      },
+      "checked": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.red.600}",
+          "$description": "Invalid and selected: red fill. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/invalid/checked/background"
+            }
+          }
+        }
+      }
+    },
+    "transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.fast}",
+        "$description": "Color and state changes (standard easing).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/transition/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}",
+        "$description": "Standard easing for color and state changes.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/transition/easing"
+          }
+        }
+      }
+    },
+    "mark": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.base}",
+        "$description": "The dot pops in (emphasized easing).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/mark/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.emphasized}",
+        "$description": "Emphasized easing for the mark appearance.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/mark/easing"
+          }
+        }
+      }
+    },
+    "group": {
+      "gap": {
+        "$type": "dimension",
+        "$value": "{size.8}",
+        "$description": "Group: gap between the Label and the items, and between items. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/group/gap"
+          }
+        }
+      },
+      "gap-horizontal": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "Group, horizontal orientation: gap between items. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/group/gap-horizontal"
+          }
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}",
+      "$description": "Radio is a circle.",
+      "$extensions": {
+        "com.goodlam": {
+          "layer": "component",
+          "source": "derived-primitives",
+          "figma": "radio/radius"
+        }
+      }
+    }
+  },
+  "switch": {
+    "size": {
+      "16": {
+        "track": {
+          "height": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "Track height 16 (Evgeny, t62u: sizes 16 / 20 / 24).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "switch/size/16/track/height"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{size.28}",
+            "$description": "Track width for size 16. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "switch/size/16/track/width"
+              }
+            }
+          }
+        },
+        "thumb": {
+          "$type": "dimension",
+          "$value": "{size.12}",
+          "$description": "Thumb diameter for size 16 (2 px inset). Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "switch/size/16/thumb"
+            }
+          }
+        },
+        "thumb-pressed": {
+          "$type": "dimension",
+          "$value": "{size.16}",
+          "$description": "Pressed: the thumb stretches to this width (+4). Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "switch/size/16/thumb-pressed"
+            }
+          }
+        }
+      },
+      "20": {
+        "track": {
+          "height": {
+            "$type": "dimension",
+            "$value": "{size.20}",
+            "$description": "Track height 20 (Evgeny, t62u: sizes 16 / 20 / 24).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "switch/size/20/track/height"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{size.36}",
+            "$description": "Track width for size 20. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "switch/size/20/track/width"
+              }
+            }
+          }
+        },
+        "thumb": {
+          "$type": "dimension",
+          "$value": "{size.16}",
+          "$description": "Thumb diameter for size 20 (2 px inset). Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "switch/size/20/thumb"
+            }
+          }
+        },
+        "thumb-pressed": {
+          "$type": "dimension",
+          "$value": "{size.20}",
+          "$description": "Pressed: the thumb stretches to this width (+4). Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "switch/size/20/thumb-pressed"
+            }
+          }
+        }
+      },
+      "24": {
+        "track": {
+          "height": {
+            "$type": "dimension",
+            "$value": "{size.24}",
+            "$description": "Track height 24 (Evgeny, t62u: sizes 16 / 20 / 24).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "switch/size/24/track/height"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{size.44}",
+            "$description": "Track width for size 24. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "switch/size/24/track/width"
+              }
+            }
+          }
+        },
+        "thumb": {
+          "$type": "dimension",
+          "$value": "{size.20}",
+          "$description": "Thumb diameter for size 24 (2 px inset). Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "switch/size/24/thumb"
+            }
+          }
+        },
+        "thumb-pressed": {
+          "$type": "dimension",
+          "$value": "{size.24}",
+          "$description": "Pressed: the thumb stretches to this width (+4). Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "switch/size/24/thumb-pressed"
+            }
+          }
+        }
+      }
+    },
+    "track": {
+      "padding": {
+        "$type": "dimension",
+        "$value": "{size.2}",
+        "$description": "Inset between the track edge and the thumb. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/track/padding"
+          }
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}",
+      "$description": "Track and thumb are pills.",
+      "$extensions": {
+        "com.goodlam": {
+          "layer": "component",
+          "source": "derived-primitives",
+          "figma": "switch/radius"
+        }
+      }
+    },
+    "off": {
+      "track": {
+        "$type": "color",
+        "$value": "{color.neutral.150}",
+        "$description": "Off: light gray track. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/off/track"
+          }
+        }
+      },
+      "thumb": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Off: white thumb. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/off/thumb"
+          }
+        }
+      },
+      "state-layer": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$description": "Hover/pressed overlay on the off track, as Button. Derived.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/off/state-layer"
+          }
+        }
+      }
+    },
+    "on": {
+      "track": {
+        "$type": "color",
+        "$value": "{color.neutral.975}",
+        "$description": "On: black (accent) track, as the selected Checkbox. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/on/track"
+          }
+        }
+      },
+      "thumb": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "On: white thumb. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/on/thumb"
+          }
+        }
+      },
+      "state-layer": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Hover/pressed overlay on the on track (white, as the accent Button). Derived.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/on/state-layer"
+          }
+        }
+      }
+    },
+    "thumb": {
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{shadow.drop.1}",
+        "$description": "Thumb elevation (drop-shadow 1) so the white thumb reads on the light track; high contrast gets the harder drop-shadow 1 from the theme. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/thumb/shadow"
+          }
+        }
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.base}",
+        "$description": "The thumb slides and stretches (movement: emphasized easing).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/thumb/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.emphasized}",
+        "$description": "Emphasized easing for the thumb movement.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/thumb/easing"
+          }
+        }
+      }
+    },
+    "state-layer": {
+      "opacity": {
+        "hover": {
+          "$type": "number",
+          "$value": "{state-layer.opacity.hover}",
+          "$description": "Shared hover overlay opacity (as Button).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "switch/state-layer/opacity/hover"
+            }
+          }
+        },
+        "pressed": {
+          "$type": "number",
+          "$value": "{state-layer.opacity.pressed}",
+          "$description": "Shared pressed overlay opacity (as Button).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "switch/state-layer/opacity/pressed"
+            }
+          }
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "inner": {
+          "color": {
+            "$type": "color",
+            "$value": "{bg.color.index-0}",
+            "$description": "Focus-visible inner ring, as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "switch/focus/ring/inner/color"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Focus-visible inner ring width, as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "switch/focus/ring/inner/width"
+              }
+            }
+          }
+        },
+        "outer": {
+          "color": {
+            "$type": "color",
+            "$value": "{brand.color.default}",
+            "$description": "Focus-visible outer ring (brand), as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "switch/focus/ring/outer/color"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Focus-visible outer ring width, as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "switch/focus/ring/outer/width"
+              }
+            }
+          }
+        }
+      }
+    },
+    "disabled": {
+      "off": {
+        "track": {
+          "$type": "color",
+          "$value": "{color.neutral.100}",
+          "$description": "Disabled off track. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "switch/disabled/off/track"
+            }
+          }
+        }
+      },
+      "on": {
+        "track": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "Disabled on track. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "switch/disabled/on/track"
+            }
+          }
+        }
+      },
+      "thumb": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Disabled thumb. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/disabled/thumb"
+          }
+        }
+      }
+    },
+    "transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.fast}",
+        "$description": "Track color and state changes (standard easing).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/transition/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}",
+        "$description": "Standard easing for color and state changes.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "switch/transition/easing"
+          }
+        }
+      }
+    }
+  },
+  "avatar": {
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{typography.font.family.sans}",
+        "$description": "Inter (t59u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "avatar/font/family"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.medium}",
+        "$description": "Letter weight medium. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "avatar/font/weight"
+          }
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}",
+      "$description": "Avatars are circles.",
+      "$extensions": {
+        "com.goodlam": {
+          "layer": "component",
+          "source": "derived-primitives",
+          "figma": "avatar/radius"
+        }
+      }
+    },
+    "size": {
+      "20": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.20}",
+          "$description": "Avatar 20 (Evgeny, t62u: sizes 20 / 24 / 28 / 32 / 40 / 48 / 64 / 128).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "avatar/size/20/box"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-micro}",
+            "$description": "Letter size for avatar 20. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "avatar/size/20/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-micro}",
+          "$description": "Letter line height for avatar 20.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/20/line-height"
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.12}",
+          "$description": "Icon size for avatar 20. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/20/icon"
+            }
+          }
+        }
+      },
+      "24": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.24}",
+          "$description": "Avatar 24 (Evgeny, t62u: sizes 20 / 24 / 28 / 32 / 40 / 48 / 64 / 128).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "avatar/size/24/box"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-small}",
+            "$description": "Letter size for avatar 24. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "avatar/size/24/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-small}",
+          "$description": "Letter line height for avatar 24.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/24/line-height"
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.14}",
+          "$description": "Icon size for avatar 24. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/24/icon"
+            }
+          }
+        }
+      },
+      "28": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.28}",
+          "$description": "Avatar 28 (Evgeny, t62u: sizes 20 / 24 / 28 / 32 / 40 / 48 / 64 / 128).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "avatar/size/28/box"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-secondary}",
+            "$description": "Letter size for avatar 28. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "avatar/size/28/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-secondary}",
+          "$description": "Letter line height for avatar 28.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/28/line-height"
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.16}",
+          "$description": "Icon size for avatar 28. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/28/icon"
+            }
+          }
+        }
+      },
+      "32": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.32}",
+          "$description": "Avatar 32 (Evgeny, t62u: sizes 20 / 24 / 28 / 32 / 40 / 48 / 64 / 128).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "avatar/size/32/box"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-secondary}",
+            "$description": "Letter size for avatar 32. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "avatar/size/32/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-secondary}",
+          "$description": "Letter line height for avatar 32.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/32/line-height"
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.18}",
+          "$description": "Icon size for avatar 32. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/32/icon"
+            }
+          }
+        }
+      },
+      "40": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.40}",
+          "$description": "Avatar 40 (Evgeny, t62u: sizes 20 / 24 / 28 / 32 / 40 / 48 / 64 / 128).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "avatar/size/40/box"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-primary}",
+            "$description": "Letter size for avatar 40. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "avatar/size/40/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-primary}",
+          "$description": "Letter line height for avatar 40.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/40/line-height"
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.24}",
+          "$description": "Icon size for avatar 40. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/40/icon"
+            }
+          }
+        }
+      },
+      "48": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.48}",
+          "$description": "Avatar 48 (Evgeny, t62u: sizes 20 / 24 / 28 / 32 / 40 / 48 / 64 / 128).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "avatar/size/48/box"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.heading-md}",
+            "$description": "Letter size for avatar 48. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "avatar/size/48/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.heading-md}",
+          "$description": "Letter line height for avatar 48.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/48/line-height"
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.28}",
+          "$description": "Icon size for avatar 48. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/48/icon"
+            }
+          }
+        }
+      },
+      "64": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.64}",
+          "$description": "Avatar 64 (Evgeny, t62u: sizes 20 / 24 / 28 / 32 / 40 / 48 / 64 / 128).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "avatar/size/64/box"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.heading-lg}",
+            "$description": "Letter size for avatar 64. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "avatar/size/64/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.heading-lg}",
+          "$description": "Letter line height for avatar 64.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/64/line-height"
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.36}",
+          "$description": "Icon size for avatar 64. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/64/icon"
+            }
+          }
+        }
+      },
+      "128": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.128}",
+          "$description": "Avatar 128 (Evgeny, t62u: sizes 20 / 24 / 28 / 32 / 40 / 48 / 64 / 128).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "avatar/size/128/box"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.display-md}",
+            "$description": "Letter size for avatar 128. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "avatar/size/128/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.display-md}",
+          "$description": "Letter line height for avatar 128.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/128/line-height"
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.72}",
+          "$description": "Icon size for avatar 128. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/128/icon"
+            }
+          }
+        }
+      }
+    },
+    "accent": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.neutral.975}",
+        "$description": "Icon / letter on accent: black fill, as the accent Button (Evgeny, t62u: accent or secondary).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "avatar/accent/background"
+          }
+        }
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{color.neutral.25}",
+        "$description": "Icon / letter color on accent, as the accent Button.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "avatar/accent/foreground"
+          }
+        }
+      }
+    },
+    "secondary": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.neutral-alpha.15}",
+        "$description": "Icon / letter on secondary: translucent gray, as the secondary Button (Evgeny, t62u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "avatar/secondary/background"
+          }
+        }
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{fg.color.default}",
+        "$description": "Icon / letter color on secondary, as the secondary Button.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "avatar/secondary/foreground"
+          }
+        }
+      }
+    },
+    "image": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.neutral-alpha.15}",
+        "$description": "Image avatar while the image loads (or behind a transparent image). Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "avatar/image/background"
+          }
+        }
+      }
+    },
+    "more": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "AvatarGroup +N: gray circle (Evgeny, t62u). Step derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "avatar/more/background"
+          }
+        }
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{fg.color.secondary}",
+        "$description": "AvatarGroup +N text. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "avatar/more/foreground"
+          }
+        }
+      }
+    },
+    "transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.base}",
+        "$description": "The image fades in when loaded (appearance: emphasized easing).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "avatar/transition/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.emphasized}",
+        "$description": "Emphasized easing for appearance.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "avatar/transition/easing"
+          }
+        }
+      }
+    },
+    "group": {
+      "size": {
+        "20": {
+          "overlap": {
+            "$type": "dimension",
+            "$value": "{size.4}",
+            "$description": "AvatarGroup overlap for avatar 20 (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/20/overlap"
+              }
+            }
+          },
+          "ring": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Cut-out ring between overlapping avatars, 20: 2 px (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/20/ring"
+              }
+            }
+          }
+        },
+        "24": {
+          "overlap": {
+            "$type": "dimension",
+            "$value": "{size.6}",
+            "$description": "AvatarGroup overlap for avatar 24 (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/24/overlap"
+              }
+            }
+          },
+          "ring": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Cut-out ring between overlapping avatars, 24: 2 px (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/24/ring"
+              }
+            }
+          }
+        },
+        "28": {
+          "overlap": {
+            "$type": "dimension",
+            "$value": "{size.6}",
+            "$description": "AvatarGroup overlap for avatar 28 (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/28/overlap"
+              }
+            }
+          },
+          "ring": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Cut-out ring between overlapping avatars, 28: 2 px (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/28/ring"
+              }
+            }
+          }
+        },
+        "32": {
+          "overlap": {
+            "$type": "dimension",
+            "$value": "{size.8}",
+            "$description": "AvatarGroup overlap for avatar 32 (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/32/overlap"
+              }
+            }
+          },
+          "ring": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Cut-out ring between overlapping avatars, 32: 2 px (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/32/ring"
+              }
+            }
+          }
+        },
+        "40": {
+          "overlap": {
+            "$type": "dimension",
+            "$value": "{size.10}",
+            "$description": "AvatarGroup overlap for avatar 40 (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/40/overlap"
+              }
+            }
+          },
+          "ring": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Cut-out ring between overlapping avatars, 40: 2 px (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/40/ring"
+              }
+            }
+          }
+        },
+        "48": {
+          "overlap": {
+            "$type": "dimension",
+            "$value": "{size.12}",
+            "$description": "AvatarGroup overlap for avatar 48 (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/48/overlap"
+              }
+            }
+          },
+          "ring": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Cut-out ring between overlapping avatars, 48: 2 px (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/48/ring"
+              }
+            }
+          }
+        },
+        "64": {
+          "overlap": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "AvatarGroup overlap for avatar 64 (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/64/overlap"
+              }
+            }
+          },
+          "ring": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Cut-out ring between overlapping avatars, 64: 2 px (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/64/ring"
+              }
+            }
+          }
+        },
+        "128": {
+          "overlap": {
+            "$type": "dimension",
+            "$value": "{size.32}",
+            "$description": "AvatarGroup overlap for avatar 128 (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/128/overlap"
+              }
+            }
+          },
+          "ring": {
+            "$type": "dimension",
+            "$value": "{border-width.4}",
+            "$description": "Cut-out ring between overlapping avatars, 128: 4 px (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/128/ring"
+              }
+            }
+          }
+        }
+      }
+    }
   }
 }

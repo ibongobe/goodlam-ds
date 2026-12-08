@@ -30,4 +30,70 @@ export const defaultTextAreaSize = "40";
 
 export type TextAreaState = "default" | "hovered" | "focus-within" | "disabled" | "pending" | "skeleton" | "invalid" | "exceeded" | "resizing";
 
-export type ComponentId = "button" | "text-field" | "text-area";
+export type LabelShowDescription = "true" | "false";
+export const labelShowDescriptions = ["true", "false"] as const;
+export const defaultLabelShowDescription = "true";
+
+export type LabelState = "default" | "disabled";
+
+export type BadgeVariant = "neutral" | "danger" | "warning" | "success" | "violet" | "blue";
+export const badgeVariants = ["neutral", "danger", "warning", "success", "violet", "blue"] as const;
+export const defaultBadgeVariant = "neutral";
+
+export type BadgeAppearance = "filled" | "tinted";
+export const badgeAppearances = ["filled", "tinted"] as const;
+export const defaultBadgeAppearance = "filled";
+
+export type BadgeSize = "16" | "20" | "24" | "28";
+export const badgeSizes = ["16", "20", "24", "28"] as const;
+export const defaultBadgeSize = "20";
+
+export type BadgeBullet = "true" | "false";
+export const badgeBullets = ["true", "false"] as const;
+export const defaultBadgeBullet = "true";
+
+export type BadgeState = "default";
+
+export type CheckboxSize = "11" | "13" | "15";
+export const checkboxSizes = ["11", "13", "15"] as const;
+export const defaultCheckboxSize = "13";
+
+export type CheckboxState = "default" | "hover" | "pressed" | "focus-visible" | "disabled" | "selected" | "indeterminate" | "invalid";
+
+export type RadioSize = "11" | "13" | "15";
+export const radioSizes = ["11", "13", "15"] as const;
+export const defaultRadioSize = "13";
+
+export type RadioState = "default" | "hover" | "pressed" | "focus-visible" | "disabled" | "selected" | "invalid";
+
+export type SwitchSize = "16" | "20" | "24";
+export const switchSizes = ["16", "20", "24"] as const;
+export const defaultSwitchSize = "20";
+
+export type SwitchState = "default" | "hover" | "pressed" | "focus-visible" | "disabled" | "selected";
+
+export type AvatarSize = "20" | "24" | "28" | "32" | "40" | "48" | "64" | "128";
+export const avatarSizes = ["20", "24", "28", "32", "40", "48", "64", "128"] as const;
+export const defaultAvatarSize = "32";
+
+export type AvatarType = "image" | "icon" | "text" | "crypto";
+export const avatarTypes = ["image", "icon", "text", "crypto"] as const;
+export const defaultAvatarType = "text";
+
+export type AvatarColor = "accent" | "secondary";
+export const avatarColors = ["accent", "secondary"] as const;
+export const defaultAvatarColor = "secondary";
+
+export type AvatarState = "default" | "loading";
+
+export type AvatarGroupSize = "20" | "24" | "28" | "32" | "40" | "48" | "64" | "128";
+export const avatarGroupSizes = ["20", "24", "28", "32", "40", "48", "64", "128"] as const;
+export const defaultAvatarGroupSize = "32";
+
+export type AvatarGroupMax = "2" | "3" | "4" | "5";
+export const avatarGroupMaxs = ["2", "3", "4", "5"] as const;
+export const defaultAvatarGroupMax = "5";
+
+export type AvatarGroupState = "default";
+
+export type ComponentId = "button" | "text-field" | "text-area" | "label" | "badge" | "checkbox" | "radio" | "switch" | "avatar" | "avatar-group";

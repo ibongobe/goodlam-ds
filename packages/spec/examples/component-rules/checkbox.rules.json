@@ -1,0 +1,260 @@
+{
+  "$schema": "../../schemas/component-rules.schema.json",
+  "meta": {
+    "documentType": "component-rules",
+    "version": "0.1.0",
+    "status": "proposal",
+    "notes": "Machine mirror of packages/spec/rules/checkbox.rules.md, which is the source of truth for Checkbox placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+  },
+  "componentId": "checkbox",
+  "purpose": {
+    "summary": "Checkbox: an independent on/off choice that is applied on submit, or a choice of several items in a CheckboxGroup. States like Button; unchecked, checked, indeterminate; invalid. Sizes tied to text 11 / 13 / 15.",
+    "whenToUse": [
+      "Choosing any number of options from a list (CheckboxGroup).",
+      "One opt-in in a form (“Email me updates”) that applies on submit.",
+      "A parent “Select all” over a list: indeterminate when only some items are checked."
+    ]
+  },
+  "whenNotToUse": [
+    {
+      "case": "An instant on/off setting: use Switch."
+    },
+    {
+      "case": "Exactly one choice from a list: use RadioGroup."
+    },
+    {
+      "case": "More than about 7 options: stop and ask (a searchable multiselect is not designed yet)."
+    }
+  ],
+  "contentRules": [
+    {
+      "id": "checkbox-content-positive",
+      "summary": "Item text is a positive statement (“Email me updates”, not “Don't email me”) (proposal).",
+      "severity": "warning"
+    },
+    {
+      "id": "checkbox-content-real-copy",
+      "summary": "Real product copy; no “Checkbox” or lorem in shipped UI.",
+      "severity": "error"
+    }
+  ],
+  "do": [
+    "Put the text to the right of the control; clicking the text toggles it.",
+    "Use the same size for every item in a group.",
+    "Hide the text (Figma: Label off) only when a visible name sits next to the control, and pass aria-label."
+  ],
+  "dont": [
+    "Do not restyle the control (size, radius, colors).",
+    "Do not use a checkbox for an action that happens immediately.",
+    "Do not use indeterminate as a third user-selectable value."
+  ],
+  "antiSlop": [
+    {
+      "id": "use-tokens-not-raw-values",
+      "howItApplies": "Every checkbox style comes from checkbox.* tokens; no raw px or hex in scenarios."
+    },
+    {
+      "id": "no-generic-lorem-in-states",
+      "howItApplies": "Examples use real product copy."
+    },
+    {
+      "id": "stop-on-missing-data",
+      "howItApplies": "If a needed size, state, color or copy is not in the system, stop and ask."
+    }
+  ],
+  "prohibitions": [
+    {
+      "id": "checkbox-size-follows-text",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Checkbox size follows the text next to it: 11, 13 or 15 (control 14, 16 or 18). No other sizes, and do not restyle the control."
+    }
+  ],
+  "agentInstructions": {
+    "must": [
+      "Use CheckboxGroup with a Label for a list of options.",
+      "Pass size to match the surrounding text (11, 13, 15)."
+    ],
+    "mustNot": [
+      "Set colors or sizes with classes.",
+      "Use Checkbox for instant settings."
+    ],
+    "stopWhen": [
+      "A size other than 11, 13 or 15 is needed.",
+      "A toggle that applies immediately is needed: use Switch.",
+      "The item text is not provided."
+    ]
+  },
+  "groupRules": [
+    {
+      "id": "checkbox-size-follows-text",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Checkbox size follows the text next to it: 11, 13 or 15 (control 14, 16 or 18). No other sizes, and do not restyle the control.",
+      "rationale": "Evgeny (t62u): tie the control to the text so it looks visually right.",
+      "mcpCheck": "checkbox-size-follows-text",
+      "do": {
+        "label": "Size matches the text",
+        "notes": "size=\"13\" next to 13 px body text."
+      },
+      "dont": {
+        "label": "A 24 px control next to 13 px text",
+        "notes": "Not rendered: there is no 24; a class override breaks the token contract."
+      }
+    },
+    {
+      "id": "checkbox-group-label",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "A CheckboxGroup has the Goodlam Label on top that names the choice; the items follow under it, stacked.",
+      "rationale": "Evgeny (t62u): groups have the new Label on top. One accessible name per group (WCAG 1.3.1).",
+      "do": {
+        "label": "Label on top",
+        "notes": "`<CheckboxGroup>` with Label “Notifications”, items under it."
+      },
+      "dont": {
+        "label": "Group without a name",
+        "notes": "Items floating under a plain paragraph."
+      }
+    },
+    {
+      "id": "checkbox-indeterminate-parent",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Indeterminate is only for a parent checkbox whose children are partly checked; clicking it checks all.",
+      "rationale": "Evgeny (t62u): indeterminate is needed. It is a mixed state of children, not a value a user picks.",
+      "do": {
+        "label": "Select all",
+        "notes": "“Select all” indeterminate over 5 items with 2 checked."
+      },
+      "dont": {
+        "label": "Tri-state setting",
+        "notes": "A standalone checkbox that cycles through three values."
+      }
+    },
+    {
+      "id": "checkbox-invalid-with-message",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Use isInvalid only together with an error message that says what to fix (in the group description or under the group).",
+      "rationale": "A red border alone relies on color (WCAG 1.4.1).",
+      "do": {
+        "label": "Invalid with a message",
+        "notes": "“Accept the terms to continue.” under the checkbox."
+      },
+      "dont": {
+        "label": "Red border only",
+        "notes": "isInvalid with no text."
+      }
+    },
+    {
+      "id": "checkbox-stroke-as-field",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "The unselected Checkbox stroke is the TextField stroke (bg.color.index-4, 1 px). In high contrast the stroke is just darker (fg.color.muted) and 1.5 px wide; nothing else changes.",
+      "rationale": "Evgeny (t70u, Figma 131:327 and 131:433): the default stroke is lighter, the same as the input stroke; in HC it is darker and 1.5 px instead of 2.",
+      "do": {
+        "label": "Tokens only",
+        "notes": "The stroke comes from checkbox.unchecked.border and checkbox.border.width; the theme switches them."
+      },
+      "dont": {
+        "label": "Hand-set stroke",
+        "notes": "A 2 px gray border set with a class for “better visibility”."
+      }
+    },
+    {
+      "id": "checkbox-hover-darker",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "An unselected Checkbox on hover and pressed gets a solid fill that is visibly darker than the default and subtle backgrounds (hover neutral 100, pressed 150; high contrast 150 / 200). In dark themes the box is already the darkest step, so hover and pressed lift it (neutral 800 / 750). Steps are proposals.",
+      "rationale": "Evgeny (t71u): hover / pressed looked the same as or lighter than the light gray background. A translucent overlay on a white box cannot get darker than a gray page.",
+      "do": {
+        "label": "Token fills",
+        "notes": "checkbox.unchecked.hover.background and checkbox.unchecked.pressed.background."
+      },
+      "dont": {
+        "label": "Overlay on a light box",
+        "notes": "A 13 % gray overlay on a white box on a gray page."
+      }
+    },
+    {
+      "id": "checkbox-outline-contrast",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "The unselected stroke (the TextField stroke, bg.color.index-4) is far below the 3:1 non-text contrast in light and dark (1.2:1 and 1.4:1); always show the text next to the control, and rely on high contrast for low-vision users (fg.color.muted, 1.5 px: 7.8:1 light, 8.4:1 dark).",
+      "rationale": "WCAG 1.4.11 asks 3:1 for control boundaries; Evgeny chose the light field stroke (t70u). Reported for review.",
+      "do": {
+        "label": "Control with visible text",
+        "notes": "Checkbox with “Email me updates”."
+      },
+      "dont": {
+        "label": "Bare controls in a dense grid",
+        "notes": "A table of unlabeled checkboxes with no row text."
+      }
+    },
+    {
+      "id": "checkbox-high-contrast",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
+      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). Checkbox has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
+      "do": {
+        "label": "Set the mode once on the root",
+        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
+      },
+      "dont": {
+        "label": "A per-component contrast prop",
+        "notes": "Not rendered: Checkbox has no contrast prop, and local color overrides break the theme-level mode."
+      }
+    },
+    {
+      "id": "checkbox-motion-tokens",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "Checkbox animates color changes (standard easing), the pressed shrink and the check mark draw (emphasized easing) with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
+      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "do": {
+        "label": "Keep the built-in transitions",
+        "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
+      },
+      "dont": {
+        "label": "A custom transition class",
+        "notes": "Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion."
+      }
+    }
+  ],
+  "docs": {
+    "fumadocsPath": "/docs/checkbox",
+    "notes": "Agent rules MD: packages/spec/rules/checkbox.rules.md, served at /rules/checkbox.rules.md; this JSON at /rules/checkbox.rules.json."
+  },
+  "sizeUsage": [
+    {
+      "size": "11",
+      "use": "Dense lists and tables with 11 px text.",
+      "avoid": "Forms with 13 px fields.",
+      "status": "accepted"
+    },
+    {
+      "size": "13",
+      "use": "Default: forms and settings with 13 px body text.",
+      "avoid": "",
+      "status": "accepted"
+    },
+    {
+      "size": "15",
+      "use": "Larger layouts with 15 px text (onboarding, marketing forms).",
+      "avoid": "Dense settings.",
+      "status": "accepted"
+    }
+  ]
+}

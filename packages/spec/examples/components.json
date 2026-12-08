@@ -3340,6 +3340,2749 @@
         "counter": "The counter is a description of the textarea (aria-describedby), read on focus as '42 of 200 characters', not on every key stroke. The visible '42/200' is aria-hidden.",
         "motion": "State changes animate over text-area.transition.* (aliases of motion.duration.fast and motion.easing.standard); height changes by the handle are not animated; prefers-reduced-motion collapses the durations to 0ms."
       }
+    },
+    {
+      "id": "label",
+      "name": "Label",
+      "status": "placeholder",
+      "notes": "Form field label (Evgeny, t60u/t62u): a dark 13 px title and an optional gray 11 px description under it. Used on top of fields and groups (TextField, Select, RadioGroup, CheckboxGroup); those components will be able to hide it. Implemented in @goodlam/react on RAC Label + Text slot=description, so inside a RAC field or group it is associated automatically. Figma component Label (Description boolean). Rules: packages/spec/rules/label.rules.md.",
+      "package": "@goodlam/react",
+      "exportName": "Label",
+      "import": "@goodlam/react/label",
+      "base": {
+        "library": "react-aria-components",
+        "exportName": "Label",
+        "import": "react-aria-components/Label",
+        "notes": "RAC Label (consumes LabelContext, so a parent field or group wires htmlFor / aria-labelledby) and RAC Text slot=description (consumes TextContext, so a parent group wires aria-describedby)."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "Vertical stack: title, then description (label.gap).",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "title",
+          "description": "RAC Label: the field name, label.title.* (13/20, medium, fg.color.default).",
+          "element": "label",
+          "required": true
+        },
+        {
+          "id": "description",
+          "description": "Optional RAC Text slot=description: one line of help, label.description.* (11/18, fg.color.secondary). Toggled by showDescription (Figma: Description).",
+          "element": "span",
+          "required": false
+        }
+      ],
+      "variants": {
+        "showDescription": {
+          "values": ["true", "false"],
+          "default": "true",
+          "status": "accepted",
+          "notes": "Evgeny (t62u): a boolean that shows or hides the description. The description renders only when it is on and description text is passed."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "evgeny-t62u",
+          "description": "Dark 13 px title, gray 11 px description."
+        },
+        {
+          "id": "disabled",
+          "source": "derived-primitives",
+          "prop": "isDisabled",
+          "description": "Disabled colors, used when the field it names is disabled (derived)."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "gap",
+          "token": "{label.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "font-family",
+          "token": "{label.font.family}",
+          "status": "placeholder"
+        },
+        {
+          "part": "title",
+          "property": "font-size",
+          "token": "{label.title.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "title",
+          "property": "line-height",
+          "token": "{label.title.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "title",
+          "property": "font-weight",
+          "token": "{label.title.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "title",
+          "property": "color",
+          "token": "{label.title.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "title",
+          "state": "disabled",
+          "property": "color",
+          "token": "{label.title.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "description",
+          "property": "font-size",
+          "token": "{label.description.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "description",
+          "property": "line-height",
+          "token": "{label.description.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "description",
+          "property": "font-weight",
+          "token": "{label.description.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "description",
+          "property": "color",
+          "token": "{label.description.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "description",
+          "state": "disabled",
+          "property": "color",
+          "token": "{label.description.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "transition-duration",
+          "token": "{label.transition.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "transition-timing-function",
+          "token": "{label.transition.easing}",
+          "status": "placeholder"
+        }
+      ],
+      "a11y": {
+        "role": "label",
+        "name": "The title is the accessible name of the field or group it labels (RAC wires htmlFor / aria-labelledby inside a field or group; standalone, pass htmlFor or id).",
+        "keyboard": "Not focusable. Clicking the title focuses the associated input (native label behavior).",
+        "focus": "No focus state of its own.",
+        "disabled": "isDisabled only changes colors; the field carries the disabled semantics."
+      }
+    },
+    {
+      "id": "badge",
+      "name": "Badge",
+      "status": "placeholder",
+      "notes": "Status or count badge (Evgeny, t62u): a rounded pill in four sizes (16, 20, 24, 28), six colors (neutral accent black as the multiselect counter, danger red, warning orange, success green, violet, blue) and two appearances: filled (solid color, white text, white bullet) and tinted (translucent tint, text in the color, solid colored bullet). Optional leading bullet. Not interactive. Figma component Badge. Rules: packages/spec/rules/badge.rules.md.",
+      "package": "@goodlam/react",
+      "exportName": "Badge",
+      "import": "@goodlam/react/badge",
+      "base": {
+        "library": "react",
+        "exportName": "span",
+        "import": "react",
+        "notes": "A plain span: React Aria has no badge primitive and a badge is not interactive. Counts announced by screen readers use aria-label on the badge or its parent."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "Pill: height, padding and text per size; fill and text color per variant × appearance.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "bullet",
+          "description": "Optional leading dot (aria-hidden). White on filled, solid color on tinted. Toggled by bullet (Figma: Bullet).",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "text",
+          "description": "Short text or a number.",
+          "element": "span",
+          "required": true
+        }
+      ],
+      "variants": {
+        "variant": {
+          "values": [
+            "neutral",
+            "danger",
+            "warning",
+            "success",
+            "violet",
+            "blue"
+          ],
+          "default": "neutral",
+          "status": "accepted",
+          "notes": "Evgeny (t62u): neutral accent (black), danger red, warning orange, success green, violet, blue."
+        },
+        "appearance": {
+          "values": ["filled", "tinted"],
+          "default": "filled",
+          "status": "accepted",
+          "notes": "Evgeny (t62u): filled = solid color, white text and bullet; tinted = translucent tint, text in the color, solid colored bullet. The default (filled) is derived."
+        },
+        "size": {
+          "values": ["16", "20", "24", "28"],
+          "default": "20",
+          "status": "accepted",
+          "notes": "Evgeny (t62u): sizes 16, 20, 24, 28. The default 20 is derived."
+        },
+        "bullet": {
+          "values": ["true", "false"],
+          "default": "true",
+          "status": "accepted",
+          "notes": "Evgeny (t62u): bullet toggle. Default on is derived (proposal)."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "evgeny-t62u",
+          "description": "Static. Enters with a short fade + scale (motion tokens)."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "font-family",
+          "token": "{badge.font.family}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "font-weight",
+          "token": "{badge.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "border-radius",
+          "token": "{badge.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "16"
+          },
+          "property": "height",
+          "token": "{badge.size.16.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "16"
+          },
+          "property": "font-size",
+          "token": "{badge.size.16.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "16"
+          },
+          "property": "line-height",
+          "token": "{badge.size.16.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "16"
+          },
+          "property": "padding-inline",
+          "token": "{badge.size.16.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "16"
+          },
+          "property": "gap",
+          "token": "{badge.size.16.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "bullet",
+          "variant": {
+            "size": "16"
+          },
+          "property": "size",
+          "token": "{badge.size.16.bullet.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "20"
+          },
+          "property": "height",
+          "token": "{badge.size.20.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "20"
+          },
+          "property": "font-size",
+          "token": "{badge.size.20.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "20"
+          },
+          "property": "line-height",
+          "token": "{badge.size.20.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "20"
+          },
+          "property": "padding-inline",
+          "token": "{badge.size.20.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "20"
+          },
+          "property": "gap",
+          "token": "{badge.size.20.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "bullet",
+          "variant": {
+            "size": "20"
+          },
+          "property": "size",
+          "token": "{badge.size.20.bullet.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "24"
+          },
+          "property": "height",
+          "token": "{badge.size.24.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "24"
+          },
+          "property": "font-size",
+          "token": "{badge.size.24.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "24"
+          },
+          "property": "line-height",
+          "token": "{badge.size.24.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "24"
+          },
+          "property": "padding-inline",
+          "token": "{badge.size.24.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "24"
+          },
+          "property": "gap",
+          "token": "{badge.size.24.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "bullet",
+          "variant": {
+            "size": "24"
+          },
+          "property": "size",
+          "token": "{badge.size.24.bullet.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "height",
+          "token": "{badge.size.28.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "font-size",
+          "token": "{badge.size.28.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "line-height",
+          "token": "{badge.size.28.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "padding-inline",
+          "token": "{badge.size.28.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "gap",
+          "token": "{badge.size.28.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "bullet",
+          "variant": {
+            "size": "28"
+          },
+          "property": "size",
+          "token": "{badge.size.28.bullet.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "neutral",
+            "appearance": "filled"
+          },
+          "property": "background-color",
+          "token": "{badge.neutral.filled.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "neutral",
+            "appearance": "filled"
+          },
+          "property": "color",
+          "token": "{badge.neutral.filled.foreground}",
+          "status": "placeholder"
+        },
+        {
+          "part": "bullet",
+          "variant": {
+            "variant": "neutral",
+            "appearance": "filled"
+          },
+          "property": "background-color",
+          "token": "{badge.neutral.filled.bullet}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "neutral",
+            "appearance": "tinted"
+          },
+          "property": "background-color",
+          "token": "{badge.neutral.tinted.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "neutral",
+            "appearance": "tinted"
+          },
+          "property": "color",
+          "token": "{badge.neutral.tinted.foreground}",
+          "status": "placeholder"
+        },
+        {
+          "part": "bullet",
+          "variant": {
+            "variant": "neutral",
+            "appearance": "tinted"
+          },
+          "property": "background-color",
+          "token": "{badge.neutral.tinted.bullet}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "danger",
+            "appearance": "filled"
+          },
+          "property": "background-color",
+          "token": "{badge.danger.filled.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "danger",
+            "appearance": "filled"
+          },
+          "property": "color",
+          "token": "{badge.danger.filled.foreground}",
+          "status": "placeholder"
+        },
+        {
+          "part": "bullet",
+          "variant": {
+            "variant": "danger",
+            "appearance": "filled"
+          },
+          "property": "background-color",
+          "token": "{badge.danger.filled.bullet}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "danger",
+            "appearance": "tinted"
+          },
+          "property": "background-color",
+          "token": "{badge.danger.tinted.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "danger",
+            "appearance": "tinted"
+          },
+          "property": "color",
+          "token": "{badge.danger.tinted.foreground}",
+          "status": "placeholder"
+        },
+        {
+          "part": "bullet",
+          "variant": {
+            "variant": "danger",
+            "appearance": "tinted"
+          },
+          "property": "background-color",
+          "token": "{badge.danger.tinted.bullet}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "warning",
+            "appearance": "filled"
+          },
+          "property": "background-color",
+          "token": "{badge.warning.filled.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "warning",
+            "appearance": "filled"
+          },
+          "property": "color",
+          "token": "{badge.warning.filled.foreground}",
+          "status": "placeholder"
+        },
+        {
+          "part": "bullet",
+          "variant": {
+            "variant": "warning",
+            "appearance": "filled"
+          },
+          "property": "background-color",
+          "token": "{badge.warning.filled.bullet}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "warning",
+            "appearance": "tinted"
+          },
+          "property": "background-color",
+          "token": "{badge.warning.tinted.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "warning",
+            "appearance": "tinted"
+          },
+          "property": "color",
+          "token": "{badge.warning.tinted.foreground}",
+          "status": "placeholder"
+        },
+        {
+          "part": "bullet",
+          "variant": {
+            "variant": "warning",
+            "appearance": "tinted"
+          },
+          "property": "background-color",
+          "token": "{badge.warning.tinted.bullet}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "success",
+            "appearance": "filled"
+          },
+          "property": "background-color",
+          "token": "{badge.success.filled.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "success",
+            "appearance": "filled"
+          },
+          "property": "color",
+          "token": "{badge.success.filled.foreground}",
+          "status": "placeholder"
+        },
+        {
+          "part": "bullet",
+          "variant": {
+            "variant": "success",
+            "appearance": "filled"
+          },
+          "property": "background-color",
+          "token": "{badge.success.filled.bullet}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "success",
+            "appearance": "tinted"
+          },
+          "property": "background-color",
+          "token": "{badge.success.tinted.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "success",
+            "appearance": "tinted"
+          },
+          "property": "color",
+          "token": "{badge.success.tinted.foreground}",
+          "status": "placeholder"
+        },
+        {
+          "part": "bullet",
+          "variant": {
+            "variant": "success",
+            "appearance": "tinted"
+          },
+          "property": "background-color",
+          "token": "{badge.success.tinted.bullet}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "violet",
+            "appearance": "filled"
+          },
+          "property": "background-color",
+          "token": "{badge.violet.filled.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "violet",
+            "appearance": "filled"
+          },
+          "property": "color",
+          "token": "{badge.violet.filled.foreground}",
+          "status": "placeholder"
+        },
+        {
+          "part": "bullet",
+          "variant": {
+            "variant": "violet",
+            "appearance": "filled"
+          },
+          "property": "background-color",
+          "token": "{badge.violet.filled.bullet}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "violet",
+            "appearance": "tinted"
+          },
+          "property": "background-color",
+          "token": "{badge.violet.tinted.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "violet",
+            "appearance": "tinted"
+          },
+          "property": "color",
+          "token": "{badge.violet.tinted.foreground}",
+          "status": "placeholder"
+        },
+        {
+          "part": "bullet",
+          "variant": {
+            "variant": "violet",
+            "appearance": "tinted"
+          },
+          "property": "background-color",
+          "token": "{badge.violet.tinted.bullet}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "blue",
+            "appearance": "filled"
+          },
+          "property": "background-color",
+          "token": "{badge.blue.filled.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "blue",
+            "appearance": "filled"
+          },
+          "property": "color",
+          "token": "{badge.blue.filled.foreground}",
+          "status": "placeholder"
+        },
+        {
+          "part": "bullet",
+          "variant": {
+            "variant": "blue",
+            "appearance": "filled"
+          },
+          "property": "background-color",
+          "token": "{badge.blue.filled.bullet}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "blue",
+            "appearance": "tinted"
+          },
+          "property": "background-color",
+          "token": "{badge.blue.tinted.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "blue",
+            "appearance": "tinted"
+          },
+          "property": "color",
+          "token": "{badge.blue.tinted.foreground}",
+          "status": "placeholder"
+        },
+        {
+          "part": "bullet",
+          "variant": {
+            "variant": "blue",
+            "appearance": "tinted"
+          },
+          "property": "background-color",
+          "token": "{badge.blue.tinted.bullet}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "transition-duration",
+          "token": "{badge.transition.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "transition-timing-function",
+          "token": "{badge.transition.easing}",
+          "status": "placeholder"
+        }
+      ],
+      "a11y": {
+        "role": "none (inline text)",
+        "name": "The text is read as is. For a bare number, give context with aria-label (for example “3 unread”).",
+        "keyboard": "Not focusable.",
+        "focus": "None.",
+        "disabled": "No disabled state."
+      }
+    },
+    {
+      "id": "checkbox",
+      "name": "Checkbox",
+      "status": "placeholder",
+      "notes": "Checkbox and CheckboxGroup (Evgeny, t62u): states like Button (default, hover, pressed, focus-visible, disabled) × unchecked / checked / indeterminate, plus invalid. Optional text (Figma boolean Label). Sizes tied to text 11 / 13 / 15 (control 14 / 16 / 18). CheckboxGroup: the Label on top, then the items. Figma: Checkbox set and CheckboxGroup with 5 toggleable items and a slot for more. Rules: packages/spec/rules/checkbox.rules.md.",
+      "package": "@goodlam/react",
+      "exportName": "Checkbox",
+      "import": "@goodlam/react/checkbox",
+      "base": {
+        "library": "react-aria-components",
+        "exportName": "Checkbox",
+        "import": "react-aria-components/Checkbox",
+        "notes": "RAC Checkbox and CheckboxGroup (keyboard, form value, indeterminate, group context). The group Label is the Goodlam Label."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "Row: control, then the optional text (gap per size).",
+          "element": "label",
+          "required": true
+        },
+        {
+          "id": "control",
+          "description": "Square box with border, fill, state layer and focus ring.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "layer",
+          "description": "State-layer overlay for hover and pressed.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "mark",
+          "description": "Check mark (drawn with stroke-dashoffset) or indeterminate dash.",
+          "element": "svg",
+          "required": true
+        },
+        {
+          "id": "label",
+          "description": "Optional item text (Figma boolean Label).",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "group",
+          "description": "CheckboxGroup: Label on top, items stacked (group.gap).",
+          "element": "div",
+          "required": false
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["11", "13", "15"],
+          "default": "13",
+          "status": "accepted",
+          "notes": "Evgeny (t62u): sizes tied to text 11 / 13 / 15. Control 14 / 16 / 18 and the default 13 are derived."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "evgeny-t62u",
+          "description": "Unselected: the TextField stroke, 1 px (Evgeny, t70u); high contrast: darker (fg.color.muted), 1.5 px."
+        },
+        {
+          "id": "hover",
+          "source": "evgeny-t62u",
+          "description": "Unselected: a solid fill visibly darker than the background (t71u); selected: state-layer overlay, as Button. Values derived."
+        },
+        {
+          "id": "pressed",
+          "source": "evgeny-t62u",
+          "description": "Unselected: a darker solid fill (t71u); selected: stronger overlay. The control shrinks to 0.92 (derived)."
+        },
+        {
+          "id": "focus-visible",
+          "source": "evgeny-t62u",
+          "description": "Double focus ring (inner surface + outer brand), as Button."
+        },
+        {
+          "id": "disabled",
+          "source": "evgeny-t62u",
+          "prop": "isDisabled",
+          "description": "Muted fill, border and text (values derived)."
+        },
+        {
+          "id": "selected",
+          "source": "evgeny-t62u",
+          "prop": "isSelected",
+          "description": "Black fill with a white mark (Evgeny reference)."
+        },
+        {
+          "id": "indeterminate",
+          "source": "evgeny-t62u",
+          "prop": "isIndeterminate",
+          "description": "Black fill with a white dash (Evgeny: indeterminate is needed)."
+        },
+        {
+          "id": "invalid",
+          "source": "derived-primitives",
+          "prop": "isInvalid",
+          "description": "Red border (and red fill when selected). Derived (proposal)."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "font-family",
+          "token": "{checkbox.font.family}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "property": "font-weight",
+          "token": "{checkbox.label.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "property": "border-width",
+          "token": "{checkbox.border.width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "variant": {
+            "size": "11"
+          },
+          "property": "size",
+          "token": "{checkbox.size.11.control}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "11"
+          },
+          "property": "gap",
+          "token": "{checkbox.size.11.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "11"
+          },
+          "property": "font-size",
+          "token": "{checkbox.size.11.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "11"
+          },
+          "property": "line-height",
+          "token": "{checkbox.size.11.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "variant": {
+            "size": "11"
+          },
+          "property": "border-radius",
+          "token": "{checkbox.size.11.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "mark",
+          "variant": {
+            "size": "11"
+          },
+          "property": "size",
+          "token": "{checkbox.size.11.mark}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "variant": {
+            "size": "13"
+          },
+          "property": "size",
+          "token": "{checkbox.size.13.control}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "13"
+          },
+          "property": "gap",
+          "token": "{checkbox.size.13.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "13"
+          },
+          "property": "font-size",
+          "token": "{checkbox.size.13.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "13"
+          },
+          "property": "line-height",
+          "token": "{checkbox.size.13.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "variant": {
+            "size": "13"
+          },
+          "property": "border-radius",
+          "token": "{checkbox.size.13.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "mark",
+          "variant": {
+            "size": "13"
+          },
+          "property": "size",
+          "token": "{checkbox.size.13.mark}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "variant": {
+            "size": "15"
+          },
+          "property": "size",
+          "token": "{checkbox.size.15.control}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "15"
+          },
+          "property": "gap",
+          "token": "{checkbox.size.15.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "15"
+          },
+          "property": "font-size",
+          "token": "{checkbox.size.15.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "15"
+          },
+          "property": "line-height",
+          "token": "{checkbox.size.15.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "variant": {
+            "size": "15"
+          },
+          "property": "border-radius",
+          "token": "{checkbox.size.15.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "mark",
+          "variant": {
+            "size": "15"
+          },
+          "property": "size",
+          "token": "{checkbox.size.15.mark}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "property": "border-color",
+          "token": "{checkbox.unchecked.border}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "property": "background-color",
+          "token": "{checkbox.unchecked.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "state": "selected",
+          "property": "background-color",
+          "token": "{checkbox.checked.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "mark",
+          "state": "selected",
+          "property": "color",
+          "token": "{checkbox.checked.mark}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hover",
+          "property": "background-color",
+          "token": "{checkbox.unchecked.hover.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "pressed",
+          "property": "background-color",
+          "token": "{checkbox.unchecked.pressed.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hover",
+          "property": "background-color",
+          "token": "{checkbox.checked.state-layer}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hover",
+          "property": "opacity",
+          "token": "{checkbox.state-layer.opacity.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "pressed",
+          "property": "opacity",
+          "token": "{checkbox.state-layer.opacity.pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "state": "pressed",
+          "property": "scale",
+          "token": "{checkbox.pressed.scale}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{checkbox.focus.ring.inner.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{checkbox.focus.ring.outer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "state": "disabled",
+          "property": "background-color",
+          "token": "{checkbox.disabled.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "state": "disabled",
+          "property": "border-color",
+          "token": "{checkbox.disabled.border}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "state": "disabled",
+          "property": "background-color",
+          "token": "{checkbox.disabled.checked.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "mark",
+          "state": "disabled",
+          "property": "color",
+          "token": "{checkbox.disabled.mark}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "state": "invalid",
+          "property": "border-color",
+          "token": "{checkbox.invalid.border}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "state": "invalid",
+          "property": "background-color",
+          "token": "{checkbox.invalid.checked.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "property": "color",
+          "token": "{checkbox.label.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "state": "disabled",
+          "property": "color",
+          "token": "{checkbox.label.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "property": "transition-duration",
+          "token": "{checkbox.transition.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "property": "transition-timing-function",
+          "token": "{checkbox.transition.easing}",
+          "status": "placeholder"
+        },
+        {
+          "part": "mark",
+          "property": "transition-duration",
+          "token": "{checkbox.mark.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "mark",
+          "property": "transition-timing-function",
+          "token": "{checkbox.mark.easing}",
+          "status": "placeholder"
+        },
+        {
+          "part": "group",
+          "property": "gap",
+          "token": "{checkbox.group.gap}",
+          "status": "placeholder"
+        }
+      ],
+      "a11y": {
+        "role": "checkbox",
+        "name": "The item text (children) or aria-label when the text is hidden.",
+        "keyboard": "Tab focuses; Space toggles (checkbox) / arrow keys move the selection (radio group).",
+        "focus": "focus-visible double ring, as Button.",
+        "disabled": "isDisabled: not focusable, muted colors."
+      }
+    },
+    {
+      "id": "radio",
+      "name": "Radio",
+      "status": "placeholder",
+      "notes": "Radio and RadioGroup (Evgeny, t62u): selected is a black filled circle with a white dot; unselected is a circle with the TextField stroke (t70u). States like Button (default, hover, pressed, focus-visible, disabled) × selected / unselected, plus invalid. Optional text (Figma boolean Label). Sizes tied to text 11 / 13 / 15 (control 14 / 16 / 18). RadioGroup: the Label on top, then the items. Figma: Radio set and RadioGroup with 5 toggleable items and a slot for more. Rules: packages/spec/rules/radio.rules.md.",
+      "package": "@goodlam/react",
+      "exportName": "Radio",
+      "import": "@goodlam/react/radio",
+      "base": {
+        "library": "react-aria-components",
+        "exportName": "Radio",
+        "import": "react-aria-components/RadioGroup",
+        "notes": "RAC RadioGroup and Radio (roving focus, arrow keys, form value). The group Label is the Goodlam Label."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "Row: control, then the optional text (gap per size).",
+          "element": "label",
+          "required": true
+        },
+        {
+          "id": "control",
+          "description": "Circle with border, fill, state layer and focus ring.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "layer",
+          "description": "State-layer overlay for hover and pressed.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "mark",
+          "description": "White dot that scales in when selected.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "label",
+          "description": "Optional item text (Figma boolean Label).",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "group",
+          "description": "RadioGroup: Label on top, items stacked (group.gap).",
+          "element": "div",
+          "required": false
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["11", "13", "15"],
+          "default": "13",
+          "status": "accepted",
+          "notes": "Evgeny (t62u): sizes tied to text 11 / 13 / 15. Control 14 / 16 / 18 and the default 13 are derived."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "evgeny-t62u",
+          "description": "Unselected: the TextField stroke, 1 px (Evgeny, t70u); high contrast: darker (fg.color.muted), 1.5 px."
+        },
+        {
+          "id": "hover",
+          "source": "evgeny-t62u",
+          "description": "Unselected: a solid fill visibly darker than the background (t71u); selected: state-layer overlay, as Button. Values derived."
+        },
+        {
+          "id": "pressed",
+          "source": "evgeny-t62u",
+          "description": "Unselected: a darker solid fill (t71u); selected: stronger overlay. The control shrinks to 0.92 (derived)."
+        },
+        {
+          "id": "focus-visible",
+          "source": "evgeny-t62u",
+          "description": "Double focus ring (inner surface + outer brand), as Button."
+        },
+        {
+          "id": "disabled",
+          "source": "evgeny-t62u",
+          "prop": "isDisabled",
+          "description": "Muted fill, border and text (values derived)."
+        },
+        {
+          "id": "selected",
+          "source": "evgeny-t62u",
+          "prop": "isSelected",
+          "description": "Black fill with a white mark (Evgeny reference)."
+        },
+        {
+          "id": "invalid",
+          "source": "derived-primitives",
+          "prop": "isInvalid",
+          "description": "Red border (and red fill when selected). Derived (proposal)."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "font-family",
+          "token": "{radio.font.family}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "property": "font-weight",
+          "token": "{radio.label.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "property": "border-width",
+          "token": "{radio.border.width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "variant": {
+            "size": "11"
+          },
+          "property": "size",
+          "token": "{radio.size.11.control}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "11"
+          },
+          "property": "gap",
+          "token": "{radio.size.11.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "11"
+          },
+          "property": "font-size",
+          "token": "{radio.size.11.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "11"
+          },
+          "property": "line-height",
+          "token": "{radio.size.11.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "mark",
+          "variant": {
+            "size": "11"
+          },
+          "property": "size",
+          "token": "{radio.size.11.dot}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "variant": {
+            "size": "13"
+          },
+          "property": "size",
+          "token": "{radio.size.13.control}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "13"
+          },
+          "property": "gap",
+          "token": "{radio.size.13.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "13"
+          },
+          "property": "font-size",
+          "token": "{radio.size.13.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "13"
+          },
+          "property": "line-height",
+          "token": "{radio.size.13.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "mark",
+          "variant": {
+            "size": "13"
+          },
+          "property": "size",
+          "token": "{radio.size.13.dot}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "variant": {
+            "size": "15"
+          },
+          "property": "size",
+          "token": "{radio.size.15.control}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "15"
+          },
+          "property": "gap",
+          "token": "{radio.size.15.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "15"
+          },
+          "property": "font-size",
+          "token": "{radio.size.15.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "15"
+          },
+          "property": "line-height",
+          "token": "{radio.size.15.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "mark",
+          "variant": {
+            "size": "15"
+          },
+          "property": "size",
+          "token": "{radio.size.15.dot}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "property": "border-color",
+          "token": "{radio.unchecked.border}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "property": "background-color",
+          "token": "{radio.unchecked.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "state": "selected",
+          "property": "background-color",
+          "token": "{radio.checked.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "mark",
+          "state": "selected",
+          "property": "color",
+          "token": "{radio.checked.mark}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hover",
+          "property": "background-color",
+          "token": "{radio.unchecked.hover.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "pressed",
+          "property": "background-color",
+          "token": "{radio.unchecked.pressed.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hover",
+          "property": "background-color",
+          "token": "{radio.checked.state-layer}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hover",
+          "property": "opacity",
+          "token": "{radio.state-layer.opacity.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "pressed",
+          "property": "opacity",
+          "token": "{radio.state-layer.opacity.pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "state": "pressed",
+          "property": "scale",
+          "token": "{radio.pressed.scale}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{radio.focus.ring.inner.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{radio.focus.ring.outer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "state": "disabled",
+          "property": "background-color",
+          "token": "{radio.disabled.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "state": "disabled",
+          "property": "border-color",
+          "token": "{radio.disabled.border}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "state": "disabled",
+          "property": "background-color",
+          "token": "{radio.disabled.checked.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "mark",
+          "state": "disabled",
+          "property": "color",
+          "token": "{radio.disabled.mark}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "state": "invalid",
+          "property": "border-color",
+          "token": "{radio.invalid.border}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "state": "invalid",
+          "property": "background-color",
+          "token": "{radio.invalid.checked.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "property": "color",
+          "token": "{radio.label.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "state": "disabled",
+          "property": "color",
+          "token": "{radio.label.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "property": "transition-duration",
+          "token": "{radio.transition.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "control",
+          "property": "transition-timing-function",
+          "token": "{radio.transition.easing}",
+          "status": "placeholder"
+        },
+        {
+          "part": "mark",
+          "property": "transition-duration",
+          "token": "{radio.mark.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "mark",
+          "property": "transition-timing-function",
+          "token": "{radio.mark.easing}",
+          "status": "placeholder"
+        },
+        {
+          "part": "group",
+          "property": "gap",
+          "token": "{radio.group.gap}",
+          "status": "placeholder"
+        }
+      ],
+      "a11y": {
+        "role": "radio",
+        "name": "The item text (children) or aria-label when the text is hidden.",
+        "keyboard": "Tab focuses; Space toggles (checkbox) / arrow keys move the selection (radio group).",
+        "focus": "focus-visible double ring, as Button.",
+        "disabled": "isDisabled: not focusable, muted colors."
+      }
+    },
+    {
+      "id": "switch",
+      "name": "Switch",
+      "status": "placeholder",
+      "notes": "Switch (Evgeny, t62u): an on/off toggle that applies immediately. Sizes 16 / 20 / 24 (track height; used with text 11 / 13 / 15). States like Button (default, hover, pressed, focus-visible, disabled) × off / on. No text in the component: name it with aria-label or a visible label next to it. The thumb slides with the emphasized easing and stretches while pressed. Figma: Switch set (Size × State × Value). Rules: packages/spec/rules/switch.rules.md.",
+      "package": "@goodlam/react",
+      "exportName": "Switch",
+      "import": "@goodlam/react/switch",
+      "base": {
+        "library": "react-aria-components",
+        "exportName": "Switch",
+        "import": "react-aria-components/Switch",
+        "notes": "RAC Switch (role switch via a hidden checkbox input, Space toggles, form value)."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "RAC Switch label element wrapping the hidden input and the track.",
+          "element": "label",
+          "required": true
+        },
+        {
+          "id": "track",
+          "description": "Pill track with the state layer and the focus ring.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "layer",
+          "description": "State-layer overlay for hover and pressed.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "thumb",
+          "description": "White pill thumb with drop-shadow 1; slides to the end when on and stretches while pressed.",
+          "element": "span",
+          "required": true
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["16", "20", "24"],
+          "default": "20",
+          "status": "accepted",
+          "notes": "Evgeny (t62u): sizes 16 / 20 / 24. Track widths 28 / 36 / 44, thumbs 12 / 16 / 20 and the default 20 are derived."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "evgeny-t62u",
+          "description": "Off: light gray track, white thumb at the start (colors derived)."
+        },
+        {
+          "id": "hover",
+          "source": "evgeny-t62u",
+          "description": "State-layer overlay on the track, as Button. Values derived."
+        },
+        {
+          "id": "pressed",
+          "source": "evgeny-t62u",
+          "description": "Stronger overlay and the thumb stretches by 4 px (derived)."
+        },
+        {
+          "id": "focus-visible",
+          "source": "evgeny-t62u",
+          "description": "Double focus ring (inner surface + outer brand), as Button."
+        },
+        {
+          "id": "disabled",
+          "source": "evgeny-t62u",
+          "prop": "isDisabled",
+          "description": "Muted track and thumb (values derived)."
+        },
+        {
+          "id": "selected",
+          "source": "evgeny-t62u",
+          "prop": "isSelected",
+          "description": "On: black track, the thumb at the end (colors derived)."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "track",
+          "property": "border-radius",
+          "token": "{switch.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "property": "border-radius",
+          "token": "{switch.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "property": "padding",
+          "token": "{switch.track.padding}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "variant": {
+            "size": "16"
+          },
+          "property": "height",
+          "token": "{switch.size.16.track.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "variant": {
+            "size": "16"
+          },
+          "property": "width",
+          "token": "{switch.size.16.track.width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "variant": {
+            "size": "16"
+          },
+          "property": "size",
+          "token": "{switch.size.16.thumb}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "variant": {
+            "size": "16"
+          },
+          "property": "pressed-width",
+          "token": "{switch.size.16.thumb-pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "variant": {
+            "size": "20"
+          },
+          "property": "height",
+          "token": "{switch.size.20.track.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "variant": {
+            "size": "20"
+          },
+          "property": "width",
+          "token": "{switch.size.20.track.width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "variant": {
+            "size": "20"
+          },
+          "property": "size",
+          "token": "{switch.size.20.thumb}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "variant": {
+            "size": "20"
+          },
+          "property": "pressed-width",
+          "token": "{switch.size.20.thumb-pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "variant": {
+            "size": "24"
+          },
+          "property": "height",
+          "token": "{switch.size.24.track.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "variant": {
+            "size": "24"
+          },
+          "property": "width",
+          "token": "{switch.size.24.track.width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "variant": {
+            "size": "24"
+          },
+          "property": "size",
+          "token": "{switch.size.24.thumb}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "variant": {
+            "size": "24"
+          },
+          "property": "pressed-width",
+          "token": "{switch.size.24.thumb-pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "property": "background-color",
+          "token": "{switch.off.track}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "state": "selected",
+          "property": "background-color",
+          "token": "{switch.on.track}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "property": "background-color",
+          "token": "{switch.off.thumb}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "state": "selected",
+          "property": "background-color",
+          "token": "{switch.on.thumb}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "property": "box-shadow",
+          "token": "{switch.thumb.shadow}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hover",
+          "property": "background-color",
+          "token": "{switch.off.state-layer}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hover",
+          "property": "background-color",
+          "token": "{switch.on.state-layer}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hover",
+          "property": "opacity",
+          "token": "{switch.state-layer.opacity.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "pressed",
+          "property": "opacity",
+          "token": "{switch.state-layer.opacity.pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{switch.focus.ring.inner.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{switch.focus.ring.outer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "state": "disabled",
+          "property": "background-color",
+          "token": "{switch.disabled.off.track}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "state": "disabled",
+          "property": "background-color",
+          "token": "{switch.disabled.on.track}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "state": "disabled",
+          "property": "background-color",
+          "token": "{switch.disabled.thumb}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "property": "transition-duration",
+          "token": "{switch.transition.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "track",
+          "property": "transition-timing-function",
+          "token": "{switch.transition.easing}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "property": "transition-duration",
+          "token": "{switch.thumb.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "thumb",
+          "property": "transition-timing-function",
+          "token": "{switch.thumb.easing}",
+          "status": "placeholder"
+        }
+      ],
+      "a11y": {
+        "role": "switch",
+        "name": "aria-label, or aria-labelledby pointing at the visible text next to the switch (the component has no text).",
+        "keyboard": "Tab focuses; Space toggles.",
+        "focus": "focus-visible double ring on the track, as Button.",
+        "disabled": "isDisabled: not focusable, muted colors."
+      }
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "status": "placeholder",
+      "notes": "Avatar (Evgeny, t62u): a circle in sizes 20 / 24 / 28 / 32 / 40 / 48 / 64 / 128. Types: image, icon, text (a letter), crypto (a coin icon). Icon and text sit on an accent (black) or secondary (gray) background. Crypto coins come from an icon library passed in as an element (proposal: web3icons, MIT). Figma: Avatar set (Size × Type × Color) with an icon instance swap. Rules: packages/spec/rules/avatar.rules.md.",
+      "package": "@goodlam/react",
+      "exportName": "Avatar",
+      "import": "@goodlam/react/avatar",
+      "base": {
+        "library": "none",
+        "exportName": "Avatar",
+        "import": "@goodlam/react/avatar",
+        "notes": "Plain span + img (no RAC needed): role img with the person / coin name as aria-label, or the img alt."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "Circle that clips the content.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "image",
+          "description": "Image (type image); fades in when loaded; falls back to the letter on error.",
+          "element": "img",
+          "required": false
+        },
+        {
+          "id": "icon",
+          "description": "Icon (type icon), Figma instance swap.",
+          "element": "svg",
+          "required": false
+        },
+        {
+          "id": "letter",
+          "description": "One letter (type text), from children or the first letter of name.",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "coin",
+          "description": "Crypto coin icon filling the circle (type crypto).",
+          "element": "svg",
+          "required": false
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["20", "24", "28", "32", "40", "48", "64", "128"],
+          "default": "32",
+          "status": "accepted",
+          "notes": "Evgeny (t62u): sizes 20–128. Default 32 is derived."
+        },
+        "type": {
+          "values": ["image", "icon", "text", "crypto"],
+          "default": "text",
+          "status": "accepted",
+          "notes": "Evgeny (t62u): image, icon, text letter, crypto coin. Default text is derived."
+        },
+        "color": {
+          "values": ["accent", "secondary"],
+          "default": "secondary",
+          "status": "accepted",
+          "notes": "Evgeny (t62u): icon and text sit on accent or secondary. Default secondary is derived."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "evgeny-t62u",
+          "description": "Static; not interactive. Wrap in a link or button when it should act."
+        },
+        {
+          "id": "loading",
+          "source": "derived-primitives",
+          "description": "Image loading: placeholder fill, then the image fades in (derived)."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "border-radius",
+          "token": "{avatar.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "font-family",
+          "token": "{avatar.font.family}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "property": "font-weight",
+          "token": "{avatar.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "20"
+          },
+          "property": "size",
+          "token": "{avatar.size.20.box}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "20"
+          },
+          "property": "font-size",
+          "token": "{avatar.size.20.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "20"
+          },
+          "property": "line-height",
+          "token": "{avatar.size.20.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "20"
+          },
+          "property": "size",
+          "token": "{avatar.size.20.icon}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "24"
+          },
+          "property": "size",
+          "token": "{avatar.size.24.box}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "24"
+          },
+          "property": "font-size",
+          "token": "{avatar.size.24.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "24"
+          },
+          "property": "line-height",
+          "token": "{avatar.size.24.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "24"
+          },
+          "property": "size",
+          "token": "{avatar.size.24.icon}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "size",
+          "token": "{avatar.size.28.box}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "28"
+          },
+          "property": "font-size",
+          "token": "{avatar.size.28.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "28"
+          },
+          "property": "line-height",
+          "token": "{avatar.size.28.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "28"
+          },
+          "property": "size",
+          "token": "{avatar.size.28.icon}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "size",
+          "token": "{avatar.size.32.box}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "32"
+          },
+          "property": "font-size",
+          "token": "{avatar.size.32.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "32"
+          },
+          "property": "line-height",
+          "token": "{avatar.size.32.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "32"
+          },
+          "property": "size",
+          "token": "{avatar.size.32.icon}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "size",
+          "token": "{avatar.size.40.box}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "40"
+          },
+          "property": "font-size",
+          "token": "{avatar.size.40.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "40"
+          },
+          "property": "line-height",
+          "token": "{avatar.size.40.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "40"
+          },
+          "property": "size",
+          "token": "{avatar.size.40.icon}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "48"
+          },
+          "property": "size",
+          "token": "{avatar.size.48.box}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "48"
+          },
+          "property": "font-size",
+          "token": "{avatar.size.48.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "48"
+          },
+          "property": "line-height",
+          "token": "{avatar.size.48.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "48"
+          },
+          "property": "size",
+          "token": "{avatar.size.48.icon}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "64"
+          },
+          "property": "size",
+          "token": "{avatar.size.64.box}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "64"
+          },
+          "property": "font-size",
+          "token": "{avatar.size.64.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "64"
+          },
+          "property": "line-height",
+          "token": "{avatar.size.64.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "64"
+          },
+          "property": "size",
+          "token": "{avatar.size.64.icon}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "128"
+          },
+          "property": "size",
+          "token": "{avatar.size.128.box}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "128"
+          },
+          "property": "font-size",
+          "token": "{avatar.size.128.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "128"
+          },
+          "property": "line-height",
+          "token": "{avatar.size.128.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "128"
+          },
+          "property": "size",
+          "token": "{avatar.size.128.icon}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "color": "accent"
+          },
+          "property": "background-color",
+          "token": "{avatar.accent.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "color": "accent"
+          },
+          "property": "color",
+          "token": "{avatar.accent.foreground}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "color": "secondary"
+          },
+          "property": "background-color",
+          "token": "{avatar.secondary.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "color": "secondary"
+          },
+          "property": "color",
+          "token": "{avatar.secondary.foreground}",
+          "status": "placeholder"
+        },
+        {
+          "part": "image",
+          "variant": {
+            "type": "image"
+          },
+          "property": "background-color",
+          "token": "{avatar.image.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "image",
+          "property": "transition-duration",
+          "token": "{avatar.transition.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "image",
+          "property": "transition-timing-function",
+          "token": "{avatar.transition.easing}",
+          "status": "placeholder"
+        }
+      ],
+      "a11y": {
+        "role": "img",
+        "name": "name (person or coin) as aria-label, or the image alt. Decorative avatars next to a visible name pass aria-hidden.",
+        "keyboard": "Not focusable.",
+        "focus": "None of its own.",
+        "disabled": "Not applicable."
+      }
+    },
+    {
+      "id": "avatar-group",
+      "name": "AvatarGroup",
+      "status": "placeholder",
+      "notes": "AvatarGroup (Evgeny, t62u): up to 5 overlapping avatars; when there are more, the last one is a gray +N. Overlap 4 / 6 / 6 / 8 / 10 / 12 / 16 / 32 per size; a 2 px cut-out ring between avatars (4 px at 128), drawn as a mask so it works on any background. Figma: AvatarGroup (Size, Avatar 1–5 booleans, +N). Rules: packages/spec/rules/avatar-group.rules.md.",
+      "package": "@goodlam/react",
+      "exportName": "AvatarGroup",
+      "import": "@goodlam/react/avatar",
+      "base": {
+        "library": "none",
+        "exportName": "AvatarGroup",
+        "import": "@goodlam/react/avatar",
+        "notes": "Plain div role group; children are Avatar elements."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "Row of avatars (role group, aria-label).",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "item",
+          "description": "Each avatar; all but the last are masked with the cut-out ring.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "more",
+          "description": "+N circle when there are more than max avatars.",
+          "element": "span",
+          "required": false
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["20", "24", "28", "32", "40", "48", "64", "128"],
+          "default": "32",
+          "status": "accepted",
+          "notes": "Same sizes as Avatar (t62u)."
+        },
+        "max": {
+          "values": ["2", "3", "4", "5"],
+          "default": "5",
+          "status": "accepted",
+          "notes": "Evgeny (t62u): up to 5 avatars, the last one is +N."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "evgeny-t62u",
+          "description": "Static row."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "item",
+          "variant": {
+            "size": "20"
+          },
+          "property": "overlap",
+          "token": "{avatar.group.size.20.overlap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "20"
+          },
+          "property": "ring",
+          "token": "{avatar.group.size.20.ring}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "24"
+          },
+          "property": "overlap",
+          "token": "{avatar.group.size.24.overlap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "24"
+          },
+          "property": "ring",
+          "token": "{avatar.group.size.24.ring}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "28"
+          },
+          "property": "overlap",
+          "token": "{avatar.group.size.28.overlap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "28"
+          },
+          "property": "ring",
+          "token": "{avatar.group.size.28.ring}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "32"
+          },
+          "property": "overlap",
+          "token": "{avatar.group.size.32.overlap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "32"
+          },
+          "property": "ring",
+          "token": "{avatar.group.size.32.ring}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "40"
+          },
+          "property": "overlap",
+          "token": "{avatar.group.size.40.overlap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "40"
+          },
+          "property": "ring",
+          "token": "{avatar.group.size.40.ring}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "48"
+          },
+          "property": "overlap",
+          "token": "{avatar.group.size.48.overlap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "48"
+          },
+          "property": "ring",
+          "token": "{avatar.group.size.48.ring}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "64"
+          },
+          "property": "overlap",
+          "token": "{avatar.group.size.64.overlap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "64"
+          },
+          "property": "ring",
+          "token": "{avatar.group.size.64.ring}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "128"
+          },
+          "property": "overlap",
+          "token": "{avatar.group.size.128.overlap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "128"
+          },
+          "property": "ring",
+          "token": "{avatar.group.size.128.ring}",
+          "status": "placeholder"
+        },
+        {
+          "part": "more",
+          "property": "background-color",
+          "token": "{avatar.more.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "more",
+          "property": "color",
+          "token": "{avatar.more.foreground}",
+          "status": "placeholder"
+        }
+      ],
+      "a11y": {
+        "role": "group",
+        "name": "aria-label (for example “Project members”); the +N has an aria-label “N more”.",
+        "keyboard": "Not focusable.",
+        "focus": "None.",
+        "disabled": "Not applicable."
+      }
     }
   ]
 }

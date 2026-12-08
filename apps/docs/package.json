@@ -16,6 +16,7 @@
     "@goodlam/spec": "workspace:*",
     "@goodlam/tokens": "workspace:*",
     "@tabler/icons-react": "^3.55.0",
+    "@web3icons/react": "4.1.28",
     "cn": "^0.5.2",
     "fumadocs-core": "16.19.8",
     "fumadocs-mdx": "15.6.4",

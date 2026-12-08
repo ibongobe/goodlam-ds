@@ -498,6 +498,13 @@ const REACT_SOURCES = {
   button: "button.tsx",
   "text-field": "text-field.tsx",
   "text-area": "textarea.tsx",
+  avatar: "avatar.tsx",
+  "avatar-group": "avatar.tsx",
+  switch: "switch.tsx",
+  radio: "radio.tsx",
+  checkbox: "checkbox.tsx",
+  badge: "badge.tsx",
+  label: "label.tsx",
 };
 
 function readDestructuredDefaults(source, componentName) {
@@ -511,7 +518,7 @@ function readDestructuredDefaults(source, componentName) {
   const params = source.slice(open + 1, close);
   const defaults = {};
   for (const m of params.matchAll(
-    /(?:^|,)\s*([A-Za-z_$][\w$]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|(-?\d+(?:\.\d+)?))\s*(?=,|$)/g,
+    /(?:^|,)\s*([A-Za-z_$][\w$]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|(-?\d+(?:\.\d+)?|true|false))\s*(?=,|$)/g,
   )) {
     defaults[m[1]] = m[2] ?? m[3] ?? m[4];
   }

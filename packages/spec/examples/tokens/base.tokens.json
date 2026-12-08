@@ -2467,6 +2467,176 @@
           }
         }
       }
+    },
+    "red-alpha": {
+      "15": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.854902, 0.215686, 0.215686],
+          "hex": "#da3737",
+          "alpha": 0.15
+        },
+        "$description": "Red 500 (#da3737) at 15% alpha. Translucent tint for tinted badges (derived, proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "derived-primitives"
+          }
+        }
+      },
+      "25": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.854902, 0.215686, 0.215686],
+          "hex": "#da3737",
+          "alpha": 0.25
+        },
+        "$description": "Red 500 (#da3737) at 25% alpha. Translucent tint for tinted badges (derived, proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "derived-primitives"
+          }
+        }
+      }
+    },
+    "orange-alpha": {
+      "15": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.498039, 0.090196],
+          "hex": "#ff7f17",
+          "alpha": 0.15
+        },
+        "$description": "Orange 500 (#ff7f17) at 15% alpha. Translucent tint for tinted badges (derived, proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "derived-primitives"
+          }
+        }
+      },
+      "25": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.498039, 0.090196],
+          "hex": "#ff7f17",
+          "alpha": 0.25
+        },
+        "$description": "Orange 500 (#ff7f17) at 25% alpha. Translucent tint for tinted badges (derived, proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "derived-primitives"
+          }
+        }
+      }
+    },
+    "green-alpha": {
+      "15": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0, 0.8, 0.239216],
+          "hex": "#00cc3d",
+          "alpha": 0.15
+        },
+        "$description": "Green 500 (#00cc3d) at 15% alpha. Translucent tint for tinted badges (derived, proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "derived-primitives"
+          }
+        }
+      },
+      "25": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0, 0.8, 0.239216],
+          "hex": "#00cc3d",
+          "alpha": 0.25
+        },
+        "$description": "Green 500 (#00cc3d) at 25% alpha. Translucent tint for tinted badges (derived, proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "derived-primitives"
+          }
+        }
+      }
+    },
+    "violet-alpha": {
+      "15": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.529412, 0, 0.960784],
+          "hex": "#8700f5",
+          "alpha": 0.15
+        },
+        "$description": "Violet 500 (#8700f5) at 15% alpha. Translucent tint for tinted badges (derived, proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "derived-primitives"
+          }
+        }
+      },
+      "25": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.529412, 0, 0.960784],
+          "hex": "#8700f5",
+          "alpha": 0.25
+        },
+        "$description": "Violet 500 (#8700f5) at 25% alpha. Translucent tint for tinted badges (derived, proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "derived-primitives"
+          }
+        }
+      }
+    },
+    "blue-alpha": {
+      "15": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.278431, 0.239216, 1],
+          "hex": "#473dff",
+          "alpha": 0.15
+        },
+        "$description": "Blue 500 (#473dff) at 15% alpha. Translucent tint for tinted badges (derived, proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "derived-primitives"
+          }
+        }
+      },
+      "25": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.278431, 0.239216, 1],
+          "hex": "#473dff",
+          "alpha": 0.25
+        },
+        "$description": "Blue 500 (#473dff) at 25% alpha. Translucent tint for tinted badges (derived, proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "derived-primitives"
+          }
+        }
+      }
     }
   },
   "opacity": {
@@ -3416,6 +3586,22 @@
           "generatedBecause": "Stroke width taken from the size scale. The series stops at 8px."
         }
       }
+    },
+    "1-5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.5,
+        "unit": "px"
+      },
+      "$description": "Stroke 1.5px for controls in high contrast (Evgeny, t70u: checkbox / radio HC stroke is 1.5 px instead of 2). Accepted.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "evgeny-t70u",
+          "layer": "base",
+          "exception": true,
+          "notes": "Not a size-scale step; added for the high-contrast control stroke."
+        }
+      }
     }
   },
   "breakpoint": {
@@ -4343,6 +4529,20 @@
             "source": "evgeny-t62u",
             "layer": "base",
             "status": "accepted"
+          }
+        }
+      }
+    },
+    "scale": {
+      "pressed": {
+        "$type": "number",
+        "$value": 0.92,
+        "$description": "Pressed scale for small controls (checkbox, radio): a slight shrink while pressed. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "derived-primitives",
+            "layer": "base",
+            "status": "proposal"
           }
         }
       }

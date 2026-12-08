@@ -32,6 +32,9 @@ importers:
       '@tabler/icons-react':
         specifier: ^3.55.0
         version: 3.55.0(react@19.3.1)
+      '@web3icons/react':
+        specifier: 4.1.28
+        version: 4.1.28(react@19.3.1)
       cn:
         specifier: ^0.5.2
         version: 0.5.2
@@ -1596,6 +1599,14 @@ packages:
 
   '@vitest/utils@4.1.12':
     resolution: {integrity: sha512-Q3awXrwOfEV+qc3WmO5ONyE0yO7Q1gQ9/oyHxGLZ/pl7N3NO/ZztqQwKLuwMkV+CA1JYSIeO3gkHnRDIo4AVaA==}
+
+  '@web3icons/common@0.11.57':
+    resolution: {integrity: sha512-NfMBtchsM+W2ER/tvPl4oI5/ONB/zFgogIhPjr4d/ynkCDzGUnaDaLlrn3bqCASYBwghIFlijM49BoQnS3fF0A==}
+
+  '@web3icons/react@4.1.28':
+    resolution: {integrity: sha512-NxQin7myfDp2bsXrzALvRUaFZuocsYXojCKHUDl5LU1R8Ax2rH2oGxseFN7Dr4g/OUDCQmh/xWbiudwOozNNfw==}
+    peerDependencies:
+      react: ^18.0.0 || ^19.0.0
 
   '@yuku-core/binding-android-arm64@0.19.0':
     resolution: {integrity: sha512-wdL2XmTiZixAOaHk9Z0JJZ8u9Qm8d333Zjpc6gaxXFX+UR5BlsfxZ7a2+2Rm71pamppsPYGUGFq2oVLbh6DISw==}
@@ -4302,6 +4313,13 @@ snapshots:
       '@vitest/pretty-format': 4.1.12
       convert-source-map: 2.0.0
       tinyrainbow: 3.2.0
+
+  '@web3icons/common@0.11.57': {}
+
+  '@web3icons/react@4.1.28(react@19.3.1)':
+    dependencies:
+      '@web3icons/common': 0.11.57
+      react: 19.3.1
 
   '@yuku-core/binding-android-arm64@0.19.0':
     optional: true

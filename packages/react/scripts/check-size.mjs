@@ -28,6 +28,17 @@ const COMPONENTS = [
     out: "textarea.js",
     limitKb: 20,
   },
+  { name: "Label", entry: "src/label.tsx", out: "label.js", limitKb: 20 },
+  { name: "Badge", entry: "src/badge.tsx", out: "badge.js", limitKb: 20 },
+  {
+    name: "Checkbox",
+    entry: "src/checkbox.tsx",
+    out: "checkbox.js",
+    limitKb: 24,
+  },
+  { name: "Radio", entry: "src/radio.tsx", out: "radio.js", limitKb: 26 },
+  { name: "Switch", entry: "src/switch.tsx", out: "switch.js", limitKb: 21 },
+  { name: "Avatar", entry: "src/avatar.tsx", out: "avatar.js", limitKb: 20 },
 ];
 const method =
   "esbuild minify ESM, gzip -9, external react/react-dom, RAC + tailwind-variants included";

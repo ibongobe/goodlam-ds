@@ -721,49 +721,49 @@
         "color": {
           "default": {
             "$type": "color",
-            "$value": "{color.neutral.600}",
-            "$description": "High-contrast draft, generated automatically from WCAG 2 thresholds (text 7:1, secondary and muted 4.5:1). Step 600 was selected.",
+            "$value": "{color.neutral.1000}",
+            "$description": "High contrast: stronger than the base theme (was {color.neutral.600}, which was lower contrast than base). Proposal, primitives HC pass (Evgeny: high contrast makes colors more contrasting).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
                 "layer": "role",
-                "status": "draft"
+                "status": "proposal"
               }
             }
           },
           "secondary": {
             "$type": "color",
-            "$value": "{color.neutral.500}",
-            "$description": "High-contrast draft, generated automatically from WCAG 2 thresholds (text 7:1, secondary and muted 4.5:1). Step 500 was selected.",
+            "$value": "{color.neutral.750}",
+            "$description": "High contrast: stronger than the base theme (was {color.neutral.500}, which was lower contrast than base). Proposal, primitives HC pass (Evgeny: high contrast makes colors more contrasting).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
                 "layer": "role",
-                "status": "draft"
+                "status": "proposal"
               }
             }
           },
           "muted": {
             "$type": "color",
-            "$value": "{color.neutral.500}",
-            "$description": "High-contrast draft, generated automatically from WCAG 2 thresholds (text 7:1, secondary and muted 4.5:1). Step 500 was selected.",
+            "$value": "{color.neutral.600}",
+            "$description": "High contrast: stronger than the base theme (was {color.neutral.500}, which was lower contrast than base). Proposal, primitives HC pass (Evgeny: high contrast makes colors more contrasting).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
                 "layer": "role",
-                "status": "draft"
+                "status": "proposal"
               }
             }
           },
           "inverse": {
             "$type": "color",
-            "$value": "{color.neutral.300}",
-            "$description": "High-contrast draft, generated automatically from WCAG 2 thresholds (text 7:1, secondary and muted 4.5:1).",
+            "$value": "{color.neutral.0}",
+            "$description": "High contrast: stronger than the base theme (was {color.neutral.300}, which was lower contrast than base). Proposal, primitives HC pass (Evgeny: high contrast makes colors more contrasting).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
                 "layer": "role",
-                "status": "draft"
+                "status": "proposal"
               }
             }
           },
@@ -851,6 +851,749 @@
                     "source": "derived-t60u"
                   }
                 }
+              }
+            }
+          }
+        }
+      },
+      "label": {
+        "title": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.500}",
+              "$description": "Disabled title in light high contrast: stronger than base. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "description": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.500}",
+              "$description": "Disabled description in light high contrast: stronger than base. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        }
+      },
+      "badge": {
+        "neutral": {
+          "tinted": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral-alpha.30}",
+              "$description": "Light HC: stronger neutral tint. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.neutral.1000}",
+              "$description": "Light HC: black tinted text. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.neutral.750}",
+              "$description": "Light HC: darker bullet. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "filled": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.1000}",
+              "$description": "Light HC: pure black fill. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.neutral.0}",
+              "$description": "Light HC: pure white text. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.neutral.0}",
+              "$description": "Light HC: pure white bullet. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "danger": {
+          "filled": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.red.700}",
+              "$description": "Light HC: deeper fill so white text passes AA. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "tinted": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.red-alpha.25}",
+              "$description": "Light HC: stronger tint. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.red.750}",
+              "$description": "Light HC: darker tinted text. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.red.700}",
+              "$description": "Light HC: darker bullet. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "warning": {
+          "filled": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.orange.700}",
+              "$description": "Light HC: deeper fill so white text passes AA. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "tinted": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.orange-alpha.25}",
+              "$description": "Light HC: stronger tint. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.orange.750}",
+              "$description": "Light HC: darker tinted text. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.orange.700}",
+              "$description": "Light HC: darker bullet. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "success": {
+          "filled": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.green.700}",
+              "$description": "Light HC: deeper fill so white text passes AA. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "tinted": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.green-alpha.25}",
+              "$description": "Light HC: stronger tint. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.green.750}",
+              "$description": "Light HC: darker tinted text. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.green.700}",
+              "$description": "Light HC: darker bullet. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "violet": {
+          "filled": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.violet.700}",
+              "$description": "Light HC: deeper fill so white text passes AA. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "tinted": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.violet-alpha.25}",
+              "$description": "Light HC: stronger tint. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.violet.750}",
+              "$description": "Light HC: darker tinted text. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.violet.700}",
+              "$description": "Light HC: darker bullet. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "blue": {
+          "filled": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.blue.700}",
+              "$description": "Light HC: deeper fill so white text passes AA. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "tinted": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.blue-alpha.25}",
+              "$description": "Light HC: stronger tint. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.blue.750}",
+              "$description": "Light HC: darker tinted text. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.blue.700}",
+              "$description": "Light HC: darker bullet. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        }
+      },
+      "checkbox": {
+        "unchecked": {
+          "hover": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.150}",
+              "$description": "Light HC unselected hover: one step darker. Derived (proposal, t71u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.200}",
+              "$description": "Light HC unselected pressed. Derived (proposal, t71u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{fg.color.muted}",
+            "$description": "Light HC: the stroke is just darker (fg.color.muted, as the TextField stroke in Figma). Evgeny, t70u (Figma 131:433). Accepted.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t70u"
+              }
+            }
+          }
+        },
+        "checked": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.1000}",
+            "$description": "Light HC: pure black fill. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "disabled": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.neutral.400}",
+            "$description": "Light HC: stronger disabled border. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "checked": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.500}",
+              "$description": "Light HC: stronger disabled fill. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "invalid": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.red.700}",
+            "$description": "Light HC: deeper red. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "checked": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.red.700}",
+              "$description": "Light HC: deeper red fill. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "label": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.500}",
+              "$description": "Light HC: stronger disabled text. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "border": {
+          "width": {
+            "$type": "dimension",
+            "$value": "{border-width.1-5}",
+            "$description": "Light HC: 1.5 px stroke (Evgeny, t70u). Accepted.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t70u"
+              }
+            }
+          }
+        }
+      },
+      "radio": {
+        "unchecked": {
+          "hover": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.150}",
+              "$description": "Light HC unselected hover: one step darker. Derived (proposal, t71u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.200}",
+              "$description": "Light HC unselected pressed. Derived (proposal, t71u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{fg.color.muted}",
+            "$description": "Light HC: the stroke is just darker (fg.color.muted, as the TextField stroke in Figma). Evgeny, t70u (Figma 131:433). Accepted.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t70u"
+              }
+            }
+          }
+        },
+        "checked": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.1000}",
+            "$description": "Light HC: pure black fill. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "disabled": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.neutral.400}",
+            "$description": "Light HC: stronger disabled border. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "checked": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.500}",
+              "$description": "Light HC: stronger disabled fill. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "invalid": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.red.700}",
+            "$description": "Light HC: deeper red. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "checked": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.red.700}",
+              "$description": "Light HC: deeper red fill. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "label": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.500}",
+              "$description": "Light HC: stronger disabled text. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "border": {
+          "width": {
+            "$type": "dimension",
+            "$value": "{border-width.1-5}",
+            "$description": "Light HC: 1.5 px stroke (Evgeny, t70u). Accepted.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t70u"
+              }
+            }
+          }
+        }
+      },
+      "switch": {
+        "off": {
+          "track": {
+            "$type": "color",
+            "$value": "{color.neutral.400}",
+            "$description": "Light HC: darker off track (3.7:1 against the page and the thumb). Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "on": {
+          "track": {
+            "$type": "color",
+            "$value": "{color.neutral.1000}",
+            "$description": "Light HC: pure black on track. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "disabled": {
+          "off": {
+            "track": {
+              "$type": "color",
+              "$value": "{color.neutral.200}",
+              "$description": "Light HC: stronger disabled off track. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "on": {
+            "track": {
+              "$type": "color",
+              "$value": "{color.neutral.500}",
+              "$description": "Light HC: stronger disabled on track. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        }
+      },
+      "avatar": {
+        "accent": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.1000}",
+            "$description": "Light HC accent: pure black. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.neutral.0}",
+            "$description": "Light HC accent letter: white. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "secondary": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral-alpha.30}",
+            "$description": "Light HC secondary: stronger tint. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "more": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.200}",
+            "$description": "Light HC +N circle: darker. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{fg.color.default}",
+            "$description": "Light HC +N text: full contrast. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
               }
             }
           }

@@ -130,7 +130,24 @@ function rulesJsonList(): string {
   return ruleList(asArray(doc.rules));
 }
 
+/** Primitives with a rules MD (Label, Badge, Checkbox, Radio, Switch, Avatar). */
+const PRIMITIVES: Array<[id: string, name: string]> = [
+  ["label", "Label"],
+  ["badge", "Badge"],
+  ["checkbox", "Checkbox"],
+  ["radio", "Radio"],
+  ["switch", "Switch"],
+  ["avatar", "Avatar"],
+  ["avatar-group", "AvatarGroup"],
+];
+
 const PAGE_EXTRAS: Record<string, () => string> = {
+  ...Object.fromEntries(
+    PRIMITIVES.map(([id, name]) => [
+      `/docs/${id}`,
+      () => `## ${name} rules for agents\n\n${componentRulesMd(id)}`,
+    ]),
+  ),
   "/docs": () =>
     [
       "## For agents",
@@ -142,7 +159,13 @@ const PAGE_EXTRAS: Record<string, () => string> = {
       "- TextField rules for agents (source of truth): [/rules/text-field.rules.md](/rules/text-field.rules.md) (JSON mirror: [/rules/text-field.rules.json](/rules/text-field.rules.json)).",
       "- Textarea rules for agents (source of truth): [/rules/text-area.rules.md](/rules/text-area.rules.md) (JSON mirror: [/rules/text-area.rules.json](/rules/text-area.rules.json)).",
       "- Form layout rules for agents (source of truth): [/rules/form-layout.rules.md](/rules/form-layout.rules.md) (JSON mirror: [/rules/form-layout.rules.json](/rules/form-layout.rules.json)).",
+      ...PRIMITIVES.map(
+        ([id, name]) =>
+          `- ${name} rules for agents (source of truth): [/rules/${id}.rules.md](/rules/${id}.rules.md) (JSON mirror: [/rules/${id}.rules.json](/rules/${id}.rules.json)).`,
+      ),
     ].join("\n"),
+  "/docs/avatar": () =>
+    `## Avatar rules for agents\n\n${componentRulesMd("avatar")}\n\n## AvatarGroup rules for agents\n\n${componentRulesMd("avatar-group")}`,
   "/docs/button": () => `## Button rules for agents\n\n${buttonRulesMd()}`,
   "/docs/button-rules": () =>
     `## Button rules for agents\n\n${buttonRulesMd()}`,
@@ -239,6 +262,10 @@ export function llmsIndexExtras(): string {
     "- [Textarea rules machine mirror (.json)](/rules/text-area.rules.json): used by MCP `check_violations`",
     "- [Form layout rules for agents (.md)](/rules/form-layout.rules.md): source of truth for how inputs, text and buttons are laid out in forms — accepted 16 px vertical gap, proposals, rules, anti-patterns",
     "- [Form layout rules machine mirror (.json)](/rules/form-layout.rules.json): used by MCP `check_violations`",
+    ...PRIMITIVES.flatMap(([id, name]) => [
+      `- [${name} rules for agents (.md)](/rules/${id}.rules.md): source of truth for ${name} usage rules`,
+      `- [${name} rules machine mirror (.json)](/rules/${id}.rules.json): used by MCP \`check_violations\``,
+    ]),
     "- [Full text of all pages](/llms-full.txt)",
     "",
   ].join("\n");

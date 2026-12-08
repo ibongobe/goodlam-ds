@@ -1,0 +1,254 @@
+{
+  "$schema": "../../schemas/component-rules.schema.json",
+  "meta": {
+    "documentType": "component-rules",
+    "version": "0.1.0",
+    "status": "proposal",
+    "notes": "Machine mirror of packages/spec/rules/badge.rules.md, which is the source of truth for Badge placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+  },
+  "componentId": "badge",
+  "purpose": {
+    "summary": "Badge: a non-interactive rounded pill that shows a short status or a count. Sizes 16, 20, 24, 28; six colors; filled or tinted; optional leading bullet.",
+    "whenToUse": [
+      "A short status next to an item: Active, Failed, Draft.",
+      "A count on a tab, a filter or a multiselect (neutral filled, as the multiselect counter)."
+    ]
+  },
+  "whenNotToUse": [
+    {
+      "case": "Clickable filters or tags that can be removed: a Chip / Tag component (not designed yet; stop and ask)."
+    },
+    {
+      "case": "Long text or sentences: use body text or an inline message (proposal)."
+    },
+    {
+      "case": "Toggling a selection: use Tabs, a segmented control or a Checkbox (proposal)."
+    }
+  ],
+  "contentRules": [
+    {
+      "id": "badge-content-short",
+      "summary": "One or two words or a number. Sentence case, no trailing punctuation (proposal).",
+      "severity": "warning"
+    },
+    {
+      "id": "badge-content-real-copy",
+      "summary": "Real product statuses and counts; no “Badge” or lorem in shipped UI.",
+      "severity": "error"
+    }
+  ],
+  "do": [
+    "Pick the color by meaning (variant usage table).",
+    "Use the same size for badges in one row or list (proposal).",
+    "Use one appearance per area: filled for strong signals, tinted for calm lists (proposal)."
+  ],
+  "dont": [
+    "Do not restyle the badge (colors, radius, font size).",
+    "Do not make the badge clickable; it has no hover or focus states.",
+    "Do not mix filled and tinted badges in the same list (proposal)."
+  ],
+  "antiSlop": [
+    {
+      "id": "use-tokens-not-raw-values",
+      "howItApplies": "Every badge style comes from badge.* tokens; no raw px or hex in scenarios."
+    },
+    {
+      "id": "no-generic-lorem-in-states",
+      "howItApplies": "Examples use real product copy."
+    },
+    {
+      "id": "stop-on-missing-data",
+      "howItApplies": "If a needed size, state, color or copy is not in the system, stop and ask."
+    }
+  ],
+  "prohibitions": [
+    {
+      "id": "badge-tokens-only",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Badges use only the designed sizes (16, 20, 24, 28), colors (neutral, danger, warning, success, violet, blue) and appearances (filled, tinted). No custom colors, sizes or radius."
+    }
+  ],
+  "agentInstructions": {
+    "must": [
+      "Pass variant, appearance and size props; use bullet={false} to hide the bullet.",
+      "Give a bare count role=\"img\" and an aria-label, or visible context."
+    ],
+    "mustNot": [
+      "Set colors, sizes or radius with classes.",
+      "Wrap the badge in a button to make it clickable."
+    ],
+    "stopWhen": [
+      "A removable or clickable tag is needed: not designed yet.",
+      "A color outside the six variants is requested."
+    ]
+  },
+  "groupRules": [
+    {
+      "id": "badge-tokens-only",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Badges use only the designed sizes (16, 20, 24, 28), colors (neutral, danger, warning, success, violet, blue) and appearances (filled, tinted). No custom colors, sizes or radius.",
+      "rationale": "Evgeny (t62u): sizes 16/20/24/28, six colors, filled and tinted, rounded pills.",
+      "mcpCheck": "badge-tokens-only",
+      "do": {
+        "label": "Designed values",
+        "notes": "variant=\"warning\" appearance=\"tinted\" size=\"20\" — “Expiring”."
+      },
+      "dont": {
+        "label": "A custom pink 22 px badge",
+        "notes": "Not rendered: there is no pink or 22; a class override breaks the token contract."
+      }
+    },
+    {
+      "id": "badge-meaning-color",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Color carries meaning: danger for errors, warning for attention, success for done. Do not use a status color for decoration, and do not rely on color alone — the text says the status.",
+      "rationale": "WCAG 1.4.1 (use of color); consistent meaning across the product.",
+      "do": {
+        "label": "Status in words and color",
+        "notes": "success “Active”, danger “Failed”."
+      },
+      "dont": {
+        "label": "Color only",
+        "notes": "A red empty dot badge with no text and no label."
+      }
+    },
+    {
+      "id": "badge-count-label",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "A badge that shows only a number gets context: visible text next to it, or role=\"img\" with an aria-label (“3 unread”).",
+      "rationale": "A bare “3” is meaningless for screen readers.",
+      "do": {
+        "label": "Count with context",
+        "notes": "`<Badge role=\"img\" aria-label=\"3 selected\">3</Badge>` on a multiselect."
+      },
+      "dont": {
+        "label": "Bare number",
+        "notes": "A “12” badge with no label anywhere."
+      }
+    },
+    {
+      "id": "badge-filled-contrast",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Filled warning and success badges (white on orange 600 / green 600) are below AA 4.5:1 for small text; keep them short and pair them with the status word. High contrast uses step 700 and passes AA.",
+      "rationale": "Measured: white on orange 600 is 3.83:1, white on green 600 is 3.34:1 (Evgeny asked for solid orange and green; reported for review).",
+      "do": {
+        "label": "Short status",
+        "notes": "warning filled “Pending”."
+      },
+      "dont": {
+        "label": "Long text on a filled warning badge",
+        "notes": "“Payment method expires next week”."
+      }
+    },
+    {
+      "id": "badge-high-contrast",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
+      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). Badge has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
+      "do": {
+        "label": "Set the mode once on the root",
+        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
+      },
+      "dont": {
+        "label": "A per-component contrast prop",
+        "notes": "Not rendered: Badge has no contrast prop, and local color overrides break the theme-level mode."
+      }
+    },
+    {
+      "id": "badge-motion-tokens",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "Badge animates its appearance (fade + scale) and color changes with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
+      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "do": {
+        "label": "Keep the built-in transitions",
+        "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
+      },
+      "dont": {
+        "label": "A custom transition class",
+        "notes": "Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion."
+      }
+    }
+  ],
+  "docs": {
+    "fumadocsPath": "/docs/badge",
+    "notes": "Agent rules MD: packages/spec/rules/badge.rules.md, served at /rules/badge.rules.md; this JSON at /rules/badge.rules.json."
+  },
+  "variantUsage": [
+    {
+      "variant": "neutral",
+      "use": "Counts and neutral statuses (the multiselect counter look).",
+      "avoid": "Errors or warnings.",
+      "status": "accepted"
+    },
+    {
+      "variant": "danger",
+      "use": "Errors, failed, blocked.",
+      "avoid": "Decoration or brand accents.",
+      "status": "proposal"
+    },
+    {
+      "variant": "warning",
+      "use": "Needs attention, pending, expiring.",
+      "avoid": "Errors that block the user.",
+      "status": "proposal"
+    },
+    {
+      "variant": "success",
+      "use": "Done, active, healthy.",
+      "avoid": "Neutral counts.",
+      "status": "proposal"
+    },
+    {
+      "variant": "violet",
+      "use": "Categories without a status meaning (beta, new).",
+      "avoid": "Statuses that have a semantic color.",
+      "status": "proposal"
+    },
+    {
+      "variant": "blue",
+      "use": "Informational categories (info, update).",
+      "avoid": "Statuses that have a semantic color.",
+      "status": "proposal"
+    }
+  ],
+  "sizeUsage": [
+    {
+      "size": "16",
+      "use": "Dense tables and counters next to 11 px text.",
+      "avoid": "Body text rows.",
+      "status": "proposal"
+    },
+    {
+      "size": "20",
+      "use": "Default: lists, tabs and cards with 13 px text.",
+      "avoid": "",
+      "status": "proposal"
+    },
+    {
+      "size": "24",
+      "use": "Headers and toolbars with 32–40 px controls.",
+      "avoid": "Dense tables.",
+      "status": "proposal"
+    },
+    {
+      "size": "28",
+      "use": "Large headers and hero rows with 40–48 px controls.",
+      "avoid": "Inside lists.",
+      "status": "proposal"
+    }
+  ]
+}

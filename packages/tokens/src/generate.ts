@@ -568,9 +568,32 @@ export function generateTokensCss(doc: TokensDocument): string {
       const overlay = collectLayers(themeDoc?.layers);
       const merged = new Map(defaults);
       for (const [path, token] of overlay) merged.set(path, token);
-      const changed = [...overlay.keys()].filter(
+      const overridden = [...overlay.keys()].filter(
         (path) => !THEME_SKIP.has(path),
       );
+      // Re-declare alias-valued role/component tokens in every theme block so
+      // a nested [data-theme] / [data-mode] subtree re-resolves them against
+      // its own role values (custom properties inherit computed values).
+      // Only tokens whose alias chain reaches a token overridden here.
+      const overriddenSet = new Set(overridden);
+      const dirty = new Set(overridden);
+      const candidates = [...rolePaths, ...componentPaths].filter(
+        (path) => !overriddenSet.has(path) && !THEME_SKIP.has(path),
+      );
+      const reAliased: string[] = [];
+      let grew = true;
+      while (grew) {
+        grew = false;
+        for (const path of candidates) {
+          if (dirty.has(path)) continue;
+          const value = merged.get(path)?.$value;
+          if (!isAlias(value) || !dirty.has(aliasPath(value))) continue;
+          dirty.add(path);
+          reAliased.push(path);
+          grew = true;
+        }
+      }
+      const changed = [...overridden, ...reAliased];
       const decls: string[] = [];
       if (overlay.has(ON_BRAND_TOKEN_PATH)) {
         const token = overlay.get(ON_BRAND_TOKEN_PATH);
