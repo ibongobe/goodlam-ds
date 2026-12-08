@@ -2237,6 +2237,23 @@
             }
           }
         }
+      },
+      "tabs": {
+        "underline": {
+          "track": {
+            "color": {
+              "$type": "color",
+              "$value": "{fg.color.muted}",
+              "$description": "Dark: the track like the Popover divider. High contrast: stronger.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-tabs"
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

@@ -1412,6 +1412,23 @@
             }
           }
         }
+      },
+      "tabs": {
+        "underline": {
+          "track": {
+            "color": {
+              "$type": "color",
+              "$value": "{color.neutral.800}",
+              "$description": "Dark: the track like the Popover divider.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-tabs"
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

@@ -236,6 +236,7 @@ const SIZED = new Set([
   "text-area",
   "select",
   "multiselect",
+  "tabs",
 ]);
 
 type SizeRow = { icon?: number };
@@ -854,7 +855,7 @@ type StrictCheck = {
 
 /**
  * STRICT rules of the primitives (Label, Badge, Checkbox, Radio, Switch,
- * Avatar, Hotkey, ListItem, Popover) that MCP can check from a component description. Rule ids match the
+ * Avatar, Hotkey, ListItem, Popover, Select, Multiselect, Tabs) that MCP can check from a component description. Rule ids match the
  * prohibitions in component-rules/<id>.rules.json.
  */
 export const STRICT_CHECKS: Record<string, StrictCheck> = {
@@ -908,6 +909,10 @@ export const STRICT_CHECKS: Record<string, StrictCheck> = {
   multiselect: {
     axes: { size: "multiselect-field-tokens" },
     overrides: "multiselect-field-tokens",
+  },
+  tabs: {
+    axes: { variant: "tabs-tokens-only", size: "tabs-tokens-only" },
+    overrides: "tabs-tokens-only",
   },
 };
 

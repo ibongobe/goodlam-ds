@@ -86,7 +86,7 @@
   {
     "name": "ListPopover",
     "path": "dist/list-popover.js",
-    "limit": "69 kB",
+    "limit": "72 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
   },
@@ -100,7 +100,14 @@
   {
     "name": "Multiselect",
     "path": "dist/multiselect.js",
-    "limit": "73 kB",
+    "limit": "75 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Tabs",
+    "path": "dist/tabs.js",
+    "limit": "41 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
   }

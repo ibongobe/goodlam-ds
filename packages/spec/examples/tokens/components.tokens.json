@@ -9291,12 +9291,12 @@
     "tabs": {
       "gap": {
         "$type": "dimension",
-        "$value": "{size.16}",
-        "$description": "Gap between the simple tabs. Derived (proposal).",
+        "$value": "{tabs.underline.size.36.gap}",
+        "$description": "ListPopover tabs: alias of the Goodlam Tabs underline, size 36 (tabs.underline.size.36.gap). The ListPopover renders <Tabs variant=\"underline\" size=\"36\"> and maps these onto the Tabs variables.",
         "$extensions": {
           "com.goodlam": {
             "layer": "component",
-            "source": "derived-menu",
+            "source": "derived-tabs",
             "figma": "popover/tabs/gap"
           }
         }
@@ -9304,24 +9304,24 @@
       "font": {
         "size": {
           "$type": "dimension",
-          "$value": "{typography.size.body-secondary}",
-          "$description": "Tab text size.",
+          "$value": "{tabs.size.36.font.size}",
+          "$description": "ListPopover tabs: alias of the Goodlam Tabs underline, size 36 (tabs.size.36.font.size). The ListPopover renders <Tabs variant=\"underline\" size=\"36\"> and maps these onto the Tabs variables.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "derived-menu",
+              "source": "derived-tabs",
               "figma": "popover/tabs/font/size"
             }
           }
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": "{font.weight.medium}",
-          "$description": "Tab text weight.",
+          "$value": "{tabs.font.weight}",
+          "$description": "ListPopover tabs: alias of the Goodlam Tabs underline, size 36 (tabs.font.weight). The ListPopover renders <Tabs variant=\"underline\" size=\"36\"> and maps these onto the Tabs variables.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "derived-menu",
+              "source": "derived-tabs",
               "figma": "popover/tabs/font/weight"
             }
           }
@@ -9329,25 +9329,25 @@
       },
       "line-height": {
         "$type": "dimension",
-        "$value": "{typography.line-height.body-secondary}",
-        "$description": "Tab text line height.",
+        "$value": "{tabs.size.36.line-height}",
+        "$description": "ListPopover tabs: alias of the Goodlam Tabs underline, size 36 (tabs.size.36.line-height). The ListPopover renders <Tabs variant=\"underline\" size=\"36\"> and maps these onto the Tabs variables.",
         "$extensions": {
           "com.goodlam": {
             "layer": "component",
-            "source": "derived-menu",
+            "source": "derived-tabs",
             "figma": "popover/tabs/line-height"
           }
         }
       },
-      "padding-block": {
+      "height": {
         "$type": "dimension",
-        "$value": "{size.8}",
-        "$description": "Tab top / bottom padding.",
+        "$value": "{tabs.size.36.height}",
+        "$description": "ListPopover tab height: alias of the Tabs size 36 height (36 px = the old 8 px padding + 20 px line).",
         "$extensions": {
           "com.goodlam": {
             "layer": "component",
-            "source": "derived-menu",
-            "figma": "popover/tabs/padding-block"
+            "source": "derived-tabs",
+            "figma": "popover/tabs/height"
           }
         }
       },
@@ -9355,24 +9355,24 @@
         "color": {
           "default": {
             "$type": "color",
-            "$value": "{fg.color.secondary}",
-            "$description": "Unselected tab text.",
+            "$value": "{tabs.underline.foreground.color.default}",
+            "$description": "ListPopover tabs: alias of the Goodlam Tabs underline, size 36 (tabs.underline.foreground.color.default). The ListPopover renders <Tabs variant=\"underline\" size=\"36\"> and maps these onto the Tabs variables.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-menu",
+                "source": "derived-tabs",
                 "figma": "popover/tabs/foreground/color/default"
               }
             }
           },
           "selected": {
             "$type": "color",
-            "$value": "{fg.color.default}",
-            "$description": "Selected tab text.",
+            "$value": "{tabs.underline.foreground.color.selected}",
+            "$description": "ListPopover tabs: alias of the Goodlam Tabs underline, size 36 (tabs.underline.foreground.color.selected). The ListPopover renders <Tabs variant=\"underline\" size=\"36\"> and maps these onto the Tabs variables.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-menu",
+                "source": "derived-tabs",
                 "figma": "popover/tabs/foreground/color/selected"
               }
             }
@@ -9382,24 +9382,24 @@
       "indicator": {
         "color": {
           "$type": "color",
-          "$value": "{fg.color.default}",
-          "$description": "Selected tab underline (simple tabs until the Tabs component).",
+          "$value": "{tabs.underline.indicator.color}",
+          "$description": "ListPopover tabs: alias of the Goodlam Tabs underline, size 36 (tabs.underline.indicator.color). The ListPopover renders <Tabs variant=\"underline\" size=\"36\"> and maps these onto the Tabs variables.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "derived-menu",
+              "source": "derived-tabs",
               "figma": "popover/tabs/indicator/color"
             }
           }
         },
         "width": {
           "$type": "dimension",
-          "$value": "{border-width.2}",
-          "$description": "Selected tab underline thickness.",
+          "$value": "{tabs.underline.indicator.width}",
+          "$description": "ListPopover tabs: alias of the Goodlam Tabs underline, size 36 (tabs.underline.indicator.width). The ListPopover renders <Tabs variant=\"underline\" size=\"36\"> and maps these onto the Tabs variables.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "derived-menu",
+              "source": "derived-tabs",
               "figma": "popover/tabs/indicator/width"
             }
           }
@@ -11084,6 +11084,1152 @@
               "source": "derived-select",
               "figma": "select/option/check/color"
             }
+          }
+        }
+      }
+    }
+  },
+  "tabs": {
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{button.font.family}",
+        "$description": "Tab label font: the Button font (alias; Evgeny t74u: a tab has Button properties).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t74u",
+            "figma": "tabs/font/family"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{button.font.weight}",
+        "$description": "Tab label weight: the Button weight, medium (alias).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t74u",
+            "figma": "tabs/font/weight"
+          }
+        }
+      }
+    },
+    "size": {
+      "48": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{button.size.48.height}",
+          "$description": "Tab size 48: the Button size 48 height (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/48/height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{button.size.48.padding-inline}",
+          "$description": "Tab size 48: the Button size 48 padding-inline (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/48/padding-inline"
+            }
+          }
+        },
+        "label": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{button.size.48.label.padding-inline}",
+            "$description": "Tab size 48: the Button size 48 label padding-inline (alias; Evgeny t74u: the Button sizes).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/size/48/label/padding-inline"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{button.size.48.gap}",
+          "$description": "Tab size 48: the Button size 48 gap (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/48/gap"
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{button.size.48.icon.size}",
+            "$description": "Tab size 48: the Button size 48 icon size (alias; Evgeny t74u: the Button sizes).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/size/48/icon/size"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{button.size.48.font.size}",
+            "$description": "Tab size 48: the Button size 48 font size (alias; Evgeny t74u: the Button sizes).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/size/48/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{button.size.48.line-height}",
+          "$description": "Tab size 48: the Button size 48 line-height (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/48/line-height"
+            }
+          }
+        }
+      },
+      "44": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{button.size.44.height}",
+          "$description": "Tab size 44: the Button size 44 height (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/44/height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{button.size.44.padding-inline}",
+          "$description": "Tab size 44: the Button size 44 padding-inline (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/44/padding-inline"
+            }
+          }
+        },
+        "label": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{button.size.44.label.padding-inline}",
+            "$description": "Tab size 44: the Button size 44 label padding-inline (alias; Evgeny t74u: the Button sizes).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/size/44/label/padding-inline"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{button.size.44.gap}",
+          "$description": "Tab size 44: the Button size 44 gap (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/44/gap"
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{button.size.44.icon.size}",
+            "$description": "Tab size 44: the Button size 44 icon size (alias; Evgeny t74u: the Button sizes).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/size/44/icon/size"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{button.size.44.font.size}",
+            "$description": "Tab size 44: the Button size 44 font size (alias; Evgeny t74u: the Button sizes).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/size/44/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{button.size.44.line-height}",
+          "$description": "Tab size 44: the Button size 44 line-height (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/44/line-height"
+            }
+          }
+        }
+      },
+      "40": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{button.size.40.height}",
+          "$description": "Tab size 40: the Button size 40 height (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/40/height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{button.size.40.padding-inline}",
+          "$description": "Tab size 40: the Button size 40 padding-inline (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/40/padding-inline"
+            }
+          }
+        },
+        "label": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{button.size.40.label.padding-inline}",
+            "$description": "Tab size 40: the Button size 40 label padding-inline (alias; Evgeny t74u: the Button sizes).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/size/40/label/padding-inline"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{button.size.40.gap}",
+          "$description": "Tab size 40: the Button size 40 gap (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/40/gap"
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{button.size.40.icon.size}",
+            "$description": "Tab size 40: the Button size 40 icon size (alias; Evgeny t74u: the Button sizes).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/size/40/icon/size"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{button.size.40.font.size}",
+            "$description": "Tab size 40: the Button size 40 font size (alias; Evgeny t74u: the Button sizes).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/size/40/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{button.size.40.line-height}",
+          "$description": "Tab size 40: the Button size 40 line-height (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/40/line-height"
+            }
+          }
+        }
+      },
+      "36": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{button.size.36.height}",
+          "$description": "Tab size 36: the Button size 36 height (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/36/height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{button.size.36.padding-inline}",
+          "$description": "Tab size 36: the Button size 36 padding-inline (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/36/padding-inline"
+            }
+          }
+        },
+        "label": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{button.size.36.label.padding-inline}",
+            "$description": "Tab size 36: the Button size 36 label padding-inline (alias; Evgeny t74u: the Button sizes).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/size/36/label/padding-inline"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{button.size.36.gap}",
+          "$description": "Tab size 36: the Button size 36 gap (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/36/gap"
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{button.size.36.icon.size}",
+            "$description": "Tab size 36: the Button size 36 icon size (alias; Evgeny t74u: the Button sizes).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/size/36/icon/size"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{button.size.36.font.size}",
+            "$description": "Tab size 36: the Button size 36 font size (alias; Evgeny t74u: the Button sizes).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/size/36/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{button.size.36.line-height}",
+          "$description": "Tab size 36: the Button size 36 line-height (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/36/line-height"
+            }
+          }
+        }
+      },
+      "32": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{button.size.32.height}",
+          "$description": "Tab size 32: the Button size 32 height (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/32/height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{button.size.32.padding-inline}",
+          "$description": "Tab size 32: the Button size 32 padding-inline (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/32/padding-inline"
+            }
+          }
+        },
+        "label": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{button.size.32.label.padding-inline}",
+            "$description": "Tab size 32: the Button size 32 label padding-inline (alias; Evgeny t74u: the Button sizes).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/size/32/label/padding-inline"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{button.size.32.gap}",
+          "$description": "Tab size 32: the Button size 32 gap (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/32/gap"
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{button.size.32.icon.size}",
+            "$description": "Tab size 32: the Button size 32 icon size (alias; Evgeny t74u: the Button sizes).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/size/32/icon/size"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{button.size.32.font.size}",
+            "$description": "Tab size 32: the Button size 32 font size (alias; Evgeny t74u: the Button sizes).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/size/32/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{button.size.32.line-height}",
+          "$description": "Tab size 32: the Button size 32 line-height (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/32/line-height"
+            }
+          }
+        }
+      },
+      "28": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{button.size.28.height}",
+          "$description": "Tab size 28: the Button size 28 height (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/28/height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{button.size.28.padding-inline}",
+          "$description": "Tab size 28: the Button size 28 padding-inline (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/28/padding-inline"
+            }
+          }
+        },
+        "label": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{button.size.28.label.padding-inline}",
+            "$description": "Tab size 28: the Button size 28 label padding-inline (alias; Evgeny t74u: the Button sizes).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/size/28/label/padding-inline"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{button.size.28.gap}",
+          "$description": "Tab size 28: the Button size 28 gap (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/28/gap"
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{button.size.28.icon.size}",
+            "$description": "Tab size 28: the Button size 28 icon size (alias; Evgeny t74u: the Button sizes).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/size/28/icon/size"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{button.size.28.font.size}",
+            "$description": "Tab size 28: the Button size 28 font size (alias; Evgeny t74u: the Button sizes).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/size/28/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{button.size.28.line-height}",
+          "$description": "Tab size 28: the Button size 28 line-height (alias; Evgeny t74u: the Button sizes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/size/28/line-height"
+            }
+          }
+        }
+      }
+    },
+    "underline": {
+      "size": {
+        "48": {
+          "gap": {
+            "$type": "dimension",
+            "$value": "{size.24}",
+            "$description": "Underline tabs, size 48: space between tabs (no side padding; the indicator spans the label). Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tabs",
+                "figma": "tabs/underline/size/48/gap"
+              }
+            }
+          }
+        },
+        "44": {
+          "gap": {
+            "$type": "dimension",
+            "$value": "{size.24}",
+            "$description": "Underline tabs, size 44: space between tabs (no side padding; the indicator spans the label). Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tabs",
+                "figma": "tabs/underline/size/44/gap"
+              }
+            }
+          }
+        },
+        "40": {
+          "gap": {
+            "$type": "dimension",
+            "$value": "{size.20}",
+            "$description": "Underline tabs, size 40: space between tabs (no side padding; the indicator spans the label). Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tabs",
+                "figma": "tabs/underline/size/40/gap"
+              }
+            }
+          }
+        },
+        "36": {
+          "gap": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "Underline tabs, size 36: space between tabs (no side padding; the indicator spans the label). Derived (proposal). Matches the 16 px of the ListPopover tabs.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tabs",
+                "figma": "tabs/underline/size/36/gap"
+              }
+            }
+          }
+        },
+        "32": {
+          "gap": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "Underline tabs, size 32: space between tabs (no side padding; the indicator spans the label). Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tabs",
+                "figma": "tabs/underline/size/32/gap"
+              }
+            }
+          }
+        },
+        "28": {
+          "gap": {
+            "$type": "dimension",
+            "$value": "{size.12}",
+            "$description": "Underline tabs, size 28: space between tabs (no side padding; the indicator spans the label). Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tabs",
+                "figma": "tabs/underline/size/28/gap"
+              }
+            }
+          }
+        }
+      },
+      "foreground": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{fg.color.secondary}",
+            "$description": "Underline: unselected label (secondary text). Derived (proposal); matches the ListPopover tabs.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tabs",
+                "figma": "tabs/underline/foreground/color/default"
+              }
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{fg.color.default}",
+            "$description": "Underline: hovered label. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tabs",
+                "figma": "tabs/underline/foreground/color/hover"
+              }
+            }
+          },
+          "selected": {
+            "$type": "color",
+            "$value": "{fg.color.default}",
+            "$description": "Underline: selected label. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tabs",
+                "figma": "tabs/underline/foreground/color/selected"
+              }
+            }
+          }
+        }
+      },
+      "indicator": {
+        "color": {
+          "$type": "color",
+          "$value": "{fg.color.default}",
+          "$description": "Underline: the selected indicator line. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tabs",
+              "figma": "tabs/underline/indicator/color"
+            }
+          }
+        },
+        "width": {
+          "$type": "dimension",
+          "$value": "{border-width.2}",
+          "$description": "Underline: indicator thickness, 2 px. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tabs",
+              "figma": "tabs/underline/indicator/width"
+            }
+          }
+        }
+      },
+      "track": {
+        "color": {
+          "$type": "color",
+          "$value": "{color.neutral.75}",
+          "$description": "Underline: the line under the whole tab list (same values as the Popover divider). Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tabs",
+              "figma": "tabs/underline/track/color"
+            }
+          }
+        },
+        "width": {
+          "$type": "dimension",
+          "$value": "{border-width.1}",
+          "$description": "Underline: track thickness, 1 px. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tabs",
+              "figma": "tabs/underline/track/width"
+            }
+          }
+        }
+      }
+    },
+    "pills": {
+      "size": {
+        "48": {
+          "gap": {
+            "$type": "dimension",
+            "$value": "{size.8}",
+            "$description": "Pill tabs, size 48: space between pills. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tabs",
+                "figma": "tabs/pills/size/48/gap"
+              }
+            }
+          }
+        },
+        "44": {
+          "gap": {
+            "$type": "dimension",
+            "$value": "{size.8}",
+            "$description": "Pill tabs, size 44: space between pills. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tabs",
+                "figma": "tabs/pills/size/44/gap"
+              }
+            }
+          }
+        },
+        "40": {
+          "gap": {
+            "$type": "dimension",
+            "$value": "{size.6}",
+            "$description": "Pill tabs, size 40: space between pills. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tabs",
+                "figma": "tabs/pills/size/40/gap"
+              }
+            }
+          }
+        },
+        "36": {
+          "gap": {
+            "$type": "dimension",
+            "$value": "{size.6}",
+            "$description": "Pill tabs, size 36: space between pills. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tabs",
+                "figma": "tabs/pills/size/36/gap"
+              }
+            }
+          }
+        },
+        "32": {
+          "gap": {
+            "$type": "dimension",
+            "$value": "{size.4}",
+            "$description": "Pill tabs, size 32: space between pills. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tabs",
+                "figma": "tabs/pills/size/32/gap"
+              }
+            }
+          }
+        },
+        "28": {
+          "gap": {
+            "$type": "dimension",
+            "$value": "{size.4}",
+            "$description": "Pill tabs, size 28: space between pills. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tabs",
+                "figma": "tabs/pills/size/28/gap"
+              }
+            }
+          }
+        }
+      },
+      "border": {
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.full}",
+          "$description": "Pills: fully rounded, like the Button pill shape (Evgeny t74u: rounded pills).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/pills/border/radius"
+            }
+          }
+        }
+      },
+      "background": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{button.secondary.background.color.default}",
+            "$description": "Pills: unselected tabs are gray — the secondary Button fill (alias; Evgeny t74u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/pills/background/color/default"
+              }
+            }
+          },
+          "selected": {
+            "$type": "color",
+            "$value": "{button.accent.background.color.default}",
+            "$description": "Pills: the selected tab is dark — the accent Button fill, black in light, white in dark (alias; Evgeny t74u). Drawn by the sliding indicator.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/pills/background/color/selected"
+              }
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{button.secondary.background.color.disabled}",
+            "$description": "Pills: disabled tab fill (alias of Button).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tabs",
+                "figma": "tabs/pills/background/color/disabled"
+              }
+            }
+          }
+        }
+      },
+      "foreground": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{button.secondary.foreground.color.default}",
+            "$description": "Pills: unselected label (alias of the secondary Button text; Evgeny t74u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/pills/foreground/color/default"
+              }
+            }
+          },
+          "selected": {
+            "$type": "color",
+            "$value": "{button.accent.foreground.color.default}",
+            "$description": "Pills: selected label on the dark pill (alias of the accent Button text; Evgeny t74u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t74u",
+                "figma": "tabs/pills/foreground/color/selected"
+              }
+            }
+          }
+        }
+      },
+      "count": {
+        "background": {
+          "color": {
+            "selected": {
+              "$type": "color",
+              "$value": "{button.accent.foreground.color.default}",
+              "$description": "Pills: the count Badge on the selected (dark) pill turns light so it stays visible. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-tabs",
+                  "figma": "tabs/pills/count/background/color/selected"
+                }
+              }
+            }
+          }
+        },
+        "foreground": {
+          "color": {
+            "selected": {
+              "$type": "color",
+              "$value": "{button.accent.background.color.default}",
+              "$description": "Pills: count text on the selected pill. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-tabs",
+                  "figma": "tabs/pills/count/foreground/color/selected"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "slot": {
+      "gap": {
+        "$type": "dimension",
+        "$value": "{size.8}",
+        "$description": "Space between the tab list and the right slot (overflow control). Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-tabs",
+            "figma": "tabs/slot/gap"
+          }
+        }
+      }
+    },
+    "foreground": {
+      "color": {
+        "disabled": {
+          "$type": "color",
+          "$value": "{button.accent.foreground.color.disabled}",
+          "$description": "Disabled tab label and icon (alias of Button).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tabs",
+              "figma": "tabs/foreground/color/disabled"
+            }
+          }
+        }
+      }
+    },
+    "state-layer": {
+      "color": {
+        "$type": "color",
+        "$value": "{button.secondary.state-layer.color}",
+        "$description": "Pills: hover / press overlay (alias of the secondary Button).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-tabs",
+            "figma": "tabs/state-layer/color"
+          }
+        }
+      },
+      "opacity": {
+        "hover": {
+          "$type": "number",
+          "$value": "{state-layer.opacity.hover}",
+          "$description": "Overlay opacity on hover.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tabs",
+              "figma": "tabs/state-layer/opacity/hover"
+            }
+          }
+        },
+        "pressed": {
+          "$type": "number",
+          "$value": "{state-layer.opacity.pressed}",
+          "$description": "Overlay opacity while pressed.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tabs",
+              "figma": "tabs/state-layer/opacity/pressed"
+            }
+          }
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "inner": {
+          "color": {
+            "$type": "color",
+            "$value": "{button.accent.focus.ring.inner.color}",
+            "$description": "Keyboard focus ring inner color (alias of Button).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tabs",
+                "figma": "tabs/focus/ring/inner/color"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{button.accent.focus.ring.inner.width}",
+            "$description": "Keyboard focus ring inner width (alias of Button).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tabs",
+                "figma": "tabs/focus/ring/inner/width"
+              }
+            }
+          }
+        },
+        "outer": {
+          "color": {
+            "$type": "color",
+            "$value": "{button.accent.focus.ring.outer.color}",
+            "$description": "Keyboard focus ring outer color (alias of Button).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tabs",
+                "figma": "tabs/focus/ring/outer/color"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{button.accent.focus.ring.outer.width}",
+            "$description": "Keyboard focus ring outer width (alias of Button).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tabs",
+                "figma": "tabs/focus/ring/outer/width"
+              }
+            }
+          }
+        }
+      }
+    },
+    "indicator": {
+      "transition": {
+        "duration": {
+          "$type": "duration",
+          "$value": "{motion.duration.base}",
+          "$description": "The indicator (underline or dark pill) slides to the new tab: movement, base duration (Evgeny t74u: an animated indicator; reduced motion makes it instant).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/indicator/transition/duration"
+            }
+          }
+        },
+        "easing": {
+          "$type": "cubicBezier",
+          "$value": "{motion.easing.emphasized}",
+          "$description": "Emphasized easing: the slide is movement (motion rule).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t74u",
+              "figma": "tabs/indicator/transition/easing"
+            }
+          }
+        }
+      }
+    },
+    "transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.fast}",
+        "$description": "Label color, fill and overlay changes.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-tabs",
+            "figma": "tabs/transition/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}",
+        "$description": "Standard easing for color and state changes.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-tabs",
+            "figma": "tabs/transition/easing"
           }
         }
       }

@@ -29,6 +29,8 @@ const PRIMITIVES = [
 ];
 /** Token prefix per component (AvatarGroup tokens live under avatar.group.*). */
 const PREFIX: Record<string, string> = { "avatar-group": "avatar.group." };
+/** Documented component-to-component aliases: popover.tabs.* alias the Tabs tokens. */
+const COMPONENT_ALIAS: Record<string, string> = { popover: "tabs." };
 
 describe.each(PRIMITIVES)("%s (primitives)", (id) => {
   it("returns the rules MD, JSON mirror and API contract", () => {
@@ -50,7 +52,7 @@ describe.each(PRIMITIVES)("%s (primitives)", (id) => {
     expect(result.rulesMarkdown).toContain(`\`${id}-motion-tokens\``);
   });
 
-  it("component tokens alias base, role or typography only", () => {
+  it("component tokens alias base, role or typography (or a documented component)", () => {
     const tokens = listTokens(catalog, "component").filter((t) =>
       t.path.startsWith(PREFIX[id] ?? `${id}.`),
     );
@@ -58,6 +60,9 @@ describe.each(PRIMITIVES)("%s (primitives)", (id) => {
     for (const t of tokens) {
       const target = String(t.value).replace(/[{}]/g, "");
       const layer = catalog.tokens.find((x) => x.path === target)?.layer;
+      const allowed = COMPONENT_ALIAS[id];
+      if (layer === "component" && allowed && target.startsWith(allowed))
+        continue;
       expect(["base", "role", "typography"]).toContain(layer);
     }
   });

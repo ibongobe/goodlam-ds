@@ -52,15 +52,16 @@ const COMPONENTS = [
     name: "ListPopover",
     entry: "src/list-popover.tsx",
     out: "list-popover.js",
-    limitKb: 69,
+    limitKb: 72,
   },
   { name: "Select", entry: "src/select.tsx", out: "select.js", limitKb: 72 },
   {
     name: "Multiselect",
     entry: "src/multiselect.tsx",
     out: "multiselect.js",
-    limitKb: 73,
+    limitKb: 75,
   },
+  { name: "Tabs", entry: "src/tabs.tsx", out: "tabs.js", limitKb: 41 },
 ];
 const method =
   "esbuild minify ESM, gzip -9, external react/react-dom, RAC + tailwind-variants included";

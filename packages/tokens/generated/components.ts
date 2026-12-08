@@ -133,4 +133,14 @@ export const defaultMultiselectSize = "40";
 
 export type MultiselectState = "default" | "hovered" | "focused" | "open" | "pending" | "skeleton" | "disabled" | "invalid";
 
-export type ComponentId = "button" | "text-field" | "text-area" | "label" | "badge" | "checkbox" | "radio" | "switch" | "avatar" | "avatar-group" | "hotkey" | "list-item" | "popover" | "select" | "multiselect";
+export type TabsVariant = "underline" | "pills";
+export const tabsVariants = ["underline", "pills"] as const;
+export const defaultTabsVariant = "underline";
+
+export type TabsSize = "48" | "44" | "40" | "36" | "32" | "28";
+export const tabsSizes = ["48", "44", "40", "36", "32", "28"] as const;
+export const defaultTabsSize = "40";
+
+export type TabsState = "default" | "hovered" | "pressed" | "selected" | "focusVisible" | "disabled";
+
+export type ComponentId = "button" | "text-field" | "text-area" | "label" | "badge" | "checkbox" | "radio" | "switch" | "avatar" | "avatar-group" | "hotkey" | "list-item" | "popover" | "select" | "multiselect" | "tabs";

@@ -497,6 +497,7 @@ export async function validateComponentRules(ajv = createAjv()) {
 const REACT_SOURCES = {
   button: "button.tsx",
   "text-field": "text-field.tsx",
+  tabs: "tabs.tsx",
   multiselect: "multiselect.tsx",
   select: "select.tsx",
   popover: "popover.tsx",

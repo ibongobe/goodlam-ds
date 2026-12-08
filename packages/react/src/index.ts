@@ -111,6 +111,21 @@ export {
   switchStyles,
 } from "./switch";
 export {
+  TABS_COUNT_SIZE,
+  Tab,
+  TabList,
+  type TabListProps,
+  TabPanel,
+  type TabPanelProps,
+  type TabProps,
+  Tabs,
+  type TabsProps,
+  type TabsSize,
+  type TabsVariant,
+  tabs as tabsStyles,
+  tabsVars,
+} from "./tabs";
+export {
   TextField,
   type TextFieldProps,
   type TextFieldSize,

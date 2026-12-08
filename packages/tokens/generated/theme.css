@@ -564,4 +564,20 @@
   --color-gd-select-chevron-color-default: var(--gd-select-chevron-color-default);
   --color-gd-select-chevron-color-disabled: var(--gd-select-chevron-color-disabled);
   --color-gd-select-option-check-color: var(--gd-select-option-check-color);
+  --color-gd-tabs-underline-foreground-color-default: var(--gd-tabs-underline-foreground-color-default);
+  --color-gd-tabs-underline-foreground-color-hover: var(--gd-tabs-underline-foreground-color-hover);
+  --color-gd-tabs-underline-foreground-color-selected: var(--gd-tabs-underline-foreground-color-selected);
+  --color-gd-tabs-underline-indicator-color: var(--gd-tabs-underline-indicator-color);
+  --color-gd-tabs-underline-track-color: var(--gd-tabs-underline-track-color);
+  --color-gd-tabs-pills-background-color-default: var(--gd-tabs-pills-background-color-default);
+  --color-gd-tabs-pills-background-color-selected: var(--gd-tabs-pills-background-color-selected);
+  --color-gd-tabs-pills-background-color-disabled: var(--gd-tabs-pills-background-color-disabled);
+  --color-gd-tabs-pills-foreground-color-default: var(--gd-tabs-pills-foreground-color-default);
+  --color-gd-tabs-pills-foreground-color-selected: var(--gd-tabs-pills-foreground-color-selected);
+  --color-gd-tabs-pills-count-background-color-selected: var(--gd-tabs-pills-count-background-color-selected);
+  --color-gd-tabs-pills-count-foreground-color-selected: var(--gd-tabs-pills-count-foreground-color-selected);
+  --color-gd-tabs-foreground-color-disabled: var(--gd-tabs-foreground-color-disabled);
+  --color-gd-tabs-state-layer-color: var(--gd-tabs-state-layer-color);
+  --color-gd-tabs-focus-ring-inner-color: var(--gd-tabs-focus-ring-inner-color);
+  --color-gd-tabs-focus-ring-outer-color: var(--gd-tabs-focus-ring-outer-color);
 }

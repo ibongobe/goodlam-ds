@@ -130,7 +130,7 @@ function rulesJsonList(): string {
   return ruleList(asArray(doc.rules));
 }
 
-/** Primitives with a rules MD (Label, Badge, Checkbox, Radio, Switch, Avatar, Hotkey, ListItem, Popover, Select, Multiselect). */
+/** Primitives with a rules MD (Label, Badge, Checkbox, Radio, Switch, Avatar, Hotkey, ListItem, Popover, Select, Multiselect, Tabs). */
 const PRIMITIVES: Array<[id: string, name: string]> = [
   ["label", "Label"],
   ["badge", "Badge"],
@@ -144,6 +144,7 @@ const PRIMITIVES: Array<[id: string, name: string]> = [
   ["popover", "Popover"],
   ["select", "Select"],
   ["multiselect", "Multiselect"],
+  ["tabs", "Tabs"],
 ];
 
 const PAGE_EXTRAS: Record<string, () => string> = {

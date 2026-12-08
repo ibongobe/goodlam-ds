@@ -68,6 +68,10 @@
     "./multiselect": {
       "types": "./dist/multiselect.d.ts",
       "import": "./dist/multiselect.js"
+    },
+    "./tabs": {
+      "types": "./dist/tabs.d.ts",
+      "import": "./dist/tabs.js"
     }
   },
   "files": [

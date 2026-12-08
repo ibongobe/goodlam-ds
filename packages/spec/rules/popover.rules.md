@@ -73,11 +73,11 @@ Why: Evgeny (t72u): items, 5 per group, groups separated by a divider line.
 
 Correct — Groups of ≤ 5: Заявка на игру, Стартовый состав, Настройки игры, Подключения | Замес, Сменить стороны | Завершить ведение, Техническое поражение | К списку игр.
 
-### `popover-tabs-swap` — RECOMMENDATION · proposal
+### `popover-tabs-swap` — RECOMMENDATION · accepted
 
-ListPopover's Selected / All items tabs are a simple built-in block for now; when the Tabs component ships (underline and pill), they are swapped for Tabs underline inside ListPopover without changing its props.
+ListPopover's Selected / All items tabs are the Goodlam Tabs, underline, size 36; popover.tabs.* alias tabs.* (the indicator slides between the tabs). ListPopover props did not change.
 
-Why: Evgeny (t72u): tabs can be simple now; the full Tabs component comes later.
+Why: Evgeny (t72u, t74u): simple tabs first, then the real Tabs underline inside the ListPopover, with popover.tabs.* aliasing the Tabs tokens.
 
 Correct — Use ListPopover: `<ListPopover items={…} />` with its tabs.
 
@@ -105,7 +105,7 @@ General:
 - Do not set width, radius or shadow with classes: min and max width are tokens.
 - Do not show skeleton rows while loading.
 - Do not put more than one menu in a popover.
-- Do not build custom tabs: use ListPopover until the Tabs component ships.
+- Do not build custom tabs inside a popover: ListPopover already renders the Goodlam Tabs.
 
 By rule (see /docs/popover):
 

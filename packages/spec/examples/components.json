@@ -7058,13 +7058,13 @@
         },
         {
           "id": "tabs",
-          "description": "ListPopover: Selected (count Badge) / All items tabs (simple RAC Tabs; swapped for the Tabs component later).",
+          "description": "ListPopover: Selected (count Badge) / All items tabs — the Goodlam Tabs, underline, size 36 (popover.tabs.* alias tabs.*).",
           "element": "div",
           "required": false
         },
         {
           "id": "tab",
-          "description": "One tab with the underline indicator when selected.",
+          "description": "One Tabs tab; the underline indicator slides to the selected tab.",
           "element": "div",
           "required": false
         },
@@ -7396,8 +7396,8 @@
         },
         {
           "part": "tab",
-          "property": "padding-block",
-          "token": "{popover.tabs.padding-block}",
+          "property": "height",
+          "token": "{popover.tabs.height}",
           "status": "placeholder"
         },
         {
@@ -9426,6 +9426,880 @@
         "keyboard": "Enter / Space / Arrow down open the popover; typing filters; arrow keys move through the list while focus stays in the search; Space toggles; Escape closes and returns focus to the trigger.",
         "focus": "Focus stroke on the trigger while focused or open; focus moves to the search field on open.",
         "disabled": "isDisabled: not focusable, does not open, disabled colors."
+      }
+    },
+    {
+      "id": "tabs",
+      "name": "Tabs",
+      "status": "placeholder",
+      "notes": "Tabs (Evgeny, t74u; no mocks, designed within the DS): two variants, underline and rounded pills (selected pill dark, unselected gray). A tab has the Button properties: sizes 48 / 44 / 40 / 36 / 32 / 28, an optional icon and an optional count Badge. Groups of up to 5 tabs are recommended, with a right slot for an overflow control (for example \"More\" opening the ListPopover). The indicator (line or dark pill) slides between tabs with tabs.indicator.transition.*; reduced motion makes it instant. tabs.size.* alias button.size.*; pill colors alias the secondary / accent Button. The ListPopover search variant (and Multiselect) render Tabs underline size 36; popover.tabs.* alias tabs.*. Figma: page Tabs. Rules: packages/spec/rules/tabs.rules.md.",
+      "package": "@goodlam/react",
+      "exportName": "Tabs",
+      "import": "@goodlam/react/tabs",
+      "base": {
+        "library": "react-aria-components",
+        "exportName": "Tabs",
+        "import": "react-aria-components/Tabs",
+        "notes": "RAC Tabs, TabList, Tab, TabPanel; the indicator is RAC SelectionIndicator (a shared element that animates translate and width between tabs)."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "RAC Tabs: the tab bar and the panels.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "bar",
+          "description": "The row with the tab list and the right slot; the underline track runs under the whole bar.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "list",
+          "description": "RAC TabList (role tablist): up to 5 tabs recommended.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "tab",
+          "description": "RAC Tab (role tab): Button sizes; label, optional icon, optional count.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "indicator",
+          "description": "RAC SelectionIndicator in the selected tab: a 2 px line (underline) or the dark pill (pills); slides to the new tab.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "layer",
+          "description": "Pills: hover / press overlay (the secondary Button state layer).",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "icon",
+          "description": "Optional icon before the label (tabs.size.N.icon.size).",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "label",
+          "description": "Tab text.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "count",
+          "description": "Optional count: the Goodlam Badge, neutral filled, size 20 (48–40) or 16 (36–28); light on the selected pill.",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "slot",
+          "description": "Right slot after the list for an overflow control (\"More\" Button opening a ListPopover). Not part of the tablist.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "panel",
+          "description": "RAC TabPanel for the selected tab.",
+          "element": "div",
+          "required": true
+        }
+      ],
+      "variants": {
+        "variant": {
+          "values": ["underline", "pills"],
+          "default": "underline",
+          "status": "placeholder",
+          "notes": "Evgeny (t74u): underline and rounded pills; in pills the selected tab is dark and the unselected ones gray."
+        },
+        "size": {
+          "values": ["48", "44", "40", "36", "32", "28"],
+          "default": "40",
+          "status": "placeholder",
+          "notes": "Evgeny (t74u): the Button sizes; tabs.size.N alias button.size.N. Default 40 like Button."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "evgeny-t74u",
+          "description": "Unselected: secondary text (underline) or a gray pill."
+        },
+        {
+          "id": "hovered",
+          "source": "react-aria-components",
+          "prop": "isHovered",
+          "description": "Underline: the label turns default text color. Pills: the state-layer overlay."
+        },
+        {
+          "id": "pressed",
+          "source": "react-aria-components",
+          "prop": "isPressed",
+          "description": "Pills: the pressed overlay."
+        },
+        {
+          "id": "selected",
+          "source": "evgeny-t74u",
+          "prop": "isSelected",
+          "description": "Underline: default text with the 2 px indicator. Pills: the dark pill with light text; the indicator slides in."
+        },
+        {
+          "id": "focusVisible",
+          "source": "react-aria-components",
+          "prop": "isFocusVisible",
+          "description": "The Button double focus ring."
+        },
+        {
+          "id": "disabled",
+          "source": "react-aria-components",
+          "prop": "isDisabled",
+          "description": "Disabled text (and fill for pills); skipped by the arrow keys."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "tab",
+          "property": "font-family",
+          "token": "{tabs.font.family}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "property": "font-weight",
+          "token": "{tabs.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "bar",
+          "property": "gap",
+          "token": "{tabs.slot.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "state": "disabled",
+          "property": "color",
+          "token": "{tabs.foreground.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "property": "transition-duration",
+          "token": "{tabs.transition.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "property": "transition-timing-function",
+          "token": "{tabs.transition.easing}",
+          "status": "placeholder"
+        },
+        {
+          "part": "indicator",
+          "property": "transition-duration",
+          "token": "{tabs.indicator.transition.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "indicator",
+          "property": "transition-timing-function",
+          "token": "{tabs.indicator.transition.easing}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "state": "focusVisible",
+          "property": "focus-ring-inner-color",
+          "token": "{tabs.focus.ring.inner.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "state": "focusVisible",
+          "property": "focus-ring-inner-width",
+          "token": "{tabs.focus.ring.inner.width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "state": "focusVisible",
+          "property": "focus-ring-outer-color",
+          "token": "{tabs.focus.ring.outer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "state": "focusVisible",
+          "property": "focus-ring-outer-width",
+          "token": "{tabs.focus.ring.outer.width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "bar",
+          "variant": {
+            "variant": "underline"
+          },
+          "property": "border-bottom-color",
+          "token": "{tabs.underline.track.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "bar",
+          "variant": {
+            "variant": "underline"
+          },
+          "property": "border-bottom-width",
+          "token": "{tabs.underline.track.width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "variant": "underline"
+          },
+          "property": "color",
+          "token": "{tabs.underline.foreground.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "indicator",
+          "variant": {
+            "variant": "underline"
+          },
+          "property": "background-color",
+          "token": "{tabs.underline.indicator.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "indicator",
+          "variant": {
+            "variant": "underline"
+          },
+          "property": "height",
+          "token": "{tabs.underline.indicator.width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "variant": "pills"
+          },
+          "property": "border-radius",
+          "token": "{tabs.pills.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "variant": "pills"
+          },
+          "property": "background-color",
+          "token": "{tabs.pills.background.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "variant": "pills"
+          },
+          "property": "color",
+          "token": "{tabs.pills.foreground.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "indicator",
+          "variant": {
+            "variant": "pills"
+          },
+          "property": "background-color",
+          "token": "{tabs.pills.background.color.selected}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hovered",
+          "property": "background-color",
+          "token": "{tabs.state-layer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hovered",
+          "property": "opacity",
+          "token": "{tabs.state-layer.opacity.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "pressed",
+          "property": "opacity",
+          "token": "{tabs.state-layer.opacity.pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "state": "hovered",
+          "property": "color",
+          "token": "{tabs.underline.foreground.color.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "state": "selected",
+          "property": "color",
+          "token": "{tabs.underline.foreground.color.selected}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "state": "selected",
+          "property": "color",
+          "token": "{tabs.pills.foreground.color.selected}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "state": "disabled",
+          "property": "background-color",
+          "token": "{tabs.pills.background.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "state": "selected",
+          "property": "background-color",
+          "token": "{tabs.pills.count.background.color.selected}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "state": "selected",
+          "property": "color",
+          "token": "{tabs.pills.count.foreground.color.selected}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "48"
+          },
+          "property": "height",
+          "token": "{tabs.size.48.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "48",
+            "variant": "pills"
+          },
+          "property": "padding-inline",
+          "token": "{tabs.size.48.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "48",
+            "variant": "pills"
+          },
+          "property": "padding-inline",
+          "token": "{tabs.size.48.label.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "content",
+          "variant": {
+            "size": "48"
+          },
+          "property": "gap",
+          "token": "{tabs.size.48.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "48"
+          },
+          "property": "size",
+          "token": "{tabs.size.48.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "48"
+          },
+          "property": "font-size",
+          "token": "{tabs.size.48.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "48"
+          },
+          "property": "line-height",
+          "token": "{tabs.size.48.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "list",
+          "variant": {
+            "size": "48",
+            "variant": "underline"
+          },
+          "property": "gap",
+          "token": "{tabs.underline.size.48.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "list",
+          "variant": {
+            "size": "48",
+            "variant": "pills"
+          },
+          "property": "gap",
+          "token": "{tabs.pills.size.48.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "44"
+          },
+          "property": "height",
+          "token": "{tabs.size.44.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "44",
+            "variant": "pills"
+          },
+          "property": "padding-inline",
+          "token": "{tabs.size.44.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "44",
+            "variant": "pills"
+          },
+          "property": "padding-inline",
+          "token": "{tabs.size.44.label.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "content",
+          "variant": {
+            "size": "44"
+          },
+          "property": "gap",
+          "token": "{tabs.size.44.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "44"
+          },
+          "property": "size",
+          "token": "{tabs.size.44.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "44"
+          },
+          "property": "font-size",
+          "token": "{tabs.size.44.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "44"
+          },
+          "property": "line-height",
+          "token": "{tabs.size.44.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "list",
+          "variant": {
+            "size": "44",
+            "variant": "underline"
+          },
+          "property": "gap",
+          "token": "{tabs.underline.size.44.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "list",
+          "variant": {
+            "size": "44",
+            "variant": "pills"
+          },
+          "property": "gap",
+          "token": "{tabs.pills.size.44.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "40"
+          },
+          "property": "height",
+          "token": "{tabs.size.40.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "40",
+            "variant": "pills"
+          },
+          "property": "padding-inline",
+          "token": "{tabs.size.40.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "40",
+            "variant": "pills"
+          },
+          "property": "padding-inline",
+          "token": "{tabs.size.40.label.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "content",
+          "variant": {
+            "size": "40"
+          },
+          "property": "gap",
+          "token": "{tabs.size.40.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "40"
+          },
+          "property": "size",
+          "token": "{tabs.size.40.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "40"
+          },
+          "property": "font-size",
+          "token": "{tabs.size.40.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "40"
+          },
+          "property": "line-height",
+          "token": "{tabs.size.40.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "list",
+          "variant": {
+            "size": "40",
+            "variant": "underline"
+          },
+          "property": "gap",
+          "token": "{tabs.underline.size.40.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "list",
+          "variant": {
+            "size": "40",
+            "variant": "pills"
+          },
+          "property": "gap",
+          "token": "{tabs.pills.size.40.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "36"
+          },
+          "property": "height",
+          "token": "{tabs.size.36.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "36",
+            "variant": "pills"
+          },
+          "property": "padding-inline",
+          "token": "{tabs.size.36.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "36",
+            "variant": "pills"
+          },
+          "property": "padding-inline",
+          "token": "{tabs.size.36.label.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "content",
+          "variant": {
+            "size": "36"
+          },
+          "property": "gap",
+          "token": "{tabs.size.36.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "36"
+          },
+          "property": "size",
+          "token": "{tabs.size.36.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "36"
+          },
+          "property": "font-size",
+          "token": "{tabs.size.36.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "36"
+          },
+          "property": "line-height",
+          "token": "{tabs.size.36.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "list",
+          "variant": {
+            "size": "36",
+            "variant": "underline"
+          },
+          "property": "gap",
+          "token": "{tabs.underline.size.36.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "list",
+          "variant": {
+            "size": "36",
+            "variant": "pills"
+          },
+          "property": "gap",
+          "token": "{tabs.pills.size.36.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "32"
+          },
+          "property": "height",
+          "token": "{tabs.size.32.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "32",
+            "variant": "pills"
+          },
+          "property": "padding-inline",
+          "token": "{tabs.size.32.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "32",
+            "variant": "pills"
+          },
+          "property": "padding-inline",
+          "token": "{tabs.size.32.label.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "content",
+          "variant": {
+            "size": "32"
+          },
+          "property": "gap",
+          "token": "{tabs.size.32.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "32"
+          },
+          "property": "size",
+          "token": "{tabs.size.32.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "32"
+          },
+          "property": "font-size",
+          "token": "{tabs.size.32.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "32"
+          },
+          "property": "line-height",
+          "token": "{tabs.size.32.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "list",
+          "variant": {
+            "size": "32",
+            "variant": "underline"
+          },
+          "property": "gap",
+          "token": "{tabs.underline.size.32.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "list",
+          "variant": {
+            "size": "32",
+            "variant": "pills"
+          },
+          "property": "gap",
+          "token": "{tabs.pills.size.32.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "28"
+          },
+          "property": "height",
+          "token": "{tabs.size.28.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "28",
+            "variant": "pills"
+          },
+          "property": "padding-inline",
+          "token": "{tabs.size.28.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "28",
+            "variant": "pills"
+          },
+          "property": "padding-inline",
+          "token": "{tabs.size.28.label.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "content",
+          "variant": {
+            "size": "28"
+          },
+          "property": "gap",
+          "token": "{tabs.size.28.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "28"
+          },
+          "property": "size",
+          "token": "{tabs.size.28.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "28"
+          },
+          "property": "font-size",
+          "token": "{tabs.size.28.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "28"
+          },
+          "property": "line-height",
+          "token": "{tabs.size.28.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "list",
+          "variant": {
+            "size": "28",
+            "variant": "underline"
+          },
+          "property": "gap",
+          "token": "{tabs.underline.size.28.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "list",
+          "variant": {
+            "size": "28",
+            "variant": "pills"
+          },
+          "property": "gap",
+          "token": "{tabs.pills.size.28.gap}",
+          "status": "placeholder"
+        }
+      ],
+      "a11y": {
+        "role": "tablist / tab / tabpanel (RAC Tabs)",
+        "name": "TabList needs aria-label (or aria-labelledby); each tab is named by its label (and count).",
+        "keyboard": "Arrow left / right move between tabs and select them (keyboardActivation automatic, default); Home / End; Tab moves into the panel. The right slot is a separate tab stop.",
+        "focus": "Button double ring on the focused tab; the panel shows a ring when it takes focus.",
+        "disabled": "isDisabled on a tab or on Tabs; disabled tabs are skipped."
       }
     }
   ]

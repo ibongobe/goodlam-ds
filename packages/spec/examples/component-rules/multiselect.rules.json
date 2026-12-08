@@ -220,10 +220,10 @@
     {
       "id": "multiselect-tabs-swap",
       "class": "recommendation",
-      "status": "proposal",
+      "status": "accepted",
       "severity": "warning",
-      "summary": "The popover tabs are the simple ListPopover tabs for now; when the Tabs component ships they become Tabs underline without a change to Multiselect props.",
-      "rationale": "Evgeny (t72u): a full Tabs component comes later (underline and pill).",
+      "summary": "The popover tabs are the Goodlam Tabs underline (size 36) inside the ListPopover; Multiselect props did not change.",
+      "rationale": "Evgeny (t74u): swap the simple tabs inside the ListPopover search variant (and Multiselect) for the real Tabs, underline.",
       "do": {
         "label": "Use the props",
         "notes": "selectedTabLabel / allTabLabel / defaultTab."

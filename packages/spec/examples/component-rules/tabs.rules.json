@@ -1,0 +1,314 @@
+{
+  "$schema": "../../schemas/component-rules.schema.json",
+  "meta": {
+    "documentType": "component-rules",
+    "version": "0.1.0",
+    "status": "proposal",
+    "notes": "Machine mirror of packages/spec/rules/tabs.rules.md, which is the source of truth for Tabs placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+  },
+  "componentId": "tabs",
+  "purpose": {
+    "summary": "Tabs: switch between views of the same context without leaving the page. tabs.size.* alias button.size.*; pill colors alias the secondary and accent Button.",
+    "whenToUse": [
+      "2–5 sibling views of one object or list (\"Selected\" / \"All items\", \"Overview\" / \"Players\" / \"Settings\").",
+      "A filter that swaps the whole list below it (pills)."
+    ]
+  },
+  "whenNotToUse": [
+    {
+      "case": "Moving between pages or steps of a flow: use navigation or a stepper (not built yet)."
+    },
+    {
+      "case": "Choosing a form value: use Radio, Select or a segmented control (not built yet)."
+    },
+    {
+      "case": "Actions (Save, Delete): use Buttons."
+    },
+    {
+      "case": "One view only: no tabs."
+    }
+  ],
+  "contentRules": [
+    {
+      "id": "tabs-content-labels",
+      "summary": "Labels are 1–2 words in sentence case, nouns for views (\"Selected\", \"All items\"); keep the same form across the group (proposal).",
+      "severity": "warning"
+    },
+    {
+      "id": "tabs-content-count",
+      "summary": "A count Badge shows how many items the view holds (\"Selected 3\"); no status words or dots in it (proposal).",
+      "severity": "warning"
+    }
+  ],
+  "do": [
+    "Give the TabList an aria-label (or aria-labelledby).",
+    "Use one size for the whole group, the same as the Buttons around it.",
+    "Put extra tabs behind a \"More\" control in the right slot.",
+    "Keep the tab order stable; do not reorder tabs on selection."
+  ],
+  "dont": [
+    "Do not wrap tabs to a second line or hide them in a horizontal scroll.",
+    "Do not mix underline and pills in one group.",
+    "Do not restyle the selected tab with classes or brand colors.",
+    "Do not put Buttons or links inside a tab."
+  ],
+  "antiSlop": [
+    {
+      "id": "use-tokens-not-raw-values",
+      "howItApplies": "Every tabs style comes from tabs.* tokens; no raw px or hex in scenarios."
+    },
+    {
+      "id": "no-generic-lorem-in-states",
+      "howItApplies": "Examples use real product copy."
+    },
+    {
+      "id": "stop-on-missing-data",
+      "howItApplies": "If a needed size, state, color or copy is not in the system, stop and ask."
+    }
+  ],
+  "prohibitions": [
+    {
+      "id": "tabs-tokens-only",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Tabs come in two variants, underline and pills, and the Button sizes 48 / 44 / 40 / 36 / 32 / 28; every style comes from tabs.* tokens (size aliases button.size.*). No other variants, sizes or style overrides."
+    },
+    {
+      "id": "tabs-pills-one-dark",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "In pills only the selected tab is dark (tabs.pills.background.color.selected, the accent Button fill); every unselected tab is gray (the secondary Button fill)."
+    },
+    {
+      "id": "tabs-one-row",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Tabs stay on one row: no wrapping and no horizontal scroll that hides tabs; views that do not fit go into the overflow control in the right slot."
+    }
+  ],
+  "agentInstructions": {
+    "must": [
+      "Use RAC Tabs through the Goodlam Tabs, TabList, Tab and TabPanel.",
+      "Label the TabList.",
+      "Use up to 5 tabs and the right slot for more."
+    ],
+    "mustNot": [
+      "Restyle tabs with classes.",
+      "Use tabs for navigation between pages or for actions.",
+      "Wrap or scroll the tab row."
+    ],
+    "stopWhen": [
+      "More than 5 views must be always visible.",
+      "Vertical tabs are requested (not designed yet).",
+      "A size outside 48–28 or a third variant is requested."
+    ]
+  },
+  "groupRules": [
+    {
+      "id": "tabs-tokens-only",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Tabs come in two variants, underline and pills, and the Button sizes 48 / 44 / 40 / 36 / 32 / 28; every style comes from tabs.* tokens (size aliases button.size.*). No other variants, sizes or style overrides.",
+      "rationale": "Evgeny (t74u): two variants, underline and rounded pills; a tab has the Button properties (sizes).",
+      "mcpCheck": "tabs-tokens-only",
+      "do": {
+        "label": "Built-in variants",
+        "notes": "`<Tabs variant=\"pills\" size=\"36\">` next to size 36 Buttons."
+      },
+      "dont": {
+        "label": "Custom tabs",
+        "notes": "Not rendered: a 38 px tab, a third \"boxed\" style or a blue underline set with classes."
+      }
+    },
+    {
+      "id": "tabs-pills-one-dark",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "In pills only the selected tab is dark (tabs.pills.background.color.selected, the accent Button fill); every unselected tab is gray (the secondary Button fill).",
+      "rationale": "Evgeny (t74u): in pills the selected tab is dark and unselected tabs are gray.",
+      "mcpCheck": "tabs-pills-one-dark",
+      "do": {
+        "label": "One dark pill",
+        "notes": "The component draws it; the dark pill slides to the selected tab."
+      },
+      "dont": {
+        "label": "Several dark pills",
+        "notes": "Not rendered: a dark \"New\" pill next to the dark selected pill, or brand-colored pills."
+      }
+    },
+    {
+      "id": "tabs-one-row",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Tabs stay on one row: no wrapping and no horizontal scroll that hides tabs; views that do not fit go into the overflow control in the right slot.",
+      "rationale": "Evgeny (t74u): groups of up to 5 with a right slot for overflow. Wrapping breaks the indicator and the arrow-key order. Derived as STRICT.",
+      "mcpCheck": "tabs-one-row",
+      "do": {
+        "label": "Overflow",
+        "notes": "Four tabs and a \"More\" Button in slotAfter."
+      },
+      "dont": {
+        "label": "Wrapped tabs",
+        "notes": "Not rendered: eight tabs on two lines."
+      }
+    },
+    {
+      "id": "tabs-max-five",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "Show up to 5 tabs in a group; put the rest behind a \"More\" control (a ghost Button opening a ListPopover) in the right slot.",
+      "rationale": "Evgeny (t74u): recommend groups of up to 5 tabs, with a right slot for an overflow control.",
+      "do": {
+        "label": "5 + More",
+        "notes": "`<TabList slotAfter={<MoreButton />}>` with 5 tabs."
+      },
+      "dont": {
+        "label": "Seven tabs in a row",
+        "notes": "Not rendered: seven tabs squeezed into a card."
+      }
+    },
+    {
+      "id": "tabs-indicator-slide",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "The indicator (the underline or the dark pill) slides from the old tab to the new one with tabs.indicator.transition.* (base duration, emphasized easing); reduced motion makes it instant. Label colors change with the standard easing.",
+      "rationale": "Evgeny (t74u): an animated indicator that slides between tabs; reduced motion makes it instant. Sliding is movement, so the emphasized easing applies (motion rule).",
+      "do": {
+        "label": "Built-in indicator",
+        "notes": "Use the component; it renders a RAC SelectionIndicator."
+      },
+      "dont": {
+        "label": "A static border",
+        "notes": "Not rendered: a border-bottom on the selected tab that jumps without motion."
+      }
+    },
+    {
+      "id": "tabs-variant-choice",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Use underline for sections of a page, card or popover; use pills for compact filters over a list. Keep one variant per screen area.",
+      "rationale": "Underline reads as structure, pills as a filter. Derived.",
+      "do": {
+        "label": "Underline in a card",
+        "notes": "`<Tabs variant=\"underline\">` above the card content."
+      },
+      "dont": {
+        "label": "Mixed",
+        "notes": "Not rendered: pills inside an underline tab panel header."
+      }
+    },
+    {
+      "id": "tabs-icons-all-or-none",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Give every tab an icon or none of them; the count Badge is optional per tab.",
+      "rationale": "Mixed icons break the rhythm of the row. Derived.",
+      "do": {
+        "label": "All text",
+        "notes": "\"Selected 3\" / \"All items\"."
+      },
+      "dont": {
+        "label": "One icon",
+        "notes": "Not rendered: an icon on the first tab only."
+      }
+    },
+    {
+      "id": "tabs-high-contrast",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
+      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). Tabs has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
+      "do": {
+        "label": "Set the mode once on the root",
+        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
+      },
+      "dont": {
+        "label": "A per-component contrast prop",
+        "notes": "Not rendered: Tabs has no contrast prop, and local color overrides break the theme-level mode."
+      }
+    },
+    {
+      "id": "tabs-motion-tokens",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "Tabs animates the sliding indicator and the label and fill colors with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
+      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "do": {
+        "label": "Keep the built-in transitions",
+        "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
+      },
+      "dont": {
+        "label": "A custom transition class",
+        "notes": "Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion."
+      }
+    }
+  ],
+  "docs": {
+    "fumadocsPath": "/docs/tabs",
+    "notes": "Agent rules MD: packages/spec/rules/tabs.rules.md, served at /rules/tabs.rules.md; this JSON at /rules/tabs.rules.json."
+  },
+  "variantUsage": [
+    {
+      "variant": "underline",
+      "use": "Default: sections of a page, a card or a popover (the ListPopover uses underline 36).",
+      "avoid": "Inside a gray toolbar where the track disappears.",
+      "status": "proposal"
+    },
+    {
+      "variant": "pills",
+      "use": "Compact filters above a list or feed; segmented views in a toolbar.",
+      "avoid": "Page-level sections next to underline tabs; more than one dark element in a row.",
+      "status": "proposal"
+    }
+  ],
+  "sizeUsage": [
+    {
+      "size": "48",
+      "use": "Touch-first and hero areas.",
+      "avoid": "Dense tools.",
+      "status": "proposal"
+    },
+    {
+      "size": "44",
+      "use": "Page headers next to 44 Buttons.",
+      "avoid": "Cards.",
+      "status": "proposal"
+    },
+    {
+      "size": "40",
+      "use": "Default: page sections.",
+      "avoid": "",
+      "status": "proposal"
+    },
+    {
+      "size": "36",
+      "use": "Cards and popovers (ListPopover).",
+      "avoid": "",
+      "status": "proposal"
+    },
+    {
+      "size": "32",
+      "use": "Toolbars and filter bars.",
+      "avoid": "Touch.",
+      "status": "proposal"
+    },
+    {
+      "size": "28",
+      "use": "Dense tables and side panels.",
+      "avoid": "Touch, page sections.",
+      "status": "proposal"
+    }
+  ]
+}

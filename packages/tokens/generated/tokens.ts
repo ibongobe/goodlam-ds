@@ -1104,7 +1104,7 @@ export type TokenName =
   | "popover.tabs.font.size"
   | "popover.tabs.font.weight"
   | "popover.tabs.line-height"
-  | "popover.tabs.padding-block"
+  | "popover.tabs.height"
   | "popover.tabs.foreground.color.default"
   | "popover.tabs.foreground.color.selected"
   | "popover.tabs.indicator.color"
@@ -1233,7 +1233,91 @@ export type TokenName =
   | "select.chevron.transition.easing"
   | "select.transition.duration"
   | "select.transition.easing"
-  | "select.option.check.color";
+  | "select.option.check.color"
+  | "tabs.font.family"
+  | "tabs.font.weight"
+  | "tabs.size.28.height"
+  | "tabs.size.28.padding-inline"
+  | "tabs.size.28.label.padding-inline"
+  | "tabs.size.28.gap"
+  | "tabs.size.28.icon.size"
+  | "tabs.size.28.font.size"
+  | "tabs.size.28.line-height"
+  | "tabs.size.32.height"
+  | "tabs.size.32.padding-inline"
+  | "tabs.size.32.label.padding-inline"
+  | "tabs.size.32.gap"
+  | "tabs.size.32.icon.size"
+  | "tabs.size.32.font.size"
+  | "tabs.size.32.line-height"
+  | "tabs.size.36.height"
+  | "tabs.size.36.padding-inline"
+  | "tabs.size.36.label.padding-inline"
+  | "tabs.size.36.gap"
+  | "tabs.size.36.icon.size"
+  | "tabs.size.36.font.size"
+  | "tabs.size.36.line-height"
+  | "tabs.size.40.height"
+  | "tabs.size.40.padding-inline"
+  | "tabs.size.40.label.padding-inline"
+  | "tabs.size.40.gap"
+  | "tabs.size.40.icon.size"
+  | "tabs.size.40.font.size"
+  | "tabs.size.40.line-height"
+  | "tabs.size.44.height"
+  | "tabs.size.44.padding-inline"
+  | "tabs.size.44.label.padding-inline"
+  | "tabs.size.44.gap"
+  | "tabs.size.44.icon.size"
+  | "tabs.size.44.font.size"
+  | "tabs.size.44.line-height"
+  | "tabs.size.48.height"
+  | "tabs.size.48.padding-inline"
+  | "tabs.size.48.label.padding-inline"
+  | "tabs.size.48.gap"
+  | "tabs.size.48.icon.size"
+  | "tabs.size.48.font.size"
+  | "tabs.size.48.line-height"
+  | "tabs.underline.size.28.gap"
+  | "tabs.underline.size.32.gap"
+  | "tabs.underline.size.36.gap"
+  | "tabs.underline.size.40.gap"
+  | "tabs.underline.size.44.gap"
+  | "tabs.underline.size.48.gap"
+  | "tabs.underline.foreground.color.default"
+  | "tabs.underline.foreground.color.hover"
+  | "tabs.underline.foreground.color.selected"
+  | "tabs.underline.indicator.color"
+  | "tabs.underline.indicator.width"
+  | "tabs.underline.track.color"
+  | "tabs.underline.track.width"
+  | "tabs.pills.size.28.gap"
+  | "tabs.pills.size.32.gap"
+  | "tabs.pills.size.36.gap"
+  | "tabs.pills.size.40.gap"
+  | "tabs.pills.size.44.gap"
+  | "tabs.pills.size.48.gap"
+  | "tabs.pills.border.radius"
+  | "tabs.pills.background.color.default"
+  | "tabs.pills.background.color.selected"
+  | "tabs.pills.background.color.disabled"
+  | "tabs.pills.foreground.color.default"
+  | "tabs.pills.foreground.color.selected"
+  | "tabs.pills.count.background.color.selected"
+  | "tabs.pills.count.foreground.color.selected"
+  | "tabs.slot.gap"
+  | "tabs.foreground.color.disabled"
+  | "tabs.state-layer.color"
+  | "tabs.state-layer.opacity.hover"
+  | "tabs.state-layer.opacity.pressed"
+  | "tabs.focus.ring.inner.color"
+  | "tabs.focus.ring.inner.width"
+  | "tabs.focus.ring.outer.color"
+  | "tabs.focus.ring.outer.width"
+  | "tabs.indicator.transition.duration"
+  | "tabs.indicator.transition.easing"
+  | "tabs.transition.duration"
+  | "tabs.transition.easing";
 
 export type CssVarName =
   | "--gd-color-neutral-0"
@@ -2332,7 +2416,7 @@ export type CssVarName =
   | "--gd-popover-tabs-font-size"
   | "--gd-popover-tabs-font-weight"
   | "--gd-popover-tabs-line-height"
-  | "--gd-popover-tabs-padding-block"
+  | "--gd-popover-tabs-height"
   | "--gd-popover-tabs-foreground-color-default"
   | "--gd-popover-tabs-foreground-color-selected"
   | "--gd-popover-tabs-indicator-color"
@@ -2461,7 +2545,91 @@ export type CssVarName =
   | "--gd-select-chevron-transition-easing"
   | "--gd-select-transition-duration"
   | "--gd-select-transition-easing"
-  | "--gd-select-option-check-color";
+  | "--gd-select-option-check-color"
+  | "--gd-tabs-font-family"
+  | "--gd-tabs-font-weight"
+  | "--gd-tabs-size-28-height"
+  | "--gd-tabs-size-28-padding-inline"
+  | "--gd-tabs-size-28-label-padding-inline"
+  | "--gd-tabs-size-28-gap"
+  | "--gd-tabs-size-28-icon-size"
+  | "--gd-tabs-size-28-font-size"
+  | "--gd-tabs-size-28-line-height"
+  | "--gd-tabs-size-32-height"
+  | "--gd-tabs-size-32-padding-inline"
+  | "--gd-tabs-size-32-label-padding-inline"
+  | "--gd-tabs-size-32-gap"
+  | "--gd-tabs-size-32-icon-size"
+  | "--gd-tabs-size-32-font-size"
+  | "--gd-tabs-size-32-line-height"
+  | "--gd-tabs-size-36-height"
+  | "--gd-tabs-size-36-padding-inline"
+  | "--gd-tabs-size-36-label-padding-inline"
+  | "--gd-tabs-size-36-gap"
+  | "--gd-tabs-size-36-icon-size"
+  | "--gd-tabs-size-36-font-size"
+  | "--gd-tabs-size-36-line-height"
+  | "--gd-tabs-size-40-height"
+  | "--gd-tabs-size-40-padding-inline"
+  | "--gd-tabs-size-40-label-padding-inline"
+  | "--gd-tabs-size-40-gap"
+  | "--gd-tabs-size-40-icon-size"
+  | "--gd-tabs-size-40-font-size"
+  | "--gd-tabs-size-40-line-height"
+  | "--gd-tabs-size-44-height"
+  | "--gd-tabs-size-44-padding-inline"
+  | "--gd-tabs-size-44-label-padding-inline"
+  | "--gd-tabs-size-44-gap"
+  | "--gd-tabs-size-44-icon-size"
+  | "--gd-tabs-size-44-font-size"
+  | "--gd-tabs-size-44-line-height"
+  | "--gd-tabs-size-48-height"
+  | "--gd-tabs-size-48-padding-inline"
+  | "--gd-tabs-size-48-label-padding-inline"
+  | "--gd-tabs-size-48-gap"
+  | "--gd-tabs-size-48-icon-size"
+  | "--gd-tabs-size-48-font-size"
+  | "--gd-tabs-size-48-line-height"
+  | "--gd-tabs-underline-size-28-gap"
+  | "--gd-tabs-underline-size-32-gap"
+  | "--gd-tabs-underline-size-36-gap"
+  | "--gd-tabs-underline-size-40-gap"
+  | "--gd-tabs-underline-size-44-gap"
+  | "--gd-tabs-underline-size-48-gap"
+  | "--gd-tabs-underline-foreground-color-default"
+  | "--gd-tabs-underline-foreground-color-hover"
+  | "--gd-tabs-underline-foreground-color-selected"
+  | "--gd-tabs-underline-indicator-color"
+  | "--gd-tabs-underline-indicator-width"
+  | "--gd-tabs-underline-track-color"
+  | "--gd-tabs-underline-track-width"
+  | "--gd-tabs-pills-size-28-gap"
+  | "--gd-tabs-pills-size-32-gap"
+  | "--gd-tabs-pills-size-36-gap"
+  | "--gd-tabs-pills-size-40-gap"
+  | "--gd-tabs-pills-size-44-gap"
+  | "--gd-tabs-pills-size-48-gap"
+  | "--gd-tabs-pills-border-radius"
+  | "--gd-tabs-pills-background-color-default"
+  | "--gd-tabs-pills-background-color-selected"
+  | "--gd-tabs-pills-background-color-disabled"
+  | "--gd-tabs-pills-foreground-color-default"
+  | "--gd-tabs-pills-foreground-color-selected"
+  | "--gd-tabs-pills-count-background-color-selected"
+  | "--gd-tabs-pills-count-foreground-color-selected"
+  | "--gd-tabs-slot-gap"
+  | "--gd-tabs-foreground-color-disabled"
+  | "--gd-tabs-state-layer-color"
+  | "--gd-tabs-state-layer-opacity-hover"
+  | "--gd-tabs-state-layer-opacity-pressed"
+  | "--gd-tabs-focus-ring-inner-color"
+  | "--gd-tabs-focus-ring-inner-width"
+  | "--gd-tabs-focus-ring-outer-color"
+  | "--gd-tabs-focus-ring-outer-width"
+  | "--gd-tabs-indicator-transition-duration"
+  | "--gd-tabs-indicator-transition-easing"
+  | "--gd-tabs-transition-duration"
+  | "--gd-tabs-transition-easing";
 
 export const cssVars = {
   "color.neutral.0": "--gd-color-neutral-0",
@@ -3560,7 +3728,7 @@ export const cssVars = {
   "popover.tabs.font.size": "--gd-popover-tabs-font-size",
   "popover.tabs.font.weight": "--gd-popover-tabs-font-weight",
   "popover.tabs.line-height": "--gd-popover-tabs-line-height",
-  "popover.tabs.padding-block": "--gd-popover-tabs-padding-block",
+  "popover.tabs.height": "--gd-popover-tabs-height",
   "popover.tabs.foreground.color.default": "--gd-popover-tabs-foreground-color-default",
   "popover.tabs.foreground.color.selected": "--gd-popover-tabs-foreground-color-selected",
   "popover.tabs.indicator.color": "--gd-popover-tabs-indicator-color",
@@ -3690,6 +3858,90 @@ export const cssVars = {
   "select.transition.duration": "--gd-select-transition-duration",
   "select.transition.easing": "--gd-select-transition-easing",
   "select.option.check.color": "--gd-select-option-check-color",
+  "tabs.font.family": "--gd-tabs-font-family",
+  "tabs.font.weight": "--gd-tabs-font-weight",
+  "tabs.size.28.height": "--gd-tabs-size-28-height",
+  "tabs.size.28.padding-inline": "--gd-tabs-size-28-padding-inline",
+  "tabs.size.28.label.padding-inline": "--gd-tabs-size-28-label-padding-inline",
+  "tabs.size.28.gap": "--gd-tabs-size-28-gap",
+  "tabs.size.28.icon.size": "--gd-tabs-size-28-icon-size",
+  "tabs.size.28.font.size": "--gd-tabs-size-28-font-size",
+  "tabs.size.28.line-height": "--gd-tabs-size-28-line-height",
+  "tabs.size.32.height": "--gd-tabs-size-32-height",
+  "tabs.size.32.padding-inline": "--gd-tabs-size-32-padding-inline",
+  "tabs.size.32.label.padding-inline": "--gd-tabs-size-32-label-padding-inline",
+  "tabs.size.32.gap": "--gd-tabs-size-32-gap",
+  "tabs.size.32.icon.size": "--gd-tabs-size-32-icon-size",
+  "tabs.size.32.font.size": "--gd-tabs-size-32-font-size",
+  "tabs.size.32.line-height": "--gd-tabs-size-32-line-height",
+  "tabs.size.36.height": "--gd-tabs-size-36-height",
+  "tabs.size.36.padding-inline": "--gd-tabs-size-36-padding-inline",
+  "tabs.size.36.label.padding-inline": "--gd-tabs-size-36-label-padding-inline",
+  "tabs.size.36.gap": "--gd-tabs-size-36-gap",
+  "tabs.size.36.icon.size": "--gd-tabs-size-36-icon-size",
+  "tabs.size.36.font.size": "--gd-tabs-size-36-font-size",
+  "tabs.size.36.line-height": "--gd-tabs-size-36-line-height",
+  "tabs.size.40.height": "--gd-tabs-size-40-height",
+  "tabs.size.40.padding-inline": "--gd-tabs-size-40-padding-inline",
+  "tabs.size.40.label.padding-inline": "--gd-tabs-size-40-label-padding-inline",
+  "tabs.size.40.gap": "--gd-tabs-size-40-gap",
+  "tabs.size.40.icon.size": "--gd-tabs-size-40-icon-size",
+  "tabs.size.40.font.size": "--gd-tabs-size-40-font-size",
+  "tabs.size.40.line-height": "--gd-tabs-size-40-line-height",
+  "tabs.size.44.height": "--gd-tabs-size-44-height",
+  "tabs.size.44.padding-inline": "--gd-tabs-size-44-padding-inline",
+  "tabs.size.44.label.padding-inline": "--gd-tabs-size-44-label-padding-inline",
+  "tabs.size.44.gap": "--gd-tabs-size-44-gap",
+  "tabs.size.44.icon.size": "--gd-tabs-size-44-icon-size",
+  "tabs.size.44.font.size": "--gd-tabs-size-44-font-size",
+  "tabs.size.44.line-height": "--gd-tabs-size-44-line-height",
+  "tabs.size.48.height": "--gd-tabs-size-48-height",
+  "tabs.size.48.padding-inline": "--gd-tabs-size-48-padding-inline",
+  "tabs.size.48.label.padding-inline": "--gd-tabs-size-48-label-padding-inline",
+  "tabs.size.48.gap": "--gd-tabs-size-48-gap",
+  "tabs.size.48.icon.size": "--gd-tabs-size-48-icon-size",
+  "tabs.size.48.font.size": "--gd-tabs-size-48-font-size",
+  "tabs.size.48.line-height": "--gd-tabs-size-48-line-height",
+  "tabs.underline.size.28.gap": "--gd-tabs-underline-size-28-gap",
+  "tabs.underline.size.32.gap": "--gd-tabs-underline-size-32-gap",
+  "tabs.underline.size.36.gap": "--gd-tabs-underline-size-36-gap",
+  "tabs.underline.size.40.gap": "--gd-tabs-underline-size-40-gap",
+  "tabs.underline.size.44.gap": "--gd-tabs-underline-size-44-gap",
+  "tabs.underline.size.48.gap": "--gd-tabs-underline-size-48-gap",
+  "tabs.underline.foreground.color.default": "--gd-tabs-underline-foreground-color-default",
+  "tabs.underline.foreground.color.hover": "--gd-tabs-underline-foreground-color-hover",
+  "tabs.underline.foreground.color.selected": "--gd-tabs-underline-foreground-color-selected",
+  "tabs.underline.indicator.color": "--gd-tabs-underline-indicator-color",
+  "tabs.underline.indicator.width": "--gd-tabs-underline-indicator-width",
+  "tabs.underline.track.color": "--gd-tabs-underline-track-color",
+  "tabs.underline.track.width": "--gd-tabs-underline-track-width",
+  "tabs.pills.size.28.gap": "--gd-tabs-pills-size-28-gap",
+  "tabs.pills.size.32.gap": "--gd-tabs-pills-size-32-gap",
+  "tabs.pills.size.36.gap": "--gd-tabs-pills-size-36-gap",
+  "tabs.pills.size.40.gap": "--gd-tabs-pills-size-40-gap",
+  "tabs.pills.size.44.gap": "--gd-tabs-pills-size-44-gap",
+  "tabs.pills.size.48.gap": "--gd-tabs-pills-size-48-gap",
+  "tabs.pills.border.radius": "--gd-tabs-pills-border-radius",
+  "tabs.pills.background.color.default": "--gd-tabs-pills-background-color-default",
+  "tabs.pills.background.color.selected": "--gd-tabs-pills-background-color-selected",
+  "tabs.pills.background.color.disabled": "--gd-tabs-pills-background-color-disabled",
+  "tabs.pills.foreground.color.default": "--gd-tabs-pills-foreground-color-default",
+  "tabs.pills.foreground.color.selected": "--gd-tabs-pills-foreground-color-selected",
+  "tabs.pills.count.background.color.selected": "--gd-tabs-pills-count-background-color-selected",
+  "tabs.pills.count.foreground.color.selected": "--gd-tabs-pills-count-foreground-color-selected",
+  "tabs.slot.gap": "--gd-tabs-slot-gap",
+  "tabs.foreground.color.disabled": "--gd-tabs-foreground-color-disabled",
+  "tabs.state-layer.color": "--gd-tabs-state-layer-color",
+  "tabs.state-layer.opacity.hover": "--gd-tabs-state-layer-opacity-hover",
+  "tabs.state-layer.opacity.pressed": "--gd-tabs-state-layer-opacity-pressed",
+  "tabs.focus.ring.inner.color": "--gd-tabs-focus-ring-inner-color",
+  "tabs.focus.ring.inner.width": "--gd-tabs-focus-ring-inner-width",
+  "tabs.focus.ring.outer.color": "--gd-tabs-focus-ring-outer-color",
+  "tabs.focus.ring.outer.width": "--gd-tabs-focus-ring-outer-width",
+  "tabs.indicator.transition.duration": "--gd-tabs-indicator-transition-duration",
+  "tabs.indicator.transition.easing": "--gd-tabs-indicator-transition-easing",
+  "tabs.transition.duration": "--gd-tabs-transition-duration",
+  "tabs.transition.easing": "--gd-tabs-transition-easing",
 } as const satisfies Record<TokenName, CssVarName>;
 
 export const tokens = {
@@ -4785,15 +5037,15 @@ export const tokens = {
   "popover.divider.width": "var(--gd-border-width-1)",
   "popover.divider.margin-block": "var(--gd-size-4)",
   "popover.header.gap": "var(--gd-size-4)",
-  "popover.tabs.gap": "var(--gd-size-16)",
-  "popover.tabs.font.size": "var(--gd-typography-size-body-secondary)",
-  "popover.tabs.font.weight": "var(--gd-font-weight-medium)",
-  "popover.tabs.line-height": "var(--gd-typography-line-height-body-secondary)",
-  "popover.tabs.padding-block": "var(--gd-size-8)",
-  "popover.tabs.foreground.color.default": "var(--gd-fg-color-secondary)",
-  "popover.tabs.foreground.color.selected": "var(--gd-fg-color-default)",
-  "popover.tabs.indicator.color": "var(--gd-fg-color-default)",
-  "popover.tabs.indicator.width": "var(--gd-border-width-2)",
+  "popover.tabs.gap": "var(--gd-tabs-underline-size-36-gap)",
+  "popover.tabs.font.size": "var(--gd-tabs-size-36-font-size)",
+  "popover.tabs.font.weight": "var(--gd-tabs-font-weight)",
+  "popover.tabs.line-height": "var(--gd-tabs-size-36-line-height)",
+  "popover.tabs.height": "var(--gd-tabs-size-36-height)",
+  "popover.tabs.foreground.color.default": "var(--gd-tabs-underline-foreground-color-default)",
+  "popover.tabs.foreground.color.selected": "var(--gd-tabs-underline-foreground-color-selected)",
+  "popover.tabs.indicator.color": "var(--gd-tabs-underline-indicator-color)",
+  "popover.tabs.indicator.width": "var(--gd-tabs-underline-indicator-width)",
   "popover.footer.font.size": "var(--gd-typography-size-body-small)",
   "popover.footer.line-height": "var(--gd-typography-line-height-body-small)",
   "popover.footer.foreground.color": "var(--gd-fg-color-muted)",
@@ -4919,6 +5171,90 @@ export const tokens = {
   "select.transition.duration": "var(--gd-motion-duration-fast)",
   "select.transition.easing": "var(--gd-motion-easing-standard)",
   "select.option.check.color": "var(--gd-list-item-foreground-color-default)",
+  "tabs.font.family": "var(--gd-button-font-family)",
+  "tabs.font.weight": "var(--gd-button-font-weight)",
+  "tabs.size.28.height": "var(--gd-button-size-28-height)",
+  "tabs.size.28.padding-inline": "var(--gd-button-size-28-padding-inline)",
+  "tabs.size.28.label.padding-inline": "var(--gd-button-size-28-label-padding-inline)",
+  "tabs.size.28.gap": "var(--gd-button-size-28-gap)",
+  "tabs.size.28.icon.size": "var(--gd-button-size-28-icon-size)",
+  "tabs.size.28.font.size": "var(--gd-button-size-28-font-size)",
+  "tabs.size.28.line-height": "var(--gd-button-size-28-line-height)",
+  "tabs.size.32.height": "var(--gd-button-size-32-height)",
+  "tabs.size.32.padding-inline": "var(--gd-button-size-32-padding-inline)",
+  "tabs.size.32.label.padding-inline": "var(--gd-button-size-32-label-padding-inline)",
+  "tabs.size.32.gap": "var(--gd-button-size-32-gap)",
+  "tabs.size.32.icon.size": "var(--gd-button-size-32-icon-size)",
+  "tabs.size.32.font.size": "var(--gd-button-size-32-font-size)",
+  "tabs.size.32.line-height": "var(--gd-button-size-32-line-height)",
+  "tabs.size.36.height": "var(--gd-button-size-36-height)",
+  "tabs.size.36.padding-inline": "var(--gd-button-size-36-padding-inline)",
+  "tabs.size.36.label.padding-inline": "var(--gd-button-size-36-label-padding-inline)",
+  "tabs.size.36.gap": "var(--gd-button-size-36-gap)",
+  "tabs.size.36.icon.size": "var(--gd-button-size-36-icon-size)",
+  "tabs.size.36.font.size": "var(--gd-button-size-36-font-size)",
+  "tabs.size.36.line-height": "var(--gd-button-size-36-line-height)",
+  "tabs.size.40.height": "var(--gd-button-size-40-height)",
+  "tabs.size.40.padding-inline": "var(--gd-button-size-40-padding-inline)",
+  "tabs.size.40.label.padding-inline": "var(--gd-button-size-40-label-padding-inline)",
+  "tabs.size.40.gap": "var(--gd-button-size-40-gap)",
+  "tabs.size.40.icon.size": "var(--gd-button-size-40-icon-size)",
+  "tabs.size.40.font.size": "var(--gd-button-size-40-font-size)",
+  "tabs.size.40.line-height": "var(--gd-button-size-40-line-height)",
+  "tabs.size.44.height": "var(--gd-button-size-44-height)",
+  "tabs.size.44.padding-inline": "var(--gd-button-size-44-padding-inline)",
+  "tabs.size.44.label.padding-inline": "var(--gd-button-size-44-label-padding-inline)",
+  "tabs.size.44.gap": "var(--gd-button-size-44-gap)",
+  "tabs.size.44.icon.size": "var(--gd-button-size-44-icon-size)",
+  "tabs.size.44.font.size": "var(--gd-button-size-44-font-size)",
+  "tabs.size.44.line-height": "var(--gd-button-size-44-line-height)",
+  "tabs.size.48.height": "var(--gd-button-size-48-height)",
+  "tabs.size.48.padding-inline": "var(--gd-button-size-48-padding-inline)",
+  "tabs.size.48.label.padding-inline": "var(--gd-button-size-48-label-padding-inline)",
+  "tabs.size.48.gap": "var(--gd-button-size-48-gap)",
+  "tabs.size.48.icon.size": "var(--gd-button-size-48-icon-size)",
+  "tabs.size.48.font.size": "var(--gd-button-size-48-font-size)",
+  "tabs.size.48.line-height": "var(--gd-button-size-48-line-height)",
+  "tabs.underline.size.28.gap": "var(--gd-size-12)",
+  "tabs.underline.size.32.gap": "var(--gd-size-16)",
+  "tabs.underline.size.36.gap": "var(--gd-size-16)",
+  "tabs.underline.size.40.gap": "var(--gd-size-20)",
+  "tabs.underline.size.44.gap": "var(--gd-size-24)",
+  "tabs.underline.size.48.gap": "var(--gd-size-24)",
+  "tabs.underline.foreground.color.default": "var(--gd-fg-color-secondary)",
+  "tabs.underline.foreground.color.hover": "var(--gd-fg-color-default)",
+  "tabs.underline.foreground.color.selected": "var(--gd-fg-color-default)",
+  "tabs.underline.indicator.color": "var(--gd-fg-color-default)",
+  "tabs.underline.indicator.width": "var(--gd-border-width-2)",
+  "tabs.underline.track.color": "var(--gd-color-neutral-75)",
+  "tabs.underline.track.width": "var(--gd-border-width-1)",
+  "tabs.pills.size.28.gap": "var(--gd-size-4)",
+  "tabs.pills.size.32.gap": "var(--gd-size-4)",
+  "tabs.pills.size.36.gap": "var(--gd-size-6)",
+  "tabs.pills.size.40.gap": "var(--gd-size-6)",
+  "tabs.pills.size.44.gap": "var(--gd-size-8)",
+  "tabs.pills.size.48.gap": "var(--gd-size-8)",
+  "tabs.pills.border.radius": "var(--gd-radius-full)",
+  "tabs.pills.background.color.default": "var(--gd-button-secondary-background-color-default)",
+  "tabs.pills.background.color.selected": "var(--gd-button-accent-background-color-default)",
+  "tabs.pills.background.color.disabled": "var(--gd-button-secondary-background-color-disabled)",
+  "tabs.pills.foreground.color.default": "var(--gd-button-secondary-foreground-color-default)",
+  "tabs.pills.foreground.color.selected": "var(--gd-button-accent-foreground-color-default)",
+  "tabs.pills.count.background.color.selected": "var(--gd-button-accent-foreground-color-default)",
+  "tabs.pills.count.foreground.color.selected": "var(--gd-button-accent-background-color-default)",
+  "tabs.slot.gap": "var(--gd-size-8)",
+  "tabs.foreground.color.disabled": "var(--gd-button-accent-foreground-color-disabled)",
+  "tabs.state-layer.color": "var(--gd-button-secondary-state-layer-color)",
+  "tabs.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
+  "tabs.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
+  "tabs.focus.ring.inner.color": "var(--gd-button-accent-focus-ring-inner-color)",
+  "tabs.focus.ring.inner.width": "var(--gd-button-accent-focus-ring-inner-width)",
+  "tabs.focus.ring.outer.color": "var(--gd-button-accent-focus-ring-outer-color)",
+  "tabs.focus.ring.outer.width": "var(--gd-button-accent-focus-ring-outer-width)",
+  "tabs.indicator.transition.duration": "var(--gd-motion-duration-base)",
+  "tabs.indicator.transition.easing": "var(--gd-motion-easing-emphasized)",
+  "tabs.transition.duration": "var(--gd-motion-duration-fast)",
+  "tabs.transition.easing": "var(--gd-motion-easing-standard)",
 } as const satisfies Record<TokenName, string>;
 
 export type TokenMap = typeof tokens;

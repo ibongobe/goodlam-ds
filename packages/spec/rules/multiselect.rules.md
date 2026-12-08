@@ -89,11 +89,11 @@ Why: Search and tabs cost space and a focus step; short lists read at a glance. 
 
 Correct — Short list, plain: `<Multiselect isSearchable={false} items={five} />`.
 
-### `multiselect-tabs-swap` — RECOMMENDATION · proposal
+### `multiselect-tabs-swap` — RECOMMENDATION · accepted
 
-The popover tabs are the simple ListPopover tabs for now; when the Tabs component ships they become Tabs underline without a change to Multiselect props.
+The popover tabs are the Goodlam Tabs underline (size 36) inside the ListPopover; Multiselect props did not change.
 
-Why: Evgeny (t72u): a full Tabs component comes later (underline and pill).
+Why: Evgeny (t74u): swap the simple tabs inside the ListPopover search variant (and Multiselect) for the real Tabs, underline.
 
 Correct — Use the props: selectedTabLabel / allTabLabel / defaultTab.
 

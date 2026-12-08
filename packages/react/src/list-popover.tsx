@@ -5,9 +5,7 @@ import type { Key } from "react-aria-components";
 import { Autocomplete, useFilter } from "react-aria-components/Autocomplete";
 import { Dialog } from "react-aria-components/Dialog";
 import type { Selection } from "react-aria-components/Menu";
-import { Tab, TabList, TabPanel, Tabs } from "react-aria-components/Tabs";
 import { tv } from "tailwind-variants/lite";
-import { Badge } from "./badge";
 import { ListItem } from "./list-item";
 import {
   Popover,
@@ -18,35 +16,44 @@ import {
   type PopoverSize,
   popover,
 } from "./popover";
+import { Tab, TabList, TabPanel, Tabs } from "./tabs";
 import { TextField, type TextFieldSize } from "./text-field";
 
 /**
  * Goodlam ListPopover (t72u): a list popover for picking several items, with
  * a search field (the Goodlam TextField, RAC Autocomplete keeps keyboard
- * focus in the field), simple tabs "Selected" (neutral count Badge) and
- * "All items", the list (ListItem rows with checkboxes, RAC Menu with
- * multiple selection) and a footer with the item count.
+ * focus in the field), tabs "Selected" (neutral count Badge) and "All items",
+ * the list (ListItem rows with checkboxes, RAC Menu with multiple selection)
+ * and a footer with the item count.
  *
- * The tabs are a small RAC Tabs block styled by popover.tabs.* tokens. When
- * the Goodlam Tabs component ships (underline and pill styles), PopoverTabs
- * below is replaced by <Tabs variant="underline" size="small">; the props of
- * ListPopover (tab labels, counts, the tab key) stay the same.
+ * The tabs are the Goodlam Tabs, underline, size 36 (t74u). popover.tabs.*
+ * tokens alias tabs.*; POPOVER_TABS maps them onto the Tabs variables so the
+ * popover can still be tuned on its own.
  */
-const tabs = tv({
+const parts = tv({
   slots: {
-    list: "flex shrink-0 gap-(--gd-popover-tabs-gap) px-(--po-ipx) border-b-(length:--gd-popover-divider-width) border-solid border-(--gd-popover-divider-color)",
-    tab: [
-      "relative -mb-(--gd-popover-divider-width) flex cursor-default items-center gap-(--gd-popover-header-gap) py-(--gd-popover-tabs-padding-block) outline-none",
-      "text-(length:--gd-popover-tabs-font-size) leading-(--gd-popover-tabs-line-height) font-(--gd-popover-tabs-font-weight) text-(--gd-popover-tabs-foreground-color-default)",
-      "transition-colors duration-(--gd-list-item-transition-duration) ease-(--gd-list-item-transition-easing)",
-      "data-hovered:text-(--gd-popover-tabs-foreground-color-selected) data-selected:text-(--gd-popover-tabs-foreground-color-selected)",
-      "after:absolute after:inset-x-0 after:bottom-0 after:h-(--gd-popover-tabs-indicator-width) after:bg-(--gd-popover-tabs-indicator-color) after:opacity-0 data-selected:after:opacity-100",
-      "data-focus-visible:rounded-sm data-focus-visible:shadow-[0_0_0_var(--gd-list-item-focus-ring-outer-width)_var(--gd-list-item-focus-ring-outer-color)]",
-    ],
     header: "flex shrink-0 flex-col gap-(--gd-popover-header-gap) p-px",
     panel: "flex min-h-0 flex-1 flex-col pt-(--po-p) outline-none",
   },
 });
+
+const POPOVER_TABS = {
+  "--t-h": "var(--gd-popover-tabs-height)",
+  "--t-fs": "var(--gd-popover-tabs-font-size)",
+  "--t-lh": "var(--gd-popover-tabs-line-height)",
+  "--t-list-gap": "var(--gd-popover-tabs-gap)",
+  "--gd-tabs-font-weight": "var(--gd-popover-tabs-font-weight)",
+  "--gd-tabs-underline-foreground-color-default":
+    "var(--gd-popover-tabs-foreground-color-default)",
+  "--gd-tabs-underline-foreground-color-selected":
+    "var(--gd-popover-tabs-foreground-color-selected)",
+  "--gd-tabs-underline-indicator-color":
+    "var(--gd-popover-tabs-indicator-color)",
+  "--gd-tabs-underline-indicator-width":
+    "var(--gd-popover-tabs-indicator-width)",
+  "--gd-tabs-underline-track-color": "var(--gd-popover-divider-color)",
+  "--gd-tabs-underline-track-width": "var(--gd-popover-divider-width)",
+} as CSSProperties;
 
 const FIELD: Record<PopoverSize, TextFieldSize> = {
   "40": "40",
@@ -113,31 +120,6 @@ export interface ListPopoverContentProps {
   autoFocusSearch?: boolean;
 }
 
-function PopoverTabs({
-  selectedLabel,
-  allLabel,
-  count,
-}: {
-  selectedLabel: string;
-  allLabel: string;
-  count: number;
-}) {
-  const t = tabs();
-  return (
-    <TabList aria-label="Filter" className={t.list()}>
-      <Tab id="selected" className={t.tab()}>
-        {selectedLabel}
-        <Badge size="16" bullet={false}>
-          {count}
-        </Badge>
-      </Tab>
-      <Tab id="all" className={t.tab()}>
-        {allLabel}
-      </Tab>
-    </TabList>
-  );
-}
-
 export interface ListPopoverProps
   extends ListPopoverContentProps,
     Omit<
@@ -201,7 +183,7 @@ export function ListPopoverContent({
   };
 
   const s = popover();
-  const t = tabs();
+  const t = parts();
   const count = {
     shown: shown.length,
     selected: selected.size,
@@ -237,15 +219,19 @@ export function ListPopoverContent({
     <>
       {hasTabs ? (
         <Tabs
+          variant="underline"
+          size="36"
           selectedKey={tab}
           onSelectionChange={(k) => setTab(k as ListPopoverTab)}
-          className="flex min-h-0 flex-1 flex-col"
+          className="min-h-0 flex-1"
+          style={POPOVER_TABS}
         >
-          <PopoverTabs
-            selectedLabel={selectedTabLabel}
-            allLabel={allTabLabel}
-            count={selected.size}
-          />
+          <TabList aria-label="Filter" className="shrink-0 px-(--po-ipx)">
+            <Tab id="selected" count={selected.size}>
+              {selectedTabLabel}
+            </Tab>
+            <Tab id="all">{allTabLabel}</Tab>
+          </TabList>
           <TabPanel id="selected" className={t.panel()}>
             {menu}
           </TabPanel>

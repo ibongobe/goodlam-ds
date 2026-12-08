@@ -162,13 +162,13 @@ export function PopoverShowcase() {
       </MotionNote>
       <ShowcaseSection title="Tabs">
         <p className="text-sm" style={muted}>
-          The Selected / All items tabs inside ListPopover are a small RAC Tabs
-          block on <code>popover.tabs.*</code> tokens. When the Tabs component
-          ships (underline and pill styles), ListPopover renders{" "}
-          <code>&lt;Tabs variant=&quot;underline&quot;&gt;</code> instead; its
-          props (tab labels, the count Badge, defaultTab) do not change, and the{" "}
-          <code>popover.tabs.*</code> tokens are replaced by aliases to the Tabs
-          tokens.
+          The Selected / All items tabs inside ListPopover are the Goodlam{" "}
+          <a href="/docs/tabs">Tabs</a>, underline, size 36: the indicator
+          slides between the tabs. <code>popover.tabs.*</code> tokens alias the
+          Tabs tokens (<code>tabs.underline.*</code>,{" "}
+          <code>tabs.size.36.*</code>
+          ), so the popover can still be tuned on its own. ListPopover props
+          (tab labels, the count Badge, defaultTab) did not change.
         </p>
       </ShowcaseSection>
       <RulesSections

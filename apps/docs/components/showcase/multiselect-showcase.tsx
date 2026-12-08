@@ -179,10 +179,10 @@ export function MultiselectShowcase() {
       </MotionNote>
       <ShowcaseSection title="Tabs">
         <p className="text-sm" style={muted}>
-          The Selected / All items tabs are the simple ListPopover tabs. When
-          the Tabs component ships (underline and pill), ListPopover renders
-          Tabs underline instead; Multiselect props (selectedTabLabel,
-          allTabLabel, defaultTab) do not change.
+          The Selected / All items tabs are the Goodlam{" "}
+          <a href="/docs/tabs">Tabs</a> underline (size 36) inside the
+          ListPopover; the indicator slides between them. Multiselect props
+          (selectedTabLabel, allTabLabel, defaultTab) did not change.
         </p>
       </ShowcaseSection>
       <RulesSections
