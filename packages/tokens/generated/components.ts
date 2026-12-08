@@ -96,4 +96,29 @@ export const defaultAvatarGroupMax = "5";
 
 export type AvatarGroupState = "default";
 
-export type ComponentId = "button" | "text-field" | "text-area" | "label" | "badge" | "checkbox" | "radio" | "switch" | "avatar" | "avatar-group";
+/** Proposal: Proposal: plate heights 24 / 22 / 20 / 18 for list items 40 / 36 / 32 / 28 (Evgeny t72u: sizes match the list item sizes). */
+export type HotkeySize = "24" | "22" | "20" | "18";
+export const hotkeySizes = ["24", "22", "20", "18"] as const;
+export const defaultHotkeySize = "22";
+
+export type HotkeyState = "default" | "disabled";
+
+/** Proposal: Proposal: 40 / 36 / 32 / 28 from the Button / TextField scale (Evgeny t72u: several sizes); default 36. */
+export type ListItemSize = "40" | "36" | "32" | "28";
+export const listItemSizes = ["40", "36", "32", "28"] as const;
+export const defaultListItemSize = "36";
+
+export type ListItemVariant = "default" | "danger";
+export const listItemVariants = ["default", "danger"] as const;
+export const defaultListItemVariant = "default";
+
+export type ListItemState = "default" | "hover" | "pressed" | "focus-visible" | "disabled" | "selected";
+
+/** Proposal: Evgeny t72u: popover sizes, radius depends on size. Proposal: keyed to the item size; radius = item radius + padding (16 / 12 / 12 / 10). */
+export type PopoverSize = "40" | "36" | "32" | "28";
+export const popoverSizes = ["40", "36", "32", "28"] as const;
+export const defaultPopoverSize = "36";
+
+export type PopoverState = "default" | "loading" | "entering" | "exiting" | "selected";
+
+export type ComponentId = "button" | "text-field" | "text-area" | "label" | "badge" | "checkbox" | "radio" | "switch" | "avatar" | "avatar-group" | "hotkey" | "list-item" | "popover";

@@ -2080,6 +2080,163 @@
             }
           }
         }
+      },
+      "hotkey": {
+        "background": {
+          "color": {
+            "default": {
+              "$type": "color",
+              "$value": "{color.neutral.700}",
+              "$description": "Dark keycap plate. Derived (proposal). High contrast: stronger.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-menu"
+                }
+              }
+            },
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.900}",
+              "$description": "Dark disabled keycap. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-menu"
+                }
+              }
+            }
+          }
+        },
+        "foreground": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.600}",
+              "$description": "Dark disabled key text. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-menu"
+                }
+              }
+            },
+            "default": {
+              "$type": "color",
+              "$value": "{fg.color.default}",
+              "$description": "Dark HC key text: full contrast. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-menu"
+                }
+              }
+            }
+          }
+        }
+      },
+      "list-item": {
+        "foreground": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.600}",
+              "$description": "Dark disabled item text. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-menu"
+                }
+              }
+            }
+          }
+        },
+        "danger": {
+          "foreground": {
+            "color": {
+              "default": {
+                "$type": "color",
+                "$value": "{color.red.300}",
+                "$description": "Dark danger text, as the dark danger Button.",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "derived-menu"
+                  }
+                }
+              }
+            }
+          },
+          "state-layer": {
+            "color": {
+              "$type": "color",
+              "$value": "{color.red.500}",
+              "$description": "Dark danger highlight, as the dark danger Button.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-menu"
+                }
+              }
+            }
+          }
+        },
+        "chevron": {
+          "color": {
+            "default": {
+              "$type": "color",
+              "$value": "{fg.color.secondary}",
+              "$description": "Dark HC chevron: stronger. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-menu"
+                }
+              }
+            }
+          }
+        }
+      },
+      "popover": {
+        "background": {
+          "color": {
+            "$type": "color",
+            "$value": "{bg.color.index-2}",
+            "$description": "Dark panel: one step above the page. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu"
+              }
+            }
+          }
+        },
+        "border": {
+          "color": {
+            "$type": "color",
+            "$value": "{fg.color.muted}",
+            "$description": "High contrast edge: darker (the HC stroke rule). Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu"
+              }
+            }
+          }
+        },
+        "divider": {
+          "color": {
+            "$type": "color",
+            "$value": "{fg.color.muted}",
+            "$description": "High contrast divider: darker. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu"
+              }
+            }
+          }
+        }
       }
     }
   }

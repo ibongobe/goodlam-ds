@@ -61,5 +61,33 @@
     "limit": "20 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Hotkey",
+    "path": "dist/hotkey.js",
+    "limit": "20 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "ListItem",
+    "path": "dist/list-item.js",
+    "limit": "28 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Popover",
+    "path": "dist/popover.js",
+    "limit": "49 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "ListPopover",
+    "path": "dist/list-popover.js",
+    "limit": "69 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
   }
 ]

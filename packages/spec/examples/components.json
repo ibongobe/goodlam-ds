@@ -6083,6 +6083,1433 @@
         "focus": "None.",
         "disabled": "Not applicable."
       }
+    },
+    {
+      "id": "hotkey",
+      "name": "Hotkey",
+      "status": "placeholder",
+      "notes": "Hotkey (Evgeny, t72u): a keyboard shortcut as light-gray keycap plates with gray text, one plate per key (⌘ K). Sizes 24 / 22 / 20 / 18 (plate height) match the list item sizes 40 / 36 / 32 / 28; inside a ListItem the item size applies. Figma: Hotkey set (Size × State) with a Keys text property. Rules: packages/spec/rules/hotkey.rules.md.",
+      "package": "@goodlam/react",
+      "exportName": "Hotkey",
+      "import": "@goodlam/react/hotkey",
+      "base": {
+        "library": "html",
+        "exportName": "kbd",
+        "import": "",
+        "notes": "Nested kbd elements (HTML key-combination markup); a visually hidden line spells modifiers out (Command K)."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "Outer kbd: the shortcut, with a visually hidden spoken form.",
+          "element": "kbd",
+          "required": true
+        },
+        {
+          "id": "key",
+          "description": "One keycap plate per key, hidden from assistive tech.",
+          "element": "kbd",
+          "required": true
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["24", "22", "20", "18"],
+          "default": "22",
+          "status": "proposal",
+          "notes": "Proposal: plate heights 24 / 22 / 20 / 18 for list items 40 / 36 / 32 / 28 (Evgeny t72u: sizes match the list item sizes)."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "evgeny-t72u",
+          "description": "Light-gray plate, gray text (Evgeny); exact steps derived."
+        },
+        {
+          "id": "disabled",
+          "source": "derived",
+          "prop": "isDisabled",
+          "description": "Paler plate and text, set by a disabled ListItem."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "font-family",
+          "token": "{hotkey.font.family}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "property": "font-weight",
+          "token": "{hotkey.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "variant": {
+            "size": "24"
+          },
+          "property": "height",
+          "token": "{hotkey.size.24.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "variant": {
+            "size": "24"
+          },
+          "property": "min-width",
+          "token": "{hotkey.size.24.min-width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "variant": {
+            "size": "24"
+          },
+          "property": "padding-inline",
+          "token": "{hotkey.size.24.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "variant": {
+            "size": "24"
+          },
+          "property": "border-radius",
+          "token": "{hotkey.size.24.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "variant": {
+            "size": "24"
+          },
+          "property": "font-size",
+          "token": "{hotkey.size.24.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "24"
+          },
+          "property": "gap",
+          "token": "{hotkey.size.24.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "variant": {
+            "size": "22"
+          },
+          "property": "height",
+          "token": "{hotkey.size.22.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "variant": {
+            "size": "22"
+          },
+          "property": "min-width",
+          "token": "{hotkey.size.22.min-width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "variant": {
+            "size": "22"
+          },
+          "property": "padding-inline",
+          "token": "{hotkey.size.22.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "variant": {
+            "size": "22"
+          },
+          "property": "border-radius",
+          "token": "{hotkey.size.22.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "variant": {
+            "size": "22"
+          },
+          "property": "font-size",
+          "token": "{hotkey.size.22.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "22"
+          },
+          "property": "gap",
+          "token": "{hotkey.size.22.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "variant": {
+            "size": "20"
+          },
+          "property": "height",
+          "token": "{hotkey.size.20.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "variant": {
+            "size": "20"
+          },
+          "property": "min-width",
+          "token": "{hotkey.size.20.min-width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "variant": {
+            "size": "20"
+          },
+          "property": "padding-inline",
+          "token": "{hotkey.size.20.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "variant": {
+            "size": "20"
+          },
+          "property": "border-radius",
+          "token": "{hotkey.size.20.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "variant": {
+            "size": "20"
+          },
+          "property": "font-size",
+          "token": "{hotkey.size.20.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "20"
+          },
+          "property": "gap",
+          "token": "{hotkey.size.20.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "variant": {
+            "size": "18"
+          },
+          "property": "height",
+          "token": "{hotkey.size.18.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "variant": {
+            "size": "18"
+          },
+          "property": "min-width",
+          "token": "{hotkey.size.18.min-width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "variant": {
+            "size": "18"
+          },
+          "property": "padding-inline",
+          "token": "{hotkey.size.18.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "variant": {
+            "size": "18"
+          },
+          "property": "border-radius",
+          "token": "{hotkey.size.18.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "variant": {
+            "size": "18"
+          },
+          "property": "font-size",
+          "token": "{hotkey.size.18.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "18"
+          },
+          "property": "gap",
+          "token": "{hotkey.size.18.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "property": "background-color",
+          "token": "{hotkey.background.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "property": "color",
+          "token": "{hotkey.foreground.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "state": "disabled",
+          "property": "background-color",
+          "token": "{hotkey.background.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "state": "disabled",
+          "property": "color",
+          "token": "{hotkey.foreground.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "property": "transition-duration",
+          "token": "{hotkey.transition.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "key",
+          "property": "transition-timing-function",
+          "token": "{hotkey.transition.easing}",
+          "status": "placeholder"
+        }
+      ],
+      "a11y": {
+        "role": "none (kbd text)",
+        "name": "The visually hidden spoken form (Command K); the plates are aria-hidden.",
+        "keyboard": "Not focusable; it only shows a shortcut that the app handles.",
+        "focus": "None.",
+        "disabled": "Disabled colors only."
+      }
+    },
+    {
+      "id": "list-item",
+      "name": "ListItem",
+      "status": "placeholder",
+      "notes": "ListItem (Evgeny, t72u): a menu / dropdown item. Left to right: checkbox (the Checkbox box) – icon – slot – text with an optional gray description – slot – Hotkey – chevron-right; every part is optional. All Button states (hover, pressed, focus-visible, disabled) and a danger variant; no skeleton and no loading. Sizes 40 / 36 / 32 / 28. Figma: List item set (Size × Variant × State) with booleans per part. Rules: packages/spec/rules/list-item.rules.md.",
+      "package": "@goodlam/react",
+      "exportName": "ListItem",
+      "import": "@goodlam/react/list-item",
+      "base": {
+        "library": "react-aria-components",
+        "exportName": "MenuItem",
+        "import": "react-aria-components/Menu",
+        "notes": "RAC MenuItem (role menuitem / menuitemcheckbox, typeahead, submenu triggers); label and description Text slots."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "RAC MenuItem row with the rounded highlight and the focus ring.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "layer",
+          "description": "State-layer highlight for hover / keyboard focus and pressed.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "checkbox",
+          "description": "Checkbox box (CheckboxIndicator), shown with multiple selection.",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "icon",
+          "description": "Leading decorative icon.",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "slot",
+          "description": "Slots before and after the text (any node).",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "label",
+          "description": "Item text (Text slot label).",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "description",
+          "description": "Gray line under the text (Text slot description).",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "hotkey",
+          "description": "Hotkey plates at the item size.",
+          "element": "kbd",
+          "required": false
+        },
+        {
+          "id": "chevron",
+          "description": "Trailing chevron-right (submenu or a next step).",
+          "element": "span",
+          "required": false
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["40", "36", "32", "28"],
+          "default": "36",
+          "status": "proposal",
+          "notes": "Proposal: 40 / 36 / 32 / 28 from the Button / TextField scale (Evgeny t72u: several sizes); default 36."
+        },
+        "variant": {
+          "values": ["default", "danger"],
+          "default": "default",
+          "status": "accepted",
+          "notes": "Evgeny t72u: danger item variant (red), placed in a group after a divider."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "evgeny-t72u",
+          "description": "Transparent row, dark text."
+        },
+        {
+          "id": "hover",
+          "source": "evgeny-t72u",
+          "description": "Light-gray rounded highlight (as the reference menu); keyboard focus shows the same."
+        },
+        {
+          "id": "pressed",
+          "source": "evgeny-t72u",
+          "description": "Stronger highlight."
+        },
+        {
+          "id": "focus-visible",
+          "source": "evgeny-t72u",
+          "description": "Double focus ring drawn inside the row (proposal: inset)."
+        },
+        {
+          "id": "disabled",
+          "source": "evgeny-t72u",
+          "prop": "isDisabled",
+          "description": "Muted text, icon and Hotkey; no highlight; skipped by arrow keys."
+        },
+        {
+          "id": "selected",
+          "source": "evgeny-t72u",
+          "prop": "isSelected",
+          "description": "With multiple selection the checkbox is checked."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "font-family",
+          "token": "{list-item.font.family}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "font-weight",
+          "token": "{list-item.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "min-height",
+          "token": "{list-item.size.40.min-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "padding-inline",
+          "token": "{list-item.size.40.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "padding-block",
+          "token": "{list-item.size.40.padding-block}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "gap",
+          "token": "{list-item.size.40.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "40"
+          },
+          "property": "size",
+          "token": "{list-item.size.40.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "40"
+          },
+          "property": "font-size",
+          "token": "{list-item.size.40.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "40"
+          },
+          "property": "line-height",
+          "token": "{list-item.size.40.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "description",
+          "variant": {
+            "size": "40"
+          },
+          "property": "font-size",
+          "token": "{list-item.size.40.description.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "description",
+          "variant": {
+            "size": "40"
+          },
+          "property": "line-height",
+          "token": "{list-item.size.40.description.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "border-radius",
+          "token": "{list-item.size.40.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36"
+          },
+          "property": "min-height",
+          "token": "{list-item.size.36.min-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36"
+          },
+          "property": "padding-inline",
+          "token": "{list-item.size.36.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36"
+          },
+          "property": "padding-block",
+          "token": "{list-item.size.36.padding-block}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36"
+          },
+          "property": "gap",
+          "token": "{list-item.size.36.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "36"
+          },
+          "property": "size",
+          "token": "{list-item.size.36.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "36"
+          },
+          "property": "font-size",
+          "token": "{list-item.size.36.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "36"
+          },
+          "property": "line-height",
+          "token": "{list-item.size.36.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "description",
+          "variant": {
+            "size": "36"
+          },
+          "property": "font-size",
+          "token": "{list-item.size.36.description.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "description",
+          "variant": {
+            "size": "36"
+          },
+          "property": "line-height",
+          "token": "{list-item.size.36.description.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36"
+          },
+          "property": "border-radius",
+          "token": "{list-item.size.36.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "min-height",
+          "token": "{list-item.size.32.min-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "padding-inline",
+          "token": "{list-item.size.32.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "padding-block",
+          "token": "{list-item.size.32.padding-block}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "gap",
+          "token": "{list-item.size.32.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "32"
+          },
+          "property": "size",
+          "token": "{list-item.size.32.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "32"
+          },
+          "property": "font-size",
+          "token": "{list-item.size.32.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "32"
+          },
+          "property": "line-height",
+          "token": "{list-item.size.32.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "description",
+          "variant": {
+            "size": "32"
+          },
+          "property": "font-size",
+          "token": "{list-item.size.32.description.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "description",
+          "variant": {
+            "size": "32"
+          },
+          "property": "line-height",
+          "token": "{list-item.size.32.description.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "border-radius",
+          "token": "{list-item.size.32.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "min-height",
+          "token": "{list-item.size.28.min-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "padding-inline",
+          "token": "{list-item.size.28.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "padding-block",
+          "token": "{list-item.size.28.padding-block}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "gap",
+          "token": "{list-item.size.28.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "28"
+          },
+          "property": "size",
+          "token": "{list-item.size.28.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "28"
+          },
+          "property": "font-size",
+          "token": "{list-item.size.28.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "variant": {
+            "size": "28"
+          },
+          "property": "line-height",
+          "token": "{list-item.size.28.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "description",
+          "variant": {
+            "size": "28"
+          },
+          "property": "font-size",
+          "token": "{list-item.size.28.description.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "description",
+          "variant": {
+            "size": "28"
+          },
+          "property": "line-height",
+          "token": "{list-item.size.28.description.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "border-radius",
+          "token": "{list-item.size.28.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "background-color",
+          "token": "{list-item.background.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "color",
+          "token": "{list-item.foreground.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "state": "disabled",
+          "property": "color",
+          "token": "{list-item.foreground.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "property": "color",
+          "token": "{list-item.icon.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "description",
+          "property": "color",
+          "token": "{list-item.description.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "chevron",
+          "property": "color",
+          "token": "{list-item.chevron.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hover",
+          "property": "background-color",
+          "token": "{list-item.state-layer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hover",
+          "property": "opacity",
+          "token": "{list-item.state-layer.opacity.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "pressed",
+          "property": "opacity",
+          "token": "{list-item.state-layer.opacity.pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "danger"
+          },
+          "property": "color",
+          "token": "{list-item.danger.foreground.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "variant": {
+            "variant": "danger"
+          },
+          "property": "background-color",
+          "token": "{list-item.danger.state-layer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{list-item.focus.ring.inner.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{list-item.focus.ring.outer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "transition-duration",
+          "token": "{list-item.transition.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "transition-timing-function",
+          "token": "{list-item.transition.easing}",
+          "status": "placeholder"
+        }
+      ],
+      "a11y": {
+        "role": "menuitem, or menuitemcheckbox in a menu with multiple selection",
+        "name": "The item text (textValue for typeahead); the description is the accessible description.",
+        "keyboard": "Arrow keys move between items, Enter / Space activate or toggle, typing jumps to an item, Right arrow opens a submenu.",
+        "focus": "Roving focus inside the menu; focus-visible ring inside the row.",
+        "disabled": "isDisabled: skipped by arrow keys, muted colors."
+      }
+    },
+    {
+      "id": "popover",
+      "name": "Popover",
+      "status": "placeholder",
+      "notes": "Popover (Evgeny, t72u): a white rounded floating panel. (a) Empty with a slot (PopoverDialog); (b) list popover / dropdown menu (PopoverMenu): ListItem rows in groups (up to 5 per group) split by divider lines, danger items in a group after a divider; (c) ListPopover: search (TextField) + tabs Selected (neutral count Badge) / All items + list with checkboxes + footer count. Loading: only a centered spinner. Sizes follow the item size 40 / 36 / 32 / 28; radius depends on size; min and max width are tokens. Shadow from tokens, harder in high contrast. Enter / exit with the emphasized easing; reduced motion turns it off. Figma: Popover set (Type × Size) and previews. Rules: packages/spec/rules/popover.rules.md.",
+      "package": "@goodlam/react",
+      "exportName": "Popover",
+      "import": "@goodlam/react/popover",
+      "base": {
+        "library": "react-aria-components",
+        "exportName": "Popover",
+        "import": "react-aria-components/Popover",
+        "notes": "RAC Popover (positioning, dismiss, focus containment) with RAC Menu / MenuSection / Separator for lists, Dialog for free content, Autocomplete + Tabs in ListPopover (@goodlam/react/list-popover)."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "RAC Popover panel: background, border, radius, shadow, padding.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "menu",
+          "description": "RAC Menu with ListItem rows (list popover).",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "section",
+          "description": "A group of items (RAC MenuSection), optional gray title.",
+          "element": "section",
+          "required": false
+        },
+        {
+          "id": "divider",
+          "description": "Line between groups (RAC Separator).",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "header",
+          "description": "ListPopover: search field and tabs.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "tabs",
+          "description": "ListPopover: Selected (count Badge) / All items tabs (simple RAC Tabs; swapped for the Tabs component later).",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "tab",
+          "description": "One tab with the underline indicator when selected.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "footer",
+          "description": "Footer line, for example the item count.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "loading",
+          "description": "Centered spinner (RAC ProgressBar) instead of the content.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "spinner",
+          "description": "Gradient spinner, as Button.",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "empty",
+          "description": "Gray line for an empty list / no results.",
+          "element": "div",
+          "required": false
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["40", "36", "32", "28"],
+          "default": "36",
+          "status": "proposal",
+          "notes": "Evgeny t72u: popover sizes, radius depends on size. Proposal: keyed to the item size; radius = item radius + padding (16 / 12 / 12 / 10)."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "evgeny-t72u",
+          "description": "Open panel."
+        },
+        {
+          "id": "loading",
+          "source": "evgeny-t72u",
+          "prop": "isLoading",
+          "description": "Only a centered spinner, no skeleton."
+        },
+        {
+          "id": "entering",
+          "source": "evgeny-t72u",
+          "description": "Fade + short slide from the trigger side, emphasized easing."
+        },
+        {
+          "id": "exiting",
+          "source": "evgeny-t72u",
+          "description": "Faster fade + slide back, emphasized easing."
+        },
+        {
+          "id": "selected",
+          "source": "evgeny-t72u",
+          "description": "ListPopover tab selected: dark text and underline."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "font-family",
+          "token": "{popover.font.family}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "background-color",
+          "token": "{popover.background.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "border-color",
+          "token": "{popover.border.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "border-width",
+          "token": "{popover.border.width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "box-shadow",
+          "token": "{popover.shadow}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "max-height",
+          "token": "{popover.max-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "padding",
+          "token": "{popover.size.40.padding}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "border-radius",
+          "token": "{popover.size.40.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "min-width",
+          "token": "{popover.size.40.min-width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "max-width",
+          "token": "{popover.size.40.max-width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "offset",
+          "token": "{popover.size.40.offset}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36"
+          },
+          "property": "padding",
+          "token": "{popover.size.36.padding}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36"
+          },
+          "property": "border-radius",
+          "token": "{popover.size.36.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36"
+          },
+          "property": "min-width",
+          "token": "{popover.size.36.min-width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36"
+          },
+          "property": "max-width",
+          "token": "{popover.size.36.max-width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36"
+          },
+          "property": "offset",
+          "token": "{popover.size.36.offset}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "padding",
+          "token": "{popover.size.32.padding}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "border-radius",
+          "token": "{popover.size.32.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "min-width",
+          "token": "{popover.size.32.min-width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "max-width",
+          "token": "{popover.size.32.max-width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "offset",
+          "token": "{popover.size.32.offset}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "padding",
+          "token": "{popover.size.28.padding}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "border-radius",
+          "token": "{popover.size.28.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "min-width",
+          "token": "{popover.size.28.min-width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "max-width",
+          "token": "{popover.size.28.max-width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "offset",
+          "token": "{popover.size.28.offset}",
+          "status": "placeholder"
+        },
+        {
+          "part": "divider",
+          "property": "background-color",
+          "token": "{popover.divider.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "divider",
+          "property": "height",
+          "token": "{popover.divider.width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "divider",
+          "property": "margin-block",
+          "token": "{popover.divider.margin-block}",
+          "status": "placeholder"
+        },
+        {
+          "part": "header",
+          "property": "gap",
+          "token": "{popover.header.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tabs",
+          "property": "gap",
+          "token": "{popover.tabs.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "property": "font-size",
+          "token": "{popover.tabs.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "property": "font-weight",
+          "token": "{popover.tabs.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "property": "line-height",
+          "token": "{popover.tabs.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "property": "padding-block",
+          "token": "{popover.tabs.padding-block}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "property": "color",
+          "token": "{popover.tabs.foreground.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "state": "selected",
+          "property": "color",
+          "token": "{popover.tabs.foreground.color.selected}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "state": "selected",
+          "property": "border-color",
+          "token": "{popover.tabs.indicator.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "state": "selected",
+          "property": "border-width",
+          "token": "{popover.tabs.indicator.width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "footer",
+          "property": "font-size",
+          "token": "{popover.footer.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "footer",
+          "property": "line-height",
+          "token": "{popover.footer.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "footer",
+          "property": "color",
+          "token": "{popover.footer.foreground.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "footer",
+          "property": "padding-block",
+          "token": "{popover.footer.padding-block}",
+          "status": "placeholder"
+        },
+        {
+          "part": "loading",
+          "property": "min-height",
+          "token": "{popover.loading.min-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "spinner",
+          "property": "size",
+          "token": "{popover.loading.spinner.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "spinner",
+          "property": "color",
+          "token": "{popover.loading.spinner.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "empty",
+          "property": "color",
+          "token": "{popover.empty.foreground.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "state": "entering",
+          "property": "transition-duration",
+          "token": "{popover.transition.enter.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "state": "exiting",
+          "property": "transition-duration",
+          "token": "{popover.transition.exit.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "transition-timing-function",
+          "token": "{popover.transition.easing}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "state": "entering",
+          "property": "translate",
+          "token": "{popover.transition.distance}",
+          "status": "placeholder"
+        }
+      ],
+      "a11y": {
+        "role": "dialog (free content and ListPopover) or menu (list popover)",
+        "name": "aria-label on the menu / dialog, or the trigger text via MenuTrigger.",
+        "keyboard": "Escape closes and returns focus to the trigger; arrow keys move in the menu; in ListPopover typing filters and arrow keys move through the list while focus stays in the search field; Tab reaches the tabs.",
+        "focus": "Focus moves into the popover on open and back to the trigger on close.",
+        "disabled": "Disabled items inside are skipped."
+      }
     }
   ]
 }

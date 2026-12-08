@@ -44,6 +44,22 @@
     "./avatar": {
       "types": "./dist/avatar.d.ts",
       "import": "./dist/avatar.js"
+    },
+    "./hotkey": {
+      "types": "./dist/hotkey.d.ts",
+      "import": "./dist/hotkey.js"
+    },
+    "./list-item": {
+      "types": "./dist/list-item.d.ts",
+      "import": "./dist/list-item.js"
+    },
+    "./popover": {
+      "types": "./dist/popover.d.ts",
+      "import": "./dist/popover.js"
+    },
+    "./list-popover": {
+      "types": "./dist/list-popover.d.ts",
+      "import": "./dist/list-popover.js"
     }
   },
   "files": [

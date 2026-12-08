@@ -191,3 +191,54 @@ export function CheckboxGroup({
     </AriaCheckboxGroup>
   );
 }
+
+const INDICATOR_LINE: Record<CheckboxSize, string> = {
+  "11": "h-(--gd-checkbox-size-11-line-height)",
+  "13": "h-(--gd-checkbox-size-13-line-height)",
+  "15": "h-(--gd-checkbox-size-15-line-height)",
+};
+
+export interface CheckboxIndicatorProps {
+  isSelected?: boolean;
+  isIndeterminate?: boolean;
+  isDisabled?: boolean;
+  /** Same sizes as Checkbox (follow the text): 11, 13 or 15. */
+  size?: CheckboxSize;
+  className?: string;
+}
+
+/**
+ * The Checkbox box alone, for rows that own the interaction (a menu or list
+ * item with selection): same tokens and motion as Checkbox, hidden from
+ * assistive tech (the row carries aria-checked / aria-selected).
+ */
+export function CheckboxIndicator({
+  isSelected = false,
+  isIndeterminate = false,
+  isDisabled = false,
+  size = "13",
+  className,
+}: CheckboxIndicatorProps) {
+  const s = checkbox({ size });
+  return (
+    <span
+      aria-hidden="true"
+      data-checkbox-indicator=""
+      data-selected={isSelected || undefined}
+      data-indeterminate={isIndeterminate || undefined}
+      data-disabled={isDisabled || undefined}
+      className={`group inline-flex shrink-0 items-start ${INDICATOR_LINE[size]}${className ? ` ${className}` : ""}`}
+    >
+      <span className={s.control()}>
+        <span className={s.layer()} />
+        <svg viewBox="0 0 16 16" aria-hidden="true" className={s.mark()}>
+          {isIndeterminate ? (
+            <path d="M4 8h8" pathLength={24} />
+          ) : (
+            <path d="M3.5 8.5l3 3 6-7" pathLength={24} />
+          )}
+        </svg>
+      </span>
+    </span>
+  );
+}

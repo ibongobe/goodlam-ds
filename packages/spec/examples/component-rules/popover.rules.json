@@ -1,0 +1,253 @@
+{
+  "$schema": "../../schemas/component-rules.schema.json",
+  "meta": {
+    "documentType": "component-rules",
+    "version": "0.1.0",
+    "status": "proposal",
+    "notes": "Machine mirror of packages/spec/rules/popover.rules.md, which is the source of truth for Popover placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+  },
+  "componentId": "popover",
+  "purpose": {
+    "summary": "Popover: a floating panel anchored to a trigger (RAC Popover). PopoverMenu turns it into a dropdown menu; PopoverDialog holds free content; ListPopover (@goodlam/react/list-popover) picks several items with search and tabs. Sizes follow the item size 40 / 36 / 32 / 28 (default 36).",
+    "whenToUse": [
+      "A dropdown menu of actions from a button (MenuTrigger + Popover + PopoverMenu).",
+      "Picking several items from a long list (ListPopover).",
+      "Small extra content anchored to a control (DialogTrigger + Popover + PopoverDialog)."
+    ]
+  },
+  "whenNotToUse": [
+    {
+      "case": "Content that needs the user's full attention or a form with several fields: use a modal dialog (not built yet)."
+    },
+    {
+      "case": "A short hint on hover: use a tooltip (not built yet)."
+    },
+    {
+      "case": "Choosing one value in a form: use a Select (not built yet) or Radio."
+    }
+  ],
+  "contentRules": [
+    {
+      "id": "popover-content-groups",
+      "summary": "Group related items; up to 5 items per group, split by divider lines (recommendation).",
+      "severity": "warning"
+    },
+    {
+      "id": "popover-content-count",
+      "summary": "ListPopover footers show the count of items shown (\"12 items\") or selected, nothing else (proposal).",
+      "severity": "warning"
+    }
+  ],
+  "do": [
+    "Set the size on the Popover; items follow it.",
+    "Put the danger group after a divider, near the end.",
+    "Name every menu (aria-label) or let MenuTrigger name it from the trigger.",
+    "Use isLoading while the items load."
+  ],
+  "dont": [
+    "Do not set width, radius or shadow with classes: min and max width are tokens.",
+    "Do not show skeleton rows while loading.",
+    "Do not put more than one menu in a popover.",
+    "Do not build custom tabs: use ListPopover until the Tabs component ships."
+  ],
+  "antiSlop": [
+    {
+      "id": "use-tokens-not-raw-values",
+      "howItApplies": "Every popover style comes from popover.* tokens; no raw px or hex in scenarios."
+    },
+    {
+      "id": "no-generic-lorem-in-states",
+      "howItApplies": "Examples use real product copy."
+    },
+    {
+      "id": "stop-on-missing-data",
+      "howItApplies": "If a needed size, state, color or copy is not in the system, stop and ask."
+    }
+  ],
+  "prohibitions": [
+    {
+      "id": "popover-tokens-only",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Panel padding, radius, min and max width, border and shadow come from popover.* tokens per size; the radius grows with the size (16 / 12 / 12 / 10)."
+    },
+    {
+      "id": "popover-danger-after-divider",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Danger items sit in their own group after a divider; never first in the menu."
+    },
+    {
+      "id": "popover-loading",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "While loading, the popover shows only a centered spinner (isLoading); no skeleton rows."
+    }
+  ],
+  "agentInstructions": {
+    "must": [
+      "Use MenuTrigger + Popover + PopoverMenu for dropdown menus.",
+      "Use ListPopover for multi-select pickers.",
+      "Put danger items after a divider."
+    ],
+    "mustNot": [
+      "Set popover width, radius or shadow with classes.",
+      "Show skeleton rows while loading.",
+      "Build custom tabs inside a popover."
+    ],
+    "stopWhen": [
+      "A modal, sheet or tooltip is requested (not built yet).",
+      "Nested submenus with more than one level are requested (not designed)."
+    ]
+  },
+  "groupRules": [
+    {
+      "id": "popover-tokens-only",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Panel padding, radius, min and max width, border and shadow come from popover.* tokens per size; the radius grows with the size (16 / 12 / 12 / 10).",
+      "rationale": "Evgeny (t72u): popover sizes, radius depends on size, min and max width as tokens, shadow from tokens. Values derived (radius = item radius + padding).",
+      "mcpCheck": "popover-tokens-only",
+      "do": {
+        "label": "Sized popover",
+        "notes": "`<Popover size=\"36\">`."
+      },
+      "dont": {
+        "label": "Styled by hand",
+        "notes": "Not rendered: w-[500px] rounded-3xl shadow-2xl on the popover."
+      }
+    },
+    {
+      "id": "popover-groups",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "Menus group items in PopoverSection blocks of up to 5 items, split by PopoverDivider lines.",
+      "rationale": "Evgeny (t72u): items, 5 per group, groups separated by a divider line.",
+      "do": {
+        "label": "Groups of ≤ 5",
+        "notes": "Заявка на игру, Стартовый состав, Настройки игры, Подключения | Замес, Сменить стороны | Завершить ведение, Техническое поражение | К списку игр."
+      },
+      "dont": {
+        "label": "One long list",
+        "notes": "Twelve items without dividers."
+      }
+    },
+    {
+      "id": "popover-danger-after-divider",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Danger items sit in their own group after a divider; never first in the menu.",
+      "rationale": "Evgeny (t72u): after a divider, the destructive item variant.",
+      "mcpCheck": "popover-danger-after-divider",
+      "do": {
+        "label": "Divider, then red",
+        "notes": "… | Завершить ведение, Техническое поражение | К списку игр."
+      },
+      "dont": {
+        "label": "Red first",
+        "notes": "Техническое поражение as the first item."
+      }
+    },
+    {
+      "id": "popover-loading",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "While loading, the popover shows only a centered spinner (isLoading); no skeleton rows.",
+      "rationale": "Evgeny (t72u): loading is just a centered spinner, no skeleton.",
+      "mcpCheck": "popover-loading",
+      "do": {
+        "label": "isLoading",
+        "notes": "`<Popover isLoading>`."
+      },
+      "dont": {
+        "label": "Skeleton rows",
+        "notes": "Gray bars in place of items."
+      }
+    },
+    {
+      "id": "popover-tabs-swap",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "ListPopover's Selected / All items tabs are a simple built-in block for now; when the Tabs component ships (underline and pill), they are swapped for Tabs underline inside ListPopover without changing its props.",
+      "rationale": "Evgeny (t72u): tabs can be simple now; the full Tabs component comes later.",
+      "do": {
+        "label": "Use ListPopover",
+        "notes": "`<ListPopover items={…} />` with its tabs."
+      },
+      "dont": {
+        "label": "Hand-made tabs",
+        "notes": "Buttons styled as tabs inside a Popover."
+      }
+    },
+    {
+      "id": "popover-high-contrast",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
+      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). Popover has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
+      "do": {
+        "label": "Set the mode once on the root",
+        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
+      },
+      "dont": {
+        "label": "A per-component contrast prop",
+        "notes": "Not rendered: Popover has no contrast prop, and local color overrides break the theme-level mode."
+      }
+    },
+    {
+      "id": "popover-motion-tokens",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "Popover animates its appearance: fade and a short slide from the trigger on enter and exit (emphasized easing) with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
+      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "do": {
+        "label": "Keep the built-in transitions",
+        "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
+      },
+      "dont": {
+        "label": "A custom transition class",
+        "notes": "Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion."
+      }
+    }
+  ],
+  "docs": {
+    "fumadocsPath": "/docs/popover",
+    "notes": "Agent rules MD: packages/spec/rules/popover.rules.md, served at /rules/popover.rules.md; this JSON at /rules/popover.rules.json."
+  },
+  "sizeUsage": [
+    {
+      "size": "40",
+      "use": "Touch and large menus; radius 16.",
+      "avoid": "Dense tools.",
+      "status": "proposal"
+    },
+    {
+      "size": "36",
+      "use": "Default dropdowns; radius 12.",
+      "avoid": "",
+      "status": "proposal"
+    },
+    {
+      "size": "32",
+      "use": "Toolbars and tables; radius 12.",
+      "avoid": "Touch.",
+      "status": "proposal"
+    },
+    {
+      "size": "28",
+      "use": "Dense context menus; radius 10.",
+      "avoid": "Touch.",
+      "status": "proposal"
+    }
+  ]
+}

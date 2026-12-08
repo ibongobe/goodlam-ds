@@ -40,6 +40,20 @@ const COMPONENTS = [
   { name: "Radio", entry: "src/radio.tsx", out: "radio.js", limitKb: 26 },
   { name: "Switch", entry: "src/switch.tsx", out: "switch.js", limitKb: 21 },
   { name: "Avatar", entry: "src/avatar.tsx", out: "avatar.js", limitKb: 20 },
+  { name: "Hotkey", entry: "src/hotkey.tsx", out: "hotkey.js", limitKb: 20 },
+  {
+    name: "ListItem",
+    entry: "src/list-item.tsx",
+    out: "list-item.js",
+    limitKb: 28,
+  },
+  { name: "Popover", entry: "src/popover.tsx", out: "popover.js", limitKb: 49 },
+  {
+    name: "ListPopover",
+    entry: "src/list-popover.tsx",
+    out: "list-popover.js",
+    limitKb: 69,
+  },
 ];
 const method =
   "esbuild minify ESM, gzip -9, external react/react-dom, RAC + tailwind-variants included";

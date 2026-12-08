@@ -1598,6 +1598,128 @@
             }
           }
         }
+      },
+      "hotkey": {
+        "background": {
+          "color": {
+            "default": {
+              "$type": "color",
+              "$value": "{color.neutral.150}",
+              "$description": "Light HC keycap: darker plate. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-menu"
+                }
+              }
+            }
+          }
+        },
+        "foreground": {
+          "color": {
+            "default": {
+              "$type": "color",
+              "$value": "{fg.color.default}",
+              "$description": "Light HC key text: full contrast. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-menu"
+                }
+              }
+            }
+          }
+        }
+      },
+      "list-item": {
+        "danger": {
+          "foreground": {
+            "color": {
+              "default": {
+                "$type": "color",
+                "$value": "{color.red.700}",
+                "$description": "Light HC danger text: darker. Derived (proposal).",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "derived-menu"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "chevron": {
+          "color": {
+            "default": {
+              "$type": "color",
+              "$value": "{fg.color.secondary}",
+              "$description": "Light HC chevron: stronger. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-menu"
+                }
+              }
+            }
+          }
+        },
+        "foreground": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.500}",
+              "$description": "Light HC disabled text: stronger. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-menu"
+                }
+              }
+            }
+          }
+        },
+        "state-layer": {
+          "color": {
+            "$type": "color",
+            "$value": "{color.neutral.500}",
+            "$description": "Light HC highlight: darker so hover reads at once. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu"
+              }
+            }
+          }
+        }
+      },
+      "popover": {
+        "border": {
+          "color": {
+            "$type": "color",
+            "$value": "{fg.color.muted}",
+            "$description": "High contrast edge: darker (the HC stroke rule). Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu"
+              }
+            }
+          }
+        },
+        "divider": {
+          "color": {
+            "$type": "color",
+            "$value": "{fg.color.muted}",
+            "$description": "High contrast divider: darker. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu"
+              }
+            }
+          }
+        }
       }
     }
   }

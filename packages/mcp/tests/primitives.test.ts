@@ -14,7 +14,7 @@ const examplesDir = dirname(
 );
 const catalog = loadCatalog(examplesDir);
 
-/** Primitives built after TextField: Label, Badge, Checkbox, Radio, Switch, Avatar. */
+/** Primitives built after TextField: Label, Badge, Checkbox, Radio, Switch, Avatar, Hotkey, ListItem, Popover. */
 const PRIMITIVES = [
   "label",
   "badge",
@@ -23,6 +23,9 @@ const PRIMITIVES = [
   "switch",
   "avatar",
   "avatar-group",
+  "hotkey",
+  "list-item",
+  "popover",
 ];
 /** Token prefix per component (AvatarGroup tokens live under avatar.group.*). */
 const PREFIX: Record<string, string> = { "avatar-group": "avatar.group." };
@@ -158,6 +161,32 @@ describe("check_violations component input", () => {
       component: { id: "avatar-group", count: 7 },
     });
     expect(bad.violations[0]?.rule).toBe("avatar-group-max");
+  });
+
+  it("hotkey / list-item / popover: designed sizes and variants only", () => {
+    const ok = checkViolations(catalog, {
+      component: { id: "list-item", props: { size: "36", variant: "danger" } },
+    });
+    expect(ok.violations).toEqual([]);
+    const bad = checkViolations(catalog, {
+      component: { id: "list-item", props: { size: "48", variant: "warning" } },
+    });
+    expect(bad.violations.map((v) => v.rule)).toEqual([
+      "list-item-states",
+      "list-item-danger",
+    ]);
+    const hk = checkViolations(catalog, {
+      component: { id: "hotkey", props: { size: "30" } },
+    });
+    expect(hk.violations[0]?.rule).toBe("hotkey-plates");
+    const po = checkViolations(catalog, {
+      component: {
+        id: "popover",
+        props: { size: "36" },
+        overrides: ["border-radius"],
+      },
+    });
+    expect(po.violations.map((v) => v.rule)).toEqual(["popover-tokens-only"]);
   });
 
   it("unknown component stops", () => {

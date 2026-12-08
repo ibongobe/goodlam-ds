@@ -3287,6 +3287,51 @@
           "layer": "base"
         }
       }
+    },
+    "288": {
+      "$type": "dimension",
+      "$value": {
+        "value": 288,
+        "unit": "px"
+      },
+      "$description": "Size 288px. Popover widths and max height (derived, proposal).",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "derived-menu",
+          "layer": "base",
+          "status": "proposal"
+        }
+      }
+    },
+    "320": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Size 320px. Popover widths and max height (derived, proposal).",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "derived-menu",
+          "layer": "base",
+          "status": "proposal"
+        }
+      }
+    },
+    "384": {
+      "$type": "dimension",
+      "$value": {
+        "value": 384,
+        "unit": "px"
+      },
+      "$description": "Size 384px. Popover widths and max height (derived, proposal).",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "derived-menu",
+          "layer": "base",
+          "status": "proposal"
+        }
+      }
     }
   },
   "radius": {

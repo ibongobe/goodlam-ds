@@ -848,7 +848,7 @@ type StrictCheck = {
 
 /**
  * STRICT rules of the primitives (Label, Badge, Checkbox, Radio, Switch,
- * Avatar) that MCP can check from a component description. Rule ids match the
+ * Avatar, Hotkey, ListItem, Popover) that MCP can check from a component description. Rule ids match the
  * prohibitions in component-rules/<id>.rules.json.
  */
 export const STRICT_CHECKS: Record<string, StrictCheck> = {
@@ -885,6 +885,15 @@ export const STRICT_CHECKS: Record<string, StrictCheck> = {
     axes: { size: "avatar-group-cutout" },
     overrides: "avatar-group-cutout",
     maxCount: [5, "avatar-group-max"],
+  },
+  hotkey: { axes: { size: "hotkey-plates" }, overrides: "hotkey-plates" },
+  "list-item": {
+    axes: { size: "list-item-states", variant: "list-item-danger" },
+    overrides: "list-item-states",
+  },
+  popover: {
+    axes: { size: "popover-tokens-only" },
+    overrides: "popover-tokens-only",
   },
 };
 

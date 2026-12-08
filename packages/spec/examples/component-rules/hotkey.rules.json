@@ -1,0 +1,200 @@
+{
+  "$schema": "../../schemas/component-rules.schema.json",
+  "meta": {
+    "documentType": "component-rules",
+    "version": "0.1.0",
+    "status": "proposal",
+    "notes": "Machine mirror of packages/spec/rules/hotkey.rules.md, which is the source of truth for Hotkey placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+  },
+  "componentId": "hotkey",
+  "purpose": {
+    "summary": "Hotkey: a keyboard shortcut shown as keycap plates, one plate per key. Plate sizes 24 / 22 / 20 / 18 pair with list items 40 / 36 / 32 / 28.",
+    "whenToUse": [
+      "Next to a menu item that also has a shortcut (inside ListItem: pass hotkey).",
+      "In a tooltip or help text that names a shortcut."
+    ]
+  },
+  "whenNotToUse": [
+    {
+      "case": "A status, count or tag: use Badge."
+    },
+    {
+      "case": "A shortcut the app does not handle: do not show it."
+    }
+  ],
+  "contentRules": [
+    {
+      "id": "hotkey-content-symbols",
+      "summary": "Use the platform symbols for modifiers (⌘ ⌥ ⇧ ⌃ on macOS; Ctrl, Alt, Shift on Windows) and one key per plate (proposal).",
+      "severity": "warning"
+    },
+    {
+      "id": "hotkey-content-real",
+      "summary": "Show only shortcuts the app really handles.",
+      "severity": "error"
+    }
+  ],
+  "do": [
+    "Pass keys as an array: [\"⌘\", \"K\"].",
+    "Inside a ListItem pass hotkey and let the item size the plates."
+  ],
+  "dont": [
+    "Do not put the whole shortcut on one plate (\"⌘K\").",
+    "Do not recolor the plates.",
+    "Do not make the Hotkey a button."
+  ],
+  "antiSlop": [
+    {
+      "id": "use-tokens-not-raw-values",
+      "howItApplies": "Every hotkey style comes from hotkey.* tokens; no raw px or hex in scenarios."
+    },
+    {
+      "id": "no-generic-lorem-in-states",
+      "howItApplies": "Examples use real product copy."
+    },
+    {
+      "id": "stop-on-missing-data",
+      "howItApplies": "If a needed size, state, color or copy is not in the system, stop and ask."
+    }
+  ],
+  "prohibitions": [
+    {
+      "id": "hotkey-plates",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "One light-gray plate per key with gray text, from hotkey.* tokens; sizes 24 / 22 / 20 / 18 only."
+    },
+    {
+      "id": "hotkey-item-size",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Inside a ListItem the Hotkey takes the item size (40 → 24, 36 → 22, 32 → 20, 28 → 18); do not pass a different size."
+    }
+  ],
+  "agentInstructions": {
+    "must": ["Use one plate per key.", "Let ListItem size the Hotkey."],
+    "mustNot": [
+      "Recolor or resize plates with classes.",
+      "Show shortcuts the app does not handle."
+    ],
+    "stopWhen": [
+      "A pressed or active keycap state is requested (not designed)."
+    ]
+  },
+  "groupRules": [
+    {
+      "id": "hotkey-plates",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "One light-gray plate per key with gray text, from hotkey.* tokens; sizes 24 / 22 / 20 / 18 only.",
+      "rationale": "Evgeny (t72u): light-gray keycap plates with gray text; sizes match the list item sizes.",
+      "mcpCheck": "hotkey-plates",
+      "do": {
+        "label": "Plates per key",
+        "notes": "`<Hotkey keys={[\"⌘\", \"K\"]} />`."
+      },
+      "dont": {
+        "label": "One plate or a custom color",
+        "notes": "Not rendered: \"⌘K\" on one plate, or a dark plate set with classes."
+      }
+    },
+    {
+      "id": "hotkey-item-size",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Inside a ListItem the Hotkey takes the item size (40 → 24, 36 → 22, 32 → 20, 28 → 18); do not pass a different size.",
+      "rationale": "Evgeny (t72u): sizes match the list item sizes. Mapping derived.",
+      "mcpCheck": "hotkey-item-size",
+      "do": {
+        "label": "Item sizes it",
+        "notes": "`<ListItem hotkey={[\"⌘\", \"S\"]}>Save</ListItem>`."
+      },
+      "dont": {
+        "label": "Mismatched size",
+        "notes": "A 24 Hotkey in a 28 item."
+      }
+    },
+    {
+      "id": "hotkey-spoken",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "The Hotkey reads as words (Command K) for assistive tech; add new symbols to the spoken map instead of an aria-label on each use.",
+      "rationale": "Screen readers skip or mispronounce ⌘ ⌥ ⇧.",
+      "do": {
+        "label": "Built-in spoken form",
+        "notes": "Keys from the map: ⌘ ⌥ ⇧ ⌃ ↵ ⌫ ⎋."
+      },
+      "dont": {
+        "label": "Symbols only",
+        "notes": "A custom kbd with ⌘ and no text alternative."
+      }
+    },
+    {
+      "id": "hotkey-high-contrast",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
+      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). Hotkey has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
+      "do": {
+        "label": "Set the mode once on the root",
+        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
+      },
+      "dont": {
+        "label": "A per-component contrast prop",
+        "notes": "Not rendered: Hotkey has no contrast prop, and local color overrides break the theme-level mode."
+      }
+    },
+    {
+      "id": "hotkey-motion-tokens",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "Hotkey animates plate colors when the item is disabled (standard easing) with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
+      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "do": {
+        "label": "Keep the built-in transitions",
+        "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
+      },
+      "dont": {
+        "label": "A custom transition class",
+        "notes": "Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion."
+      }
+    }
+  ],
+  "docs": {
+    "fumadocsPath": "/docs/hotkey",
+    "notes": "Agent rules MD: packages/spec/rules/hotkey.rules.md, served at /rules/hotkey.rules.md; this JSON at /rules/hotkey.rules.json."
+  },
+  "sizeUsage": [
+    {
+      "size": "24",
+      "use": "With list items 40.",
+      "avoid": "Dense menus.",
+      "status": "proposal"
+    },
+    {
+      "size": "22",
+      "use": "Default: with list items 36 and in text 15.",
+      "avoid": "",
+      "status": "proposal"
+    },
+    {
+      "size": "20",
+      "use": "With list items 32 and in text 13.",
+      "avoid": "",
+      "status": "proposal"
+    },
+    {
+      "size": "18",
+      "use": "With list items 28 and in text 11.",
+      "avoid": "Large menus.",
+      "status": "proposal"
+    }
+  ]
+}

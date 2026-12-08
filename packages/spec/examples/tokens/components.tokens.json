@@ -7670,5 +7670,1905 @@
         }
       }
     }
+  },
+  "hotkey": {
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{typography.font.family.sans}",
+        "$description": "Inter (t59u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "hotkey/font/family"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.medium}",
+        "$description": "Key labels medium. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "hotkey/font/weight"
+          }
+        }
+      }
+    },
+    "size": {
+      "24": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.24}",
+          "$description": "Keycap height 24 (matches list item 40). Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "hotkey/size/24/height"
+            }
+          }
+        },
+        "min-width": {
+          "$type": "dimension",
+          "$value": "{size.24}",
+          "$description": "Keycap min width 24: a single key is a square.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "hotkey/size/24/min-width"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Keycap side padding, 24.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "hotkey/size/24/padding-inline"
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.6}",
+            "$description": "Keycap corner radius, 24.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "hotkey/size/24/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-small}",
+            "$description": "Key label size, 24.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "hotkey/size/24/font/size"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.2}",
+          "$description": "Gap between keycaps of one shortcut, 24.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "hotkey/size/24/gap"
+            }
+          }
+        }
+      },
+      "22": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.22}",
+          "$description": "Keycap height 22 (matches list item 36). Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "hotkey/size/22/height"
+            }
+          }
+        },
+        "min-width": {
+          "$type": "dimension",
+          "$value": "{size.22}",
+          "$description": "Keycap min width 22: a single key is a square.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "hotkey/size/22/min-width"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.4}",
+          "$description": "Keycap side padding, 22.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "hotkey/size/22/padding-inline"
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.6}",
+            "$description": "Keycap corner radius, 22.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "hotkey/size/22/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-small}",
+            "$description": "Key label size, 22.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "hotkey/size/22/font/size"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.2}",
+          "$description": "Gap between keycaps of one shortcut, 22.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "hotkey/size/22/gap"
+            }
+          }
+        }
+      },
+      "20": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.20}",
+          "$description": "Keycap height 20 (matches list item 32). Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "hotkey/size/20/height"
+            }
+          }
+        },
+        "min-width": {
+          "$type": "dimension",
+          "$value": "{size.20}",
+          "$description": "Keycap min width 20: a single key is a square.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "hotkey/size/20/min-width"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.4}",
+          "$description": "Keycap side padding, 20.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "hotkey/size/20/padding-inline"
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.4}",
+            "$description": "Keycap corner radius, 20.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "hotkey/size/20/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-small}",
+            "$description": "Key label size, 20.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "hotkey/size/20/font/size"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.2}",
+          "$description": "Gap between keycaps of one shortcut, 20.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "hotkey/size/20/gap"
+            }
+          }
+        }
+      },
+      "18": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.18}",
+          "$description": "Keycap height 18 (matches list item 28). Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "hotkey/size/18/height"
+            }
+          }
+        },
+        "min-width": {
+          "$type": "dimension",
+          "$value": "{size.18}",
+          "$description": "Keycap min width 18: a single key is a square.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "hotkey/size/18/min-width"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.4}",
+          "$description": "Keycap side padding, 18.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "hotkey/size/18/padding-inline"
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.4}",
+            "$description": "Keycap corner radius, 18.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "hotkey/size/18/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-micro}",
+            "$description": "Key label size, 18.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "hotkey/size/18/font/size"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.2}",
+          "$description": "Gap between keycaps of one shortcut, 18.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "hotkey/size/18/gap"
+            }
+          }
+        }
+      }
+    },
+    "background": {
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.neutral.75}",
+          "$description": "Light-gray keycap plate (Evgeny, t72u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t72u",
+              "figma": "hotkey/background/color/default"
+            }
+          }
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.neutral.50}",
+          "$description": "Keycap inside a disabled item. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "hotkey/background/color/disabled"
+            }
+          }
+        }
+      }
+    },
+    "foreground": {
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{fg.color.secondary}",
+          "$description": "Gray key text (Evgeny, t72u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t72u",
+              "figma": "hotkey/foreground/color/default"
+            }
+          }
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "Key text inside a disabled item, as the disabled Button text.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "hotkey/foreground/color/disabled"
+            }
+          }
+        }
+      }
+    },
+    "transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.fast}",
+        "$description": "Color change with the item state.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "hotkey/transition/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}",
+        "$description": "Standard easing for color changes.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "hotkey/transition/easing"
+          }
+        }
+      }
+    }
+  },
+  "list-item": {
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{typography.font.family.sans}",
+        "$description": "Inter (t59u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "list-item/font/family"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.regular}",
+        "$description": "Item text regular (the reference menu). Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "list-item/font/weight"
+          }
+        }
+      }
+    },
+    "size": {
+      "40": {
+        "min-height": {
+          "$type": "dimension",
+          "$value": "{size.40}",
+          "$description": "Item height 40 (one line); taller with a description. Sizes 40 / 36 / 32 / 28 from the Button / TextField scale (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/size/40/min-height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.12}",
+          "$description": "Item side padding, 40. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/size/40/padding-inline"
+            }
+          }
+        },
+        "padding-block": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Item top / bottom padding with a description line, 40.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/size/40/padding-block"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.10}",
+          "$description": "Gap between checkbox, icon, slots, text, hotkey and chevron, 40.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/size/40/gap"
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.20}",
+            "$description": "Icon and chevron size, 40.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "list-item/size/40/icon/size"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-primary}",
+            "$description": "Item text size, 40.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "list-item/size/40/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-primary}",
+          "$description": "Item text line height, 40.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/size/40/line-height"
+            }
+          }
+        },
+        "description": {
+          "font": {
+            "size": {
+              "$type": "dimension",
+              "$value": "{typography.size.body-secondary}",
+              "$description": "Description line size, 40.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-menu",
+                  "figma": "list-item/size/40/description/font/size"
+                }
+              }
+            }
+          },
+          "line-height": {
+            "$type": "dimension",
+            "$value": "{typography.line-height.body-secondary}",
+            "$description": "Description line height, 40.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "list-item/size/40/description/line-height"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.10}",
+            "$description": "Highlight corner radius, 40 (the reference: light-gray rounded highlight).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "list-item/size/40/border/radius"
+              }
+            }
+          }
+        }
+      },
+      "36": {
+        "min-height": {
+          "$type": "dimension",
+          "$value": "{size.36}",
+          "$description": "Item height 36 (one line); taller with a description. Sizes 40 / 36 / 32 / 28 from the Button / TextField scale (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/size/36/min-height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.10}",
+          "$description": "Item side padding, 36. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/size/36/padding-inline"
+            }
+          }
+        },
+        "padding-block": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Item top / bottom padding with a description line, 36.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/size/36/padding-block"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Gap between checkbox, icon, slots, text, hotkey and chevron, 36.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/size/36/gap"
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.18}",
+            "$description": "Icon and chevron size, 36.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "list-item/size/36/icon/size"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-secondary}",
+            "$description": "Item text size, 36.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "list-item/size/36/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-secondary}",
+          "$description": "Item text line height, 36.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/size/36/line-height"
+            }
+          }
+        },
+        "description": {
+          "font": {
+            "size": {
+              "$type": "dimension",
+              "$value": "{typography.size.body-small}",
+              "$description": "Description line size, 36.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-menu",
+                  "figma": "list-item/size/36/description/font/size"
+                }
+              }
+            }
+          },
+          "line-height": {
+            "$type": "dimension",
+            "$value": "{typography.line-height.body-small}",
+            "$description": "Description line height, 36.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "list-item/size/36/description/line-height"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.8}",
+            "$description": "Highlight corner radius, 36 (the reference: light-gray rounded highlight).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "list-item/size/36/border/radius"
+              }
+            }
+          }
+        }
+      },
+      "32": {
+        "min-height": {
+          "$type": "dimension",
+          "$value": "{size.32}",
+          "$description": "Item height 32 (one line); taller with a description. Sizes 40 / 36 / 32 / 28 from the Button / TextField scale (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/size/32/min-height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Item side padding, 32. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/size/32/padding-inline"
+            }
+          }
+        },
+        "padding-block": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Item top / bottom padding with a description line, 32.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/size/32/padding-block"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Gap between checkbox, icon, slots, text, hotkey and chevron, 32.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/size/32/gap"
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "Icon and chevron size, 32.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "list-item/size/32/icon/size"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-secondary}",
+            "$description": "Item text size, 32.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "list-item/size/32/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-secondary}",
+          "$description": "Item text line height, 32.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/size/32/line-height"
+            }
+          }
+        },
+        "description": {
+          "font": {
+            "size": {
+              "$type": "dimension",
+              "$value": "{typography.size.body-small}",
+              "$description": "Description line size, 32.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-menu",
+                  "figma": "list-item/size/32/description/font/size"
+                }
+              }
+            }
+          },
+          "line-height": {
+            "$type": "dimension",
+            "$value": "{typography.line-height.body-small}",
+            "$description": "Description line height, 32.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "list-item/size/32/description/line-height"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.8}",
+            "$description": "Highlight corner radius, 32 (the reference: light-gray rounded highlight).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "list-item/size/32/border/radius"
+              }
+            }
+          }
+        }
+      },
+      "28": {
+        "min-height": {
+          "$type": "dimension",
+          "$value": "{size.28}",
+          "$description": "Item height 28 (one line); taller with a description. Sizes 40 / 36 / 32 / 28 from the Button / TextField scale (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/size/28/min-height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Item side padding, 28. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/size/28/padding-inline"
+            }
+          }
+        },
+        "padding-block": {
+          "$type": "dimension",
+          "$value": "{size.4}",
+          "$description": "Item top / bottom padding with a description line, 28.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/size/28/padding-block"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Gap between checkbox, icon, slots, text, hotkey and chevron, 28.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/size/28/gap"
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "Icon and chevron size, 28.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "list-item/size/28/icon/size"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-small}",
+            "$description": "Item text size, 28.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "list-item/size/28/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-small}",
+          "$description": "Item text line height, 28.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/size/28/line-height"
+            }
+          }
+        },
+        "description": {
+          "font": {
+            "size": {
+              "$type": "dimension",
+              "$value": "{typography.size.body-small}",
+              "$description": "Description line size, 28.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-menu",
+                  "figma": "list-item/size/28/description/font/size"
+                }
+              }
+            }
+          },
+          "line-height": {
+            "$type": "dimension",
+            "$value": "{typography.line-height.body-small}",
+            "$description": "Description line height, 28.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "list-item/size/28/description/line-height"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.6}",
+            "$description": "Highlight corner radius, 28 (the reference: light-gray rounded highlight).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "list-item/size/28/border/radius"
+              }
+            }
+          }
+        }
+      }
+    },
+    "background": {
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{bg.color.transparent}",
+          "$description": "Item rests on the popover surface.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/background/color/default"
+            }
+          }
+        }
+      }
+    },
+    "foreground": {
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{fg.color.default}",
+          "$description": "Item text.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/foreground/color/default"
+            }
+          }
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "Disabled item text, as the disabled Button text.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/foreground/color/disabled"
+            }
+          }
+        }
+      }
+    },
+    "icon": {
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{fg.color.secondary}",
+          "$description": "Leading icon (the reference: gray outline icons). Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/icon/color/default"
+            }
+          }
+        }
+      }
+    },
+    "description": {
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{fg.color.secondary}",
+          "$description": "Gray description line under the text (Evgeny, t72u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t72u",
+              "figma": "list-item/description/color/default"
+            }
+          }
+        }
+      }
+    },
+    "chevron": {
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{fg.color.muted}",
+          "$description": "Trailing chevron-right. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/chevron/color/default"
+            }
+          }
+        }
+      }
+    },
+    "state-layer": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.neutral.300}",
+        "$description": "Hover / pressed highlight, as the ghost Button (Evgeny, t72u: all Button states).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t72u",
+            "figma": "list-item/state-layer/color"
+          }
+        }
+      },
+      "opacity": {
+        "hover": {
+          "$type": "number",
+          "$value": "{state-layer.opacity.hover}",
+          "$description": "Hover highlight opacity (light gray).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/state-layer/opacity/hover"
+            }
+          }
+        },
+        "pressed": {
+          "$type": "number",
+          "$value": "{state-layer.opacity.pressed}",
+          "$description": "Pressed: darker still.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/state-layer/opacity/pressed"
+            }
+          }
+        }
+      }
+    },
+    "danger": {
+      "foreground": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.red.600}",
+            "$description": "Danger item text and icon (the reference: red items), as the danger Button text.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t72u",
+                "figma": "list-item/danger/foreground/color/default"
+              }
+            }
+          }
+        }
+      },
+      "state-layer": {
+        "color": {
+          "$type": "color",
+          "$value": "{color.red.300}",
+          "$description": "Danger hover / pressed highlight, as the danger Button.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "list-item/danger/state-layer/color"
+            }
+          }
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "inner": {
+          "color": {
+            "$type": "color",
+            "$value": "{bg.color.index-0}",
+            "$description": "Focus ring inner, as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "list-item/focus/ring/inner/color"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Focus ring inner width, as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "list-item/focus/ring/inner/width"
+              }
+            }
+          }
+        },
+        "outer": {
+          "color": {
+            "$type": "color",
+            "$value": "{brand.color.default}",
+            "$description": "Focus ring outer (brand), as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "list-item/focus/ring/outer/color"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Focus ring outer width, as Button. Drawn inside the item so the popover scroll area does not clip it (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "list-item/focus/ring/outer/width"
+              }
+            }
+          }
+        }
+      }
+    },
+    "transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.fast}",
+        "$description": "Highlight and color changes.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "list-item/transition/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}",
+        "$description": "Standard easing for state changes.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "list-item/transition/easing"
+          }
+        }
+      }
+    }
+  },
+  "popover": {
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{typography.font.family.sans}",
+        "$description": "Inter (t59u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "popover/font/family"
+          }
+        }
+      }
+    },
+    "background": {
+      "color": {
+        "$type": "color",
+        "$value": "{bg.color.index-1}",
+        "$description": "White panel (Evgeny, t72u reference).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t72u",
+            "figma": "popover/background/color"
+          }
+        }
+      }
+    },
+    "border": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.neutral.75}",
+        "$description": "Hairline edge so the panel reads on white pages. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "popover/border/color"
+          }
+        }
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{border-width.1}",
+        "$description": "Panel edge width.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "popover/border/width"
+          }
+        }
+      }
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{shadow.drop.5}",
+      "$description": "Popover shadow from tokens (Evgeny, t72u); high contrast makes it harder through the theme shadow tokens.",
+      "$extensions": {
+        "com.goodlam": {
+          "layer": "component",
+          "source": "evgeny-t72u",
+          "figma": "popover/shadow"
+        }
+      }
+    },
+    "size": {
+      "40": {
+        "padding": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Panel padding around the items, size 40. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "popover/size/40/padding"
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.16}",
+            "$description": "Panel radius 40 = item radius + panel padding (concentric corners; Evgeny t72u: radius depends on size).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t72u",
+                "figma": "popover/size/40/border/radius"
+              }
+            }
+          }
+        },
+        "min-width": {
+          "$type": "dimension",
+          "$value": "{size.224}",
+          "$description": "Minimum panel width, size 40 (Evgeny t72u: min width token). Value derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t72u",
+              "figma": "popover/size/40/min-width"
+            }
+          }
+        },
+        "max-width": {
+          "$type": "dimension",
+          "$value": "{size.384}",
+          "$description": "Maximum panel width, size 40 (Evgeny t72u: max width token). Value derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t72u",
+              "figma": "popover/size/40/max-width"
+            }
+          }
+        },
+        "offset": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Distance from the trigger, size 40. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "popover/size/40/offset"
+            }
+          }
+        }
+      },
+      "36": {
+        "padding": {
+          "$type": "dimension",
+          "$value": "{size.4}",
+          "$description": "Panel padding around the items, size 36. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "popover/size/36/padding"
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.12}",
+            "$description": "Panel radius 36 = item radius + panel padding (concentric corners; Evgeny t72u: radius depends on size).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t72u",
+                "figma": "popover/size/36/border/radius"
+              }
+            }
+          }
+        },
+        "min-width": {
+          "$type": "dimension",
+          "$value": "{size.192}",
+          "$description": "Minimum panel width, size 36 (Evgeny t72u: min width token). Value derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t72u",
+              "figma": "popover/size/36/min-width"
+            }
+          }
+        },
+        "max-width": {
+          "$type": "dimension",
+          "$value": "{size.320}",
+          "$description": "Maximum panel width, size 36 (Evgeny t72u: max width token). Value derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t72u",
+              "figma": "popover/size/36/max-width"
+            }
+          }
+        },
+        "offset": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Distance from the trigger, size 36. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "popover/size/36/offset"
+            }
+          }
+        }
+      },
+      "32": {
+        "padding": {
+          "$type": "dimension",
+          "$value": "{size.4}",
+          "$description": "Panel padding around the items, size 32. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "popover/size/32/padding"
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.12}",
+            "$description": "Panel radius 32 = item radius + panel padding (concentric corners; Evgeny t72u: radius depends on size).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t72u",
+                "figma": "popover/size/32/border/radius"
+              }
+            }
+          }
+        },
+        "min-width": {
+          "$type": "dimension",
+          "$value": "{size.192}",
+          "$description": "Minimum panel width, size 32 (Evgeny t72u: min width token). Value derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t72u",
+              "figma": "popover/size/32/min-width"
+            }
+          }
+        },
+        "max-width": {
+          "$type": "dimension",
+          "$value": "{size.320}",
+          "$description": "Maximum panel width, size 32 (Evgeny t72u: max width token). Value derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t72u",
+              "figma": "popover/size/32/max-width"
+            }
+          }
+        },
+        "offset": {
+          "$type": "dimension",
+          "$value": "{size.4}",
+          "$description": "Distance from the trigger, size 32. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "popover/size/32/offset"
+            }
+          }
+        }
+      },
+      "28": {
+        "padding": {
+          "$type": "dimension",
+          "$value": "{size.4}",
+          "$description": "Panel padding around the items, size 28. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "popover/size/28/padding"
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.10}",
+            "$description": "Panel radius 28 = item radius + panel padding (concentric corners; Evgeny t72u: radius depends on size).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t72u",
+                "figma": "popover/size/28/border/radius"
+              }
+            }
+          }
+        },
+        "min-width": {
+          "$type": "dimension",
+          "$value": "{size.160}",
+          "$description": "Minimum panel width, size 28 (Evgeny t72u: min width token). Value derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t72u",
+              "figma": "popover/size/28/min-width"
+            }
+          }
+        },
+        "max-width": {
+          "$type": "dimension",
+          "$value": "{size.288}",
+          "$description": "Maximum panel width, size 28 (Evgeny t72u: max width token). Value derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t72u",
+              "figma": "popover/size/28/max-width"
+            }
+          }
+        },
+        "offset": {
+          "$type": "dimension",
+          "$value": "{size.4}",
+          "$description": "Distance from the trigger, size 28. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "popover/size/28/offset"
+            }
+          }
+        }
+      }
+    },
+    "max-height": {
+      "$type": "dimension",
+      "$value": "{size.384}",
+      "$description": "Panel max height; the list scrolls inside. Derived (proposal).",
+      "$extensions": {
+        "com.goodlam": {
+          "layer": "component",
+          "source": "derived-menu",
+          "figma": "popover/max-height"
+        }
+      }
+    },
+    "divider": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.neutral.75}",
+        "$description": "Line between groups (Evgeny, t72u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t72u",
+            "figma": "popover/divider/color"
+          }
+        }
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{border-width.1}",
+        "$description": "Divider thickness.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "popover/divider/width"
+          }
+        }
+      },
+      "margin-block": {
+        "$type": "dimension",
+        "$value": "{size.4}",
+        "$description": "Space above and below a divider. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "popover/divider/margin-block"
+          }
+        }
+      }
+    },
+    "header": {
+      "gap": {
+        "$type": "dimension",
+        "$value": "{size.4}",
+        "$description": "Gap between the search field, the tabs and the list. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "popover/header/gap"
+          }
+        }
+      }
+    },
+    "tabs": {
+      "gap": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "Gap between the simple tabs. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "popover/tabs/gap"
+          }
+        }
+      },
+      "font": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{typography.size.body-secondary}",
+          "$description": "Tab text size.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "popover/tabs/font/size"
+            }
+          }
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{font.weight.medium}",
+          "$description": "Tab text weight.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "popover/tabs/font/weight"
+            }
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{typography.line-height.body-secondary}",
+        "$description": "Tab text line height.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "popover/tabs/line-height"
+          }
+        }
+      },
+      "padding-block": {
+        "$type": "dimension",
+        "$value": "{size.8}",
+        "$description": "Tab top / bottom padding.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "popover/tabs/padding-block"
+          }
+        }
+      },
+      "foreground": {
+        "color": {
+          "default": {
+            "$type": "color",
+            "$value": "{fg.color.secondary}",
+            "$description": "Unselected tab text.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "popover/tabs/foreground/color/default"
+              }
+            }
+          },
+          "selected": {
+            "$type": "color",
+            "$value": "{fg.color.default}",
+            "$description": "Selected tab text.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-menu",
+                "figma": "popover/tabs/foreground/color/selected"
+              }
+            }
+          }
+        }
+      },
+      "indicator": {
+        "color": {
+          "$type": "color",
+          "$value": "{fg.color.default}",
+          "$description": "Selected tab underline (simple tabs until the Tabs component).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "popover/tabs/indicator/color"
+            }
+          }
+        },
+        "width": {
+          "$type": "dimension",
+          "$value": "{border-width.2}",
+          "$description": "Selected tab underline thickness.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "popover/tabs/indicator/width"
+            }
+          }
+        }
+      }
+    },
+    "footer": {
+      "font": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{typography.size.body-small}",
+          "$description": "Footer text (item count).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "popover/footer/font/size"
+            }
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{typography.line-height.body-small}",
+        "$description": "Footer line height.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "popover/footer/line-height"
+          }
+        }
+      },
+      "foreground": {
+        "color": {
+          "$type": "color",
+          "$value": "{fg.color.muted}",
+          "$description": "Footer text color.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "popover/footer/foreground/color"
+            }
+          }
+        }
+      },
+      "padding-block": {
+        "$type": "dimension",
+        "$value": "{size.8}",
+        "$description": "Footer top / bottom padding.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "popover/footer/padding-block"
+          }
+        }
+      }
+    },
+    "loading": {
+      "min-height": {
+        "$type": "dimension",
+        "$value": "{size.96}",
+        "$description": "Loading state: panel height around the centered spinner (Evgeny t72u: just a spinner, no skeleton). Value derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "popover/loading/min-height"
+          }
+        }
+      },
+      "spinner": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{size.20}",
+          "$description": "Spinner size.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "popover/loading/spinner/size"
+            }
+          }
+        },
+        "color": {
+          "$type": "color",
+          "$value": "{fg.color.muted}",
+          "$description": "Spinner color.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "popover/loading/spinner/color"
+            }
+          }
+        }
+      }
+    },
+    "empty": {
+      "foreground": {
+        "color": {
+          "$type": "color",
+          "$value": "{fg.color.muted}",
+          "$description": "No results text.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "popover/empty/foreground/color"
+            }
+          }
+        }
+      }
+    },
+    "transition": {
+      "enter": {
+        "duration": {
+          "$type": "duration",
+          "$value": "{motion.duration.base}",
+          "$description": "Enter: fade and slide in (emphasized easing; Evgeny t72u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t72u",
+              "figma": "popover/transition/enter/duration"
+            }
+          }
+        }
+      },
+      "exit": {
+        "duration": {
+          "$type": "duration",
+          "$value": "{motion.duration.fast}",
+          "$description": "Exit: fade out, faster than enter. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-menu",
+              "figma": "popover/transition/exit/duration"
+            }
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.emphasized}",
+        "$description": "Emphasized easing for appearance (Evgeny t72u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t72u",
+            "figma": "popover/transition/easing"
+          }
+        }
+      },
+      "distance": {
+        "$type": "dimension",
+        "$value": "{size.4}",
+        "$description": "Slide distance from the trigger side on enter. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-menu",
+            "figma": "popover/transition/distance"
+          }
+        }
+      }
+    }
   }
 }
