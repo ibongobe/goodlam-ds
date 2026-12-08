@@ -201,6 +201,44 @@
         "packages/spec/scripts/validate.mjs"
       ],
       "notes": "Date: 2026-12-04. Supersedes button-default-size-48-2026-12-04 (t46u)."
+    },
+    {
+      "id": "aqua-brand-bg-fg-roles-2026-12-08",
+      "status": "accepted",
+      "summary": "Brand is Aqua; role groups bg/fg; fixed colors; font tokens moved to typography (t54u, t56u).",
+      "decision": "brand.color.default aliases color.aqua.500 (#00a3b2) from the Figma palette; base color.green.* replaced with the palette green (500 #00cc3d). Role groups renamed background.* -> bg.* (layout and flow backgrounds) and text.color.* -> fg.* (text and icons). Added fg.color.brand and fixed.color.dark / fixed.color.light (neutral 1000 / 0, same in every theme and mode; confirmed t58u). text.font.* -> typography.font.* and text.style.* -> typography.style.* moved to the typography layer (confirmed t58u). Secondary button fill is translucent: neutral 500 with alpha (t56u).",
+      "rationale": "Evgeny (t54u, t55u, t56u); confirmations t58u.",
+      "appliesTo": [
+        "tokens.layers.base",
+        "tokens.layers.role",
+        "tokens.layers.typography",
+        "tokens.layers.component",
+        "figma"
+      ],
+      "notes": "Date: 2026-12-08."
+    },
+    {
+      "id": "brand-button-fixed-white-2026-12-08",
+      "status": "accepted",
+      "summary": "Brand (primary) button label, icons and spinner are fixed white (t57u).",
+      "decision": "button.primary.foreground.color.default and button.primary.spinner.color.default use fixed.color.light (#ffffff) in every theme and state where the label is shown. This replaces the automatic black/white on-brand choice (fg.color.on-brand) for brand buttons. Disabled and skeleton keep the shared disabled colors. Trade-off accepted by Evgeny: white on Aqua 500 is 3.05:1, below WCAG AA 4.5:1 for normal text (passes 3:1 for large text and UI graphics). In dark themes the white hover/pressed state-layer lowers it to about 2.65:1 / 2.5:1.",
+      "rationale": "Evgeny (t57u, confirmed t58u): the text, icons and spinner of brand buttons are fixed white.",
+      "appliesTo": ["tokens.layers.component", "figma", "@goodlam/react"],
+      "notes": "Date: 2026-12-08."
+    },
+    {
+      "id": "cooler-neutral-a-fg-brand-aqua-600-2026-12-08",
+      "status": "accepted",
+      "summary": "Cooler neutral option A (base #646670); fg.color.brand = aqua 600 (t58u).",
+      "decision": "The whole neutral scale is rebuilt as white/black overlays of Neutral Basic #646670 (option A, slightly cooler), in Figma variables and JSON. neutral-alpha primitives use #646670. Secondary alphas recomputed against the new solid equivalents: light 15%, dark 30% (was 32%), dark high contrast 40%. fg.color.brand aliases color.aqua.600 (#00828e, 4.58:1 on white) instead of brand.color.default.",
+      "rationale": "Evgeny (t58u): picked option A; fg.color.brand = aqua 600.",
+      "appliesTo": [
+        "tokens.layers.base",
+        "tokens.layers.role",
+        "tokens.layers.component",
+        "figma"
+      ],
+      "notes": "Date: 2026-12-08."
     }
   ]
 }

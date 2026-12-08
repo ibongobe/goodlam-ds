@@ -883,7 +883,7 @@
               "default": {
                 "$type": "color",
                 "$value": "{color.neutral-alpha.40}",
-                "$description": "Translucent fill: neutral 500 at 40% alpha. On this theme's default background it matches the previous solid neutral.800 (t56u).",
+                "$description": "Translucent fill: neutral 500 (#646670) at 40% alpha. On this theme's default background it matches the solid neutral.800 (#28292d) (t56u, recomputed t58u).",
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",

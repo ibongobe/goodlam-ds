@@ -6,24 +6,24 @@
 :root {
   /* Base (primitives). Theme-independent. */
   --gd-color-neutral-0: #ffffff;
-  --gd-color-neutral-25: #f7f8f9;
-  --gd-color-neutral-50: #f0f1f2;
-  --gd-color-neutral-75: #e7e7e9;
+  --gd-color-neutral-25: #f7f7f8;
+  --gd-color-neutral-50: #f0f0f1;
+  --gd-color-neutral-75: #e8e8ea;
   --gd-color-neutral-100: #e0e0e2;
   --gd-color-neutral-150: #d1d1d4;
-  --gd-color-neutral-200: #c2c2c5;
-  --gd-color-neutral-300: #a3a3a8;
-  --gd-color-neutral-400: #87878b;
-  --gd-color-neutral-500: #66666e;
-  --gd-color-neutral-600: #525258;
-  --gd-color-neutral-700: #3d3d42;
-  --gd-color-neutral-750: #333337;
-  --gd-color-neutral-800: #29292c;
-  --gd-color-neutral-850: #1f1f21;
-  --gd-color-neutral-900: #131314;
-  --gd-color-neutral-925: #0c0c0d;
+  --gd-color-neutral-200: #c1c2c6;
+  --gd-color-neutral-300: #a2a3a9;
+  --gd-color-neutral-400: #83858d;
+  --gd-color-neutral-500: #646670;
+  --gd-color-neutral-600: #50525a;
+  --gd-color-neutral-700: #3c3d43;
+  --gd-color-neutral-750: #323338;
+  --gd-color-neutral-800: #28292d;
+  --gd-color-neutral-850: #1e1f22;
+  --gd-color-neutral-900: #141416;
+  --gd-color-neutral-925: #0f0f11;
   --gd-color-neutral-950: #0a0a0b;
-  --gd-color-neutral-975: #050505;
+  --gd-color-neutral-975: #050506;
   --gd-color-neutral-1000: #000000;
   --gd-color-aqua-25: #f2fafb;
   --gd-color-aqua-50: #e5f6f7;
@@ -151,9 +151,9 @@
   --gd-color-blue-925: #0b0926;
   --gd-color-blue-950: #070619;
   --gd-color-blue-975: #04030d;
-  --gd-color-neutral-alpha-15: color(srgb 0.4 0.4 0.431373 / 0.15);
-  --gd-color-neutral-alpha-32: color(srgb 0.4 0.4 0.431373 / 0.32);
-  --gd-color-neutral-alpha-40: color(srgb 0.4 0.4 0.431373 / 0.4);
+  --gd-color-neutral-alpha-15: color(srgb 0.392157 0.4 0.439216 / 0.15);
+  --gd-color-neutral-alpha-30: color(srgb 0.392157 0.4 0.439216 / 0.3);
+  --gd-color-neutral-alpha-40: color(srgb 0.392157 0.4 0.439216 / 0.4);
   --gd-opacity-1: color(srgb 0 0 0 / 0.01);
   --gd-opacity-3: color(srgb 0 0 0 / 0.03);
   --gd-opacity-5: color(srgb 0 0 0 / 0.05);
@@ -428,7 +428,7 @@
   --gd-fg-color-muted: var(--gd-color-neutral-400);
   --gd-fg-color-on-brand: var(--gd-on-brand);
   --gd-fg-color-inverse: var(--gd-color-neutral-50);
-  --gd-fg-color-brand: var(--gd-brand-color-default);
+  --gd-fg-color-brand: var(--gd-color-aqua-600);
   --gd-brand-color-default: var(--gd-brand-used);
   --gd-control-border-radius: var(--gd-radius-6);
   --gd-control-padding-inline: var(--gd-size-12);
@@ -500,7 +500,7 @@
   --gd-button-primary-background-color-default: var(--gd-brand-color-default);
   --gd-button-primary-background-color-skeleton: var(--gd-button-accent-background-color-skeleton);
   --gd-button-primary-background-color-disabled: var(--gd-button-accent-background-color-disabled);
-  --gd-button-primary-foreground-color-default: var(--gd-fg-color-on-brand);
+  --gd-button-primary-foreground-color-default: var(--gd-fixed-color-light);
   --gd-button-primary-foreground-color-disabled: var(--gd-button-accent-foreground-color-disabled);
   --gd-button-primary-state-layer-color: var(--gd-color-neutral-500);
   --gd-button-primary-state-layer-opacity-hover: var(--gd-state-layer-opacity-hover);
@@ -773,7 +773,7 @@
   --gd-fg-color-muted: var(--gd-color-neutral-400);
   --gd-fg-color-on-brand: var(--gd-on-brand);
   --gd-fg-color-inverse: var(--gd-color-neutral-50);
-  --gd-fg-color-brand: var(--gd-brand-color-default);
+  --gd-fg-color-brand: var(--gd-color-aqua-600);
   --gd-brand-color-default: var(--gd-brand-used);
   --gd-control-border-radius: var(--gd-radius-6);
   --gd-control-padding-inline: var(--gd-size-12);
@@ -845,7 +845,7 @@
   --gd-button-primary-background-color-default: var(--gd-brand-color-default);
   --gd-button-primary-background-color-skeleton: var(--gd-button-accent-background-color-skeleton);
   --gd-button-primary-background-color-disabled: var(--gd-button-accent-background-color-disabled);
-  --gd-button-primary-foreground-color-default: var(--gd-fg-color-on-brand);
+  --gd-button-primary-foreground-color-default: var(--gd-fixed-color-light);
   --gd-button-primary-foreground-color-disabled: var(--gd-button-accent-foreground-color-disabled);
   --gd-button-primary-state-layer-color: var(--gd-color-neutral-500);
   --gd-button-primary-state-layer-opacity-hover: var(--gd-state-layer-opacity-hover);
@@ -994,7 +994,7 @@ html.dark:not([data-theme='light']):not([data-mode='high-contrast']):not([data-c
   --gd-button-accent-foreground-color-disabled: var(--gd-color-neutral-600);
   --gd-button-accent-state-layer-color: var(--gd-color-neutral-1000);
   --gd-button-primary-state-layer-color: var(--gd-color-neutral-0);
-  --gd-button-secondary-background-color-default: var(--gd-color-neutral-alpha-32);
+  --gd-button-secondary-background-color-default: var(--gd-color-neutral-alpha-30);
   --gd-button-outline-foreground-color-default: var(--gd-color-neutral-150);
   --gd-button-outline-foreground-color-hover: var(--gd-color-neutral-50);
   --gd-button-outline-foreground-color-pressed: var(--gd-color-neutral-300);

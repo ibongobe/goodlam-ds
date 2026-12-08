@@ -165,11 +165,11 @@
       },
       "brand": {
         "$type": "color",
-        "$value": "{brand.color.default}",
-        "$description": "Brand-colored text and icons. Follows brand.color.default (Aqua 500 by default).",
+        "$value": "{color.aqua.600}",
+        "$description": "Brand-colored text and icons: Aqua 600 (#00828e), 4.58:1 on white (t58u).",
         "$extensions": {
           "com.goodlam": {
-            "source": "decision-t54u",
+            "source": "decision-t58u",
             "layer": "role"
           }
         }

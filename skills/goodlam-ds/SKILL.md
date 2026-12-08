@@ -55,10 +55,11 @@ This includes names that look obvious, such as `brand.color.hover` — that toke
 ## Role groups (t54u)
 
 - `bg.color.*` — backgrounds of layouts and surfaces when building screens and flows (`bg.color.default`, `index-0`…`index-4`, `subtle`, `inverse`, `transparent`).
-- `fg.color.*` — text and icons (`fg.color.default`, `secondary`, `muted`, `inverse`, `on-brand`, `brand`). `fg.color.brand` follows `brand.color.default`. A `bg` brand color may be added later if needed; it does not exist yet.
+- `fg.color.*` — text and icons (`fg.color.default`, `secondary`, `muted`, `inverse`, `on-brand`, `brand`). `fg.color.brand` is Aqua 600 (`{color.aqua.600}`, t58u). A `bg` brand color may be added later if needed; it does not exist yet.
 - `brand.color.default` — the user-editable brand, by default Aqua (`{color.aqua.500}`, `#00a3b2`).
 - `fixed.color.dark` / `fixed.color.light` — colors that do not change with the theme or mode (`{color.neutral.1000}` / `{color.neutral.0}`).
 - `control.*`, `state-layer.*` — shared control metrics and state-layer opacities.
+- Brand (primary) buttons: the label, icons and spinner use `fixed.color.light` (fixed white) in every theme and in the shown states (Evgeny, t57u). This replaces the automatic black/white on-brand choice for brand buttons. Trade-off accepted by Evgeny: white on Aqua 500 is 3.05:1, below AA 4.5:1 for normal text. Disabled and skeleton keep the shared disabled colors.
 - Font family, weight and size aliases (`typography.font.*`) and the composite text styles (`typography.style.<role>.<weight>`) live in the **typography** layer, not in role.
 
 Renamed in t54u: `background.color.*` → `bg.color.*`, `text.color.*` → `fg.color.*`, `text.font.*` → `typography.font.*`, `text.style.*` → `typography.style.*` (CSS `--gd-background-color-*` → `--gd-bg-color-*`, and so on).

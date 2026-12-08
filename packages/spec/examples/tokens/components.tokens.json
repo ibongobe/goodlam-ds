@@ -815,8 +815,8 @@
         "color": {
           "default": {
             "$type": "color",
-            "$value": "{fg.color.on-brand}",
-            "$description": "foreground color default (t32u).",
+            "$value": "{fixed.color.light}",
+            "$description": "Brand button label, icons and spinner: fixed white (fixed.color.light) in every theme and state. Evgeny decision t57u; white on Aqua 500 is 3.05:1, below AA 4.5:1 for text (accepted trade-off).",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -948,7 +948,7 @@
           "default": {
             "$type": "color",
             "$value": "{color.neutral-alpha.15}",
-            "$description": "Translucent fill: neutral 500 at 15% alpha. On the default page background it matches the previous solid neutral.75 (t56u); it keeps the same tone on any background shade.",
+            "$description": "Translucent fill: neutral 500 (#646670) at 15% alpha. On the default page background it matches the solid neutral.75 (#e8e8ea) (t56u, recomputed t58u); it keeps the same tone on any background shade.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",

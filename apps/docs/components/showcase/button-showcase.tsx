@@ -161,7 +161,7 @@ export function ButtonShowcase() {
         <p className="mb-4 text-sm" style={muted}>
           The secondary fill is translucent: neutral 500 with alpha (
           <code>button.secondary.background.color.default</code> →{" "}
-          <code>color.neutral-alpha.15</code> in light, <code>.32</code> in
+          <code>color.neutral-alpha.15</code> in light, <code>.30</code> in
           dark, <code>.40</code> in dark high contrast). On the default page
           background it matches the previous solid fill; on other shades it
           keeps the same relative tone.

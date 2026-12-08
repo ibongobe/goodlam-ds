@@ -155,7 +155,7 @@ export type TokenName =
   | "color.blue.950"
   | "color.blue.975"
   | "color.neutral-alpha.15"
-  | "color.neutral-alpha.32"
+  | "color.neutral-alpha.30"
   | "color.neutral-alpha.40"
   | "opacity.1"
   | "opacity.3"
@@ -662,7 +662,7 @@ export type CssVarName =
   | "--gd-color-blue-950"
   | "--gd-color-blue-975"
   | "--gd-color-neutral-alpha-15"
-  | "--gd-color-neutral-alpha-32"
+  | "--gd-color-neutral-alpha-30"
   | "--gd-color-neutral-alpha-40"
   | "--gd-opacity-1"
   | "--gd-opacity-3"
@@ -1169,7 +1169,7 @@ export const cssVars = {
   "color.blue.950": "--gd-color-blue-950",
   "color.blue.975": "--gd-color-blue-975",
   "color.neutral-alpha.15": "--gd-color-neutral-alpha-15",
-  "color.neutral-alpha.32": "--gd-color-neutral-alpha-32",
+  "color.neutral-alpha.30": "--gd-color-neutral-alpha-30",
   "color.neutral-alpha.40": "--gd-color-neutral-alpha-40",
   "opacity.1": "--gd-opacity-1",
   "opacity.3": "--gd-opacity-3",
@@ -1531,24 +1531,24 @@ export const cssVars = {
 
 export const tokens = {
   "color.neutral.0": "#ffffff",
-  "color.neutral.25": "#f7f8f9",
-  "color.neutral.50": "#f0f1f2",
-  "color.neutral.75": "#e7e7e9",
+  "color.neutral.25": "#f7f7f8",
+  "color.neutral.50": "#f0f0f1",
+  "color.neutral.75": "#e8e8ea",
   "color.neutral.100": "#e0e0e2",
   "color.neutral.150": "#d1d1d4",
-  "color.neutral.200": "#c2c2c5",
-  "color.neutral.300": "#a3a3a8",
-  "color.neutral.400": "#87878b",
-  "color.neutral.500": "#66666e",
-  "color.neutral.600": "#525258",
-  "color.neutral.700": "#3d3d42",
-  "color.neutral.750": "#333337",
-  "color.neutral.800": "#29292c",
-  "color.neutral.850": "#1f1f21",
-  "color.neutral.900": "#131314",
-  "color.neutral.925": "#0c0c0d",
+  "color.neutral.200": "#c1c2c6",
+  "color.neutral.300": "#a2a3a9",
+  "color.neutral.400": "#83858d",
+  "color.neutral.500": "#646670",
+  "color.neutral.600": "#50525a",
+  "color.neutral.700": "#3c3d43",
+  "color.neutral.750": "#323338",
+  "color.neutral.800": "#28292d",
+  "color.neutral.850": "#1e1f22",
+  "color.neutral.900": "#141416",
+  "color.neutral.925": "#0f0f11",
   "color.neutral.950": "#0a0a0b",
-  "color.neutral.975": "#050505",
+  "color.neutral.975": "#050506",
   "color.neutral.1000": "#000000",
   "color.aqua.25": "#f2fafb",
   "color.aqua.50": "#e5f6f7",
@@ -1676,9 +1676,9 @@ export const tokens = {
   "color.blue.925": "#0b0926",
   "color.blue.950": "#070619",
   "color.blue.975": "#04030d",
-  "color.neutral-alpha.15": "color(srgb 0.4 0.4 0.431373 / 0.15)",
-  "color.neutral-alpha.32": "color(srgb 0.4 0.4 0.431373 / 0.32)",
-  "color.neutral-alpha.40": "color(srgb 0.4 0.4 0.431373 / 0.4)",
+  "color.neutral-alpha.15": "color(srgb 0.392157 0.4 0.439216 / 0.15)",
+  "color.neutral-alpha.30": "color(srgb 0.392157 0.4 0.439216 / 0.3)",
+  "color.neutral-alpha.40": "color(srgb 0.392157 0.4 0.439216 / 0.4)",
   "opacity.1": "color(srgb 0 0 0 / 0.01)",
   "opacity.3": "color(srgb 0 0 0 / 0.03)",
   "opacity.5": "color(srgb 0 0 0 / 0.05)",
@@ -1888,7 +1888,7 @@ export const tokens = {
   "fg.color.muted": "var(--gd-color-neutral-400)",
   "fg.color.on-brand": "var(--gd-on-brand)",
   "fg.color.inverse": "var(--gd-color-neutral-50)",
-  "fg.color.brand": "var(--gd-brand-color-default)",
+  "fg.color.brand": "var(--gd-color-aqua-600)",
   "brand.color.default": "var(--gd-brand-used)",
   "control.border.radius": "var(--gd-radius-6)",
   "control.padding-inline": "var(--gd-size-12)",
@@ -1960,7 +1960,7 @@ export const tokens = {
   "button.primary.background.color.default": "var(--gd-brand-color-default)",
   "button.primary.background.color.skeleton": "var(--gd-button-accent-background-color-skeleton)",
   "button.primary.background.color.disabled": "var(--gd-button-accent-background-color-disabled)",
-  "button.primary.foreground.color.default": "var(--gd-fg-color-on-brand)",
+  "button.primary.foreground.color.default": "var(--gd-fixed-color-light)",
   "button.primary.foreground.color.disabled": "var(--gd-button-accent-foreground-color-disabled)",
   "button.primary.state-layer.color": "var(--gd-color-neutral-500)",
   "button.primary.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",

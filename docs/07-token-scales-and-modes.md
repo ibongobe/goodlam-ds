@@ -106,6 +106,8 @@ Variables are used (t16u #1). Below are the steps where the overlay on the board
 
 Steps without a variable, taken from the board (overlay) and marked `filled`: **100, 150, 200, 700, 750, 850, 950**.
 
+**Update t58u (8 Dec 2026):** Evgeny picked the slightly cooler neutral, option A: Neutral Basic `#646670`. The whole neutral scale is now the white/black overlay composite of `#646670` (25 = 95% white … 400 = 20% white, 600 = 20% black … 975 = 95% black), in Figma variables and JSON. The table above is the history before t58u. The `neutral-alpha` primitives use `#646670`; the dark secondary alpha is 30% (was 32%).
+
 ## Filled-in color series
 
 The 500 bases from Figma (variables, except Yellow): aqua `#00a3b2` and green `#00cc3d` (palette, t54u), yellow `#f4c900` (a literal from the board; there was no variable), orange `#ff7f17`, red `#da3737`, violet `#8700f5`, blue `#473dff`.
