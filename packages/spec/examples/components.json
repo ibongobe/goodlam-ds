@@ -10301,6 +10301,706 @@
         "focus": "Button double ring on the focused tab; the panel shows a ring when it takes focus.",
         "disabled": "isDisabled on a tab or on Tabs; disabled tabs are skipped."
       }
+    },
+    {
+      "id": "app-shell",
+      "name": "AppShell",
+      "status": "proposal",
+      "notes": "App frame (t72u): sidebar slot, phone top bar, content panel, phone action bar and the drawer. Owns the layout style (rounded: inset gray panel, raised pill; sharp: flat, full-bleed, 1 px borders) and the density (standard, compact) and passes them down as local --gl-* variables and useLayout() (controlSize, buttonShape, breakpoint). Breakpoints are measured on the shell width. Figma: page Layouts. Rules: packages/spec/rules/layout.rules.md (all proposals).",
+      "package": "@goodlam/react",
+      "exportName": "AppShell",
+      "import": "@goodlam/react/layout",
+      "base": {
+        "library": "react-aria-components",
+        "exportName": "ModalOverlay",
+        "import": "react-aria-components/Modal",
+        "notes": "RAC ModalOverlay + Modal + Dialog for the phone drawer (focus trap, Escape, scroll lock), portalled into the shell so embedded previews stay contained. The rest is plain div / aside / main."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "Flex row filling its parent; background layout.style.*.shell.background.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "sidebar",
+          "description": "aside from 768 px: expanded width layout.sidebar.width.expanded, rail layout.density.*.sidebar-rail-width; width animates over layout.sidebar.transition.*.",
+          "element": "aside",
+          "required": false
+        },
+        {
+          "id": "top-bar",
+          "description": "Phone top bar (below 768 px).",
+          "element": "header",
+          "required": false
+        },
+        {
+          "id": "panel",
+          "description": "main: the content panel. Rounded: inset by layout.style.rounded.panel.inset with radius panel.radius on a gray panel background. Sharp: full-bleed. Phones: full-bleed in both styles.",
+          "element": "main",
+          "required": true
+        },
+        {
+          "id": "mobile-action",
+          "description": "Phone action bar pinned at the bottom with one full-width primary action (size 48).",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "drawer",
+          "description": "Phone drawer: scrim + sliding panel (layout.sidebar.width.drawer, layout.drawer.*).",
+          "element": "div",
+          "required": false
+        }
+      ],
+      "variants": {
+        "layoutStyle": {
+          "values": ["rounded", "sharp"],
+          "default": "rounded",
+          "status": "proposal",
+          "notes": "Evgeny (t72u) asked for two styles as a theme or layout-level setting: rounded (Oxtra reference) and sharp (Vigil reference)."
+        },
+        "density": {
+          "values": ["standard", "compact"],
+          "default": "standard",
+          "status": "proposal",
+          "notes": "Standard: controls 40, gutters 16/16/24. Compact: controls 32, gutters 12/12/16, nav rows 32. Phones always use 44 px touch controls."
+        }
+      },
+      "states": [
+        {
+          "id": "expanded",
+          "source": "proposal-t72u",
+          "description": "Sidebar expanded (desktop default)."
+        },
+        {
+          "id": "collapsed",
+          "source": "proposal-t72u",
+          "description": "Sidebar as an icon rail (tablet default or collapsed by the user)."
+        },
+        {
+          "id": "drawer-open",
+          "source": "proposal-t72u",
+          "description": "Phone drawer open."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "background",
+          "token": "{layout.style.rounded.shell.background}",
+          "status": "proposal"
+        },
+        {
+          "part": "panel",
+          "property": "background",
+          "token": "{layout.style.rounded.panel.background}",
+          "status": "proposal"
+        },
+        {
+          "part": "panel",
+          "property": "border-radius",
+          "token": "{layout.style.rounded.panel.radius}",
+          "status": "proposal"
+        },
+        {
+          "part": "panel",
+          "property": "margin",
+          "token": "{layout.style.rounded.panel.inset}",
+          "status": "proposal"
+        },
+        {
+          "part": "sidebar",
+          "property": "width",
+          "token": "{layout.sidebar.width.expanded}",
+          "status": "proposal"
+        },
+        {
+          "part": "sidebar",
+          "property": "width",
+          "token": "{layout.density.standard.sidebar-rail-width}",
+          "status": "proposal",
+          "state": "collapsed"
+        },
+        {
+          "part": "sidebar",
+          "property": "transition-duration",
+          "token": "{layout.sidebar.transition.duration}",
+          "status": "proposal"
+        },
+        {
+          "part": "sidebar",
+          "property": "transition-timing-function",
+          "token": "{layout.sidebar.transition.easing}",
+          "status": "proposal"
+        },
+        {
+          "part": "drawer",
+          "property": "width",
+          "token": "{layout.sidebar.width.drawer}",
+          "status": "proposal"
+        },
+        {
+          "part": "drawer",
+          "property": "background",
+          "token": "{layout.drawer.scrim.color}",
+          "status": "proposal",
+          "notes": "Scrim."
+        },
+        {
+          "part": "drawer",
+          "property": "box-shadow",
+          "token": "{layout.drawer.shadow}",
+          "status": "proposal"
+        },
+        {
+          "part": "drawer",
+          "property": "transition-duration",
+          "token": "{layout.drawer.transition.duration}",
+          "status": "proposal"
+        },
+        {
+          "part": "mobile-action",
+          "property": "border-color",
+          "token": "{layout.divider.color}",
+          "status": "proposal"
+        }
+      ],
+      "a11y": {
+        "role": "none (main landmark for the panel; the drawer is a modal dialog named Navigation)",
+        "name": "The panel is the page main landmark; the sidebar names its nav (Main navigation).",
+        "keyboard": "Tab order: sidebar, then content. Phone: the menu button opens the drawer, Escape or the scrim closes it, focus returns to the menu button.",
+        "focus": "The drawer traps focus while open (RAC Modal).",
+        "disabled": "Not applicable.",
+        "motion": "Sidebar width and drawer slide use the motion tokens (base, emphasized); prefers-reduced-motion collapses them to 0 ms."
+      }
+    },
+    {
+      "id": "sidebar",
+      "name": "Sidebar",
+      "status": "proposal",
+      "notes": "Sidebar content (t72u): header (logo or workspace switcher) with the collapse button, search (TextField + Hotkey ⌘K), SidebarSection groups with small uppercase captions, SidebarItem rows (icon, label, optional count Badge) and a footer pinned at the bottom (Settings, Help). Expanded, icon rail or drawer comes from the AppShell. Figma: page Layouts. Rules: packages/spec/rules/layout.rules.md (all proposals).",
+      "package": "@goodlam/react",
+      "exportName": "Sidebar",
+      "import": "@goodlam/react/layout",
+      "base": {
+        "library": "none",
+        "exportName": "Sidebar",
+        "import": "@goodlam/react/layout",
+        "notes": "nav with role group sections and native a / button rows (aria-current=page on the active row). The collapse button is the Goodlam Button (ghost, icon only)."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "Column with padding layout.density.*.sidebar-padding.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "header",
+          "description": "Logo / workspace and the collapse button.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "search",
+          "description": "Search field, hidden in the rail.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "section",
+          "description": "SidebarSection: caption (layout.caption.*) and a list of items.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "item",
+          "description": "SidebarItem: icon, label, count. Height layout.density.*.nav-item-height (phones: layout.touch-target.min). Active: layout.style.*.nav.item.active.*.",
+          "element": "li",
+          "required": true
+        },
+        {
+          "id": "footer",
+          "description": "Pinned rows at the bottom.",
+          "element": "ul",
+          "required": false
+        }
+      ],
+      "variants": {
+        "mode": {
+          "values": ["expanded", "rail", "drawer"],
+          "default": "expanded",
+          "status": "proposal",
+          "notes": "Set by the AppShell from the breakpoint and the user toggle; not a prop."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "proposal-t72u",
+          "description": "Row in secondary text."
+        },
+        {
+          "id": "hover",
+          "source": "proposal-t72u",
+          "description": "State layer fg.color.default at state-layer.opacity.hover."
+        },
+        {
+          "id": "active",
+          "source": "proposal-t72u",
+          "description": "Rounded: white raised pill with a subtle border. Sharp: flat gray fill, radius 4."
+        },
+        {
+          "id": "focus-visible",
+          "source": "proposal-t72u",
+          "description": "2 px outline in fg.color.default."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "background",
+          "token": "{layout.style.rounded.sidebar.background}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "property": "border-inline-end-width",
+          "token": "{layout.style.rounded.sidebar.border.width}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "property": "padding",
+          "token": "{layout.density.standard.sidebar-padding}",
+          "status": "proposal"
+        },
+        {
+          "part": "section",
+          "property": "color",
+          "token": "{layout.caption.color}",
+          "status": "proposal",
+          "notes": "Caption."
+        },
+        {
+          "part": "section",
+          "property": "font-size",
+          "token": "{layout.caption.font.size}",
+          "status": "proposal"
+        },
+        {
+          "part": "item",
+          "property": "height",
+          "token": "{layout.density.standard.nav-item-height}",
+          "status": "proposal"
+        },
+        {
+          "part": "item",
+          "property": "border-radius",
+          "token": "{layout.style.rounded.nav.item.radius}",
+          "status": "proposal"
+        },
+        {
+          "part": "item",
+          "property": "background",
+          "token": "{layout.style.rounded.nav.item.active.background}",
+          "status": "proposal",
+          "state": "active"
+        },
+        {
+          "part": "item",
+          "property": "border-color",
+          "token": "{layout.style.rounded.nav.item.active.border.color}",
+          "status": "proposal",
+          "state": "active"
+        },
+        {
+          "part": "item",
+          "property": "box-shadow",
+          "token": "{layout.style.rounded.nav.item.active.shadow}",
+          "status": "proposal",
+          "state": "active"
+        }
+      ],
+      "a11y": {
+        "role": "navigation",
+        "name": "aria-label Main navigation (override with aria-label). Sections are role group named by their caption; in the rail the caption stays for screen readers.",
+        "keyboard": "Tab moves through rows; Enter activates. The collapse button has aria-expanded.",
+        "focus": "Visible 2 px outline on rows and buttons.",
+        "disabled": "No disabled rows; hide items the user cannot open.",
+        "motion": "Row colors change over motion.duration.fast with standard easing."
+      }
+    },
+    {
+      "id": "top-bar",
+      "name": "TopBar",
+      "status": "proposal",
+      "notes": "Phone top bar (t72u): menu button (opens the drawer) or a back button, the screen title, at most two icon actions. 56 px high, 44 px buttons. Figma: page Layouts. Rules: packages/spec/rules/layout.rules.md (all proposals).",
+      "package": "@goodlam/react",
+      "exportName": "TopBar",
+      "import": "@goodlam/react/layout",
+      "base": {
+        "library": "none",
+        "exportName": "TopBar",
+        "import": "@goodlam/react/layout",
+        "notes": "header element; buttons are Goodlam Buttons (ghost, icon only, size 44)."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "Row, height layout.top-bar.height, bottom border layout.divider.color.",
+          "element": "header",
+          "required": true
+        },
+        {
+          "id": "start",
+          "description": "Menu or back button.",
+          "element": "button",
+          "required": true
+        },
+        {
+          "id": "title",
+          "description": "Screen title, truncated.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "end",
+          "description": "Up to two icon actions.",
+          "element": "div",
+          "required": false
+        }
+      ],
+      "variants": {
+        "start": {
+          "values": ["menu", "back"],
+          "default": "menu",
+          "status": "proposal",
+          "notes": "Menu on top-level screens, back on detail screens (Vigil mobile)."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "proposal-t72u",
+          "description": "Static."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "height",
+          "token": "{layout.top-bar.height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "property": "border-color",
+          "token": "{layout.divider.color}",
+          "status": "proposal"
+        },
+        {
+          "part": "start",
+          "property": "min-width",
+          "token": "{layout.touch-target.min}",
+          "status": "proposal"
+        }
+      ],
+      "a11y": {
+        "role": "banner (header)",
+        "name": "The menu button is named Open navigation and has aria-expanded.",
+        "keyboard": "Tab order: start, end actions.",
+        "focus": "Button focus ring.",
+        "disabled": "Not applicable."
+      }
+    },
+    {
+      "id": "page-header",
+      "name": "PageHeader",
+      "status": "proposal",
+      "notes": "Page header (t72u): breadcrumbs, the h1 title with status badges, a meta line, secondary actions and the primary action. From 1024 px all actions sit on the right; below 1024 the secondary actions collapse into one overflow button (compactActions); on phones the primary action moves to the AppShell action bar. Figma: page Layouts. Rules: packages/spec/rules/layout.rules.md (all proposals).",
+      "package": "@goodlam/react",
+      "exportName": "PageHeader",
+      "import": "@goodlam/react/layout",
+      "base": {
+        "library": "none",
+        "exportName": "PageHeader",
+        "import": "@goodlam/react/layout",
+        "notes": "header with nav aria-label Breadcrumb (ol, aria-current=page) and h1."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "Column; space below layout.density.*.header-gap.",
+          "element": "header",
+          "required": true
+        },
+        {
+          "id": "breadcrumbs",
+          "description": "Optional trail.",
+          "element": "nav",
+          "required": false
+        },
+        {
+          "id": "title",
+          "description": "h1, layout.title.*.",
+          "element": "h1",
+          "required": true
+        },
+        {
+          "id": "badges",
+          "description": "Status badges.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "actions",
+          "description": "Secondary actions and the primary action.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "meta",
+          "description": "Meta line.",
+          "element": "div",
+          "required": false
+        }
+      ],
+      "variants": {
+        "actions": {
+          "values": ["inline", "overflow", "pinned"],
+          "default": "inline",
+          "status": "proposal",
+          "notes": "Set by the breakpoint: inline from 1024, overflow below 1024, the primary action pinned at the bottom on phones."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "proposal-t72u",
+          "description": "Static."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "title",
+          "property": "font-size",
+          "token": "{layout.title.font.size}",
+          "status": "proposal"
+        },
+        {
+          "part": "title",
+          "property": "line-height",
+          "token": "{layout.title.line-height}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "property": "padding-bottom",
+          "token": "{layout.density.standard.header-gap}",
+          "status": "proposal"
+        }
+      ],
+      "a11y": {
+        "role": "banner-like header inside main",
+        "name": "h1 is the page title; one h1 per page.",
+        "keyboard": "Breadcrumb links, then actions.",
+        "focus": "Native focus.",
+        "disabled": "Not applicable."
+      }
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "status": "proposal",
+      "notes": "Panel / card (t72u): default (one surface, title and actions in the header) or strip (a header strip with a nested inner card, as the KPI cards of the Oxtra reference; flat in the sharp style). Figma: page Layouts. Rules: packages/spec/rules/layout.rules.md (all proposals).",
+      "package": "@goodlam/react",
+      "exportName": "Card",
+      "import": "@goodlam/react/layout",
+      "base": {
+        "library": "none",
+        "exportName": "Card",
+        "import": "@goodlam/react/layout",
+        "notes": "section labelled by its h2 title."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "Card surface: layout.style.*.card.*, padding layout.density.*.card-padding.",
+          "element": "section",
+          "required": true
+        },
+        {
+          "id": "header",
+          "description": "Icon, h2 title, actions.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "inner",
+          "description": "Strip variant only: nested inner card, layout.style.*.card.inner.*.",
+          "element": "div",
+          "required": false
+        }
+      ],
+      "variants": {
+        "variant": {
+          "values": ["default", "strip"],
+          "default": "default",
+          "status": "proposal",
+          "notes": "strip = gray header strip + nested white card (rounded); a flat header in the sharp style."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "proposal-t72u",
+          "description": "Static (cards are not interactive; put buttons inside)."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "background",
+          "token": "{layout.style.rounded.card.background}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "property": "border-radius",
+          "token": "{layout.style.rounded.card.radius}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "property": "border-color",
+          "token": "{layout.style.rounded.card.border.color}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "property": "border-width",
+          "token": "{layout.style.rounded.card.border.width}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "property": "padding",
+          "token": "{layout.density.standard.card-padding}",
+          "status": "proposal"
+        },
+        {
+          "part": "root",
+          "property": "background",
+          "token": "{layout.style.rounded.card.strip.background}",
+          "status": "proposal",
+          "notes": "Strip variant."
+        },
+        {
+          "part": "inner",
+          "property": "border-radius",
+          "token": "{layout.style.rounded.card.inner.radius}",
+          "status": "proposal"
+        },
+        {
+          "part": "inner",
+          "property": "border-width",
+          "token": "{layout.style.rounded.card.inner.border.width}",
+          "status": "proposal"
+        }
+      ],
+      "a11y": {
+        "role": "region (section with an accessible name)",
+        "name": "Named by the title (aria-labelledby) or aria-label.",
+        "keyboard": "Not focusable.",
+        "focus": "Not focusable.",
+        "disabled": "Not applicable."
+      }
+    },
+    {
+      "id": "grid",
+      "name": "Grid",
+      "status": "proposal",
+      "notes": "Container + Grid + GridItem (t72u): the content container (wide 1536, narrow 1024, full) with the page padding, and a 4 / 8 / 12 column grid with the density gutter. GridItem spans are set per breakpoint and clamp to the columns. Figma: page Layouts. Rules: packages/spec/rules/layout.rules.md (all proposals).",
+      "package": "@goodlam/react",
+      "exportName": "Grid",
+      "import": "@goodlam/react/layout",
+      "base": {
+        "library": "none",
+        "exportName": "Grid",
+        "import": "@goodlam/react/layout",
+        "notes": "CSS grid; spans are inline styles resolved from the AppShell breakpoint."
+      },
+      "anatomy": [
+        {
+          "id": "container",
+          "description": "Container: max width layout.container.*, padding layout.density.*.page-padding.*.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "grid",
+          "description": "Grid: layout.grid.columns.*, gap layout.density.*.gutter.*.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "item",
+          "description": "GridItem: span per breakpoint.",
+          "element": "div",
+          "required": false
+        }
+      ],
+      "variants": {
+        "width": {
+          "values": ["wide", "narrow", "full"],
+          "default": "wide",
+          "status": "proposal",
+          "notes": "Container width: wide for dashboards, narrow for forms and reading, full for boards that scroll sideways."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "proposal-t72u",
+          "description": "Static."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "container",
+          "property": "max-width",
+          "token": "{layout.container.max-width}",
+          "status": "proposal"
+        },
+        {
+          "part": "container",
+          "property": "padding",
+          "token": "{layout.density.standard.page-padding.desktop}",
+          "status": "proposal"
+        },
+        {
+          "part": "grid",
+          "property": "grid-template-columns",
+          "token": "{layout.grid.columns.desktop}",
+          "status": "proposal"
+        },
+        {
+          "part": "grid",
+          "property": "gap",
+          "token": "{layout.density.standard.gutter.desktop}",
+          "status": "proposal"
+        }
+      ],
+      "a11y": {
+        "role": "none",
+        "name": "Not named unless aria-label is passed (then role region).",
+        "keyboard": "Not focusable.",
+        "focus": "Not focusable.",
+        "disabled": "Not applicable."
+      }
     }
   ]
 }

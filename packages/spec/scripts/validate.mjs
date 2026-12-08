@@ -375,7 +375,7 @@ export async function validateExamples(validators) {
 }
 
 /** Rules files for layout patterns, not components (t60u). */
-const PATTERN_IDS = new Set(["form-layout"]);
+const PATTERN_IDS = new Set(["form-layout", "layout"]);
 
 export async function validateComponentRules(ajv = createAjv()) {
   const schema = await readJson(
@@ -511,6 +511,8 @@ const REACT_SOURCES = {
   checkbox: "checkbox.tsx",
   badge: "badge.tsx",
   label: "label.tsx",
+  "app-shell": "layout.tsx",
+  card: "layout.tsx",
 };
 
 function readDestructuredDefaults(source, componentName) {

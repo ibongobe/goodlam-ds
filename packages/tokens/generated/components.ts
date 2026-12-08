@@ -143,4 +143,51 @@ export const defaultTabsSize = "40";
 
 export type TabsState = "default" | "hovered" | "pressed" | "selected" | "focusVisible" | "disabled";
 
-export type ComponentId = "button" | "text-field" | "text-area" | "label" | "badge" | "checkbox" | "radio" | "switch" | "avatar" | "avatar-group" | "hotkey" | "list-item" | "popover" | "select" | "multiselect" | "tabs";
+/** Proposal: Evgeny (t72u) asked for two styles as a theme or layout-level setting: rounded (Oxtra reference) and sharp (Vigil reference). */
+export type AppShellLayoutStyle = "rounded" | "sharp";
+export const appShellLayoutStyles = ["rounded", "sharp"] as const;
+export const defaultAppShellLayoutStyle = "rounded";
+
+/** Proposal: Standard: controls 40, gutters 16/16/24. Compact: controls 32, gutters 12/12/16, nav rows 32. Phones always use 44 px touch controls. */
+export type AppShellDensity = "standard" | "compact";
+export const appShellDensitys = ["standard", "compact"] as const;
+export const defaultAppShellDensity = "standard";
+
+export type AppShellState = "expanded" | "collapsed" | "drawer-open";
+
+/** Proposal: Set by the AppShell from the breakpoint and the user toggle; not a prop. */
+export type SidebarMode = "expanded" | "rail" | "drawer";
+export const sidebarModes = ["expanded", "rail", "drawer"] as const;
+export const defaultSidebarMode = "expanded";
+
+export type SidebarState = "default" | "hover" | "active" | "focus-visible";
+
+/** Proposal: Menu on top-level screens, back on detail screens (Vigil mobile). */
+export type TopBarStart = "menu" | "back";
+export const topBarStarts = ["menu", "back"] as const;
+export const defaultTopBarStart = "menu";
+
+export type TopBarState = "default";
+
+/** Proposal: Set by the breakpoint: inline from 1024, overflow below 1024, the primary action pinned at the bottom on phones. */
+export type PageHeaderActions = "inline" | "overflow" | "pinned";
+export const pageHeaderActionss = ["inline", "overflow", "pinned"] as const;
+export const defaultPageHeaderActions = "inline";
+
+export type PageHeaderState = "default";
+
+/** Proposal: strip = gray header strip + nested white card (rounded); a flat header in the sharp style. */
+export type CardVariant = "default" | "strip";
+export const cardVariants = ["default", "strip"] as const;
+export const defaultCardVariant = "default";
+
+export type CardState = "default";
+
+/** Proposal: Container width: wide for dashboards, narrow for forms and reading, full for boards that scroll sideways. */
+export type GridWidth = "wide" | "narrow" | "full";
+export const gridWidths = ["wide", "narrow", "full"] as const;
+export const defaultGridWidth = "wide";
+
+export type GridState = "default";
+
+export type ComponentId = "button" | "text-field" | "text-area" | "label" | "badge" | "checkbox" | "radio" | "switch" | "avatar" | "avatar-group" | "hotkey" | "list-item" | "popover" | "select" | "multiselect" | "tabs" | "app-shell" | "sidebar" | "top-bar" | "page-header" | "card" | "grid";

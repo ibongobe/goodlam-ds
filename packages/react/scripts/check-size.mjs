@@ -62,6 +62,9 @@ const COMPONENTS = [
     limitKb: 75,
   },
   { name: "Tabs", entry: "src/tabs.tsx", out: "tabs.js", limitKb: 41 },
+  // AppShell, Sidebar, TopBar, PageHeader, Card, Grid + the phone drawer (RAC
+  // Modal + Dialog: focus trap, Escape, scroll lock) + Button + Badge: 37.2 kB (t72u, reported).
+  { name: "Layout", entry: "src/layout.tsx", out: "layout.js", limitKb: 38 },
 ];
 const method =
   "esbuild minify ESM, gzip -9, external react/react-dom, RAC + tailwind-variants included";

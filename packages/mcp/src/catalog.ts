@@ -802,6 +802,175 @@ export function checkFormLayout(
   return v;
 }
 
+export type LayoutInput = {
+  /** Width of the AppShell (or the viewport) in px. */
+  width?: number;
+  /** Breakpoints (px) the screen changes layout at. */
+  breakpoints?: number[];
+  /** Grid columns used at `width`. */
+  columns?: number;
+  /** Grid gutter (px) used at `width`. */
+  gutter?: number;
+  density?: "standard" | "compact";
+  /** Size of the controls in headers, filters and cards, for example "40". */
+  controlSizes?: Array<string | number>;
+  /** How the sidebar is shown at `width`. */
+  sidebar?: "expanded" | "rail" | "drawer" | "hidden";
+  /** Is there a menu button that opens the drawer (phones)? */
+  hasMenuButton?: boolean;
+  /** Smallest interactive target (px) on the screen. */
+  minTarget?: number;
+  /** Layout styles used on one screen. */
+  styles?: string[];
+  /** Style properties overridden on cards, panels or sidebar rows. */
+  overrides?: string[];
+  /** How a data table is shown at `width`. */
+  table?: "table" | "list" | "scroll";
+  /** High-contrast colors faked on the screen (borders or colors added by hand). */
+  fakesHighContrast?: boolean;
+};
+
+/**
+ * Layout rules from component-rules/layout.rules.json (t72u, all proposals,
+ * so every violation is a warning until Evgeny accepts a rule). Values come
+ * from the rules JSON `layout` block, which pnpm validate keeps equal to the
+ * layout.* tokens.
+ */
+export function checkLayout(catalog: Catalog, input: LayoutInput): Violation[] {
+  const v: Violation[] = [];
+  const rules = catalog.componentRules.layout;
+  const rulesList = (
+    Array.isArray(rules?.groupRules) ? rules.groupRules : []
+  ).filter(isObject);
+  const severity = (id: string) =>
+    rulesList.find((r) => r.id === id)?.status === "accepted"
+      ? "error"
+      : "warning";
+  const L = (isObject(rules?.layout) ? rules.layout : {}) as Record<
+    string,
+    { value?: number | string }
+  >;
+  const n = (key: string, fallback: number) => {
+    const x = Number(L[key]?.value);
+    return Number.isFinite(x) ? x : fallback;
+  };
+  const tablet = n("breakpointTablet", 768);
+  const desktop = n("breakpointDesktop", 1024);
+  const wide = n("breakpointWide", 1280);
+  const pair = n("breakpointMobileWide", 640);
+  const push = (rule: string, message: string) =>
+    v.push({ rule, severity: severity(rule), message });
+
+  for (const b of input.breakpoints ?? [])
+    if (![pair, tablet, desktop, wide].includes(b))
+      push(
+        "layout-breakpoints-from-tokens",
+        `Breakpoint ${b} px is not a layout breakpoint. Use ${tablet}, ${desktop}, ${wide} (and ${pair} for KPI pairs).`,
+      );
+  const w = input.width;
+  const tier =
+    w === undefined
+      ? undefined
+      : w >= desktop
+        ? "desktop"
+        : w >= tablet
+          ? "tablet"
+          : "mobile";
+  if (tier && input.columns !== undefined) {
+    const want =
+      tier === "desktop"
+        ? n("columnsDesktop", 12)
+        : tier === "tablet"
+          ? n("columnsTablet", 8)
+          : n("columnsMobile", 4);
+    if (input.columns !== want)
+      push(
+        "layout-grid-columns",
+        `${input.columns} columns at ${w} px. The grid has ${want} columns there.`,
+      );
+  }
+  if (tier && input.gutter !== undefined) {
+    const d = input.density === "compact" ? "Compact" : "Standard";
+    const t = tier[0]?.toUpperCase() + tier.slice(1);
+    const want = n(`gutter${d}${t}`, 16);
+    if (input.gutter !== want)
+      push(
+        "layout-grid-columns",
+        `Gutter ${input.gutter} px at ${w} px (${d.toLowerCase()}). Use ${want} px (layout.density.${d.toLowerCase()}.gutter.${tier}).`,
+      );
+  }
+  if (tier && input.sidebar) {
+    const ok =
+      tier === "mobile"
+        ? input.sidebar === "drawer" || input.sidebar === "hidden"
+        : tier === "tablet"
+          ? input.sidebar === "rail" || input.sidebar === "expanded"
+          : input.sidebar === "expanded" || input.sidebar === "rail";
+    if (!ok)
+      push(
+        "layout-sidebar-behavior",
+        `Sidebar "${input.sidebar}" at ${w} px. Expanded from ${desktop} px (collapsible), icon rail from ${tablet} px, drawer below.`,
+      );
+    if (tier === "mobile" && input.hasMenuButton === false)
+      push(
+        "layout-sidebar-behavior",
+        "Navigation is hidden on a phone without a menu button. Add the top bar menu button that opens the drawer.",
+      );
+  }
+  const touch = n("touchTarget", 44);
+  const pointer = n("pointerTarget", 24);
+  if (input.minTarget !== undefined) {
+    const want = tier === "mobile" ? touch : pointer;
+    if (input.minTarget < want)
+      push(
+        "layout-touch-targets",
+        `Smallest target ${input.minTarget} px${w !== undefined ? ` at ${w} px` : ""}. The minimum is ${want} x ${want} px${tier === "mobile" ? ` below ${tablet} px` : ""}.`,
+      );
+  }
+  if (input.controlSizes && input.controlSizes.length > 0) {
+    const sizes = [...new Set(input.controlSizes.map(String))];
+    const want =
+      tier === "mobile"
+        ? String(touch)
+        : String(
+            input.density === "compact"
+              ? n("controlCompact", 32)
+              : n("controlStandard", 40),
+          );
+    if (sizes.length > 1)
+      push(
+        "layout-density-control-size",
+        `Controls in one row use sizes ${sizes.join(", ")}. Use one size (${want}).`,
+      );
+    else if (sizes[0] !== want && (input.density || tier === "mobile"))
+      push(
+        "layout-density-control-size",
+        `Controls at size ${sizes[0]}. The ${tier === "mobile" ? "phone" : input.density} size is ${want}.`,
+      );
+  }
+  if (input.styles && new Set(input.styles).size > 1)
+    push(
+      "layout-style-from-tokens",
+      `One screen mixes the layout styles ${[...new Set(input.styles)].join(" and ")}. Set one layoutStyle on the AppShell.`,
+    );
+  if (input.overrides && input.overrides.length > 0)
+    push(
+      "layout-style-from-tokens",
+      `Do not override ${input.overrides.join(", ")} on cards, panels or sidebar rows; change the layout style instead.`,
+    );
+  if (tier === "mobile" && input.table && input.table !== "list")
+    push(
+      "layout-tables-become-lists",
+      `A data table is shown as "${input.table}" at ${w} px. Below ${tablet} px show it as a two-line list.`,
+    );
+  if (input.fakesHighContrast)
+    push(
+      "layout-high-contrast",
+      "Do not add colors, borders or shadows to fake high contrast; the theme (data-mode=high-contrast) switches the layout tokens.",
+    );
+  return v;
+}
+
 function tokenPx(catalog: Catalog, path: string): number | undefined {
   let cur: string | undefined = path;
   for (let i = 0; i < 5 && cur; i++) {
@@ -985,6 +1154,7 @@ export function checkViolations(
     textField?: TextFieldInput;
     textArea?: TextAreaInput;
     formLayout?: FormLayoutInput;
+    layout?: LayoutInput;
     component?: ComponentInput;
   } = {},
 ): { violations: Violation[]; missing?: StopResponse } {
@@ -996,6 +1166,7 @@ export function checkViolations(
     violations.push(...checkTextArea(catalog, input.textArea));
   if (input.formLayout)
     violations.push(...checkFormLayout(catalog, input.formLayout));
+  if (input.layout) violations.push(...checkLayout(catalog, input.layout));
   if (input.component)
     violations.push(...checkComponent(catalog, input.component));
   const allPaths = new Set(catalog.tokens.map((token) => token.path));

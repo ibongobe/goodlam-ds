@@ -1,0 +1,566 @@
+{
+  "$schema": "../../schemas/component-rules.schema.json",
+  "meta": {
+    "documentType": "component-rules",
+    "version": "0.1.0",
+    "status": "proposal",
+    "notes": "Machine mirror of packages/spec/rules/layout.rules.md, the source of truth for app layouts (t72u). Not a component: componentId layout is a layout pattern. Used by MCP check_violations (input: layout). pnpm validate checks that rule ids, classes, statuses and texts match the MD and that layout values match their tokens. Every rule is a proposal waiting for Evgeny."
+  },
+  "componentId": "layout",
+  "purpose": {
+    "summary": "How app screens are laid out: the AppShell with the sidebar, top bar and content panel, the page header, cards, the container and the grid, the two layout styles and densities, and how all of it adapts from phone to wide desktop. Layout values live in layout.* tokens.",
+    "whenToUse": [
+      "Building an app screen with navigation: dashboards, boards, lists, finance and admin tools.",
+      "Deciding how a screen adapts between phone, tablet and desktop.",
+      "Choosing the layout style (rounded or sharp) and the density (standard or compact)."
+    ]
+  },
+  "whenNotToUse": [
+    {
+      "case": "Spacing inside a form (see the form layout rules).",
+      "useInstead": "form-layout"
+    },
+    {
+      "case": "Spacing inside one component (the component owns it)."
+    },
+    {
+      "case": "Marketing pages and landing pages (not designed yet, stop and ask)."
+    }
+  ],
+  "contentRules": [
+    {
+      "id": "layout-content-real-copy",
+      "summary": "Example screens use real product copy and plausible data, not “Label”, lorem or 0.00.",
+      "severity": "warning"
+    }
+  ],
+  "do": [
+    "Wrap the screen in one AppShell and set layoutStyle and density there.",
+    "Place content with Container, Grid and GridItem spans per breakpoint.",
+    "Take control sizes from useLayout().controlSize."
+  ],
+  "dont": [
+    "Do not add breakpoints, column counts or gutters outside the layout tokens.",
+    "Do not style cards, panels or sidebar rows directly; change the layout style instead.",
+    "Do not hide navigation on phones without a menu button and a drawer."
+  ],
+  "antiSlop": [
+    {
+      "id": "use-tokens-not-raw-values",
+      "howItApplies": "Breakpoints, gutters, paddings, radii and surfaces come from layout.* tokens."
+    },
+    {
+      "id": "do-not-add-unrequested-tokens",
+      "howItApplies": "Use the layout.* tokens of this file (all proposals); do not add per-screen layout tokens."
+    },
+    {
+      "id": "stop-on-missing-data",
+      "howItApplies": "If a screen needs a breakpoint, column count or behaviour that is not here, stop and ask."
+    }
+  ],
+  "prohibitions": [
+    {
+      "id": "layout-breakpoints-from-tokens",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Change the layout only at the layout breakpoints: 768 px (tablet), 1024 px (desktop) and 1280 px (wide), plus 640 px for pairing KPI cards. Measure them on the AppShell width, not on a card. Do not add other breakpoints."
+    },
+    {
+      "id": "layout-grid-columns",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Place page content on the layout grid: 4 columns below 768 px, 8 from 768 px, 12 from 1024 px, with the density gutter (standard 16 / 16 / 24 px, compact 12 / 12 / 16 px). Spans are set per breakpoint and never exceed the columns."
+    },
+    {
+      "id": "layout-sidebar-behavior",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "The sidebar is expanded from 1024 px (the user may collapse it to the icon rail), an icon rail from 768 to 1023 px (the user may expand it), and an off-canvas drawer below 768 px opened by the menu button in the top bar. Never squeeze the expanded sidebar onto a phone and never hide navigation without a menu button."
+    },
+    {
+      "id": "layout-touch-targets",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Below 768 px every interactive target is at least 44 x 44 px: buttons, sidebar rows, tabs, icon actions. Compact density does not apply on phones. With a fine pointer the minimum is 24 x 24 px (WCAG 2.5.8)."
+    },
+    {
+      "id": "layout-style-from-tokens",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Set the layout style (rounded or sharp) and the density (standard or compact) once, on the AppShell. Do not mix styles on one screen and do not override radius, shadow, border or surface colors on a card, panel or sidebar row."
+    },
+    {
+      "id": "layout-density-control-size",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Size the controls in page headers, filter rows, cards and toolbars from the density: 40 in standard, 32 in compact, 44 on phones (useLayout().controlSize). One size per row: buttons, fields, selects and tabs in a row share it."
+    },
+    {
+      "id": "layout-tables-become-lists",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Below 768 px a data table becomes a list: one row per item with the main text, a secondary line (date, id, source), the amount on the right and the status under it. Do not scroll a table sideways on a phone and do not drop the status or the amount."
+    },
+    {
+      "id": "layout-high-contrast",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows. Layouts follow the theme: card borders and hairlines switch to fg.color.muted, the flat active item gets a border, and spacing, radius and breakpoints stay the same. Never add colors, borders or shadows to fake or switch off high contrast."
+    }
+  ],
+  "agentInstructions": {
+    "must": [
+      "Wrap every app screen in AppShell and choose layoutStyle and density once (proposal).",
+      "Use the 768 / 1024 / 1280 breakpoints and the 4 / 8 / 12 grid (proposal).",
+      "Make every target at least 44 x 44 px below 768 px (proposal).",
+      "Turn tables into two-line lists below 768 px (proposal).",
+      "Follow the accepted form layout rules inside forms."
+    ],
+    "mustNot": [
+      "Mix the rounded and sharp styles on one screen.",
+      "Squeeze the expanded sidebar or a multi-column table onto a phone.",
+      "Override card, panel or sidebar styles per screen."
+    ],
+    "stopWhen": [
+      "The screen needs another breakpoint, column count, sidebar width or navigation pattern (tabs bar, bottom navigation).",
+      "A marketing or landing layout is requested.",
+      "Data for an example screen is missing and cannot be made plausible."
+    ]
+  },
+  "groupRules": [
+    {
+      "id": "layout-breakpoints-from-tokens",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Change the layout only at the layout breakpoints: 768 px (tablet), 1024 px (desktop) and 1280 px (wide), plus 640 px for pairing KPI cards. Measure them on the AppShell width, not on a card. Do not add other breakpoints.",
+      "rationale": "One set of breakpoints keeps every screen changing at the same widths. The values are the approved Tailwind breakpoints (t18u) behind layout.breakpoint.*; measuring the shell makes an app pane or a docs preview behave like a window of that width.",
+      "tokens": [
+        "{layout.breakpoint.tablet}",
+        "{layout.breakpoint.desktop}",
+        "{layout.breakpoint.wide}",
+        "{layout.breakpoint.mobile-wide}"
+      ],
+      "mcpCheck": "layout-breakpoints-from-tokens",
+      "do": {
+        "label": "Dashboard switches to 12 columns at 1024 px",
+        "notes": "AppShell measured at 1100 px: desktop layout, 12 columns, expanded sidebar."
+      },
+      "dont": {
+        "label": "A custom 900 px breakpoint for one card",
+        "notes": "The card reflows at 900 px while the grid changes at 768 and 1024, so the screen has three different jumps."
+      }
+    },
+    {
+      "id": "layout-grid-columns",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Place page content on the layout grid: 4 columns below 768 px, 8 from 768 px, 12 from 1024 px, with the density gutter (standard 16 / 16 / 24 px, compact 12 / 12 / 16 px). Spans are set per breakpoint and never exceed the columns.",
+      "rationale": "A shared grid makes the three example screens line up and lets cards reflow by span instead of by custom widths. Column counts are the common 4 / 8 / 12 system; the gutters follow the 4 px spacing scale.",
+      "tokens": [
+        "{layout.grid.columns.mobile}",
+        "{layout.grid.columns.tablet}",
+        "{layout.grid.columns.desktop}",
+        "{layout.density.standard.gutter.desktop}"
+      ],
+      "mcpCheck": "layout-grid-columns",
+      "do": {
+        "label": "KPI card spans",
+        "notes": "GridItem span mobile 4, tablet 4, desktop 3: one, two and four cards per row."
+      },
+      "dont": {
+        "label": "Fixed 300 px card widths",
+        "notes": "Cards with a fixed width leave a gap on the right at 1100 px and overflow at 390 px."
+      }
+    },
+    {
+      "id": "layout-sidebar-behavior",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "The sidebar is expanded from 1024 px (the user may collapse it to the icon rail), an icon rail from 768 to 1023 px (the user may expand it), and an off-canvas drawer below 768 px opened by the menu button in the top bar. Never squeeze the expanded sidebar onto a phone and never hide navigation without a menu button.",
+      "rationale": "Expanded, rail, drawer is the request (t72u). The rail keeps every destination one tap away on tablets; the drawer gives phones the full width. The collapse state resets when the breakpoint tier changes so a tablet preference does not leak into desktop.",
+      "tokens": [
+        "{layout.sidebar.width.expanded}",
+        "{layout.density.standard.sidebar-rail-width}",
+        "{layout.sidebar.width.drawer}"
+      ],
+      "mcpCheck": "layout-sidebar-behavior",
+      "do": {
+        "label": "Tablet at 900 px",
+        "notes": "Icon rail 64 px with icons and counts in the accessible names; the toggle expands it."
+      },
+      "dont": {
+        "label": "Expanded 224 px sidebar on a 390 px phone",
+        "notes": "The content is left with 166 px; text truncates and the grid breaks."
+      }
+    },
+    {
+      "id": "layout-touch-targets",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Below 768 px every interactive target is at least 44 x 44 px: buttons, sidebar rows, tabs, icon actions. Compact density does not apply on phones. With a fine pointer the minimum is 24 x 24 px (WCAG 2.5.8).",
+      "rationale": "44 px is the common touch minimum (Apple HIG, WCAG 2.5.5 AAA); 24 px is the WCAG 2.2 AA minimum. useLayout().controlSize returns 44 on phones in both densities.",
+      "tokens": [
+        "{layout.touch-target.min}",
+        "{layout.touch-target.pointer-min}"
+      ],
+      "mcpCheck": "layout-touch-targets",
+      "do": {
+        "label": "Phone filters",
+        "notes": "Select and Tabs at size 44, sidebar rows 44 px in the drawer."
+      },
+      "dont": {
+        "label": "Compact 32 px buttons on a phone",
+        "notes": "Icon buttons of 32 px in the top bar; easy to miss with a thumb."
+      }
+    },
+    {
+      "id": "layout-style-from-tokens",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Set the layout style (rounded or sharp) and the density (standard or compact) once, on the AppShell. Do not mix styles on one screen and do not override radius, shadow, border or surface colors on a card, panel or sidebar row.",
+      "rationale": "Evgeny (t72u) wants the style as a theme or layout-level setting, not separate components. All style values live in layout.style.* and layout.density.*; the parts read only those.",
+      "tokens": [
+        "{layout.style.rounded.card.radius}",
+        "{layout.style.sharp.card.radius}"
+      ],
+      "mcpCheck": "layout-style-from-tokens",
+      "do": {
+        "label": "Sharp finance screen",
+        "notes": "AppShell layoutStyle sharp: flat 1 px borders, radius 6 cards, square full-bleed panel."
+      },
+      "dont": {
+        "label": "A rounded KPI card in a sharp screen",
+        "notes": "One card keeps radius 14 and a gray strip while the rest is flat: two styles on one screen."
+      }
+    },
+    {
+      "id": "layout-density-control-size",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Size the controls in page headers, filter rows, cards and toolbars from the density: 40 in standard, 32 in compact, 44 on phones (useLayout().controlSize). One size per row: buttons, fields, selects and tabs in a row share it.",
+      "rationale": "The request: compact puts elements closer and uses smaller sizes (36 / 32 instead of 40). Taking the size from the layout keeps a row aligned, as the accepted Button and TextField same-size rules require.",
+      "tokens": [
+        "{layout.density.standard.control-size}",
+        "{layout.density.compact.control-size}"
+      ],
+      "mcpCheck": "layout-density-control-size",
+      "do": {
+        "label": "Compact filter row",
+        "notes": "Three Select at 32 and a secondary Button at 32 in one row."
+      },
+      "dont": {
+        "label": "Mixed 40 and 32 in one header",
+        "notes": "Export at 40, Add product at 32, the period Tabs at 36."
+      }
+    },
+    {
+      "id": "layout-tables-become-lists",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Below 768 px a data table becomes a list: one row per item with the main text, a secondary line (date, id, source), the amount on the right and the status under it. Do not scroll a table sideways on a phone and do not drop the status or the amount.",
+      "rationale": "Sideways tables hide columns behind a gesture people rarely find. A two-line list keeps the same data in the reading order of a phone (the finance example).",
+      "mcpCheck": "layout-tables-become-lists",
+      "do": {
+        "label": "Transactions on a phone",
+        "notes": "List rows: coin avatar, “Bought BTC” and “Today, 14:20 · Card”, “+0.012 BTC” right, Badge Completed under it."
+      },
+      "dont": {
+        "label": "Six-column table in a 390 px frame",
+        "notes": "Columns cut at the edge; the amount needs a sideways scroll."
+      }
+    },
+    {
+      "id": "layout-high-contrast",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows. Layouts follow the theme: card borders and hairlines switch to fg.color.muted, the flat active item gets a border, and spacing, radius and breakpoints stay the same. Never add colors, borders or shadows to fake or switch off high contrast.",
+      "rationale": "Evgeny (t60u): high contrast is a theme-level accessibility mode (data-mode=high-contrast on the root). layout.divider.color and the sharp active-item border have high-contrast overrides in the theme files.",
+      "tokens": ["{layout.divider.color}"],
+      "mcpCheck": "layout-high-contrast",
+      "do": {
+        "label": "Sharp dashboard in high contrast",
+        "notes": "Same layout; borders at 3:1 or more, the active row outlined."
+      },
+      "dont": {
+        "label": "A per-screen “HC” class",
+        "notes": "A wrapper that adds black borders to cards only on one screen."
+      }
+    },
+    {
+      "id": "layout-header-adapts",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "From 1024 px the page header shows the title on the left and all actions on the right. From 768 to 1023 px the secondary actions collapse into one overflow button and the primary action stays. Below 768 px a top bar shows the menu (or back) button, the title and at most two icon actions; the primary action is pinned full-width at the bottom (size 48).",
+      "rationale": "Keeps the main action visible at every width without wrapping a header into three lines (Oxtra desktop header, Vigil mobile screens).",
+      "tokens": [
+        "{layout.top-bar.height}",
+        "{layout.mobile-action.control-size}"
+      ],
+      "do": {
+        "label": "Dashboard at 900 px",
+        "notes": "Title, an overflow button (Export, Share) and “Add product”."
+      },
+      "dont": {
+        "label": "Four buttons wrapped under the title on a phone",
+        "notes": "Bell, period switch, Export and Add product stack into two rows above the content."
+      }
+    },
+    {
+      "id": "layout-kanban-mobile-snap",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "A kanban board scrolls sideways at every width. Below 768 px each column takes 85% of the width with scroll snap, so the next column peeks in; from 768 px columns are at least 272 px wide and the board scrolls when they do not fit. Do not squeeze columns to fit and do not stack them on phones.",
+      "rationale": "Snap keeps one column readable at a time and the peek shows there is more. Stacked columns push the later stages far down and hide the board structure (proposal; the alternative is a status Tabs switch).",
+      "do": {
+        "label": "Board on a phone",
+        "notes": "Column “In progress” at 85% width, “Review” peeking at the right edge."
+      },
+      "dont": {
+        "label": "Four columns squeezed into 390 px",
+        "notes": "Cards 80 px wide; titles cut after one word."
+      }
+    },
+    {
+      "id": "layout-dashboard-reflow",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "KPI cards go four per row from 1024 px, two per row from 640 px and one per row below. The main chart and the side column sit side by side from 1280 px (8 + 4 columns) and stack below it; the side cards go two per row from 768 to 1279 px.",
+      "rationale": "Spans follow the grid, so the KPI values keep a readable width and the chart keeps its aspect ratio (Oxtra layout).",
+      "do": {
+        "label": "Dashboard at 900 px",
+        "notes": "KPI cards 2 x 2, the chart full width, Visitors and Recent orders side by side."
+      },
+      "dont": {
+        "label": "Four KPI cards in one row on a phone",
+        "notes": "Each card is 80 px wide; the values truncate."
+      }
+    },
+    {
+      "id": "layout-container-width",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Use the wide container (up to 1536 px) for dashboards, the narrow one (up to 1024 px) for forms, settings and reading pages, and the full width for boards. Center the container on wider screens and keep the page padding of the density.",
+      "rationale": "Long lines and very wide forms are hard to scan; boards need all the width they can get.",
+      "tokens": ["{layout.container.max-width}", "{layout.container.narrow}"],
+      "do": {
+        "label": "Finance settings form",
+        "notes": "Container narrow, 1024 px max, centered."
+      },
+      "dont": {
+        "label": "Form fields stretched to 1600 px",
+        "notes": "A 1500 px email field on a wide monitor."
+      }
+    },
+    {
+      "id": "layout-panel-full-bleed-mobile",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "On phones the content is full-bleed in both styles: no panel inset and no panel radius. Cards keep their own radius and the page padding of 16 px.",
+      "rationale": "An inset panel wastes 16 px of a 390 px screen and doubles the rounded corners next to the device corners.",
+      "do": {
+        "label": "Rounded style on a phone",
+        "notes": "Gray content area edge to edge, white cards with radius 14 inside."
+      },
+      "dont": {
+        "label": "Rounded inset panel on a phone",
+        "notes": "8 px gaps around a radius 16 panel inside the device frame."
+      }
+    },
+    {
+      "id": "layout-motion",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Animate only the sidebar width and the drawer slide, with the layout motion tokens (motion.duration.base, motion.easing.emphasized). Colors change over motion.duration.fast. prefers-reduced-motion turns them off. Do not animate page content on navigation.",
+      "rationale": "Motion through tokens was accepted for components (t62u); layout motion reuses the same scale.",
+      "tokens": [
+        "{layout.sidebar.transition.duration}",
+        "{layout.drawer.transition.duration}"
+      ],
+      "do": {
+        "label": "Sidebar collapse",
+        "notes": "Width 224 → 64 px over 200 ms with emphasized easing; instant with reduced motion."
+      },
+      "dont": {
+        "label": "Cards sliding in on every page change",
+        "notes": "Each navigation replays a 600 ms entrance."
+      }
+    },
+    {
+      "id": "layout-forms-follow-form-layout",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Forms inside a layout follow the accepted form layout rules: 16 px between fields, 32 px before the actions and between sections, buttons aligned to the field box.",
+      "rationale": "Accepted by Evgeny (t60u, t66u); the layout does not change form spacing in either density.",
+      "do": {
+        "label": "Transfer form in a card",
+        "notes": "Fields 16 px apart, Send 32 px below the last field."
+      },
+      "dont": {
+        "label": "Compact density shrinks form gaps to 8 px",
+        "notes": "Density changes the control size, not the accepted form gaps."
+      }
+    }
+  ],
+  "layout": {
+    "breakpointMobileWide": {
+      "value": 640,
+      "token": "{layout.breakpoint.mobile-wide}",
+      "status": "proposal"
+    },
+    "breakpointTablet": {
+      "value": 768,
+      "token": "{layout.breakpoint.tablet}",
+      "status": "proposal"
+    },
+    "breakpointDesktop": {
+      "value": 1024,
+      "token": "{layout.breakpoint.desktop}",
+      "status": "proposal"
+    },
+    "breakpointWide": {
+      "value": 1280,
+      "token": "{layout.breakpoint.wide}",
+      "status": "proposal"
+    },
+    "columnsMobile": {
+      "value": 4,
+      "token": "{layout.grid.columns.mobile}",
+      "status": "proposal"
+    },
+    "columnsTablet": {
+      "value": 8,
+      "token": "{layout.grid.columns.tablet}",
+      "status": "proposal"
+    },
+    "columnsDesktop": {
+      "value": 12,
+      "token": "{layout.grid.columns.desktop}",
+      "status": "proposal"
+    },
+    "gutterStandardMobile": {
+      "value": 16,
+      "token": "{layout.density.standard.gutter.mobile}",
+      "status": "proposal"
+    },
+    "gutterStandardTablet": {
+      "value": 16,
+      "token": "{layout.density.standard.gutter.tablet}",
+      "status": "proposal"
+    },
+    "gutterStandardDesktop": {
+      "value": 24,
+      "token": "{layout.density.standard.gutter.desktop}",
+      "status": "proposal"
+    },
+    "gutterCompactMobile": {
+      "value": 12,
+      "token": "{layout.density.compact.gutter.mobile}",
+      "status": "proposal"
+    },
+    "gutterCompactTablet": {
+      "value": 12,
+      "token": "{layout.density.compact.gutter.tablet}",
+      "status": "proposal"
+    },
+    "gutterCompactDesktop": {
+      "value": 16,
+      "token": "{layout.density.compact.gutter.desktop}",
+      "status": "proposal"
+    },
+    "controlStandard": {
+      "value": 40,
+      "token": "{layout.density.standard.control-size}",
+      "status": "proposal"
+    },
+    "controlCompact": {
+      "value": 32,
+      "token": "{layout.density.compact.control-size}",
+      "status": "proposal"
+    },
+    "touchTarget": {
+      "value": 44,
+      "token": "{layout.touch-target.min}",
+      "status": "proposal"
+    },
+    "pointerTarget": {
+      "value": 24,
+      "token": "{layout.touch-target.pointer-min}",
+      "status": "proposal"
+    },
+    "sidebarExpanded": {
+      "value": 224,
+      "token": "{layout.sidebar.width.expanded}",
+      "status": "proposal"
+    },
+    "sidebarRailStandard": {
+      "value": 64,
+      "token": "{layout.density.standard.sidebar-rail-width}",
+      "status": "proposal"
+    },
+    "sidebarRailCompact": {
+      "value": 56,
+      "token": "{layout.density.compact.sidebar-rail-width}",
+      "status": "proposal"
+    },
+    "sidebarDrawer": {
+      "value": 288,
+      "token": "{layout.sidebar.width.drawer}",
+      "status": "proposal"
+    },
+    "topBar": {
+      "value": 56,
+      "token": "{layout.top-bar.height}",
+      "status": "proposal"
+    },
+    "mobileAction": {
+      "value": 48,
+      "token": "{layout.mobile-action.control-size}",
+      "status": "proposal"
+    },
+    "containerWide": {
+      "value": 1536,
+      "token": "{layout.container.max-width}",
+      "status": "proposal"
+    },
+    "containerNarrow": {
+      "value": 1024,
+      "token": "{layout.container.narrow}",
+      "status": "proposal"
+    },
+    "kanbanColumnMin": {
+      "value": 272,
+      "status": "proposal"
+    },
+    "kanbanMobileColumn": {
+      "value": "85%",
+      "status": "proposal"
+    }
+  },
+  "docs": {
+    "fumadocsPath": "/docs/layouts",
+    "notes": "Agent rules MD: packages/spec/rules/layout.rules.md, served at /rules/layout.rules.md; this JSON at /rules/layout.rules.json."
+  }
+}

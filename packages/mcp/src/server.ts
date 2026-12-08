@@ -276,7 +276,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
     "check_violations",
     {
       description:
-        "Check current component tokens, and an optional proposed alias or raw value, against accepted anti-slop and layering rules (components alias base or role; scenarios use components or role, never base). With `group`, check a button group against the STRICT rules in component-rules/button.rules.json (one emphasis per group, emphasis companions, single supporting style, same size, gap token by size, one danger, one loading). Icon-only buttons are allowed. With `textField`, check a TextField against the STRICT rules in component-rules/text-field.rules.json (designed sizes 48-28, icon size follows text, same size in a form row). Buttons in `group` may pass iconSize (button-icon-size-follows-text). With `formLayout`, check the gaps of a vertical form (16 px between inputs and text, form.gap.vertical), a horizontal row (input + button: button group gap; input + text: at least 16 px), the actions and section gaps (32 px) and the row alignment (button to the field box, STRICT). With `component`, check a primitive (Label, Badge, Checkbox, Radio, Switch, Avatar, AvatarGroup) against its STRICT rules: designed variant values, no style overrides, group item limits. Does not invent a fix.",
+        "Check current component tokens, and an optional proposed alias or raw value, against accepted anti-slop and layering rules (components alias base or role; scenarios use components or role, never base). With `group`, check a button group against the STRICT rules in component-rules/button.rules.json (one emphasis per group, emphasis companions, single supporting style, same size, gap token by size, one danger, one loading). Icon-only buttons are allowed. With `textField`, check a TextField against the STRICT rules in component-rules/text-field.rules.json (designed sizes 48-28, icon size follows text, same size in a form row). Buttons in `group` may pass iconSize (button-icon-size-follows-text). With `formLayout`, check the gaps of a vertical form (16 px between inputs and text, form.gap.vertical), a horizontal row (input + button: button group gap; input + text: at least 16 px), the actions and section gaps (32 px) and the row alignment (button to the field box, STRICT). With `layout`, check an app screen against the layout rules (breakpoints 768/1024/1280, 4/8/12 columns and density gutters, sidebar expanded/rail/drawer, 44 px touch targets on phones, one control size per row, one layout style, tables as lists on phones, no faked high contrast; proposals, so warnings). With `component`, check a primitive (Label, Badge, Checkbox, Radio, Switch, Avatar, AvatarGroup) against its STRICT rules: designed variant values, no style overrides, group item limits. Does not invent a fix.",
       inputSchema: z.object({
         tokenPath: z.string().optional(),
         alias: z
@@ -428,6 +428,66 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
           .describe(
             "A form layout to check against the STRICT form-layout rule",
           ),
+        layout: z
+          .object({
+            width: z
+              .number()
+              .optional()
+              .describe("AppShell or viewport width in px"),
+            breakpoints: z
+              .array(z.number())
+              .optional()
+              .describe("Breakpoints (px) the screen changes at"),
+            columns: z
+              .number()
+              .optional()
+              .describe("Grid columns used at width"),
+            gutter: z
+              .number()
+              .optional()
+              .describe("Grid gutter in px at width"),
+            density: z.enum(["standard", "compact"]).optional(),
+            controlSizes: z
+              .array(z.union([z.string(), z.number()]))
+              .optional()
+              .describe("Sizes of controls in one header, filter row or card"),
+            sidebar: z
+              .enum(["expanded", "rail", "drawer", "hidden"])
+              .optional()
+              .describe("How the sidebar is shown at width"),
+            hasMenuButton: z
+              .boolean()
+              .optional()
+              .describe("Phones: is there a menu button that opens the drawer"),
+            minTarget: z
+              .number()
+              .optional()
+              .describe("Smallest interactive target in px"),
+            styles: z
+              .array(z.string())
+              .optional()
+              .describe("Layout styles used on one screen (rounded, sharp)"),
+            overrides: z
+              .array(z.string())
+              .optional()
+              .describe(
+                "Style properties overridden on cards, panels or sidebar rows",
+              ),
+            table: z
+              .enum(["table", "list", "scroll"])
+              .optional()
+              .describe("How a data table is shown at width"),
+            fakesHighContrast: z
+              .boolean()
+              .optional()
+              .describe(
+                "Colors or borders added by hand to fake high contrast",
+              ),
+          })
+          .optional()
+          .describe(
+            "An app screen layout to check against the layout rules (layout.rules.json, all proposals: warnings)",
+          ),
         component: z
           .object({
             id: z
@@ -471,6 +531,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
       textField,
       textArea,
       formLayout,
+      layout,
       component,
     }) =>
       jsonResult(
@@ -483,6 +544,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
           textField,
           textArea,
           formLayout,
+          layout,
           component,
         }),
       ),

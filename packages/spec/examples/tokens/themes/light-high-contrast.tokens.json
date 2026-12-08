@@ -1737,6 +1737,78 @@
             }
           }
         }
+      },
+      "layout": {
+        "divider": {
+          "color": {
+            "$type": "color",
+            "$value": "{fg.color.muted}",
+            "$description": "High contrast: card borders and hairlines at 3:1 or more.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal"
+              }
+            }
+          }
+        },
+        "chart": {
+          "track": {
+            "color": {
+              "$type": "color",
+              "$value": "{fg.color.muted}",
+              "$description": "High contrast: inactive bars and grid lines.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "proposal-t72u",
+                  "status": "proposal"
+                }
+              }
+            }
+          }
+        },
+        "drawer": {
+          "scrim": {
+            "color": {
+              "$type": "color",
+              "$value": "{color.neutral-alpha.40}",
+              "$description": "High contrast: drawer scrim.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "proposal-t72u",
+                  "status": "proposal"
+                }
+              }
+            }
+          }
+        },
+        "style": {
+          "sharp": {
+            "nav": {
+              "item": {
+                "active": {
+                  "border": {
+                    "color": {
+                      "$type": "color",
+                      "$value": "{fg.color.muted}",
+                      "$description": "High contrast: the flat active item gets a visible border.",
+                      "$extensions": {
+                        "com.goodlam": {
+                          "layer": "component",
+                          "source": "proposal-t72u",
+                          "status": "proposal"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

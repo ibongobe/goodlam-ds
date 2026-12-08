@@ -262,12 +262,16 @@ export type TokenName =
   | "shadow.drop.7"
   | "shadow.drop.8"
   | "shadow.inner.1"
+  | "shadow.none"
   | "motion.duration.fast"
   | "motion.duration.base"
   | "motion.duration.slow"
   | "motion.easing.standard"
   | "motion.easing.emphasized"
   | "motion.scale.pressed"
+  | "grid.columns.4"
+  | "grid.columns.8"
+  | "grid.columns.12"
   | "typography.size.display-xl"
   | "typography.size.display-lg"
   | "typography.size.display-md"
@@ -1317,7 +1321,99 @@ export type TokenName =
   | "tabs.indicator.transition.duration"
   | "tabs.indicator.transition.easing"
   | "tabs.transition.duration"
-  | "tabs.transition.easing";
+  | "tabs.transition.easing"
+  | "layout.breakpoint.tablet"
+  | "layout.breakpoint.desktop"
+  | "layout.breakpoint.wide"
+  | "layout.breakpoint.mobile-wide"
+  | "layout.container.max-width"
+  | "layout.container.narrow"
+  | "layout.grid.columns.mobile"
+  | "layout.grid.columns.tablet"
+  | "layout.grid.columns.desktop"
+  | "layout.density.standard.gutter.mobile"
+  | "layout.density.standard.gutter.tablet"
+  | "layout.density.standard.gutter.desktop"
+  | "layout.density.standard.page-padding.mobile"
+  | "layout.density.standard.page-padding.tablet"
+  | "layout.density.standard.page-padding.desktop"
+  | "layout.density.standard.card-padding"
+  | "layout.density.standard.control-size"
+  | "layout.density.standard.nav-item-height"
+  | "layout.density.standard.header-gap"
+  | "layout.density.standard.sidebar-padding"
+  | "layout.density.standard.sidebar-rail-width"
+  | "layout.density.compact.gutter.mobile"
+  | "layout.density.compact.gutter.tablet"
+  | "layout.density.compact.gutter.desktop"
+  | "layout.density.compact.page-padding.mobile"
+  | "layout.density.compact.page-padding.tablet"
+  | "layout.density.compact.page-padding.desktop"
+  | "layout.density.compact.card-padding"
+  | "layout.density.compact.control-size"
+  | "layout.density.compact.nav-item-height"
+  | "layout.density.compact.header-gap"
+  | "layout.density.compact.sidebar-padding"
+  | "layout.density.compact.sidebar-rail-width"
+  | "layout.sidebar.width.expanded"
+  | "layout.sidebar.width.drawer"
+  | "layout.sidebar.transition.duration"
+  | "layout.sidebar.transition.easing"
+  | "layout.drawer.transition.duration"
+  | "layout.drawer.transition.easing"
+  | "layout.drawer.scrim.color"
+  | "layout.drawer.shadow"
+  | "layout.top-bar.height"
+  | "layout.touch-target.min"
+  | "layout.touch-target.pointer-min"
+  | "layout.mobile-action.control-size"
+  | "layout.divider.color"
+  | "layout.caption.color"
+  | "layout.caption.font.size"
+  | "layout.caption.line-height"
+  | "layout.title.font.size"
+  | "layout.title.line-height"
+  | "layout.data.positive.color"
+  | "layout.data.negative.color"
+  | "layout.data.warning.color"
+  | "layout.chart.series.primary"
+  | "layout.chart.series.secondary"
+  | "layout.chart.track.color"
+  | "layout.style.rounded.shell.background"
+  | "layout.style.rounded.sidebar.background"
+  | "layout.style.rounded.sidebar.border.width"
+  | "layout.style.rounded.panel.background"
+  | "layout.style.rounded.panel.radius"
+  | "layout.style.rounded.panel.inset"
+  | "layout.style.rounded.card.background"
+  | "layout.style.rounded.card.radius"
+  | "layout.style.rounded.card.border.width"
+  | "layout.style.rounded.card.border.color"
+  | "layout.style.rounded.card.strip.background"
+  | "layout.style.rounded.card.inner.radius"
+  | "layout.style.rounded.card.inner.border.width"
+  | "layout.style.rounded.nav.item.radius"
+  | "layout.style.rounded.nav.item.active.background"
+  | "layout.style.rounded.nav.item.active.border.color"
+  | "layout.style.rounded.nav.item.active.shadow"
+  | "layout.style.sharp.shell.background"
+  | "layout.style.sharp.sidebar.background"
+  | "layout.style.sharp.sidebar.border.width"
+  | "layout.style.sharp.panel.background"
+  | "layout.style.sharp.panel.radius"
+  | "layout.style.sharp.panel.inset"
+  | "layout.style.sharp.card.background"
+  | "layout.style.sharp.card.radius"
+  | "layout.style.sharp.card.border.width"
+  | "layout.style.sharp.card.border.color"
+  | "layout.style.sharp.card.strip.background"
+  | "layout.style.sharp.card.inner.radius"
+  | "layout.style.sharp.card.inner.border.width"
+  | "layout.style.sharp.nav.item.radius"
+  | "layout.style.sharp.nav.item.active.background"
+  | "layout.style.sharp.nav.item.active.border.color"
+  | "layout.style.sharp.nav.item.active.shadow"
+  | "layout.style.sharp.control.radius";
 
 export type CssVarName =
   | "--gd-color-neutral-0"
@@ -1574,12 +1670,16 @@ export type CssVarName =
   | "--gd-shadow-drop-7"
   | "--gd-shadow-drop-8"
   | "--gd-shadow-inner-1"
+  | "--gd-shadow-none"
   | "--gd-motion-duration-fast"
   | "--gd-motion-duration-base"
   | "--gd-motion-duration-slow"
   | "--gd-motion-easing-standard"
   | "--gd-motion-easing-emphasized"
   | "--gd-motion-scale-pressed"
+  | "--gd-grid-columns-4"
+  | "--gd-grid-columns-8"
+  | "--gd-grid-columns-12"
   | "--gd-typography-size-display-xl"
   | "--gd-typography-size-display-lg"
   | "--gd-typography-size-display-md"
@@ -2629,7 +2729,99 @@ export type CssVarName =
   | "--gd-tabs-indicator-transition-duration"
   | "--gd-tabs-indicator-transition-easing"
   | "--gd-tabs-transition-duration"
-  | "--gd-tabs-transition-easing";
+  | "--gd-tabs-transition-easing"
+  | "--gd-layout-breakpoint-tablet"
+  | "--gd-layout-breakpoint-desktop"
+  | "--gd-layout-breakpoint-wide"
+  | "--gd-layout-breakpoint-mobile-wide"
+  | "--gd-layout-container-max-width"
+  | "--gd-layout-container-narrow"
+  | "--gd-layout-grid-columns-mobile"
+  | "--gd-layout-grid-columns-tablet"
+  | "--gd-layout-grid-columns-desktop"
+  | "--gd-layout-density-standard-gutter-mobile"
+  | "--gd-layout-density-standard-gutter-tablet"
+  | "--gd-layout-density-standard-gutter-desktop"
+  | "--gd-layout-density-standard-page-padding-mobile"
+  | "--gd-layout-density-standard-page-padding-tablet"
+  | "--gd-layout-density-standard-page-padding-desktop"
+  | "--gd-layout-density-standard-card-padding"
+  | "--gd-layout-density-standard-control-size"
+  | "--gd-layout-density-standard-nav-item-height"
+  | "--gd-layout-density-standard-header-gap"
+  | "--gd-layout-density-standard-sidebar-padding"
+  | "--gd-layout-density-standard-sidebar-rail-width"
+  | "--gd-layout-density-compact-gutter-mobile"
+  | "--gd-layout-density-compact-gutter-tablet"
+  | "--gd-layout-density-compact-gutter-desktop"
+  | "--gd-layout-density-compact-page-padding-mobile"
+  | "--gd-layout-density-compact-page-padding-tablet"
+  | "--gd-layout-density-compact-page-padding-desktop"
+  | "--gd-layout-density-compact-card-padding"
+  | "--gd-layout-density-compact-control-size"
+  | "--gd-layout-density-compact-nav-item-height"
+  | "--gd-layout-density-compact-header-gap"
+  | "--gd-layout-density-compact-sidebar-padding"
+  | "--gd-layout-density-compact-sidebar-rail-width"
+  | "--gd-layout-sidebar-width-expanded"
+  | "--gd-layout-sidebar-width-drawer"
+  | "--gd-layout-sidebar-transition-duration"
+  | "--gd-layout-sidebar-transition-easing"
+  | "--gd-layout-drawer-transition-duration"
+  | "--gd-layout-drawer-transition-easing"
+  | "--gd-layout-drawer-scrim-color"
+  | "--gd-layout-drawer-shadow"
+  | "--gd-layout-top-bar-height"
+  | "--gd-layout-touch-target-min"
+  | "--gd-layout-touch-target-pointer-min"
+  | "--gd-layout-mobile-action-control-size"
+  | "--gd-layout-divider-color"
+  | "--gd-layout-caption-color"
+  | "--gd-layout-caption-font-size"
+  | "--gd-layout-caption-line-height"
+  | "--gd-layout-title-font-size"
+  | "--gd-layout-title-line-height"
+  | "--gd-layout-data-positive-color"
+  | "--gd-layout-data-negative-color"
+  | "--gd-layout-data-warning-color"
+  | "--gd-layout-chart-series-primary"
+  | "--gd-layout-chart-series-secondary"
+  | "--gd-layout-chart-track-color"
+  | "--gd-layout-style-rounded-shell-background"
+  | "--gd-layout-style-rounded-sidebar-background"
+  | "--gd-layout-style-rounded-sidebar-border-width"
+  | "--gd-layout-style-rounded-panel-background"
+  | "--gd-layout-style-rounded-panel-radius"
+  | "--gd-layout-style-rounded-panel-inset"
+  | "--gd-layout-style-rounded-card-background"
+  | "--gd-layout-style-rounded-card-radius"
+  | "--gd-layout-style-rounded-card-border-width"
+  | "--gd-layout-style-rounded-card-border-color"
+  | "--gd-layout-style-rounded-card-strip-background"
+  | "--gd-layout-style-rounded-card-inner-radius"
+  | "--gd-layout-style-rounded-card-inner-border-width"
+  | "--gd-layout-style-rounded-nav-item-radius"
+  | "--gd-layout-style-rounded-nav-item-active-background"
+  | "--gd-layout-style-rounded-nav-item-active-border-color"
+  | "--gd-layout-style-rounded-nav-item-active-shadow"
+  | "--gd-layout-style-sharp-shell-background"
+  | "--gd-layout-style-sharp-sidebar-background"
+  | "--gd-layout-style-sharp-sidebar-border-width"
+  | "--gd-layout-style-sharp-panel-background"
+  | "--gd-layout-style-sharp-panel-radius"
+  | "--gd-layout-style-sharp-panel-inset"
+  | "--gd-layout-style-sharp-card-background"
+  | "--gd-layout-style-sharp-card-radius"
+  | "--gd-layout-style-sharp-card-border-width"
+  | "--gd-layout-style-sharp-card-border-color"
+  | "--gd-layout-style-sharp-card-strip-background"
+  | "--gd-layout-style-sharp-card-inner-radius"
+  | "--gd-layout-style-sharp-card-inner-border-width"
+  | "--gd-layout-style-sharp-nav-item-radius"
+  | "--gd-layout-style-sharp-nav-item-active-background"
+  | "--gd-layout-style-sharp-nav-item-active-border-color"
+  | "--gd-layout-style-sharp-nav-item-active-shadow"
+  | "--gd-layout-style-sharp-control-radius";
 
 export const cssVars = {
   "color.neutral.0": "--gd-color-neutral-0",
@@ -2886,12 +3078,16 @@ export const cssVars = {
   "shadow.drop.7": "--gd-shadow-drop-7",
   "shadow.drop.8": "--gd-shadow-drop-8",
   "shadow.inner.1": "--gd-shadow-inner-1",
+  "shadow.none": "--gd-shadow-none",
   "motion.duration.fast": "--gd-motion-duration-fast",
   "motion.duration.base": "--gd-motion-duration-base",
   "motion.duration.slow": "--gd-motion-duration-slow",
   "motion.easing.standard": "--gd-motion-easing-standard",
   "motion.easing.emphasized": "--gd-motion-easing-emphasized",
   "motion.scale.pressed": "--gd-motion-scale-pressed",
+  "grid.columns.4": "--gd-grid-columns-4",
+  "grid.columns.8": "--gd-grid-columns-8",
+  "grid.columns.12": "--gd-grid-columns-12",
   "typography.size.display-xl": "--gd-typography-size-display-xl",
   "typography.size.display-lg": "--gd-typography-size-display-lg",
   "typography.size.display-md": "--gd-typography-size-display-md",
@@ -3942,6 +4138,98 @@ export const cssVars = {
   "tabs.indicator.transition.easing": "--gd-tabs-indicator-transition-easing",
   "tabs.transition.duration": "--gd-tabs-transition-duration",
   "tabs.transition.easing": "--gd-tabs-transition-easing",
+  "layout.breakpoint.tablet": "--gd-layout-breakpoint-tablet",
+  "layout.breakpoint.desktop": "--gd-layout-breakpoint-desktop",
+  "layout.breakpoint.wide": "--gd-layout-breakpoint-wide",
+  "layout.breakpoint.mobile-wide": "--gd-layout-breakpoint-mobile-wide",
+  "layout.container.max-width": "--gd-layout-container-max-width",
+  "layout.container.narrow": "--gd-layout-container-narrow",
+  "layout.grid.columns.mobile": "--gd-layout-grid-columns-mobile",
+  "layout.grid.columns.tablet": "--gd-layout-grid-columns-tablet",
+  "layout.grid.columns.desktop": "--gd-layout-grid-columns-desktop",
+  "layout.density.standard.gutter.mobile": "--gd-layout-density-standard-gutter-mobile",
+  "layout.density.standard.gutter.tablet": "--gd-layout-density-standard-gutter-tablet",
+  "layout.density.standard.gutter.desktop": "--gd-layout-density-standard-gutter-desktop",
+  "layout.density.standard.page-padding.mobile": "--gd-layout-density-standard-page-padding-mobile",
+  "layout.density.standard.page-padding.tablet": "--gd-layout-density-standard-page-padding-tablet",
+  "layout.density.standard.page-padding.desktop": "--gd-layout-density-standard-page-padding-desktop",
+  "layout.density.standard.card-padding": "--gd-layout-density-standard-card-padding",
+  "layout.density.standard.control-size": "--gd-layout-density-standard-control-size",
+  "layout.density.standard.nav-item-height": "--gd-layout-density-standard-nav-item-height",
+  "layout.density.standard.header-gap": "--gd-layout-density-standard-header-gap",
+  "layout.density.standard.sidebar-padding": "--gd-layout-density-standard-sidebar-padding",
+  "layout.density.standard.sidebar-rail-width": "--gd-layout-density-standard-sidebar-rail-width",
+  "layout.density.compact.gutter.mobile": "--gd-layout-density-compact-gutter-mobile",
+  "layout.density.compact.gutter.tablet": "--gd-layout-density-compact-gutter-tablet",
+  "layout.density.compact.gutter.desktop": "--gd-layout-density-compact-gutter-desktop",
+  "layout.density.compact.page-padding.mobile": "--gd-layout-density-compact-page-padding-mobile",
+  "layout.density.compact.page-padding.tablet": "--gd-layout-density-compact-page-padding-tablet",
+  "layout.density.compact.page-padding.desktop": "--gd-layout-density-compact-page-padding-desktop",
+  "layout.density.compact.card-padding": "--gd-layout-density-compact-card-padding",
+  "layout.density.compact.control-size": "--gd-layout-density-compact-control-size",
+  "layout.density.compact.nav-item-height": "--gd-layout-density-compact-nav-item-height",
+  "layout.density.compact.header-gap": "--gd-layout-density-compact-header-gap",
+  "layout.density.compact.sidebar-padding": "--gd-layout-density-compact-sidebar-padding",
+  "layout.density.compact.sidebar-rail-width": "--gd-layout-density-compact-sidebar-rail-width",
+  "layout.sidebar.width.expanded": "--gd-layout-sidebar-width-expanded",
+  "layout.sidebar.width.drawer": "--gd-layout-sidebar-width-drawer",
+  "layout.sidebar.transition.duration": "--gd-layout-sidebar-transition-duration",
+  "layout.sidebar.transition.easing": "--gd-layout-sidebar-transition-easing",
+  "layout.drawer.transition.duration": "--gd-layout-drawer-transition-duration",
+  "layout.drawer.transition.easing": "--gd-layout-drawer-transition-easing",
+  "layout.drawer.scrim.color": "--gd-layout-drawer-scrim-color",
+  "layout.drawer.shadow": "--gd-layout-drawer-shadow",
+  "layout.top-bar.height": "--gd-layout-top-bar-height",
+  "layout.touch-target.min": "--gd-layout-touch-target-min",
+  "layout.touch-target.pointer-min": "--gd-layout-touch-target-pointer-min",
+  "layout.mobile-action.control-size": "--gd-layout-mobile-action-control-size",
+  "layout.divider.color": "--gd-layout-divider-color",
+  "layout.caption.color": "--gd-layout-caption-color",
+  "layout.caption.font.size": "--gd-layout-caption-font-size",
+  "layout.caption.line-height": "--gd-layout-caption-line-height",
+  "layout.title.font.size": "--gd-layout-title-font-size",
+  "layout.title.line-height": "--gd-layout-title-line-height",
+  "layout.data.positive.color": "--gd-layout-data-positive-color",
+  "layout.data.negative.color": "--gd-layout-data-negative-color",
+  "layout.data.warning.color": "--gd-layout-data-warning-color",
+  "layout.chart.series.primary": "--gd-layout-chart-series-primary",
+  "layout.chart.series.secondary": "--gd-layout-chart-series-secondary",
+  "layout.chart.track.color": "--gd-layout-chart-track-color",
+  "layout.style.rounded.shell.background": "--gd-layout-style-rounded-shell-background",
+  "layout.style.rounded.sidebar.background": "--gd-layout-style-rounded-sidebar-background",
+  "layout.style.rounded.sidebar.border.width": "--gd-layout-style-rounded-sidebar-border-width",
+  "layout.style.rounded.panel.background": "--gd-layout-style-rounded-panel-background",
+  "layout.style.rounded.panel.radius": "--gd-layout-style-rounded-panel-radius",
+  "layout.style.rounded.panel.inset": "--gd-layout-style-rounded-panel-inset",
+  "layout.style.rounded.card.background": "--gd-layout-style-rounded-card-background",
+  "layout.style.rounded.card.radius": "--gd-layout-style-rounded-card-radius",
+  "layout.style.rounded.card.border.width": "--gd-layout-style-rounded-card-border-width",
+  "layout.style.rounded.card.border.color": "--gd-layout-style-rounded-card-border-color",
+  "layout.style.rounded.card.strip.background": "--gd-layout-style-rounded-card-strip-background",
+  "layout.style.rounded.card.inner.radius": "--gd-layout-style-rounded-card-inner-radius",
+  "layout.style.rounded.card.inner.border.width": "--gd-layout-style-rounded-card-inner-border-width",
+  "layout.style.rounded.nav.item.radius": "--gd-layout-style-rounded-nav-item-radius",
+  "layout.style.rounded.nav.item.active.background": "--gd-layout-style-rounded-nav-item-active-background",
+  "layout.style.rounded.nav.item.active.border.color": "--gd-layout-style-rounded-nav-item-active-border-color",
+  "layout.style.rounded.nav.item.active.shadow": "--gd-layout-style-rounded-nav-item-active-shadow",
+  "layout.style.sharp.shell.background": "--gd-layout-style-sharp-shell-background",
+  "layout.style.sharp.sidebar.background": "--gd-layout-style-sharp-sidebar-background",
+  "layout.style.sharp.sidebar.border.width": "--gd-layout-style-sharp-sidebar-border-width",
+  "layout.style.sharp.panel.background": "--gd-layout-style-sharp-panel-background",
+  "layout.style.sharp.panel.radius": "--gd-layout-style-sharp-panel-radius",
+  "layout.style.sharp.panel.inset": "--gd-layout-style-sharp-panel-inset",
+  "layout.style.sharp.card.background": "--gd-layout-style-sharp-card-background",
+  "layout.style.sharp.card.radius": "--gd-layout-style-sharp-card-radius",
+  "layout.style.sharp.card.border.width": "--gd-layout-style-sharp-card-border-width",
+  "layout.style.sharp.card.border.color": "--gd-layout-style-sharp-card-border-color",
+  "layout.style.sharp.card.strip.background": "--gd-layout-style-sharp-card-strip-background",
+  "layout.style.sharp.card.inner.radius": "--gd-layout-style-sharp-card-inner-radius",
+  "layout.style.sharp.card.inner.border.width": "--gd-layout-style-sharp-card-inner-border-width",
+  "layout.style.sharp.nav.item.radius": "--gd-layout-style-sharp-nav-item-radius",
+  "layout.style.sharp.nav.item.active.background": "--gd-layout-style-sharp-nav-item-active-background",
+  "layout.style.sharp.nav.item.active.border.color": "--gd-layout-style-sharp-nav-item-active-border-color",
+  "layout.style.sharp.nav.item.active.shadow": "--gd-layout-style-sharp-nav-item-active-shadow",
+  "layout.style.sharp.control.radius": "--gd-layout-style-sharp-control-radius",
 } as const satisfies Record<TokenName, CssVarName>;
 
 export const tokens = {
@@ -4199,12 +4487,16 @@ export const tokens = {
   "shadow.drop.7": "0px 24px 48px 0px var(--gd-opacity-13), 0px 0px 1px 0px var(--gd-opacity-18), 0px 64px 128px 0px var(--gd-opacity-8)",
   "shadow.drop.8": "0px 48px 96px 0px var(--gd-opacity-13), 0px 0px 1px 0px var(--gd-opacity-18), 0px 128px 250px 0px var(--gd-opacity-13)",
   "shadow.inner.1": "inset 0px 1px 2px 0px var(--gd-opacity-8), inset 0px 0px 1px 0px var(--gd-opacity-13)",
+  "shadow.none": "0px 0px 0px 0px transparent",
   "motion.duration.fast": "120ms",
   "motion.duration.base": "200ms",
   "motion.duration.slow": "320ms",
   "motion.easing.standard": "cubic-bezier(0.2, 0, 0, 1)",
   "motion.easing.emphasized": "cubic-bezier(0.3, 1.4, 0.6, 1)",
   "motion.scale.pressed": "0.92",
+  "grid.columns.4": "4",
+  "grid.columns.8": "8",
+  "grid.columns.12": "12",
   "typography.size.display-xl": "var(--gd-size-80)",
   "typography.size.display-lg": "var(--gd-size-64)",
   "typography.size.display-md": "var(--gd-size-48)",
@@ -5255,6 +5547,98 @@ export const tokens = {
   "tabs.indicator.transition.easing": "var(--gd-motion-easing-emphasized)",
   "tabs.transition.duration": "var(--gd-motion-duration-fast)",
   "tabs.transition.easing": "var(--gd-motion-easing-standard)",
+  "layout.breakpoint.tablet": "var(--gd-breakpoint-md)",
+  "layout.breakpoint.desktop": "var(--gd-breakpoint-lg)",
+  "layout.breakpoint.wide": "var(--gd-breakpoint-xl)",
+  "layout.breakpoint.mobile-wide": "var(--gd-breakpoint-sm)",
+  "layout.container.max-width": "var(--gd-breakpoint-2xl)",
+  "layout.container.narrow": "var(--gd-breakpoint-lg)",
+  "layout.grid.columns.mobile": "var(--gd-grid-columns-4)",
+  "layout.grid.columns.tablet": "var(--gd-grid-columns-8)",
+  "layout.grid.columns.desktop": "var(--gd-grid-columns-12)",
+  "layout.density.standard.gutter.mobile": "var(--gd-size-16)",
+  "layout.density.standard.gutter.tablet": "var(--gd-size-16)",
+  "layout.density.standard.gutter.desktop": "var(--gd-size-24)",
+  "layout.density.standard.page-padding.mobile": "var(--gd-size-16)",
+  "layout.density.standard.page-padding.tablet": "var(--gd-size-24)",
+  "layout.density.standard.page-padding.desktop": "var(--gd-size-32)",
+  "layout.density.standard.card-padding": "var(--gd-size-16)",
+  "layout.density.standard.control-size": "var(--gd-size-40)",
+  "layout.density.standard.nav-item-height": "var(--gd-size-36)",
+  "layout.density.standard.header-gap": "var(--gd-size-24)",
+  "layout.density.standard.sidebar-padding": "var(--gd-size-12)",
+  "layout.density.standard.sidebar-rail-width": "var(--gd-size-64)",
+  "layout.density.compact.gutter.mobile": "var(--gd-size-12)",
+  "layout.density.compact.gutter.tablet": "var(--gd-size-12)",
+  "layout.density.compact.gutter.desktop": "var(--gd-size-16)",
+  "layout.density.compact.page-padding.mobile": "var(--gd-size-16)",
+  "layout.density.compact.page-padding.tablet": "var(--gd-size-16)",
+  "layout.density.compact.page-padding.desktop": "var(--gd-size-24)",
+  "layout.density.compact.card-padding": "var(--gd-size-12)",
+  "layout.density.compact.control-size": "var(--gd-size-32)",
+  "layout.density.compact.nav-item-height": "var(--gd-size-32)",
+  "layout.density.compact.header-gap": "var(--gd-size-16)",
+  "layout.density.compact.sidebar-padding": "var(--gd-size-8)",
+  "layout.density.compact.sidebar-rail-width": "var(--gd-size-56)",
+  "layout.sidebar.width.expanded": "var(--gd-size-224)",
+  "layout.sidebar.width.drawer": "var(--gd-size-288)",
+  "layout.sidebar.transition.duration": "var(--gd-motion-duration-base)",
+  "layout.sidebar.transition.easing": "var(--gd-motion-easing-emphasized)",
+  "layout.drawer.transition.duration": "var(--gd-motion-duration-base)",
+  "layout.drawer.transition.easing": "var(--gd-motion-easing-emphasized)",
+  "layout.drawer.scrim.color": "var(--gd-color-neutral-alpha-40)",
+  "layout.drawer.shadow": "var(--gd-shadow-drop-5)",
+  "layout.top-bar.height": "var(--gd-size-56)",
+  "layout.touch-target.min": "var(--gd-size-44)",
+  "layout.touch-target.pointer-min": "var(--gd-size-24)",
+  "layout.mobile-action.control-size": "var(--gd-size-48)",
+  "layout.divider.color": "var(--gd-bg-color-index-4)",
+  "layout.caption.color": "var(--gd-fg-color-muted)",
+  "layout.caption.font.size": "var(--gd-typography-size-body-micro)",
+  "layout.caption.line-height": "var(--gd-typography-line-height-body-micro)",
+  "layout.title.font.size": "var(--gd-typography-size-heading-lg)",
+  "layout.title.line-height": "var(--gd-typography-line-height-heading-lg)",
+  "layout.data.positive.color": "var(--gd-badge-success-tinted-foreground)",
+  "layout.data.negative.color": "var(--gd-badge-danger-tinted-foreground)",
+  "layout.data.warning.color": "var(--gd-badge-warning-tinted-foreground)",
+  "layout.chart.series.primary": "var(--gd-fg-color-default)",
+  "layout.chart.series.secondary": "var(--gd-fg-color-muted)",
+  "layout.chart.track.color": "var(--gd-bg-color-index-4)",
+  "layout.style.rounded.shell.background": "var(--gd-bg-color-default)",
+  "layout.style.rounded.sidebar.background": "var(--gd-bg-color-default)",
+  "layout.style.rounded.sidebar.border.width": "var(--gd-border-width-0)",
+  "layout.style.rounded.panel.background": "var(--gd-bg-color-subtle)",
+  "layout.style.rounded.panel.radius": "var(--gd-radius-16)",
+  "layout.style.rounded.panel.inset": "var(--gd-size-8)",
+  "layout.style.rounded.card.background": "var(--gd-bg-color-default)",
+  "layout.style.rounded.card.radius": "var(--gd-radius-14)",
+  "layout.style.rounded.card.border.width": "var(--gd-border-width-1)",
+  "layout.style.rounded.card.border.color": "var(--gd-layout-divider-color)",
+  "layout.style.rounded.card.strip.background": "var(--gd-bg-color-subtle)",
+  "layout.style.rounded.card.inner.radius": "var(--gd-radius-10)",
+  "layout.style.rounded.card.inner.border.width": "var(--gd-border-width-1)",
+  "layout.style.rounded.nav.item.radius": "var(--gd-radius-full)",
+  "layout.style.rounded.nav.item.active.background": "var(--gd-bg-color-default)",
+  "layout.style.rounded.nav.item.active.border.color": "var(--gd-layout-divider-color)",
+  "layout.style.rounded.nav.item.active.shadow": "var(--gd-shadow-drop-1)",
+  "layout.style.sharp.shell.background": "var(--gd-bg-color-default)",
+  "layout.style.sharp.sidebar.background": "var(--gd-bg-color-subtle)",
+  "layout.style.sharp.sidebar.border.width": "var(--gd-border-width-1)",
+  "layout.style.sharp.panel.background": "var(--gd-bg-color-default)",
+  "layout.style.sharp.panel.radius": "var(--gd-size-0)",
+  "layout.style.sharp.panel.inset": "var(--gd-size-0)",
+  "layout.style.sharp.card.background": "var(--gd-bg-color-default)",
+  "layout.style.sharp.card.radius": "var(--gd-radius-6)",
+  "layout.style.sharp.card.border.width": "var(--gd-border-width-1)",
+  "layout.style.sharp.card.border.color": "var(--gd-layout-divider-color)",
+  "layout.style.sharp.card.strip.background": "var(--gd-bg-color-default)",
+  "layout.style.sharp.card.inner.radius": "var(--gd-size-0)",
+  "layout.style.sharp.card.inner.border.width": "var(--gd-border-width-0)",
+  "layout.style.sharp.nav.item.radius": "var(--gd-radius-4)",
+  "layout.style.sharp.nav.item.active.background": "var(--gd-bg-color-index-4)",
+  "layout.style.sharp.nav.item.active.border.color": "var(--gd-bg-color-transparent)",
+  "layout.style.sharp.nav.item.active.shadow": "var(--gd-shadow-none)",
+  "layout.style.sharp.control.radius": "var(--gd-radius-6)",
 } as const satisfies Record<TokenName, string>;
 
 export type TokenMap = typeof tokens;

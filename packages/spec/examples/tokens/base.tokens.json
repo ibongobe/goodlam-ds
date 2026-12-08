@@ -4501,6 +4501,42 @@
           }
         }
       }
+    },
+    "none": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0,
+            "hex": "#000000"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "No shadow (a fully transparent zero shadow). Used where one layout style is flat and the other is raised.",
+      "$extensions": {
+        "com.goodlam": {
+          "source": "proposal-t72u",
+          "layer": "base"
+        }
+      }
     }
   },
   "motion": {
@@ -4588,6 +4624,46 @@
             "source": "derived-primitives",
             "layer": "base",
             "status": "proposal"
+          }
+        }
+      }
+    }
+  },
+  "grid": {
+    "columns": {
+      "4": {
+        "$type": "number",
+        "$value": 4,
+        "$description": "4 layout grid columns.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "proposal-t72u",
+            "layer": "base",
+            "figma": "grid/columns/4"
+          }
+        }
+      },
+      "8": {
+        "$type": "number",
+        "$value": 8,
+        "$description": "8 layout grid columns.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "proposal-t72u",
+            "layer": "base",
+            "figma": "grid/columns/8"
+          }
+        }
+      },
+      "12": {
+        "$type": "number",
+        "$value": 12,
+        "$description": "12 layout grid columns.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "proposal-t72u",
+            "layer": "base",
+            "figma": "grid/columns/12"
           }
         }
       }

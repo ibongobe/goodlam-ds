@@ -12234,5 +12234,1327 @@
         }
       }
     }
+  },
+  "layout": {
+    "breakpoint": {
+      "tablet": {
+        "$type": "dimension",
+        "$value": "{breakpoint.md}",
+        "$description": "Tablet layout from 768 px: the sidebar collapses to an icon rail, the grid has 8 columns.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "proposal-t72u",
+            "status": "proposal",
+            "figma": "layout/breakpoint/tablet"
+          }
+        }
+      },
+      "desktop": {
+        "$type": "dimension",
+        "$value": "{breakpoint.lg}",
+        "$description": "Desktop layout from 1024 px: the sidebar is expanded, the grid has 12 columns.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "proposal-t72u",
+            "status": "proposal",
+            "figma": "layout/breakpoint/desktop"
+          }
+        }
+      },
+      "wide": {
+        "$type": "dimension",
+        "$value": "{breakpoint.xl}",
+        "$description": "Wide layout from 1280 px: dashboards place the chart and the side column next to each other.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "proposal-t72u",
+            "status": "proposal",
+            "figma": "layout/breakpoint/wide"
+          }
+        }
+      },
+      "mobile-wide": {
+        "$type": "dimension",
+        "$value": "{breakpoint.sm}",
+        "$description": "Large phones and small tablets from 640 px: KPI cards go two per row.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "proposal-t72u",
+            "status": "proposal",
+            "figma": "layout/breakpoint/mobile-wide"
+          }
+        }
+      }
+    },
+    "container": {
+      "max-width": {
+        "$type": "dimension",
+        "$value": "{breakpoint.2xl}",
+        "$description": "Maximum width of the page content (1536 px); wider screens center it.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "proposal-t72u",
+            "status": "proposal",
+            "figma": "layout/container/max-width"
+          }
+        }
+      },
+      "narrow": {
+        "$type": "dimension",
+        "$value": "{breakpoint.lg}",
+        "$description": "Maximum width of reading and form pages (1024 px).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "proposal-t72u",
+            "status": "proposal",
+            "figma": "layout/container/narrow"
+          }
+        }
+      }
+    },
+    "grid": {
+      "columns": {
+        "mobile": {
+          "$type": "number",
+          "$value": "{grid.columns.4}",
+          "$description": "Grid columns below 768 px.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/grid/columns/mobile"
+            }
+          }
+        },
+        "tablet": {
+          "$type": "number",
+          "$value": "{grid.columns.8}",
+          "$description": "Grid columns from 768 px.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/grid/columns/tablet"
+            }
+          }
+        },
+        "desktop": {
+          "$type": "number",
+          "$value": "{grid.columns.12}",
+          "$description": "Grid columns from 1024 px.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/grid/columns/desktop"
+            }
+          }
+        }
+      }
+    },
+    "density": {
+      "standard": {
+        "gutter": {
+          "mobile": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "Standard density: gap between grid columns and stacked cards, mobile.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/density/standard/gutter/mobile"
+              }
+            }
+          },
+          "tablet": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "Standard density: gap between grid columns and stacked cards, tablet.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/density/standard/gutter/tablet"
+              }
+            }
+          },
+          "desktop": {
+            "$type": "dimension",
+            "$value": "{size.24}",
+            "$description": "Standard density: gap between grid columns and stacked cards, desktop.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/density/standard/gutter/desktop"
+              }
+            }
+          }
+        },
+        "page-padding": {
+          "mobile": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "Standard density: page padding, mobile. Phones keep 16 px in every density.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/density/standard/page-padding/mobile"
+              }
+            }
+          },
+          "tablet": {
+            "$type": "dimension",
+            "$value": "{size.24}",
+            "$description": "Standard density: page padding, tablet.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/density/standard/page-padding/tablet"
+              }
+            }
+          },
+          "desktop": {
+            "$type": "dimension",
+            "$value": "{size.32}",
+            "$description": "Standard density: page padding, desktop.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/density/standard/page-padding/desktop"
+              }
+            }
+          }
+        },
+        "card-padding": {
+          "$type": "dimension",
+          "$value": "{size.16}",
+          "$description": "Standard density: padding inside cards and panels.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/density/standard/card-padding"
+            }
+          }
+        },
+        "control-size": {
+          "$type": "dimension",
+          "$value": "{size.40}",
+          "$description": "Standard density: size of Button, TextField, Select, Tabs in page headers, filters and cards (40).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/density/standard/control-size"
+            }
+          }
+        },
+        "nav-item-height": {
+          "$type": "dimension",
+          "$value": "{size.36}",
+          "$description": "Standard density: height of a sidebar row on desktop (36 px; phones use the touch target).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/density/standard/nav-item-height"
+            }
+          }
+        },
+        "header-gap": {
+          "$type": "dimension",
+          "$value": "{size.24}",
+          "$description": "Standard density: space between the page header and the content.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/density/standard/header-gap"
+            }
+          }
+        },
+        "sidebar-padding": {
+          "$type": "dimension",
+          "$value": "{size.12}",
+          "$description": "Standard density: padding inside the sidebar.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/density/standard/sidebar-padding"
+            }
+          }
+        },
+        "sidebar-rail-width": {
+          "$type": "dimension",
+          "$value": "{size.64}",
+          "$description": "Standard density: width of the collapsed icon rail.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/density/standard/sidebar-rail-width"
+            }
+          }
+        }
+      },
+      "compact": {
+        "gutter": {
+          "mobile": {
+            "$type": "dimension",
+            "$value": "{size.12}",
+            "$description": "Compact density: gap between grid columns and stacked cards, mobile.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/density/compact/gutter/mobile"
+              }
+            }
+          },
+          "tablet": {
+            "$type": "dimension",
+            "$value": "{size.12}",
+            "$description": "Compact density: gap between grid columns and stacked cards, tablet.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/density/compact/gutter/tablet"
+              }
+            }
+          },
+          "desktop": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "Compact density: gap between grid columns and stacked cards, desktop.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/density/compact/gutter/desktop"
+              }
+            }
+          }
+        },
+        "page-padding": {
+          "mobile": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "Compact density: page padding, mobile. Phones keep 16 px in every density.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/density/compact/page-padding/mobile"
+              }
+            }
+          },
+          "tablet": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "Compact density: page padding, tablet.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/density/compact/page-padding/tablet"
+              }
+            }
+          },
+          "desktop": {
+            "$type": "dimension",
+            "$value": "{size.24}",
+            "$description": "Compact density: page padding, desktop.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/density/compact/page-padding/desktop"
+              }
+            }
+          }
+        },
+        "card-padding": {
+          "$type": "dimension",
+          "$value": "{size.12}",
+          "$description": "Compact density: padding inside cards and panels.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/density/compact/card-padding"
+            }
+          }
+        },
+        "control-size": {
+          "$type": "dimension",
+          "$value": "{size.32}",
+          "$description": "Compact density: size of Button, TextField, Select, Tabs in page headers, filters and cards (32).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/density/compact/control-size"
+            }
+          }
+        },
+        "nav-item-height": {
+          "$type": "dimension",
+          "$value": "{size.32}",
+          "$description": "Compact density: height of a sidebar row on desktop (32 px; phones use the touch target).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/density/compact/nav-item-height"
+            }
+          }
+        },
+        "header-gap": {
+          "$type": "dimension",
+          "$value": "{size.16}",
+          "$description": "Compact density: space between the page header and the content.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/density/compact/header-gap"
+            }
+          }
+        },
+        "sidebar-padding": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Compact density: padding inside the sidebar.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/density/compact/sidebar-padding"
+            }
+          }
+        },
+        "sidebar-rail-width": {
+          "$type": "dimension",
+          "$value": "{size.56}",
+          "$description": "Compact density: width of the collapsed icon rail.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/density/compact/sidebar-rail-width"
+            }
+          }
+        }
+      }
+    },
+    "sidebar": {
+      "width": {
+        "expanded": {
+          "$type": "dimension",
+          "$value": "{size.224}",
+          "$description": "Width of the expanded sidebar (the references show about 220 px).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/sidebar/width/expanded"
+            }
+          }
+        },
+        "drawer": {
+          "$type": "dimension",
+          "$value": "{size.288}",
+          "$description": "Width of the off-canvas drawer on phones.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/sidebar/width/drawer"
+            }
+          }
+        }
+      },
+      "transition": {
+        "duration": {
+          "$type": "duration",
+          "$value": "{motion.duration.base}",
+          "$description": "Sidebar collapse and expand: width change duration (reduced motion: 0 ms).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/sidebar/transition/duration"
+            }
+          }
+        },
+        "easing": {
+          "$type": "cubicBezier",
+          "$value": "{motion.easing.emphasized}",
+          "$description": "Sidebar collapse and expand easing.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/sidebar/transition/easing"
+            }
+          }
+        }
+      }
+    },
+    "drawer": {
+      "transition": {
+        "duration": {
+          "$type": "duration",
+          "$value": "{motion.duration.base}",
+          "$description": "Drawer slide in and out duration (reduced motion: 0 ms).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/drawer/transition/duration"
+            }
+          }
+        },
+        "easing": {
+          "$type": "cubicBezier",
+          "$value": "{motion.easing.emphasized}",
+          "$description": "Drawer slide easing.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/drawer/transition/easing"
+            }
+          }
+        }
+      },
+      "scrim": {
+        "color": {
+          "$type": "color",
+          "$value": "{color.neutral-alpha.40}",
+          "$description": "Scrim behind the open drawer.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/drawer/scrim/color"
+            }
+          }
+        }
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{shadow.drop.5}",
+        "$description": "Shadow of the open drawer.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "proposal-t72u",
+            "status": "proposal",
+            "figma": "layout/drawer/shadow"
+          }
+        }
+      }
+    },
+    "top-bar": {
+      "height": {
+        "$type": "dimension",
+        "$value": "{size.56}",
+        "$description": "Height of the phone top bar (menu or back, title, up to two actions).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "proposal-t72u",
+            "status": "proposal",
+            "figma": "layout/top-bar/height"
+          }
+        }
+      }
+    },
+    "touch-target": {
+      "min": {
+        "$type": "dimension",
+        "$value": "{size.44}",
+        "$description": "Minimum touch target below 768 px and on coarse pointers (44 x 44 px).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "proposal-t72u",
+            "status": "proposal",
+            "figma": "layout/touch-target/min"
+          }
+        }
+      },
+      "pointer-min": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "Minimum target with a fine pointer (WCAG 2.5.8, 24 x 24 px).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "proposal-t72u",
+            "status": "proposal",
+            "figma": "layout/touch-target/pointer-min"
+          }
+        }
+      }
+    },
+    "mobile-action": {
+      "control-size": {
+        "$type": "dimension",
+        "$value": "{size.48}",
+        "$description": "Size of the full-width primary action pinned at the bottom on phones.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "proposal-t72u",
+            "status": "proposal",
+            "figma": "layout/mobile-action/control-size"
+          }
+        }
+      }
+    },
+    "divider": {
+      "color": {
+        "$type": "color",
+        "$value": "{bg.color.index-4}",
+        "$description": "Hairlines: card borders, sidebar border, table rows.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "proposal-t72u",
+            "status": "proposal",
+            "figma": "layout/divider/color"
+          }
+        }
+      }
+    },
+    "caption": {
+      "color": {
+        "$type": "color",
+        "$value": "{fg.color.muted}",
+        "$description": "Sidebar section captions (MAIN MENU) and table headers.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "proposal-t72u",
+            "status": "proposal",
+            "figma": "layout/caption/color"
+          }
+        }
+      },
+      "font": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{typography.size.body-micro}",
+          "$description": "Section caption size (small uppercase).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/caption/font/size"
+            }
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{typography.line-height.body-micro}",
+        "$description": "Section caption line height.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "proposal-t72u",
+            "status": "proposal",
+            "figma": "layout/caption/line-height"
+          }
+        }
+      }
+    },
+    "title": {
+      "font": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{typography.size.heading-lg}",
+          "$description": "Page title size (adaptive through the typography modes).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/title/font/size"
+            }
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{typography.line-height.heading-lg}",
+        "$description": "Page title line height.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "proposal-t72u",
+            "status": "proposal",
+            "figma": "layout/title/line-height"
+          }
+        }
+      }
+    },
+    "data": {
+      "positive": {
+        "color": {
+          "$type": "color",
+          "$value": "{badge.success.tinted.foreground}",
+          "$description": "Positive delta and money in (green).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/data/positive/color"
+            }
+          }
+        }
+      },
+      "negative": {
+        "color": {
+          "$type": "color",
+          "$value": "{badge.danger.tinted.foreground}",
+          "$description": "Negative delta and money out (red).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/data/negative/color"
+            }
+          }
+        }
+      },
+      "warning": {
+        "color": {
+          "$type": "color",
+          "$value": "{badge.warning.tinted.foreground}",
+          "$description": "Pending and warning values (orange).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/data/warning/color"
+            }
+          }
+        }
+      }
+    },
+    "chart": {
+      "series": {
+        "primary": {
+          "$type": "color",
+          "$value": "{fg.color.default}",
+          "$description": "Main chart series and active sparkline bars.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/chart/series/primary"
+            }
+          }
+        },
+        "secondary": {
+          "$type": "color",
+          "$value": "{fg.color.muted}",
+          "$description": "Comparison chart series.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/chart/series/secondary"
+            }
+          }
+        }
+      },
+      "track": {
+        "color": {
+          "$type": "color",
+          "$value": "{bg.color.index-4}",
+          "$description": "Inactive sparkline bars and chart grid lines.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "proposal-t72u",
+              "status": "proposal",
+              "figma": "layout/chart/track/color"
+            }
+          }
+        }
+      }
+    },
+    "style": {
+      "rounded": {
+        "shell": {
+          "background": {
+            "$type": "color",
+            "$value": "{bg.color.default}",
+            "$description": "Rounded style: app background behind the sidebar and the content.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/style/rounded/shell/background"
+              }
+            }
+          }
+        },
+        "sidebar": {
+          "background": {
+            "$type": "color",
+            "$value": "{bg.color.default}",
+            "$description": "Rounded style: sidebar background.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/style/rounded/sidebar/background"
+              }
+            }
+          },
+          "border": {
+            "width": {
+              "$type": "dimension",
+              "$value": "{border-width.0}",
+              "$description": "Rounded style: border between the sidebar and the content.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "proposal-t72u",
+                  "status": "proposal",
+                  "figma": "layout/style/rounded/sidebar/border/width"
+                }
+              }
+            }
+          }
+        },
+        "panel": {
+          "background": {
+            "$type": "color",
+            "$value": "{bg.color.subtle}",
+            "$description": "Rounded style: content panel background.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/style/rounded/panel/background"
+              }
+            }
+          },
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.16}",
+            "$description": "Rounded style: content panel corner radius (inset panel).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/style/rounded/panel/radius"
+              }
+            }
+          },
+          "inset": {
+            "$type": "dimension",
+            "$value": "{size.8}",
+            "$description": "Rounded style: space around the content panel (inset from the sidebar and the window edges).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/style/rounded/panel/inset"
+              }
+            }
+          }
+        },
+        "card": {
+          "background": {
+            "$type": "color",
+            "$value": "{bg.color.default}",
+            "$description": "Rounded style: card background.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/style/rounded/card/background"
+              }
+            }
+          },
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.14}",
+            "$description": "Rounded style: card corner radius.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/style/rounded/card/radius"
+              }
+            }
+          },
+          "border": {
+            "width": {
+              "$type": "dimension",
+              "$value": "{border-width.1}",
+              "$description": "Rounded style: card border width.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "proposal-t72u",
+                  "status": "proposal",
+                  "figma": "layout/style/rounded/card/border/width"
+                }
+              }
+            },
+            "color": {
+              "$type": "color",
+              "$value": "{layout.divider.color}",
+              "$description": "Rounded style: card border color.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "proposal-t72u",
+                  "status": "proposal",
+                  "figma": "layout/style/rounded/card/border/color"
+                }
+              }
+            }
+          },
+          "strip": {
+            "background": {
+              "$type": "color",
+              "$value": "{bg.color.subtle}",
+              "$description": "Rounded style: header strip of a card with a nested inner card (KPI).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "proposal-t72u",
+                  "status": "proposal",
+                  "figma": "layout/style/rounded/card/strip/background"
+                }
+              }
+            }
+          },
+          "inner": {
+            "radius": {
+              "$type": "dimension",
+              "$value": "{radius.10}",
+              "$description": "Rounded style: radius of the nested inner card.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "proposal-t72u",
+                  "status": "proposal",
+                  "figma": "layout/style/rounded/card/inner/radius"
+                }
+              }
+            },
+            "border": {
+              "width": {
+                "$type": "dimension",
+                "$value": "{border-width.1}",
+                "$description": "Rounded style: border of the nested inner card.",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "proposal-t72u",
+                    "status": "proposal",
+                    "figma": "layout/style/rounded/card/inner/border/width"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "nav": {
+          "item": {
+            "radius": {
+              "$type": "dimension",
+              "$value": "{radius.full}",
+              "$description": "Rounded style: sidebar item radius (pill).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "proposal-t72u",
+                  "status": "proposal",
+                  "figma": "layout/style/rounded/nav/item/radius"
+                }
+              }
+            },
+            "active": {
+              "background": {
+                "$type": "color",
+                "$value": "{bg.color.default}",
+                "$description": "Rounded style: active sidebar item background.",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "proposal-t72u",
+                    "status": "proposal",
+                    "figma": "layout/style/rounded/nav/item/active/background"
+                  }
+                }
+              },
+              "border": {
+                "color": {
+                  "$type": "color",
+                  "$value": "{layout.divider.color}",
+                  "$description": "Rounded style: active sidebar item border.",
+                  "$extensions": {
+                    "com.goodlam": {
+                      "layer": "component",
+                      "source": "proposal-t72u",
+                      "status": "proposal",
+                      "figma": "layout/style/rounded/nav/item/active/border/color"
+                    }
+                  }
+                }
+              },
+              "shadow": {
+                "$type": "shadow",
+                "$value": "{shadow.drop.1}",
+                "$description": "Rounded style: active sidebar item shadow (raised pill).",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "proposal-t72u",
+                    "status": "proposal",
+                    "figma": "layout/style/rounded/nav/item/active/shadow"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "sharp": {
+        "shell": {
+          "background": {
+            "$type": "color",
+            "$value": "{bg.color.default}",
+            "$description": "Sharp style: app background behind the sidebar and the content.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/style/sharp/shell/background"
+              }
+            }
+          }
+        },
+        "sidebar": {
+          "background": {
+            "$type": "color",
+            "$value": "{bg.color.subtle}",
+            "$description": "Sharp style: sidebar background.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/style/sharp/sidebar/background"
+              }
+            }
+          },
+          "border": {
+            "width": {
+              "$type": "dimension",
+              "$value": "{border-width.1}",
+              "$description": "Sharp style: border between the sidebar and the content.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "proposal-t72u",
+                  "status": "proposal",
+                  "figma": "layout/style/sharp/sidebar/border/width"
+                }
+              }
+            }
+          }
+        },
+        "panel": {
+          "background": {
+            "$type": "color",
+            "$value": "{bg.color.default}",
+            "$description": "Sharp style: content panel background.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/style/sharp/panel/background"
+              }
+            }
+          },
+          "radius": {
+            "$type": "dimension",
+            "$value": "{size.0}",
+            "$description": "Sharp style: content panel corner radius (full-bleed, square).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/style/sharp/panel/radius"
+              }
+            }
+          },
+          "inset": {
+            "$type": "dimension",
+            "$value": "{size.0}",
+            "$description": "Sharp style: space around the content panel (none: full-bleed).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/style/sharp/panel/inset"
+              }
+            }
+          }
+        },
+        "card": {
+          "background": {
+            "$type": "color",
+            "$value": "{bg.color.default}",
+            "$description": "Sharp style: card background.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/style/sharp/card/background"
+              }
+            }
+          },
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.6}",
+            "$description": "Sharp style: card corner radius.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/style/sharp/card/radius"
+              }
+            }
+          },
+          "border": {
+            "width": {
+              "$type": "dimension",
+              "$value": "{border-width.1}",
+              "$description": "Sharp style: card border width.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "proposal-t72u",
+                  "status": "proposal",
+                  "figma": "layout/style/sharp/card/border/width"
+                }
+              }
+            },
+            "color": {
+              "$type": "color",
+              "$value": "{layout.divider.color}",
+              "$description": "Sharp style: card border color.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "proposal-t72u",
+                  "status": "proposal",
+                  "figma": "layout/style/sharp/card/border/color"
+                }
+              }
+            }
+          },
+          "strip": {
+            "background": {
+              "$type": "color",
+              "$value": "{bg.color.default}",
+              "$description": "Sharp style: header strip of a card with a nested inner card (KPI). Flat in sharp.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "proposal-t72u",
+                  "status": "proposal",
+                  "figma": "layout/style/sharp/card/strip/background"
+                }
+              }
+            }
+          },
+          "inner": {
+            "radius": {
+              "$type": "dimension",
+              "$value": "{size.0}",
+              "$description": "Sharp style: radius of the nested inner card.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "proposal-t72u",
+                  "status": "proposal",
+                  "figma": "layout/style/sharp/card/inner/radius"
+                }
+              }
+            },
+            "border": {
+              "width": {
+                "$type": "dimension",
+                "$value": "{border-width.0}",
+                "$description": "Sharp style: border of the nested inner card.",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "proposal-t72u",
+                    "status": "proposal",
+                    "figma": "layout/style/sharp/card/inner/border/width"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "nav": {
+          "item": {
+            "radius": {
+              "$type": "dimension",
+              "$value": "{radius.4}",
+              "$description": "Sharp style: sidebar item radius.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "proposal-t72u",
+                  "status": "proposal",
+                  "figma": "layout/style/sharp/nav/item/radius"
+                }
+              }
+            },
+            "active": {
+              "background": {
+                "$type": "color",
+                "$value": "{bg.color.index-4}",
+                "$description": "Sharp style: active sidebar item background.",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "proposal-t72u",
+                    "status": "proposal",
+                    "figma": "layout/style/sharp/nav/item/active/background"
+                  }
+                }
+              },
+              "border": {
+                "color": {
+                  "$type": "color",
+                  "$value": "{bg.color.transparent}",
+                  "$description": "Sharp style: active sidebar item border.",
+                  "$extensions": {
+                    "com.goodlam": {
+                      "layer": "component",
+                      "source": "proposal-t72u",
+                      "status": "proposal",
+                      "figma": "layout/style/sharp/nav/item/active/border/color"
+                    }
+                  }
+                }
+              },
+              "shadow": {
+                "$type": "shadow",
+                "$value": "{shadow.none}",
+                "$description": "Sharp style: active sidebar item shadow (flat).",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "proposal-t72u",
+                    "status": "proposal",
+                    "figma": "layout/style/sharp/nav/item/active/shadow"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "control": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.6}",
+            "$description": "Sharp style: corner radius of TextField, Select, Textarea and rounded Buttons inside a sharp layout (overrides their size radius).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "proposal-t72u",
+                "status": "proposal",
+                "figma": "layout/style/sharp/control/radius"
+              }
+            }
+          }
+        }
+      }
+    }
   }
 }

@@ -110,5 +110,12 @@
     "limit": "41 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Layout",
+    "path": "dist/layout.js",
+    "limit": "38 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
   }
 ]
