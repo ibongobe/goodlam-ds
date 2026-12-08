@@ -1,0 +1,295 @@
+{
+  "$schema": "../../schemas/component-rules.schema.json",
+  "meta": {
+    "documentType": "component-rules",
+    "version": "0.1.0",
+    "status": "proposal",
+    "notes": "Machine mirror of packages/spec/rules/text-field.rules.md, which is the source of truth for TextField placement rules. Used by MCP check_violations (input: textField) and by the live Do / Don't examples in the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. The one-size rule comes from Evgeny (t57u); the rest are proposals for review."
+  },
+  "componentId": "text-field",
+  "purpose": {
+    "summary": "Single-line text input with a label, optional helper text and icon slots. One size (40). States: default, hover, focus, loading, skeleton, disabled, danger.",
+    "whenToUse": [
+      "Single-line text entry in forms and settings: names, emails, IDs, URLs, search terms.",
+      "When the user types a value rather than picking it from a list."
+    ]
+  },
+  "whenNotToUse": [
+    {
+      "case": "Multi-line text such as comments or descriptions (no TextArea component yet, stop and ask)."
+    },
+    {
+      "case": "Choosing from a fixed list of options (no Select or ComboBox component yet, stop and ask)."
+    },
+    {
+      "case": "Dates, numbers with steppers, or passwords with a show / hide toggle (not designed yet, stop and ask)."
+    }
+  ],
+  "contentRules": [
+    {
+      "id": "text-field-content-real-copy",
+      "summary": "Labels, placeholders, helper and error texts come from the product copy. No lorem, no “Placeholder” or “Label” in shipped UI or in state examples.",
+      "severity": "error"
+    },
+    {
+      "id": "text-field-content-label-noun",
+      "summary": "The label names the value in sentence case (Work email, Organization ID), without a trailing colon (proposal).",
+      "severity": "warning"
+    }
+  ],
+  "do": [
+    "Put a visible label above every field (proposal).",
+    "Show the error message in the helper slot while isInvalid (proposal).",
+    "Take every style from text-field.* tokens; the component already does this."
+  ],
+  "dont": [
+    "Do not use the placeholder as the label (proposal).",
+    "Do not override the field height, padding, radius, colors or font.",
+    "Do not invent field sizes, prefixes, suffixes or in-field buttons."
+  ],
+  "antiSlop": [
+    {
+      "id": "use-tokens-not-raw-values",
+      "howItApplies": "Every field style comes from text-field.* tokens; no raw px or hex in scenarios."
+    },
+    {
+      "id": "no-generic-lorem-in-states",
+      "howItApplies": "State examples use real labels, values and error messages."
+    },
+    {
+      "id": "stop-on-missing-data",
+      "howItApplies": "If a needed size, state, icon or copy is not in the system, stop and ask."
+    }
+  ],
+  "prohibitions": [
+    {
+      "id": "text-field-single-size",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Use the one TextField size, 40. Do not set another height or restyle the field to look smaller or larger."
+    }
+  ],
+  "agentInstructions": {
+    "must": [
+      "Give every field an accessible name: a visible label, or aria-label when the design has no visible label.",
+      "Pass isInvalid together with an errorMessage that says how to fix the value (proposal).",
+      "Use Tabler icons in iconBefore / iconAfter."
+    ],
+    "mustNot": [
+      "Set a height, padding, radius, color or font on the field.",
+      "Use the placeholder as the only label (proposal)."
+    ],
+    "stopWhen": [
+      "The design needs another field size, a multi-line field, a prefix or suffix, or an action inside the field.",
+      "Spacing between stacked fields is needed: there is no token for it yet.",
+      "The label, helper or error copy is not provided and cannot be taken from the product copy."
+    ]
+  },
+  "groupRules": [
+    {
+      "id": "text-field-single-size",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Use the one TextField size, 40. Do not set another height or restyle the field to look smaller or larger.",
+      "rationale": "Evgeny (t57u): one size for now. Other sizes are not designed.",
+      "mcpCheck": "text-field-single-size",
+      "do": {
+        "label": "The 40 px field",
+        "fields": [
+          {
+            "label": "Email",
+            "placeholder": "name@company.com",
+            "size": "40"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Field squeezed to 32 px with a custom class",
+        "notes": "Not rendered: the component has no 32 size, and a class that changes its height breaks the token contract."
+      }
+    },
+    {
+      "id": "text-field-visible-label",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Give every field a visible label above it. The placeholder is a hint or an example, never the only label.",
+      "rationale": "The placeholder disappears as soon as the user types, and low-contrast placeholder text is hard to read (WCAG 3.3.2).",
+      "do": {
+        "label": "Label plus an example placeholder",
+        "fields": [
+          {
+            "label": "Work email",
+            "placeholder": "name@company.com"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Placeholder as the only label",
+        "fields": [
+          {
+            "ariaLabel": "Work email",
+            "placeholder": "Work email"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-field-error-message",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "In the danger state, say what is wrong and how to fix it in errorMessage under the field. Do not rely on the red stroke alone.",
+      "rationale": "Color alone does not explain the error (WCAG 1.4.1, 3.3.1). errorMessage is announced with the field.",
+      "do": {
+        "label": "Specific error message",
+        "fields": [
+          {
+            "label": "Work email",
+            "value": "anna@",
+            "state": "danger",
+            "errorMessage": "Add the domain after @, for example anna@company.com."
+          }
+        ]
+      },
+      "dont": {
+        "label": "Red stroke, no message",
+        "fields": [
+          {
+            "label": "Work email",
+            "value": "anna@",
+            "state": "danger"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-field-loading-for-checks",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Use loading only while the value is being checked or fetched (for example, availability). Keep the field editable and the value visible.",
+      "rationale": "Loading is a background check, not a lock. Blocking input while waiting makes the form feel frozen.",
+      "do": {
+        "label": "Checking a username",
+        "fields": [
+          {
+            "label": "Username",
+            "value": "anna.k",
+            "state": "loading",
+            "description": "Checking availability."
+          }
+        ]
+      },
+      "dont": {
+        "label": "Loading used as a skeleton before the form loads",
+        "fields": [
+          {
+            "label": "Username",
+            "state": "loading",
+            "placeholder": "Loading…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-field-skeleton-only-for-content",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Use skeleton only while the surrounding form is loading, never to show that a value is being checked (use loading).",
+      "rationale": "Skeleton means not yet loaded; loading means working. Same rule as Button.",
+      "do": {
+        "label": "Skeleton while the form loads",
+        "fields": [
+          {
+            "label": "Username",
+            "state": "skeleton",
+            "description": "Shown while the profile loads."
+          }
+        ]
+      },
+      "dont": {
+        "label": "Skeleton after the user typed",
+        "fields": [
+          {
+            "label": "Username",
+            "value": "anna.k",
+            "state": "skeleton"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-field-disabled-needs-reason",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Do not disable a field without saying why. Put the reason in the helper text.",
+      "rationale": "Disabled fields are not focusable and give no feedback. Same rule as Button.",
+      "do": {
+        "label": "Disabled with a reason",
+        "fields": [
+          {
+            "label": "Organization ID",
+            "value": "org-4821",
+            "state": "disabled",
+            "description": "Set by your administrator."
+          }
+        ]
+      },
+      "dont": {
+        "label": "Disabled with no explanation",
+        "fields": [
+          {
+            "label": "Organization ID",
+            "value": "org-4821",
+            "state": "disabled"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-field-icons-decorative",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Icon slots are decorative hints (for example, a globe for a website). They are not buttons; for an action inside the field, stop and ask.",
+      "rationale": "The icons are hidden from assistive tech and have no press behavior. An in-field action is not designed yet.",
+      "do": {
+        "label": "Globe icon for a website field",
+        "fields": [
+          {
+            "label": "Website",
+            "placeholder": "example.com",
+            "iconBefore": "world"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Arrow icon used as a submit button",
+        "fields": [
+          {
+            "label": "Website",
+            "placeholder": "example.com",
+            "iconAfter": "arrow",
+            "notes": "Pressing the arrow does nothing."
+          }
+        ]
+      }
+    }
+  ],
+  "docs": {
+    "fumadocsPath": "/docs/text-field",
+    "notes": "Agent rules MD: packages/spec/rules/text-field.rules.md, served at /rules/text-field.rules.md; this JSON at /rules/text-field.rules.json."
+  },
+  "sizeUsage": [
+    {
+      "size": "40",
+      "use": "The only TextField size for now (t57u): forms, dialogs, settings.",
+      "status": "accepted"
+    }
+  ]
+}

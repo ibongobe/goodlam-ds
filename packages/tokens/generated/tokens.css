@@ -575,6 +575,40 @@
   --gd-button-group-gap-40: var(--gd-size-8);
   --gd-button-group-gap-44: var(--gd-size-8);
   --gd-button-group-gap-48: var(--gd-size-10);
+  --gd-text-field-gap: var(--gd-size-8);
+  --gd-text-field-height: var(--gd-size-40);
+  --gd-text-field-padding-inline: var(--gd-size-10);
+  --gd-text-field-content-gap: var(--gd-size-2);
+  --gd-text-field-input-padding-inline: var(--gd-size-6);
+  --gd-text-field-input-font-size: var(--gd-typography-size-body-secondary);
+  --gd-text-field-input-line-height: var(--gd-typography-line-height-body-secondary);
+  --gd-text-field-icon-size: var(--gd-size-18);
+  --gd-text-field-icon-color: var(--gd-fg-color-muted);
+  --gd-text-field-border-radius: var(--gd-radius-12);
+  --gd-text-field-border-width: var(--gd-border-width-1);
+  --gd-text-field-border-color-default: var(--gd-bg-color-index-4);
+  --gd-text-field-border-color-focus: var(--gd-color-neutral-1000);
+  --gd-text-field-skeleton-radius: var(--gd-radius-4);
+  --gd-text-field-font-family: var(--gd-typography-font-family-sans);
+  --gd-text-field-font-weight: var(--gd-font-weight-regular);
+  --gd-text-field-label-font-size: var(--gd-typography-size-body-small);
+  --gd-text-field-label-line-height: var(--gd-typography-line-height-body-small);
+  --gd-text-field-label-color: var(--gd-fg-color-default);
+  --gd-text-field-helper-font-size: var(--gd-typography-size-body-small);
+  --gd-text-field-helper-line-height: var(--gd-typography-line-height-body-small);
+  --gd-text-field-helper-color: var(--gd-fg-color-muted);
+  --gd-text-field-value-color: var(--gd-fg-color-default);
+  --gd-text-field-placeholder-color: var(--gd-fg-color-muted);
+  --gd-text-field-spinner-color: var(--gd-fg-color-muted);
+  --gd-text-field-caret-color: var(--gd-brand-color-default);
+  --gd-text-field-background-color-default: var(--gd-bg-color-subtle);
+  --gd-text-field-background-color-disabled: var(--gd-color-neutral-100);
+  --gd-text-field-background-color-skeleton: var(--gd-color-neutral-100);
+  --gd-text-field-foreground-color-disabled: var(--gd-color-neutral-300);
+  --gd-text-field-state-layer-color: var(--gd-color-neutral-300);
+  --gd-text-field-state-layer-opacity-hover: var(--gd-state-layer-opacity-hover);
+  --gd-text-field-danger-border-color: var(--gd-color-red-600);
+  --gd-text-field-danger-helper-color: var(--gd-color-red-600);
 }
 
 /* Smooth corners: squircle only when the engine supports it. Fallback is border-radius. */
@@ -920,6 +954,40 @@
   --gd-button-group-gap-40: var(--gd-size-8);
   --gd-button-group-gap-44: var(--gd-size-8);
   --gd-button-group-gap-48: var(--gd-size-10);
+  --gd-text-field-gap: var(--gd-size-8);
+  --gd-text-field-height: var(--gd-size-40);
+  --gd-text-field-padding-inline: var(--gd-size-10);
+  --gd-text-field-content-gap: var(--gd-size-2);
+  --gd-text-field-input-padding-inline: var(--gd-size-6);
+  --gd-text-field-input-font-size: var(--gd-typography-size-body-secondary);
+  --gd-text-field-input-line-height: var(--gd-typography-line-height-body-secondary);
+  --gd-text-field-icon-size: var(--gd-size-18);
+  --gd-text-field-icon-color: var(--gd-fg-color-muted);
+  --gd-text-field-border-radius: var(--gd-radius-12);
+  --gd-text-field-border-width: var(--gd-border-width-1);
+  --gd-text-field-border-color-default: var(--gd-bg-color-index-4);
+  --gd-text-field-border-color-focus: var(--gd-color-neutral-1000);
+  --gd-text-field-skeleton-radius: var(--gd-radius-4);
+  --gd-text-field-font-family: var(--gd-typography-font-family-sans);
+  --gd-text-field-font-weight: var(--gd-font-weight-regular);
+  --gd-text-field-label-font-size: var(--gd-typography-size-body-small);
+  --gd-text-field-label-line-height: var(--gd-typography-line-height-body-small);
+  --gd-text-field-label-color: var(--gd-fg-color-default);
+  --gd-text-field-helper-font-size: var(--gd-typography-size-body-small);
+  --gd-text-field-helper-line-height: var(--gd-typography-line-height-body-small);
+  --gd-text-field-helper-color: var(--gd-fg-color-muted);
+  --gd-text-field-value-color: var(--gd-fg-color-default);
+  --gd-text-field-placeholder-color: var(--gd-fg-color-muted);
+  --gd-text-field-spinner-color: var(--gd-fg-color-muted);
+  --gd-text-field-caret-color: var(--gd-brand-color-default);
+  --gd-text-field-background-color-default: var(--gd-bg-color-subtle);
+  --gd-text-field-background-color-disabled: var(--gd-color-neutral-100);
+  --gd-text-field-background-color-skeleton: var(--gd-color-neutral-100);
+  --gd-text-field-foreground-color-disabled: var(--gd-color-neutral-300);
+  --gd-text-field-state-layer-color: var(--gd-color-neutral-300);
+  --gd-text-field-state-layer-opacity-hover: var(--gd-state-layer-opacity-hover);
+  --gd-text-field-danger-border-color: var(--gd-color-red-600);
+  --gd-text-field-danger-helper-color: var(--gd-color-red-600);
 }
 
 :root:not([data-theme='dark'])[data-mode='high-contrast'],
@@ -1007,6 +1075,12 @@ html.dark:not([data-theme='light']):not([data-mode='high-contrast']):not([data-c
   --gd-button-ghost-foreground-color-default: var(--gd-color-neutral-150);
   --gd-button-ghost-foreground-color-hover: var(--gd-color-neutral-50);
   --gd-button-ghost-foreground-color-pressed: var(--gd-color-neutral-300);
+  --gd-text-field-border-color-focus: var(--gd-color-neutral-0);
+  --gd-text-field-background-color-disabled: var(--gd-color-neutral-800);
+  --gd-text-field-background-color-skeleton: var(--gd-color-neutral-800);
+  --gd-text-field-foreground-color-disabled: var(--gd-color-neutral-600);
+  --gd-text-field-danger-border-color: var(--gd-color-red-300);
+  --gd-text-field-danger-helper-color: var(--gd-color-red-300);
 }
 
 [data-theme='dark'][data-mode='high-contrast'],
@@ -1054,6 +1128,12 @@ html.dark:not([data-theme='light'])[data-contrast='high'] {
   --gd-button-ghost-foreground-color-default: var(--gd-color-neutral-150);
   --gd-button-ghost-foreground-color-hover: var(--gd-color-neutral-50);
   --gd-button-ghost-foreground-color-pressed: var(--gd-color-neutral-300);
+  --gd-text-field-border-color-focus: var(--gd-color-neutral-0);
+  --gd-text-field-background-color-disabled: var(--gd-color-neutral-800);
+  --gd-text-field-background-color-skeleton: var(--gd-color-neutral-800);
+  --gd-text-field-foreground-color-disabled: var(--gd-color-neutral-600);
+  --gd-text-field-danger-border-color: var(--gd-color-red-300);
+  --gd-text-field-danger-helper-color: var(--gd-color-red-300);
 }
 
 @media (prefers-contrast: more) {
@@ -1100,6 +1180,12 @@ html.dark:not([data-theme='light'])[data-contrast='high'] {
     --gd-button-ghost-foreground-color-default: var(--gd-color-neutral-150);
     --gd-button-ghost-foreground-color-hover: var(--gd-color-neutral-50);
     --gd-button-ghost-foreground-color-pressed: var(--gd-color-neutral-300);
+    --gd-text-field-border-color-focus: var(--gd-color-neutral-0);
+    --gd-text-field-background-color-disabled: var(--gd-color-neutral-800);
+    --gd-text-field-background-color-skeleton: var(--gd-color-neutral-800);
+    --gd-text-field-foreground-color-disabled: var(--gd-color-neutral-600);
+    --gd-text-field-danger-border-color: var(--gd-color-red-300);
+    --gd-text-field-danger-helper-color: var(--gd-color-red-300);
   }
 }
 

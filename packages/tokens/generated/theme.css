@@ -368,4 +368,20 @@
   --color-gd-button-ghost-spinner-color-default: var(--gd-button-ghost-spinner-color-default);
   --color-gd-button-ghost-focus-ring-inner-color: var(--gd-button-ghost-focus-ring-inner-color);
   --color-gd-button-ghost-focus-ring-outer-color: var(--gd-button-ghost-focus-ring-outer-color);
+  --color-gd-text-field-icon-color: var(--gd-text-field-icon-color);
+  --color-gd-text-field-border-color-default: var(--gd-text-field-border-color-default);
+  --color-gd-text-field-border-color-focus: var(--gd-text-field-border-color-focus);
+  --color-gd-text-field-label-color: var(--gd-text-field-label-color);
+  --color-gd-text-field-helper-color: var(--gd-text-field-helper-color);
+  --color-gd-text-field-value-color: var(--gd-text-field-value-color);
+  --color-gd-text-field-placeholder-color: var(--gd-text-field-placeholder-color);
+  --color-gd-text-field-spinner-color: var(--gd-text-field-spinner-color);
+  --color-gd-text-field-caret-color: var(--gd-text-field-caret-color);
+  --color-gd-text-field-background-color-default: var(--gd-text-field-background-color-default);
+  --color-gd-text-field-background-color-disabled: var(--gd-text-field-background-color-disabled);
+  --color-gd-text-field-background-color-skeleton: var(--gd-text-field-background-color-skeleton);
+  --color-gd-text-field-foreground-color-disabled: var(--gd-text-field-foreground-color-disabled);
+  --color-gd-text-field-state-layer-color: var(--gd-text-field-state-layer-color);
+  --color-gd-text-field-danger-border-color: var(--gd-text-field-danger-border-color);
+  --color-gd-text-field-danger-helper-color: var(--gd-text-field-danger-helper-color);
 }

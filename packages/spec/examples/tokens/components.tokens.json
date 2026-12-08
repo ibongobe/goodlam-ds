@@ -1771,5 +1771,465 @@
         }
       }
     }
+  },
+  "text-field": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{size.8}",
+      "$description": "Vertical gap between label, field and helper text (sample: size/8).",
+      "$extensions": {
+        "com.goodlam": {
+          "layer": "component",
+          "source": "figma-91-14376",
+          "figma": "text-field/gap"
+        }
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.40}",
+      "$description": "Field height. One size only for now (t57u).",
+      "$extensions": {
+        "com.goodlam": {
+          "layer": "component",
+          "source": "figma-91-14376",
+          "figma": "text-field/height"
+        }
+      }
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{size.10}",
+      "$description": "Field inline padding (sample: size/10).",
+      "$extensions": {
+        "com.goodlam": {
+          "layer": "component",
+          "source": "figma-91-14376",
+          "figma": "text-field/padding-inline"
+        }
+      }
+    },
+    "content": {
+      "gap": {
+        "$type": "dimension",
+        "$value": "{size.2}",
+        "$description": "Gap between icon slots and the input inside the field (sample: size/2).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "figma-91-14376",
+            "figma": "text-field/content/gap"
+          }
+        }
+      }
+    },
+    "input": {
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{size.6}",
+        "$description": "Inline padding of the text area (sample 'placeholder frame': size/6).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "figma-91-14376",
+            "figma": "text-field/input/padding-inline"
+          }
+        }
+      },
+      "font": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{typography.size.body-secondary}",
+          "$description": "Value and placeholder size. The sample uses an unbound 13 px; mapped to body-secondary (14 px). Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t57u",
+              "figma": "text-field/input/font/size"
+            }
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{typography.line-height.body-secondary}",
+        "$description": "Value and placeholder line height (body-secondary). Derived.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-t57u",
+            "figma": "text-field/input/line-height"
+          }
+        }
+      }
+    },
+    "icon": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{size.18}",
+        "$description": "Icon slot size (sample icons: 18 px).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "figma-91-14376",
+            "figma": "text-field/icon/size"
+          }
+        }
+      },
+      "color": {
+        "$type": "color",
+        "$value": "{fg.color.muted}",
+        "$description": "Icon color (sample icons: fg/muted).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "figma-91-14376",
+            "figma": "text-field/icon/color"
+          }
+        }
+      }
+    },
+    "border": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.12}",
+        "$description": "Field radius. The sample binds 12 px to size/12; mapped to radius.12.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "figma-91-14376",
+            "figma": "text-field/border/radius"
+          }
+        }
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{border-width.1}",
+        "$description": "Field stroke width (sample: 1 px, outside stroke).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "figma-91-14376",
+            "figma": "text-field/border/width"
+          }
+        }
+      },
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{bg.color.index-4}",
+          "$description": "Field stroke (sample #e7e7e9 = neutral 75 = bg/index-4 in light). Dark follows the role mode.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "figma-91-14376",
+              "figma": "text-field/border/color/default"
+            }
+          }
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{color.neutral.1000}",
+          "$description": "Focused field stroke (sample: black, unbound). Dark override: neutral 0 (derived).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "figma-91-14376",
+              "figma": "text-field/border/color/focus"
+            }
+          }
+        }
+      }
+    },
+    "skeleton": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.4}",
+        "$description": "Radius of the label and helper skeleton bars. Derived, no source.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-t57u",
+            "figma": "text-field/skeleton/radius"
+          }
+        }
+      }
+    },
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{typography.font.family.sans}",
+        "$description": "Font family (Inter, t16u). The sample uses Rooftop / Inter.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-t57u",
+            "figma": "text-field/font/family"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.regular}",
+        "$description": "Font weight (sample: Regular).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "figma-91-14376",
+            "figma": "text-field/font/weight"
+          }
+        }
+      }
+    },
+    "label": {
+      "font": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{typography.size.body-small}",
+          "$description": "Label size (sample: body-small, 12 px).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "figma-91-14376",
+              "figma": "text-field/label/font/size"
+            }
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{typography.line-height.body-small}",
+        "$description": "Label line height (sample: body-small, 18 px).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "figma-91-14376",
+            "figma": "text-field/label/line-height"
+          }
+        }
+      },
+      "color": {
+        "$type": "color",
+        "$value": "{fg.color.default}",
+        "$description": "Label color (sample: fg/primary).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "figma-91-14376",
+            "figma": "text-field/label/color"
+          }
+        }
+      }
+    },
+    "helper": {
+      "font": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{typography.size.body-small}",
+          "$description": "Helper and error text size. The sample uses an unbound 11 px; mapped to body-small (12 px). Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t57u",
+              "figma": "text-field/helper/font/size"
+            }
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{typography.line-height.body-small}",
+        "$description": "Helper and error text line height (body-small). Derived.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-t57u",
+            "figma": "text-field/helper/line-height"
+          }
+        }
+      },
+      "color": {
+        "$type": "color",
+        "$value": "{fg.color.muted}",
+        "$description": "Helper text color (sample: fg/muted).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "figma-91-14376",
+            "figma": "text-field/helper/color"
+          }
+        }
+      }
+    },
+    "value": {
+      "color": {
+        "$type": "color",
+        "$value": "{fg.color.default}",
+        "$description": "Typed value color. Not in the sample; Evgeny's reference screenshot shows default text color. Derived.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-t57u",
+            "figma": "text-field/value/color"
+          }
+        }
+      }
+    },
+    "placeholder": {
+      "color": {
+        "$type": "color",
+        "$value": "{fg.color.muted}",
+        "$description": "Placeholder color (sample: fg/muted).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "figma-91-14376",
+            "figma": "text-field/placeholder/color"
+          }
+        }
+      }
+    },
+    "spinner": {
+      "color": {
+        "$type": "color",
+        "$value": "{fg.color.muted}",
+        "$description": "Loading spinner color, same as icons. Derived.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-t57u",
+            "figma": "text-field/spinner/color"
+          }
+        }
+      }
+    },
+    "caret": {
+      "color": {
+        "$type": "color",
+        "$value": "{brand.color.default}",
+        "$description": "Text caret (sample caret bound to the brand focus color).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "figma-91-14376",
+            "figma": "text-field/caret/color"
+          }
+        }
+      }
+    },
+    "background": {
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{bg.color.subtle}",
+          "$description": "Field fill (sample #f7f8f9 = neutral 25 = bg/subtle in light). Dark follows the role mode. Light from source, dark derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "figma-91-14376",
+              "figma": "text-field/background/color/default"
+            }
+          }
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.neutral.100}",
+          "$description": "Disabled field fill, same as the Button disabled fill. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t57u",
+              "figma": "text-field/background/color/disabled"
+            }
+          }
+        },
+        "skeleton": {
+          "$type": "color",
+          "$value": "{color.neutral.100}",
+          "$description": "Skeleton fill, same as the Button skeleton fill. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t57u",
+              "figma": "text-field/background/color/skeleton"
+            }
+          }
+        }
+      }
+    },
+    "foreground": {
+      "color": {
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "Disabled value, placeholder and icons, same as the Button disabled text. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t57u",
+              "figma": "text-field/foreground/color/disabled"
+            }
+          }
+        }
+      }
+    },
+    "state-layer": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.neutral.300}",
+        "$description": "Hover overlay color, same as the secondary / outline / ghost Button state layer (rules.state-layer-overlay). Derived.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-t57u",
+            "figma": "text-field/state-layer/color"
+          }
+        }
+      },
+      "opacity": {
+        "hover": {
+          "$type": "number",
+          "$value": "{state-layer.opacity.hover}",
+          "$description": "Hover overlay opacity (role state-layer). Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t57u",
+              "figma": "text-field/state-layer/opacity/hover"
+            }
+          }
+        }
+      }
+    },
+    "danger": {
+      "border": {
+        "color": {
+          "$type": "color",
+          "$value": "{color.red.600}",
+          "$description": "Invalid field stroke, same red as the Button danger text (red 600 light / red 300 dark). Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t57u",
+              "figma": "text-field/danger/border/color"
+            }
+          }
+        }
+      },
+      "helper": {
+        "color": {
+          "$type": "color",
+          "$value": "{color.red.600}",
+          "$description": "Error message color (red 600 light / red 300 dark). Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t57u",
+              "figma": "text-field/danger/helper/color"
+            }
+          }
+        }
+      }
+    }
   }
 }

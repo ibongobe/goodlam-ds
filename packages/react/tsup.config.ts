@@ -4,6 +4,7 @@ export default defineConfig({
   entry: {
     index: "src/index.ts",
     button: "src/button.tsx",
+    "text-field": "src/text-field.tsx",
   },
   format: ["esm"],
   dts: false,
@@ -16,6 +17,8 @@ export default defineConfig({
     "react/jsx-runtime",
     "react-aria-components",
     "react-aria-components/Button",
+    "react-aria-components/Group",
+    "react-aria-components/TextField",
     "tailwind-variants",
     "tailwind-variants/lite",
   ],

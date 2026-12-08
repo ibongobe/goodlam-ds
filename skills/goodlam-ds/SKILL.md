@@ -16,7 +16,7 @@ Prefer these files (paths are from the monorepo root):
 - `packages/spec/examples/rules.json`
 - `packages/spec/examples/anti-slop.json`
 - `packages/spec/examples/reasoning.json`
-- `packages/spec/rules/<id>.rules.md` — **source of truth for placement rules** (when to use, allowed, forbidden, recommendations, anti-patterns), for example `packages/spec/rules/button.rules.md` (live: `/rules/button.rules.md`)
+- `packages/spec/rules/<id>.rules.md` — **source of truth for placement rules** (when to use, allowed, forbidden, recommendations, anti-patterns), for example `packages/spec/rules/button.rules.md` (live: `/rules/button.rules.md`) and `packages/spec/rules/text-field.rules.md` (live: `/rules/text-field.rules.md`)
 - `packages/spec/examples/component-rules/<id>.rules.json` — machine mirror of the rules MD
 - [DESIGN.md](../../DESIGN.md)
 - [AGENTS.md](../../AGENTS.md)

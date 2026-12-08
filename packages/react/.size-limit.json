@@ -5,5 +5,12 @@
     "limit": "20 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "TextField",
+    "path": "dist/text-field.js",
+    "limit": "20 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
   }
 ]

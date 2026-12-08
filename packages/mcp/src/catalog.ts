@@ -468,6 +468,55 @@ export type Violation = {
   message: string;
 };
 
+export type TextFieldInput = {
+  /** Field height; the only designed size is 40 (t57u). */
+  size?: string;
+  /** Any custom height (px number or CSS length) applied on top of the component. */
+  height?: string | number;
+};
+
+/**
+ * STRICT TextField rules from component-rules/text-field.rules.json (t57u).
+ * Rule ids match the prohibitions in that file.
+ */
+export function checkTextField(
+  catalog: Catalog,
+  field: TextFieldInput,
+): Violation[] {
+  const v: Violation[] = [];
+  const rules = catalog.componentRules["text-field"];
+  const strict = new Set(
+    (Array.isArray(rules?.prohibitions) ? rules.prohibitions : [])
+      .filter(isObject)
+      .map((r) => String(r.id)),
+  );
+  const component = findComponent(catalog, "text-field") as
+    | { variants?: { size?: { values?: string[] } } }
+    | undefined;
+  const sizes = component?.variants?.size?.values ?? ["40"];
+  const rule = "text-field-single-size";
+  if (!strict.has(rule)) return v;
+  if (field.size !== undefined && !sizes.includes(String(field.size)))
+    v.push({
+      rule,
+      severity: "error",
+      message: `TextField size "${field.size}" is not designed. Use ${sizes.join(", ")}.`,
+    });
+  if (field.height !== undefined) {
+    const px =
+      typeof field.height === "number"
+        ? field.height
+        : Number.parseFloat(String(field.height));
+    if (!sizes.includes(String(px)))
+      v.push({
+        rule,
+        severity: "error",
+        message: `Custom TextField height "${field.height}". Do not restyle the field; the only size is ${sizes.join(", ")}.`,
+      });
+  }
+  return v;
+}
+
 function isLikelyRawValue(value: string): boolean {
   return (
     /^#(?:[0-9a-fA-F]{3,8})$/.test(value) ||
@@ -485,10 +534,13 @@ export function checkViolations(
     rawValue?: string;
     scope?: "scenario" | "component";
     group?: ButtonGroupInput;
+    textField?: TextFieldInput;
   } = {},
 ): { violations: Violation[]; missing?: StopResponse } {
   const violations: Violation[] = [];
   if (input.group) violations.push(...checkButtonGroup(catalog, input.group));
+  if (input.textField)
+    violations.push(...checkTextField(catalog, input.textField));
   const allPaths = new Set(catalog.tokens.map((token) => token.path));
 
   const basePaths = new Set(

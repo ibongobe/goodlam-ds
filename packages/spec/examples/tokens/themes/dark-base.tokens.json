@@ -405,6 +405,92 @@
             }
           }
         }
+      },
+      "text-field": {
+        "border": {
+          "color": {
+            "focus": {
+              "$type": "color",
+              "$value": "{color.neutral.0}",
+              "$description": "Focused field stroke in dark. Derived (inverse of the light black).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t57u"
+                }
+              }
+            }
+          }
+        },
+        "background": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.800}",
+              "$description": "Disabled field fill in dark, same as the Button. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t57u"
+                }
+              }
+            },
+            "skeleton": {
+              "$type": "color",
+              "$value": "{color.neutral.800}",
+              "$description": "Skeleton fill in dark, same as the Button. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t57u"
+                }
+              }
+            }
+          }
+        },
+        "foreground": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.600}",
+              "$description": "Disabled text in dark, same as the Button. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t57u"
+                }
+              }
+            }
+          }
+        },
+        "danger": {
+          "border": {
+            "color": {
+              "$type": "color",
+              "$value": "{color.red.300}",
+              "$description": "Invalid field stroke in dark, same as the Button danger text. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t57u"
+                }
+              }
+            }
+          },
+          "helper": {
+            "color": {
+              "$type": "color",
+              "$value": "{color.red.300}",
+              "$description": "Error message in dark. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t57u"
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

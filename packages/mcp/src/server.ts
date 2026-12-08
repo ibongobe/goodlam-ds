@@ -276,7 +276,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
     "check_violations",
     {
       description:
-        "Check current component tokens, and an optional proposed alias or raw value, against accepted anti-slop and layering rules (components alias base or role; scenarios use components or role, never base). With `group`, check a button group against the STRICT rules in component-rules/button.rules.json (one emphasis per group, emphasis companions, single supporting style, same size, gap token by size, one danger, one loading). Icon-only buttons are allowed. Does not invent a fix.",
+        "Check current component tokens, and an optional proposed alias or raw value, against accepted anti-slop and layering rules (components alias base or role; scenarios use components or role, never base). With `group`, check a button group against the STRICT rules in component-rules/button.rules.json (one emphasis per group, emphasis companions, single supporting style, same size, gap token by size, one danger, one loading). Icon-only buttons are allowed. With `textField`, check a TextField against the STRICT rules in component-rules/text-field.rules.json (one size, 40). Does not invent a fix.",
       inputSchema: z.object({
         tokenPath: z.string().optional(),
         alias: z
@@ -324,12 +324,29 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
           .describe(
             "A button group to check against the STRICT button group rules",
           ),
+        textField: z
+          .object({
+            size: z.string().optional().describe("TextField size; only 40"),
+            height: z
+              .union([z.string(), z.number()])
+              .optional()
+              .describe("Any custom height applied to the field, px or CSS"),
+          })
+          .optional()
+          .describe("A TextField to check against the STRICT TextField rules"),
       }),
       ...readOnly,
     },
-    async ({ tokenPath, alias, rawValue, scope, group }) =>
+    async ({ tokenPath, alias, rawValue, scope, group, textField }) =>
       jsonResult(
-        checkViolations(catalog, { tokenPath, alias, rawValue, scope, group }),
+        checkViolations(catalog, {
+          tokenPath,
+          alias,
+          rawValue,
+          scope,
+          group,
+          textField,
+        }),
       ),
   );
 

@@ -4,7 +4,17 @@ const link =
   "inline-flex items-center gap-2 rounded-[var(--gd-radius-10)] px-3 py-2 text-sm font-semibold";
 
 /** Prominent download bar for the agent rules (served from /rules/*). */
-export function RulesDownload({ rulesPage = true }: { rulesPage?: boolean }) {
+export function RulesDownload({
+  rulesPage = true,
+  component = "button",
+  rulesHref = "/docs/button-rules",
+}: {
+  rulesPage?: boolean;
+  /** Component id: serves /rules/<id>.rules.md and .json. */
+  component?: string;
+  /** Page with all rules and their Do / Don't examples. */
+  rulesHref?: string;
+}) {
   return (
     <div
       className="gd-showcase mt-4 flex flex-wrap items-center gap-3 rounded-[var(--gd-radius-12)] border p-4"
@@ -18,8 +28,8 @@ export function RulesDownload({ rulesPage = true }: { rulesPage?: boolean }) {
         </div>
       </div>
       <a
-        href="/rules/button.rules.md"
-        download="button.rules.md"
+        href={`/rules/${component}.rules.md`}
+        download={`${component}.rules.md`}
         className={link}
         style={{
           background: "var(--gd-button-accent-background-color-default)",
@@ -29,8 +39,8 @@ export function RulesDownload({ rulesPage = true }: { rulesPage?: boolean }) {
         <IconDownload size={16} aria-hidden /> Download rules for agents (.md)
       </a>
       <a
-        href="/rules/button.rules.json"
-        download="button.rules.json"
+        href={`/rules/${component}.rules.json`}
+        download={`${component}.rules.json`}
         className={link}
         style={{
           background: "var(--gd-button-secondary-background-color-default)",
@@ -40,7 +50,7 @@ export function RulesDownload({ rulesPage = true }: { rulesPage?: boolean }) {
         <IconDownload size={16} aria-hidden /> JSON
       </a>
       {rulesPage ? (
-        <a href="/docs/button-rules" className="text-sm font-medium underline">
+        <a href={rulesHref} className="text-sm font-medium underline">
           All rules with Do / Don&apos;t →
         </a>
       ) : null}

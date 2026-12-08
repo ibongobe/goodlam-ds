@@ -274,3 +274,45 @@ describe("getComponentRules (t46u)", () => {
     expect(tokens.every((t) => t.layer === "typography")).toBe(true);
   });
 });
+
+describe("TextField (t57u)", () => {
+  it("returns the TextField rules MD, JSON mirror and API contract", () => {
+    const result = getComponentRules(catalog, "text-field");
+    expect(result.stop).toBe(false);
+    if (result.stop) return;
+    expect(result.rulesMarkdown).toContain("# TextField rules for agents");
+    expect(result.rulesJson?.componentId).toBe("text-field");
+    expect(result.api?.id).toBe("text-field");
+  });
+
+  it("text-field tokens alias base, role or typography only", () => {
+    const tokens = listTokens(catalog, "component").filter((t) =>
+      t.path.startsWith("text-field."),
+    );
+    expect(tokens.length).toBeGreaterThan(20);
+    for (const t of tokens) {
+      const target = String(t.value).replace(/[{}]/g, "");
+      const layer = catalog.tokens.find((x) => x.path === target)?.layer;
+      expect(["base", "role", "typography"]).toContain(layer);
+    }
+  });
+
+  it("accepts the 40 size", () => {
+    const { violations } = checkViolations(catalog, {
+      textField: { size: "40" },
+    });
+    expect(violations).toEqual([]);
+  });
+
+  it("reports text-field-single-size for another size or a custom height", () => {
+    const bySize = checkViolations(catalog, { textField: { size: "32" } });
+    expect(bySize.violations.map((v) => v.rule)).toEqual([
+      "text-field-single-size",
+    ]);
+    const byHeight = checkViolations(catalog, {
+      textField: { height: "48px" },
+    });
+    expect(byHeight.violations[0]?.rule).toBe("text-field-single-size");
+    expect(byHeight.violations[0]?.severity).toBe("error");
+  });
+});

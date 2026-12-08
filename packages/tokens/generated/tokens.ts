@@ -512,7 +512,41 @@ export type TokenName =
   | "button.group.gap.36"
   | "button.group.gap.40"
   | "button.group.gap.44"
-  | "button.group.gap.48";
+  | "button.group.gap.48"
+  | "text-field.gap"
+  | "text-field.height"
+  | "text-field.padding-inline"
+  | "text-field.content.gap"
+  | "text-field.input.padding-inline"
+  | "text-field.input.font.size"
+  | "text-field.input.line-height"
+  | "text-field.icon.size"
+  | "text-field.icon.color"
+  | "text-field.border.radius"
+  | "text-field.border.width"
+  | "text-field.border.color.default"
+  | "text-field.border.color.focus"
+  | "text-field.skeleton.radius"
+  | "text-field.font.family"
+  | "text-field.font.weight"
+  | "text-field.label.font.size"
+  | "text-field.label.line-height"
+  | "text-field.label.color"
+  | "text-field.helper.font.size"
+  | "text-field.helper.line-height"
+  | "text-field.helper.color"
+  | "text-field.value.color"
+  | "text-field.placeholder.color"
+  | "text-field.spinner.color"
+  | "text-field.caret.color"
+  | "text-field.background.color.default"
+  | "text-field.background.color.disabled"
+  | "text-field.background.color.skeleton"
+  | "text-field.foreground.color.disabled"
+  | "text-field.state-layer.color"
+  | "text-field.state-layer.opacity.hover"
+  | "text-field.danger.border.color"
+  | "text-field.danger.helper.color";
 
 export type CssVarName =
   | "--gd-color-neutral-0"
@@ -1019,7 +1053,41 @@ export type CssVarName =
   | "--gd-button-group-gap-36"
   | "--gd-button-group-gap-40"
   | "--gd-button-group-gap-44"
-  | "--gd-button-group-gap-48";
+  | "--gd-button-group-gap-48"
+  | "--gd-text-field-gap"
+  | "--gd-text-field-height"
+  | "--gd-text-field-padding-inline"
+  | "--gd-text-field-content-gap"
+  | "--gd-text-field-input-padding-inline"
+  | "--gd-text-field-input-font-size"
+  | "--gd-text-field-input-line-height"
+  | "--gd-text-field-icon-size"
+  | "--gd-text-field-icon-color"
+  | "--gd-text-field-border-radius"
+  | "--gd-text-field-border-width"
+  | "--gd-text-field-border-color-default"
+  | "--gd-text-field-border-color-focus"
+  | "--gd-text-field-skeleton-radius"
+  | "--gd-text-field-font-family"
+  | "--gd-text-field-font-weight"
+  | "--gd-text-field-label-font-size"
+  | "--gd-text-field-label-line-height"
+  | "--gd-text-field-label-color"
+  | "--gd-text-field-helper-font-size"
+  | "--gd-text-field-helper-line-height"
+  | "--gd-text-field-helper-color"
+  | "--gd-text-field-value-color"
+  | "--gd-text-field-placeholder-color"
+  | "--gd-text-field-spinner-color"
+  | "--gd-text-field-caret-color"
+  | "--gd-text-field-background-color-default"
+  | "--gd-text-field-background-color-disabled"
+  | "--gd-text-field-background-color-skeleton"
+  | "--gd-text-field-foreground-color-disabled"
+  | "--gd-text-field-state-layer-color"
+  | "--gd-text-field-state-layer-opacity-hover"
+  | "--gd-text-field-danger-border-color"
+  | "--gd-text-field-danger-helper-color";
 
 export const cssVars = {
   "color.neutral.0": "--gd-color-neutral-0",
@@ -1527,6 +1595,40 @@ export const cssVars = {
   "button.group.gap.40": "--gd-button-group-gap-40",
   "button.group.gap.44": "--gd-button-group-gap-44",
   "button.group.gap.48": "--gd-button-group-gap-48",
+  "text-field.gap": "--gd-text-field-gap",
+  "text-field.height": "--gd-text-field-height",
+  "text-field.padding-inline": "--gd-text-field-padding-inline",
+  "text-field.content.gap": "--gd-text-field-content-gap",
+  "text-field.input.padding-inline": "--gd-text-field-input-padding-inline",
+  "text-field.input.font.size": "--gd-text-field-input-font-size",
+  "text-field.input.line-height": "--gd-text-field-input-line-height",
+  "text-field.icon.size": "--gd-text-field-icon-size",
+  "text-field.icon.color": "--gd-text-field-icon-color",
+  "text-field.border.radius": "--gd-text-field-border-radius",
+  "text-field.border.width": "--gd-text-field-border-width",
+  "text-field.border.color.default": "--gd-text-field-border-color-default",
+  "text-field.border.color.focus": "--gd-text-field-border-color-focus",
+  "text-field.skeleton.radius": "--gd-text-field-skeleton-radius",
+  "text-field.font.family": "--gd-text-field-font-family",
+  "text-field.font.weight": "--gd-text-field-font-weight",
+  "text-field.label.font.size": "--gd-text-field-label-font-size",
+  "text-field.label.line-height": "--gd-text-field-label-line-height",
+  "text-field.label.color": "--gd-text-field-label-color",
+  "text-field.helper.font.size": "--gd-text-field-helper-font-size",
+  "text-field.helper.line-height": "--gd-text-field-helper-line-height",
+  "text-field.helper.color": "--gd-text-field-helper-color",
+  "text-field.value.color": "--gd-text-field-value-color",
+  "text-field.placeholder.color": "--gd-text-field-placeholder-color",
+  "text-field.spinner.color": "--gd-text-field-spinner-color",
+  "text-field.caret.color": "--gd-text-field-caret-color",
+  "text-field.background.color.default": "--gd-text-field-background-color-default",
+  "text-field.background.color.disabled": "--gd-text-field-background-color-disabled",
+  "text-field.background.color.skeleton": "--gd-text-field-background-color-skeleton",
+  "text-field.foreground.color.disabled": "--gd-text-field-foreground-color-disabled",
+  "text-field.state-layer.color": "--gd-text-field-state-layer-color",
+  "text-field.state-layer.opacity.hover": "--gd-text-field-state-layer-opacity-hover",
+  "text-field.danger.border.color": "--gd-text-field-danger-border-color",
+  "text-field.danger.helper.color": "--gd-text-field-danger-helper-color",
 } as const satisfies Record<TokenName, CssVarName>;
 
 export const tokens = {
@@ -2035,6 +2137,40 @@ export const tokens = {
   "button.group.gap.40": "var(--gd-size-8)",
   "button.group.gap.44": "var(--gd-size-8)",
   "button.group.gap.48": "var(--gd-size-10)",
+  "text-field.gap": "var(--gd-size-8)",
+  "text-field.height": "var(--gd-size-40)",
+  "text-field.padding-inline": "var(--gd-size-10)",
+  "text-field.content.gap": "var(--gd-size-2)",
+  "text-field.input.padding-inline": "var(--gd-size-6)",
+  "text-field.input.font.size": "var(--gd-typography-size-body-secondary)",
+  "text-field.input.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "text-field.icon.size": "var(--gd-size-18)",
+  "text-field.icon.color": "var(--gd-fg-color-muted)",
+  "text-field.border.radius": "var(--gd-radius-12)",
+  "text-field.border.width": "var(--gd-border-width-1)",
+  "text-field.border.color.default": "var(--gd-bg-color-index-4)",
+  "text-field.border.color.focus": "var(--gd-color-neutral-1000)",
+  "text-field.skeleton.radius": "var(--gd-radius-4)",
+  "text-field.font.family": "var(--gd-typography-font-family-sans)",
+  "text-field.font.weight": "var(--gd-font-weight-regular)",
+  "text-field.label.font.size": "var(--gd-typography-size-body-small)",
+  "text-field.label.line-height": "var(--gd-typography-line-height-body-small)",
+  "text-field.label.color": "var(--gd-fg-color-default)",
+  "text-field.helper.font.size": "var(--gd-typography-size-body-small)",
+  "text-field.helper.line-height": "var(--gd-typography-line-height-body-small)",
+  "text-field.helper.color": "var(--gd-fg-color-muted)",
+  "text-field.value.color": "var(--gd-fg-color-default)",
+  "text-field.placeholder.color": "var(--gd-fg-color-muted)",
+  "text-field.spinner.color": "var(--gd-fg-color-muted)",
+  "text-field.caret.color": "var(--gd-brand-color-default)",
+  "text-field.background.color.default": "var(--gd-bg-color-subtle)",
+  "text-field.background.color.disabled": "var(--gd-color-neutral-100)",
+  "text-field.background.color.skeleton": "var(--gd-color-neutral-100)",
+  "text-field.foreground.color.disabled": "var(--gd-color-neutral-300)",
+  "text-field.state-layer.color": "var(--gd-color-neutral-300)",
+  "text-field.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
+  "text-field.danger.border.color": "var(--gd-color-red-600)",
+  "text-field.danger.helper.color": "var(--gd-color-red-600)",
 } as const satisfies Record<TokenName, string>;
 
 export type TokenMap = typeof tokens;

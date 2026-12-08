@@ -14,7 +14,7 @@ Use only these documents, in `@goodlam/spec`:
 - `examples/anti-slop.json`
 - `examples/reasoning.json`
 - `examples/component-rules/<id>.rules.json` (machine mirror of the rules MD)
-- `rules/<id>.rules.md` — **source of truth for placement rules** (when to use, allowed, forbidden, recommendations, anti-patterns) for humans and agents, for example `rules/button.rules.md` (served at `/rules/button.rules.md`)
+- `rules/<id>.rules.md` — **source of truth for placement rules** (when to use, allowed, forbidden, recommendations, anti-patterns) for humans and agents, for example `rules/button.rules.md` (served at `/rules/button.rules.md`) and `rules/text-field.rules.md` (served at `/rules/text-field.rules.md`)
 
 CSS and TypeScript in `@goodlam/tokens/generated` are outputs. After a JSON change, run `pnpm --filter @goodlam/tokens generate`. Do not edit generated files by hand.
 

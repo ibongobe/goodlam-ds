@@ -335,6 +335,58 @@
               },
               "notes": {
                 "type": "string"
+              },
+              "fields": {
+                "type": "array",
+                "description": "TextField examples (t57u).",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "ariaLabel": {
+                      "type": "string"
+                    },
+                    "placeholder": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "errorMessage": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "default",
+                        "hover",
+                        "focus",
+                        "loading",
+                        "skeleton",
+                        "disabled",
+                        "danger"
+                      ]
+                    },
+                    "iconBefore": {
+                      "type": "string"
+                    },
+                    "iconAfter": {
+                      "type": "string"
+                    },
+                    "notes": {
+                      "type": "string"
+                    }
+                  }
+                }
               }
             }
           },
@@ -388,6 +440,58 @@
               },
               "notes": {
                 "type": "string"
+              },
+              "fields": {
+                "type": "array",
+                "description": "TextField examples (t57u).",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "ariaLabel": {
+                      "type": "string"
+                    },
+                    "placeholder": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "errorMessage": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "default",
+                        "hover",
+                        "focus",
+                        "loading",
+                        "skeleton",
+                        "disabled",
+                        "danger"
+                      ]
+                    },
+                    "iconBefore": {
+                      "type": "string"
+                    },
+                    "iconAfter": {
+                      "type": "string"
+                    },
+                    "notes": {
+                      "type": "string"
+                    }
+                  }
+                }
               }
             }
           }

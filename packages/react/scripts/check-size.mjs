@@ -13,53 +13,55 @@ import { build } from "esbuild";
 
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL("..", import.meta.url));
-const outfile = join(root, ".size-tmp/button.js");
 const limitKb = 20;
 const limitBytes = limitKb * 1000;
+const COMPONENTS = [
+  { name: "Button", entry: "src/button.tsx", out: "button.js" },
+  { name: "TextField", entry: "src/text-field.tsx", out: "text-field.js" },
+];
+const method =
+  "esbuild minify ESM, gzip -9, external react/react-dom, RAC + tailwind-variants included";
+const reports = [];
 
-await mkdir(dirname(outfile), { recursive: true });
-
-await build({
-  entryPoints: [join(root, "src/button.tsx")],
-  outfile,
-  bundle: true,
-  format: "esm",
-  minify: true,
-  platform: "browser",
-  jsx: "automatic",
-  external: [
-    "react",
-    "react-dom",
-    "react/jsx-runtime",
-    "react/jsx-dev-runtime",
-  ],
-});
-
-const raw = await readFile(outfile);
-const gzipped = gzipSync(raw, { level: 9 });
-const ok = gzipped.length <= limitBytes;
-
-const report = {
-  name: "Button",
-  rawBytes: raw.length,
-  gzipBytes: gzipped.length,
-  limitBytes,
-  ok,
-  esbuild: require("esbuild/package.json").version,
-  method:
-    "esbuild minify ESM, gzip -9, external react/react-dom, RAC + tailwind-variants included",
-};
-
-console.log(
-  `${report.name}: ${(report.gzipBytes / 1000).toFixed(1)} kB gzip / limit ${limitKb} kB (${report.method})`,
-);
-console.log(JSON.stringify(report, null, 2));
-
-if (!ok) {
-  process.exitCode = 1;
+for (const c of COMPONENTS) {
+  const outfile = join(root, ".size-tmp", c.out);
+  await mkdir(dirname(outfile), { recursive: true });
+  await build({
+    entryPoints: [join(root, c.entry)],
+    outfile,
+    bundle: true,
+    format: "esm",
+    minify: true,
+    platform: "browser",
+    jsx: "automatic",
+    external: [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "react/jsx-dev-runtime",
+    ],
+  });
+  const raw = await readFile(outfile);
+  const gzipped = gzipSync(raw, { level: 9 });
+  const report = {
+    name: c.name,
+    rawBytes: raw.length,
+    gzipBytes: gzipped.length,
+    limitBytes,
+    ok: gzipped.length <= limitBytes,
+    esbuild: require("esbuild/package.json").version,
+    method,
+  };
+  reports.push(report);
+  console.log(
+    `${report.name}: ${(report.gzipBytes / 1000).toFixed(1)} kB gzip / limit ${limitKb} kB (${method})`,
+  );
 }
+
+console.log(JSON.stringify(reports, null, 2));
+if (reports.some((r) => !r.ok)) process.exitCode = 1;
 
 await writeFile(
   join(root, ".size-tmp/report.json"),
-  `${JSON.stringify(report, null, 2)}\n`,
+  `${JSON.stringify(reports, null, 2)}\n`,
 );

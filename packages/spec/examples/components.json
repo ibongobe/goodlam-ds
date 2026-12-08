@@ -4,7 +4,7 @@
     "documentType": "components",
     "version": "0.0.0",
     "status": "placeholder",
-    "notes": "Only the Button component is described so far (implemented in @goodlam/react, t34u). Type axis: accent (default), primary, secondary, outline, danger, ghost. Size axis: 48, 44, 40 (default, t47u), 36, 32, 28. Placement rules for agents: packages/spec/rules/button.rules.md. Token binding statuses stay placeholder until Evgeny approves them one by one (t47u)."
+    "notes": "Button (t34u) and TextField (t57u, one size) are described so far, both implemented in @goodlam/react. Button type axis: accent (default), primary, secondary, outline, danger, ghost. Size axis: 48, 44, 40 (default, t47u), 36, 32, 28. Placement rules for agents: packages/spec/rules/button.rules.md. Token binding statuses stay placeholder until Evgeny approves them one by one (t47u)."
   },
   "icons": {
     "library": "Tabler Icons",
@@ -1539,6 +1539,355 @@
         "focus": "A visible ring on isFocusVisible; width and color come from the focus tokens.",
         "disabled": "isDisabled: RAC exposes the accessible disabled/aria-disabled state; click and press are suppressed.",
         "pending": "isPending: RAC keeps the control focusable and announces pending to the screen reader."
+      }
+    },
+    {
+      "id": "text-field",
+      "name": "TextField",
+      "status": "placeholder",
+      "notes": "Implemented in @goodlam/react (t57u): RAC TextField + Label + Group + Input + Text (description) + FieldError, styled only by --gd-text-field-* variables. Source: Evgeny's Figma sample (node 91:14376, default and focused field). Figma component set TextField (node 104:6): State = Default, Hover, Focus, Loading, Skeleton, Disabled, Danger × Content = Placeholder, Filled; one size (40). Hover, loading, skeleton, disabled and danger have no source in the sample and are derived from Button conventions; they wait for Evgeny's review. Placement rules for agents: packages/spec/rules/text-field.rules.md (machine mirror: component-rules/text-field.rules.json).",
+      "package": "@goodlam/react",
+      "exportName": "TextField",
+      "import": "@goodlam/react/text-field",
+      "base": {
+        "library": "react-aria-components",
+        "exportName": "TextField",
+        "import": "react-aria-components/TextField",
+        "notes": "Wraps RAC TextField with Label, Group (role presentation, for hover and focus-within), Input, Text slot=description and FieldError. ref goes to the input (React 19 prop)."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "RAC TextField: a vertical stack (text-field.gap).",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "label",
+          "description": "RAC Label, associated with the input. Required unless the input gets aria-label.",
+          "element": "label",
+          "required": false
+        },
+        {
+          "id": "field",
+          "description": "RAC Group: the 40 px box with fill, outside stroke, radius and the state layer.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "layer",
+          "description": "State-layer overlay; opacity follows hover (role state-layer.opacity.hover).",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "icon-before",
+          "description": "Optional icon slot (iconBefore), text-field.icon.size, text-field.icon.color.",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "input",
+          "description": "RAC Input: value, placeholder and caret.",
+          "element": "input",
+          "required": true
+        },
+        {
+          "id": "icon-after",
+          "description": "Optional icon slot (iconAfter). Replaced by the spinner while loading.",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "spinner",
+          "description": "Loading only: conic-gradient spinner in the trailing slot (text-field.spinner.color).",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "helper",
+          "description": "Helper text (description, RAC Text slot=description) or, while invalid, the error message (errorMessage, RAC FieldError).",
+          "element": "div",
+          "required": false
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["40"],
+          "default": "40",
+          "status": "placeholder",
+          "notes": "One size for now (t57u). Other sizes are not designed; do not invent them."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "figma-91-14376",
+          "description": "Rest (sample)."
+        },
+        {
+          "id": "hovered",
+          "source": "react-aria-components",
+          "prop": "isHovered",
+          "description": "Derived: state-layer overlay, like Button."
+        },
+        {
+          "id": "focus-within",
+          "source": "figma-91-14376",
+          "prop": "isFocusWithin",
+          "description": "Sample: typing / focused, the stroke turns text-field.border.color.focus and the caret is brand."
+        },
+        {
+          "id": "disabled",
+          "source": "react-aria-components",
+          "prop": "isDisabled",
+          "description": "Derived from Button disabled colors."
+        },
+        {
+          "id": "pending",
+          "source": "derived-t57u",
+          "prop": "isPending",
+          "description": "Figma state name: Loading. Spinner in the trailing slot, aria-busy; the field stays editable."
+        },
+        {
+          "id": "skeleton",
+          "source": "derived-t57u",
+          "prop": "isSkeleton",
+          "description": "Figma state name: Skeleton. Field box and label / helper bars in the skeleton fill; content invisible; disabled and aria-hidden."
+        },
+        {
+          "id": "invalid",
+          "source": "react-aria-components",
+          "prop": "isInvalid",
+          "description": "Figma state name: Danger. Danger stroke and helper / error color; aria-invalid on the input."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "gap",
+          "token": "{text-field.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "font-family",
+          "token": "{text-field.font.family}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "font-weight",
+          "token": "{text-field.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "property": "font-size",
+          "token": "{text-field.label.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "property": "line-height",
+          "token": "{text-field.label.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "property": "color",
+          "token": "{text-field.label.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "property": "height",
+          "token": "{text-field.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "property": "padding-inline",
+          "token": "{text-field.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "property": "gap",
+          "token": "{text-field.content.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "property": "border-radius",
+          "token": "{text-field.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "property": "border-width",
+          "token": "{text-field.border.width}",
+          "status": "placeholder",
+          "notes": "Outside stroke (box-shadow), as in Figma."
+        },
+        {
+          "part": "field",
+          "state": "default",
+          "property": "background",
+          "token": "{text-field.background.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "state": "default",
+          "property": "border-color",
+          "token": "{text-field.border.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "state": "focus-within",
+          "property": "border-color",
+          "token": "{text-field.border.color.focus}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hovered",
+          "property": "background",
+          "token": "{text-field.state-layer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "hovered",
+          "property": "opacity",
+          "token": "{text-field.state-layer.opacity.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "state": "disabled",
+          "property": "background",
+          "token": "{text-field.background.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "state": "skeleton",
+          "property": "background",
+          "token": "{text-field.background.color.skeleton}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "state": "invalid",
+          "property": "border-color",
+          "token": "{text-field.danger.border.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "property": "size",
+          "token": "{text-field.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "property": "color",
+          "token": "{text-field.icon.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "property": "padding-inline",
+          "token": "{text-field.input.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "property": "font-size",
+          "token": "{text-field.input.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "property": "line-height",
+          "token": "{text-field.input.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "property": "color",
+          "token": "{text-field.value.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "property": "placeholder-color",
+          "token": "{text-field.placeholder.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "property": "caret-color",
+          "token": "{text-field.caret.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "state": "disabled",
+          "property": "color",
+          "token": "{text-field.foreground.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "spinner",
+          "state": "pending",
+          "property": "color",
+          "token": "{text-field.spinner.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "helper",
+          "property": "font-size",
+          "token": "{text-field.helper.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "helper",
+          "property": "line-height",
+          "token": "{text-field.helper.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "helper",
+          "property": "color",
+          "token": "{text-field.helper.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "helper",
+          "state": "invalid",
+          "property": "color",
+          "token": "{text-field.danger.helper.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "label",
+          "state": "skeleton",
+          "property": "border-radius",
+          "token": "{text-field.skeleton.radius}",
+          "status": "placeholder"
+        }
+      ],
+      "a11y": {
+        "role": "textbox",
+        "name": "Accessible name from label (RAC Label, associated automatically) or aria-label / aria-labelledby.",
+        "keyboard": "Native input editing; Tab moves focus in and out.",
+        "focus": "Focus-within turns the field stroke text-field.border.color.focus (sample); the caret uses text-field.caret.color.",
+        "disabled": "isDisabled disables the native input; skeleton is disabled and aria-hidden.",
+        "pending": "isPending sets aria-busy on the input and shows a spinner; the input stays editable."
       }
     }
   ]

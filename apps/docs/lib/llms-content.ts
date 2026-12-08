@@ -113,12 +113,16 @@ function dropLeadingH1(md: string): string {
   return md.replace(/^# [^\n]*\n+/, "");
 }
 
-function buttonRulesMd(): string {
+function componentRulesMd(id: string): string {
   return demoteHeadings(
     dropLeadingH1(
-      stripFrontmatter(repoFile("packages/spec/rules/button.rules.md")),
+      stripFrontmatter(repoFile(`packages/spec/rules/${id}.rules.md`)),
     ),
   );
+}
+
+function buttonRulesMd(): string {
+  return componentRulesMd("button");
 }
 
 function rulesJsonList(): string {
@@ -135,10 +139,13 @@ const PAGE_EXTRAS: Record<string, () => string> = {
       "- Agent Skill: `skills/goodlam-ds/SKILL.md`.",
       "- MCP server: `@goodlam/mcp` (stdio). Tools: `get_tokens`, `get_roles`, `get_rules`, `get_anti_slop`, `get_reasoning`, `get_component_rules`, `list_components`, `check_violations`, `stop_on_missing_data`.",
       "- Button placement rules for agents (source of truth): [/rules/button.rules.md](/rules/button.rules.md) (JSON mirror: [/rules/button.rules.json](/rules/button.rules.json)).",
+      "- TextField rules for agents (source of truth): [/rules/text-field.rules.md](/rules/text-field.rules.md) (JSON mirror: [/rules/text-field.rules.json](/rules/text-field.rules.json)).",
     ].join("\n"),
   "/docs/button": () => `## Button rules for agents\n\n${buttonRulesMd()}`,
   "/docs/button-rules": () =>
     `## Button rules for agents\n\n${buttonRulesMd()}`,
+  "/docs/text-field": () =>
+    `## TextField rules for agents\n\n${componentRulesMd("text-field")}`,
   "/docs/agents": () =>
     `## AGENTS.md\n\n${demoteHeadings(dropLeadingH1(stripFrontmatter(repoFile("AGENTS.md"))))}`,
   "/docs/principles": () =>
@@ -220,6 +227,8 @@ export function llmsIndexExtras(): string {
     "",
     "- [Button rules for agents (.md)](/rules/button.rules.md): source of truth for Button placement rules — when to use, allowed, forbidden (STRICT), recommendations, anti-patterns",
     "- [Button rules machine mirror (.json)](/rules/button.rules.json): used by MCP `check_violations`",
+    "- [TextField rules for agents (.md)](/rules/text-field.rules.md): source of truth for TextField usage rules — when to use, allowed, forbidden (STRICT), recommendations, anti-patterns",
+    "- [TextField rules machine mirror (.json)](/rules/text-field.rules.json): used by MCP `check_violations`",
     "- [Full text of all pages](/llms-full.txt)",
     "",
   ].join("\n");

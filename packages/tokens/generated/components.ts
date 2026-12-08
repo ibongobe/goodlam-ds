@@ -14,4 +14,10 @@ export const defaultButtonSize = "40";
 
 export type ButtonState = "default" | "hovered" | "pressed" | "focused" | "focus-visible" | "disabled" | "pending" | "skeleton";
 
-export type ComponentId = "button";
+export type TextFieldSize = "40";
+export const textFieldSizes = ["40"] as const;
+export const defaultTextFieldSize = "40";
+
+export type TextFieldState = "default" | "hovered" | "focus-within" | "disabled" | "pending" | "skeleton" | "invalid";
+
+export type ComponentId = "button" | "text-field";

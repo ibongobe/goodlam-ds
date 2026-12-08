@@ -1,0 +1,475 @@
+"use client";
+
+import { TextField } from "@goodlam/react";
+import rulesDoc from "@goodlam/spec/examples/component-rules/text-field.rules.json";
+import { IconArrowLeft, IconWorldPin } from "@tabler/icons-react";
+import { type ReactNode, useEffect, useRef } from "react";
+import { RulesDownload } from "./rules-download";
+import { Badge, ShowcaseSection } from "./ui";
+
+const muted = { color: "var(--gd-fg-color-secondary)" };
+const line = { borderColor: "var(--gd-bg-color-index-4)" };
+
+type FieldState =
+  | "default"
+  | "hover"
+  | "focus"
+  | "loading"
+  | "skeleton"
+  | "disabled"
+  | "danger";
+
+type DemoField = {
+  label?: string;
+  ariaLabel?: string;
+  placeholder?: string;
+  value?: string;
+  description?: string;
+  errorMessage?: string;
+  state?: FieldState;
+  iconBefore?: string;
+  iconAfter?: string;
+  notes?: string;
+};
+type Example = { label: string; fields?: DemoField[]; notes?: string };
+type Rule = {
+  id: string;
+  class: "strict" | "recommendation";
+  status: string;
+  summary: string;
+  rationale?: string;
+  do?: Example;
+  dont?: Example;
+};
+
+const doc = rulesDoc as unknown as {
+  purpose: { summary: string; whenToUse: string[] };
+  whenNotToUse: Array<{ case: string }>;
+  do: string[];
+  dont: string[];
+  contentRules: Array<{ id: string; summary: string }>;
+  sizeUsage: Array<{ size: string; use: string; status: string }>;
+  groupRules: Rule[];
+};
+
+export const STATES: FieldState[] = [
+  "default",
+  "hover",
+  "focus",
+  "loading",
+  "skeleton",
+  "disabled",
+  "danger",
+];
+
+/** Which states come from Evgeny's Figma sample (node 91:14376). */
+const SOURCED: Record<FieldState, boolean> = {
+  default: true,
+  hover: false,
+  focus: true,
+  loading: false,
+  skeleton: false,
+  disabled: false,
+  danger: false,
+};
+
+/** Static demo of hover / focus: sets the data-* attribute RAC sets on the field. */
+function ForcedState({
+  attr,
+  children,
+}: {
+  attr: string | null;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current?.querySelector('[role="presentation"]');
+    if (!el || !attr) return;
+    el.setAttribute(attr, "true");
+    return () => el.removeAttribute(attr);
+  }, [attr]);
+  return (
+    <div ref={ref} className="contents">
+      {children}
+    </div>
+  );
+}
+
+const ATTR: Partial<Record<FieldState, string>> = {
+  hover: "data-hovered",
+  focus: "data-focus-within",
+};
+
+const icon = (name?: string) =>
+  name === "world" ? (
+    <IconWorldPin />
+  ) : name === "arrow" ? (
+    <IconArrowLeft />
+  ) : undefined;
+
+export function DemoTextField({ f }: { f: DemoField }) {
+  const state = f.state ?? "default";
+  return (
+    <ForcedState attr={ATTR[state] ?? null}>
+      <TextField
+        label={f.label}
+        aria-label={f.label ? undefined : f.ariaLabel}
+        placeholder={f.placeholder}
+        defaultValue={f.value}
+        description={f.description}
+        errorMessage={f.errorMessage}
+        isInvalid={state === "danger"}
+        isDisabled={state === "disabled"}
+        isPending={state === "loading"}
+        isSkeleton={state === "skeleton"}
+        iconBefore={icon(f.iconBefore)}
+        iconAfter={icon(f.iconAfter)}
+      />
+    </ForcedState>
+  );
+}
+
+function RuleTag({ r }: { r: Rule }) {
+  const strict = r.class === "strict";
+  return (
+    <span className="inline-flex items-center gap-2 text-[11px]">
+      <span
+        className="rounded-[var(--gd-radius-6)] px-1.5 py-0.5 font-bold"
+        style={{
+          background: strict
+            ? "var(--gd-color-red-100)"
+            : "var(--gd-color-blue-100)",
+          color: strict
+            ? "var(--gd-color-red-900)"
+            : "var(--gd-color-blue-900)",
+        }}
+      >
+        {strict ? "STRICT" : "RECOMMENDATION"}
+      </span>
+      <Badge tone={r.status === "accepted" ? "ok" : "warn"}>{r.status}</Badge>
+    </span>
+  );
+}
+
+function ExamplePanel({ kind, ex }: { kind: "do" | "dont"; ex: Example }) {
+  const ok = kind === "do";
+  return (
+    <div
+      className="flex flex-col gap-3 rounded-[var(--gd-radius-12)] border p-4"
+      style={{
+        borderColor: ok
+          ? "var(--gd-color-green-500)"
+          : "var(--gd-color-red-500)",
+      }}
+    >
+      <div className="text-xs font-semibold">
+        {ok ? "Do" : "Don't"} — {ex.label}
+      </div>
+      {ex.fields?.map((f) => (
+        <div key={JSON.stringify(f)} className="max-w-[280px]">
+          <DemoTextField f={f} />
+          {f.notes ? (
+            <div className="mt-1 text-[11px]" style={muted}>
+              {f.notes}
+            </div>
+          ) : null}
+        </div>
+      ))}
+      {ex.notes ? (
+        <div className="text-xs" style={muted}>
+          {ex.notes}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+const PROPS: Array<[string, string, string, string]> = [
+  ["label", "ReactNode", "—", "Visible label, associated with the input."],
+  ["placeholder", "string", "—", "Hint or example while the field is empty."],
+  ["description", "ReactNode", "—", "Helper text under the field."],
+  [
+    "errorMessage",
+    "ReactNode",
+    "—",
+    "Shown instead of the helper text while isInvalid (RAC FieldError).",
+  ],
+  [
+    "isInvalid",
+    "boolean",
+    "false",
+    "Danger: danger stroke and helper color, aria-invalid on the input.",
+  ],
+  ["isDisabled", "boolean", "false", "Disabled fill and text."],
+  [
+    "isPending",
+    "boolean",
+    "false",
+    "Loading: spinner in the trailing slot, aria-busy; the field stays editable.",
+  ],
+  [
+    "isSkeleton",
+    "boolean",
+    "false",
+    "Placeholder while the form loads: skeleton fill, not focusable, aria-hidden.",
+  ],
+  [
+    "iconBefore / iconAfter",
+    "ReactNode",
+    "—",
+    "Decorative icon slots (Tabler), text-field.icon.size.",
+  ],
+  ["size", '"40"', '"40"', "One size for now (t57u)."],
+  [
+    "aria-label",
+    "string",
+    "—",
+    "Accessible name when there is no visible label.",
+  ],
+  [
+    "value, defaultValue, onChange, type, name, …",
+    "RAC TextFieldProps",
+    "—",
+    "Everything else from react-aria-components TextField.",
+  ],
+];
+
+const USAGE = `import { TextField } from "@goodlam/react";
+
+<TextField
+  label="Work email"
+  type="email"
+  placeholder="name@company.com"
+  description="We send the invoice here."
+  isInvalid={Boolean(error)}
+  errorMessage={error}
+/>`;
+
+const MATRIX_COPY = {
+  label: "Organization ID",
+  placeholder: "org-…",
+  value: "org-4821",
+  description: "Identifier used in API requests.",
+};
+
+export function TextFieldShowcase() {
+  const rules = doc.groupRules;
+  return (
+    <>
+      <ShowcaseSection>
+        <p className="mb-4 text-sm" style={muted}>
+          The real <code>@goodlam/react</code> TextField (React Aria Components
+          + tailwind-variants), styled only by <code>--gd-text-field-*</code>{" "}
+          variables generated from the JSON tokens. Source: Evgeny&apos;s Figma
+          sample (default and focused field); Figma component set TextField with
+          7 states × 2 contents. Use the Theme and Mode switchers above for
+          light, dark and high contrast. Component status: placeholder (waiting
+          for approval).
+        </p>
+        <div className="grid max-w-[560px] gap-6 sm:grid-cols-2">
+          <TextField
+            label="Website"
+            placeholder="example.com"
+            description="Shown on your public profile."
+            iconBefore={<IconWorldPin />}
+          />
+          <TextField
+            label="Work email"
+            type="email"
+            placeholder="name@company.com"
+            description="We send the invoice here."
+          />
+        </div>
+      </ShowcaseSection>
+
+      <RulesDownload component="text-field" rulesHref="#rules" />
+
+      <ShowcaseSection title="Usage rules">
+        <p className="mb-2 text-sm">{doc.purpose.summary}</p>
+        <ul className="mb-4 list-disc pl-5 text-sm">
+          {doc.purpose.whenToUse.map((w) => (
+            <li key={w}>{w}</li>
+          ))}
+        </ul>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <tbody>
+              {doc.sizeUsage.map((u) => (
+                <tr key={u.size} className="border-t align-top" style={line}>
+                  <td className="w-24 py-3 pr-4 font-mono text-xs">
+                    {u.size} px
+                  </td>
+                  <td className="py-3 pr-4 text-xs">{u.use}</td>
+                  <td className="py-3">
+                    <Badge tone={u.status === "accepted" ? "ok" : "warn"}>
+                      {u.status}
+                    </Badge>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div>
+            <h3 className="mb-2 text-base font-semibold">Do</h3>
+            <ul className="list-disc pl-5 text-sm">
+              {doc.do.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+              {doc.contentRules.map((c) => (
+                <li key={c.id}>{c.summary}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="mb-2 text-base font-semibold">When not to use</h3>
+            <ul className="list-disc pl-5 text-sm">
+              {doc.whenNotToUse.map((w) => (
+                <li key={w.case}>{w.case}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </ShowcaseSection>
+
+      <ShowcaseSection title="Rules">
+        <p id="rules" className="mb-4 text-sm" style={muted}>
+          STRICT rules fail MCP <code>check_violations</code> (input{" "}
+          <code>textField</code>). Only the one-size rule comes from Evgeny
+          (t57u); the rest are proposals for review.
+        </p>
+        <div className="space-y-6">
+          {rules.map((r) => (
+            <div key={r.id} id={r.id} className="border-t pt-4" style={line}>
+              <div className="mb-1 flex flex-wrap items-center gap-2">
+                <code className="text-sm font-semibold">{r.id}</code>
+                <RuleTag r={r} />
+              </div>
+              <p className="text-sm">{r.summary}</p>
+              {r.rationale ? (
+                <p className="mt-1 text-xs" style={muted}>
+                  Why: {r.rationale}
+                </p>
+              ) : null}
+              <div className="mt-3 grid gap-3 md:grid-cols-2">
+                {r.do ? <ExamplePanel kind="do" ex={r.do} /> : null}
+                {r.dont ? <ExamplePanel kind="dont" ex={r.dont} /> : null}
+              </div>
+            </div>
+          ))}
+        </div>
+      </ShowcaseSection>
+
+      <ShowcaseSection title="Anti-patterns">
+        <ul className="list-disc pl-5 text-sm">
+          {doc.dont.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+          {rules
+            .filter((r) => r.dont)
+            .map((r) => (
+              <li key={r.id}>
+                <a href={`#${r.id}`} className="font-mono underline">
+                  {r.id}
+                </a>{" "}
+                — {r.dont?.label}
+              </li>
+            ))}
+        </ul>
+      </ShowcaseSection>
+
+      <ShowcaseSection title="Code">
+        <pre
+          className="overflow-x-auto rounded-[var(--gd-radius-10)] p-4 text-xs leading-5"
+          style={{ background: "var(--gd-bg-color-index-4)" }}
+        >
+          <code>{USAGE}</code>
+        </pre>
+      </ShowcaseSection>
+
+      <ShowcaseSection title="Props">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr style={muted}>
+                <th className="py-2 pr-4 font-medium">Prop</th>
+                <th className="py-2 pr-4 font-medium">Type</th>
+                <th className="py-2 pr-4 font-medium">Default</th>
+                <th className="py-2 font-medium">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PROPS.map(([name, type, def, notes]) => (
+                <tr key={name} className="border-t align-top" style={line}>
+                  <td className="py-2 pr-4 font-mono text-xs">{name}</td>
+                  <td className="py-2 pr-4 font-mono text-xs">{type}</td>
+                  <td className="py-2 pr-4 font-mono text-xs">{def}</td>
+                  <td className="py-2 text-xs">{notes}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </ShowcaseSection>
+
+      <ShowcaseSection title="States × content">
+        <p className="mb-4 text-sm" style={muted}>
+          {STATES.length} states × 2 contents = {STATES.length * 2} fields,
+          matching the Figma TextField set. Hover and focus are static copies of
+          the live states (the data-* attributes RAC sets); every field is
+          interactive. <Badge tone="ok">sample</Badge> states come from the
+          Figma sample; <Badge tone="warn">derived</Badge> states follow Button
+          conventions and wait for review.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="text-xs">
+            <thead>
+              <tr style={muted}>
+                <th className="pr-4 pb-2 text-left font-medium">State</th>
+                <th className="px-3 pb-2 text-left font-medium">Placeholder</th>
+                <th className="px-3 pb-2 text-left font-medium">Filled</th>
+              </tr>
+            </thead>
+            <tbody>
+              {STATES.map((state) => (
+                <tr key={state} className="align-top">
+                  <td className="py-3 pr-4">
+                    <div className="font-mono" style={muted}>
+                      {state}
+                    </div>
+                    <Badge tone={SOURCED[state] ? "ok" : "warn"}>
+                      {SOURCED[state] ? "sample" : "derived"}
+                    </Badge>
+                  </td>
+                  {(["placeholder", "filled"] as const).map((content) => (
+                    <td key={content} className="w-[272px] px-3 py-3">
+                      <DemoTextField
+                        f={{
+                          label: MATRIX_COPY.label,
+                          placeholder: MATRIX_COPY.placeholder,
+                          value:
+                            content === "filled"
+                              ? MATRIX_COPY.value
+                              : undefined,
+                          description: MATRIX_COPY.description,
+                          errorMessage:
+                            state === "danger"
+                              ? "Use the ID from your API settings."
+                              : undefined,
+                          state,
+                          iconBefore: "world",
+                          iconAfter: "arrow",
+                        }}
+                      />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </ShowcaseSection>
+    </>
+  );
+}
