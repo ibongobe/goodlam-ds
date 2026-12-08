@@ -79,13 +79,13 @@
         },
         "gap": {
           "$type": "dimension",
-          "$value": "{size.8}",
-          "$description": "Icon slot gap, size 48.",
+          "$value": "{size.2}",
+          "$description": "Gap between the icon and the label, size 48. Effective icon-to-label distance = gap + label inset = 2 + 6 = 8 px (was 14; Evgeny t60u: the icon sits closer to the text, about 8 px at 40).",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "decision-t27u",
-              "progression": "accepted"
+              "source": "derived-t60u",
+              "progression": "proposal"
             }
           }
         },
@@ -97,7 +97,7 @@
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-t59u",
+                "source": "evgeny-t60u",
                 "progression": "proposal"
               }
             }
@@ -154,7 +154,7 @@
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "derived-t59u",
+                  "source": "evgeny-t60u",
                   "figma": "button/size/48/rounded/border/radius"
                 }
               }
@@ -203,13 +203,13 @@
         },
         "gap": {
           "$type": "dimension",
-          "$value": "{size.8}",
-          "$description": "Icon slot gap, size 44.",
+          "$value": "{size.2}",
+          "$description": "Gap between the icon and the label, size 44. Effective icon-to-label distance = gap + label inset = 2 + 6 = 8 px (was 14; Evgeny t60u: the icon sits closer to the text, about 8 px at 40).",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "decision-t27u",
-              "progression": "accepted"
+              "source": "derived-t60u",
+              "progression": "proposal"
             }
           }
         },
@@ -221,7 +221,7 @@
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-t59u",
+                "source": "evgeny-t60u",
                 "progression": "proposal"
               }
             }
@@ -278,7 +278,7 @@
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "derived-t59u",
+                  "source": "evgeny-t60u",
                   "figma": "button/size/44/rounded/border/radius"
                 }
               }
@@ -327,12 +327,12 @@
         },
         "gap": {
           "$type": "dimension",
-          "$value": "{size.8}",
-          "$description": "Icon slot gap, size 40.",
+          "$value": "{size.2}",
+          "$description": "Gap between the icon and the label, size 40. Effective icon-to-label distance = gap + label inset = 2 + 6 = 8 px (was 14; Evgeny t60u: the icon sits closer to the text, about 8 px at 40).",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "decision-t27u",
+              "source": "evgeny-t60u",
               "progression": "accepted"
             }
           }
@@ -402,7 +402,7 @@
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "derived-t59u",
+                  "source": "evgeny-t60u",
                   "figma": "button/size/40/rounded/border/radius"
                 }
               }
@@ -451,13 +451,13 @@
         },
         "gap": {
           "$type": "dimension",
-          "$value": "{size.6}",
-          "$description": "Icon slot gap, size 36.",
+          "$value": "{size.2}",
+          "$description": "Gap between the icon and the label, size 36. Effective icon-to-label distance = gap + label inset = 2 + 4 = 6 px (was 10; Evgeny t60u: the icon sits closer to the text, about 8 px at 40).",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "decision-t27u",
-              "progression": "accepted"
+              "source": "derived-t60u",
+              "progression": "proposal"
             }
           }
         },
@@ -526,7 +526,7 @@
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "derived-t59u",
+                  "source": "evgeny-t60u",
                   "figma": "button/size/36/rounded/border/radius"
                 }
               }
@@ -575,13 +575,13 @@
         },
         "gap": {
           "$type": "dimension",
-          "$value": "{size.6}",
-          "$description": "Icon slot gap, size 32.",
+          "$value": "{size.2}",
+          "$description": "Gap between the icon and the label, size 32. Effective icon-to-label distance = gap + label inset = 2 + 4 = 6 px (was 10; Evgeny t60u: the icon sits closer to the text, about 8 px at 40).",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "decision-t27u",
-              "progression": "accepted"
+              "source": "derived-t60u",
+              "progression": "proposal"
             }
           }
         },
@@ -650,7 +650,7 @@
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "derived-t59u",
+                  "source": "evgeny-t60u",
                   "figma": "button/size/32/rounded/border/radius"
                 }
               }
@@ -699,13 +699,13 @@
         },
         "gap": {
           "$type": "dimension",
-          "$value": "{size.4}",
-          "$description": "Icon slot gap, size 28.",
+          "$value": "{size.0}",
+          "$description": "Gap between the icon and the label, size 28. Effective icon-to-label distance = gap + label inset = 0 + 4 = 4 px (was 8; Evgeny t60u: the icon sits closer to the text, about 8 px at 40).",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "decision-t27u",
-              "progression": "accepted"
+              "source": "derived-t60u",
+              "progression": "proposal"
             }
           }
         },
@@ -717,7 +717,7 @@
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-t59u",
+                "source": "evgeny-t60u",
                 "progression": "proposal"
               }
             }
@@ -774,7 +774,7 @@
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "derived-t59u",
+                  "source": "evgeny-t60u",
                   "figma": "button/size/28/rounded/border/radius"
                 }
               }
@@ -2090,12 +2090,12 @@
       "font": {
         "size": {
           "$type": "dimension",
-          "$value": "{typography.size.body-small}",
-          "$description": "Label size: body-small (11 px since t59u; sample helper 11 px, sample label 12 px). Same at every field size.",
+          "$value": "{typography.size.body-secondary}",
+          "$description": "Label size: body-secondary, 13 px, the same as the body text (Evgeny t60u: label is set text, 13). Same at every field size, also where the input text is 15 or 11 px.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "derived-t59u",
+              "source": "evgeny-t60u",
               "figma": "text-field/label/font/size"
             }
           }
@@ -2103,12 +2103,12 @@
       },
       "line-height": {
         "$type": "dimension",
-        "$value": "{typography.line-height.body-small}",
-        "$description": "Label line height (sample: body-small, 18 px).",
+        "$value": "{typography.line-height.body-secondary}",
+        "$description": "Label line height: body-secondary, 20 px (Evgeny t60u).",
         "$extensions": {
           "com.goodlam": {
             "layer": "component",
-            "source": "figma-91-14376",
+            "source": "evgeny-t60u",
             "figma": "text-field/label/line-height"
           }
         }
@@ -2131,7 +2131,7 @@
         "size": {
           "$type": "dimension",
           "$value": "{typography.size.body-small}",
-          "$description": "Helper size: body-small (11 px since t59u; sample helper 11 px, sample label 12 px). Same at every field size.",
+          "$description": "Helper size: body-small (11 px since t59u; sample helper 11 px, sample label 12 px). Same at every field size. Stays 11 px: Evgeny's Figma mock (node 111:578) still shows an 11 px helper (t60u).",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
@@ -2358,7 +2358,7 @@
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "derived-t59u",
+              "source": "evgeny-t60u",
               "figma": "text-field/size/48/padding-inline"
             }
           }
@@ -2371,7 +2371,7 @@
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-t59u",
+                "source": "evgeny-t60u",
                 "figma": "text-field/size/48/input/padding-inline"
               }
             }
@@ -2385,7 +2385,7 @@
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-t59u",
+                "source": "evgeny-t60u",
                 "figma": "text-field/size/48/icon/size"
               }
             }
@@ -2399,7 +2399,7 @@
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-t59u",
+                "source": "evgeny-t60u",
                 "figma": "text-field/size/48/border/radius"
               }
             }
@@ -2452,7 +2452,7 @@
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "derived-t59u",
+              "source": "evgeny-t60u",
               "figma": "text-field/size/44/padding-inline"
             }
           }
@@ -2465,7 +2465,7 @@
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-t59u",
+                "source": "evgeny-t60u",
                 "figma": "text-field/size/44/input/padding-inline"
               }
             }
@@ -2479,7 +2479,7 @@
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-t59u",
+                "source": "evgeny-t60u",
                 "figma": "text-field/size/44/icon/size"
               }
             }
@@ -2493,7 +2493,7 @@
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-t59u",
+                "source": "evgeny-t60u",
                 "figma": "text-field/size/44/border/radius"
               }
             }
@@ -2640,7 +2640,7 @@
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "derived-t59u",
+              "source": "evgeny-t60u",
               "figma": "text-field/size/36/padding-inline"
             }
           }
@@ -2653,7 +2653,7 @@
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-t59u",
+                "source": "evgeny-t60u",
                 "figma": "text-field/size/36/input/padding-inline"
               }
             }
@@ -2681,7 +2681,7 @@
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-t59u",
+                "source": "evgeny-t60u",
                 "figma": "text-field/size/36/border/radius"
               }
             }
@@ -2734,7 +2734,7 @@
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "derived-t59u",
+              "source": "evgeny-t60u",
               "figma": "text-field/size/32/padding-inline"
             }
           }
@@ -2747,7 +2747,7 @@
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-t59u",
+                "source": "evgeny-t60u",
                 "figma": "text-field/size/32/input/padding-inline"
               }
             }
@@ -2775,7 +2775,7 @@
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-t59u",
+                "source": "evgeny-t60u",
                 "figma": "text-field/size/32/border/radius"
               }
             }
@@ -2828,7 +2828,7 @@
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "derived-t59u",
+              "source": "evgeny-t60u",
               "figma": "text-field/size/28/padding-inline"
             }
           }
@@ -2841,7 +2841,7 @@
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-t59u",
+                "source": "evgeny-t60u",
                 "figma": "text-field/size/28/input/padding-inline"
               }
             }
@@ -2855,7 +2855,7 @@
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-t59u",
+                "source": "evgeny-t60u",
                 "figma": "text-field/size/28/icon/size"
               }
             }
@@ -2869,7 +2869,7 @@
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-t59u",
+                "source": "evgeny-t60u",
                 "figma": "text-field/size/28/border/radius"
               }
             }
@@ -2907,7 +2907,7 @@
       "size": {
         "$type": "dimension",
         "$value": "{size.14}",
-        "$description": "Clear button circle, 14 px at every size, as in Evgeny's Figma mock (TextField, Frame 2 with icon/x-small).",
+        "$description": "Clear button visible circle, 14 px at every size (Evgeny's Figma mock). The hit area is text-field.clear.hit-size.",
         "$extensions": {
           "com.goodlam": {
             "layer": "component",
@@ -2919,12 +2919,12 @@
       "background": {
         "color": {
           "$type": "color",
-          "$value": "{bg.color.inverse}",
-          "$description": "Clear button circle fill: bg inverse, as in Evgeny's Figma mock.",
+          "$value": "{color.neutral.150}",
+          "$description": "Clear circle fill: solid light gray, no transparency (Evgeny t66u). His Figma mock draws bg inverse at 20% layer opacity over the field, about #cdcdcd on white. The nearest solid neutral step is neutral 150 (#d1d1d4). Dark: neutral 700; high contrast: fg.color.muted.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "evgeny-t59u",
+              "source": "evgeny-t66u",
               "figma": "text-field/clear/background/color"
             }
           }
@@ -2934,11 +2934,11 @@
         "color": {
           "$type": "color",
           "$value": "{bg.color.default}",
-          "$description": "Clear button x color: bg default on the inverse circle, as in Evgeny's Figma mock.",
+          "$description": "Clear x color, as in Evgeny's Figma mock: bg.color.default (page color), so the x reads as a lighter cut-out in the gray circle. Contrast of the x against the circle is low (about 1.6:1 in light); flagged for review.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "evgeny-t59u",
+              "source": "evgeny-t60u",
               "figma": "text-field/clear/icon/color"
             }
           }
@@ -2955,6 +2955,1167 @@
               "source": "evgeny-t59u",
               "figma": "text-field/clear/border/radius"
             }
+          }
+        }
+      },
+      "hit-size": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "Clear button hit area, 24 x 24 px, invisible; the visible circle stays text-field.clear.size (14 px). Evgeny t60u.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t60u",
+            "figma": "text-field/clear/hit-size"
+          }
+        }
+      }
+    }
+  },
+  "text-area": {
+    "$description": "Textarea (t68u): the TextField, taller, with an adjustable height, a drag handle at the bottom-right and a character counter. Everything the two share (stroke, fill, text colors, states, danger, label and helper type, the size paddings, radii and type) aliases the text-field.* token, so a change in TextField, a dark or a high-contrast override reaches the Textarea with no second edit. Only the height range, the handle, the counter and the vertical padding are new.",
+    "gap": {
+      "$type": "dimension",
+      "$value": "{text-field.gap}",
+      "$description": "Vertical gap between label, field and helper row. Same as TextField.",
+      "$extensions": {
+        "com.goodlam": {
+          "layer": "component",
+          "source": "evgeny-t68u",
+          "figma": "text-area/gap"
+        }
+      }
+    },
+    "border": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{text-field.border.width}",
+        "$description": "Field stroke width (outside stroke). Same as TextField.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t68u",
+            "figma": "text-area/border/width"
+          }
+        }
+      },
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{text-field.border.color.default}",
+          "$description": "Field stroke at rest. High contrast: fg.color.muted through the text-field override. Same as TextField.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/border/color/default"
+            }
+          }
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{text-field.border.color.focus}",
+          "$description": "Focused field stroke. Same as TextField.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/border/color/focus"
+            }
+          }
+        }
+      }
+    },
+    "skeleton": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{text-field.skeleton.radius}",
+        "$description": "Radius of the label and helper skeleton bars. Same as TextField.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t68u",
+            "figma": "text-area/skeleton/radius"
+          }
+        }
+      }
+    },
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{text-field.font.family}",
+        "$description": "Font family. Same as TextField.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t68u",
+            "figma": "text-area/font/family"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{text-field.font.weight}",
+        "$description": "Font weight. Same as TextField.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t68u",
+            "figma": "text-area/font/weight"
+          }
+        }
+      }
+    },
+    "label": {
+      "font": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{text-field.label.font.size}",
+          "$description": "Label size, 13 px at every size (Evgeny t60u). Same as TextField.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/label/font/size"
+            }
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{text-field.label.line-height}",
+        "$description": "Label line height. Same as TextField.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t68u",
+            "figma": "text-area/label/line-height"
+          }
+        }
+      },
+      "color": {
+        "$type": "color",
+        "$value": "{text-field.label.color}",
+        "$description": "Label color. Same as TextField.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t68u",
+            "figma": "text-area/label/color"
+          }
+        }
+      }
+    },
+    "helper": {
+      "font": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{text-field.helper.font.size}",
+          "$description": "Helper size, 11 px at every size. Same as TextField.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/helper/font/size"
+            }
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{text-field.helper.line-height}",
+        "$description": "Helper line height. Same as TextField.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t68u",
+            "figma": "text-area/helper/line-height"
+          }
+        }
+      },
+      "color": {
+        "$type": "color",
+        "$value": "{text-field.helper.color}",
+        "$description": "Helper color. Same as TextField.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t68u",
+            "figma": "text-area/helper/color"
+          }
+        }
+      }
+    },
+    "value": {
+      "color": {
+        "$type": "color",
+        "$value": "{text-field.value.color}",
+        "$description": "Typed value color. Same as TextField.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t68u",
+            "figma": "text-area/value/color"
+          }
+        }
+      }
+    },
+    "placeholder": {
+      "color": {
+        "$type": "color",
+        "$value": "{text-field.placeholder.color}",
+        "$description": "Placeholder color. Same as TextField.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t68u",
+            "figma": "text-area/placeholder/color"
+          }
+        }
+      }
+    },
+    "caret": {
+      "color": {
+        "$type": "color",
+        "$value": "{text-field.caret.color}",
+        "$description": "Caret color. Same as TextField.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t68u",
+            "figma": "text-area/caret/color"
+          }
+        }
+      }
+    },
+    "background": {
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{text-field.background.color.default}",
+          "$description": "Field fill. Same as TextField.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/background/color/default"
+            }
+          }
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text-field.background.color.disabled}",
+          "$description": "Disabled fill. Same as TextField.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/background/color/disabled"
+            }
+          }
+        },
+        "skeleton": {
+          "$type": "color",
+          "$value": "{text-field.background.color.skeleton}",
+          "$description": "Skeleton fill. Same as TextField.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/background/color/skeleton"
+            }
+          }
+        }
+      }
+    },
+    "foreground": {
+      "color": {
+        "disabled": {
+          "$type": "color",
+          "$value": "{text-field.foreground.color.disabled}",
+          "$description": "Disabled value and placeholder. Same as TextField.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/foreground/color/disabled"
+            }
+          }
+        }
+      }
+    },
+    "state-layer": {
+      "color": {
+        "$type": "color",
+        "$value": "{text-field.state-layer.color}",
+        "$description": "Hover overlay color. Same as TextField.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t68u",
+            "figma": "text-area/state-layer/color"
+          }
+        }
+      },
+      "opacity": {
+        "hover": {
+          "$type": "number",
+          "$value": "{text-field.state-layer.opacity.hover}",
+          "$description": "Hover overlay opacity. Same as TextField.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/state-layer/opacity/hover"
+            }
+          }
+        }
+      }
+    },
+    "spinner": {
+      "color": {
+        "$type": "color",
+        "$value": "{text-field.spinner.color}",
+        "$description": "Loading spinner color. Same as TextField.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t68u",
+            "figma": "text-area/spinner/color"
+          }
+        }
+      }
+    },
+    "danger": {
+      "border": {
+        "color": {
+          "$type": "color",
+          "$value": "{text-field.danger.border.color}",
+          "$description": "Invalid field stroke. Same as TextField.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/danger/border/color"
+            }
+          }
+        }
+      },
+      "helper": {
+        "color": {
+          "$type": "color",
+          "$value": "{text-field.danger.helper.color}",
+          "$description": "Error message color. Same as TextField.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/danger/helper/color"
+            }
+          }
+        }
+      }
+    },
+    "size": {
+      "$description": "Size table (t68u): the same sizes as TextField and Button (48, 44, 40, 36, 32, 28). Radius, text, line height and inline paddings alias text-field.size.N; the block padding is new. The height is not part of the size: it is set by height.min / height.max and by the handle.",
+      "48": {
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{text-field.size.48.padding-inline}",
+          "$description": "Field inline padding, same as TextField size 48.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/size/48/padding-inline"
+            }
+          }
+        },
+        "input": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{text-field.size.48.input.padding-inline}",
+            "$description": "Inline padding of the text, same as TextField size 48.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/48/input/padding-inline"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{text-field.size.48.border.radius}",
+            "$description": "Field radius, same as TextField size 48.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/48/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.48.font.size}",
+            "$description": "Text and placeholder size, same as TextField size 48.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/48/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{text-field.size.48.line-height}",
+          "$description": "Text line height, same as TextField size 48.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/size/48/line-height"
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.48.icon.size}",
+            "$description": "Spinner size, the TextField icon size at size 48.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/48/icon/size"
+              }
+            }
+          }
+        },
+        "padding-block": {
+          "$type": "dimension",
+          "$value": "{text-field.size.48.padding-inline}",
+          "$description": "Field block padding (top and bottom), size 48: equal to the inline padding, so the text sits the same distance from every edge. Derived: TextField centers one line, so its top inset is (height - line height) / 2; the Textarea has no fixed height, so the inset follows the field padding instead.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t68u",
+              "figma": "text-area/size/48/padding-block"
+            }
+          }
+        }
+      },
+      "44": {
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{text-field.size.44.padding-inline}",
+          "$description": "Field inline padding, same as TextField size 44.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/size/44/padding-inline"
+            }
+          }
+        },
+        "input": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{text-field.size.44.input.padding-inline}",
+            "$description": "Inline padding of the text, same as TextField size 44.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/44/input/padding-inline"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{text-field.size.44.border.radius}",
+            "$description": "Field radius, same as TextField size 44.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/44/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.44.font.size}",
+            "$description": "Text and placeholder size, same as TextField size 44.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/44/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{text-field.size.44.line-height}",
+          "$description": "Text line height, same as TextField size 44.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/size/44/line-height"
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.44.icon.size}",
+            "$description": "Spinner size, the TextField icon size at size 44.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/44/icon/size"
+              }
+            }
+          }
+        },
+        "padding-block": {
+          "$type": "dimension",
+          "$value": "{text-field.size.44.padding-inline}",
+          "$description": "Field block padding (top and bottom), size 44: equal to the inline padding, so the text sits the same distance from every edge. Derived: TextField centers one line, so its top inset is (height - line height) / 2; the Textarea has no fixed height, so the inset follows the field padding instead.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t68u",
+              "figma": "text-area/size/44/padding-block"
+            }
+          }
+        }
+      },
+      "40": {
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{text-field.size.40.padding-inline}",
+          "$description": "Field inline padding, same as TextField size 40.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/size/40/padding-inline"
+            }
+          }
+        },
+        "input": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{text-field.size.40.input.padding-inline}",
+            "$description": "Inline padding of the text, same as TextField size 40.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/40/input/padding-inline"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{text-field.size.40.border.radius}",
+            "$description": "Field radius, same as TextField size 40.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/40/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.40.font.size}",
+            "$description": "Text and placeholder size, same as TextField size 40.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/40/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{text-field.size.40.line-height}",
+          "$description": "Text line height, same as TextField size 40.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/size/40/line-height"
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.40.icon.size}",
+            "$description": "Spinner size, the TextField icon size at size 40.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/40/icon/size"
+              }
+            }
+          }
+        },
+        "padding-block": {
+          "$type": "dimension",
+          "$value": "{text-field.size.40.padding-inline}",
+          "$description": "Field block padding (top and bottom), size 40: equal to the inline padding, so the text sits the same distance from every edge. Derived: TextField centers one line, so its top inset is (height - line height) / 2; the Textarea has no fixed height, so the inset follows the field padding instead.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t68u",
+              "figma": "text-area/size/40/padding-block"
+            }
+          }
+        }
+      },
+      "36": {
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{text-field.size.36.padding-inline}",
+          "$description": "Field inline padding, same as TextField size 36.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/size/36/padding-inline"
+            }
+          }
+        },
+        "input": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{text-field.size.36.input.padding-inline}",
+            "$description": "Inline padding of the text, same as TextField size 36.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/36/input/padding-inline"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{text-field.size.36.border.radius}",
+            "$description": "Field radius, same as TextField size 36.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/36/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.36.font.size}",
+            "$description": "Text and placeholder size, same as TextField size 36.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/36/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{text-field.size.36.line-height}",
+          "$description": "Text line height, same as TextField size 36.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/size/36/line-height"
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.36.icon.size}",
+            "$description": "Spinner size, the TextField icon size at size 36.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/36/icon/size"
+              }
+            }
+          }
+        },
+        "padding-block": {
+          "$type": "dimension",
+          "$value": "{text-field.size.36.padding-inline}",
+          "$description": "Field block padding (top and bottom), size 36: equal to the inline padding, so the text sits the same distance from every edge. Derived: TextField centers one line, so its top inset is (height - line height) / 2; the Textarea has no fixed height, so the inset follows the field padding instead.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t68u",
+              "figma": "text-area/size/36/padding-block"
+            }
+          }
+        }
+      },
+      "32": {
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{text-field.size.32.padding-inline}",
+          "$description": "Field inline padding, same as TextField size 32.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/size/32/padding-inline"
+            }
+          }
+        },
+        "input": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{text-field.size.32.input.padding-inline}",
+            "$description": "Inline padding of the text, same as TextField size 32.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/32/input/padding-inline"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{text-field.size.32.border.radius}",
+            "$description": "Field radius, same as TextField size 32.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/32/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.32.font.size}",
+            "$description": "Text and placeholder size, same as TextField size 32.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/32/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{text-field.size.32.line-height}",
+          "$description": "Text line height, same as TextField size 32.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/size/32/line-height"
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.32.icon.size}",
+            "$description": "Spinner size, the TextField icon size at size 32.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/32/icon/size"
+              }
+            }
+          }
+        },
+        "padding-block": {
+          "$type": "dimension",
+          "$value": "{text-field.size.32.padding-inline}",
+          "$description": "Field block padding (top and bottom), size 32: equal to the inline padding, so the text sits the same distance from every edge. Derived: TextField centers one line, so its top inset is (height - line height) / 2; the Textarea has no fixed height, so the inset follows the field padding instead.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t68u",
+              "figma": "text-area/size/32/padding-block"
+            }
+          }
+        }
+      },
+      "28": {
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{text-field.size.28.padding-inline}",
+          "$description": "Field inline padding, same as TextField size 28.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/size/28/padding-inline"
+            }
+          }
+        },
+        "input": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{text-field.size.28.input.padding-inline}",
+            "$description": "Inline padding of the text, same as TextField size 28.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/28/input/padding-inline"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{text-field.size.28.border.radius}",
+            "$description": "Field radius, same as TextField size 28.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/28/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.28.font.size}",
+            "$description": "Text and placeholder size, same as TextField size 28.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/28/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{text-field.size.28.line-height}",
+          "$description": "Text line height, same as TextField size 28.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/size/28/line-height"
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{text-field.size.28.icon.size}",
+            "$description": "Spinner size, the TextField icon size at size 28.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t68u",
+                "figma": "text-area/size/28/icon/size"
+              }
+            }
+          }
+        },
+        "padding-block": {
+          "$type": "dimension",
+          "$value": "{text-field.size.28.padding-inline}",
+          "$description": "Field block padding (top and bottom), size 28: equal to the inline padding, so the text sits the same distance from every edge. Derived: TextField centers one line, so its top inset is (height - line height) / 2; the Textarea has no fixed height, so the inset follows the field padding instead.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t68u",
+              "figma": "text-area/size/28/padding-block"
+            }
+          }
+        }
+      }
+    },
+    "height": {
+      "min": {
+        "$type": "dimension",
+        "$value": "{size.80}",
+        "$description": "Minimum height (and the default height): 80 px, three lines of 13/20 text with the 10 px paddings of size 40. Proposal: one value for every size; the minHeight prop overrides it per field.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-t68u",
+            "figma": "text-area/height/min"
+          }
+        }
+      },
+      "max": {
+        "$type": "dimension",
+        "$value": "{size.256}",
+        "$description": "Maximum height the handle can reach: 256 px, about 11 lines at size 40. Beyond it the text scrolls inside the field. Proposal; the maxHeight prop overrides it per field.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-t68u",
+            "figma": "text-area/height/max"
+          }
+        }
+      },
+      "$description": "Height range of the field box (t68u proposal). The user drags the handle between min and max."
+    },
+    "handle": {
+      "$description": "Resize handle at the bottom-right (t68u proposal): two diagonal strokes in a 24 x 24 px hit area.",
+      "size": {
+        "$type": "dimension",
+        "$value": "{size.12}",
+        "$description": "Visible grip glyph: two diagonal strokes in a 12 x 12 px box.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-t68u",
+            "figma": "text-area/handle/size"
+          }
+        }
+      },
+      "hit-size": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "Pointer and touch target of the handle, 24 x 24 px, like the clear button hit area in TextField.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-t68u",
+            "figma": "text-area/handle/hit-size"
+          }
+        }
+      },
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{text-field.icon.color}",
+          "$description": "Grip color at rest, same as the TextField icons (fg.color.muted).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t68u",
+              "figma": "text-area/handle/color/default"
+            }
+          }
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{fg.color.secondary}",
+          "$description": "Grip color on hover, drag and keyboard focus.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t68u",
+              "figma": "text-area/handle/color/active"
+            }
+          }
+        }
+      }
+    },
+    "counter": {
+      "$description": "Character counter at the right of the helper row, for example 42/200 (t68u). Shown when maxLength is set.",
+      "font": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{text-field.helper.font.size}",
+          "$description": "Counter size, the helper size (11 px).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/counter/font/size"
+            }
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{text-field.helper.line-height}",
+        "$description": "Counter line height, the helper line height.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t68u",
+            "figma": "text-area/counter/line-height"
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{size.8}",
+        "$description": "Minimum gap between the helper text and the counter.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-t68u",
+            "figma": "text-area/counter/gap"
+          }
+        }
+      },
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{text-field.helper.color}",
+          "$description": "Counter color, the helper color.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/counter/color/default"
+            }
+          }
+        },
+        "exceeded": {
+          "$type": "color",
+          "$value": "{text-field.danger.helper.color}",
+          "$description": "Counter color when the text is longer than maxLength: the danger helper color (Evgeny: danger color when exceeded, if it fits).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t68u",
+              "figma": "text-area/counter/color/exceeded"
+            }
+          }
+        }
+      }
+    },
+    "transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.fast}",
+        "$description": "Duration of color and state changes (hover layer, stroke, danger, counter).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-t68u",
+            "figma": "text-area/transition/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}",
+        "$description": "Easing of color and state changes.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-t68u",
+            "figma": "text-area/transition/easing"
+          }
+        }
+      }
+    }
+  },
+  "form": {
+    "gap": {
+      "vertical": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "Vertical form: space from an input to the next input or text, and from text to an input, 16 px (Evgeny t60u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t60u",
+            "figma": "form/gap/vertical"
+          }
+        }
+      },
+      "row": {
+        "$type": "dimension",
+        "$value": "{button.group.gap.40}",
+        "$description": "Input + button in one row: the button group gap of the size (8 px at 40; 48: 10, 44/36: 8, 32/28: 6). Evgeny (t66u, t69u) accepted the button group gap; it stays 8 at size 40 to keep the spacing grids intact.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t66u",
+            "figma": "form/gap/row"
+          }
+        }
+      },
+      "input-text": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "Input + text in one row: minimum gap 16 px (Evgeny t66u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t66u",
+            "figma": "form/gap/input-text"
+          }
+        }
+      },
+      "actions": {
+        "$type": "dimension",
+        "$value": "{size.32}",
+        "$description": "Last field to the form actions below it: 32 px (Evgeny t66u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t66u",
+            "figma": "form/gap/actions"
+          }
+        }
+      },
+      "section": {
+        "$type": "dimension",
+        "$value": "{size.32}",
+        "$description": "Gap between form sections: 32 px (Evgeny t66u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t66u",
+            "figma": "form/gap/section"
           }
         }
       }

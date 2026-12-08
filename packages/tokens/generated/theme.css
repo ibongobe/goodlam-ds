@@ -249,6 +249,8 @@
   --shadow-gd-drop-7: var(--gd-shadow-drop-7);
   --shadow-gd-drop-8: var(--gd-shadow-drop-8);
   --shadow-gd-inner-1: var(--gd-shadow-inner-1);
+  --ease-gd-standard: var(--gd-motion-easing-standard);
+  --ease-gd-emphasized: var(--gd-motion-easing-emphasized);
   --text-gd-display-xl: var(--gd-typography-size-display-xl);
   --text-gd-display-lg: var(--gd-typography-size-display-lg);
   --text-gd-display-md: var(--gd-typography-size-display-md);
@@ -392,4 +394,23 @@
   --color-gd-text-field-danger-helper-color: var(--gd-text-field-danger-helper-color);
   --color-gd-text-field-clear-background-color: var(--gd-text-field-clear-background-color);
   --color-gd-text-field-clear-icon-color: var(--gd-text-field-clear-icon-color);
+  --color-gd-text-area-border-color-default: var(--gd-text-area-border-color-default);
+  --color-gd-text-area-border-color-focus: var(--gd-text-area-border-color-focus);
+  --color-gd-text-area-label-color: var(--gd-text-area-label-color);
+  --color-gd-text-area-helper-color: var(--gd-text-area-helper-color);
+  --color-gd-text-area-value-color: var(--gd-text-area-value-color);
+  --color-gd-text-area-placeholder-color: var(--gd-text-area-placeholder-color);
+  --color-gd-text-area-caret-color: var(--gd-text-area-caret-color);
+  --color-gd-text-area-background-color-default: var(--gd-text-area-background-color-default);
+  --color-gd-text-area-background-color-disabled: var(--gd-text-area-background-color-disabled);
+  --color-gd-text-area-background-color-skeleton: var(--gd-text-area-background-color-skeleton);
+  --color-gd-text-area-foreground-color-disabled: var(--gd-text-area-foreground-color-disabled);
+  --color-gd-text-area-state-layer-color: var(--gd-text-area-state-layer-color);
+  --color-gd-text-area-spinner-color: var(--gd-text-area-spinner-color);
+  --color-gd-text-area-danger-border-color: var(--gd-text-area-danger-border-color);
+  --color-gd-text-area-danger-helper-color: var(--gd-text-area-danger-helper-color);
+  --color-gd-text-area-handle-color-default: var(--gd-text-area-handle-color-default);
+  --color-gd-text-area-handle-color-active: var(--gd-text-area-handle-color-active);
+  --color-gd-text-area-counter-color-default: var(--gd-text-area-counter-color-default);
+  --color-gd-text-area-counter-color-exceeded: var(--gd-text-area-counter-color-exceeded);
 }

@@ -65,14 +65,22 @@ describe("TextField", () => {
     expect(screen.getByRole("textbox")).toBeDisabled();
   });
 
-  it("loading shows a spinner instead of slot after and sets aria-busy", () => {
+  it("loading: the spinner replaces icon after, slot after and clear stay, aria-busy", () => {
     const { container } = render(
-      <TextField label="Name" isPending slotAfter={<Icon />} />,
+      <TextField
+        label="Name"
+        defaultValue="Ann"
+        isPending
+        slotAfter={<b data-testid="sa">s</b>}
+        iconAfter={<Icon />}
+      />,
     );
     expect(screen.getByRole("textbox")).toHaveAttribute("aria-busy", "true");
     expect(screen.getByRole("textbox")).not.toBeDisabled();
     expect(container.querySelector("[data-spinner]")).not.toBeNull();
-    expect(container.querySelectorAll("svg")).toHaveLength(0);
+    expect(container.querySelectorAll("svg")).toHaveLength(1); // the clear x only
+    expect(screen.getByTestId("sa")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Clear" })).toBeInTheDocument();
   });
 
   it("skeleton is disabled and hidden from assistive tech", () => {
@@ -83,23 +91,35 @@ describe("TextField", () => {
     expect(container.querySelector("input")).toBeDisabled();
   });
 
-  it("renders the icon, slot before and slot after in order", () => {
+  it("renders icon before, slot before, input, clear, slot after, icon after in this order (Figma 111:578)", () => {
     const { container } = render(
       <TextField
         label="Site"
+        defaultValue="x"
         iconBefore={<Icon />}
         slotBefore={<b>https://</b>}
-        slotAfter={<Icon />}
+        slotAfter={<b>.com</b>}
+        iconAfter={<Icon />}
       />,
-    );
-    expect(container.querySelectorAll("span[aria-hidden] > svg")).toHaveLength(
-      1,
     );
     const field = container.querySelector("input")?.parentElement;
     const order = Array.from(field?.children ?? []).map(
-      (el) => el.getAttribute("data-slot") ?? el.tagName.toLowerCase(),
+      (el) =>
+        el.getAttribute("data-slot") ??
+        (el.tagName === "BUTTON" ? "clear" : el.tagName.toLowerCase()),
     );
-    expect(order).toEqual(["span", "span", "before", "input", "after"]);
+    expect(order).toEqual([
+      "span", // layer
+      "span", // icon before
+      "before",
+      "input",
+      "clear",
+      "after",
+      "span", // icon after
+    ]);
+    expect(container.querySelectorAll("span[aria-hidden] > svg")).toHaveLength(
+      2,
+    );
   });
 
   it("clear button: only with a value, clears it and returns focus", () => {
@@ -117,15 +137,22 @@ describe("TextField", () => {
     expect(screen.queryByRole("button", { name: "Clear" })).toBeNull();
   });
 
-  it("clear button sits before slot after and is hidden until focus or hover", () => {
+  it("clear is a plain type=button with a 24 px hit area, hidden until focus or hover", () => {
     const { container } = render(
       <TextField label="Name" defaultValue="Ann" slotAfter={<Icon />} />,
     );
     const clear = screen.getByRole("button", { name: "Clear" });
+    expect(clear.tagName).toBe("BUTTON");
+    expect(clear).toHaveAttribute("type", "button");
     expect(clear.nextElementSibling).toHaveAttribute("data-slot", "after");
     expect(clear.className).toContain("invisible");
+    expect(clear.className).toContain("size-(--gd-text-field-clear-hit-size)");
     expect(clear.className).toContain("group-data-focus-within/field:visible");
     expect(clear.className).toContain("group-data-hovered/field:visible");
+    // the visible circle is the 14 px token, inside the 24 px hit area
+    expect(clear.firstElementChild?.className).toContain(
+      "size-(--gd-text-field-clear-size)",
+    );
     expect(container.querySelector("[data-slot=after]")).not.toBeNull();
   });
 

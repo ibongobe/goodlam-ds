@@ -4,7 +4,7 @@
 > Button **styles** (types, sizes, colors, states, gap values) are not described here: they live in the tokens (`button.*`) and `components.json`.
 > `packages/spec/examples/component-rules/button.rules.json` is the machine mirror of this file for MCP `check_violations` and the live showcase examples; `pnpm validate` fails if the two disagree.
 
-Status: rules marked **accepted** come from Evgeny (t34u, t44u, t47u, t59u). Everything marked **proposal** is derived from UX heuristics and waits for review.
+Status: rules marked **accepted** come from Evgeny (t34u, t44u, t47u, t59u, t60u). Everything marked **proposal** is derived from UX heuristics and waits for review.
 
 ## When to use
 
@@ -43,20 +43,20 @@ Status: rules marked **accepted** come from Evgeny (t34u, t44u, t47u, t59u). Eve
 | Shape | Use for | Status |
 | --- | --- | --- |
 | pill (default) | Buttons on their own: page actions, dialogs, toolbars. | accepted (t27u) |
-| rounded | A button in one row with a TextField: the same corner radius as the field at that size (t59u). | proposal (where to use it) |
+| rounded | Anywhere: the same corner radius as the TextField at that size (Evgeny, t59u; "use anywhere", t60u). | accepted |
 
 ## Size dependencies
 
-Shared with TextField (`components.json` → `sizeScale`; `pnpm validate` checks the tokens against it). 13 px text pairs with an 18 px icon (Evgeny, t59u); the other rows are derived and wait for review. Paddings and gaps follow the height and did not change in t59u.
+Shared with TextField (`components.json` → `sizeScale`; `pnpm validate` checks the tokens against it). 13 px text pairs with an 18 px icon (Evgeny, t59u). Evgeny accepted the other icon pairs, paddings and radii (t60u). The icon sits closer to the label since t60u: the distance is the gap plus the label padding, about 8 px at size 40 (was 14). Only the 40 value is Evgeny's; the other sizes keep the old ratio (8/14) and wait for review.
 
-| Size | Text (size / line height) | Icon | Padding | Label padding | Gap | Rounded radius |
-| --- | --- | --- | --- | --- | --- | --- |
-| 48 | body-primary 15/22 | 20 | 16 | 6 | 8 | 14 |
-| 44 | body-primary 15/22 | 20 | 16 | 6 | 8 | 14 |
-| 40 | body-secondary 13/20 | 18 | 14 | 6 | 8 | 12 |
-| 36 | body-secondary 13/20 | 18 | 12 | 4 | 6 | 10 |
-| 32 | body-secondary 13/20 | 18 | 12 | 4 | 6 | 10 |
-| 28 | body-small 11/18 | 16 | 10 | 4 | 4 | 8 |
+| Size | Text (size / line height) | Icon | Padding | Label padding | Gap | Icon to label (gap + label padding) | Rounded radius |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 48 | body-primary 15/22 | 20 | 16 | 6 | 2 | 8 (was 14) | 14 |
+| 44 | body-primary 15/22 | 20 | 16 | 6 | 2 | 8 (was 14) | 14 |
+| 40 | body-secondary 13/20 | 18 | 14 | 6 | 2 | 8 (was 14) | 12 |
+| 36 | body-secondary 13/20 | 18 | 12 | 4 | 2 | 6 (was 10) | 10 |
+| 32 | body-secondary 13/20 | 18 | 12 | 4 | 2 | 6 (was 10) | 10 |
+| 28 | body-small 11/18 | 16 | 10 | 4 | 0 | 4 (was 8) | 8 |
 
 ## Allowed
 
@@ -133,6 +133,14 @@ Why: Evgeny (t59u): 13 pt text pairs with an 18 px icon. The 16 px (11 px text, 
 
 Correct — 18 px icon at 40: “Add item” (secondary, 40, icon before)
 
+### `button-high-contrast` — STRICT · accepted
+
+When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows. The Button follows the theme: never set colors, borders or shadows on it to fake or to switch off high contrast.
+
+Why: Evgeny (t60u): high contrast is an accessibility mode of the whole theme (data-mode=high-contrast on the root), not a per-component prop. In the theme the outline button border becomes fg.color.muted (hover fg.color.secondary, pressed fg.color.default); the other button colors follow the HC roles. The exact HC values are derived (t60u) and wait for review.
+
+Correct — Plain buttons; the theme switches them to high contrast: “Cancel” (outline, 40) · “Save” (accent, 40)
+
 ## Recommendations
 
 ### `button-group-emphasis-placement` — RECOMMENDATION · proposal
@@ -200,13 +208,13 @@ Why: Skeleton means not yet loaded; loading means working.
 Correct — Skeleton while the card loads: (secondary, 40, skeleton) · (primary, 40, skeleton)
 
 
-### `button-rounded-next-to-field` — RECOMMENDATION · proposal
+### `button-shape-rounded-option` — RECOMMENDATION · accepted
 
-Next to a TextField in one row, use shape="rounded" at the field size so corners and heights line up. Elsewhere keep the default pill.
+shape="rounded" (corners = the TextField radius at the button size) is a general option and may be used anywhere, with or without a field. The default stays pill.
 
-Why: Evgeny (t59u) asked for a button that is not fully rounded, with the same radii as the inputs. Where to use it is a proposal.
+Why: Evgeny (t60u): rounded buttons can be used anywhere. When a rounded button sits in a row with a field, take the field size so heights and corners line up (proposal).
 
-Correct — Rounded button next to a field, both 40: field “name@company.com” (40) · “Subscribe” (accent, 40, rounded)
+Correct — Rounded buttons on their own, in a dialog footer: “Cancel” (secondary, 40, rounded) · “Save” (accent, 40, rounded)
 
 ## Anti-patterns
 
@@ -234,19 +242,22 @@ By rule (live examples on /docs/button):
 - `button-loading-keeps-label` (RECOMMENDATION) — Label replaced: “Loading…” (primary, 40)
 - `button-skeleton-only-for-content` (RECOMMENDATION) — Skeleton after pressing Save: “Cancel” (secondary, 40) · (primary, 40, skeleton)
 - `button-icon-size-follows-text` (STRICT) — 24 px icon forced into a 40 px button: not rendered; the component sizes icons from button.size.N.icon.size.
-- `button-rounded-next-to-field` (RECOMMENDATION) — Pill next to a field: field “name@company.com” (40) · “Subscribe” (accent, 40, pill)
+- `button-high-contrast` (STRICT) — A hard-coded border color or shadow to make one button look high contrast: Not rendered: a class or style that sets colors or shadows on the button breaks the token contract; set data-mode=high-contrast on the theme root instead.
+- `button-shape-rounded-option` (RECOMMENDATION) — Custom corner radius on a button: Not rendered: a class that sets another radius breaks the token contract; use shape="pill" or shape="rounded".
 
 ## Agent instructions
 
 Must:
 - Run MCP check_violations with group before returning a button group.
 - Pick the gap token by size.
-- Use shape="rounded" when the button sits in one row with a TextField (proposal).
+- Leave high contrast to the theme: when data-mode=high-contrast is set, buttons use higher-contrast colors and harder shadows by themselves.
+- Use shape="rounded" wherever the design asks for corners like the inputs; it is allowed anywhere (Evgeny, t60u). In a row with a field, use the field size (proposal).
 
 Must not:
 - Place two emphasis buttons in one group.
 - Mix supporting styles in one group.
 - Resize icons inside a button; the size sets the icon (18 px with 13 px text).
+- Set colors, borders or shadows on a button to fake or switch off high contrast; the theme does it.
 
 Stop and ask when:
 - The design needs a button type, size, or icon that is not in components.json.

@@ -501,6 +501,21 @@
               }
             }
           }
+        },
+        "clear": {
+          "background": {
+            "color": {
+              "$type": "color",
+              "$value": "{color.neutral.700}",
+              "$description": "Clear circle fill in dark: solid gray, no transparency (Evgeny t66u). The mock draws bg inverse (neutral 25) at 20% over the dark field (bg.subtle, neutral 900), about #414143. The nearest solid neutral step is neutral 700 (#3c3d43).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "evgeny-t66u"
+                }
+              }
+            }
+          }
         }
       }
     }

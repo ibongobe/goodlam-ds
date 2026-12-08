@@ -165,7 +165,8 @@ export function DemoTextField({ f }: { f: DemoField }) {
         size={(f.size ?? "40") as TextFieldSize}
         iconBefore={icon(f.iconBefore)}
         slotBefore={icon(f.slotBefore)}
-        slotAfter={icon(f.slotAfter ?? f.iconAfter)}
+        slotAfter={icon(f.slotAfter)}
+        iconAfter={icon(f.iconAfter)}
       />
     </ForcedState>
   );
@@ -265,7 +266,7 @@ const PROPS: Array<[string, string, string, string]> = [
     "isPending",
     "boolean",
     "false",
-    "Loading: spinner in the slot-after place, aria-busy; the field stays editable and clear stays available.",
+    "Loading: spinner in the icon-after place, aria-busy; slot after and clear stay, the field stays editable.",
   ],
   [
     "isSkeleton",
@@ -280,16 +281,22 @@ const PROPS: Array<[string, string, string, string]> = [
     "Decorative leading icon (Tabler), text-field.size.N.icon.size.",
   ],
   [
+    "iconAfter",
+    "ReactNode",
+    "—",
+    "Decorative trailing icon (Tabler), the last element, for example the sample's arrow. Separate from slotAfter. Replaced by the spinner while loading.",
+  ],
+  [
     "slotBefore / slotAfter",
     "ReactNode",
     "—",
-    "Slots before and after the text (any node; the sample's arrow goes in slotAfter). The spinner takes the slot-after place while loading.",
+    "Slots before the text and after the clear button (any node: a unit, a badge). They stay while loading.",
   ],
   [
     "isClearable",
     "boolean",
     "true",
-    "Clear (x) button: shown when filled and focused or hovered; aria-label Clear; returns focus to the input (t59u).",
+    'Clear (x): a plain <button type="button" aria-label="Clear"> shown when filled and focused or hovered; 14 px light gray circle in a 24 × 24 px hit area; returns focus to the input (t59u, t60u).',
   ],
   [
     "size",
@@ -321,7 +328,9 @@ import { IconArrowLeft, IconWorldPin } from "@tabler/icons-react";
   placeholder="name@company.com"
   description="We send the invoice here."
   iconBefore={<IconWorldPin />}
-  slotAfter={<IconArrowLeft />}
+  slotBefore="https://"
+  slotAfter="USD"
+  iconAfter={<IconArrowLeft />}
   isInvalid={Boolean(error)}
   errorMessage={error}
 />
@@ -347,9 +356,11 @@ export function TextFieldShowcase() {
           variables generated from the JSON tokens. Source: Evgeny&apos;s Figma
           sample (default and focused field) and his t59u feedback (Inter, 13 px
           body text, page-colored fill in light, clear button, slots, Button
-          sizes); Figma component set TextField with 6 sizes × 7 states × 2
-          contents. Use the Theme and Mode switchers above for light, dark and
-          high contrast. Component status: placeholder (waiting for approval).
+          sizes) and t60u (13 px label, 24 px clear hit area, icon after
+          separate from slot after, light gray clear button); Figma component
+          set TextField with 6 sizes × 7 states × 2 contents. Use the Theme and
+          Mode switchers above for light, dark and high contrast. Component
+          status: placeholder (waiting for approval).
         </p>
         <div className="grid max-w-[560px] gap-6 sm:grid-cols-2">
           <TextField
@@ -362,7 +373,7 @@ export function TextFieldShowcase() {
             label="Search"
             defaultValue="invoice 2024"
             description="Hover or focus to see the clear button."
-            slotAfter={<IconArrowLeft />}
+            iconAfter={<IconArrowLeft />}
           />
         </div>
         <div className="mt-6 flex max-w-[560px] items-end gap-(--gd-button-group-gap-40)">
@@ -429,8 +440,8 @@ export function TextFieldShowcase() {
       <ShowcaseSection title="Rules">
         <p id="rules" className="mb-4 text-sm" style={muted}>
           STRICT rules fail MCP <code>check_violations</code> (input{" "}
-          <code>textField</code>). Accepted rules come from Evgeny (t57u, t59u);
-          the rest are proposals for review.
+          <code>textField</code>). Accepted rules come from Evgeny (t57u, t59u,
+          t60u); the rest are proposals for review.
         </p>
         <div className="space-y-6">
           {rules.map((r) => (
@@ -544,7 +555,7 @@ export function TextFieldShowcase() {
                           placeholder: "Search",
                           size,
                           iconBefore: "world",
-                          slotAfter: "arrow",
+                          iconAfter: "arrow",
                         }}
                       />
                     </td>
@@ -556,7 +567,7 @@ export function TextFieldShowcase() {
                           size,
                           state: "focus",
                           iconBefore: "world",
-                          slotAfter: "arrow",
+                          iconAfter: "arrow",
                         }}
                       />
                     </td>
@@ -574,6 +585,72 @@ export function TextFieldShowcase() {
         <p className="mt-4 text-xs" style={muted}>
           {sizeScale.notes}
         </p>
+      </ShowcaseSection>
+
+      <ShowcaseSection title="Icon after vs slot after">
+        <p className="mb-4 text-sm" style={muted}>
+          Element order (Figma node 111:578): icon before, slot before, text,
+          clear, slot after, icon after. <code>iconAfter</code> is a decorative
+          trailing icon; <code>slotAfter</code> takes any node and sits before
+          it, after the clear button. While loading the spinner takes the
+          icon-after place and slot after stays.
+        </p>
+        <div
+          id="icon-after-vs-slot-after"
+          className="grid max-w-[900px] gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {(
+            [
+              ["Icon after only", { iconAfter: "arrow" }],
+              ["Slot after only", { slotAfter: "USD" }],
+              [
+                "Both, filled and focused",
+                {
+                  slotAfter: "USD",
+                  iconAfter: "arrow",
+                  value: "120",
+                  state: "focus",
+                },
+              ],
+              [
+                "Both, loading",
+                {
+                  slotAfter: "USD",
+                  iconAfter: "arrow",
+                  value: "120",
+                  state: "loading",
+                },
+              ],
+              [
+                "Slot before and after",
+                {
+                  slotBefore: "https://",
+                  slotAfter: ".com",
+                  iconBefore: "world",
+                  value: "goodlam",
+                },
+              ],
+              [
+                "Clear, hovered",
+                {
+                  slotAfter: "USD",
+                  iconAfter: "arrow",
+                  value: "120",
+                  state: "hover",
+                },
+              ],
+            ] as Array<[string, DemoField]>
+          ).map(([title, f]) => (
+            <div key={title}>
+              <div className="mb-2 text-xs font-medium" style={muted}>
+                {title}
+              </div>
+              <DemoTextField
+                f={{ ariaLabel: title, placeholder: "Amount", ...f }}
+              />
+            </div>
+          ))}
+        </div>
       </ShowcaseSection>
 
       <ShowcaseSection title="States × content">
@@ -623,7 +700,7 @@ export function TextFieldShowcase() {
                               : undefined,
                           state,
                           iconBefore: "world",
-                          slotAfter: "arrow",
+                          iconAfter: "arrow",
                         }}
                       />
                     </td>

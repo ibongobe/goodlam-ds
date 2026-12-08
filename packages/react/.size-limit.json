@@ -9,7 +9,14 @@
   {
     "name": "TextField",
     "path": "dist/text-field.js",
-    "limit": "24 kB",
+    "limit": "20 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Textarea",
+    "path": "dist/textarea.js",
+    "limit": "20 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
   }

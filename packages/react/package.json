@@ -16,6 +16,10 @@
     "./text-field": {
       "types": "./dist/text-field.d.ts",
       "import": "./dist/text-field.js"
+    },
+    "./textarea": {
+      "types": "./dist/textarea.d.ts",
+      "import": "./dist/textarea.js"
     }
   },
   "files": [

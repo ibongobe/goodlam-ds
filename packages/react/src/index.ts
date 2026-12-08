@@ -14,3 +14,10 @@ export {
   textField as textFieldStyles,
   textFieldVars,
 } from "./text-field";
+export {
+  TextArea,
+  type TextAreaProps,
+  type TextAreaSize,
+  textArea as textAreaStyles,
+  textAreaVars,
+} from "./textarea";

@@ -151,17 +151,53 @@
               "button": {
                 "type": "object",
                 "additionalProperties": {
-                  "anyOf": [{ "type": "number" }, { "type": "string" }]
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
                 }
               },
               "textField": {
                 "type": "object",
                 "additionalProperties": {
-                  "anyOf": [{ "type": "number" }, { "type": "string" }]
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "textArea": {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
                 }
               }
             }
           }
+        },
+        "iconLabelGapRule": {
+          "type": "string"
+        },
+        "label": {
+          "type": "object"
+        },
+        "clear": {
+          "type": "object"
         }
       }
     }
@@ -353,6 +389,15 @@
               "type": "string"
             },
             "clear": {
+              "type": "string"
+            },
+            "handle": {
+              "type": "string"
+            },
+            "counter": {
+              "type": "string"
+            },
+            "motion": {
               "type": "string"
             }
           }

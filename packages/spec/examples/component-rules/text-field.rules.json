@@ -8,7 +8,7 @@
   },
   "componentId": "text-field",
   "purpose": {
-    "summary": "Single-line text input with a label, helper text, an optional leading icon, slot before, slot after and a clear button. Sizes 48, 44, 40 (default), 36, 32, 28. States: default, hover, focus, loading, skeleton, disabled, danger.",
+    "summary": "Single-line text input with a label, helper text, an optional leading icon, slot before, a clear button, slot after and a trailing icon. Sizes 48, 44, 40 (default), 36, 32, 28. States: default, hover, focus, loading, skeleton, disabled, danger.",
     "whenToUse": [
       "Single-line text entry in forms and settings: names, emails, IDs, URLs, search terms.",
       "When the user types a value rather than picking it from a list."
@@ -16,7 +16,7 @@
   },
   "whenNotToUse": [
     {
-      "case": "Multi-line text such as comments or descriptions (no TextArea component yet, stop and ask)."
+      "case": "Multi-line text such as comments or descriptions: use the Textarea (see text-area.rules.md)."
     },
     {
       "case": "Choosing from a fixed list of options (no Select or ComboBox component yet, stop and ask)."
@@ -82,13 +82,20 @@
       "status": "proposal",
       "severity": "error",
       "summary": "Fields in one form row, and the buttons in that row, use one size."
+    },
+    {
+      "id": "text-field-high-contrast",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows. The TextField follows the theme: never set colors, borders or shadows on it to fake or to switch off high contrast."
     }
   ],
   "agentInstructions": {
     "must": [
       "Give every field an accessible name: a visible label, or aria-label when the design has no visible label.",
       "Pass isInvalid together with an errorMessage that says how to fix the value (proposal).",
-      "Use Tabler icons in iconBefore, slotBefore and slotAfter.",
+      "Use Tabler icons in iconBefore, iconAfter, slotBefore and slotAfter.",
       "Pick the field size from the row: the same size as the other fields and buttons in it (proposal)."
     ],
     "mustNot": [
@@ -96,8 +103,8 @@
       "Use the placeholder as the only label (proposal)."
     ],
     "stopWhen": [
-      "The design needs a size outside 48-28, a multi-line field, or an action inside the field (other than clear).",
-      "Spacing between stacked fields is needed: there is no token for it yet.",
+      "The design needs a size outside 48-28 or an action inside the field (other than clear).",
+      "Spacing between stacked fields is needed beyond the accepted 16 px (see form-layout.rules.md); the other gaps are proposals.",
       "The label, helper or error copy is not provided and cannot be taken from the product copy."
     ]
   },
@@ -131,7 +138,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "Icons in the field use the icon size of the field size: 18 px with 13 px text (sizes 40, 36, 32). Do not resize icons inside the field.",
-      "rationale": "Evgeny (t59u): 13 pt text pairs with an 18 px icon. The 16 px (11 px text, size 28) and 20 px (15 px text, sizes 48 and 44) pairs keep the same ratio (proposal).",
+      "rationale": "Evgeny (t59u): 13 pt text pairs with an 18 px icon. The 16 px (11 px text, size 28) and 20 px (15 px text, sizes 48 and 44) pairs keep the same ratio; Evgeny accepted them (t60u).",
       "mcpCheck": "text-field-icon-size-follows-text",
       "do": {
         "label": "18 px icon in a 40 px field",
@@ -199,8 +206,8 @@
       "class": "recommendation",
       "status": "accepted",
       "severity": "warning",
-      "summary": "A filled field shows the clear (x) button while it is focused or hovered. Keep it on (isClearable, default true); turn it off only where clearing makes no sense, such as a read-only value (proposal).",
-      "rationale": "Evgeny (t59u): add a clear button to the filled field on focus and hover.",
+      "summary": "A filled field shows the clear (x) button while it is focused or hovered, and only when there is a value to erase. Keep it on (isClearable, default true); turn it off only where clearing makes no sense, such as a read-only value (proposal).",
+      "rationale": "Evgeny (t59u, t60u): the clear button sits after the text, appears when there is something to erase (on focus or hover), is a light gray 14 px circle with a 24 x 24 px hit area, and is a plain button with aria-label Clear.",
       "do": {
         "label": "Filled and focused: clear button visible",
         "fields": [
@@ -369,8 +376,8 @@
       "class": "recommendation",
       "status": "proposal",
       "severity": "warning",
-      "summary": "iconBefore is a decorative hint (for example, a globe for a website). Slot before and slot after take any node; for an action in a slot (for example, the trailing arrow as a submit button), stop and ask.",
-      "rationale": "iconBefore is hidden from assistive tech and has no press behavior. Whether the sample's trailing arrow is an action is still open.",
+      "summary": "iconBefore and iconAfter are decorative hints (for example, a globe for a website, an arrow at the end). Slot before and slot after take any node; for an action in a slot or in the trailing icon (for example, the arrow as a submit button), stop and ask.",
+      "rationale": "iconBefore and iconAfter are hidden from assistive tech and have no press behavior. Whether the sample's trailing arrow is an action is still open.",
       "do": {
         "label": "Globe icon for a website field",
         "fields": [
@@ -389,6 +396,58 @@
             "placeholder": "example.com",
             "slotAfter": "arrow",
             "notes": "Pressing the arrow does nothing, and it has no accessible name."
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-field-high-contrast",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows. The TextField follows the theme: never set colors, borders or shadows on it to fake or to switch off high contrast.",
+      "rationale": "Evgeny (t60u): high contrast is an accessibility mode of the whole theme (data-mode=high-contrast on the root), not a per-component prop. In the theme the field stroke becomes fg.color.muted (3:1 or more), the clear circle becomes the solid fg.color.muted (the x then reads at 3:1 or more), and the roles for text, helper and placeholder follow the HC theme. The exact HC values are derived (t60u) and wait for review.",
+      "mcpCheck": "text-field-high-contrast",
+      "do": {
+        "label": "Plain field; the theme switches it to high contrast",
+        "fields": [
+          {
+            "label": "Email",
+            "placeholder": "name@company.com"
+          }
+        ]
+      },
+      "dont": {
+        "label": "A hard-coded border color or shadow to make one field look high contrast",
+        "notes": "Not rendered: a class or style that sets colors or shadows on the field breaks the token contract; set data-mode=high-contrast on the theme root instead."
+      }
+    },
+    {
+      "id": "text-field-icon-after-vs-slot-after",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Use iconAfter for a decorative trailing icon (arrow, chevron) and slotAfter for content (unit text, a badge, a small control). Do not put a plain icon in slotAfter, and do not put a unit or a badge in iconAfter.",
+      "rationale": "Evgeny (t60u) split them in Figma (node 111:578): slot after is a slot after the clear button, icon after is the last element and is sized by the field icon size. The split of roles is derived and waits for review.",
+      "do": {
+        "label": "Unit in slot after, arrow as icon after",
+        "fields": [
+          {
+            "label": "Amount",
+            "value": "120",
+            "slotAfter": "USD",
+            "iconAfter": "arrow"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Arrow in slot after",
+        "fields": [
+          {
+            "label": "Amount",
+            "value": "120",
+            "slotAfter": "arrow",
+            "notes": "A plain icon belongs in iconAfter, which sizes it and hides it from assistive tech."
           }
         ]
       }

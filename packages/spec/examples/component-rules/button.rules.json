@@ -4,7 +4,7 @@
     "documentType": "component-rules",
     "version": "0.1.0",
     "status": "proposal",
-    "notes": "Machine mirror of packages/spec/rules/button.rules.md, which is the source of truth for button placement rules (allowed, forbidden, anti-patterns). Used by MCP check_violations (input: group) and by the live Do / Don't examples in the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny (t34u, t44u, t47u). The default size 40 is accepted (t47u); the rest of the size and variant usage rows are proposals for review. Button styles live in tokens and components.json, not here. t59u: icon size follows text (accepted), shape rounded next to a TextField (proposal)."
+    "notes": "Machine mirror of packages/spec/rules/button.rules.md, which is the source of truth for button placement rules (allowed, forbidden, anti-patterns). Used by MCP check_violations (input: group) and by the live Do / Don't examples in the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny (t34u, t44u, t47u). The default size 40 is accepted (t47u); the rest of the size and variant usage rows are proposals for review. Button styles live in tokens and components.json, not here. t59u: icon size follows text (accepted), shape rounded next to a TextField (proposal). t60u: shape rounded is a general option (accepted); icon-to-label distance reduced (about 8 px at size 40)."
   },
   "componentId": "button",
   "purpose": {
@@ -113,18 +113,27 @@
       "status": "accepted",
       "severity": "error",
       "summary": "Icons in a Button use the icon size of the button size: 18 px with 13 px text (sizes 40, 36, 32). Do not resize icons."
+    },
+    {
+      "id": "button-high-contrast",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows. The Button follows the theme: never set colors, borders or shadows on it to fake or to switch off high contrast."
     }
   ],
   "agentInstructions": {
     "must": [
       "Run MCP check_violations with group before returning a button group.",
       "Pick the gap token by size.",
-      "Use shape=\"rounded\" when the button sits in one row with a TextField (proposal)."
+      "Leave high contrast to the theme: when data-mode=high-contrast is set, buttons use higher-contrast colors and harder shadows by themselves.",
+      "Use shape=\"rounded\" wherever the design asks for corners like the inputs; it is allowed anywhere (Evgeny, t60u). In a row with a field, use the field size (proposal)."
     ],
     "mustNot": [
       "Place two emphasis buttons in one group.",
       "Mix supporting styles in one group.",
-      "Resize icons inside a button; the size sets the icon (18 px with 13 px text)."
+      "Resize icons inside a button; the size sets the icon (18 px with 13 px text).",
+      "Set colors, borders or shadows on a button to fake or switch off high contrast; the theme does it."
     ],
     "stopWhen": [
       "The design needs a button type, size, or icon that is not in components.json.",
@@ -454,6 +463,34 @@
       }
     },
     {
+      "id": "button-high-contrast",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows. The Button follows the theme: never set colors, borders or shadows on it to fake or to switch off high contrast.",
+      "rationale": "Evgeny (t60u): high contrast is an accessibility mode of the whole theme (data-mode=high-contrast on the root), not a per-component prop. In the theme the outline button border becomes fg.color.muted (hover fg.color.secondary, pressed fg.color.default); the other button colors follow the HC roles. The exact HC values are derived (t60u) and wait for review.",
+      "do": {
+        "label": "Plain buttons; the theme switches them to high contrast",
+        "buttons": [
+          {
+            "variant": "outline",
+            "size": "40",
+            "label": "Cancel"
+          },
+          {
+            "variant": "accent",
+            "size": "40",
+            "label": "Save"
+          }
+        ]
+      },
+      "dont": {
+        "label": "A hard-coded border color or shadow to make one button look high contrast",
+        "buttons": [],
+        "notes": "Not rendered: a class or style that sets colors or shadows on the button breaks the token contract; set data-mode=high-contrast on the theme root instead."
+      }
+    },
+    {
       "id": "button-group-emphasis-placement",
       "class": "recommendation",
       "status": "proposal",
@@ -759,46 +796,33 @@
       }
     },
     {
-      "id": "button-rounded-next-to-field",
+      "id": "button-shape-rounded-option",
       "class": "recommendation",
-      "status": "proposal",
+      "status": "accepted",
       "severity": "warning",
-      "summary": "Next to a TextField in one row, use shape=\"rounded\" at the field size so corners and heights line up. Elsewhere keep the default pill.",
-      "rationale": "Evgeny (t59u) asked for a button that is not fully rounded, with the same radii as the inputs. Where to use it is a proposal.",
+      "summary": "shape=\"rounded\" (corners = the TextField radius at the button size) is a general option and may be used anywhere, with or without a field. The default stays pill.",
+      "rationale": "Evgeny (t60u): rounded buttons can be used anywhere. When a rounded button sits in a row with a field, take the field size so heights and corners line up (proposal).",
       "do": {
-        "label": "Rounded button next to a field, both 40",
-        "fields": [
-          {
-            "ariaLabel": "Email",
-            "placeholder": "name@company.com",
-            "size": "40"
-          }
-        ],
+        "label": "Rounded buttons on their own, in a dialog footer",
         "buttons": [
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Cancel",
+            "shape": "rounded"
+          },
           {
             "variant": "accent",
             "size": "40",
-            "label": "Subscribe",
+            "label": "Save",
             "shape": "rounded"
           }
         ]
       },
       "dont": {
-        "label": "Pill next to a field",
-        "fields": [
-          {
-            "ariaLabel": "Email",
-            "placeholder": "name@company.com",
-            "size": "40"
-          }
-        ],
-        "buttons": [
-          {
-            "variant": "accent",
-            "size": "40",
-            "label": "Subscribe"
-          }
-        ]
+        "label": "Custom corner radius on a button",
+        "buttons": [],
+        "notes": "Not rendered: a class that sets another radius breaks the token contract; use shape=\"pill\" or shape=\"rounded\"."
       }
     }
   ],

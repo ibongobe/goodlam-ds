@@ -14,7 +14,7 @@ Use only these documents, in `@goodlam/spec`:
 - `examples/anti-slop.json`
 - `examples/reasoning.json`
 - `examples/component-rules/<id>.rules.json` (machine mirror of the rules MD)
-- `rules/<id>.rules.md` — **source of truth for placement rules** (when to use, allowed, forbidden, recommendations, anti-patterns) for humans and agents, for example `rules/button.rules.md` (served at `/rules/button.rules.md`) and `rules/text-field.rules.md` (served at `/rules/text-field.rules.md`)
+- `rules/<id>.rules.md` — **source of truth for placement rules** (when to use, allowed, forbidden, recommendations, anti-patterns) for humans and agents, for example `rules/button.rules.md` (served at `/rules/button.rules.md`) `rules/text-field.rules.md` (served at `/rules/text-field.rules.md`) and `rules/form-layout.rules.md` (form layout, served at `/rules/form-layout.rules.md`)
 
 CSS and TypeScript in `@goodlam/tokens/generated` are outputs. After a JSON change, run `pnpm --filter @goodlam/tokens generate`. Do not edit generated files by hand.
 
@@ -75,9 +75,14 @@ One table drives Button and TextField: component size → text → icon → padd
 
 - Font family is Inter everywhere (Evgeny, t59u).
 - Body text is 13 px (`typography.size.body-secondary`, Evgeny, t59u). The other body steps follow it: micro 9/14, small 11/18, body 13/20, primary 15/22, marketing 17/24. Odd font sizes live in base `font.size.*`, not on the spacing size scale.
-- **13 px text pairs with an 18 px icon** (Evgeny, t59u). 11 px text → 16 px icon and 15 px text → 20 px icon keep the same ratio (proposal).
+- **13 px text pairs with an 18 px icon** (Evgeny, t59u). 11 px text → 16 px icon and 15 px text → 20 px icon keep the same ratio (accepted by Evgeny, t60u). Paddings and radii per size are accepted too (t60u). The label is 13/20 at every size; the helper stays 11/18.
 - Do not resize icons inside a component; the size sets the icon (`button-icon-size-follows-text`, `text-field-icon-size-follows-text`, STRICT).
-- TextField uses the Button heights 48, 44, 40, 36, 32, 28 (default 40). Fields and buttons in one form row use one size (proposal). A button in one row with a field uses `shape="rounded"`, which has the field radius of the same size (proposal).
+- TextField uses the Button heights 48, 44, 40, 36, 32, 28 (default 40). Fields and buttons in one form row use one size (proposal). Button `shape="rounded"` has the field radius of the same size and may be used anywhere (Evgeny, t60u).
+- The icon sits closer to the label in a Button: distance = `gap` + label padding, about 8 px at size 40 (Evgeny, t60u; was 14). Gap tokens: 2, 2, 2, 2, 2, 0 for sizes 48, 44, 40, 36, 32, 28 (only 40 is Evgeny's value).
+- TextField element order (Figma node 111:578): icon before, slot before, input, clear, slot after, icon after. `iconAfter` (decorative icon) and `slotAfter` (any node) are separate.
+- **Textarea** (`rules/text-area.rules.md`, t68u): the TextField, taller. Same sizes, paddings, radius and type (`text-area.size.N` aliases `text-field.size.N`; the block padding equals the field padding). Height range `text-area.height.min` 80 px to `text-area.height.max` 256 px (proposal), set by the user with a drag handle at the bottom-right (a focusable separator; ArrowUp / ArrowDown / Home / End). `maxLength` shows a counter at the right of the helper row (`42/200`); it is a soft limit that turns the counter and the field danger when exceeded (`isLimitEnforced` also sets the native limit). The label is optional (`isLabelHidden`, or `aria-label`). Colors and strokes animate through the motion tokens (`text-area.transition.*`). Import `@goodlam/react/textarea`.
+- **Form layout** (`rules/form-layout.rules.md`, t60u, t66u): 16 px (`form.gap.vertical`) vertical between stacked inputs and text, measured between whole field blocks including helper text; input + button in a row: the button group gap (`form.gap.row` = `button.group.gap.N`, 8 px at 40); input + text in a row: at least 16 px (`form.gap.input-text`); last field to form actions 32 px (`form.gap.actions`); sections 32 px (`form.gap.section`); a button in a row always aligns to the field box, never to the label (STRICT).
+- **High contrast** (t60u): when high contrast mode is enabled (it applies to the whole theme at the top level, `data-mode="high-contrast"`), components use higher-contrast colors and harder shadows. TextField and Button follow it through theme tokens (`layers.component` in the HC theme files); never set colors, borders or shadows on a component to fake or to switch it off. The HC component values are derived and wait for review.
 
 | Size | Text | Icon | Button padding | TextField padding | Radius (field, button rounded) |
 | --- | --- | --- | --- | --- | --- |
@@ -91,7 +96,7 @@ One table drives Button and TextField: component size → text → icon → padd
 ## Icons
 
 - The icon set is **Tabler Icons**, package `@tabler/icons-react` (Evgeny, t46u). It is recorded in `components.json` (top-level `icons`).
-- Icon slots (for example Button `iconBefore` / `iconAfter`, TextField `iconBefore` / `slotBefore` / `slotAfter`) accept any React node. Pass Tabler icons, for example `<IconPlus />`.
+- Icon slots (for example Button `iconBefore` / `iconAfter`, TextField `iconBefore` / `iconAfter` / `slotBefore` / `slotAfter`) accept any React node. Pass Tabler icons, for example `<IconPlus />`.
 - `@tabler/icons-react` is an optional peer dependency of `@goodlam/react`: it is not bundled, and consumers install it only when they use icons.
 
 ## Checks

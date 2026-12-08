@@ -4271,5 +4271,81 @@
         }
       }
     }
+  },
+  "motion": {
+    "$description": "Motion primitives (accepted by Evgeny, t62u follow-up). Design tokens, not a user-facing setting: components animate only through them. Standard easing is for color and state changes (hover, pressed, focus, disabled, checked fills); emphasized easing is for movement and appearance (switch thumb, check mark and radio dot pop-in, badge and popover enter). prefers-reduced-motion: reduce collapses every duration to 0ms in the generated CSS.",
+    "duration": {
+      "fast": {
+        "$type": "duration",
+        "$value": {
+          "value": 120,
+          "unit": "ms"
+        },
+        "$description": "Fast: hover, pressed and focus color changes, state-layer fades.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "evgeny-t62u",
+            "layer": "base",
+            "status": "accepted"
+          }
+        }
+      },
+      "base": {
+        "$type": "duration",
+        "$value": {
+          "value": 200,
+          "unit": "ms"
+        },
+        "$description": "Base: control state changes (check mark, radio dot, switch thumb, badge appearance).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "evgeny-t62u",
+            "layer": "base",
+            "status": "accepted"
+          }
+        }
+      },
+      "slow": {
+        "$type": "duration",
+        "$value": {
+          "value": 320,
+          "unit": "ms"
+        },
+        "$description": "Slow: larger content changes (avatar image fade-in).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "evgeny-t62u",
+            "layer": "base",
+            "status": "accepted"
+          }
+        }
+      }
+    },
+    "easing": {
+      "standard": {
+        "$type": "cubicBezier",
+        "$value": [0.2, 0, 0, 1],
+        "$description": "Standard: quick start, soft stop. For color and state changes (hover, pressed, focus, disabled, checked fills).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "evgeny-t62u",
+            "layer": "base",
+            "status": "accepted"
+          }
+        }
+      },
+      "emphasized": {
+        "$type": "cubicBezier",
+        "$value": [0.3, 1.4, 0.6, 1],
+        "$description": "Emphasized: a small overshoot. For movement and appearance (switch thumb, check mark and radio dot pop-in, badge and popover enter).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "evgeny-t62u",
+            "layer": "base",
+            "status": "accepted"
+          }
+        }
+      }
+    }
   }
 }

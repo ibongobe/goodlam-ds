@@ -216,7 +216,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
     "get_component_rules",
     {
       description:
-        "Return one component's placement rules and API contract: the agent rules MD (packages/spec/rules/<id>.rules.md, the source of truth for placement: when to use, allowed, forbidden STRICT, recommendations, anti-patterns), its machine JSON mirror (component-rules/<id>.rules.json), the components.json entry (anatomy, variants and defaults, states, token bindings, a11y, package import), and for Button and TextField the shared size table (sizeScale: size -> text -> icon -> padding -> radius). Use `include` to return only some parts. Unknown component: stop-on-missing-data with the list of known components.",
+        "Return one component's (or the form-layout pattern's) placement rules and API contract: the agent rules MD (packages/spec/rules/<id>.rules.md, the source of truth for placement: when to use, allowed, forbidden STRICT, recommendations, anti-patterns), its machine JSON mirror (component-rules/<id>.rules.json), the components.json entry (anatomy, variants and defaults, states, token bindings, a11y, package import), and for Button and TextField the shared size table (sizeScale: size -> text -> icon -> padding -> radius). Use `include` to return only some parts. Unknown component: stop-on-missing-data with the list of known components.",
       inputSchema: z.object({
         component: z.string().describe("Component id, for example button"),
         include: z
@@ -276,7 +276,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
     "check_violations",
     {
       description:
-        "Check current component tokens, and an optional proposed alias or raw value, against accepted anti-slop and layering rules (components alias base or role; scenarios use components or role, never base). With `group`, check a button group against the STRICT rules in component-rules/button.rules.json (one emphasis per group, emphasis companions, single supporting style, same size, gap token by size, one danger, one loading). Icon-only buttons are allowed. With `textField`, check a TextField against the STRICT rules in component-rules/text-field.rules.json (designed sizes 48-28, icon size follows text, same size in a form row). Buttons in `group` may pass iconSize (button-icon-size-follows-text). Does not invent a fix.",
+        "Check current component tokens, and an optional proposed alias or raw value, against accepted anti-slop and layering rules (components alias base or role; scenarios use components or role, never base). With `group`, check a button group against the STRICT rules in component-rules/button.rules.json (one emphasis per group, emphasis companions, single supporting style, same size, gap token by size, one danger, one loading). Icon-only buttons are allowed. With `textField`, check a TextField against the STRICT rules in component-rules/text-field.rules.json (designed sizes 48-28, icon size follows text, same size in a form row). Buttons in `group` may pass iconSize (button-icon-size-follows-text). With `formLayout`, check the gaps of a vertical form (16 px between inputs and text, form.gap.vertical), a horizontal row (input + button: button group gap; input + text: at least 16 px), the actions and section gaps (32 px) and the row alignment (button to the field box, STRICT). Does not invent a fix.",
       inputSchema: z.object({
         tokenPath: z.string().optional(),
         alias: z
@@ -354,10 +354,93 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
           })
           .optional()
           .describe("A TextField to check against the STRICT TextField rules"),
+        textArea: z
+          .object({
+            size: z
+              .string()
+              .optional()
+              .describe("Textarea size: 48, 44, 40, 36, 32, or 28"),
+            cssHeight: z
+              .union([z.string(), z.number()])
+              .optional()
+              .describe(
+                "Any height, min-height, max-height or rows set with CSS on the field",
+              ),
+            minHeight: z.number().optional().describe("minHeight prop, px"),
+            maxHeight: z.number().optional().describe("maxHeight prop, px"),
+            hasLabel: z
+              .boolean()
+              .optional()
+              .describe("A visible or visually hidden label is present"),
+            ariaLabel: z.boolean().optional().describe("aria-label is present"),
+            customCounter: z
+              .boolean()
+              .optional()
+              .describe("A limit is shown without the maxLength prop"),
+            customTransition: z
+              .boolean()
+              .optional()
+              .describe("Own transition, animation, duration or easing"),
+            highContrastOverride: z
+              .boolean()
+              .optional()
+              .describe(
+                "Colors, borders or shadows set on the field to fake high contrast",
+              ),
+          })
+          .optional()
+          .describe("A Textarea to check against the STRICT Textarea rules"),
+        formLayout: z
+          .object({
+            direction: z.enum(["vertical", "horizontal"]).optional(),
+            between: z
+              .enum(["input-button", "input-text"])
+              .optional()
+              .describe(
+                "In a horizontal row: input + button (button group gap) or input + text (at least 16 px)",
+              ),
+            size: z
+              .string()
+              .optional()
+              .describe("Size of the field and button in a row (default 40)"),
+            gaps: z
+              .array(z.union([z.string(), z.number()]))
+              .optional()
+              .describe(
+                "Gaps between stacked inputs and text, px or {form.gap.vertical}",
+              ),
+            actionsGap: z
+              .union([z.string(), z.number()])
+              .optional()
+              .describe("Gap from the last field to the form actions (32 px)"),
+            sectionGap: z
+              .union([z.string(), z.number()])
+              .optional()
+              .describe("Gap between form sections (32 px)"),
+            buttonAlignment: z
+              .enum(["field-box", "label", "block"])
+              .optional()
+              .describe(
+                "In a row, what the button is aligned to; only field-box is allowed (STRICT)",
+              ),
+          })
+          .optional()
+          .describe(
+            "A form layout to check against the STRICT form-layout rule",
+          ),
       }),
       ...readOnly,
     },
-    async ({ tokenPath, alias, rawValue, scope, group, textField }) =>
+    async ({
+      tokenPath,
+      alias,
+      rawValue,
+      scope,
+      group,
+      textField,
+      textArea,
+      formLayout,
+    }) =>
       jsonResult(
         checkViolations(catalog, {
           tokenPath,
@@ -366,6 +449,8 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
           scope,
           group,
           textField,
+          textArea,
+          formLayout,
         }),
       ),
   );

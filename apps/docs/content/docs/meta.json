@@ -13,6 +13,8 @@
     "button",
     "button-rules",
     "text-field",
+    "textarea",
+    "form-layout",
     "principles",
     "agents",
     "anti-slop",

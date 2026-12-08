@@ -230,7 +230,7 @@ export function getComponentRules(
   };
 }
 
-const SIZED = new Set(["button", "text-field"]);
+const SIZED = new Set(["button", "text-field", "text-area"]);
 
 type SizeRow = { icon?: number };
 /** Icon size (px) for a component size from components.json sizeScale. */
@@ -581,6 +581,242 @@ export function checkTextField(
   return v;
 }
 
+export type TextAreaInput = {
+  /** Textarea size: 48, 44, 40, 36, 32, or 28 (t68u: the TextField sizes). */
+  size?: string;
+  /** Any custom height, min-height, max-height or rows applied with CSS on top of the component. */
+  cssHeight?: string | number;
+  /** minHeight prop, px. */
+  minHeight?: number;
+  /** maxHeight prop, px. */
+  maxHeight?: number;
+  /** A visible label (or a hidden one with isLabelHidden) is present. */
+  hasLabel?: boolean;
+  /** aria-label is present. */
+  ariaLabel?: boolean;
+  /** A character limit is shown with something other than the maxLength prop (a hand-made counter or a count in the helper). */
+  customCounter?: boolean;
+  /** Own transition, animation, duration or easing set on the field. */
+  customTransition?: boolean;
+  /** Colors, borders or shadows set on the field to fake or switch off high contrast. */
+  highContrastOverride?: boolean;
+};
+
+/**
+ * STRICT Textarea rules from component-rules/text-area.rules.json (t68u).
+ * Rule ids match the prohibitions in that file; each violation uses the
+ * severity declared there.
+ */
+export function checkTextArea(
+  catalog: Catalog,
+  area: TextAreaInput,
+): Violation[] {
+  const v: Violation[] = [];
+  const rules = catalog.componentRules["text-area"];
+  const strict = new Map(
+    (Array.isArray(rules?.prohibitions) ? rules.prohibitions : [])
+      .filter(isObject)
+      .map(
+        (r) =>
+          [
+            String(r.id),
+            r.severity === "warning" ? "warning" : "error",
+          ] as const,
+      ),
+  );
+  const push = (rule: string, message: string) => {
+    const severity = strict.get(rule);
+    if (severity) v.push({ rule, severity, message });
+  };
+  const component = findComponent(catalog, "text-area") as
+    | { variants?: { size?: { values?: string[] } } }
+    | undefined;
+  const sizes = component?.variants?.size?.values ?? [];
+  if (area.size !== undefined && !sizes.includes(String(area.size)))
+    push(
+      "text-area-designed-sizes",
+      `Textarea size "${area.size}" is not designed. Use ${sizes.join(", ")}.`,
+    );
+  if (area.cssHeight !== undefined)
+    push(
+      "text-area-height-range",
+      `Height "${area.cssHeight}" set with CSS. Use the minHeight, maxHeight and defaultHeight props or the text-area.height.* tokens; the handle needs the range.`,
+    );
+  if (
+    area.minHeight !== undefined &&
+    area.maxHeight !== undefined &&
+    area.minHeight > area.maxHeight
+  )
+    push(
+      "text-area-height-range",
+      `minHeight ${area.minHeight} is larger than maxHeight ${area.maxHeight}.`,
+    );
+  if (area.hasLabel === false && !area.ariaLabel)
+    push(
+      "text-area-accessible-name",
+      "The Textarea has no accessible name. Add a label (isLabelHidden hides it visually) or aria-label; the placeholder is not a name.",
+    );
+  if (area.customCounter)
+    push(
+      "text-area-counter-from-max-length",
+      "A character limit is shown without the maxLength prop. Use maxLength: the counter, the danger color and the screen-reader text come with it.",
+    );
+  if (area.customTransition)
+    push(
+      "text-area-motion-tokens",
+      "Own transition, animation, duration or easing on the Textarea. Animate only through text-area.transition.* (the motion tokens).",
+    );
+  if (area.highContrastOverride)
+    push(
+      "text-area-high-contrast",
+      "Colors, borders or shadows set on the Textarea to fake or switch off high contrast. Set data-mode=high-contrast on the theme root instead.",
+    );
+  return v;
+}
+
+export type FormLayoutInput = {
+  /** Vertical: stacked inputs and text (16 px). Horizontal: an input next to a button or text (t66u). */
+  direction?: "vertical" | "horizontal";
+  /** What the gap separates in a horizontal row: input + button (button group gap) or input + text (at least 16 px). */
+  between?: "input-button" | "input-text";
+  /** Size of the field and button in a row; picks the button group gap (default 40). */
+  size?: string;
+  /** Gaps: px numbers, "16px", or a form token such as {form.gap.vertical}. */
+  gaps?: Array<string | number>;
+  /** Gap from the last field to the form actions below it (accepted 32 px, t66u). */
+  actionsGap?: string | number;
+  /** Gap between form sections (accepted 32 px, t66u). */
+  sectionGap?: string | number;
+  /** In a row: what the button is aligned to. Only "field-box" is allowed (STRICT, t66u). */
+  buttonAlignment?: "field-box" | "label" | "block";
+};
+
+/**
+ * Form layout rules from component-rules/form-layout.rules.json:
+ * - vertical: 16 px (form.gap.vertical) between whole field blocks (STRICT, accepted t60u/t66u);
+ * - horizontal input + button: the button group gap of the size (form.gap.row, 8 px at 40);
+ * - horizontal input + text: at least 16 px (form.gap.input-text);
+ * - last field to actions and between sections: 32 px (form.gap.actions, form.gap.section);
+ * - row alignment: a button aligns to the field box, never to the label (STRICT).
+ * Values and tokens come from the rules JSON `layout` block.
+ */
+export function checkFormLayout(
+  catalog: Catalog,
+  form: FormLayoutInput,
+): Violation[] {
+  const v: Violation[] = [];
+  const rules = catalog.componentRules["form-layout"];
+  const rulesList = (
+    Array.isArray(rules?.groupRules) ? rules.groupRules : []
+  ).filter(isObject);
+  const status = (id: string) =>
+    rulesList.find((r) => r.id === id)?.status === "accepted"
+      ? "error"
+      : "warning";
+  type L = { value?: number; token?: string };
+  const layout = (isObject(rules?.layout) ? rules.layout : {}) as Record<
+    string,
+    L
+  >;
+  const toPx = (gap: string | number) =>
+    typeof gap === "number" ? gap : Number.parseFloat(String(gap));
+  const matches = (gap: string | number, token: string) =>
+    typeof gap === "string" && gap.trim() === token;
+
+  if (form.direction !== "horizontal") {
+    const want = layout.verticalGap?.value ?? 16;
+    const token = layout.verticalGap?.token ?? "{form.gap.vertical}";
+    for (const gap of form.gaps ?? []) {
+      if (matches(gap, token) || toPx(gap) === want) continue;
+      v.push({
+        rule: "form-layout-vertical-gap",
+        severity: "error",
+        message: `Vertical form gap "${gap}". Use ${want} px (${token}) between inputs and text, measured between whole field blocks.`,
+      });
+    }
+  } else if (form.between === "input-text") {
+    const want = layout.inputTextRowGap?.value ?? 16;
+    const token = layout.inputTextRowGap?.token ?? "{form.gap.input-text}";
+    for (const gap of form.gaps ?? []) {
+      if (matches(gap, token) || toPx(gap) >= want) continue;
+      v.push({
+        rule: "form-layout-input-text-row",
+        severity: status("form-layout-input-text-row"),
+        message: `Input + text in a row: gap "${gap}" is below the minimum ${want} px (${token}).`,
+      });
+    }
+  } else if (form.between === "input-button") {
+    const size = String(form.size ?? "40");
+    const groupToken = `{button.group.gap.${size}}`;
+    const groupPx = tokenPx(catalog, `button.group.gap.${size}`);
+    for (const gap of form.gaps ?? []) {
+      if (matches(gap, groupToken) || matches(gap, "{form.gap.row}")) continue;
+      if (groupPx !== undefined && toPx(gap) === groupPx) continue;
+      v.push({
+        rule: "form-layout-row-gap",
+        severity: status("form-layout-row-gap"),
+        message: `Input + button in a row at size ${size}: gap "${gap}". Use the button group gap ${groupPx ?? "?"} px (${groupToken}).`,
+      });
+    }
+  }
+  for (const [key, field, ruleId, fallbackToken] of [
+    [
+      "actionsGap",
+      form.actionsGap,
+      "form-layout-actions-after-fields",
+      "{form.gap.actions}",
+    ],
+    [
+      "sectionGap",
+      form.sectionGap,
+      "form-layout-section-gap",
+      "{form.gap.section}",
+    ],
+  ] as const) {
+    if (field === undefined) continue;
+    const want = layout[key]?.value ?? 32;
+    const token = layout[key]?.token ?? fallbackToken;
+    if (matches(field, token) || toPx(field) === want) continue;
+    v.push({
+      rule: ruleId,
+      severity: status(ruleId),
+      message: `${ruleId}: gap "${field}". Use ${want} px (${token}).`,
+    });
+  }
+  if (
+    form.buttonAlignment !== undefined &&
+    form.buttonAlignment !== "field-box"
+  )
+    v.push({
+      rule: "form-layout-row-alignment",
+      severity: "error",
+      message: `Button in a row aligned to "${form.buttonAlignment}". Align it to the field box, never to the label.`,
+    });
+  return v;
+}
+
+function tokenPx(catalog: Catalog, path: string): number | undefined {
+  let cur: string | undefined = path;
+  for (let i = 0; i < 5 && cur; i++) {
+    const t = catalog.tokens.find((x) => x.path === cur);
+    if (!t) return undefined;
+    const raw = t.value;
+    if (typeof raw === "object" && raw !== null && "value" in raw) {
+      const n = Number((raw as { value: unknown }).value);
+      return Number.isFinite(n) ? n : undefined;
+    }
+    const val = String(raw);
+    const m = /^\{(.+)\}$/.exec(val.trim());
+    if (m) {
+      cur = m[1];
+      continue;
+    }
+    const n = Number.parseFloat(val.replace("px", ""));
+    return Number.isFinite(n) ? n : undefined;
+  }
+  return undefined;
+}
+
 function isLikelyRawValue(value: string): boolean {
   return (
     /^#(?:[0-9a-fA-F]{3,8})$/.test(value) ||
@@ -599,12 +835,18 @@ export function checkViolations(
     scope?: "scenario" | "component";
     group?: ButtonGroupInput;
     textField?: TextFieldInput;
+    textArea?: TextAreaInput;
+    formLayout?: FormLayoutInput;
   } = {},
 ): { violations: Violation[]; missing?: StopResponse } {
   const violations: Violation[] = [];
   if (input.group) violations.push(...checkButtonGroup(catalog, input.group));
   if (input.textField)
     violations.push(...checkTextField(catalog, input.textField));
+  if (input.textArea)
+    violations.push(...checkTextArea(catalog, input.textArea));
+  if (input.formLayout)
+    violations.push(...checkFormLayout(catalog, input.formLayout));
   const allPaths = new Set(catalog.tokens.map((token) => token.path));
 
   const basePaths = new Set(
