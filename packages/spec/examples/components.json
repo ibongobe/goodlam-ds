@@ -2527,6 +2527,157 @@
         "pending": "isPending sets aria-busy on the input and shows a spinner; the input stays editable.",
         "clear": "The clear button is a RAC Button with aria-label \"Clear\"; it is in the tab order only while visible, clears the value (onChange(\"\")) and moves focus back to the input."
       }
+    },
+    {
+      "id": "label",
+      "name": "Label",
+      "status": "placeholder",
+      "notes": "Form field label (Evgeny, t60u/t62u): a dark 13 px title and an optional gray 11 px description under it. Used on top of fields and groups (TextField, Select, RadioGroup, CheckboxGroup); those components will be able to hide it. Implemented in @goodlam/react on RAC Label + Text slot=description, so inside a RAC field or group it is associated automatically. Figma component Label (Description boolean). Rules: packages/spec/rules/label.rules.md.",
+      "package": "@goodlam/react",
+      "exportName": "Label",
+      "import": "@goodlam/react/label",
+      "base": {
+        "library": "react-aria-components",
+        "exportName": "Label",
+        "import": "react-aria-components/Label",
+        "notes": "RAC Label (consumes LabelContext, so a parent field or group wires htmlFor / aria-labelledby) and RAC Text slot=description (consumes TextContext, so a parent group wires aria-describedby)."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "Vertical stack: title, then description (label.gap).",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "title",
+          "description": "RAC Label: the field name, label.title.* (13/20, medium, fg.color.default).",
+          "element": "label",
+          "required": true
+        },
+        {
+          "id": "description",
+          "description": "Optional RAC Text slot=description: one line of help, label.description.* (11/18, fg.color.secondary). Toggled by showDescription (Figma: Description).",
+          "element": "span",
+          "required": false
+        }
+      ],
+      "variants": {
+        "showDescription": {
+          "values": ["true", "false"],
+          "default": "true",
+          "status": "accepted",
+          "notes": "Evgeny (t62u): a boolean that shows or hides the description. The description renders only when it is on and description text is passed."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "evgeny-t62u",
+          "description": "Dark 13 px title, gray 11 px description."
+        },
+        {
+          "id": "disabled",
+          "source": "derived-primitives",
+          "prop": "isDisabled",
+          "description": "Disabled colors, used when the field it names is disabled (derived)."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "gap",
+          "token": "{label.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "font-family",
+          "token": "{label.font.family}",
+          "status": "placeholder"
+        },
+        {
+          "part": "title",
+          "property": "font-size",
+          "token": "{label.title.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "title",
+          "property": "line-height",
+          "token": "{label.title.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "title",
+          "property": "font-weight",
+          "token": "{label.title.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "title",
+          "property": "color",
+          "token": "{label.title.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "title",
+          "state": "disabled",
+          "property": "color",
+          "token": "{label.title.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "description",
+          "property": "font-size",
+          "token": "{label.description.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "description",
+          "property": "line-height",
+          "token": "{label.description.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "description",
+          "property": "font-weight",
+          "token": "{label.description.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "description",
+          "property": "color",
+          "token": "{label.description.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "description",
+          "state": "disabled",
+          "property": "color",
+          "token": "{label.description.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "transition-duration",
+          "token": "{label.transition.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "transition-timing-function",
+          "token": "{label.transition.easing}",
+          "status": "placeholder"
+        }
+      ],
+      "a11y": {
+        "role": "label",
+        "name": "The title is the accessible name of the field or group it labels (RAC wires htmlFor / aria-labelledby inside a field or group; standalone, pass htmlFor or id).",
+        "keyboard": "Not focusable. Clicking the title focuses the associated input (native label behavior).",
+        "focus": "No focus state of its own.",
+        "disabled": "isDisabled only changes colors; the field carries the disabled semantics."
+      }
     }
   ]
 }

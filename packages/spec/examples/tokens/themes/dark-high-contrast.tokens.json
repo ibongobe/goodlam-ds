@@ -721,49 +721,49 @@
         "color": {
           "default": {
             "$type": "color",
-            "$value": "{color.neutral.300}",
-            "$description": "High-contrast draft, generated automatically from WCAG 2 thresholds (text 7:1, secondary and muted 4.5:1). Step 300 was selected.",
+            "$value": "{color.neutral.0}",
+            "$description": "High contrast: stronger than the base theme (was {color.neutral.300}, which was lower contrast than base). Proposal, primitives HC pass (Evgeny: high contrast makes colors more contrasting).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
                 "layer": "role",
-                "status": "draft"
+                "status": "proposal"
               }
             }
           },
           "secondary": {
             "$type": "color",
-            "$value": "{color.neutral.400}",
-            "$description": "High-contrast draft, generated automatically from WCAG 2 thresholds (text 7:1, secondary and muted 4.5:1). Step 400 was selected.",
+            "$value": "{color.neutral.150}",
+            "$description": "High contrast: stronger than the base theme (was {color.neutral.400}, which was lower contrast than base). Proposal, primitives HC pass (Evgeny: high contrast makes colors more contrasting).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
                 "layer": "role",
-                "status": "draft"
+                "status": "proposal"
               }
             }
           },
           "muted": {
             "$type": "color",
-            "$value": "{color.neutral.400}",
-            "$description": "High-contrast draft, generated automatically from WCAG 2 thresholds (text 7:1, secondary and muted 4.5:1). Step 400 was selected.",
+            "$value": "{color.neutral.300}",
+            "$description": "High contrast: stronger than the base theme (was {color.neutral.400}, which was lower contrast than base). Proposal, primitives HC pass (Evgeny: high contrast makes colors more contrasting).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
                 "layer": "role",
-                "status": "draft"
+                "status": "proposal"
               }
             }
           },
           "inverse": {
             "$type": "color",
-            "$value": "{color.neutral.600}",
-            "$description": "High-contrast draft, generated automatically from WCAG 2 thresholds (text 7:1, secondary and muted 4.5:1).",
+            "$value": "{color.neutral.1000}",
+            "$description": "High contrast: stronger than the base theme (was {color.neutral.600}, which was lower contrast than base). Proposal, primitives HC pass (Evgeny: high contrast makes colors more contrasting).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
                 "layer": "role",
-                "status": "draft"
+                "status": "proposal"
               }
             }
           },
@@ -1161,6 +1161,38 @@
                 "com.goodlam": {
                   "layer": "component",
                   "source": "derived-t57u"
+                }
+              }
+            }
+          }
+        }
+      },
+      "label": {
+        "title": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.500}",
+              "$description": "Disabled title in dark, same as the Button. Derived. High contrast: stronger.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "description": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.500}",
+              "$description": "Disabled description in dark. Derived. High contrast: stronger.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
                 }
               }
             }

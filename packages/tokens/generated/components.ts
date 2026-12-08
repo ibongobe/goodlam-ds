@@ -24,4 +24,10 @@ export const defaultTextFieldSize = "40";
 
 export type TextFieldState = "default" | "hovered" | "focus-within" | "disabled" | "pending" | "skeleton" | "invalid" | "clear-visible";
 
-export type ComponentId = "button" | "text-field";
+export type LabelShowDescription = "true" | "false";
+export const labelShowDescriptions = ["true", "false"] as const;
+export const defaultLabelShowDescription = "true";
+
+export type LabelState = "default" | "disabled";
+
+export type ComponentId = "button" | "text-field" | "label";

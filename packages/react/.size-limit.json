@@ -12,5 +12,12 @@
     "limit": "24 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Label",
+    "path": "dist/label.js",
+    "limit": "20 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
   }
 ]

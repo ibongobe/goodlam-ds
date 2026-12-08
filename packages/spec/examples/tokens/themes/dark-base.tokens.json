@@ -502,6 +502,38 @@
             }
           }
         }
+      },
+      "label": {
+        "title": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.600}",
+              "$description": "Disabled title in dark, same as the Button. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "description": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.600}",
+              "$description": "Disabled description in dark. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

@@ -25,6 +25,7 @@ const COMPONENTS = [
     out: "text-field.js",
     limitKb: 24,
   },
+  { name: "Label", entry: "src/label.tsx", out: "label.js", limitKb: 20 },
 ];
 const method =
   "esbuild minify ESM, gzip -9, external react/react-dom, RAC + tailwind-variants included";

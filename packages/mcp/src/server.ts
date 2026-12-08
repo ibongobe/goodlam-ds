@@ -276,7 +276,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
     "check_violations",
     {
       description:
-        "Check current component tokens, and an optional proposed alias or raw value, against accepted anti-slop and layering rules (components alias base or role; scenarios use components or role, never base). With `group`, check a button group against the STRICT rules in component-rules/button.rules.json (one emphasis per group, emphasis companions, single supporting style, same size, gap token by size, one danger, one loading). Icon-only buttons are allowed. With `textField`, check a TextField against the STRICT rules in component-rules/text-field.rules.json (designed sizes 48-28, icon size follows text, same size in a form row). Buttons in `group` may pass iconSize (button-icon-size-follows-text). Does not invent a fix.",
+        "Check current component tokens, and an optional proposed alias or raw value, against accepted anti-slop and layering rules (components alias base or role; scenarios use components or role, never base). With `group`, check a button group against the STRICT rules in component-rules/button.rules.json (one emphasis per group, emphasis companions, single supporting style, same size, gap token by size, one danger, one loading). Icon-only buttons are allowed. With `textField`, check a TextField against the STRICT rules in component-rules/text-field.rules.json (designed sizes 48-28, icon size follows text, same size in a form row). With `component`, check a primitive (Label, Badge, Checkbox, Radio, Switch, Avatar, AvatarGroup) against its STRICT rules: designed variant values, no style overrides, group item limits. Buttons in `group` may pass iconSize (button-icon-size-follows-text). Does not invent a fix.",
       inputSchema: z.object({
         tokenPath: z.string().optional(),
         alias: z
@@ -354,10 +354,49 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
           })
           .optional()
           .describe("A TextField to check against the STRICT TextField rules"),
+        component: z
+          .object({
+            id: z
+              .string()
+              .describe(
+                "Component id, for example label, badge, checkbox, radio, switch, avatar, avatar-group",
+              ),
+            props: z
+              .record(
+                z.string(),
+                z.union([z.string(), z.number(), z.boolean()]),
+              )
+              .optional()
+              .describe(
+                'Variant axis values, for example { "size": "20", "variant": "danger" }',
+              ),
+            overrides: z
+              .array(z.string())
+              .optional()
+              .describe(
+                "Style properties overridden on the component, for example font-size",
+              ),
+            count: z
+              .number()
+              .optional()
+              .describe("Item count for group components"),
+          })
+          .optional()
+          .describe(
+            "A primitive (Label, Badge, Checkbox, Radio, Switch, Avatar, AvatarGroup) to check against its STRICT rules",
+          ),
       }),
       ...readOnly,
     },
-    async ({ tokenPath, alias, rawValue, scope, group, textField }) =>
+    async ({
+      tokenPath,
+      alias,
+      rawValue,
+      scope,
+      group,
+      textField,
+      component,
+    }) =>
       jsonResult(
         checkViolations(catalog, {
           tokenPath,
@@ -366,6 +405,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
           scope,
           group,
           textField,
+          component,
         }),
       ),
   );

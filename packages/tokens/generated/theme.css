@@ -249,6 +249,8 @@
   --shadow-gd-drop-7: var(--gd-shadow-drop-7);
   --shadow-gd-drop-8: var(--gd-shadow-drop-8);
   --shadow-gd-inner-1: var(--gd-shadow-inner-1);
+  --ease-gd-standard: var(--gd-motion-easing-standard);
+  --ease-gd-emphasized: var(--gd-motion-easing-emphasized);
   --text-gd-display-xl: var(--gd-typography-size-display-xl);
   --text-gd-display-lg: var(--gd-typography-size-display-lg);
   --text-gd-display-md: var(--gd-typography-size-display-md);
@@ -392,4 +394,8 @@
   --color-gd-text-field-danger-helper-color: var(--gd-text-field-danger-helper-color);
   --color-gd-text-field-clear-background-color: var(--gd-text-field-clear-background-color);
   --color-gd-text-field-clear-icon-color: var(--gd-text-field-clear-icon-color);
+  --color-gd-label-title-color-default: var(--gd-label-title-color-default);
+  --color-gd-label-title-color-disabled: var(--gd-label-title-color-disabled);
+  --color-gd-label-description-color-default: var(--gd-label-description-color-default);
+  --color-gd-label-description-color-disabled: var(--gd-label-description-color-disabled);
 }

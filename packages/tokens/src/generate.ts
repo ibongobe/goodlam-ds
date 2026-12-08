@@ -266,6 +266,14 @@ export function cssValue(value: unknown, token?: TokenNode): string {
     return isPercentOfFontSize(token) ? percentToEm(value) : String(value);
   }
   if (typeof value === "string") return value;
+  if (
+    Array.isArray(value) &&
+    value.length === 4 &&
+    value.every((item) => typeof item === "number")
+  ) {
+    // DTCG cubicBezier (motion easing tokens).
+    return `cubic-bezier(${value.join(", ")})`;
+  }
   if (Array.isArray(value) && value.every((item) => typeof item === "string")) {
     return value
       .map((name) => (name.includes(" ") ? `"${name}"` : name))
@@ -470,6 +478,23 @@ function generateCornerCss(): string {
 `;
 }
 
+/**
+ * prefers-reduced-motion: every motion.duration.* token collapses to 0ms, so
+ * components that animate through the motion tokens stop moving (proposal).
+ */
+function generateReducedMotionCss(defaults: Map<string, TokenNode>): string {
+  const paths = [...defaults.keys()].filter((path) =>
+    path.startsWith("motion.duration."),
+  );
+  if (paths.length === 0) return "";
+  const decls = paths.map((path) => `${cssVarName(path)}: 0ms;`);
+  return `/* Reduced motion: motion.duration.* tokens collapse to 0ms. */
+@media (prefers-reduced-motion: reduce) {
+${indentBlock(block(":root", decls))}
+}
+`;
+}
+
 export function generateTokensCss(doc: TokensDocument): string {
   const defaults = collectLayers(doc.layers);
   const typographyPaths = walkTokens(doc.layers.typography ?? {}).map(
@@ -504,6 +529,7 @@ export function generateTokensCss(doc: TokensDocument): string {
     block(":root", rootDecls).trimEnd(),
     "",
     generateCornerCss(),
+    generateReducedMotionCss(defaults),
     "/*",
     " * Theme and mode: data-theme=light|dark and data-mode=base|high-contrast.",
     " * data-contrast=standard|high is kept as a synonym (standard = base, high = high-contrast).",
@@ -542,9 +568,32 @@ export function generateTokensCss(doc: TokensDocument): string {
       const overlay = collectLayers(themeDoc?.layers);
       const merged = new Map(defaults);
       for (const [path, token] of overlay) merged.set(path, token);
-      const changed = [...overlay.keys()].filter(
+      const overridden = [...overlay.keys()].filter(
         (path) => !THEME_SKIP.has(path),
       );
+      // Re-declare alias-valued role/component tokens in every theme block so
+      // a nested [data-theme] / [data-mode] subtree re-resolves them against
+      // its own role values (custom properties inherit computed values).
+      // Only tokens whose alias chain reaches a token overridden here.
+      const overriddenSet = new Set(overridden);
+      const dirty = new Set(overridden);
+      const candidates = [...rolePaths, ...componentPaths].filter(
+        (path) => !overriddenSet.has(path) && !THEME_SKIP.has(path),
+      );
+      const reAliased: string[] = [];
+      let grew = true;
+      while (grew) {
+        grew = false;
+        for (const path of candidates) {
+          if (dirty.has(path)) continue;
+          const value = merged.get(path)?.$value;
+          if (!isAlias(value) || !dirty.has(aliasPath(value))) continue;
+          dirty.add(path);
+          reAliased.push(path);
+          grew = true;
+        }
+      }
+      const changed = [...overridden, ...reAliased];
       const decls: string[] = [];
       if (overlay.has(ON_BRAND_TOKEN_PATH)) {
         const token = overlay.get(ON_BRAND_TOKEN_PATH);
@@ -623,6 +672,8 @@ function themeKey(
     return `--font-weight-gd-${path.slice("font.weight.".length)}`;
   if (path.startsWith("letter-spacing."))
     return `--tracking-gd-${path.slice("letter-spacing.".length)}`;
+  if (path.startsWith("motion.easing."))
+    return `--ease-gd-${path.slice("motion.easing.".length)}`;
   if (path.startsWith("shadow."))
     return `--shadow-gd-${path.slice("shadow.".length).replace(/\./g, "-")}`;
   if (type === "shadow") return `--shadow-gd-${tail}`;

@@ -1,0 +1,84 @@
+import { createRequire } from "node:module";
+import { dirname } from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  checkViolations,
+  getComponentRules,
+  listTokens,
+  loadCatalog,
+  STRICT_CHECKS,
+} from "../src/catalog";
+
+const examplesDir = dirname(
+  createRequire(import.meta.url).resolve("@goodlam/spec/examples/tokens.json"),
+);
+const catalog = loadCatalog(examplesDir);
+
+/** Primitives built after TextField: Label, Badge, Checkbox, Radio, Switch, Avatar. */
+const PRIMITIVES = ["label"];
+
+describe.each(PRIMITIVES)("%s (primitives)", (id) => {
+  it("returns the rules MD, JSON mirror and API contract", () => {
+    const result = getComponentRules(catalog, id);
+    expect(result.stop).toBe(false);
+    if (result.stop) return;
+    expect(result.rulesMarkdown).toContain("rules for agents");
+    expect(result.rulesJson?.componentId).toBe(id);
+    expect(result.api?.id).toBe(id);
+  });
+
+  it("has the theme-level high contrast rule and the motion rule", () => {
+    const result = getComponentRules(catalog, id);
+    if (result.stop) throw new Error("stop");
+    expect(result.rulesMarkdown).toContain(
+      "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
+    );
+    expect(result.rulesMarkdown).toContain(`\`${id}-high-contrast\``);
+    expect(result.rulesMarkdown).toContain(`\`${id}-motion-tokens\``);
+  });
+
+  it("component tokens alias base, role or typography only", () => {
+    const tokens = listTokens(catalog, "component").filter((t) =>
+      t.path.startsWith(`${id}.`),
+    );
+    expect(tokens.length).toBeGreaterThan(5);
+    for (const t of tokens) {
+      const target = String(t.value).replace(/[{}]/g, "");
+      const layer = catalog.tokens.find((x) => x.path === target)?.layer;
+      expect(["base", "role", "typography"]).toContain(layer);
+    }
+  });
+
+  it("every STRICT check id is a prohibition in the rules JSON", () => {
+    const result = getComponentRules(catalog, id);
+    if (result.stop) throw new Error("stop");
+    const ids = new Set(
+      ((result.rulesJson?.prohibitions ?? []) as Array<{ id: string }>).map(
+        (p) => p.id,
+      ),
+    );
+    const c = STRICT_CHECKS[id] ?? {};
+    for (const rule of [
+      ...Object.values(c.axes ?? {}),
+      ...(c.overrides ? [c.overrides] : []),
+      ...(c.maxCount ? [c.maxCount[1]] : []),
+    ])
+      expect(ids.has(rule)).toBe(true);
+  });
+});
+
+describe("check_violations component input", () => {
+  it("label: flags style overrides (label-type-pairing)", () => {
+    const ok = checkViolations(catalog, { component: { id: "label" } });
+    expect(ok.violations).toEqual([]);
+    const bad = checkViolations(catalog, {
+      component: { id: "label", overrides: ["font-size"] },
+    });
+    expect(bad.violations[0]?.rule).toBe("label-type-pairing");
+  });
+
+  it("unknown component stops", () => {
+    const r = checkViolations(catalog, { component: { id: "carousel" } });
+    expect(r.violations[0]?.rule).toBe("stop-on-missing-data");
+  });
+});

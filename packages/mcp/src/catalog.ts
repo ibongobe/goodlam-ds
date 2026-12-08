@@ -590,6 +590,93 @@ function isLikelyRawValue(value: string): boolean {
   );
 }
 
+export type ComponentInput = {
+  /** Component id from components.json, for example badge or avatar-group. */
+  id: string;
+  /** Variant axis values used, for example { size: "20", variant: "danger" }. */
+  props?: Record<string, string | number | boolean>;
+  /** Style properties overridden on the component (for example font-size, color, height). */
+  overrides?: string[];
+  /** Item count for group components (for example avatars in an AvatarGroup). */
+  count?: number;
+};
+
+type StrictCheck = {
+  /** variant axis -> STRICT rule id reported for a value outside components.json. */
+  axes?: Record<string, string>;
+  /** STRICT rule id reported for any style override. */
+  overrides?: string;
+  /** [max items, STRICT rule id] for group components. */
+  maxCount?: [number, string];
+};
+
+/**
+ * STRICT rules of the primitives (Label, Badge, Checkbox, Radio, Switch,
+ * Avatar) that MCP can check from a component description. Rule ids match the
+ * prohibitions in component-rules/<id>.rules.json.
+ */
+export const STRICT_CHECKS: Record<string, StrictCheck> = {
+  label: { overrides: "label-type-pairing" },
+};
+
+/** Generic STRICT check for the primitives (input `component`). */
+export function checkComponent(
+  catalog: Catalog,
+  input: ComponentInput,
+): Violation[] {
+  const v: Violation[] = [];
+  const id = input.id.trim().toLowerCase();
+  const component = findComponent(catalog, id) as
+    | { variants?: Record<string, { values?: string[] }> }
+    | undefined;
+  if (!component) {
+    return [
+      {
+        rule: "stop-on-missing-data",
+        severity: "error",
+        message: `Unknown component "${input.id}". Known: ${listComponentIds(catalog).join(", ")}.`,
+      },
+    ];
+  }
+  const rules = catalog.componentRules[id];
+  const strict = new Set(
+    (Array.isArray(rules?.prohibitions) ? rules.prohibitions : [])
+      .filter(isObject)
+      .map((r) => String(r.id)),
+  );
+  const check = STRICT_CHECKS[id] ?? {};
+  for (const [axis, raw] of Object.entries(input.props ?? {})) {
+    const allowed = component.variants?.[axis]?.values;
+    if (!allowed) continue;
+    const value = String(raw);
+    if (allowed.includes(value)) continue;
+    const rule = check.axes?.[axis];
+    v.push({
+      rule: rule && strict.has(rule) ? rule : "stop-on-missing-data",
+      severity: "error",
+      message: `${id} ${axis} "${value}" is not designed. Use one of: ${allowed.join(", ")}.`,
+    });
+  }
+  if (check.overrides && strict.has(check.overrides) && input.overrides?.length)
+    v.push({
+      rule: check.overrides,
+      severity: "error",
+      message: `${id}: do not override ${input.overrides.join(", ")}; the component takes every style from ${id}.* tokens.`,
+    });
+  if (
+    check.maxCount &&
+    strict.has(check.maxCount[1]) &&
+    input.count !== undefined &&
+    input.count > check.maxCount[0]
+  )
+    v.push({
+      rule: check.maxCount[1],
+      severity: "error",
+      message: `${id}: ${input.count} items; show at most ${check.maxCount[0]} (the last one is the +N count).`,
+    });
+  return v;
+}
+
 export function checkViolations(
   catalog: Catalog,
   input: {
@@ -599,12 +686,15 @@ export function checkViolations(
     scope?: "scenario" | "component";
     group?: ButtonGroupInput;
     textField?: TextFieldInput;
+    component?: ComponentInput;
   } = {},
 ): { violations: Violation[]; missing?: StopResponse } {
   const violations: Violation[] = [];
   if (input.group) violations.push(...checkButtonGroup(catalog, input.group));
   if (input.textField)
     violations.push(...checkTextField(catalog, input.textField));
+  if (input.component)
+    violations.push(...checkComponent(catalog, input.component));
   const allPaths = new Set(catalog.tokens.map((token) => token.path));
 
   const basePaths = new Set(

@@ -8,6 +8,11 @@ export {
   buttonVars,
 } from "./button";
 export {
+  Label,
+  type LabelProps,
+  label as labelStyles,
+} from "./label";
+export {
   TextField,
   type TextFieldProps,
   type TextFieldSize,

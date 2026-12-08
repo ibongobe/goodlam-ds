@@ -130,7 +130,16 @@ function rulesJsonList(): string {
   return ruleList(asArray(doc.rules));
 }
 
+/** Primitives with a rules MD (Label, Badge, Checkbox, Radio, Switch, Avatar). */
+const PRIMITIVES: Array<[id: string, name: string]> = [["label", "Label"]];
+
 const PAGE_EXTRAS: Record<string, () => string> = {
+  ...Object.fromEntries(
+    PRIMITIVES.map(([id, name]) => [
+      `/docs/${id}`,
+      () => `## ${name} rules for agents\n\n${componentRulesMd(id)}`,
+    ]),
+  ),
   "/docs": () =>
     [
       "## For agents",
@@ -140,6 +149,10 @@ const PAGE_EXTRAS: Record<string, () => string> = {
       "- MCP server: `@goodlam/mcp` (stdio). Tools: `get_tokens`, `get_roles`, `get_rules`, `get_anti_slop`, `get_reasoning`, `get_component_rules`, `list_components`, `check_violations`, `stop_on_missing_data`.",
       "- Button placement rules for agents (source of truth): [/rules/button.rules.md](/rules/button.rules.md) (JSON mirror: [/rules/button.rules.json](/rules/button.rules.json)).",
       "- TextField rules for agents (source of truth): [/rules/text-field.rules.md](/rules/text-field.rules.md) (JSON mirror: [/rules/text-field.rules.json](/rules/text-field.rules.json)).",
+      ...PRIMITIVES.map(
+        ([id, name]) =>
+          `- ${name} rules for agents (source of truth): [/rules/${id}.rules.md](/rules/${id}.rules.md) (JSON mirror: [/rules/${id}.rules.json](/rules/${id}.rules.json)).`,
+      ),
     ].join("\n"),
   "/docs/button": () => `## Button rules for agents\n\n${buttonRulesMd()}`,
   "/docs/button-rules": () =>
@@ -229,6 +242,10 @@ export function llmsIndexExtras(): string {
     "- [Button rules machine mirror (.json)](/rules/button.rules.json): used by MCP `check_violations`",
     "- [TextField rules for agents (.md)](/rules/text-field.rules.md): source of truth for TextField usage rules — when to use, allowed, forbidden (STRICT), recommendations, anti-patterns",
     "- [TextField rules machine mirror (.json)](/rules/text-field.rules.json): used by MCP `check_violations`",
+    ...PRIMITIVES.flatMap(([id, name]) => [
+      `- [${name} rules for agents (.md)](/rules/${id}.rules.md): source of truth for ${name} usage rules`,
+      `- [${name} rules machine mirror (.json)](/rules/${id}.rules.json): used by MCP \`check_violations\``,
+    ]),
     "- [Full text of all pages](/llms-full.txt)",
     "",
   ].join("\n");

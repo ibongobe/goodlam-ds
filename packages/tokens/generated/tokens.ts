@@ -248,6 +248,11 @@ export type TokenName =
   | "shadow.drop.7"
   | "shadow.drop.8"
   | "shadow.inner.1"
+  | "motion.duration.fast"
+  | "motion.duration.base"
+  | "motion.duration.slow"
+  | "motion.easing.standard"
+  | "motion.easing.emphasized"
   | "typography.size.display-xl"
   | "typography.size.display-lg"
   | "typography.size.display-md"
@@ -603,7 +608,21 @@ export type TokenName =
   | "text-field.clear.size"
   | "text-field.clear.background.color"
   | "text-field.clear.icon.color"
-  | "text-field.clear.border.radius";
+  | "text-field.clear.border.radius"
+  | "label.gap"
+  | "label.font.family"
+  | "label.title.font.size"
+  | "label.title.font.weight"
+  | "label.title.line-height"
+  | "label.title.color.default"
+  | "label.title.color.disabled"
+  | "label.description.font.size"
+  | "label.description.font.weight"
+  | "label.description.line-height"
+  | "label.description.color.default"
+  | "label.description.color.disabled"
+  | "label.transition.duration"
+  | "label.transition.easing";
 
 export type CssVarName =
   | "--gd-color-neutral-0"
@@ -846,6 +865,11 @@ export type CssVarName =
   | "--gd-shadow-drop-7"
   | "--gd-shadow-drop-8"
   | "--gd-shadow-inner-1"
+  | "--gd-motion-duration-fast"
+  | "--gd-motion-duration-base"
+  | "--gd-motion-duration-slow"
+  | "--gd-motion-easing-standard"
+  | "--gd-motion-easing-emphasized"
   | "--gd-typography-size-display-xl"
   | "--gd-typography-size-display-lg"
   | "--gd-typography-size-display-md"
@@ -1201,7 +1225,21 @@ export type CssVarName =
   | "--gd-text-field-clear-size"
   | "--gd-text-field-clear-background-color"
   | "--gd-text-field-clear-icon-color"
-  | "--gd-text-field-clear-border-radius";
+  | "--gd-text-field-clear-border-radius"
+  | "--gd-label-gap"
+  | "--gd-label-font-family"
+  | "--gd-label-title-font-size"
+  | "--gd-label-title-font-weight"
+  | "--gd-label-title-line-height"
+  | "--gd-label-title-color-default"
+  | "--gd-label-title-color-disabled"
+  | "--gd-label-description-font-size"
+  | "--gd-label-description-font-weight"
+  | "--gd-label-description-line-height"
+  | "--gd-label-description-color-default"
+  | "--gd-label-description-color-disabled"
+  | "--gd-label-transition-duration"
+  | "--gd-label-transition-easing";
 
 export const cssVars = {
   "color.neutral.0": "--gd-color-neutral-0",
@@ -1444,6 +1482,11 @@ export const cssVars = {
   "shadow.drop.7": "--gd-shadow-drop-7",
   "shadow.drop.8": "--gd-shadow-drop-8",
   "shadow.inner.1": "--gd-shadow-inner-1",
+  "motion.duration.fast": "--gd-motion-duration-fast",
+  "motion.duration.base": "--gd-motion-duration-base",
+  "motion.duration.slow": "--gd-motion-duration-slow",
+  "motion.easing.standard": "--gd-motion-easing-standard",
+  "motion.easing.emphasized": "--gd-motion-easing-emphasized",
   "typography.size.display-xl": "--gd-typography-size-display-xl",
   "typography.size.display-lg": "--gd-typography-size-display-lg",
   "typography.size.display-md": "--gd-typography-size-display-md",
@@ -1800,6 +1843,20 @@ export const cssVars = {
   "text-field.clear.background.color": "--gd-text-field-clear-background-color",
   "text-field.clear.icon.color": "--gd-text-field-clear-icon-color",
   "text-field.clear.border.radius": "--gd-text-field-clear-border-radius",
+  "label.gap": "--gd-label-gap",
+  "label.font.family": "--gd-label-font-family",
+  "label.title.font.size": "--gd-label-title-font-size",
+  "label.title.font.weight": "--gd-label-title-font-weight",
+  "label.title.line-height": "--gd-label-title-line-height",
+  "label.title.color.default": "--gd-label-title-color-default",
+  "label.title.color.disabled": "--gd-label-title-color-disabled",
+  "label.description.font.size": "--gd-label-description-font-size",
+  "label.description.font.weight": "--gd-label-description-font-weight",
+  "label.description.line-height": "--gd-label-description-line-height",
+  "label.description.color.default": "--gd-label-description-color-default",
+  "label.description.color.disabled": "--gd-label-description-color-disabled",
+  "label.transition.duration": "--gd-label-transition-duration",
+  "label.transition.easing": "--gd-label-transition-easing",
 } as const satisfies Record<TokenName, CssVarName>;
 
 export const tokens = {
@@ -2043,6 +2100,11 @@ export const tokens = {
   "shadow.drop.7": "0px 24px 48px 0px var(--gd-opacity-13), 0px 0px 1px 0px var(--gd-opacity-18), 0px 64px 128px 0px var(--gd-opacity-8)",
   "shadow.drop.8": "0px 48px 96px 0px var(--gd-opacity-13), 0px 0px 1px 0px var(--gd-opacity-18), 0px 128px 250px 0px var(--gd-opacity-13)",
   "shadow.inner.1": "inset 0px 1px 2px 0px var(--gd-opacity-8), inset 0px 0px 1px 0px var(--gd-opacity-13)",
+  "motion.duration.fast": "120ms",
+  "motion.duration.base": "200ms",
+  "motion.duration.slow": "320ms",
+  "motion.easing.standard": "cubic-bezier(0.2, 0, 0, 1)",
+  "motion.easing.emphasized": "cubic-bezier(0.3, 1.4, 0.6, 1)",
   "typography.size.display-xl": "var(--gd-size-80)",
   "typography.size.display-lg": "var(--gd-size-64)",
   "typography.size.display-md": "var(--gd-size-48)",
@@ -2399,6 +2461,20 @@ export const tokens = {
   "text-field.clear.background.color": "var(--gd-bg-color-inverse)",
   "text-field.clear.icon.color": "var(--gd-bg-color-default)",
   "text-field.clear.border.radius": "var(--gd-radius-full)",
+  "label.gap": "var(--gd-size-2)",
+  "label.font.family": "var(--gd-typography-font-family-sans)",
+  "label.title.font.size": "var(--gd-typography-size-body-secondary)",
+  "label.title.font.weight": "var(--gd-font-weight-medium)",
+  "label.title.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "label.title.color.default": "var(--gd-fg-color-default)",
+  "label.title.color.disabled": "var(--gd-color-neutral-300)",
+  "label.description.font.size": "var(--gd-typography-size-body-small)",
+  "label.description.font.weight": "var(--gd-font-weight-regular)",
+  "label.description.line-height": "var(--gd-typography-line-height-body-small)",
+  "label.description.color.default": "var(--gd-fg-color-secondary)",
+  "label.description.color.disabled": "var(--gd-color-neutral-300)",
+  "label.transition.duration": "var(--gd-motion-duration-fast)",
+  "label.transition.easing": "var(--gd-motion-easing-standard)",
 } as const satisfies Record<TokenName, string>;
 
 export type TokenMap = typeof tokens;

@@ -2959,5 +2959,191 @@
         }
       }
     }
+  },
+  "label": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{size.2}",
+      "$description": "Gap between the title and the description. Derived (proposal).",
+      "$extensions": {
+        "com.goodlam": {
+          "layer": "component",
+          "source": "derived-primitives",
+          "figma": "label/gap"
+        }
+      }
+    },
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{typography.font.family.sans}",
+        "$description": "Inter (t59u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "label/font/family"
+          }
+        }
+      }
+    },
+    "title": {
+      "font": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{typography.size.body-secondary}",
+          "$description": "Title 13 px (Evgeny, t62u: dark 13).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "label/title/font/size"
+            }
+          }
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{font.weight.medium}",
+          "$description": "Title weight medium, as in the reference heading. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "label/title/font/weight"
+            }
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{typography.line-height.body-secondary}",
+        "$description": "Title line height 20 (body-secondary).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "label/title/line-height"
+          }
+        }
+      },
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{fg.color.default}",
+          "$description": "Title color: dark text (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "label/title/color/default"
+            }
+          }
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "Title color while the field is disabled, same as the Button disabled text. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "label/title/color/disabled"
+            }
+          }
+        }
+      }
+    },
+    "description": {
+      "font": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{typography.size.body-small}",
+          "$description": "Description 11 px (Evgeny, t62u: gray 11).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "label/description/font/size"
+            }
+          }
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{font.weight.regular}",
+          "$description": "Description weight regular. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "label/description/font/weight"
+            }
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{typography.line-height.body-small}",
+        "$description": "Description line height 18 (body-small).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "label/description/line-height"
+          }
+        }
+      },
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{fg.color.secondary}",
+          "$description": "Description color: gray (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "label/description/color/default"
+            }
+          }
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "Description color while disabled. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "label/description/color/disabled"
+            }
+          }
+        }
+      }
+    },
+    "transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.fast}",
+        "$description": "Color transition when the field becomes disabled.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "label/transition/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}",
+        "$description": "Color transition easing.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "label/transition/easing"
+          }
+        }
+      }
+    }
   }
 }

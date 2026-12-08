@@ -1,0 +1,190 @@
+{
+  "$schema": "../../schemas/component-rules.schema.json",
+  "meta": {
+    "documentType": "component-rules",
+    "version": "0.1.0",
+    "status": "proposal",
+    "notes": "Machine mirror of packages/spec/rules/label.rules.md, which is the source of truth for Label placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+  },
+  "componentId": "label",
+  "purpose": {
+    "summary": "Label for a form field or a group: a dark 13 px title (body-secondary, medium) and an optional gray 11 px description (body-small). One size. States: default, disabled.",
+    "whenToUse": [
+      "On top of a TextField, Select, RadioGroup or CheckboxGroup to name the value and, when needed, explain it in one line.",
+      "As the heading of a settings group (reference: “MCP tool usage” with a gray description)."
+    ]
+  },
+  "whenNotToUse": [
+    {
+      "case": "Page or section headings: use the typography heading roles, not Label (proposal)."
+    },
+    {
+      "case": "Validation errors: they belong in the field's error message, not in the label description (proposal)."
+    },
+    {
+      "case": "Long help text of more than one or two lines: stop and ask (a help pattern is not designed yet)."
+    }
+  ],
+  "contentRules": [
+    {
+      "id": "label-content-real-copy",
+      "summary": "Titles and descriptions come from the product copy. No lorem, no “Label” or “Description” in shipped UI.",
+      "severity": "error"
+    },
+    {
+      "id": "label-content-sentence-case",
+      "summary": "The title is a short noun phrase in sentence case without a trailing colon (Work email, MCP tool usage) (proposal).",
+      "severity": "warning"
+    }
+  ],
+  "do": [
+    "Use one Label per field or group, above it (proposal).",
+    "Take every style from label.* tokens; the component already does this.",
+    "Turn the description off (showDescription=false) when the title says enough (Evgeny, t62u)."
+  ],
+  "dont": [
+    "Do not restyle the title or description (size, weight, color).",
+    "Do not put links, buttons or icons inside the title (proposal).",
+    "Do not use the description for error messages."
+  ],
+  "antiSlop": [
+    {
+      "id": "use-tokens-not-raw-values",
+      "howItApplies": "Every label style comes from label.* tokens; no raw px or hex in scenarios."
+    },
+    {
+      "id": "no-generic-lorem-in-states",
+      "howItApplies": "Examples use real product copy."
+    },
+    {
+      "id": "stop-on-missing-data",
+      "howItApplies": "If a needed size, state, color or copy is not in the system, stop and ask."
+    }
+  ],
+  "prohibitions": [
+    {
+      "id": "label-type-pairing",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "The title is 13 px body-secondary in the default text color; the description is 11 px body-small in the secondary (gray) color. Do not change sizes or colors."
+    }
+  ],
+  "agentInstructions": {
+    "must": [
+      "Pass the title as children and the help line as description.",
+      "Inside RAC fields and groups, render Label as a child so it is associated automatically; standalone, pass htmlFor."
+    ],
+    "mustNot": [
+      "Set a font size, weight or color on the Label.",
+      "Use the Label as a page heading."
+    ],
+    "stopWhen": [
+      "The design needs a required marker, an info icon or a link in the label: not designed yet.",
+      "The copy for the title or description is not provided."
+    ]
+  },
+  "groupRules": [
+    {
+      "id": "label-type-pairing",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "The title is 13 px body-secondary in the default text color; the description is 11 px body-small in the secondary (gray) color. Do not change sizes or colors.",
+      "rationale": "Evgeny (t62u): Label text dark 13, description gray 11.",
+      "mcpCheck": "label-type-pairing",
+      "do": {
+        "label": "Title and description",
+        "notes": "title “MCP tool usage”, description “Choose which projects can call Goodlam MCP tools.”"
+      },
+      "dont": {
+        "label": "A 15 px bold title with a black description",
+        "notes": "Not rendered: the component has no size or color props; a class that changes them breaks the token contract."
+      }
+    },
+    {
+      "id": "label-one-per-control",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Each field or group has one visible Label, or an aria-label when the design hides the label. Do not stack two labels.",
+      "rationale": "One accessible name per control (WCAG 1.3.1, 4.1.2). Fields and groups can hide the visible label (Evgeny, t62u), then they need aria-label.",
+      "do": {
+        "label": "One label on a radio group",
+        "notes": "title “Access”, three radios under it."
+      },
+      "dont": {
+        "label": "A heading plus a Label for the same field",
+        "notes": "title “Email” above a field that also has label “Email”."
+      }
+    },
+    {
+      "id": "label-description-short",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Keep the description to one short sentence that helps choose or fill the value. Hide it when it repeats the title.",
+      "rationale": "The 11 px gray line is for a hint, not documentation; long text there is hard to read.",
+      "do": {
+        "label": "One helpful sentence",
+        "notes": "title “Default project”, description “New chats open in this project.”"
+      },
+      "dont": {
+        "label": "A paragraph in the description",
+        "notes": "Three lines of policy text under the title."
+      }
+    },
+    {
+      "id": "label-disabled-with-field",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Use isDisabled on the Label only together with the disabled field or group it names.",
+      "rationale": "The disabled colors signal that the whole control is unavailable; a disabled label on an enabled field is misleading.",
+      "do": {
+        "label": "Disabled group, disabled label",
+        "notes": "RadioGroup isDisabled; its Label follows."
+      },
+      "dont": {
+        "label": "Gray label on an active field",
+        "notes": "isDisabled on the Label only."
+      }
+    },
+    {
+      "id": "label-high-contrast",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
+      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). Label has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
+      "do": {
+        "label": "Set the mode once on the root",
+        "notes": "<html data-theme=\"light\" data-mode=\"high-contrast\"> and every component switches together."
+      },
+      "dont": {
+        "label": "A per-component contrast prop",
+        "notes": "Not rendered: Label has no contrast prop, and local color overrides break the theme-level mode."
+      }
+    },
+    {
+      "id": "label-motion-tokens",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Label animates color changes (disabled) with the motion tokens (motion.duration.*, motion.easing.*). Do not add other transitions or durations; reduced motion turns them off.",
+      "rationale": "Evgeny (t62u): components animate smoothly. The durations and easings are proposals; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "do": {
+        "label": "Keep the built-in transitions",
+        "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
+      },
+      "dont": {
+        "label": "A custom transition class",
+        "notes": "Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion."
+      }
+    }
+  ],
+  "docs": {
+    "fumadocsPath": "/docs/label",
+    "notes": "Agent rules MD: packages/spec/rules/label.rules.md, served at /rules/label.rules.md; this JSON at /rules/label.rules.json."
+  }
+}
