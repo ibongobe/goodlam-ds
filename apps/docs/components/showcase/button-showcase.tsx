@@ -1,6 +1,7 @@
 "use client";
 
-import { Button } from "@goodlam/react";
+import { Button, TextField } from "@goodlam/react";
+import components from "@goodlam/spec/examples/components.json";
 import { IconArrowRight, IconPlus } from "@tabler/icons-react";
 import { DemoButtonView, SIZES, STATES, VARIANTS } from "./button-shared";
 import { ButtonAntiPatterns, ButtonUsageRules } from "./button-usage";
@@ -21,6 +22,12 @@ const PROPS: Array<[string, string, string, string]> = [
     '"48" | "44" | "40" | "36" | "32" | "28"',
     '"40"',
     "Height in px. Padding, font, icon and gap come from button.size.N tokens.",
+  ],
+  [
+    "shape",
+    '"pill" | "rounded"',
+    '"pill"',
+    "pill: fully rounded. rounded: the TextField radius of the same size, for a button in one row with a field (t59u).",
   ],
   [
     "children",
@@ -78,6 +85,16 @@ const BG_SHADES: Array<[string, string]> = [
   ["bg.color.index-2", "var(--gd-bg-color-index-2)"],
   ["bg.color.index-4", "var(--gd-bg-color-index-4)"],
 ];
+
+const RADII = Object.entries(
+  (
+    components as unknown as {
+      sizeScale: { sizes: Record<string, { radius: number }> };
+    }
+  ).sizeScale.sizes,
+)
+  .map(([size, row]) => `${size} → ${row.radius}px`)
+  .join(", ");
 
 const USAGE = `import { Button } from "@goodlam/react";
 
@@ -180,6 +197,40 @@ export function ButtonShowcase() {
                 {name}
               </code>
               <Button variant="secondary">Secondary</Button>
+            </div>
+          ))}
+        </div>
+      </ShowcaseSection>
+
+      <ShowcaseSection title="Shape: pill and rounded">
+        <p className="mb-4 text-sm" style={muted}>
+          <code>shape=&quot;rounded&quot;</code> (t59u) uses the TextField
+          corner radius of the same size, so a button and a field in one row
+          line up. Radius per size: {RADII}. Text and icon follow the shared
+          size table: 13 px text pairs with an 18 px icon.
+        </p>
+        <div className="space-y-3">
+          {SIZES.map((size) => (
+            <div key={size} className="flex flex-wrap items-center gap-3">
+              <span className="w-10 font-mono text-xs" style={muted}>
+                {size}
+              </span>
+              <Button size={size} iconBefore={<IconPlus />}>
+                Pill
+              </Button>
+              <Button size={size} shape="rounded" iconBefore={<IconPlus />}>
+                Rounded
+              </Button>
+              <div className="flex w-80 items-center gap-(--gd-button-group-gap-40)">
+                <TextField
+                  aria-label={`Search, size ${size}`}
+                  placeholder="Search"
+                  size={size}
+                />
+                <Button size={size} shape="rounded" variant="secondary">
+                  Search
+                </Button>
+              </div>
             </div>
           ))}
         </div>

@@ -4,7 +4,7 @@
     "documentType": "components",
     "version": "0.0.0",
     "status": "placeholder",
-    "notes": "Button (t34u) and TextField (t57u, one size) are described so far, both implemented in @goodlam/react. Button type axis: accent (default), primary, secondary, outline, danger, ghost. Size axis: 48, 44, 40 (default, t47u), 36, 32, 28. Placement rules for agents: packages/spec/rules/button.rules.md. Token binding statuses stay placeholder until Evgeny approves them one by one (t47u)."
+    "notes": "Button (t34u) and TextField (t57u, sizes t59u) are described so far, both implemented in @goodlam/react. Button type axis: accent (default), primary, secondary, outline, danger, ghost. Size axis (Button and TextField): 48, 44, 40 (default, t47u), 36, 32, 28. Button shape axis: pill (default), rounded (t59u). Shared size dependencies: sizeScale. Placement rules for agents: packages/spec/rules/<id>.rules.md. Token binding statuses stay placeholder until Evgeny approves them one by one (t47u)."
   },
   "icons": {
     "library": "Tabler Icons",
@@ -12,6 +12,146 @@
     "dependency": "peer-optional",
     "status": "accepted",
     "notes": "Decision t46u (Evgeny): Tabler is the icon set. Component icon slots (for example Button iconBefore / iconAfter) accept any React node; pass Tabler icons, for example <IconPlus />. @tabler/icons-react is an optional peer dependency of @goodlam/react: it is not bundled, and consumers install it only when they use icons."
+  },
+  "sizeScale": {
+    "status": "proposal",
+    "notes": "Shared size dependencies (t59u): component size -> text -> icon -> padding -> radius. Stated by Evgeny: body text is 13 px, 13 px text pairs with an 18 px icon, TextField uses the Button heights, Button shape=rounded uses the TextField radii. Derived (waits for review): the other text steps, the icon for 11 / 15 px text, paddings and radii at sizes other than 40. pnpm validate checks button.size.* and text-field.size.* tokens against this table.",
+    "textToIcon": {
+      "rule": "13 px text pairs with an 18 px icon (Evgeny, t59u). Other text sizes keep the 18/13 ratio, rounded to the 2 px grid.",
+      "pairs": {
+        "11": 16,
+        "13": 18,
+        "15": 20
+      },
+      "status": {
+        "13": "accepted",
+        "11": "proposal",
+        "15": "proposal"
+      }
+    },
+    "radiusRule": "Radius = height x 0.3, rounded to the nearest radius step; 40 px = 12 (sample 91:14376).",
+    "sizes": {
+      "48": {
+        "height": 48,
+        "typography": "body-primary",
+        "fontSize": 15,
+        "lineHeight": 22,
+        "icon": 20,
+        "radius": 14,
+        "button": {
+          "paddingInline": 16,
+          "labelPaddingInline": 6,
+          "gap": 8,
+          "radiusPill": "full",
+          "radiusRounded": 14
+        },
+        "textField": {
+          "paddingInline": 12,
+          "inputPaddingInline": 6,
+          "contentGap": 2
+        }
+      },
+      "44": {
+        "height": 44,
+        "typography": "body-primary",
+        "fontSize": 15,
+        "lineHeight": 22,
+        "icon": 20,
+        "radius": 14,
+        "button": {
+          "paddingInline": 16,
+          "labelPaddingInline": 6,
+          "gap": 8,
+          "radiusPill": "full",
+          "radiusRounded": 14
+        },
+        "textField": {
+          "paddingInline": 12,
+          "inputPaddingInline": 6,
+          "contentGap": 2
+        }
+      },
+      "40": {
+        "height": 40,
+        "typography": "body-secondary",
+        "fontSize": 13,
+        "lineHeight": 20,
+        "icon": 18,
+        "radius": 12,
+        "button": {
+          "paddingInline": 14,
+          "labelPaddingInline": 6,
+          "gap": 8,
+          "radiusPill": "full",
+          "radiusRounded": 12
+        },
+        "textField": {
+          "paddingInline": 10,
+          "inputPaddingInline": 6,
+          "contentGap": 2
+        }
+      },
+      "36": {
+        "height": 36,
+        "typography": "body-secondary",
+        "fontSize": 13,
+        "lineHeight": 20,
+        "icon": 18,
+        "radius": 10,
+        "button": {
+          "paddingInline": 12,
+          "labelPaddingInline": 4,
+          "gap": 6,
+          "radiusPill": "full",
+          "radiusRounded": 10
+        },
+        "textField": {
+          "paddingInline": 8,
+          "inputPaddingInline": 4,
+          "contentGap": 2
+        }
+      },
+      "32": {
+        "height": 32,
+        "typography": "body-secondary",
+        "fontSize": 13,
+        "lineHeight": 20,
+        "icon": 18,
+        "radius": 10,
+        "button": {
+          "paddingInline": 12,
+          "labelPaddingInline": 4,
+          "gap": 6,
+          "radiusPill": "full",
+          "radiusRounded": 10
+        },
+        "textField": {
+          "paddingInline": 8,
+          "inputPaddingInline": 4,
+          "contentGap": 2
+        }
+      },
+      "28": {
+        "height": 28,
+        "typography": "body-small",
+        "fontSize": 11,
+        "lineHeight": 18,
+        "icon": 16,
+        "radius": 8,
+        "button": {
+          "paddingInline": 10,
+          "labelPaddingInline": 4,
+          "gap": 4,
+          "radiusPill": "full",
+          "radiusRounded": 8
+        },
+        "textField": {
+          "paddingInline": 6,
+          "inputPaddingInline": 4,
+          "contentGap": 2
+        }
+      }
+    }
   },
   "components": [
     {
@@ -84,7 +224,13 @@
           "values": ["48", "44", "40", "36", "32", "28"],
           "default": "40",
           "status": "accepted",
-          "notes": "Heights in px. 36 and 44 were added to the size scale (t27u). Per-size padding, gap, icon, and font progression accepted (t27u). Font size and line height alias base size steps; they do not follow the viewport axis."
+          "notes": "Heights in px. 36 and 44 were added to the size scale (t27u). Text, icon and radius per size follow sizeScale (t59u): 48/44 body-primary 15/22 + 20 px icon, 40/36/32 body-secondary 13/20 + 18 px icon, 28 body-small 11/18 + 16 px icon. Paddings and gaps follow the height and did not change."
+        },
+        "shape": {
+          "values": ["pill", "rounded"],
+          "default": "pill",
+          "status": "placeholder",
+          "notes": "t59u (Evgeny): a button that is not fully rounded, with the same radii as TextField at each size, so buttons and inputs line up. pill = button.size.N.pill.border.radius (radius.full, same as button.border.radius); rounded = button.size.N.rounded.border.radius. Figma property: Shape."
         }
       },
       "states": [
@@ -132,12 +278,6 @@
         }
       ],
       "tokenBindings": [
-        {
-          "part": "root",
-          "property": "border-radius",
-          "token": "{button.border.radius}",
-          "status": "placeholder"
-        },
         {
           "part": "root",
           "property": "font-weight",
@@ -1530,6 +1670,126 @@
           "token": "{button.ghost.focus.ring.outer.color}",
           "status": "placeholder",
           "notes": "Outer ring; width {button.ghost.focus.ring.outer.width}."
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "48",
+            "shape": "pill"
+          },
+          "property": "border-radius",
+          "token": "{button.size.48.pill.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "48",
+            "shape": "rounded"
+          },
+          "property": "border-radius",
+          "token": "{button.size.48.rounded.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "44",
+            "shape": "pill"
+          },
+          "property": "border-radius",
+          "token": "{button.size.44.pill.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "44",
+            "shape": "rounded"
+          },
+          "property": "border-radius",
+          "token": "{button.size.44.rounded.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40",
+            "shape": "pill"
+          },
+          "property": "border-radius",
+          "token": "{button.size.40.pill.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40",
+            "shape": "rounded"
+          },
+          "property": "border-radius",
+          "token": "{button.size.40.rounded.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36",
+            "shape": "pill"
+          },
+          "property": "border-radius",
+          "token": "{button.size.36.pill.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "36",
+            "shape": "rounded"
+          },
+          "property": "border-radius",
+          "token": "{button.size.36.rounded.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32",
+            "shape": "pill"
+          },
+          "property": "border-radius",
+          "token": "{button.size.32.pill.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32",
+            "shape": "rounded"
+          },
+          "property": "border-radius",
+          "token": "{button.size.32.rounded.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28",
+            "shape": "pill"
+          },
+          "property": "border-radius",
+          "token": "{button.size.28.pill.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28",
+            "shape": "rounded"
+          },
+          "property": "border-radius",
+          "token": "{button.size.28.rounded.border.radius}",
+          "status": "placeholder"
         }
       ],
       "a11y": {
@@ -1545,7 +1805,7 @@
       "id": "text-field",
       "name": "TextField",
       "status": "placeholder",
-      "notes": "Implemented in @goodlam/react (t57u): RAC TextField + Label + Group + Input + Text (description) + FieldError, styled only by --gd-text-field-* variables. Source: Evgeny's Figma sample (node 91:14376, default and focused field). Figma component set TextField (node 104:6): State = Default, Hover, Focus, Loading, Skeleton, Disabled, Danger × Content = Placeholder, Filled; one size (40). Hover, loading, skeleton, disabled and danger have no source in the sample and are derived from Button conventions; they wait for Evgeny's review. Placement rules for agents: packages/spec/rules/text-field.rules.md (machine mirror: component-rules/text-field.rules.json).",
+      "notes": "Implemented in @goodlam/react: RAC TextField + Label + Group + Input + Button (clear) + Text (description) + FieldError, styled only by --gd-text-field-* variables. Source: Evgeny's Figma sample (node 91:14376) and his t59u feedback (Inter, 13 px body, page-color fill in light, clear button, slot before / after, Button sizes). Figma component set TextField (node 104:6): Size x State x Content. Hover, loading, skeleton, disabled and danger have no source and are derived from Button conventions; they wait for review. Rules: packages/spec/rules/text-field.rules.md.",
       "package": "@goodlam/react",
       "exportName": "TextField",
       "import": "@goodlam/react/text-field",
@@ -1570,7 +1830,7 @@
         },
         {
           "id": "field",
-          "description": "RAC Group: the 40 px box with fill, outside stroke, radius and the state layer.",
+          "description": "RAC Group: the box (text-field.size.N.height) with fill, outside stroke, radius and the state layer.",
           "element": "div",
           "required": true
         },
@@ -1582,7 +1842,13 @@
         },
         {
           "id": "icon-before",
-          "description": "Optional icon slot (iconBefore), text-field.icon.size, text-field.icon.color.",
+          "description": "Optional leading icon (iconBefore), text-field.size.N.icon.size, text-field.icon.color (sample: world-pin).",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "slot-before",
+          "description": "Optional slot before the text (slotBefore, any node), as in the sample ('[] slot before').",
           "element": "span",
           "required": false
         },
@@ -1593,30 +1859,36 @@
           "required": true
         },
         {
-          "id": "icon-after",
-          "description": "Optional icon slot (iconAfter). Replaced by the spinner while loading.",
+          "id": "clear",
+          "description": "Clear button (RAC Button, aria-label Clear): a 14 px inverse circle with an x, as in Evgeny's Figma mock. Shown when the field has a value and is focused or hovered; clears the value and returns focus to the input. After the text, before slot after.",
+          "element": "button",
+          "required": false
+        },
+        {
+          "id": "slot-after",
+          "description": "Optional slot after the text (slotAfter, any node). The sample's trailing arrow goes here. Replaced by the spinner while loading.",
           "element": "span",
           "required": false
         },
         {
           "id": "spinner",
-          "description": "Loading only: conic-gradient spinner in the trailing slot (text-field.spinner.color).",
+          "description": "Loading only: conic-gradient spinner in the slot-after position (text-field.spinner.color).",
           "element": "span",
           "required": false
         },
         {
           "id": "helper",
-          "description": "Helper text (description, RAC Text slot=description) or, while invalid, the error message (errorMessage, RAC FieldError).",
+          "description": "Helper text (description) or, while invalid, the error message (errorMessage, RAC FieldError).",
           "element": "div",
           "required": false
         }
       ],
       "variants": {
         "size": {
-          "values": ["40"],
+          "values": ["48", "44", "40", "36", "32", "28"],
           "default": "40",
           "status": "placeholder",
-          "notes": "One size for now (t57u). Other sizes are not designed; do not invent them."
+          "notes": "t59u (Evgeny): the same sizes as Button. 40 matches the sample; the other sizes follow sizeScale (derived)."
         }
       },
       "states": [
@@ -1660,6 +1932,11 @@
           "source": "react-aria-components",
           "prop": "isInvalid",
           "description": "Figma state name: Danger. Danger stroke and helper / error color; aria-invalid on the input."
+        },
+        {
+          "id": "clear-visible",
+          "source": "evgeny-t59u",
+          "description": "Figma property Clear. The clear button shows when the field is filled and focused or hovered (not while disabled or skeleton)."
         }
       ],
       "tokenBindings": [
@@ -1701,26 +1978,8 @@
         },
         {
           "part": "field",
-          "property": "height",
-          "token": "{text-field.height}",
-          "status": "placeholder"
-        },
-        {
-          "part": "field",
-          "property": "padding-inline",
-          "token": "{text-field.padding-inline}",
-          "status": "placeholder"
-        },
-        {
-          "part": "field",
           "property": "gap",
           "token": "{text-field.content.gap}",
-          "status": "placeholder"
-        },
-        {
-          "part": "field",
-          "property": "border-radius",
-          "token": "{text-field.border.radius}",
           "status": "placeholder"
         },
         {
@@ -1788,32 +2047,8 @@
         },
         {
           "part": "icon-before",
-          "property": "size",
-          "token": "{text-field.icon.size}",
-          "status": "placeholder"
-        },
-        {
-          "part": "icon-before",
           "property": "color",
           "token": "{text-field.icon.color}",
-          "status": "placeholder"
-        },
-        {
-          "part": "input",
-          "property": "padding-inline",
-          "token": "{text-field.input.padding-inline}",
-          "status": "placeholder"
-        },
-        {
-          "part": "input",
-          "property": "font-size",
-          "token": "{text-field.input.font.size}",
-          "status": "placeholder"
-        },
-        {
-          "part": "input",
-          "property": "line-height",
-          "token": "{text-field.input.line-height}",
           "status": "placeholder"
         },
         {
@@ -1879,6 +2114,408 @@
           "property": "border-radius",
           "token": "{text-field.skeleton.radius}",
           "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "48"
+          },
+          "property": "height",
+          "token": "{text-field.size.48.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "48"
+          },
+          "property": "padding-inline",
+          "token": "{text-field.size.48.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "48"
+          },
+          "property": "border-radius",
+          "token": "{text-field.size.48.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "variant": {
+            "size": "48"
+          },
+          "property": "padding-inline",
+          "token": "{text-field.size.48.input.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "variant": {
+            "size": "48"
+          },
+          "property": "font-size",
+          "token": "{text-field.size.48.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "variant": {
+            "size": "48"
+          },
+          "property": "line-height",
+          "token": "{text-field.size.48.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "variant": {
+            "size": "48"
+          },
+          "property": "size",
+          "token": "{text-field.size.48.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "44"
+          },
+          "property": "height",
+          "token": "{text-field.size.44.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "44"
+          },
+          "property": "padding-inline",
+          "token": "{text-field.size.44.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "44"
+          },
+          "property": "border-radius",
+          "token": "{text-field.size.44.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "variant": {
+            "size": "44"
+          },
+          "property": "padding-inline",
+          "token": "{text-field.size.44.input.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "variant": {
+            "size": "44"
+          },
+          "property": "font-size",
+          "token": "{text-field.size.44.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "variant": {
+            "size": "44"
+          },
+          "property": "line-height",
+          "token": "{text-field.size.44.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "variant": {
+            "size": "44"
+          },
+          "property": "size",
+          "token": "{text-field.size.44.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "40"
+          },
+          "property": "height",
+          "token": "{text-field.size.40.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "40"
+          },
+          "property": "padding-inline",
+          "token": "{text-field.size.40.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "40"
+          },
+          "property": "border-radius",
+          "token": "{text-field.size.40.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "variant": {
+            "size": "40"
+          },
+          "property": "padding-inline",
+          "token": "{text-field.size.40.input.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "variant": {
+            "size": "40"
+          },
+          "property": "font-size",
+          "token": "{text-field.size.40.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "variant": {
+            "size": "40"
+          },
+          "property": "line-height",
+          "token": "{text-field.size.40.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "variant": {
+            "size": "40"
+          },
+          "property": "size",
+          "token": "{text-field.size.40.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "36"
+          },
+          "property": "height",
+          "token": "{text-field.size.36.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "36"
+          },
+          "property": "padding-inline",
+          "token": "{text-field.size.36.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "36"
+          },
+          "property": "border-radius",
+          "token": "{text-field.size.36.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "variant": {
+            "size": "36"
+          },
+          "property": "padding-inline",
+          "token": "{text-field.size.36.input.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "variant": {
+            "size": "36"
+          },
+          "property": "font-size",
+          "token": "{text-field.size.36.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "variant": {
+            "size": "36"
+          },
+          "property": "line-height",
+          "token": "{text-field.size.36.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "variant": {
+            "size": "36"
+          },
+          "property": "size",
+          "token": "{text-field.size.36.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "32"
+          },
+          "property": "height",
+          "token": "{text-field.size.32.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "32"
+          },
+          "property": "padding-inline",
+          "token": "{text-field.size.32.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "32"
+          },
+          "property": "border-radius",
+          "token": "{text-field.size.32.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "variant": {
+            "size": "32"
+          },
+          "property": "padding-inline",
+          "token": "{text-field.size.32.input.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "variant": {
+            "size": "32"
+          },
+          "property": "font-size",
+          "token": "{text-field.size.32.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "variant": {
+            "size": "32"
+          },
+          "property": "line-height",
+          "token": "{text-field.size.32.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "variant": {
+            "size": "32"
+          },
+          "property": "size",
+          "token": "{text-field.size.32.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "28"
+          },
+          "property": "height",
+          "token": "{text-field.size.28.height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "28"
+          },
+          "property": "padding-inline",
+          "token": "{text-field.size.28.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "field",
+          "variant": {
+            "size": "28"
+          },
+          "property": "border-radius",
+          "token": "{text-field.size.28.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "variant": {
+            "size": "28"
+          },
+          "property": "padding-inline",
+          "token": "{text-field.size.28.input.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "variant": {
+            "size": "28"
+          },
+          "property": "font-size",
+          "token": "{text-field.size.28.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "input",
+          "variant": {
+            "size": "28"
+          },
+          "property": "line-height",
+          "token": "{text-field.size.28.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon-before",
+          "variant": {
+            "size": "28"
+          },
+          "property": "size",
+          "token": "{text-field.size.28.icon.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "clear",
+          "property": "background-color",
+          "token": "{text-field.clear.background.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "clear",
+          "property": "color",
+          "token": "{text-field.clear.icon.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "clear",
+          "property": "size",
+          "token": "{text-field.clear.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "clear",
+          "property": "border-radius",
+          "token": "{text-field.clear.border.radius}",
+          "status": "placeholder"
         }
       ],
       "a11y": {
@@ -1887,7 +2524,8 @@
         "keyboard": "Native input editing; Tab moves focus in and out.",
         "focus": "Focus-within turns the field stroke text-field.border.color.focus (sample); the caret uses text-field.caret.color.",
         "disabled": "isDisabled disables the native input; skeleton is disabled and aria-hidden.",
-        "pending": "isPending sets aria-busy on the input and shows a spinner; the input stays editable."
+        "pending": "isPending sets aria-busy on the input and shows a spinner; the input stays editable.",
+        "clear": "The clear button is a RAC Button with aria-label \"Clear\"; it is in the tab order only while visible, clears the value (onChange(\"\")) and moves focus back to the input."
       }
     }
   ]

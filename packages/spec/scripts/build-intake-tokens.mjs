@@ -825,7 +825,7 @@ function buildRole() {
             "dimension",
             "typography.size.body-secondary",
             { source: "figma-variable", layer: "role" },
-            "Compact text size, matches body-secondary (14px on desktop).",
+            "Compact text size, matches body-secondary (13px since t59u).",
           ),
         },
       },

@@ -4,11 +4,11 @@
     "documentType": "component-rules",
     "version": "0.1.0",
     "status": "proposal",
-    "notes": "Machine mirror of packages/spec/rules/text-field.rules.md, which is the source of truth for TextField placement rules. Used by MCP check_violations (input: textField) and by the live Do / Don't examples in the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. The one-size rule comes from Evgeny (t57u); the rest are proposals for review."
+    "notes": "Machine mirror of packages/spec/rules/text-field.rules.md, which is the source of truth for TextField placement rules. Used by MCP check_violations (input: textField) and by the live Do / Don't examples in the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny (t57u, t59u); the rest are proposals for review."
   },
   "componentId": "text-field",
   "purpose": {
-    "summary": "Single-line text input with a label, optional helper text and icon slots. One size (40). States: default, hover, focus, loading, skeleton, disabled, danger.",
+    "summary": "Single-line text input with a label, helper text, an optional leading icon, slot before, slot after and a clear button. Sizes 48, 44, 40 (default), 36, 32, 28. States: default, hover, focus, loading, skeleton, disabled, danger.",
     "whenToUse": [
       "Single-line text entry in forms and settings: names, emails, IDs, URLs, search terms.",
       "When the user types a value rather than picking it from a list."
@@ -44,8 +44,8 @@
   ],
   "dont": [
     "Do not use the placeholder as the label (proposal).",
-    "Do not override the field height, padding, radius, colors or font.",
-    "Do not invent field sizes, prefixes, suffixes or in-field buttons."
+    "Do not override the field height, padding, radius, colors, font or icon size.",
+    "Do not invent field sizes or add a second clear button."
   ],
   "antiSlop": [
     {
@@ -63,51 +63,164 @@
   ],
   "prohibitions": [
     {
-      "id": "text-field-single-size",
+      "id": "text-field-designed-sizes",
       "class": "strict",
       "status": "accepted",
       "severity": "error",
-      "summary": "Use the one TextField size, 40. Do not set another height or restyle the field to look smaller or larger."
+      "summary": "Use one of the TextField sizes 48, 44, 40, 36, 32 or 28 (the Button heights). Do not set another height or restyle the field to look smaller or larger."
+    },
+    {
+      "id": "text-field-icon-size-follows-text",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Icons in the field use the icon size of the field size: 18 px with 13 px text (sizes 40, 36, 32). Do not resize icons inside the field."
+    },
+    {
+      "id": "text-field-row-same-size",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Fields in one form row, and the buttons in that row, use one size."
     }
   ],
   "agentInstructions": {
     "must": [
       "Give every field an accessible name: a visible label, or aria-label when the design has no visible label.",
       "Pass isInvalid together with an errorMessage that says how to fix the value (proposal).",
-      "Use Tabler icons in iconBefore / iconAfter."
+      "Use Tabler icons in iconBefore, slotBefore and slotAfter.",
+      "Pick the field size from the row: the same size as the other fields and buttons in it (proposal)."
     ],
     "mustNot": [
       "Set a height, padding, radius, color or font on the field.",
       "Use the placeholder as the only label (proposal)."
     ],
     "stopWhen": [
-      "The design needs another field size, a multi-line field, a prefix or suffix, or an action inside the field.",
+      "The design needs a size outside 48-28, a multi-line field, or an action inside the field (other than clear).",
       "Spacing between stacked fields is needed: there is no token for it yet.",
       "The label, helper or error copy is not provided and cannot be taken from the product copy."
     ]
   },
   "groupRules": [
     {
-      "id": "text-field-single-size",
+      "id": "text-field-designed-sizes",
       "class": "strict",
       "status": "accepted",
       "severity": "error",
-      "summary": "Use the one TextField size, 40. Do not set another height or restyle the field to look smaller or larger.",
-      "rationale": "Evgeny (t57u): one size for now. Other sizes are not designed.",
-      "mcpCheck": "text-field-single-size",
+      "summary": "Use one of the TextField sizes 48, 44, 40, 36, 32 or 28 (the Button heights). Do not set another height or restyle the field to look smaller or larger.",
+      "rationale": "Evgeny (t59u): TextField has the same sizes as Button. Paddings, text, icon and radius come with the size (components.json sizeScale).",
+      "mcpCheck": "text-field-designed-sizes",
       "do": {
-        "label": "The 40 px field",
+        "label": "A 36 px field in a compact panel",
+        "fields": [
+          {
+            "label": "Email",
+            "placeholder": "name@company.com",
+            "size": "36"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Field squeezed to 30 px with a custom class",
+        "notes": "Not rendered: 30 is not a TextField size, and a class that changes the height breaks the token contract."
+      }
+    },
+    {
+      "id": "text-field-icon-size-follows-text",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Icons in the field use the icon size of the field size: 18 px with 13 px text (sizes 40, 36, 32). Do not resize icons inside the field.",
+      "rationale": "Evgeny (t59u): 13 pt text pairs with an 18 px icon. The 16 px (11 px text, size 28) and 20 px (15 px text, sizes 48 and 44) pairs keep the same ratio (proposal).",
+      "mcpCheck": "text-field-icon-size-follows-text",
+      "do": {
+        "label": "18 px icon in a 40 px field",
+        "fields": [
+          {
+            "label": "Website",
+            "placeholder": "example.com",
+            "size": "40",
+            "iconBefore": "world"
+          }
+        ]
+      },
+      "dont": {
+        "label": "24 px icon forced into a 40 px field",
+        "notes": "Not rendered: the component sizes icons from text-field.size.N.icon.size; a larger icon breaks the text-to-icon pairing."
+      }
+    },
+    {
+      "id": "text-field-row-same-size",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Fields in one form row, and the buttons in that row, use one size.",
+      "rationale": "Mixed heights in a row look broken and misalign the text baselines. Direct analogue of the accepted button-group-same-size rule.",
+      "mcpCheck": "text-field-row-same-size",
+      "do": {
+        "label": "Field and button at 40",
         "fields": [
           {
             "label": "Email",
             "placeholder": "name@company.com",
             "size": "40"
           }
+        ],
+        "buttons": [
+          {
+            "variant": "accent",
+            "size": "40",
+            "shape": "rounded",
+            "label": "Subscribe"
+          }
         ]
       },
       "dont": {
-        "label": "Field squeezed to 32 px with a custom class",
-        "notes": "Not rendered: the component has no 32 size, and a class that changes its height breaks the token contract."
+        "label": "Field at 40, button at 32",
+        "fields": [
+          {
+            "label": "Email",
+            "placeholder": "name@company.com",
+            "size": "40"
+          }
+        ],
+        "buttons": [
+          {
+            "variant": "accent",
+            "size": "32",
+            "shape": "rounded",
+            "label": "Subscribe"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-field-clear-when-filled",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "A filled field shows the clear (x) button while it is focused or hovered. Keep it on (isClearable, default true); turn it off only where clearing makes no sense, such as a read-only value (proposal).",
+      "rationale": "Evgeny (t59u): add a clear button to the filled field on focus and hover.",
+      "do": {
+        "label": "Filled and focused: clear button visible",
+        "fields": [
+          {
+            "label": "Search",
+            "value": "invoice 2024",
+            "state": "focus"
+          }
+        ]
+      },
+      "dont": {
+        "label": "A custom x icon in slot after",
+        "fields": [
+          {
+            "label": "Search",
+            "value": "invoice 2024",
+            "slotAfter": "x",
+            "notes": "A second, home-made clear icon next to the built-in one."
+          }
+        ]
       }
     },
     {
@@ -256,8 +369,8 @@
       "class": "recommendation",
       "status": "proposal",
       "severity": "warning",
-      "summary": "Icon slots are decorative hints (for example, a globe for a website). They are not buttons; for an action inside the field, stop and ask.",
-      "rationale": "The icons are hidden from assistive tech and have no press behavior. An in-field action is not designed yet.",
+      "summary": "iconBefore is a decorative hint (for example, a globe for a website). Slot before and slot after take any node; for an action in a slot (for example, the trailing arrow as a submit button), stop and ask.",
+      "rationale": "iconBefore is hidden from assistive tech and has no press behavior. Whether the sample's trailing arrow is an action is still open.",
       "do": {
         "label": "Globe icon for a website field",
         "fields": [
@@ -269,13 +382,13 @@
         ]
       },
       "dont": {
-        "label": "Arrow icon used as a submit button",
+        "label": "Arrow in slot after used as an unlabeled submit button",
         "fields": [
           {
             "label": "Website",
             "placeholder": "example.com",
-            "iconAfter": "arrow",
-            "notes": "Pressing the arrow does nothing."
+            "slotAfter": "arrow",
+            "notes": "Pressing the arrow does nothing, and it has no accessible name."
           }
         ]
       }
@@ -287,9 +400,34 @@
   },
   "sizeUsage": [
     {
+      "size": "48",
+      "use": "Touch-first and mobile forms, a hero search field (proposal, as Button).",
+      "status": "proposal"
+    },
+    {
+      "size": "44",
+      "use": "Large forms and dialogs on touch devices (proposal, as Button).",
+      "status": "proposal"
+    },
+    {
       "size": "40",
-      "use": "The only TextField size for now (t57u): forms, dialogs, settings.",
+      "use": "Default size for desktop forms, dialogs and settings (the sample).",
       "status": "accepted"
+    },
+    {
+      "size": "36",
+      "use": "Compact forms, cards and side panels (proposal, as Button).",
+      "status": "proposal"
+    },
+    {
+      "size": "32",
+      "use": "Dense UI: toolbars, filters, table headers (proposal, as Button).",
+      "status": "proposal"
+    },
+    {
+      "size": "28",
+      "use": "Very dense UI: inline edits in table rows (proposal, as Button).",
+      "status": "proposal"
     }
   ]
 }

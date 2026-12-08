@@ -445,6 +445,17 @@
                   "source": "derived-t57u"
                 }
               }
+            },
+            "default": {
+              "$type": "color",
+              "$value": "{bg.color.subtle}",
+              "$description": "Field fill in dark: unchanged (bg.color.subtle, Evgeny t59u: keep dark as it is).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "evgeny-t59u"
+                }
+              }
             }
           }
         },

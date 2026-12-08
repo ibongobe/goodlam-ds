@@ -21,7 +21,7 @@ export const button = tv({
   slots: {
     root: [
       "group relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap outline-none",
-      "h-(--b-h) px-(--b-px) rounded-(--gd-button-border-radius)",
+      "h-(--b-h) px-(--b-px) rounded-(--b-r)",
       "font-(family-name:--gd-button-font-family) font-(--gd-button-font-weight) text-(length:--b-fs) leading-(--b-lh)",
       "bg-(--b-bg) text-(--b-fg) border-solid border-(length:--b-bw) border-(--b-bd)",
       "data-hovered:text-(--b-fg-h) data-hovered:border-(--b-bdh)",
@@ -58,6 +58,8 @@ export type ButtonVariant =
   | "danger"
   | "ghost";
 export type ButtonSize = "48" | "44" | "40" | "36" | "32" | "28";
+/** pill: fully rounded (default). rounded: the TextField radius of the same size (t59u). */
+export type ButtonShape = "pill" | "rounded";
 
 type Vars = Record<`--b-${string}`, string>;
 const gd = (path: string) => `var(--gd-button-${path})`;
@@ -67,7 +69,11 @@ const gd = (path: string) => `var(--gd-button-${path})`;
  * variables generated from button.* tokens (no raw values). Inline custom
  * properties keep the bundle small; Tailwind classes only read --b-*.
  */
-export function buttonVars(variant: ButtonVariant, size: ButtonSize): Vars {
+export function buttonVars(
+  variant: ButtonVariant,
+  size: ButtonSize,
+  shape: ButtonShape,
+): Vars {
   const t = (p: string) => gd(`${variant}-${p}`);
   const s = (p: string) => gd(`size-${size}-${p}`);
   const line = variant === "outline" || variant === "ghost";
@@ -78,7 +84,7 @@ export function buttonVars(variant: ButtonVariant, size: ButtonSize): Vars {
     "--b-fg-h": line ? t("foreground-color-hover") : "var(--b-fg)",
     "--b-fg-p": line ? t("foreground-color-pressed") : "var(--b-fg)",
     "--b-fg-dis": t("foreground-color-disabled"),
-    "--b-bg-dis": line ? "transparent" : t("background-color-disabled"),
+    "--b-bg-dis": line ? "#0000" : t("background-color-disabled"),
     "--b-skel": t("background-color-skeleton"),
     "--b-layer": t("state-layer-color"),
     "--b-op-h": t("state-layer-opacity-hover"),
@@ -100,6 +106,7 @@ export function buttonVars(variant: ButtonVariant, size: ButtonSize): Vars {
     "--b-icon": s("icon-size"),
     "--b-fs": s("font-size"),
     "--b-lh": s("line-height"),
+    "--b-r": s(`${shape}-border-radius`),
   };
 }
 
@@ -111,6 +118,8 @@ export interface ButtonProps
   variant?: ButtonVariant;
   /** Height in px: 48, 44, 40, 36, 32, or 28. Default 40. */
   size?: ButtonSize;
+  /** pill (default) or rounded: the same corner radius as TextField at this size (t59u). */
+  shape?: ButtonShape;
   /** Label. Omit for an icon-only button, and then pass aria-label. */
   children?: ReactNode;
   /** Icon before the label (slot). Sized by button.size.N.icon.size. */
@@ -139,6 +148,7 @@ export function Button({
   style,
   variant = "accent",
   size = "40",
+  shape = "pill",
   children,
   iconBefore,
   iconAfter,
@@ -172,7 +182,7 @@ export function Button({
       data-skeleton={isSkeleton || undefined}
       className={s.root({ className })}
       style={{
-        ...buttonVars(variant, size),
+        ...buttonVars(variant, size, shape),
         ...(isSkeleton && SKELETON),
         ...style,
       }}

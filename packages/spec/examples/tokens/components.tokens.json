@@ -92,13 +92,13 @@
         "icon": {
           "size": {
             "$type": "dimension",
-            "$value": "{size.22}",
-            "$description": "Icon size, size 48.",
+            "$value": "{size.20}",
+            "$description": "Icon size, size 48: 20px for body-primary text (13 px text pairs with an 18 px icon, Evgeny t59u; other steps keep the ratio).",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "decision-t27u",
-                "progression": "accepted"
+                "source": "derived-t59u",
+                "progression": "proposal"
               }
             }
           }
@@ -126,6 +126,38 @@
               "layer": "component",
               "source": "decision-t27u",
               "progression": "accepted"
+            }
+          }
+        },
+        "pill": {
+          "border": {
+            "radius": {
+              "$type": "dimension",
+              "$value": "{radius.full}",
+              "$description": "Corner radius of shape=\"pill\" (default) at size 48: radius.full, same as button.border.radius.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "decision-t27u",
+                  "figma": "button/size/48/pill/border/radius"
+                }
+              }
+            }
+          }
+        },
+        "rounded": {
+          "border": {
+            "radius": {
+              "$type": "dimension",
+              "$value": "{radius.14}",
+              "$description": "Corner radius of shape=\"rounded\" at size 48: the same radius as TextField size 48 (t59u), so buttons and inputs line up.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t59u",
+                  "figma": "button/size/48/rounded/border/radius"
+                }
+              }
             }
           }
         }
@@ -184,13 +216,13 @@
         "icon": {
           "size": {
             "$type": "dimension",
-            "$value": "{size.22}",
-            "$description": "Icon size, size 44.",
+            "$value": "{size.20}",
+            "$description": "Icon size, size 44: 20px for body-primary text (13 px text pairs with an 18 px icon, Evgeny t59u; other steps keep the ratio).",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "decision-t27u",
-                "progression": "accepted"
+                "source": "derived-t59u",
+                "progression": "proposal"
               }
             }
           }
@@ -218,6 +250,38 @@
               "layer": "component",
               "source": "decision-t27u",
               "progression": "accepted"
+            }
+          }
+        },
+        "pill": {
+          "border": {
+            "radius": {
+              "$type": "dimension",
+              "$value": "{radius.full}",
+              "$description": "Corner radius of shape=\"pill\" (default) at size 44: radius.full, same as button.border.radius.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "decision-t27u",
+                  "figma": "button/size/44/pill/border/radius"
+                }
+              }
+            }
+          }
+        },
+        "rounded": {
+          "border": {
+            "radius": {
+              "$type": "dimension",
+              "$value": "{radius.14}",
+              "$description": "Corner radius of shape=\"rounded\" at size 44: the same radius as TextField size 44 (t59u), so buttons and inputs line up.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t59u",
+                  "figma": "button/size/44/rounded/border/radius"
+                }
+              }
             }
           }
         }
@@ -276,12 +340,12 @@
         "icon": {
           "size": {
             "$type": "dimension",
-            "$value": "{size.20}",
-            "$description": "Icon size, size 40.",
+            "$value": "{size.18}",
+            "$description": "Icon size, size 40: 18px for body-secondary text (13 px text pairs with an 18 px icon, Evgeny t59u; other steps keep the ratio).",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "decision-t27u",
+                "source": "evgeny-t59u",
                 "progression": "accepted"
               }
             }
@@ -310,6 +374,38 @@
               "layer": "component",
               "source": "decision-t27u",
               "progression": "accepted"
+            }
+          }
+        },
+        "pill": {
+          "border": {
+            "radius": {
+              "$type": "dimension",
+              "$value": "{radius.full}",
+              "$description": "Corner radius of shape=\"pill\" (default) at size 40: radius.full, same as button.border.radius.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "decision-t27u",
+                  "figma": "button/size/40/pill/border/radius"
+                }
+              }
+            }
+          }
+        },
+        "rounded": {
+          "border": {
+            "radius": {
+              "$type": "dimension",
+              "$value": "{radius.12}",
+              "$description": "Corner radius of shape=\"rounded\" at size 40: the same radius as TextField size 40 (t59u), so buttons and inputs line up.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t59u",
+                  "figma": "button/size/40/rounded/border/radius"
+                }
+              }
             }
           }
         }
@@ -368,12 +464,12 @@
         "icon": {
           "size": {
             "$type": "dimension",
-            "$value": "{size.20}",
-            "$description": "Icon size, size 36.",
+            "$value": "{size.18}",
+            "$description": "Icon size, size 36: 18px for body-secondary text (13 px text pairs with an 18 px icon, Evgeny t59u; other steps keep the ratio).",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "decision-t27u",
+                "source": "evgeny-t59u",
                 "progression": "accepted"
               }
             }
@@ -402,6 +498,38 @@
               "layer": "component",
               "source": "decision-t27u",
               "progression": "accepted"
+            }
+          }
+        },
+        "pill": {
+          "border": {
+            "radius": {
+              "$type": "dimension",
+              "$value": "{radius.full}",
+              "$description": "Corner radius of shape=\"pill\" (default) at size 36: radius.full, same as button.border.radius.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "decision-t27u",
+                  "figma": "button/size/36/pill/border/radius"
+                }
+              }
+            }
+          }
+        },
+        "rounded": {
+          "border": {
+            "radius": {
+              "$type": "dimension",
+              "$value": "{radius.10}",
+              "$description": "Corner radius of shape=\"rounded\" at size 36: the same radius as TextField size 36 (t59u), so buttons and inputs line up.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t59u",
+                  "figma": "button/size/36/rounded/border/radius"
+                }
+              }
             }
           }
         }
@@ -461,11 +589,11 @@
           "size": {
             "$type": "dimension",
             "$value": "{size.18}",
-            "$description": "Icon size, size 32.",
+            "$description": "Icon size, size 32: 18px for body-secondary text (13 px text pairs with an 18 px icon, Evgeny t59u; other steps keep the ratio).",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "decision-t27u",
+                "source": "evgeny-t59u",
                 "progression": "accepted"
               }
             }
@@ -494,6 +622,38 @@
               "layer": "component",
               "source": "decision-t27u",
               "progression": "accepted"
+            }
+          }
+        },
+        "pill": {
+          "border": {
+            "radius": {
+              "$type": "dimension",
+              "$value": "{radius.full}",
+              "$description": "Corner radius of shape=\"pill\" (default) at size 32: radius.full, same as button.border.radius.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "decision-t27u",
+                  "figma": "button/size/32/pill/border/radius"
+                }
+              }
+            }
+          }
+        },
+        "rounded": {
+          "border": {
+            "radius": {
+              "$type": "dimension",
+              "$value": "{radius.10}",
+              "$description": "Corner radius of shape=\"rounded\" at size 32: the same radius as TextField size 32 (t59u), so buttons and inputs line up.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t59u",
+                  "figma": "button/size/32/rounded/border/radius"
+                }
+              }
             }
           }
         }
@@ -553,12 +713,12 @@
           "size": {
             "$type": "dimension",
             "$value": "{size.16}",
-            "$description": "Icon size, size 28.",
+            "$description": "Icon size, size 28: 16px for body-small text (13 px text pairs with an 18 px icon, Evgeny t59u; other steps keep the ratio).",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "decision-t27u",
-                "progression": "accepted"
+                "source": "derived-t59u",
+                "progression": "proposal"
               }
             }
           }
@@ -588,6 +748,38 @@
               "progression": "accepted"
             }
           }
+        },
+        "pill": {
+          "border": {
+            "radius": {
+              "$type": "dimension",
+              "$value": "{radius.full}",
+              "$description": "Corner radius of shape=\"pill\" (default) at size 28: radius.full, same as button.border.radius.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "decision-t27u",
+                  "figma": "button/size/28/pill/border/radius"
+                }
+              }
+            }
+          }
+        },
+        "rounded": {
+          "border": {
+            "radius": {
+              "$type": "dimension",
+              "$value": "{radius.8}",
+              "$description": "Corner radius of shape=\"rounded\" at size 28: the same radius as TextField size 28 (t59u), so buttons and inputs line up.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-t59u",
+                  "figma": "button/size/28/rounded/border/radius"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -595,7 +787,7 @@
       "radius": {
         "$type": "dimension",
         "$value": "{radius.full}",
-        "$description": "Button radius: full pill.",
+        "$description": "Button radius for the default shape (pill). shape=\"rounded\" uses button.size.N.rounded.border.radius (t59u).",
         "$extensions": {
           "com.goodlam": {
             "layer": "component",
@@ -1785,30 +1977,6 @@
         }
       }
     },
-    "height": {
-      "$type": "dimension",
-      "$value": "{size.40}",
-      "$description": "Field height. One size only for now (t57u).",
-      "$extensions": {
-        "com.goodlam": {
-          "layer": "component",
-          "source": "figma-91-14376",
-          "figma": "text-field/height"
-        }
-      }
-    },
-    "padding-inline": {
-      "$type": "dimension",
-      "$value": "{size.10}",
-      "$description": "Field inline padding (sample: size/10).",
-      "$extensions": {
-        "com.goodlam": {
-          "layer": "component",
-          "source": "figma-91-14376",
-          "figma": "text-field/padding-inline"
-        }
-      }
-    },
     "content": {
       "gap": {
         "$type": "dimension",
@@ -1823,59 +1991,8 @@
         }
       }
     },
-    "input": {
-      "padding-inline": {
-        "$type": "dimension",
-        "$value": "{size.6}",
-        "$description": "Inline padding of the text area (sample 'placeholder frame': size/6).",
-        "$extensions": {
-          "com.goodlam": {
-            "layer": "component",
-            "source": "figma-91-14376",
-            "figma": "text-field/input/padding-inline"
-          }
-        }
-      },
-      "font": {
-        "size": {
-          "$type": "dimension",
-          "$value": "{typography.size.body-secondary}",
-          "$description": "Value and placeholder size. The sample uses an unbound 13 px; mapped to body-secondary (14 px). Derived.",
-          "$extensions": {
-            "com.goodlam": {
-              "layer": "component",
-              "source": "derived-t57u",
-              "figma": "text-field/input/font/size"
-            }
-          }
-        }
-      },
-      "line-height": {
-        "$type": "dimension",
-        "$value": "{typography.line-height.body-secondary}",
-        "$description": "Value and placeholder line height (body-secondary). Derived.",
-        "$extensions": {
-          "com.goodlam": {
-            "layer": "component",
-            "source": "derived-t57u",
-            "figma": "text-field/input/line-height"
-          }
-        }
-      }
-    },
+    "input": {},
     "icon": {
-      "size": {
-        "$type": "dimension",
-        "$value": "{size.18}",
-        "$description": "Icon slot size (sample icons: 18 px).",
-        "$extensions": {
-          "com.goodlam": {
-            "layer": "component",
-            "source": "figma-91-14376",
-            "figma": "text-field/icon/size"
-          }
-        }
-      },
       "color": {
         "$type": "color",
         "$value": "{fg.color.muted}",
@@ -1890,18 +2007,6 @@
       }
     },
     "border": {
-      "radius": {
-        "$type": "dimension",
-        "$value": "{radius.12}",
-        "$description": "Field radius. The sample binds 12 px to size/12; mapped to radius.12.",
-        "$extensions": {
-          "com.goodlam": {
-            "layer": "component",
-            "source": "figma-91-14376",
-            "figma": "text-field/border/radius"
-          }
-        }
-      },
       "width": {
         "$type": "dimension",
         "$value": "{border-width.1}",
@@ -1959,11 +2064,11 @@
       "family": {
         "$type": "fontFamily",
         "$value": "{typography.font.family.sans}",
-        "$description": "Font family (Inter, t16u). The sample uses Rooftop / Inter.",
+        "$description": "Font family: Inter everywhere (Evgeny, t59u).",
         "$extensions": {
           "com.goodlam": {
             "layer": "component",
-            "source": "derived-t57u",
+            "source": "evgeny-t59u",
             "figma": "text-field/font/family"
           }
         }
@@ -1986,11 +2091,11 @@
         "size": {
           "$type": "dimension",
           "$value": "{typography.size.body-small}",
-          "$description": "Label size (sample: body-small, 12 px).",
+          "$description": "Label size: body-small (11 px since t59u; sample helper 11 px, sample label 12 px). Same at every field size.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "figma-91-14376",
+              "source": "derived-t59u",
               "figma": "text-field/label/font/size"
             }
           }
@@ -2026,11 +2131,11 @@
         "size": {
           "$type": "dimension",
           "$value": "{typography.size.body-small}",
-          "$description": "Helper and error text size. The sample uses an unbound 11 px; mapped to body-small (12 px). Derived.",
+          "$description": "Helper size: body-small (11 px since t59u; sample helper 11 px, sample label 12 px). Same at every field size.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "derived-t57u",
+              "source": "derived-t59u",
               "figma": "text-field/helper/font/size"
             }
           }
@@ -2121,12 +2226,12 @@
       "color": {
         "default": {
           "$type": "color",
-          "$value": "{bg.color.subtle}",
-          "$description": "Field fill (sample #f7f8f9 = neutral 25 = bg/subtle in light). Dark follows the role mode. Light from source, dark derived.",
+          "$value": "{bg.color.default}",
+          "$description": "Field fill. Light: the page background, nearly white (Evgeny, t59u) = bg.color.default (bg/index-1, neutral 0). Dark keeps bg.color.subtle (theme override).",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "figma-91-14376",
+              "source": "evgeny-t59u",
               "figma": "text-field/background/color/default"
             }
           }
@@ -2226,6 +2331,629 @@
               "layer": "component",
               "source": "derived-t57u",
               "figma": "text-field/danger/helper/color"
+            }
+          }
+        }
+      }
+    },
+    "size": {
+      "$description": "Size table (t59u): same heights as Button. Values at 40 come from the sample; the other sizes follow Button's step pattern. Text and icon follow the shared size table (components.json sizeScale).",
+      "48": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.48}",
+          "$description": "Field height, size 48 (same heights as Button, Evgeny t59u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t59u",
+              "figma": "text-field/size/48/height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.12}",
+          "$description": "Field inline padding, size 48. 40 = sample (10 px); other sizes step by 2 px like Button's padding (48/44 +2, 36/32 -2, 28 -4).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t59u",
+              "figma": "text-field/size/48/padding-inline"
+            }
+          }
+        },
+        "input": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{size.6}",
+            "$description": "Inline padding of the text area, size 48. 40 = sample (6 px); follows Button label padding (6 at 48-40, 4 at 36-28).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t59u",
+                "figma": "text-field/size/48/input/padding-inline"
+              }
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.20}",
+            "$description": "Icon, slot and clear button size, size 48: 20 px for body-primary text (13 px text pairs with an 18 px icon, Evgeny t59u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t59u",
+                "figma": "text-field/size/48/icon/size"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.14}",
+            "$description": "Field radius, size 48. 40 = sample (12 px); others: height x 0.3 rounded to the nearest radius step.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t59u",
+                "figma": "text-field/size/48/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-primary}",
+            "$description": "Value and placeholder size, size 48 (body-primary).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t59u",
+                "figma": "text-field/size/48/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-primary}",
+          "$description": "Value and placeholder line height, size 48 (body-primary).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t59u",
+              "figma": "text-field/size/48/line-height"
+            }
+          }
+        }
+      },
+      "44": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.44}",
+          "$description": "Field height, size 44 (same heights as Button, Evgeny t59u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t59u",
+              "figma": "text-field/size/44/height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.12}",
+          "$description": "Field inline padding, size 44. 40 = sample (10 px); other sizes step by 2 px like Button's padding (48/44 +2, 36/32 -2, 28 -4).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t59u",
+              "figma": "text-field/size/44/padding-inline"
+            }
+          }
+        },
+        "input": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{size.6}",
+            "$description": "Inline padding of the text area, size 44. 40 = sample (6 px); follows Button label padding (6 at 48-40, 4 at 36-28).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t59u",
+                "figma": "text-field/size/44/input/padding-inline"
+              }
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.20}",
+            "$description": "Icon, slot and clear button size, size 44: 20 px for body-primary text (13 px text pairs with an 18 px icon, Evgeny t59u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t59u",
+                "figma": "text-field/size/44/icon/size"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.14}",
+            "$description": "Field radius, size 44. 40 = sample (12 px); others: height x 0.3 rounded to the nearest radius step.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t59u",
+                "figma": "text-field/size/44/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-primary}",
+            "$description": "Value and placeholder size, size 44 (body-primary).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t59u",
+                "figma": "text-field/size/44/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-primary}",
+          "$description": "Value and placeholder line height, size 44 (body-primary).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t59u",
+              "figma": "text-field/size/44/line-height"
+            }
+          }
+        }
+      },
+      "40": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.40}",
+          "$description": "Field height, size 40 (same heights as Button, Evgeny t59u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t59u",
+              "figma": "text-field/size/40/height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.10}",
+          "$description": "Field inline padding, size 40. 40 = sample (10 px); other sizes step by 2 px like Button's padding (48/44 +2, 36/32 -2, 28 -4).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "figma-91-14376",
+              "figma": "text-field/size/40/padding-inline"
+            }
+          }
+        },
+        "input": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{size.6}",
+            "$description": "Inline padding of the text area, size 40. 40 = sample (6 px); follows Button label padding (6 at 48-40, 4 at 36-28).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "figma-91-14376",
+                "figma": "text-field/size/40/input/padding-inline"
+              }
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.18}",
+            "$description": "Icon, slot and clear button size, size 40: 18 px for body-secondary text (13 px text pairs with an 18 px icon, Evgeny t59u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t59u",
+                "figma": "text-field/size/40/icon/size"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.12}",
+            "$description": "Field radius, size 40. 40 = sample (12 px); others: height x 0.3 rounded to the nearest radius step.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "figma-91-14376",
+                "figma": "text-field/size/40/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-secondary}",
+            "$description": "Value and placeholder size, size 40 (body-secondary).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t59u",
+                "figma": "text-field/size/40/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-secondary}",
+          "$description": "Value and placeholder line height, size 40 (body-secondary).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t59u",
+              "figma": "text-field/size/40/line-height"
+            }
+          }
+        }
+      },
+      "36": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.36}",
+          "$description": "Field height, size 36 (same heights as Button, Evgeny t59u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t59u",
+              "figma": "text-field/size/36/height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Field inline padding, size 36. 40 = sample (10 px); other sizes step by 2 px like Button's padding (48/44 +2, 36/32 -2, 28 -4).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t59u",
+              "figma": "text-field/size/36/padding-inline"
+            }
+          }
+        },
+        "input": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{size.4}",
+            "$description": "Inline padding of the text area, size 36. 40 = sample (6 px); follows Button label padding (6 at 48-40, 4 at 36-28).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t59u",
+                "figma": "text-field/size/36/input/padding-inline"
+              }
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.18}",
+            "$description": "Icon, slot and clear button size, size 36: 18 px for body-secondary text (13 px text pairs with an 18 px icon, Evgeny t59u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t59u",
+                "figma": "text-field/size/36/icon/size"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.10}",
+            "$description": "Field radius, size 36. 40 = sample (12 px); others: height x 0.3 rounded to the nearest radius step.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t59u",
+                "figma": "text-field/size/36/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-secondary}",
+            "$description": "Value and placeholder size, size 36 (body-secondary).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t59u",
+                "figma": "text-field/size/36/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-secondary}",
+          "$description": "Value and placeholder line height, size 36 (body-secondary).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t59u",
+              "figma": "text-field/size/36/line-height"
+            }
+          }
+        }
+      },
+      "32": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.32}",
+          "$description": "Field height, size 32 (same heights as Button, Evgeny t59u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t59u",
+              "figma": "text-field/size/32/height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Field inline padding, size 32. 40 = sample (10 px); other sizes step by 2 px like Button's padding (48/44 +2, 36/32 -2, 28 -4).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t59u",
+              "figma": "text-field/size/32/padding-inline"
+            }
+          }
+        },
+        "input": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{size.4}",
+            "$description": "Inline padding of the text area, size 32. 40 = sample (6 px); follows Button label padding (6 at 48-40, 4 at 36-28).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t59u",
+                "figma": "text-field/size/32/input/padding-inline"
+              }
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.18}",
+            "$description": "Icon, slot and clear button size, size 32: 18 px for body-secondary text (13 px text pairs with an 18 px icon, Evgeny t59u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t59u",
+                "figma": "text-field/size/32/icon/size"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.10}",
+            "$description": "Field radius, size 32. 40 = sample (12 px); others: height x 0.3 rounded to the nearest radius step.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t59u",
+                "figma": "text-field/size/32/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-secondary}",
+            "$description": "Value and placeholder size, size 32 (body-secondary).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t59u",
+                "figma": "text-field/size/32/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-secondary}",
+          "$description": "Value and placeholder line height, size 32 (body-secondary).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t59u",
+              "figma": "text-field/size/32/line-height"
+            }
+          }
+        }
+      },
+      "28": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.28}",
+          "$description": "Field height, size 28 (same heights as Button, Evgeny t59u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t59u",
+              "figma": "text-field/size/28/height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Field inline padding, size 28. 40 = sample (10 px); other sizes step by 2 px like Button's padding (48/44 +2, 36/32 -2, 28 -4).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t59u",
+              "figma": "text-field/size/28/padding-inline"
+            }
+          }
+        },
+        "input": {
+          "padding-inline": {
+            "$type": "dimension",
+            "$value": "{size.4}",
+            "$description": "Inline padding of the text area, size 28. 40 = sample (6 px); follows Button label padding (6 at 48-40, 4 at 36-28).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t59u",
+                "figma": "text-field/size/28/input/padding-inline"
+              }
+            }
+          }
+        },
+        "icon": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "Icon, slot and clear button size, size 28: 16 px for body-small text (13 px text pairs with an 18 px icon, Evgeny t59u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t59u",
+                "figma": "text-field/size/28/icon/size"
+              }
+            }
+          }
+        },
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.8}",
+            "$description": "Field radius, size 28. 40 = sample (12 px); others: height x 0.3 rounded to the nearest radius step.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t59u",
+                "figma": "text-field/size/28/border/radius"
+              }
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-small}",
+            "$description": "Value and placeholder size, size 28 (body-small).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-t59u",
+                "figma": "text-field/size/28/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-small}",
+          "$description": "Value and placeholder line height, size 28 (body-small).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-t59u",
+              "figma": "text-field/size/28/line-height"
+            }
+          }
+        }
+      }
+    },
+    "clear": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{size.14}",
+        "$description": "Clear button circle, 14 px at every size, as in Evgeny's Figma mock (TextField, Frame 2 with icon/x-small).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t59u",
+            "figma": "text-field/clear/size"
+          }
+        }
+      },
+      "background": {
+        "color": {
+          "$type": "color",
+          "$value": "{bg.color.inverse}",
+          "$description": "Clear button circle fill: bg inverse, as in Evgeny's Figma mock.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t59u",
+              "figma": "text-field/clear/background/color"
+            }
+          }
+        }
+      },
+      "icon": {
+        "color": {
+          "$type": "color",
+          "$value": "{bg.color.default}",
+          "$description": "Clear button x color: bg default on the inverse circle, as in Evgeny's Figma mock.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t59u",
+              "figma": "text-field/clear/icon/color"
+            }
+          }
+        }
+      },
+      "border": {
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.full}",
+          "$description": "Clear button circle radius (full), as in Evgeny's Figma mock.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t59u",
+              "figma": "text-field/clear/border/radius"
             }
           }
         }

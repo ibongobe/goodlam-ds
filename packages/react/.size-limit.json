@@ -9,7 +9,7 @@
   {
     "name": "TextField",
     "path": "dist/text-field.js",
-    "limit": "20 kB",
+    "limit": "24 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
   }

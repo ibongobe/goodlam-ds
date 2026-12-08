@@ -207,6 +207,7 @@ export type TokenName =
   | "radius.8"
   | "radius.10"
   | "radius.12"
+  | "radius.14"
   | "radius.16"
   | "radius.20"
   | "radius.24"
@@ -233,6 +234,11 @@ export type TokenName =
   | "font.weight.medium"
   | "font.weight.semibold"
   | "font.weight.bold"
+  | "font.size.9"
+  | "font.size.11"
+  | "font.size.13"
+  | "font.size.15"
+  | "font.size.17"
   | "shadow.drop.1"
   | "shadow.drop.2"
   | "shadow.drop.3"
@@ -386,6 +392,8 @@ export type TokenName =
   | "button.size.28.icon.size"
   | "button.size.28.font.size"
   | "button.size.28.line-height"
+  | "button.size.28.pill.border.radius"
+  | "button.size.28.rounded.border.radius"
   | "button.size.32.height"
   | "button.size.32.padding-inline"
   | "button.size.32.label.padding-inline"
@@ -393,6 +401,8 @@ export type TokenName =
   | "button.size.32.icon.size"
   | "button.size.32.font.size"
   | "button.size.32.line-height"
+  | "button.size.32.pill.border.radius"
+  | "button.size.32.rounded.border.radius"
   | "button.size.36.height"
   | "button.size.36.padding-inline"
   | "button.size.36.label.padding-inline"
@@ -400,6 +410,8 @@ export type TokenName =
   | "button.size.36.icon.size"
   | "button.size.36.font.size"
   | "button.size.36.line-height"
+  | "button.size.36.pill.border.radius"
+  | "button.size.36.rounded.border.radius"
   | "button.size.40.height"
   | "button.size.40.padding-inline"
   | "button.size.40.label.padding-inline"
@@ -407,6 +419,8 @@ export type TokenName =
   | "button.size.40.icon.size"
   | "button.size.40.font.size"
   | "button.size.40.line-height"
+  | "button.size.40.pill.border.radius"
+  | "button.size.40.rounded.border.radius"
   | "button.size.44.height"
   | "button.size.44.padding-inline"
   | "button.size.44.label.padding-inline"
@@ -414,6 +428,8 @@ export type TokenName =
   | "button.size.44.icon.size"
   | "button.size.44.font.size"
   | "button.size.44.line-height"
+  | "button.size.44.pill.border.radius"
+  | "button.size.44.rounded.border.radius"
   | "button.size.48.height"
   | "button.size.48.padding-inline"
   | "button.size.48.label.padding-inline"
@@ -421,6 +437,8 @@ export type TokenName =
   | "button.size.48.icon.size"
   | "button.size.48.font.size"
   | "button.size.48.line-height"
+  | "button.size.48.pill.border.radius"
+  | "button.size.48.rounded.border.radius"
   | "button.border.radius"
   | "button.accent.background.color.default"
   | "button.accent.background.color.disabled"
@@ -514,15 +532,8 @@ export type TokenName =
   | "button.group.gap.44"
   | "button.group.gap.48"
   | "text-field.gap"
-  | "text-field.height"
-  | "text-field.padding-inline"
   | "text-field.content.gap"
-  | "text-field.input.padding-inline"
-  | "text-field.input.font.size"
-  | "text-field.input.line-height"
-  | "text-field.icon.size"
   | "text-field.icon.color"
-  | "text-field.border.radius"
   | "text-field.border.width"
   | "text-field.border.color.default"
   | "text-field.border.color.focus"
@@ -546,7 +557,53 @@ export type TokenName =
   | "text-field.state-layer.color"
   | "text-field.state-layer.opacity.hover"
   | "text-field.danger.border.color"
-  | "text-field.danger.helper.color";
+  | "text-field.danger.helper.color"
+  | "text-field.size.28.height"
+  | "text-field.size.28.padding-inline"
+  | "text-field.size.28.input.padding-inline"
+  | "text-field.size.28.icon.size"
+  | "text-field.size.28.border.radius"
+  | "text-field.size.28.font.size"
+  | "text-field.size.28.line-height"
+  | "text-field.size.32.height"
+  | "text-field.size.32.padding-inline"
+  | "text-field.size.32.input.padding-inline"
+  | "text-field.size.32.icon.size"
+  | "text-field.size.32.border.radius"
+  | "text-field.size.32.font.size"
+  | "text-field.size.32.line-height"
+  | "text-field.size.36.height"
+  | "text-field.size.36.padding-inline"
+  | "text-field.size.36.input.padding-inline"
+  | "text-field.size.36.icon.size"
+  | "text-field.size.36.border.radius"
+  | "text-field.size.36.font.size"
+  | "text-field.size.36.line-height"
+  | "text-field.size.40.height"
+  | "text-field.size.40.padding-inline"
+  | "text-field.size.40.input.padding-inline"
+  | "text-field.size.40.icon.size"
+  | "text-field.size.40.border.radius"
+  | "text-field.size.40.font.size"
+  | "text-field.size.40.line-height"
+  | "text-field.size.44.height"
+  | "text-field.size.44.padding-inline"
+  | "text-field.size.44.input.padding-inline"
+  | "text-field.size.44.icon.size"
+  | "text-field.size.44.border.radius"
+  | "text-field.size.44.font.size"
+  | "text-field.size.44.line-height"
+  | "text-field.size.48.height"
+  | "text-field.size.48.padding-inline"
+  | "text-field.size.48.input.padding-inline"
+  | "text-field.size.48.icon.size"
+  | "text-field.size.48.border.radius"
+  | "text-field.size.48.font.size"
+  | "text-field.size.48.line-height"
+  | "text-field.clear.size"
+  | "text-field.clear.background.color"
+  | "text-field.clear.icon.color"
+  | "text-field.clear.border.radius";
 
 export type CssVarName =
   | "--gd-color-neutral-0"
@@ -748,6 +805,7 @@ export type CssVarName =
   | "--gd-radius-8"
   | "--gd-radius-10"
   | "--gd-radius-12"
+  | "--gd-radius-14"
   | "--gd-radius-16"
   | "--gd-radius-20"
   | "--gd-radius-24"
@@ -774,6 +832,11 @@ export type CssVarName =
   | "--gd-font-weight-medium"
   | "--gd-font-weight-semibold"
   | "--gd-font-weight-bold"
+  | "--gd-font-size-9"
+  | "--gd-font-size-11"
+  | "--gd-font-size-13"
+  | "--gd-font-size-15"
+  | "--gd-font-size-17"
   | "--gd-shadow-drop-1"
   | "--gd-shadow-drop-2"
   | "--gd-shadow-drop-3"
@@ -927,6 +990,8 @@ export type CssVarName =
   | "--gd-button-size-28-icon-size"
   | "--gd-button-size-28-font-size"
   | "--gd-button-size-28-line-height"
+  | "--gd-button-size-28-pill-border-radius"
+  | "--gd-button-size-28-rounded-border-radius"
   | "--gd-button-size-32-height"
   | "--gd-button-size-32-padding-inline"
   | "--gd-button-size-32-label-padding-inline"
@@ -934,6 +999,8 @@ export type CssVarName =
   | "--gd-button-size-32-icon-size"
   | "--gd-button-size-32-font-size"
   | "--gd-button-size-32-line-height"
+  | "--gd-button-size-32-pill-border-radius"
+  | "--gd-button-size-32-rounded-border-radius"
   | "--gd-button-size-36-height"
   | "--gd-button-size-36-padding-inline"
   | "--gd-button-size-36-label-padding-inline"
@@ -941,6 +1008,8 @@ export type CssVarName =
   | "--gd-button-size-36-icon-size"
   | "--gd-button-size-36-font-size"
   | "--gd-button-size-36-line-height"
+  | "--gd-button-size-36-pill-border-radius"
+  | "--gd-button-size-36-rounded-border-radius"
   | "--gd-button-size-40-height"
   | "--gd-button-size-40-padding-inline"
   | "--gd-button-size-40-label-padding-inline"
@@ -948,6 +1017,8 @@ export type CssVarName =
   | "--gd-button-size-40-icon-size"
   | "--gd-button-size-40-font-size"
   | "--gd-button-size-40-line-height"
+  | "--gd-button-size-40-pill-border-radius"
+  | "--gd-button-size-40-rounded-border-radius"
   | "--gd-button-size-44-height"
   | "--gd-button-size-44-padding-inline"
   | "--gd-button-size-44-label-padding-inline"
@@ -955,6 +1026,8 @@ export type CssVarName =
   | "--gd-button-size-44-icon-size"
   | "--gd-button-size-44-font-size"
   | "--gd-button-size-44-line-height"
+  | "--gd-button-size-44-pill-border-radius"
+  | "--gd-button-size-44-rounded-border-radius"
   | "--gd-button-size-48-height"
   | "--gd-button-size-48-padding-inline"
   | "--gd-button-size-48-label-padding-inline"
@@ -962,6 +1035,8 @@ export type CssVarName =
   | "--gd-button-size-48-icon-size"
   | "--gd-button-size-48-font-size"
   | "--gd-button-size-48-line-height"
+  | "--gd-button-size-48-pill-border-radius"
+  | "--gd-button-size-48-rounded-border-radius"
   | "--gd-button-border-radius"
   | "--gd-button-accent-background-color-default"
   | "--gd-button-accent-background-color-disabled"
@@ -1055,15 +1130,8 @@ export type CssVarName =
   | "--gd-button-group-gap-44"
   | "--gd-button-group-gap-48"
   | "--gd-text-field-gap"
-  | "--gd-text-field-height"
-  | "--gd-text-field-padding-inline"
   | "--gd-text-field-content-gap"
-  | "--gd-text-field-input-padding-inline"
-  | "--gd-text-field-input-font-size"
-  | "--gd-text-field-input-line-height"
-  | "--gd-text-field-icon-size"
   | "--gd-text-field-icon-color"
-  | "--gd-text-field-border-radius"
   | "--gd-text-field-border-width"
   | "--gd-text-field-border-color-default"
   | "--gd-text-field-border-color-focus"
@@ -1087,7 +1155,53 @@ export type CssVarName =
   | "--gd-text-field-state-layer-color"
   | "--gd-text-field-state-layer-opacity-hover"
   | "--gd-text-field-danger-border-color"
-  | "--gd-text-field-danger-helper-color";
+  | "--gd-text-field-danger-helper-color"
+  | "--gd-text-field-size-28-height"
+  | "--gd-text-field-size-28-padding-inline"
+  | "--gd-text-field-size-28-input-padding-inline"
+  | "--gd-text-field-size-28-icon-size"
+  | "--gd-text-field-size-28-border-radius"
+  | "--gd-text-field-size-28-font-size"
+  | "--gd-text-field-size-28-line-height"
+  | "--gd-text-field-size-32-height"
+  | "--gd-text-field-size-32-padding-inline"
+  | "--gd-text-field-size-32-input-padding-inline"
+  | "--gd-text-field-size-32-icon-size"
+  | "--gd-text-field-size-32-border-radius"
+  | "--gd-text-field-size-32-font-size"
+  | "--gd-text-field-size-32-line-height"
+  | "--gd-text-field-size-36-height"
+  | "--gd-text-field-size-36-padding-inline"
+  | "--gd-text-field-size-36-input-padding-inline"
+  | "--gd-text-field-size-36-icon-size"
+  | "--gd-text-field-size-36-border-radius"
+  | "--gd-text-field-size-36-font-size"
+  | "--gd-text-field-size-36-line-height"
+  | "--gd-text-field-size-40-height"
+  | "--gd-text-field-size-40-padding-inline"
+  | "--gd-text-field-size-40-input-padding-inline"
+  | "--gd-text-field-size-40-icon-size"
+  | "--gd-text-field-size-40-border-radius"
+  | "--gd-text-field-size-40-font-size"
+  | "--gd-text-field-size-40-line-height"
+  | "--gd-text-field-size-44-height"
+  | "--gd-text-field-size-44-padding-inline"
+  | "--gd-text-field-size-44-input-padding-inline"
+  | "--gd-text-field-size-44-icon-size"
+  | "--gd-text-field-size-44-border-radius"
+  | "--gd-text-field-size-44-font-size"
+  | "--gd-text-field-size-44-line-height"
+  | "--gd-text-field-size-48-height"
+  | "--gd-text-field-size-48-padding-inline"
+  | "--gd-text-field-size-48-input-padding-inline"
+  | "--gd-text-field-size-48-icon-size"
+  | "--gd-text-field-size-48-border-radius"
+  | "--gd-text-field-size-48-font-size"
+  | "--gd-text-field-size-48-line-height"
+  | "--gd-text-field-clear-size"
+  | "--gd-text-field-clear-background-color"
+  | "--gd-text-field-clear-icon-color"
+  | "--gd-text-field-clear-border-radius";
 
 export const cssVars = {
   "color.neutral.0": "--gd-color-neutral-0",
@@ -1289,6 +1403,7 @@ export const cssVars = {
   "radius.8": "--gd-radius-8",
   "radius.10": "--gd-radius-10",
   "radius.12": "--gd-radius-12",
+  "radius.14": "--gd-radius-14",
   "radius.16": "--gd-radius-16",
   "radius.20": "--gd-radius-20",
   "radius.24": "--gd-radius-24",
@@ -1315,6 +1430,11 @@ export const cssVars = {
   "font.weight.medium": "--gd-font-weight-medium",
   "font.weight.semibold": "--gd-font-weight-semibold",
   "font.weight.bold": "--gd-font-weight-bold",
+  "font.size.9": "--gd-font-size-9",
+  "font.size.11": "--gd-font-size-11",
+  "font.size.13": "--gd-font-size-13",
+  "font.size.15": "--gd-font-size-15",
+  "font.size.17": "--gd-font-size-17",
   "shadow.drop.1": "--gd-shadow-drop-1",
   "shadow.drop.2": "--gd-shadow-drop-2",
   "shadow.drop.3": "--gd-shadow-drop-3",
@@ -1468,6 +1588,8 @@ export const cssVars = {
   "button.size.28.icon.size": "--gd-button-size-28-icon-size",
   "button.size.28.font.size": "--gd-button-size-28-font-size",
   "button.size.28.line-height": "--gd-button-size-28-line-height",
+  "button.size.28.pill.border.radius": "--gd-button-size-28-pill-border-radius",
+  "button.size.28.rounded.border.radius": "--gd-button-size-28-rounded-border-radius",
   "button.size.32.height": "--gd-button-size-32-height",
   "button.size.32.padding-inline": "--gd-button-size-32-padding-inline",
   "button.size.32.label.padding-inline": "--gd-button-size-32-label-padding-inline",
@@ -1475,6 +1597,8 @@ export const cssVars = {
   "button.size.32.icon.size": "--gd-button-size-32-icon-size",
   "button.size.32.font.size": "--gd-button-size-32-font-size",
   "button.size.32.line-height": "--gd-button-size-32-line-height",
+  "button.size.32.pill.border.radius": "--gd-button-size-32-pill-border-radius",
+  "button.size.32.rounded.border.radius": "--gd-button-size-32-rounded-border-radius",
   "button.size.36.height": "--gd-button-size-36-height",
   "button.size.36.padding-inline": "--gd-button-size-36-padding-inline",
   "button.size.36.label.padding-inline": "--gd-button-size-36-label-padding-inline",
@@ -1482,6 +1606,8 @@ export const cssVars = {
   "button.size.36.icon.size": "--gd-button-size-36-icon-size",
   "button.size.36.font.size": "--gd-button-size-36-font-size",
   "button.size.36.line-height": "--gd-button-size-36-line-height",
+  "button.size.36.pill.border.radius": "--gd-button-size-36-pill-border-radius",
+  "button.size.36.rounded.border.radius": "--gd-button-size-36-rounded-border-radius",
   "button.size.40.height": "--gd-button-size-40-height",
   "button.size.40.padding-inline": "--gd-button-size-40-padding-inline",
   "button.size.40.label.padding-inline": "--gd-button-size-40-label-padding-inline",
@@ -1489,6 +1615,8 @@ export const cssVars = {
   "button.size.40.icon.size": "--gd-button-size-40-icon-size",
   "button.size.40.font.size": "--gd-button-size-40-font-size",
   "button.size.40.line-height": "--gd-button-size-40-line-height",
+  "button.size.40.pill.border.radius": "--gd-button-size-40-pill-border-radius",
+  "button.size.40.rounded.border.radius": "--gd-button-size-40-rounded-border-radius",
   "button.size.44.height": "--gd-button-size-44-height",
   "button.size.44.padding-inline": "--gd-button-size-44-padding-inline",
   "button.size.44.label.padding-inline": "--gd-button-size-44-label-padding-inline",
@@ -1496,6 +1624,8 @@ export const cssVars = {
   "button.size.44.icon.size": "--gd-button-size-44-icon-size",
   "button.size.44.font.size": "--gd-button-size-44-font-size",
   "button.size.44.line-height": "--gd-button-size-44-line-height",
+  "button.size.44.pill.border.radius": "--gd-button-size-44-pill-border-radius",
+  "button.size.44.rounded.border.radius": "--gd-button-size-44-rounded-border-radius",
   "button.size.48.height": "--gd-button-size-48-height",
   "button.size.48.padding-inline": "--gd-button-size-48-padding-inline",
   "button.size.48.label.padding-inline": "--gd-button-size-48-label-padding-inline",
@@ -1503,6 +1633,8 @@ export const cssVars = {
   "button.size.48.icon.size": "--gd-button-size-48-icon-size",
   "button.size.48.font.size": "--gd-button-size-48-font-size",
   "button.size.48.line-height": "--gd-button-size-48-line-height",
+  "button.size.48.pill.border.radius": "--gd-button-size-48-pill-border-radius",
+  "button.size.48.rounded.border.radius": "--gd-button-size-48-rounded-border-radius",
   "button.border.radius": "--gd-button-border-radius",
   "button.accent.background.color.default": "--gd-button-accent-background-color-default",
   "button.accent.background.color.disabled": "--gd-button-accent-background-color-disabled",
@@ -1596,15 +1728,8 @@ export const cssVars = {
   "button.group.gap.44": "--gd-button-group-gap-44",
   "button.group.gap.48": "--gd-button-group-gap-48",
   "text-field.gap": "--gd-text-field-gap",
-  "text-field.height": "--gd-text-field-height",
-  "text-field.padding-inline": "--gd-text-field-padding-inline",
   "text-field.content.gap": "--gd-text-field-content-gap",
-  "text-field.input.padding-inline": "--gd-text-field-input-padding-inline",
-  "text-field.input.font.size": "--gd-text-field-input-font-size",
-  "text-field.input.line-height": "--gd-text-field-input-line-height",
-  "text-field.icon.size": "--gd-text-field-icon-size",
   "text-field.icon.color": "--gd-text-field-icon-color",
-  "text-field.border.radius": "--gd-text-field-border-radius",
   "text-field.border.width": "--gd-text-field-border-width",
   "text-field.border.color.default": "--gd-text-field-border-color-default",
   "text-field.border.color.focus": "--gd-text-field-border-color-focus",
@@ -1629,6 +1754,52 @@ export const cssVars = {
   "text-field.state-layer.opacity.hover": "--gd-text-field-state-layer-opacity-hover",
   "text-field.danger.border.color": "--gd-text-field-danger-border-color",
   "text-field.danger.helper.color": "--gd-text-field-danger-helper-color",
+  "text-field.size.28.height": "--gd-text-field-size-28-height",
+  "text-field.size.28.padding-inline": "--gd-text-field-size-28-padding-inline",
+  "text-field.size.28.input.padding-inline": "--gd-text-field-size-28-input-padding-inline",
+  "text-field.size.28.icon.size": "--gd-text-field-size-28-icon-size",
+  "text-field.size.28.border.radius": "--gd-text-field-size-28-border-radius",
+  "text-field.size.28.font.size": "--gd-text-field-size-28-font-size",
+  "text-field.size.28.line-height": "--gd-text-field-size-28-line-height",
+  "text-field.size.32.height": "--gd-text-field-size-32-height",
+  "text-field.size.32.padding-inline": "--gd-text-field-size-32-padding-inline",
+  "text-field.size.32.input.padding-inline": "--gd-text-field-size-32-input-padding-inline",
+  "text-field.size.32.icon.size": "--gd-text-field-size-32-icon-size",
+  "text-field.size.32.border.radius": "--gd-text-field-size-32-border-radius",
+  "text-field.size.32.font.size": "--gd-text-field-size-32-font-size",
+  "text-field.size.32.line-height": "--gd-text-field-size-32-line-height",
+  "text-field.size.36.height": "--gd-text-field-size-36-height",
+  "text-field.size.36.padding-inline": "--gd-text-field-size-36-padding-inline",
+  "text-field.size.36.input.padding-inline": "--gd-text-field-size-36-input-padding-inline",
+  "text-field.size.36.icon.size": "--gd-text-field-size-36-icon-size",
+  "text-field.size.36.border.radius": "--gd-text-field-size-36-border-radius",
+  "text-field.size.36.font.size": "--gd-text-field-size-36-font-size",
+  "text-field.size.36.line-height": "--gd-text-field-size-36-line-height",
+  "text-field.size.40.height": "--gd-text-field-size-40-height",
+  "text-field.size.40.padding-inline": "--gd-text-field-size-40-padding-inline",
+  "text-field.size.40.input.padding-inline": "--gd-text-field-size-40-input-padding-inline",
+  "text-field.size.40.icon.size": "--gd-text-field-size-40-icon-size",
+  "text-field.size.40.border.radius": "--gd-text-field-size-40-border-radius",
+  "text-field.size.40.font.size": "--gd-text-field-size-40-font-size",
+  "text-field.size.40.line-height": "--gd-text-field-size-40-line-height",
+  "text-field.size.44.height": "--gd-text-field-size-44-height",
+  "text-field.size.44.padding-inline": "--gd-text-field-size-44-padding-inline",
+  "text-field.size.44.input.padding-inline": "--gd-text-field-size-44-input-padding-inline",
+  "text-field.size.44.icon.size": "--gd-text-field-size-44-icon-size",
+  "text-field.size.44.border.radius": "--gd-text-field-size-44-border-radius",
+  "text-field.size.44.font.size": "--gd-text-field-size-44-font-size",
+  "text-field.size.44.line-height": "--gd-text-field-size-44-line-height",
+  "text-field.size.48.height": "--gd-text-field-size-48-height",
+  "text-field.size.48.padding-inline": "--gd-text-field-size-48-padding-inline",
+  "text-field.size.48.input.padding-inline": "--gd-text-field-size-48-input-padding-inline",
+  "text-field.size.48.icon.size": "--gd-text-field-size-48-icon-size",
+  "text-field.size.48.border.radius": "--gd-text-field-size-48-border-radius",
+  "text-field.size.48.font.size": "--gd-text-field-size-48-font-size",
+  "text-field.size.48.line-height": "--gd-text-field-size-48-line-height",
+  "text-field.clear.size": "--gd-text-field-clear-size",
+  "text-field.clear.background.color": "--gd-text-field-clear-background-color",
+  "text-field.clear.icon.color": "--gd-text-field-clear-icon-color",
+  "text-field.clear.border.radius": "--gd-text-field-clear-border-radius",
 } as const satisfies Record<TokenName, CssVarName>;
 
 export const tokens = {
@@ -1831,6 +2002,7 @@ export const tokens = {
   "radius.8": "var(--gd-size-8)",
   "radius.10": "var(--gd-size-10)",
   "radius.12": "var(--gd-size-12)",
+  "radius.14": "var(--gd-size-14)",
   "radius.16": "var(--gd-size-16)",
   "radius.20": "var(--gd-size-20)",
   "radius.24": "var(--gd-size-24)",
@@ -1857,6 +2029,11 @@ export const tokens = {
   "font.weight.medium": "500",
   "font.weight.semibold": "600",
   "font.weight.bold": "700",
+  "font.size.9": "9px",
+  "font.size.11": "11px",
+  "font.size.13": "13px",
+  "font.size.15": "15px",
+  "font.size.17": "17px",
   "shadow.drop.1": "0px 1px 2px 0px var(--gd-opacity-8), 0px 0px 1px 0px var(--gd-opacity-8), 0px 2px 6px 0px var(--gd-opacity-5)",
   "shadow.drop.2": "0px 2px 4px 0px var(--gd-opacity-8), 0px 0px 1px 0px var(--gd-opacity-8), 0px 6px 12px 0px var(--gd-opacity-5)",
   "shadow.drop.3": "0px 4px 8px 0px var(--gd-opacity-8), 0px 0px 1px 0px var(--gd-opacity-8), 0px 12px 24px 0px var(--gd-opacity-5)",
@@ -1873,11 +2050,11 @@ export const tokens = {
   "typography.size.heading-xl": "var(--gd-size-32)",
   "typography.size.heading-lg": "var(--gd-size-24)",
   "typography.size.heading-md": "var(--gd-size-20)",
-  "typography.size.body-marketing": "var(--gd-size-18)",
-  "typography.size.body-primary": "var(--gd-size-16)",
-  "typography.size.body-secondary": "var(--gd-size-14)",
-  "typography.size.body-small": "var(--gd-size-12)",
-  "typography.size.body-micro": "var(--gd-size-10)",
+  "typography.size.body-marketing": "var(--gd-font-size-17)",
+  "typography.size.body-primary": "var(--gd-font-size-15)",
+  "typography.size.body-secondary": "var(--gd-font-size-13)",
+  "typography.size.body-small": "var(--gd-font-size-11)",
+  "typography.size.body-micro": "var(--gd-font-size-9)",
   "typography.line-height.display-xl": "var(--gd-size-96)",
   "typography.line-height.display-lg": "var(--gd-size-72)",
   "typography.line-height.display-md": "var(--gd-size-56)",
@@ -1889,7 +2066,7 @@ export const tokens = {
   "typography.line-height.body-primary": "var(--gd-size-22)",
   "typography.line-height.body-secondary": "var(--gd-size-20)",
   "typography.line-height.body-small": "var(--gd-size-18)",
-  "typography.line-height.body-micro": "var(--gd-size-16)",
+  "typography.line-height.body-micro": "var(--gd-size-14)",
   "typography.gap.display-xl": "var(--gd-size-48)",
   "typography.gap.display-lg": "var(--gd-size-40)",
   "typography.gap.display-md": "var(--gd-size-32)",
@@ -2010,6 +2187,8 @@ export const tokens = {
   "button.size.28.icon.size": "var(--gd-size-16)",
   "button.size.28.font.size": "var(--gd-typography-size-body-small)",
   "button.size.28.line-height": "var(--gd-typography-line-height-body-small)",
+  "button.size.28.pill.border.radius": "var(--gd-radius-full)",
+  "button.size.28.rounded.border.radius": "var(--gd-radius-8)",
   "button.size.32.height": "var(--gd-size-32)",
   "button.size.32.padding-inline": "var(--gd-size-12)",
   "button.size.32.label.padding-inline": "var(--gd-size-4)",
@@ -2017,34 +2196,44 @@ export const tokens = {
   "button.size.32.icon.size": "var(--gd-size-18)",
   "button.size.32.font.size": "var(--gd-typography-size-body-secondary)",
   "button.size.32.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "button.size.32.pill.border.radius": "var(--gd-radius-full)",
+  "button.size.32.rounded.border.radius": "var(--gd-radius-10)",
   "button.size.36.height": "var(--gd-size-36)",
   "button.size.36.padding-inline": "var(--gd-size-12)",
   "button.size.36.label.padding-inline": "var(--gd-size-4)",
   "button.size.36.gap": "var(--gd-size-6)",
-  "button.size.36.icon.size": "var(--gd-size-20)",
+  "button.size.36.icon.size": "var(--gd-size-18)",
   "button.size.36.font.size": "var(--gd-typography-size-body-secondary)",
   "button.size.36.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "button.size.36.pill.border.radius": "var(--gd-radius-full)",
+  "button.size.36.rounded.border.radius": "var(--gd-radius-10)",
   "button.size.40.height": "var(--gd-size-40)",
   "button.size.40.padding-inline": "var(--gd-size-14)",
   "button.size.40.label.padding-inline": "var(--gd-size-6)",
   "button.size.40.gap": "var(--gd-size-8)",
-  "button.size.40.icon.size": "var(--gd-size-20)",
+  "button.size.40.icon.size": "var(--gd-size-18)",
   "button.size.40.font.size": "var(--gd-typography-size-body-secondary)",
   "button.size.40.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "button.size.40.pill.border.radius": "var(--gd-radius-full)",
+  "button.size.40.rounded.border.radius": "var(--gd-radius-12)",
   "button.size.44.height": "var(--gd-size-44)",
   "button.size.44.padding-inline": "var(--gd-size-16)",
   "button.size.44.label.padding-inline": "var(--gd-size-6)",
   "button.size.44.gap": "var(--gd-size-8)",
-  "button.size.44.icon.size": "var(--gd-size-22)",
+  "button.size.44.icon.size": "var(--gd-size-20)",
   "button.size.44.font.size": "var(--gd-typography-size-body-primary)",
   "button.size.44.line-height": "var(--gd-typography-line-height-body-primary)",
+  "button.size.44.pill.border.radius": "var(--gd-radius-full)",
+  "button.size.44.rounded.border.radius": "var(--gd-radius-14)",
   "button.size.48.height": "var(--gd-size-48)",
   "button.size.48.padding-inline": "var(--gd-size-16)",
   "button.size.48.label.padding-inline": "var(--gd-size-6)",
   "button.size.48.gap": "var(--gd-size-8)",
-  "button.size.48.icon.size": "var(--gd-size-22)",
+  "button.size.48.icon.size": "var(--gd-size-20)",
   "button.size.48.font.size": "var(--gd-typography-size-body-primary)",
   "button.size.48.line-height": "var(--gd-typography-line-height-body-primary)",
+  "button.size.48.pill.border.radius": "var(--gd-radius-full)",
+  "button.size.48.rounded.border.radius": "var(--gd-radius-14)",
   "button.border.radius": "var(--gd-radius-full)",
   "button.accent.background.color.default": "var(--gd-color-neutral-975)",
   "button.accent.background.color.disabled": "var(--gd-color-neutral-100)",
@@ -2138,15 +2327,8 @@ export const tokens = {
   "button.group.gap.44": "var(--gd-size-8)",
   "button.group.gap.48": "var(--gd-size-10)",
   "text-field.gap": "var(--gd-size-8)",
-  "text-field.height": "var(--gd-size-40)",
-  "text-field.padding-inline": "var(--gd-size-10)",
   "text-field.content.gap": "var(--gd-size-2)",
-  "text-field.input.padding-inline": "var(--gd-size-6)",
-  "text-field.input.font.size": "var(--gd-typography-size-body-secondary)",
-  "text-field.input.line-height": "var(--gd-typography-line-height-body-secondary)",
-  "text-field.icon.size": "var(--gd-size-18)",
   "text-field.icon.color": "var(--gd-fg-color-muted)",
-  "text-field.border.radius": "var(--gd-radius-12)",
   "text-field.border.width": "var(--gd-border-width-1)",
   "text-field.border.color.default": "var(--gd-bg-color-index-4)",
   "text-field.border.color.focus": "var(--gd-color-neutral-1000)",
@@ -2163,7 +2345,7 @@ export const tokens = {
   "text-field.placeholder.color": "var(--gd-fg-color-muted)",
   "text-field.spinner.color": "var(--gd-fg-color-muted)",
   "text-field.caret.color": "var(--gd-brand-color-default)",
-  "text-field.background.color.default": "var(--gd-bg-color-subtle)",
+  "text-field.background.color.default": "var(--gd-bg-color-default)",
   "text-field.background.color.disabled": "var(--gd-color-neutral-100)",
   "text-field.background.color.skeleton": "var(--gd-color-neutral-100)",
   "text-field.foreground.color.disabled": "var(--gd-color-neutral-300)",
@@ -2171,6 +2353,52 @@ export const tokens = {
   "text-field.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
   "text-field.danger.border.color": "var(--gd-color-red-600)",
   "text-field.danger.helper.color": "var(--gd-color-red-600)",
+  "text-field.size.28.height": "var(--gd-size-28)",
+  "text-field.size.28.padding-inline": "var(--gd-size-6)",
+  "text-field.size.28.input.padding-inline": "var(--gd-size-4)",
+  "text-field.size.28.icon.size": "var(--gd-size-16)",
+  "text-field.size.28.border.radius": "var(--gd-radius-8)",
+  "text-field.size.28.font.size": "var(--gd-typography-size-body-small)",
+  "text-field.size.28.line-height": "var(--gd-typography-line-height-body-small)",
+  "text-field.size.32.height": "var(--gd-size-32)",
+  "text-field.size.32.padding-inline": "var(--gd-size-8)",
+  "text-field.size.32.input.padding-inline": "var(--gd-size-4)",
+  "text-field.size.32.icon.size": "var(--gd-size-18)",
+  "text-field.size.32.border.radius": "var(--gd-radius-10)",
+  "text-field.size.32.font.size": "var(--gd-typography-size-body-secondary)",
+  "text-field.size.32.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "text-field.size.36.height": "var(--gd-size-36)",
+  "text-field.size.36.padding-inline": "var(--gd-size-8)",
+  "text-field.size.36.input.padding-inline": "var(--gd-size-4)",
+  "text-field.size.36.icon.size": "var(--gd-size-18)",
+  "text-field.size.36.border.radius": "var(--gd-radius-10)",
+  "text-field.size.36.font.size": "var(--gd-typography-size-body-secondary)",
+  "text-field.size.36.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "text-field.size.40.height": "var(--gd-size-40)",
+  "text-field.size.40.padding-inline": "var(--gd-size-10)",
+  "text-field.size.40.input.padding-inline": "var(--gd-size-6)",
+  "text-field.size.40.icon.size": "var(--gd-size-18)",
+  "text-field.size.40.border.radius": "var(--gd-radius-12)",
+  "text-field.size.40.font.size": "var(--gd-typography-size-body-secondary)",
+  "text-field.size.40.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "text-field.size.44.height": "var(--gd-size-44)",
+  "text-field.size.44.padding-inline": "var(--gd-size-12)",
+  "text-field.size.44.input.padding-inline": "var(--gd-size-6)",
+  "text-field.size.44.icon.size": "var(--gd-size-20)",
+  "text-field.size.44.border.radius": "var(--gd-radius-14)",
+  "text-field.size.44.font.size": "var(--gd-typography-size-body-primary)",
+  "text-field.size.44.line-height": "var(--gd-typography-line-height-body-primary)",
+  "text-field.size.48.height": "var(--gd-size-48)",
+  "text-field.size.48.padding-inline": "var(--gd-size-12)",
+  "text-field.size.48.input.padding-inline": "var(--gd-size-6)",
+  "text-field.size.48.icon.size": "var(--gd-size-20)",
+  "text-field.size.48.border.radius": "var(--gd-radius-14)",
+  "text-field.size.48.font.size": "var(--gd-typography-size-body-primary)",
+  "text-field.size.48.line-height": "var(--gd-typography-line-height-body-primary)",
+  "text-field.clear.size": "var(--gd-size-14)",
+  "text-field.clear.background.color": "var(--gd-bg-color-inverse)",
+  "text-field.clear.icon.color": "var(--gd-bg-color-default)",
+  "text-field.clear.border.radius": "var(--gd-radius-full)",
 } as const satisfies Record<TokenName, string>;
 
 export type TokenMap = typeof tokens;

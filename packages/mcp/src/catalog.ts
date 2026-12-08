@@ -43,6 +43,8 @@ export type Catalog = {
   antiSlop: Array<Record<string, unknown>>;
   reasoning: Array<Record<string, unknown>>;
   componentRules: Record<string, Record<string, unknown>>;
+  /** components.json sizeScale: size -> text -> icon -> padding -> radius (t59u). */
+  sizeScale: Record<string, unknown> | null;
   /** Agent rules MD (packages/spec/rules/<id>.rules.md), keyed by component id. */
   componentRulesMd: Record<string, string>;
 };
@@ -140,6 +142,10 @@ export function loadCatalog(examplesDir = defaultExamplesDir()): Catalog {
     antiSlop: asRecordArray(antiSlopDoc, "rules"),
     reasoning: asRecordArray(reasoningDoc, "entries"),
     componentRules: loadComponentRules(examplesDir),
+    sizeScale:
+      isObject(componentsDoc) && isObject(componentsDoc.sizeScale)
+        ? componentsDoc.sizeScale
+        : null,
     componentRulesMd: loadComponentRulesMd(examplesDir),
   };
 }
@@ -190,6 +196,8 @@ export type ComponentRulesResult =
       rulesMarkdown: string | null;
       rulesJson: Record<string, unknown> | null;
       api: Record<string, unknown> | null;
+      /** Shared size dependencies (components.json sizeScale), for sized components. */
+      sizeScale: Record<string, unknown> | null;
     };
 
 /**
@@ -218,7 +226,20 @@ export function getComponentRules(
     rulesMarkdown,
     rulesJson,
     api: component ?? null,
+    sizeScale: SIZED.has(id) ? catalog.sizeScale : null,
   };
+}
+
+const SIZED = new Set(["button", "text-field"]);
+
+type SizeRow = { icon?: number };
+/** Icon size (px) for a component size from components.json sizeScale. */
+export function iconSizeFor(
+  catalog: Catalog,
+  size: string,
+): number | undefined {
+  const sizes = (catalog.sizeScale?.sizes ?? {}) as Record<string, SizeRow>;
+  return sizes[String(size)]?.icon;
 }
 
 export type ButtonInGroup = {
@@ -227,6 +248,8 @@ export type ButtonInGroup = {
   state?: string;
   iconOnly?: boolean;
   label?: string;
+  /** Icon size actually used, px (t59u: must match sizeScale for the size). */
+  iconSize?: number;
 };
 
 export type ButtonGroupInput = {
@@ -324,6 +347,14 @@ export function checkButtonGroup(
       "button-group-one-loading",
       "More than one button is loading. Only the triggered action loads.",
     );
+  for (const b of buttons) {
+    const want = iconSizeFor(catalog, b.size);
+    if (b.iconSize !== undefined && want !== undefined && b.iconSize !== want)
+      push(
+        "button-icon-size-follows-text",
+        `Button size ${b.size} uses a ${b.iconSize} px icon; the size sets ${want} px (13 px text pairs with an 18 px icon).`,
+      );
+  }
   if (group.gap !== undefined && groupSizes.size === 1) {
     const size = [...groupSizes][0];
     const expected = `button.group.gap.${size}`;
@@ -469,15 +500,20 @@ export type Violation = {
 };
 
 export type TextFieldInput = {
-  /** Field height; the only designed size is 40 (t57u). */
+  /** Field size: 48, 44, 40, 36, 32, or 28 (t59u: the Button heights). */
   size?: string;
   /** Any custom height (px number or CSS length) applied on top of the component. */
   height?: string | number;
+  /** Icon size actually used in the field, px. */
+  iconSize?: number;
+  /** Other fields and buttons in the same form row (their sizes). */
+  row?: Array<{ component: "text-field" | "button"; size: string }>;
 };
 
 /**
- * STRICT TextField rules from component-rules/text-field.rules.json (t57u).
- * Rule ids match the prohibitions in that file.
+ * STRICT TextField rules from component-rules/text-field.rules.json (t57u,
+ * t59u). Rule ids match the prohibitions in that file; each violation uses
+ * the severity declared there.
  */
 export function checkTextField(
   catalog: Catalog,
@@ -485,34 +521,62 @@ export function checkTextField(
 ): Violation[] {
   const v: Violation[] = [];
   const rules = catalog.componentRules["text-field"];
-  const strict = new Set(
+  const strict = new Map(
     (Array.isArray(rules?.prohibitions) ? rules.prohibitions : [])
       .filter(isObject)
-      .map((r) => String(r.id)),
+      .map(
+        (r) =>
+          [
+            String(r.id),
+            r.severity === "warning" ? "warning" : "error",
+          ] as const,
+      ),
   );
+  const push = (rule: string, message: string) => {
+    const severity = strict.get(rule);
+    if (severity) v.push({ rule, severity, message });
+  };
   const component = findComponent(catalog, "text-field") as
     | { variants?: { size?: { values?: string[] } } }
     | undefined;
-  const sizes = component?.variants?.size?.values ?? ["40"];
-  const rule = "text-field-single-size";
-  if (!strict.has(rule)) return v;
+  const sizes = component?.variants?.size?.values ?? [];
   if (field.size !== undefined && !sizes.includes(String(field.size)))
-    v.push({
-      rule,
-      severity: "error",
-      message: `TextField size "${field.size}" is not designed. Use ${sizes.join(", ")}.`,
-    });
+    push(
+      "text-field-designed-sizes",
+      `TextField size "${field.size}" is not designed. Use ${sizes.join(", ")}.`,
+    );
   if (field.height !== undefined) {
     const px =
       typeof field.height === "number"
         ? field.height
         : Number.parseFloat(String(field.height));
-    if (!sizes.includes(String(px)))
-      v.push({
-        rule,
-        severity: "error",
-        message: `Custom TextField height "${field.height}". Do not restyle the field; the only size is ${sizes.join(", ")}.`,
-      });
+    if (
+      !sizes.includes(String(px)) ||
+      (field.size && String(px) !== String(field.size))
+    )
+      push(
+        "text-field-designed-sizes",
+        `Custom TextField height "${field.height}". Do not restyle the field; pick one of the sizes ${sizes.join(", ")}.`,
+      );
+  }
+  const size = String(field.size ?? "40");
+  const want = iconSizeFor(catalog, size);
+  if (
+    field.iconSize !== undefined &&
+    want !== undefined &&
+    field.iconSize !== want
+  )
+    push(
+      "text-field-icon-size-follows-text",
+      `TextField size ${size} uses a ${field.iconSize} px icon; the size sets ${want} px (13 px text pairs with an 18 px icon).`,
+    );
+  if (field.row?.length) {
+    const all = new Set([size, ...field.row.map((r) => String(r.size))]);
+    if (all.size > 1)
+      push(
+        "text-field-row-same-size",
+        `The row mixes sizes (${[...all].join(", ")}). Fields and buttons in one row use one size.`,
+      );
   }
   return v;
 }

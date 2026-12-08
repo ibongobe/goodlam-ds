@@ -208,6 +208,7 @@
   --radius-gd-8: var(--gd-radius-8);
   --radius-gd-10: var(--gd-radius-10);
   --radius-gd-12: var(--gd-radius-12);
+  --radius-gd-14: var(--gd-radius-14);
   --radius-gd-16: var(--gd-radius-16);
   --radius-gd-20: var(--gd-radius-20);
   --radius-gd-24: var(--gd-radius-24);
@@ -234,6 +235,11 @@
   --font-weight-gd-medium: var(--gd-font-weight-medium);
   --font-weight-gd-semibold: var(--gd-font-weight-semibold);
   --font-weight-gd-bold: var(--gd-font-weight-bold);
+  --text-gd-9: var(--gd-font-size-9);
+  --text-gd-11: var(--gd-font-size-11);
+  --text-gd-13: var(--gd-font-size-13);
+  --text-gd-15: var(--gd-font-size-15);
+  --text-gd-17: var(--gd-font-size-17);
   --shadow-gd-drop-1: var(--gd-shadow-drop-1);
   --shadow-gd-drop-2: var(--gd-shadow-drop-2);
   --shadow-gd-drop-3: var(--gd-shadow-drop-3);
@@ -384,4 +390,6 @@
   --color-gd-text-field-state-layer-color: var(--gd-text-field-state-layer-color);
   --color-gd-text-field-danger-border-color: var(--gd-text-field-danger-border-color);
   --color-gd-text-field-danger-helper-color: var(--gd-text-field-danger-helper-color);
+  --color-gd-text-field-clear-background-color: var(--gd-text-field-clear-background-color);
+  --color-gd-text-field-clear-icon-color: var(--gd-text-field-clear-icon-color);
 }

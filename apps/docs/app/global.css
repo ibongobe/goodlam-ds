@@ -8,6 +8,12 @@
 
 html {
   scrollbar-gutter: stable;
+}
+
+/* Inter (OFL) from next/font. :root:root beats the :root rule in
+   @goodlam/tokens so components (via --gd-font-family-sans) get the loaded
+   font even where Inter is not installed (t59u). */
+:root:root {
   --gd-font-family-sans: var(--font-inter), Inter, system-ui, sans-serif;
 }
 

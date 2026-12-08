@@ -4,7 +4,7 @@
 > Button **styles** (types, sizes, colors, states, gap values) are not described here: they live in the tokens (`button.*`) and `components.json`.
 > `packages/spec/examples/component-rules/button.rules.json` is the machine mirror of this file for MCP `check_violations` and the live showcase examples; `pnpm validate` fails if the two disagree.
 
-Status: rules marked **accepted** come from Evgeny (t34u, t44u, t47u). Everything marked **proposal** is derived from UX heuristics and waits for review.
+Status: rules marked **accepted** come from Evgeny (t34u, t44u, t47u, t59u). Everything marked **proposal** is derived from UX heuristics and waits for review.
 
 ## When to use
 
@@ -37,6 +37,26 @@ Status: rules marked **accepted** come from Evgeny (t34u, t44u, t47u). Everythin
 | 36 | Compact forms, cards, and side panels. |  | proposal |
 | 32 | Dense UI: toolbars, filters, table headers. |  | proposal |
 | 28 | Very dense UI: table rows, inline actions, chips next to text. | Primary touch targets (too small for touch). | proposal |
+
+## Choosing a shape
+
+| Shape | Use for | Status |
+| --- | --- | --- |
+| pill (default) | Buttons on their own: page actions, dialogs, toolbars. | accepted (t27u) |
+| rounded | A button in one row with a TextField: the same corner radius as the field at that size (t59u). | proposal (where to use it) |
+
+## Size dependencies
+
+Shared with TextField (`components.json` → `sizeScale`; `pnpm validate` checks the tokens against it). 13 px text pairs with an 18 px icon (Evgeny, t59u); the other rows are derived and wait for review. Paddings and gaps follow the height and did not change in t59u.
+
+| Size | Text (size / line height) | Icon | Padding | Label padding | Gap | Rounded radius |
+| --- | --- | --- | --- | --- | --- | --- |
+| 48 | body-primary 15/22 | 20 | 16 | 6 | 8 | 14 |
+| 44 | body-primary 15/22 | 20 | 16 | 6 | 8 | 14 |
+| 40 | body-secondary 13/20 | 18 | 14 | 6 | 8 | 12 |
+| 36 | body-secondary 13/20 | 18 | 12 | 4 | 6 | 10 |
+| 32 | body-secondary 13/20 | 18 | 12 | 4 | 6 | 10 |
+| 28 | body-small 11/18 | 16 | 10 | 4 | 4 | 8 |
 
 ## Allowed
 
@@ -105,6 +125,14 @@ Why: Only the action the user triggered is in progress.
 Correct — Only the submitted action loads: “Cancel” (secondary, 40) · “Save” (primary, 40, loading)
 
 
+### `button-icon-size-follows-text` — STRICT · accepted
+
+Icons in a Button use the icon size of the button size: 18 px with 13 px text (sizes 40, 36, 32). Do not resize icons.
+
+Why: Evgeny (t59u): 13 pt text pairs with an 18 px icon. The 16 px (11 px text, size 28) and 20 px (15 px text, sizes 48 and 44) pairs keep the same ratio (proposal).
+
+Correct — 18 px icon at 40: “Add item” (secondary, 40, icon before)
+
 ## Recommendations
 
 ### `button-group-emphasis-placement` — RECOMMENDATION · proposal
@@ -172,6 +200,14 @@ Why: Skeleton means not yet loaded; loading means working.
 Correct — Skeleton while the card loads: (secondary, 40, skeleton) · (primary, 40, skeleton)
 
 
+### `button-rounded-next-to-field` — RECOMMENDATION · proposal
+
+Next to a TextField in one row, use shape="rounded" at the field size so corners and heights line up. Elsewhere keep the default pill.
+
+Why: Evgeny (t59u) asked for a button that is not fully rounded, with the same radii as the inputs. Where to use it is a proposal.
+
+Correct — Rounded button next to a field, both 40: field “name@company.com” (40) · “Subscribe” (accent, 40, rounded)
+
 ## Anti-patterns
 
 General:
@@ -197,16 +233,20 @@ By rule (live examples on /docs/button):
 - `button-full-width-on-mobile` (RECOMMENDATION) — Cramped row on mobile: “Cancel” (secondary, 28) · “Save” (primary, 28)
 - `button-loading-keeps-label` (RECOMMENDATION) — Label replaced: “Loading…” (primary, 40)
 - `button-skeleton-only-for-content` (RECOMMENDATION) — Skeleton after pressing Save: “Cancel” (secondary, 40) · (primary, 40, skeleton)
+- `button-icon-size-follows-text` (STRICT) — 24 px icon forced into a 40 px button: not rendered; the component sizes icons from button.size.N.icon.size.
+- `button-rounded-next-to-field` (RECOMMENDATION) — Pill next to a field: field “name@company.com” (40) · “Subscribe” (accent, 40, pill)
 
 ## Agent instructions
 
 Must:
 - Run MCP check_violations with group before returning a button group.
 - Pick the gap token by size.
+- Use shape="rounded" when the button sits in one row with a TextField (proposal).
 
 Must not:
 - Place two emphasis buttons in one group.
 - Mix supporting styles in one group.
+- Resize icons inside a button; the size sets the icon (18 px with 13 px text).
 
 Stop and ask when:
 - The design needs a button type, size, or icon that is not in components.json.

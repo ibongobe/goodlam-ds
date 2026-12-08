@@ -239,6 +239,51 @@
         "figma"
       ],
       "notes": "Date: 2026-12-08."
+    },
+    {
+      "id": "body-13-type-scale-2026-12-08",
+      "status": "proposal",
+      "summary": "PROPOSAL: Body text 13 px; body type steps and line heights rebuilt around it (t59u).",
+      "decision": "typography.size.body-secondary = 13 px (Evgeny). Other body steps: micro 10→9, small 12→11, primary 16→15, marketing 18→17 (the 2 px spacing between roles and the 13/14 ratio give the same numbers). Line heights from the documented lh rule (interpolate the lh/size ratio, round to 2 px under 20 px): micro 16→14, the others unchanged (18, 20, 22, 24). Body gaps unchanged. Odd sizes live in base font.size.{9,11,13,15,17}, not on the spacing size scale. Display and heading roles unchanged. Font family Inter everywhere (it already was in tokens; the docs now force the loaded next/font Inter into --gd-font-family-sans).",
+      "rationale": "Evgeny (t59u): \"боди начертание вместо 14 сделай 13 и перестрой везде сетки размерные относительно этого размера\", \"фон фемили везде давай inter\". Only 13 px and Inter are stated; the other steps are derived and wait for review.",
+      "appliesTo": [
+        "tokens.layers.base",
+        "tokens.layers.typography",
+        "figma",
+        "docs"
+      ],
+      "notes": "Date: 2026-12-08."
+    },
+    {
+      "id": "size-scale-text-icon-2026-12-08",
+      "status": "proposal",
+      "summary": "PROPOSAL: Shared size table for Button and TextField: size → text → icon → padding → radius (t59u).",
+      "decision": "components.json sizeScale. 13 px text pairs with an 18 px icon (accepted); 11 → 16 and 15 → 20 keep the ratio (proposal). Button icons: 48/44 22→20, 40/36 20→18, 32 18, 28 16. Button paddings and gaps follow the height and did not change. TextField sizes = Button heights; 40 = sample (padding 10, text padding 6, radius 12); other sizes step like Button (padding 12/12/10/8/8/6, text padding 6/6/6/4/4/4); radius = height × 0.3 rounded to the nearest radius step (14/14/12/10/10/8; radius.14 filled). Button shape=rounded uses the same radii. pnpm validate checks the tokens against the table; MCP get_component_rules returns it.",
+      "rationale": "Evgeny (t59u): \"К шрифту 13pt подходит 18px иконка, это нужно зашить в файл с правилами и зависимости размеров\", \"добавь уже разных размеров таких же как кнопки меняя размерности паддингов размеров и скруглений\", \"вариант кнопки не полностью скругленной а такие же скругления как у инпутов\".",
+      "appliesTo": [
+        "components",
+        "tokens.layers.component",
+        "component-rules",
+        "mcp",
+        "figma"
+      ],
+      "notes": "Date: 2026-12-08."
+    },
+    {
+      "id": "text-field-v2-2026-12-08",
+      "status": "proposal",
+      "summary": "PROPOSAL: TextField v2: page-colored fill in light, clear button, slot before / after, six sizes (t59u).",
+      "decision": "Light fill = bg.color.default (bg/index-1, neutral 0, the page background); dark keeps bg.color.subtle. Clear button: RAC Button, aria-label Clear, a 14 px inverse circle with an x as in Evgeny's Figma mock (TextField Frame 2, icon/x-small; Hover+Filled, Focus+Filled, also Focus+Placeholder, which the text does not ask for), inline SVG, no icon dependency, shown when the field has a value and is focused or hovered, clears and returns focus to the input; order icon before, slot before, input, clear, slot after. Loading: the spinner takes the slot-after place, clear stays available, the field stays editable. iconAfter is replaced by slotAfter (the sample's arrow). text-field-single-size replaced by text-field-designed-sizes (accepted), text-field-icon-size-follows-text (accepted) and text-field-row-same-size (STRICT proposal). TextField size budget raised to 24 kB (RAC Button +5.0 kB); waits for confirmation.",
+      "rationale": "Evgeny (t59u): \"В светлой теме фон у инпута в цвет фона практически белый, в темной теме оставь как сейчас\", the clear button on focus and hover in a filled field, \"slot before и slot after как и было ранее\".",
+      "appliesTo": [
+        "components",
+        "tokens.layers.component",
+        "component-rules",
+        "react",
+        "mcp",
+        "figma"
+      ],
+      "notes": "Date: 2026-12-08."
     }
   ]
 }

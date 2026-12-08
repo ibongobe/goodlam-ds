@@ -4,7 +4,7 @@
 > TextField **styles** (size, colors, states, typography) are not described here: they live in the tokens (`text-field.*`) and `components.json`.
 > `packages/spec/examples/component-rules/text-field.rules.json` is the machine mirror of this file for MCP `check_violations` and the live showcase examples; `pnpm validate` fails if the two disagree.
 
-Status: the one-size rule comes from Evgeny (t57u). Everything marked **proposal** is derived from the accepted Button rules or from accessibility guidance and waits for review.
+Status: accepted rules come from Evgeny (t57u, t59u): the Button sizes, 13 px text with an 18 px icon, the clear button. Everything marked **proposal** is derived from the accepted Button rules or from accessibility guidance and waits for review.
 
 ## When to use
 
@@ -21,7 +21,27 @@ Status: the one-size rule comes from Evgeny (t57u). Everything marked **proposal
 
 | Size | Use for | Avoid | Status |
 | --- | --- | --- | --- |
-| 40 | The only TextField size for now (t57u): forms, dialogs, settings. |  | accepted |
+| 48 | Touch-first and mobile forms, a hero search field (proposal, as Button). |  | proposal |
+| 44 | Large forms and dialogs on touch devices (proposal, as Button). |  | proposal |
+| 40 | Default size for desktop forms, dialogs and settings (the sample). |  | accepted |
+| 36 | Compact forms, cards and side panels (proposal, as Button). |  | proposal |
+| 32 | Dense UI: toolbars, filters, table headers (proposal, as Button). |  | proposal |
+| 28 | Very dense UI: inline edits in table rows (proposal, as Button). |  | proposal |
+
+## Size dependencies
+
+Shared with Button (`components.json` → `sizeScale`; `pnpm validate` checks the tokens against it). 13 px text pairs with an 18 px icon (Evgeny, t59u); the other rows are derived and wait for review.
+
+| Size | Text (size / line height) | Icon | Field padding | Text padding | Radius |
+| --- | --- | --- | --- | --- | --- |
+| 48 | body-primary 15/22 | 20 | 12 | 6 | 14 |
+| 44 | body-primary 15/22 | 20 | 12 | 6 | 14 |
+| 40 | body-secondary 13/20 | 18 | 10 | 6 | 12 |
+| 36 | body-secondary 13/20 | 18 | 8 | 4 | 10 |
+| 32 | body-secondary 13/20 | 18 | 8 | 4 | 10 |
+| 28 | body-small 11/18 | 16 | 6 | 4 | 8 |
+
+Label and helper text stay body-small (11/18) at every size. Inside the field: icon before, slot before, text, clear, slot after; while loading the spinner takes the slot-after place and clear stays available. The clear button is a 14 px inverse circle with an x (Evgeny's Figma mock).
 
 ## Allowed
 
@@ -33,16 +53,40 @@ Status: the one-size rule comes from Evgeny (t57u). Everything marked **proposal
 
 ## Forbidden — STRICT (checked by MCP `check_violations`)
 
-### `text-field-single-size` — STRICT · accepted
+### `text-field-designed-sizes` — STRICT · accepted
 
-Use the one TextField size, 40. Do not set another height or restyle the field to look smaller or larger.
+Use one of the TextField sizes 48, 44, 40, 36, 32 or 28 (the Button heights). Do not set another height or restyle the field to look smaller or larger.
 
-Why: Evgeny (t57u): one size for now. Other sizes are not designed.
+Why: Evgeny (t59u): TextField has the same sizes as Button. Paddings, text, icon and radius come with the size (components.json sizeScale).
 
-Correct — The 40 px field: label “Email”, placeholder “name@company.com”
+Correct — A 36 px field in a compact panel: label “Email”, placeholder “name@company.com”, size 36
+
+### `text-field-icon-size-follows-text` — STRICT · accepted
+
+Icons in the field use the icon size of the field size: 18 px with 13 px text (sizes 40, 36, 32). Do not resize icons inside the field.
+
+Why: Evgeny (t59u): 13 pt text pairs with an 18 px icon. The 16 px (11 px text, size 28) and 20 px (15 px text, sizes 48 and 44) pairs keep the same ratio (proposal).
+
+Correct — 18 px icon in a 40 px field: label “Website”, placeholder “example.com”, icon before: world, size 40
+
+### `text-field-row-same-size` — STRICT · proposal
+
+Fields in one form row, and the buttons in that row, use one size.
+
+Why: Mixed heights in a row look broken and misalign the text baselines. Direct analogue of the accepted button-group-same-size rule.
+
+Correct — Field and button at 40: label “Email”, placeholder “name@company.com”, size 40 · accent button “Subscribe”, size 40, shape rounded
 
 
 ## Recommendations
+
+### `text-field-clear-when-filled` — RECOMMENDATION · accepted
+
+A filled field shows the clear (x) button while it is focused or hovered. Keep it on (isClearable, default true); turn it off only where clearing makes no sense, such as a read-only value (proposal).
+
+Why: Evgeny (t59u): add a clear button to the filled field on focus and hover.
+
+Correct — Filled and focused: clear button visible: label “Search”, value “invoice 2024”, focus
 
 ### `text-field-visible-label` — RECOMMENDATION · proposal
 
@@ -86,9 +130,9 @@ Correct — Disabled with a reason: label “Organization ID”, value “org-48
 
 ### `text-field-icons-decorative` — RECOMMENDATION · proposal
 
-Icon slots are decorative hints (for example, a globe for a website). They are not buttons; for an action inside the field, stop and ask.
+iconBefore is a decorative hint (for example, a globe for a website). Slot before and slot after take any node; for an action in a slot (for example, the trailing arrow as a submit button), stop and ask.
 
-Why: The icons are hidden from assistive tech and have no press behavior. An in-field action is not designed yet.
+Why: iconBefore is hidden from assistive tech and has no press behavior. Whether the sample's trailing arrow is an action is still open.
 
 Correct — Globe icon for a website field: label “Website”, placeholder “example.com”, icon before: world
 
@@ -98,31 +142,35 @@ Correct — Globe icon for a website field: label “Website”, placeholder “
 General:
 
 - Do not use the placeholder as the label (proposal).
-- Do not override the field height, padding, radius, colors or font.
-- Do not invent field sizes, prefixes, suffixes or in-field buttons.
+- Do not override the field height, padding, radius, colors, font or icon size.
+- Do not invent field sizes or add a second clear button.
 
 By rule (live examples on /docs/text-field):
 
-- `text-field-single-size` (STRICT) — Field squeezed to 32 px with a custom class: Not rendered: the component has no 32 size, and a class that changes its height breaks the token contract.
+- `text-field-designed-sizes` (STRICT) — Field squeezed to 30 px with a custom class: Not rendered: 30 is not a TextField size, and a class that changes the height breaks the token contract.
+- `text-field-icon-size-follows-text` (STRICT) — 24 px icon forced into a 40 px field: Not rendered: the component sizes icons from text-field.size.N.icon.size; a larger icon breaks the text-to-icon pairing.
+- `text-field-row-same-size` (STRICT) — Field at 40, button at 32: label “Email”, placeholder “name@company.com”, size 40 · accent button “Subscribe”, size 32, shape rounded
+- `text-field-clear-when-filled` (RECOMMENDATION) — A custom x icon in slot after: label “Search”, value “invoice 2024”, slot after: x
 - `text-field-visible-label` (RECOMMENDATION) — Placeholder as the only label: no visible label (aria-label “Work email”), placeholder “Work email”
 - `text-field-error-message` (RECOMMENDATION) — Red stroke, no message: label “Work email”, value “anna@”, danger
 - `text-field-loading-for-checks` (RECOMMENDATION) — Loading used as a skeleton before the form loads: label “Username”, placeholder “Loading…”, loading
 - `text-field-skeleton-only-for-content` (RECOMMENDATION) — Skeleton after the user typed: label “Username”, value “anna.k”, skeleton
 - `text-field-disabled-needs-reason` (RECOMMENDATION) — Disabled with no explanation: label “Organization ID”, value “org-4821”, disabled
-- `text-field-icons-decorative` (RECOMMENDATION) — Arrow icon used as a submit button: label “Website”, placeholder “example.com”, icon after: arrow
+- `text-field-icons-decorative` (RECOMMENDATION) — Arrow in slot after used as an unlabeled submit button: label “Website”, placeholder “example.com”, slot after: arrow
 
 ## Agent instructions
 
 Must:
 - Give every field an accessible name: a visible label, or aria-label when the design has no visible label.
 - Pass isInvalid together with an errorMessage that says how to fix the value (proposal).
-- Use Tabler icons in iconBefore / iconAfter.
+- Use Tabler icons in iconBefore, slotBefore and slotAfter.
+- Pick the field size from the row: the same size as the other fields and buttons in it (proposal).
 
 Must not:
 - Set a height, padding, radius, color or font on the field.
 - Use the placeholder as the only label (proposal).
 
 Stop and ask when:
-- The design needs another field size, a multi-line field, a prefix or suffix, or an action inside the field.
+- The design needs a size outside 48-28, a multi-line field, or an action inside the field (other than clear).
 - Spacing between stacked fields is needed: there is no token for it yet.
 - The label, helper or error copy is not provided and cannot be taken from the product copy.

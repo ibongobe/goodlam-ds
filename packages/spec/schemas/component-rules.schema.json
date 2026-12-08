@@ -321,6 +321,16 @@
                     },
                     "fullWidth": {
                       "type": "boolean"
+                    },
+                    "shape": {
+                      "type": "string",
+                      "enum": ["pill", "rounded"]
+                    },
+                    "iconBefore": {
+                      "type": "boolean"
+                    },
+                    "iconAfter": {
+                      "type": "boolean"
                     }
                   }
                 }
@@ -383,6 +393,12 @@
                       "type": "string"
                     },
                     "notes": {
+                      "type": "string"
+                    },
+                    "slotBefore": {
+                      "type": "string"
+                    },
+                    "slotAfter": {
                       "type": "string"
                     }
                   }
@@ -426,6 +442,16 @@
                     },
                     "fullWidth": {
                       "type": "boolean"
+                    },
+                    "shape": {
+                      "type": "string",
+                      "enum": ["pill", "rounded"]
+                    },
+                    "iconBefore": {
+                      "type": "boolean"
+                    },
+                    "iconAfter": {
+                      "type": "boolean"
                     }
                   }
                 }
@@ -488,6 +514,12 @@
                       "type": "string"
                     },
                     "notes": {
+                      "type": "string"
+                    },
+                    "slotBefore": {
+                      "type": "string"
+                    },
+                    "slotAfter": {
                       "type": "string"
                     }
                   }

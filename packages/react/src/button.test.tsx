@@ -50,6 +50,25 @@ describe("Button", () => {
     }
   });
 
+  it("shape: pill by default, rounded uses the per-size TextField radius (t59u)", () => {
+    render(
+      <div>
+        <Button>Pill</Button>
+        <Button shape="rounded" size="48">
+          Rounded
+        </Button>
+      </div>,
+    );
+    const pill = screen.getByRole("button", { name: "Pill" });
+    const rounded = screen.getByRole("button", { name: "Rounded" });
+    expect(pill.style.getPropertyValue("--b-r")).toBe(
+      "var(--gd-button-size-40-pill-border-radius)",
+    );
+    expect(rounded.style.getPropertyValue("--b-r")).toBe(
+      "var(--gd-button-size-48-rounded-border-radius)",
+    );
+  });
+
   it("outline uses the border width and border color tokens", () => {
     render(<Button variant="outline">Back</Button>);
     const cls = screen.getByRole("button").getAttribute("style") ?? "";

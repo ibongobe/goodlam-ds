@@ -275,7 +275,7 @@ describe("getComponentRules (t46u)", () => {
   });
 });
 
-describe("TextField (t57u)", () => {
+describe("TextField (t57u, t59u)", () => {
   it("returns the TextField rules MD, JSON mirror and API contract", () => {
     const result = getComponentRules(catalog, "text-field");
     expect(result.stop).toBe(false);
@@ -297,22 +297,68 @@ describe("TextField (t57u)", () => {
     }
   });
 
-  it("accepts the 40 size", () => {
-    const { violations } = checkViolations(catalog, {
-      textField: { size: "40" },
-    });
-    expect(violations).toEqual([]);
+  it("accepts every Button size (t59u) and no longer flags non-40 sizes", () => {
+    for (const size of ["48", "44", "40", "36", "32", "28"]) {
+      const { violations } = checkViolations(catalog, { textField: { size } });
+      expect(violations).toEqual([]);
+    }
   });
 
-  it("reports text-field-single-size for another size or a custom height", () => {
-    const bySize = checkViolations(catalog, { textField: { size: "32" } });
+  it("reports text-field-designed-sizes for an undesigned size or a custom height", () => {
+    const bySize = checkViolations(catalog, { textField: { size: "30" } });
     expect(bySize.violations.map((v) => v.rule)).toEqual([
-      "text-field-single-size",
+      "text-field-designed-sizes",
     ]);
     const byHeight = checkViolations(catalog, {
-      textField: { height: "48px" },
+      textField: { size: "40", height: "46px" },
     });
-    expect(byHeight.violations[0]?.rule).toBe("text-field-single-size");
+    expect(byHeight.violations[0]?.rule).toBe("text-field-designed-sizes");
     expect(byHeight.violations[0]?.severity).toBe("error");
+  });
+
+  it("reports an icon that does not match the size (13 px text -> 18 px icon)", () => {
+    const ok = checkViolations(catalog, {
+      textField: { size: "40", iconSize: 18 },
+    });
+    expect(ok.violations).toEqual([]);
+    const bad = checkViolations(catalog, {
+      textField: { size: "40", iconSize: 20 },
+    });
+    expect(bad.violations.map((v) => v.rule)).toEqual([
+      "text-field-icon-size-follows-text",
+    ]);
+  });
+
+  it("reports mixed sizes in one form row", () => {
+    const ok = checkViolations(catalog, {
+      textField: { size: "40", row: [{ component: "button", size: "40" }] },
+    });
+    expect(ok.violations).toEqual([]);
+    const bad = checkViolations(catalog, {
+      textField: { size: "40", row: [{ component: "button", size: "32" }] },
+    });
+    expect(bad.violations.map((v) => v.rule)).toEqual([
+      "text-field-row-same-size",
+    ]);
+  });
+
+  it("button icon size follows the size table", () => {
+    const bad = checkViolations(catalog, {
+      group: { buttons: [{ variant: "accent", size: "40", iconSize: 20 }] },
+    });
+    expect(bad.violations.map((v) => v.rule)).toContain(
+      "button-icon-size-follows-text",
+    );
+  });
+
+  it("get_component_rules returns the shared size table for sized components", () => {
+    const result = getComponentRules(catalog, "button");
+    if (result.stop) throw new Error("button missing");
+    const sizes = (
+      result.sizeScale as {
+        sizes: Record<string, { icon: number; fontSize: number }>;
+      }
+    ).sizes;
+    expect(sizes["40"]).toMatchObject({ icon: 18, fontSize: 13 });
   });
 });

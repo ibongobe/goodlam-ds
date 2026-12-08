@@ -4,7 +4,7 @@
     "documentType": "component-rules",
     "version": "0.1.0",
     "status": "proposal",
-    "notes": "Machine mirror of packages/spec/rules/button.rules.md, which is the source of truth for button placement rules (allowed, forbidden, anti-patterns). Used by MCP check_violations (input: group) and by the live Do / Don't examples in the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny (t34u, t44u, t47u). The default size 40 is accepted (t47u); the rest of the size and variant usage rows are proposals for review. Button styles live in tokens and components.json, not here."
+    "notes": "Machine mirror of packages/spec/rules/button.rules.md, which is the source of truth for button placement rules (allowed, forbidden, anti-patterns). Used by MCP check_violations (input: group) and by the live Do / Don't examples in the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny (t34u, t44u, t47u). The default size 40 is accepted (t47u); the rest of the size and variant usage rows are proposals for review. Button styles live in tokens and components.json, not here. t59u: icon size follows text (accepted), shape rounded next to a TextField (proposal)."
   },
   "componentId": "button",
   "purpose": {
@@ -106,16 +106,25 @@
       "status": "proposal",
       "severity": "error",
       "summary": "At most one button in a group is loading at a time; the others stay as they are (do not mark them loading)."
+    },
+    {
+      "id": "button-icon-size-follows-text",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Icons in a Button use the icon size of the button size: 18 px with 13 px text (sizes 40, 36, 32). Do not resize icons."
     }
   ],
   "agentInstructions": {
     "must": [
       "Run MCP check_violations with group before returning a button group.",
-      "Pick the gap token by size."
+      "Pick the gap token by size.",
+      "Use shape=\"rounded\" when the button sits in one row with a TextField (proposal)."
     ],
     "mustNot": [
       "Place two emphasis buttons in one group.",
-      "Mix supporting styles in one group."
+      "Mix supporting styles in one group.",
+      "Resize icons inside a button; the size sets the icon (18 px with 13 px text)."
     ],
     "stopWhen": [
       "The design needs a button type, size, or icon that is not in components.json.",
@@ -420,6 +429,31 @@
       }
     },
     {
+      "id": "button-icon-size-follows-text",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Icons in a Button use the icon size of the button size: 18 px with 13 px text (sizes 40, 36, 32). Do not resize icons.",
+      "rationale": "Evgeny (t59u): 13 pt text pairs with an 18 px icon. The 16 px (11 px text, size 28) and 20 px (15 px text, sizes 48 and 44) pairs keep the same ratio (proposal).",
+      "mcpCheck": "button-icon-size-follows-text",
+      "do": {
+        "label": "18 px icon at 40",
+        "buttons": [
+          {
+            "variant": "secondary",
+            "size": "40",
+            "label": "Add item",
+            "iconBefore": true
+          }
+        ]
+      },
+      "dont": {
+        "label": "24 px icon forced into a 40 px button",
+        "buttons": [],
+        "notes": "Not rendered: the component sizes icons from button.size.N.icon.size; a larger icon breaks the text-to-icon pairing."
+      }
+    },
+    {
       "id": "button-group-emphasis-placement",
       "class": "recommendation",
       "status": "proposal",
@@ -720,6 +754,49 @@
             "variant": "primary",
             "size": "40",
             "state": "skeleton"
+          }
+        ]
+      }
+    },
+    {
+      "id": "button-rounded-next-to-field",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Next to a TextField in one row, use shape=\"rounded\" at the field size so corners and heights line up. Elsewhere keep the default pill.",
+      "rationale": "Evgeny (t59u) asked for a button that is not fully rounded, with the same radii as the inputs. Where to use it is a proposal.",
+      "do": {
+        "label": "Rounded button next to a field, both 40",
+        "fields": [
+          {
+            "ariaLabel": "Email",
+            "placeholder": "name@company.com",
+            "size": "40"
+          }
+        ],
+        "buttons": [
+          {
+            "variant": "accent",
+            "size": "40",
+            "label": "Subscribe",
+            "shape": "rounded"
+          }
+        ]
+      },
+      "dont": {
+        "label": "Pill next to a field",
+        "fields": [
+          {
+            "ariaLabel": "Email",
+            "placeholder": "name@company.com",
+            "size": "40"
+          }
+        ],
+        "buttons": [
+          {
+            "variant": "accent",
+            "size": "40",
+            "label": "Subscribe"
           }
         ]
       }

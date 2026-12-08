@@ -39,7 +39,7 @@ All commands from the repository root passed:
 - `pnpm typecheck` — tokens, react, docs (`next typegen && tsc --noEmit`)
 - `pnpm test` — 2 Button tests (render + axe-core), both green
 - `pnpm build` — tokens, react, Next.js 16.4.6 docs (`metadataBase` is `https://goodlam-ds.vercel.app`; deploy still waits for an explicit yes)
-- `pnpm size` — Button 19.0 kB gzip, 20 kB limit, ok
+- `pnpm size` — Button 20.0 kB gzip (19,996 B), 20 kB limit, ok; TextField 23.9 kB gzip, 24 kB limit (raised from 20 kB in t59u for the RAC Button clear control; waits for confirmation)
 
 ## How to run docs
 

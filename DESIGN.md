@@ -36,10 +36,29 @@ Renamed in t54u: `background.color.*` → `bg.color.*`, `text.color.*` → `fg.c
 ## Color, type, and scales
 
 - Palettes and Neutral come from the Figma intake. Neutral uses Figma variables; discrepancies with the board are documented, not “fixed.” Questionable (“muddy”) steps are marked and left unchanged until Evgeny reviews them.
-- Typography uses Inter variable from Google Fonts, five weights, twelve roles. Size and line height are adaptive (desktop / tablet / mobile). A display or heading is followed by `body-primary` medium. Line height tightens slightly as size grows; the Figma table is authoritative.
+- Typography uses Inter variable from Google Fonts (Inter everywhere, t59u), five weights, twelve roles. Body text is 13 px (t59u). Display and heading size and line height are adaptive (desktop / tablet / mobile); body roles are fixed. A display or heading is followed by `body-primary` medium. Line height tightens slightly as size grows; the Figma table is authoritative.
 - Size, radius, opacity, and shadow follow the accepted formulas in `rules.json`. Radius 38 is kept; `radius.28` is a marked fill. Smooth corners (`corner-shape: squircle`) only inside `@supports`.
 - Breakpoints are the Tailwind scale: sm 640, md 768, lg 1024, xl 1280, 2xl 1536. Typography maps as mobile < 768, tablet 768–1023, desktop ≥ 1024.
 - Border widths are a generated scale (0, 1, 2, 4, 8 px), marked `generated`, not from Figma. 1 is a hairline; the others alias size.
+
+## Size dependencies (t59u)
+
+One table drives Button and TextField: component size → text → icon → padding → radius. It lives in `packages/spec/examples/components.json` (`sizeScale`), MCP `get_component_rules` returns it for both components, and `pnpm validate` checks the `button.size.*` and `text-field.size.*` tokens against it.
+
+- Font family is Inter everywhere (Evgeny, t59u).
+- Body text is 13 px (`typography.size.body-secondary`, Evgeny, t59u). The other body steps follow it: micro 9/14, small 11/18, body 13/20, primary 15/22, marketing 17/24. Odd font sizes live in base `font.size.*`, not on the spacing size scale.
+- **13 px text pairs with an 18 px icon** (Evgeny, t59u). 11 px text → 16 px icon and 15 px text → 20 px icon keep the same ratio (proposal).
+- Do not resize icons inside a component; the size sets the icon (`button-icon-size-follows-text`, `text-field-icon-size-follows-text`, STRICT).
+- TextField uses the Button heights 48, 44, 40, 36, 32, 28 (default 40). Fields and buttons in one form row use one size (proposal). A button in one row with a field uses `shape="rounded"`, which has the field radius of the same size (proposal).
+
+| Size | Text | Icon | Button padding | TextField padding | Radius (field, button rounded) |
+| --- | --- | --- | --- | --- | --- |
+| 48 | body-primary 15/22 | 20 | 16 | 12 | 14 |
+| 44 | body-primary 15/22 | 20 | 16 | 12 | 14 |
+| 40 | body-secondary 13/20 | 18 | 14 | 10 | 12 |
+| 36 | body-secondary 13/20 | 18 | 12 | 8 | 10 |
+| 32 | body-secondary 13/20 | 18 | 12 | 8 | 10 |
+| 28 | body-small 11/18 | 16 | 10 | 6 | 8 |
 
 ## Theme and mode
 
@@ -79,3 +98,4 @@ RTL is in v0. Use CSS logical properties (`padding-inline`, `margin-block`, `ins
 - Role tokens `control.padding-inline`, `control.padding-block`, and `control.border.radius` are marked `placeholder-mapped` (no Figma source) — not an approved component decision.
 - Button is wired to the generated variables (t34u); other components follow the same scheme once they are taken from Figma.
 - Button heuristic group rules (status proposal) await review.
+- t59u derived values: the body steps other than 13 px, the 11→16 and 15→20 px icon pairs, TextField paddings and radii outside 40, where to use Button `shape="rounded"`, and the TextField size budget (24 kB) await review.

@@ -1,5 +1,6 @@
 "use client";
 
+import { TextField, type TextFieldSize } from "@goodlam/react";
 import rulesDoc from "@goodlam/spec/examples/component-rules/button.rules.json";
 import components from "@goodlam/spec/examples/tokens/components.tokens.json";
 import { IconCheck, IconX } from "@tabler/icons-react";
@@ -14,7 +15,8 @@ import { Badge, ShowcaseSection } from "./ui";
 
 export type Example = {
   label: string;
-  buttons: DemoButton[];
+  buttons?: DemoButton[];
+  fields?: Array<{ ariaLabel?: string; placeholder?: string; size?: string }>;
   direction?: "row" | "column";
   gapToken?: string;
   notes?: string;
@@ -45,7 +47,8 @@ const muted = { color: "var(--gd-fg-color-secondary)" };
 const line = { borderColor: "var(--gd-bg-color-index-4)" };
 
 export function Group({ example }: { example: Example }) {
-  const size = example.buttons[0]?.size ?? "40";
+  const buttons = example.buttons ?? [];
+  const size = buttons[0]?.size ?? "40";
   const gap = example.gapToken
     ? tokenVar(example.gapToken)
     : `var(--gd-button-group-gap-${size})`;
@@ -57,7 +60,16 @@ export function Group({ example }: { example: Example }) {
       }
       style={{ gap }}
     >
-      {example.buttons.map((b) => (
+      {example.fields?.map((f) => (
+        <div key={JSON.stringify(f)} className="w-56">
+          <TextField
+            aria-label={f.ariaLabel}
+            placeholder={f.placeholder}
+            size={(f.size ?? "40") as TextFieldSize}
+          />
+        </div>
+      ))}
+      {buttons.map((b) => (
         <DemoButtonView
           key={`${b.variant}-${b.size}-${b.label ?? b.state ?? b.ariaLabel}`}
           b={b}
@@ -99,6 +111,11 @@ export function Panel({
         {ok ? "Do" : "Don't"} — {example.label}
       </div>
       <Group example={example} />
+      {example.notes ? (
+        <div className="text-xs" style={muted}>
+          {example.notes}
+        </div>
+      ) : null}
       {example.gapToken ? (
         <div className="font-mono text-[11px]" style={muted}>
           gap {example.gapToken}

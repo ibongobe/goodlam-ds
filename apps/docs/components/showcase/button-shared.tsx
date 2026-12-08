@@ -62,6 +62,7 @@ export type DemoButton = {
   fullWidth?: boolean;
   iconBefore?: boolean;
   iconAfter?: boolean;
+  shape?: "pill" | "rounded";
 };
 
 export function DemoButtonView({ b }: { b: DemoButton }) {
@@ -72,6 +73,7 @@ export function DemoButtonView({ b }: { b: DemoButton }) {
       <Button
         variant={b.variant}
         size={b.size}
+        shape={b.shape}
         isPending={state === "loading"}
         isDisabled={state === "disabled"}
         isSkeleton={state === "skeleton"}

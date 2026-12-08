@@ -12,12 +12,16 @@ export type ButtonSize = "48" | "44" | "40" | "36" | "32" | "28";
 export const buttonSizes = ["48", "44", "40", "36", "32", "28"] as const;
 export const defaultButtonSize = "40";
 
+export type ButtonShape = "pill" | "rounded";
+export const buttonShapes = ["pill", "rounded"] as const;
+export const defaultButtonShape = "pill";
+
 export type ButtonState = "default" | "hovered" | "pressed" | "focused" | "focus-visible" | "disabled" | "pending" | "skeleton";
 
-export type TextFieldSize = "40";
-export const textFieldSizes = ["40"] as const;
+export type TextFieldSize = "48" | "44" | "40" | "36" | "32" | "28";
+export const textFieldSizes = ["48", "44", "40", "36", "32", "28"] as const;
 export const defaultTextFieldSize = "40";
 
-export type TextFieldState = "default" | "hovered" | "focus-within" | "disabled" | "pending" | "skeleton" | "invalid";
+export type TextFieldState = "default" | "hovered" | "focus-within" | "disabled" | "pending" | "skeleton" | "invalid" | "clear-visible";
 
 export type ComponentId = "button" | "text-field";

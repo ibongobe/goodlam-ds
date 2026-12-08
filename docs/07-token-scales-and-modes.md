@@ -62,7 +62,7 @@ After the hairline the series doubles, in line with how size grows after 0. The 
 
 ### Radius
 
-Values match the `size` token of the same number, except for the exceptions. On the board: 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, **38**, 48, 56, 64, and 9999 (`radius.full`).
+Values match the `size` token of the same number, except for the exceptions. `radius.14` is a fill (t59u) for the 48 and 44 px TextField and rounded Button. On the board: 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, **38**, 48, 56, 64, and 9999 (`radius.full`).
 
 Filled in and marked `filled`: **`radius.28`** (so the step of 4 continues from 24 to 32, matching size). This radius was not in Figma.
 
@@ -85,6 +85,8 @@ Alpha in base: the original Figma value plus one opacity step (`3→5`, `5→8`,
 The Figma table is authoritative. The lh/size ratio falls slightly as the font size grows. Known pairs (px): 8→12, 10→16, 12→18, 14→20, 16→22, 18→24, 20→28, 24→32, 28→32, 32→40, 40→48, 48→56, 64→72, 80→96.
 
 For a size outside the table: linearly interpolate the ratio between neighbouring known sizes, then round lh to 4px when size ≥ 20 and to 2px when size < 20. Do not replace tabulated values with this formula.
+
+**t59u (Evgeny): body text is 13 px.** Body steps after the change (size / line height, px): micro 9/14 (was 10/16), small 11/18 (12/18), secondary 13/20 (14/20), primary 15/22 (16/22), marketing 17/24 (18/24). Only 13 is stated; the others keep the 2 px spacing between body roles (the 13/14 ratio gives the same numbers), and line heights come from the rule above (interpolated ratio, rounded to 2 px under 20 px). Body gaps, display and heading roles are unchanged. The odd sizes live in base `font.size.{9,11,13,15,17}`; the spacing `size` scale stays even. Status: proposal except 13.
 
 Only the 7 display and heading roles adapt across desktop / tablet / mobile (t29u). The 5 body roles have the same size, line height, and gap in all three modes; this includes note and description text, which use body roles. The values live in the `typography` layer (`tokens/typography.tokens.json`: `typography.size`, `typography.line-height`, `typography.gap`, `letter-spacing`), which is the Figma collection `typography` with modes desktop, tablet, mobile. Role aliases it, and components may alias it (Button labels use fixed body roles); scenarios use it or role, never base. The typography mapping is accepted (t18u/t19u): mobile < 768, tablet 768–1023, desktop ≥ 1024. The underlying breakpoint scale is the Tailwind set (sm 640, md 768, lg 1024, xl 1280, 2xl 1536), stored as `breakpoint.*` tokens. Typography does not change at sm, xl, or 2xl.
 

@@ -1,8 +1,9 @@
 "use client";
 
-import { TextField } from "@goodlam/react";
+import { Button, TextField, type TextFieldSize } from "@goodlam/react";
 import rulesDoc from "@goodlam/spec/examples/component-rules/text-field.rules.json";
-import { IconArrowLeft, IconWorldPin } from "@tabler/icons-react";
+import components from "@goodlam/spec/examples/components.json";
+import { IconArrowLeft, IconWorldPin, IconX } from "@tabler/icons-react";
 import { type ReactNode, useEffect, useRef } from "react";
 import { RulesDownload } from "./rules-download";
 import { Badge, ShowcaseSection } from "./ui";
@@ -29,9 +30,23 @@ type DemoField = {
   state?: FieldState;
   iconBefore?: string;
   iconAfter?: string;
+  slotBefore?: string;
+  slotAfter?: string;
+  size?: string;
   notes?: string;
 };
-type Example = { label: string; fields?: DemoField[]; notes?: string };
+type DemoRowButton = {
+  variant: "accent" | "primary" | "secondary" | "outline" | "danger" | "ghost";
+  size: string;
+  label?: string;
+  shape?: "pill" | "rounded";
+};
+type Example = {
+  label: string;
+  fields?: DemoField[];
+  buttons?: DemoRowButton[];
+  notes?: string;
+};
 type Rule = {
   id: string;
   class: "strict" | "recommendation";
@@ -105,7 +120,32 @@ const icon = (name?: string) =>
     <IconWorldPin />
   ) : name === "arrow" ? (
     <IconArrowLeft />
+  ) : name === "x" ? (
+    <IconX />
+  ) : name ? (
+    <span className="text-(length:--tf-fs)">{name}</span>
   ) : undefined;
+
+type ScaleRow = {
+  height: number;
+  typography: string;
+  fontSize: number;
+  lineHeight: number;
+  icon: number;
+  radius: number;
+  button: Record<string, number | string>;
+  textField: Record<string, number | string>;
+};
+const sizeScale = (
+  components as unknown as {
+    sizeScale: {
+      notes: string;
+      textToIcon: { rule: string };
+      sizes: Record<string, ScaleRow>;
+    };
+  }
+).sizeScale;
+const SIZES: TextFieldSize[] = ["48", "44", "40", "36", "32", "28"];
 
 export function DemoTextField({ f }: { f: DemoField }) {
   const state = f.state ?? "default";
@@ -122,8 +162,10 @@ export function DemoTextField({ f }: { f: DemoField }) {
         isDisabled={state === "disabled"}
         isPending={state === "loading"}
         isSkeleton={state === "skeleton"}
+        size={(f.size ?? "40") as TextFieldSize}
         iconBefore={icon(f.iconBefore)}
-        iconAfter={icon(f.iconAfter)}
+        slotBefore={icon(f.slotBefore)}
+        slotAfter={icon(f.slotAfter ?? f.iconAfter)}
       />
     </ForcedState>
   );
@@ -165,16 +207,34 @@ function ExamplePanel({ kind, ex }: { kind: "do" | "dont"; ex: Example }) {
       <div className="text-xs font-semibold">
         {ok ? "Do" : "Don't"} — {ex.label}
       </div>
-      {ex.fields?.map((f) => (
-        <div key={JSON.stringify(f)} className="max-w-[280px]">
-          <DemoTextField f={f} />
-          {f.notes ? (
-            <div className="mt-1 text-[11px]" style={muted}>
-              {f.notes}
-            </div>
-          ) : null}
-        </div>
-      ))}
+      <div
+        className={
+          ex.buttons?.length
+            ? "flex flex-wrap items-end gap-(--gd-button-group-gap-40)"
+            : "flex flex-col gap-3"
+        }
+      >
+        {ex.fields?.map((f) => (
+          <div key={JSON.stringify(f)} className="w-full max-w-[280px] flex-1">
+            <DemoTextField f={f} />
+            {f.notes ? (
+              <div className="mt-1 text-[11px]" style={muted}>
+                {f.notes}
+              </div>
+            ) : null}
+          </div>
+        ))}
+        {ex.buttons?.map((b) => (
+          <Button
+            key={JSON.stringify(b)}
+            variant={b.variant}
+            size={b.size as TextFieldSize}
+            shape={b.shape}
+          >
+            {b.label}
+          </Button>
+        ))}
+      </div>
       {ex.notes ? (
         <div className="text-xs" style={muted}>
           {ex.notes}
@@ -205,7 +265,7 @@ const PROPS: Array<[string, string, string, string]> = [
     "isPending",
     "boolean",
     "false",
-    "Loading: spinner in the trailing slot, aria-busy; the field stays editable.",
+    "Loading: spinner in the slot-after place, aria-busy; the field stays editable and clear stays available.",
   ],
   [
     "isSkeleton",
@@ -214,12 +274,29 @@ const PROPS: Array<[string, string, string, string]> = [
     "Placeholder while the form loads: skeleton fill, not focusable, aria-hidden.",
   ],
   [
-    "iconBefore / iconAfter",
+    "iconBefore",
     "ReactNode",
     "—",
-    "Decorative icon slots (Tabler), text-field.icon.size.",
+    "Decorative leading icon (Tabler), text-field.size.N.icon.size.",
   ],
-  ["size", '"40"', '"40"', "One size for now (t57u)."],
+  [
+    "slotBefore / slotAfter",
+    "ReactNode",
+    "—",
+    "Slots before and after the text (any node; the sample's arrow goes in slotAfter). The spinner takes the slot-after place while loading.",
+  ],
+  [
+    "isClearable",
+    "boolean",
+    "true",
+    "Clear (x) button: shown when filled and focused or hovered; aria-label Clear; returns focus to the input (t59u).",
+  ],
+  [
+    "size",
+    '"48" | "44" | "40" | "36" | "32" | "28"',
+    '"40"',
+    "Same heights as Button (t59u). Padding, text, icon and radius follow the size table.",
+  ],
   [
     "aria-label",
     "string",
@@ -234,16 +311,23 @@ const PROPS: Array<[string, string, string, string]> = [
   ],
 ];
 
-const USAGE = `import { TextField } from "@goodlam/react";
+const USAGE = `import { Button, TextField } from "@goodlam/react";
+import { IconArrowLeft, IconWorldPin } from "@tabler/icons-react";
 
 <TextField
   label="Work email"
   type="email"
+  size="40"
   placeholder="name@company.com"
   description="We send the invoice here."
+  iconBefore={<IconWorldPin />}
+  slotAfter={<IconArrowLeft />}
   isInvalid={Boolean(error)}
   errorMessage={error}
-/>`;
+/>
+
+// In one row with a field: same size, rounded shape.
+<Button size="40" shape="rounded">Subscribe</Button>`;
 
 const MATRIX_COPY = {
   label: "Organization ID",
@@ -261,10 +345,11 @@ export function TextFieldShowcase() {
           The real <code>@goodlam/react</code> TextField (React Aria Components
           + tailwind-variants), styled only by <code>--gd-text-field-*</code>{" "}
           variables generated from the JSON tokens. Source: Evgeny&apos;s Figma
-          sample (default and focused field); Figma component set TextField with
-          7 states × 2 contents. Use the Theme and Mode switchers above for
-          light, dark and high contrast. Component status: placeholder (waiting
-          for approval).
+          sample (default and focused field) and his t59u feedback (Inter, 13 px
+          body text, page-colored fill in light, clear button, slots, Button
+          sizes); Figma component set TextField with 6 sizes × 7 states × 2
+          contents. Use the Theme and Mode switchers above for light, dark and
+          high contrast. Component status: placeholder (waiting for approval).
         </p>
         <div className="grid max-w-[560px] gap-6 sm:grid-cols-2">
           <TextField
@@ -274,11 +359,19 @@ export function TextFieldShowcase() {
             iconBefore={<IconWorldPin />}
           />
           <TextField
-            label="Work email"
+            label="Search"
+            defaultValue="invoice 2024"
+            description="Hover or focus to see the clear button."
+            slotAfter={<IconArrowLeft />}
+          />
+        </div>
+        <div className="mt-6 flex max-w-[560px] items-end gap-(--gd-button-group-gap-40)">
+          <TextField
+            aria-label="Work email"
             type="email"
             placeholder="name@company.com"
-            description="We send the invoice here."
           />
+          <Button shape="rounded">Subscribe</Button>
         </div>
       </ShowcaseSection>
 
@@ -336,8 +429,8 @@ export function TextFieldShowcase() {
       <ShowcaseSection title="Rules">
         <p id="rules" className="mb-4 text-sm" style={muted}>
           STRICT rules fail MCP <code>check_violations</code> (input{" "}
-          <code>textField</code>). Only the one-size rule comes from Evgeny
-          (t57u); the rest are proposals for review.
+          <code>textField</code>). Accepted rules come from Evgeny (t57u, t59u);
+          the rest are proposals for review.
         </p>
         <div className="space-y-6">
           {rules.map((r) => (
@@ -413,13 +506,84 @@ export function TextFieldShowcase() {
         </div>
       </ShowcaseSection>
 
+      <ShowcaseSection title="Sizes">
+        <p className="mb-4 text-sm" style={muted}>
+          Same heights as Button (t59u). {sizeScale.textToIcon.rule} Each row:
+          placeholder, filled and focused (the clear button shows), and a{" "}
+          <code>shape=&quot;rounded&quot;</code> Button of the same size.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="text-xs">
+            <thead>
+              <tr style={muted}>
+                <th className="pr-4 pb-2 text-left font-medium">Size</th>
+                <th className="pr-4 pb-2 text-left font-medium">
+                  Text / icon / padding / radius
+                </th>
+                <th className="px-3 pb-2 text-left font-medium">Placeholder</th>
+                <th className="px-3 pb-2 text-left font-medium">
+                  Filled + focus
+                </th>
+                <th className="px-3 pb-2 text-left font-medium">Button</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SIZES.map((size) => {
+                const row = sizeScale.sizes[size];
+                return (
+                  <tr key={size} className="align-middle">
+                    <td className="py-2 pr-4 font-mono">{size}</td>
+                    <td className="py-2 pr-4 font-mono" style={muted}>
+                      {row.fontSize}/{row.lineHeight} · {row.icon} ·{" "}
+                      {row.textField.paddingInline} · {row.radius}
+                    </td>
+                    <td className="w-[252px] px-3 py-2">
+                      <DemoTextField
+                        f={{
+                          ariaLabel: `Size ${size}`,
+                          placeholder: "Search",
+                          size,
+                          iconBefore: "world",
+                          slotAfter: "arrow",
+                        }}
+                      />
+                    </td>
+                    <td className="w-[252px] px-3 py-2">
+                      <DemoTextField
+                        f={{
+                          ariaLabel: `Size ${size} filled`,
+                          value: "invoice 2024",
+                          size,
+                          state: "focus",
+                          iconBefore: "world",
+                          slotAfter: "arrow",
+                        }}
+                      />
+                    </td>
+                    <td className="px-3 py-2">
+                      <Button size={size} shape="rounded">
+                        Search
+                      </Button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-xs" style={muted}>
+          {sizeScale.notes}
+        </p>
+      </ShowcaseSection>
+
       <ShowcaseSection title="States × content">
         <p className="mb-4 text-sm" style={muted}>
           {STATES.length} states × 2 contents = {STATES.length * 2} fields,
           matching the Figma TextField set. Hover and focus are static copies of
           the live states (the data-* attributes RAC sets); every field is
-          interactive. <Badge tone="ok">sample</Badge> states come from the
-          Figma sample; <Badge tone="warn">derived</Badge> states follow Button
+          interactive. Filled fields in hover and focus show the clear button
+          (t59u). <Badge tone="ok">sample</Badge> states come from the Figma
+          sample; <Badge tone="warn">derived</Badge> states follow Button
           conventions and wait for review.
         </p>
         <div className="overflow-x-auto">
@@ -459,7 +623,7 @@ export function TextFieldShowcase() {
                               : undefined,
                           state,
                           iconBefore: "world",
-                          iconAfter: "arrow",
+                          slotAfter: "arrow",
                         }}
                       />
                     </td>

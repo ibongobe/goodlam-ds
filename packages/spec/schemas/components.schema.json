@@ -72,6 +72,98 @@
           "type": "string"
         }
       }
+    },
+    "sizeScale": {
+      "type": "object",
+      "description": "Shared size dependencies (t59u): component size -> text -> icon -> padding -> radius. pnpm validate checks button.size.* and text-field.size.* tokens against it.",
+      "required": ["status", "sizes"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "example",
+            "proposal",
+            "accepted",
+            "deprecated",
+            "placeholder"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "textToIcon": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "rule": {
+              "type": "string"
+            },
+            "pairs": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "status": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "radiusRule": {
+          "type": "string"
+        },
+        "sizes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "height",
+              "typography",
+              "fontSize",
+              "lineHeight",
+              "icon",
+              "radius"
+            ],
+            "properties": {
+              "height": {
+                "type": "number"
+              },
+              "typography": {
+                "type": "string"
+              },
+              "fontSize": {
+                "type": "number"
+              },
+              "lineHeight": {
+                "type": "number"
+              },
+              "icon": {
+                "type": "number"
+              },
+              "radius": {
+                "type": "number"
+              },
+              "button": {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [{ "type": "number" }, { "type": "string" }]
+                }
+              },
+              "textField": {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [{ "type": "number" }, { "type": "string" }]
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -258,6 +350,9 @@
               "type": "string"
             },
             "pending": {
+              "type": "string"
+            },
+            "clear": {
               "type": "string"
             }
           }

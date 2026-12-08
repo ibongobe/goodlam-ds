@@ -69,10 +69,29 @@ Renamed in t54u: `background.color.*` → `bg.color.*`, `text.color.*` → `fg.c
 3. In scenarios and screens, do not reach into **base** (`color.green.500`, `size.12`). A component token may alias base, role, or typography.
 4. If the name you want does not exist, stop and ask. Do not invent `brand.color.hover` or extra border-width steps.
 
+## Size dependencies (t59u)
+
+One table drives Button and TextField: component size → text → icon → padding → radius. It lives in `packages/spec/examples/components.json` (`sizeScale`), MCP `get_component_rules` returns it for both components, and `pnpm validate` checks the `button.size.*` and `text-field.size.*` tokens against it.
+
+- Font family is Inter everywhere (Evgeny, t59u).
+- Body text is 13 px (`typography.size.body-secondary`, Evgeny, t59u). The other body steps follow it: micro 9/14, small 11/18, body 13/20, primary 15/22, marketing 17/24. Odd font sizes live in base `font.size.*`, not on the spacing size scale.
+- **13 px text pairs with an 18 px icon** (Evgeny, t59u). 11 px text → 16 px icon and 15 px text → 20 px icon keep the same ratio (proposal).
+- Do not resize icons inside a component; the size sets the icon (`button-icon-size-follows-text`, `text-field-icon-size-follows-text`, STRICT).
+- TextField uses the Button heights 48, 44, 40, 36, 32, 28 (default 40). Fields and buttons in one form row use one size (proposal). A button in one row with a field uses `shape="rounded"`, which has the field radius of the same size (proposal).
+
+| Size | Text | Icon | Button padding | TextField padding | Radius (field, button rounded) |
+| --- | --- | --- | --- | --- | --- |
+| 48 | body-primary 15/22 | 20 | 16 | 12 | 14 |
+| 44 | body-primary 15/22 | 20 | 16 | 12 | 14 |
+| 40 | body-secondary 13/20 | 18 | 14 | 10 | 12 |
+| 36 | body-secondary 13/20 | 18 | 12 | 8 | 10 |
+| 32 | body-secondary 13/20 | 18 | 12 | 8 | 10 |
+| 28 | body-small 11/18 | 16 | 10 | 6 | 8 |
+
 ## Icons
 
 - The icon set is **Tabler Icons**, package `@tabler/icons-react` (Evgeny, t46u). It is recorded in `components.json` (top-level `icons`).
-- Icon slots (for example Button `iconBefore` / `iconAfter`) accept any React node. Pass Tabler icons, for example `<IconPlus />`.
+- Icon slots (for example Button `iconBefore` / `iconAfter`, TextField `iconBefore` / `slotBefore` / `slotAfter`) accept any React node. Pass Tabler icons, for example `<IconPlus />`.
 - `@tabler/icons-react` is an optional peer dependency of `@goodlam/react`: it is not bundled, and consumers install it only when they use icons.
 
 ## Checks

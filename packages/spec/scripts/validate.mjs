@@ -533,6 +533,105 @@ export async function validateComponentDefaults() {
   ];
 }
 
+/**
+ * Shared size table (components.json sizeScale, t59u) must match the
+ * button.size.* and text-field.size.* tokens and the typography body roles.
+ */
+export async function validateSizeScale() {
+  const errors = [];
+  const components = await readJson(join(EXAMPLES_DIR, "components.json"));
+  const scale = components.sizeScale;
+  if (!scale) return [];
+  const tokens = await readJson(
+    join(EXAMPLES_DIR, "tokens", "components.tokens.json"),
+  );
+  const typo = await readJson(
+    join(EXAMPLES_DIR, "tokens", "typography.tokens.json"),
+  );
+  const num = (alias) => Number(String(alias).match(/\.(\d+)\}$/)?.[1]);
+  const at = (obj, path) =>
+    path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj)?.$value;
+  const expect = (where, actual, wanted) => {
+    if (actual !== wanted)
+      errors.push(`${where} is ${actual}, sizeScale says ${wanted}`);
+  };
+  for (const [n, row] of Object.entries(scale.sizes ?? {})) {
+    const t = row.typography;
+    expect(
+      `typography.size.${t}`,
+      num(at(typo, `typography.size.${t}`)),
+      row.fontSize,
+    );
+    expect(
+      `typography.line-height.${t}`,
+      num(at(typo, `typography.line-height.${t}`)),
+      row.lineHeight,
+    );
+    const pair = scale.textToIcon?.pairs?.[String(row.fontSize)];
+    if (pair !== undefined)
+      expect(`sizeScale.sizes.${n}.icon (textToIcon)`, row.icon, pair);
+    for (const comp of ["button", "text-field"]) {
+      const base = `${comp}.size.${n}`;
+      expect(`${base}.height`, num(at(tokens, `${base}.height`)), row.height);
+      expect(
+        `${base}.icon.size`,
+        num(at(tokens, `${base}.icon.size`)),
+        row.icon,
+      );
+      expect(
+        `${base}.font.size`,
+        at(tokens, `${base}.font.size`),
+        `{typography.size.${t}}`,
+      );
+      expect(
+        `${base}.line-height`,
+        at(tokens, `${base}.line-height`),
+        `{typography.line-height.${t}}`,
+      );
+    }
+    const b = `button.size.${n}`;
+    expect(
+      `${b}.padding-inline`,
+      num(at(tokens, `${b}.padding-inline`)),
+      row.button?.paddingInline,
+    );
+    expect(
+      `${b}.label.padding-inline`,
+      num(at(tokens, `${b}.label.padding-inline`)),
+      row.button?.labelPaddingInline,
+    );
+    expect(`${b}.gap`, num(at(tokens, `${b}.gap`)), row.button?.gap);
+    expect(
+      `${b}.rounded.border.radius`,
+      num(at(tokens, `${b}.rounded.border.radius`)),
+      row.radius,
+    );
+    const f = `text-field.size.${n}`;
+    expect(
+      `${f}.padding-inline`,
+      num(at(tokens, `${f}.padding-inline`)),
+      row.textField?.paddingInline,
+    );
+    expect(
+      `${f}.input.padding-inline`,
+      num(at(tokens, `${f}.input.padding-inline`)),
+      row.textField?.inputPaddingInline,
+    );
+    expect(
+      `${f}.border.radius`,
+      num(at(tokens, `${f}.border.radius`)),
+      row.radius,
+    );
+  }
+  return [
+    {
+      file: "size scale (components.json sizeScale vs tokens)",
+      ok: errors.length === 0,
+      errors,
+    },
+  ];
+}
+
 export async function listInvalidFixtures() {
   const dir = join(SPEC_ROOT, "tests/fixtures/invalid");
   const names = await readdir(dir);
@@ -545,6 +644,7 @@ async function main() {
     ...(await validateExamples(validators)),
     ...(await validateComponentRules()),
     ...(await validateComponentDefaults()),
+    ...(await validateSizeScale()),
   ];
   let failed = false;
   for (const result of results) {
