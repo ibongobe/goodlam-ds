@@ -36,7 +36,7 @@ const tabs = tv({
   slots: {
     list: "flex shrink-0 gap-(--gd-popover-tabs-gap) px-(--po-ipx) border-b-(length:--gd-popover-divider-width) border-solid border-(--gd-popover-divider-color)",
     tab: [
-      "relative -mb-(--gd-popover-divider-width) flex cursor-default items-center gap-1 py-(--gd-popover-tabs-padding-block) outline-none",
+      "relative -mb-(--gd-popover-divider-width) flex cursor-default items-center gap-(--gd-popover-header-gap) py-(--gd-popover-tabs-padding-block) outline-none",
       "text-(length:--gd-popover-tabs-font-size) leading-(--gd-popover-tabs-line-height) font-(--gd-popover-tabs-font-weight) text-(--gd-popover-tabs-foreground-color-default)",
       "transition-colors duration-(--gd-list-item-transition-duration) ease-(--gd-list-item-transition-easing)",
       "data-hovered:text-(--gd-popover-tabs-foreground-color-selected) data-selected:text-(--gd-popover-tabs-foreground-color-selected)",
