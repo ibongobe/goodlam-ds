@@ -831,14 +831,29 @@
           }
         },
         "unchecked": {
-          "state-layer": {
-            "$type": "color",
-            "$value": "{color.neutral.0}",
-            "$description": "Dark hover overlay. Derived.",
-            "$extensions": {
-              "com.goodlam": {
-                "layer": "component",
-                "source": "derived-primitives"
+          "hover": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.800}",
+              "$description": "Dark unselected hover: the box is already the darkest step (neutral 1000), so hover lifts it to neutral 800, visible on the default and subtle dark backgrounds. Derived (proposal, t71u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.750}",
+              "$description": "Dark unselected pressed: neutral 750. Derived (proposal, t71u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
               }
             }
           }
@@ -970,14 +985,29 @@
           }
         },
         "unchecked": {
-          "state-layer": {
-            "$type": "color",
-            "$value": "{color.neutral.0}",
-            "$description": "Dark hover overlay. Derived.",
-            "$extensions": {
-              "com.goodlam": {
-                "layer": "component",
-                "source": "derived-primitives"
+          "hover": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.800}",
+              "$description": "Dark unselected hover: the box is already the darkest step (neutral 1000), so hover lifts it to neutral 800, visible on the default and subtle dark backgrounds. Derived (proposal, t71u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.750}",
+              "$description": "Dark unselected pressed: neutral 750. Derived (proposal, t71u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
               }
             }
           }

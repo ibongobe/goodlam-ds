@@ -725,7 +725,8 @@ export type TokenName =
   | "checkbox.border.width"
   | "checkbox.unchecked.border"
   | "checkbox.unchecked.background"
-  | "checkbox.unchecked.state-layer"
+  | "checkbox.unchecked.hover.background"
+  | "checkbox.unchecked.pressed.background"
   | "checkbox.checked.background"
   | "checkbox.checked.mark"
   | "checkbox.checked.state-layer"
@@ -770,7 +771,8 @@ export type TokenName =
   | "radio.border.width"
   | "radio.unchecked.border"
   | "radio.unchecked.background"
-  | "radio.unchecked.state-layer"
+  | "radio.unchecked.hover.background"
+  | "radio.unchecked.pressed.background"
   | "radio.checked.background"
   | "radio.checked.mark"
   | "radio.checked.state-layer"
@@ -1545,7 +1547,8 @@ export type CssVarName =
   | "--gd-checkbox-border-width"
   | "--gd-checkbox-unchecked-border"
   | "--gd-checkbox-unchecked-background"
-  | "--gd-checkbox-unchecked-state-layer"
+  | "--gd-checkbox-unchecked-hover-background"
+  | "--gd-checkbox-unchecked-pressed-background"
   | "--gd-checkbox-checked-background"
   | "--gd-checkbox-checked-mark"
   | "--gd-checkbox-checked-state-layer"
@@ -1590,7 +1593,8 @@ export type CssVarName =
   | "--gd-radio-border-width"
   | "--gd-radio-unchecked-border"
   | "--gd-radio-unchecked-background"
-  | "--gd-radio-unchecked-state-layer"
+  | "--gd-radio-unchecked-hover-background"
+  | "--gd-radio-unchecked-pressed-background"
   | "--gd-radio-checked-background"
   | "--gd-radio-checked-mark"
   | "--gd-radio-checked-state-layer"
@@ -2365,7 +2369,8 @@ export const cssVars = {
   "checkbox.border.width": "--gd-checkbox-border-width",
   "checkbox.unchecked.border": "--gd-checkbox-unchecked-border",
   "checkbox.unchecked.background": "--gd-checkbox-unchecked-background",
-  "checkbox.unchecked.state-layer": "--gd-checkbox-unchecked-state-layer",
+  "checkbox.unchecked.hover.background": "--gd-checkbox-unchecked-hover-background",
+  "checkbox.unchecked.pressed.background": "--gd-checkbox-unchecked-pressed-background",
   "checkbox.checked.background": "--gd-checkbox-checked-background",
   "checkbox.checked.mark": "--gd-checkbox-checked-mark",
   "checkbox.checked.state-layer": "--gd-checkbox-checked-state-layer",
@@ -2410,7 +2415,8 @@ export const cssVars = {
   "radio.border.width": "--gd-radio-border-width",
   "radio.unchecked.border": "--gd-radio-unchecked-border",
   "radio.unchecked.background": "--gd-radio-unchecked-background",
-  "radio.unchecked.state-layer": "--gd-radio-unchecked-state-layer",
+  "radio.unchecked.hover.background": "--gd-radio-unchecked-hover-background",
+  "radio.unchecked.pressed.background": "--gd-radio-unchecked-pressed-background",
   "radio.checked.background": "--gd-radio-checked-background",
   "radio.checked.mark": "--gd-radio-checked-mark",
   "radio.checked.state-layer": "--gd-radio-checked-state-layer",
@@ -3186,7 +3192,8 @@ export const tokens = {
   "checkbox.border.width": "var(--gd-border-width-1)",
   "checkbox.unchecked.border": "var(--gd-bg-color-index-4)",
   "checkbox.unchecked.background": "var(--gd-bg-color-index-0)",
-  "checkbox.unchecked.state-layer": "var(--gd-color-neutral-500)",
+  "checkbox.unchecked.hover.background": "var(--gd-color-neutral-100)",
+  "checkbox.unchecked.pressed.background": "var(--gd-color-neutral-150)",
   "checkbox.checked.background": "var(--gd-color-neutral-975)",
   "checkbox.checked.mark": "var(--gd-color-neutral-0)",
   "checkbox.checked.state-layer": "var(--gd-color-neutral-0)",
@@ -3231,7 +3238,8 @@ export const tokens = {
   "radio.border.width": "var(--gd-border-width-1)",
   "radio.unchecked.border": "var(--gd-bg-color-index-4)",
   "radio.unchecked.background": "var(--gd-bg-color-index-0)",
-  "radio.unchecked.state-layer": "var(--gd-color-neutral-500)",
+  "radio.unchecked.hover.background": "var(--gd-color-neutral-100)",
+  "radio.unchecked.pressed.background": "var(--gd-color-neutral-150)",
   "radio.checked.background": "var(--gd-color-neutral-975)",
   "radio.checked.mark": "var(--gd-color-neutral-0)",
   "radio.checked.state-layer": "var(--gd-color-neutral-0)",

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { contrastRatio, parseColor, type Srgb } from "../src/contrast.ts";
+import {
+  contrastRatio,
+  parseColor,
+  relativeLuminance,
+  type Srgb,
+} from "../src/contrast.ts";
 import {
   aliasPath,
   collectLayers,
@@ -114,5 +119,34 @@ describe("switch contrast (t62u)", () => {
       if (OUTLINE_BELOW_3.has(key)) expect(r).toBeLessThan(3);
       else expect(r).toBeGreaterThanOrEqual(3);
     });
+  }
+});
+
+/**
+ * t71u (Evgeny): an unselected Checkbox / Radio on hover and pressed is a
+ * solid fill visibly darker than the default and subtle backgrounds, and
+ * pressed is darker still. In dark themes the box is already the darkest step,
+ * so hover and pressed must differ visibly from the rest fill and the
+ * backgrounds (lighter), each step further away.
+ */
+describe("unselected hover / pressed fills (t71u)", () => {
+  const doc = loadTokensDocument();
+  for (const [theme, mode] of THEMES) {
+    const table = merge(doc, theme, mode);
+    for (const id of CONTROLS) {
+      it(`${theme}/${mode} ${id}: hover and pressed stand out from the backgrounds`, () => {
+        const lum = (p: string) => relativeLuminance(color(p, table).rgb);
+        const hover = lum(`${id}.unchecked.hover.background`);
+        const pressed = lum(`${id}.unchecked.pressed.background`);
+        const bgs = [lum("bg.color.default"), lum("bg.color.subtle")];
+        if (theme === "light") {
+          for (const bg of bgs) expect(hover).toBeLessThan(bg * 0.9);
+          expect(pressed).toBeLessThan(hover);
+        } else {
+          for (const bg of bgs) expect(hover).toBeGreaterThan(bg * 1.3);
+          expect(pressed).toBeGreaterThan(hover);
+        }
+      });
+    }
   }
 });

@@ -1141,6 +1141,32 @@
       },
       "checkbox": {
         "unchecked": {
+          "hover": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.150}",
+              "$description": "Light HC unselected hover: one step darker. Derived (proposal, t71u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.200}",
+              "$description": "Light HC unselected pressed. Derived (proposal, t71u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
           "border": {
             "$type": "color",
             "$value": "{fg.color.muted}",
@@ -1249,6 +1275,32 @@
       },
       "radio": {
         "unchecked": {
+          "hover": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.150}",
+              "$description": "Light HC unselected hover: one step darker. Derived (proposal, t71u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "pressed": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.200}",
+              "$description": "Light HC unselected pressed. Derived (proposal, t71u).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
           "border": {
             "$type": "color",
             "$value": "{fg.color.muted}",

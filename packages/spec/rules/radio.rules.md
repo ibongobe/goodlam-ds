@@ -78,6 +78,14 @@ Why: Evgeny (t70u, Figma 131:327 and 131:433): the default stroke is lighter, th
 
 Correct — Tokens only: The stroke comes from radio.unchecked.border and radio.border.width; the theme switches them.
 
+### `radio-hover-darker` — RECOMMENDATION · accepted
+
+An unselected Radio on hover and pressed gets a solid fill that is visibly darker than the default and subtle backgrounds (hover neutral 100, pressed 150; high contrast 150 / 200). In dark themes the box is already the darkest step, so hover and pressed lift it (neutral 800 / 750). Steps are proposals.
+
+Why: Evgeny (t71u): hover / pressed looked the same as or lighter than the light gray background. A translucent overlay on a white box cannot get darker than a gray page.
+
+Correct — Token fills: radio.unchecked.hover.background and radio.unchecked.pressed.background.
+
 ### `radio-outline-contrast` — RECOMMENDATION · proposal
 
 The unselected stroke (the TextField stroke, bg.color.index-4) is far below the 3:1 non-text contrast in light and dark (1.2:1 and 1.4:1); always show the text next to the control, and rely on high contrast for low-vision users (fg.color.muted, 1.5 px: 7.8:1 light, 8.4:1 dark).
@@ -118,6 +126,7 @@ By rule (see /docs/radio):
 - `radio-two-or-more` (RECOMMENDATION) — One radio: A lone radio “I agree”.
 - `radio-invalid-with-message` (RECOMMENDATION) — Red border only: isInvalid with no text.
 - `radio-stroke-as-field` (RECOMMENDATION) — Hand-set stroke: A 2 px gray border set with a class for “better visibility”.
+- `radio-hover-darker` (RECOMMENDATION) — Overlay on a light box: A 13 % gray overlay on a white box on a gray page.
 - `radio-outline-contrast` (RECOMMENDATION) — Bare controls in a dense grid: A table of unlabeled checkboxes with no row text.
 - `radio-high-contrast` (RECOMMENDATION) — A per-component contrast prop: Not rendered: Radio has no contrast prop, and local color overrides break the theme-level mode.
 - `radio-motion-tokens` (RECOMMENDATION) — A custom transition class: Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion.

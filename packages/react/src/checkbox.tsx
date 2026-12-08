@@ -47,10 +47,12 @@ export const checkbox = tv({
       "group-data-focus-visible:shadow-[0_0_0_var(--gd-checkbox-focus-ring-inner-width)_var(--gd-checkbox-focus-ring-inner-color),0_0_0_calc(var(--gd-checkbox-focus-ring-inner-width)+var(--gd-checkbox-focus-ring-outer-width))_var(--gd-checkbox-focus-ring-outer-color)]",
     ],
     layer: [
-      "pointer-events-none absolute inset-0 bg-(--gd-checkbox-unchecked-state-layer) opacity-0",
-      "group-data-selected:bg-(--gd-checkbox-checked-state-layer) group-data-indeterminate:bg-(--gd-checkbox-checked-state-layer)",
-      "transition-opacity duration-(--gd-checkbox-transition-duration) ease-(--gd-checkbox-transition-easing)",
-      "group-data-hovered:opacity-(--gd-checkbox-state-layer-opacity-hover) group-data-pressed:opacity-(--gd-checkbox-state-layer-opacity-pressed) group-data-disabled:opacity-0",
+      "pointer-events-none absolute inset-0 bg-(--gd-checkbox-unchecked-hover-background) opacity-0",
+      "transition-[opacity,background-color] duration-(--gd-checkbox-transition-duration) ease-(--gd-checkbox-transition-easing)",
+      "group-data-hovered:opacity-100 group-data-pressed:bg-(--gd-checkbox-unchecked-pressed-background) group-data-pressed:opacity-100",
+      "group-data-selected:bg-(--gd-checkbox-checked-state-layer) group-data-selected:group-data-pressed:bg-(--gd-checkbox-checked-state-layer) group-data-selected:group-data-hovered:opacity-(--gd-checkbox-state-layer-opacity-hover) group-data-selected:group-data-pressed:opacity-(--gd-checkbox-state-layer-opacity-pressed)",
+      "group-data-indeterminate:bg-(--gd-checkbox-checked-state-layer) group-data-indeterminate:group-data-pressed:bg-(--gd-checkbox-checked-state-layer) group-data-indeterminate:group-data-hovered:opacity-(--gd-checkbox-state-layer-opacity-hover) group-data-indeterminate:group-data-pressed:opacity-(--gd-checkbox-state-layer-opacity-pressed)",
+      "group-data-disabled:opacity-0",
     ],
     mark: [
       "relative fill-none stroke-current [stroke-width:2.5] [stroke-linecap:round] [stroke-linejoin:round] [stroke-dasharray:24] [stroke-dashoffset:24]",

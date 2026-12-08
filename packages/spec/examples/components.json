@@ -3438,12 +3438,12 @@
         {
           "id": "hover",
           "source": "evgeny-t62u",
-          "description": "State-layer overlay on the control, as Button (Evgeny: states like Button). Values derived."
+          "description": "Unselected: a solid fill visibly darker than the background (t71u); selected: state-layer overlay, as Button. Values derived."
         },
         {
           "id": "pressed",
           "source": "evgeny-t62u",
-          "description": "Stronger overlay and the control shrinks to 0.92 (derived)."
+          "description": "Unselected: a darker solid fill (t71u); selected: stronger overlay. The control shrinks to 0.92 (derived)."
         },
         {
           "id": "focus-visible",
@@ -3686,7 +3686,14 @@
           "part": "layer",
           "state": "hover",
           "property": "background-color",
-          "token": "{checkbox.unchecked.state-layer}",
+          "token": "{checkbox.unchecked.hover.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "pressed",
+          "property": "background-color",
+          "token": "{checkbox.unchecked.pressed.background}",
           "status": "placeholder"
         },
         {
@@ -3894,12 +3901,12 @@
         {
           "id": "hover",
           "source": "evgeny-t62u",
-          "description": "State-layer overlay on the control, as Button (Evgeny: states like Button). Values derived."
+          "description": "Unselected: a solid fill visibly darker than the background (t71u); selected: state-layer overlay, as Button. Values derived."
         },
         {
           "id": "pressed",
           "source": "evgeny-t62u",
-          "description": "Stronger overlay and the control shrinks to 0.92 (derived)."
+          "description": "Unselected: a darker solid fill (t71u); selected: stronger overlay. The control shrinks to 0.92 (derived)."
         },
         {
           "id": "focus-visible",
@@ -4109,7 +4116,14 @@
           "part": "layer",
           "state": "hover",
           "property": "background-color",
-          "token": "{radio.unchecked.state-layer}",
+          "token": "{radio.unchecked.hover.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "layer",
+          "state": "pressed",
+          "property": "background-color",
+          "token": "{radio.unchecked.pressed.background}",
           "status": "placeholder"
         },
         {

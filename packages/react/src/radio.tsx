@@ -44,10 +44,11 @@ export const radio = tv({
       "group-data-focus-visible:shadow-[0_0_0_var(--gd-radio-focus-ring-inner-width)_var(--gd-radio-focus-ring-inner-color),0_0_0_calc(var(--gd-radio-focus-ring-inner-width)+var(--gd-radio-focus-ring-outer-width))_var(--gd-radio-focus-ring-outer-color)]",
     ],
     layer: [
-      "pointer-events-none absolute inset-0 bg-(--gd-radio-unchecked-state-layer) opacity-0",
-      "group-data-selected:bg-(--gd-radio-checked-state-layer)",
-      "transition-opacity duration-(--gd-radio-transition-duration) ease-(--gd-radio-transition-easing)",
-      "group-data-hovered:opacity-(--gd-radio-state-layer-opacity-hover) group-data-pressed:opacity-(--gd-radio-state-layer-opacity-pressed) group-data-disabled:opacity-0",
+      "pointer-events-none absolute inset-0 rounded-full bg-(--gd-radio-unchecked-hover-background) opacity-0",
+      "transition-[opacity,background-color] duration-(--gd-radio-transition-duration) ease-(--gd-radio-transition-easing)",
+      "group-data-hovered:opacity-100 group-data-pressed:bg-(--gd-radio-unchecked-pressed-background) group-data-pressed:opacity-100",
+      "group-data-selected:bg-(--gd-radio-checked-state-layer) group-data-selected:group-data-pressed:bg-(--gd-radio-checked-state-layer) group-data-selected:group-data-hovered:opacity-(--gd-radio-state-layer-opacity-hover) group-data-selected:group-data-pressed:opacity-(--gd-radio-state-layer-opacity-pressed)",
+      "group-data-disabled:opacity-0",
     ],
     mark: [
       "relative rounded-full bg-current scale-0 opacity-0",

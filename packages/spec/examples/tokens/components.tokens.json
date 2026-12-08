@@ -4320,15 +4320,31 @@
           }
         }
       },
-      "state-layer": {
-        "$type": "color",
-        "$value": "{color.neutral.500}",
-        "$description": "Hover/pressed overlay on an unselected control, as Button. Derived.",
-        "$extensions": {
-          "com.goodlam": {
-            "layer": "component",
-            "source": "derived-primitives",
-            "figma": "checkbox/unchecked/state-layer"
+      "hover": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral.100}",
+          "$description": "Unselected hover: solid fill, visibly darker than the default and subtle backgrounds (Evgeny, t71u). Step derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t71u",
+              "figma": "checkbox/unchecked/hover/background"
+            }
+          }
+        }
+      },
+      "pressed": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral.150}",
+          "$description": "Unselected pressed: solid fill, darker still (Evgeny, t71u). Step derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t71u",
+              "figma": "checkbox/unchecked/pressed/background"
+            }
           }
         }
       }
@@ -4918,15 +4934,31 @@
           }
         }
       },
-      "state-layer": {
-        "$type": "color",
-        "$value": "{color.neutral.500}",
-        "$description": "Hover/pressed overlay on an unselected control, as Button. Derived.",
-        "$extensions": {
-          "com.goodlam": {
-            "layer": "component",
-            "source": "derived-primitives",
-            "figma": "radio/unchecked/state-layer"
+      "hover": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral.100}",
+          "$description": "Unselected hover: solid fill, visibly darker than the default and subtle backgrounds (Evgeny, t71u). Step derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t71u",
+              "figma": "radio/unchecked/hover/background"
+            }
+          }
+        }
+      },
+      "pressed": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral.150}",
+          "$description": "Unselected pressed: solid fill, darker still (Evgeny, t71u). Step derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t71u",
+              "figma": "radio/unchecked/pressed/background"
+            }
           }
         }
       }
