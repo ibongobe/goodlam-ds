@@ -5721,5 +5721,793 @@
         }
       }
     }
+  },
+  "avatar": {
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{typography.font.family.sans}",
+        "$description": "Inter (t59u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "avatar/font/family"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.medium}",
+        "$description": "Letter weight medium. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "avatar/font/weight"
+          }
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}",
+      "$description": "Avatars are circles.",
+      "$extensions": {
+        "com.goodlam": {
+          "layer": "component",
+          "source": "derived-primitives",
+          "figma": "avatar/radius"
+        }
+      }
+    },
+    "size": {
+      "20": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.20}",
+          "$description": "Avatar 20 (Evgeny, t62u: sizes 20 / 24 / 28 / 32 / 40 / 48 / 64 / 128).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "avatar/size/20/box"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-micro}",
+            "$description": "Letter size for avatar 20. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "avatar/size/20/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-micro}",
+          "$description": "Letter line height for avatar 20.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/20/line-height"
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.12}",
+          "$description": "Icon size for avatar 20. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/20/icon"
+            }
+          }
+        }
+      },
+      "24": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.24}",
+          "$description": "Avatar 24 (Evgeny, t62u: sizes 20 / 24 / 28 / 32 / 40 / 48 / 64 / 128).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "avatar/size/24/box"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-small}",
+            "$description": "Letter size for avatar 24. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "avatar/size/24/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-small}",
+          "$description": "Letter line height for avatar 24.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/24/line-height"
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.14}",
+          "$description": "Icon size for avatar 24. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/24/icon"
+            }
+          }
+        }
+      },
+      "28": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.28}",
+          "$description": "Avatar 28 (Evgeny, t62u: sizes 20 / 24 / 28 / 32 / 40 / 48 / 64 / 128).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "avatar/size/28/box"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-secondary}",
+            "$description": "Letter size for avatar 28. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "avatar/size/28/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-secondary}",
+          "$description": "Letter line height for avatar 28.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/28/line-height"
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.16}",
+          "$description": "Icon size for avatar 28. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/28/icon"
+            }
+          }
+        }
+      },
+      "32": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.32}",
+          "$description": "Avatar 32 (Evgeny, t62u: sizes 20 / 24 / 28 / 32 / 40 / 48 / 64 / 128).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "avatar/size/32/box"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-secondary}",
+            "$description": "Letter size for avatar 32. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "avatar/size/32/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-secondary}",
+          "$description": "Letter line height for avatar 32.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/32/line-height"
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.18}",
+          "$description": "Icon size for avatar 32. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/32/icon"
+            }
+          }
+        }
+      },
+      "40": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.40}",
+          "$description": "Avatar 40 (Evgeny, t62u: sizes 20 / 24 / 28 / 32 / 40 / 48 / 64 / 128).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "avatar/size/40/box"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-primary}",
+            "$description": "Letter size for avatar 40. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "avatar/size/40/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-primary}",
+          "$description": "Letter line height for avatar 40.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/40/line-height"
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.24}",
+          "$description": "Icon size for avatar 40. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/40/icon"
+            }
+          }
+        }
+      },
+      "48": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.48}",
+          "$description": "Avatar 48 (Evgeny, t62u: sizes 20 / 24 / 28 / 32 / 40 / 48 / 64 / 128).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "avatar/size/48/box"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.heading-md}",
+            "$description": "Letter size for avatar 48. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "avatar/size/48/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.heading-md}",
+          "$description": "Letter line height for avatar 48.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/48/line-height"
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.28}",
+          "$description": "Icon size for avatar 48. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/48/icon"
+            }
+          }
+        }
+      },
+      "64": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.64}",
+          "$description": "Avatar 64 (Evgeny, t62u: sizes 20 / 24 / 28 / 32 / 40 / 48 / 64 / 128).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "avatar/size/64/box"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.heading-lg}",
+            "$description": "Letter size for avatar 64. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "avatar/size/64/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.heading-lg}",
+          "$description": "Letter line height for avatar 64.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/64/line-height"
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.36}",
+          "$description": "Icon size for avatar 64. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/64/icon"
+            }
+          }
+        }
+      },
+      "128": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.128}",
+          "$description": "Avatar 128 (Evgeny, t62u: sizes 20 / 24 / 28 / 32 / 40 / 48 / 64 / 128).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "avatar/size/128/box"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.display-md}",
+            "$description": "Letter size for avatar 128. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "avatar/size/128/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.display-md}",
+          "$description": "Letter line height for avatar 128.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/128/line-height"
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.72}",
+          "$description": "Icon size for avatar 128. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "avatar/size/128/icon"
+            }
+          }
+        }
+      }
+    },
+    "accent": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.neutral.975}",
+        "$description": "Icon / letter on accent: black fill, as the accent Button (Evgeny, t62u: accent or secondary).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "avatar/accent/background"
+          }
+        }
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{color.neutral.25}",
+        "$description": "Icon / letter color on accent, as the accent Button.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "avatar/accent/foreground"
+          }
+        }
+      }
+    },
+    "secondary": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.neutral-alpha.15}",
+        "$description": "Icon / letter on secondary: translucent gray, as the secondary Button (Evgeny, t62u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "avatar/secondary/background"
+          }
+        }
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{fg.color.default}",
+        "$description": "Icon / letter color on secondary, as the secondary Button.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "avatar/secondary/foreground"
+          }
+        }
+      }
+    },
+    "image": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.neutral-alpha.15}",
+        "$description": "Image avatar while the image loads (or behind a transparent image). Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "avatar/image/background"
+          }
+        }
+      }
+    },
+    "more": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "AvatarGroup +N: gray circle (Evgeny, t62u). Step derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "avatar/more/background"
+          }
+        }
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{fg.color.secondary}",
+        "$description": "AvatarGroup +N text. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "avatar/more/foreground"
+          }
+        }
+      }
+    },
+    "transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.base}",
+        "$description": "The image fades in when loaded (appearance: emphasized easing).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "avatar/transition/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.emphasized}",
+        "$description": "Emphasized easing for appearance.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "avatar/transition/easing"
+          }
+        }
+      }
+    },
+    "group": {
+      "size": {
+        "20": {
+          "overlap": {
+            "$type": "dimension",
+            "$value": "{size.4}",
+            "$description": "AvatarGroup overlap for avatar 20 (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/20/overlap"
+              }
+            }
+          },
+          "ring": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Cut-out ring between overlapping avatars, 20: 2 px (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/20/ring"
+              }
+            }
+          }
+        },
+        "24": {
+          "overlap": {
+            "$type": "dimension",
+            "$value": "{size.6}",
+            "$description": "AvatarGroup overlap for avatar 24 (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/24/overlap"
+              }
+            }
+          },
+          "ring": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Cut-out ring between overlapping avatars, 24: 2 px (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/24/ring"
+              }
+            }
+          }
+        },
+        "28": {
+          "overlap": {
+            "$type": "dimension",
+            "$value": "{size.6}",
+            "$description": "AvatarGroup overlap for avatar 28 (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/28/overlap"
+              }
+            }
+          },
+          "ring": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Cut-out ring between overlapping avatars, 28: 2 px (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/28/ring"
+              }
+            }
+          }
+        },
+        "32": {
+          "overlap": {
+            "$type": "dimension",
+            "$value": "{size.8}",
+            "$description": "AvatarGroup overlap for avatar 32 (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/32/overlap"
+              }
+            }
+          },
+          "ring": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Cut-out ring between overlapping avatars, 32: 2 px (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/32/ring"
+              }
+            }
+          }
+        },
+        "40": {
+          "overlap": {
+            "$type": "dimension",
+            "$value": "{size.10}",
+            "$description": "AvatarGroup overlap for avatar 40 (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/40/overlap"
+              }
+            }
+          },
+          "ring": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Cut-out ring between overlapping avatars, 40: 2 px (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/40/ring"
+              }
+            }
+          }
+        },
+        "48": {
+          "overlap": {
+            "$type": "dimension",
+            "$value": "{size.12}",
+            "$description": "AvatarGroup overlap for avatar 48 (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/48/overlap"
+              }
+            }
+          },
+          "ring": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Cut-out ring between overlapping avatars, 48: 2 px (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/48/ring"
+              }
+            }
+          }
+        },
+        "64": {
+          "overlap": {
+            "$type": "dimension",
+            "$value": "{size.16}",
+            "$description": "AvatarGroup overlap for avatar 64 (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/64/overlap"
+              }
+            }
+          },
+          "ring": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Cut-out ring between overlapping avatars, 64: 2 px (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/64/ring"
+              }
+            }
+          }
+        },
+        "128": {
+          "overlap": {
+            "$type": "dimension",
+            "$value": "{size.32}",
+            "$description": "AvatarGroup overlap for avatar 128 (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/128/overlap"
+              }
+            }
+          },
+          "ring": {
+            "$type": "dimension",
+            "$value": "{border-width.4}",
+            "$description": "Cut-out ring between overlapping avatars, 128: 4 px (Evgeny, t62u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "avatar/group/size/128/ring"
+              }
+            }
+          }
+        }
+      }
+    }
   }
 }

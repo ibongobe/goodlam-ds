@@ -829,7 +829,67 @@ export type TokenName =
   | "switch.disabled.on.track"
   | "switch.disabled.thumb"
   | "switch.transition.duration"
-  | "switch.transition.easing";
+  | "switch.transition.easing"
+  | "avatar.font.family"
+  | "avatar.font.weight"
+  | "avatar.radius"
+  | "avatar.size.20.box"
+  | "avatar.size.20.font.size"
+  | "avatar.size.20.line-height"
+  | "avatar.size.20.icon"
+  | "avatar.size.24.box"
+  | "avatar.size.24.font.size"
+  | "avatar.size.24.line-height"
+  | "avatar.size.24.icon"
+  | "avatar.size.28.box"
+  | "avatar.size.28.font.size"
+  | "avatar.size.28.line-height"
+  | "avatar.size.28.icon"
+  | "avatar.size.32.box"
+  | "avatar.size.32.font.size"
+  | "avatar.size.32.line-height"
+  | "avatar.size.32.icon"
+  | "avatar.size.40.box"
+  | "avatar.size.40.font.size"
+  | "avatar.size.40.line-height"
+  | "avatar.size.40.icon"
+  | "avatar.size.48.box"
+  | "avatar.size.48.font.size"
+  | "avatar.size.48.line-height"
+  | "avatar.size.48.icon"
+  | "avatar.size.64.box"
+  | "avatar.size.64.font.size"
+  | "avatar.size.64.line-height"
+  | "avatar.size.64.icon"
+  | "avatar.size.128.box"
+  | "avatar.size.128.font.size"
+  | "avatar.size.128.line-height"
+  | "avatar.size.128.icon"
+  | "avatar.accent.background"
+  | "avatar.accent.foreground"
+  | "avatar.secondary.background"
+  | "avatar.secondary.foreground"
+  | "avatar.image.background"
+  | "avatar.more.background"
+  | "avatar.more.foreground"
+  | "avatar.transition.duration"
+  | "avatar.transition.easing"
+  | "avatar.group.size.20.overlap"
+  | "avatar.group.size.20.ring"
+  | "avatar.group.size.24.overlap"
+  | "avatar.group.size.24.ring"
+  | "avatar.group.size.28.overlap"
+  | "avatar.group.size.28.ring"
+  | "avatar.group.size.32.overlap"
+  | "avatar.group.size.32.ring"
+  | "avatar.group.size.40.overlap"
+  | "avatar.group.size.40.ring"
+  | "avatar.group.size.48.overlap"
+  | "avatar.group.size.48.ring"
+  | "avatar.group.size.64.overlap"
+  | "avatar.group.size.64.ring"
+  | "avatar.group.size.128.overlap"
+  | "avatar.group.size.128.ring";
 
 export type CssVarName =
   | "--gd-color-neutral-0"
@@ -1653,7 +1713,67 @@ export type CssVarName =
   | "--gd-switch-disabled-on-track"
   | "--gd-switch-disabled-thumb"
   | "--gd-switch-transition-duration"
-  | "--gd-switch-transition-easing";
+  | "--gd-switch-transition-easing"
+  | "--gd-avatar-font-family"
+  | "--gd-avatar-font-weight"
+  | "--gd-avatar-radius"
+  | "--gd-avatar-size-20-box"
+  | "--gd-avatar-size-20-font-size"
+  | "--gd-avatar-size-20-line-height"
+  | "--gd-avatar-size-20-icon"
+  | "--gd-avatar-size-24-box"
+  | "--gd-avatar-size-24-font-size"
+  | "--gd-avatar-size-24-line-height"
+  | "--gd-avatar-size-24-icon"
+  | "--gd-avatar-size-28-box"
+  | "--gd-avatar-size-28-font-size"
+  | "--gd-avatar-size-28-line-height"
+  | "--gd-avatar-size-28-icon"
+  | "--gd-avatar-size-32-box"
+  | "--gd-avatar-size-32-font-size"
+  | "--gd-avatar-size-32-line-height"
+  | "--gd-avatar-size-32-icon"
+  | "--gd-avatar-size-40-box"
+  | "--gd-avatar-size-40-font-size"
+  | "--gd-avatar-size-40-line-height"
+  | "--gd-avatar-size-40-icon"
+  | "--gd-avatar-size-48-box"
+  | "--gd-avatar-size-48-font-size"
+  | "--gd-avatar-size-48-line-height"
+  | "--gd-avatar-size-48-icon"
+  | "--gd-avatar-size-64-box"
+  | "--gd-avatar-size-64-font-size"
+  | "--gd-avatar-size-64-line-height"
+  | "--gd-avatar-size-64-icon"
+  | "--gd-avatar-size-128-box"
+  | "--gd-avatar-size-128-font-size"
+  | "--gd-avatar-size-128-line-height"
+  | "--gd-avatar-size-128-icon"
+  | "--gd-avatar-accent-background"
+  | "--gd-avatar-accent-foreground"
+  | "--gd-avatar-secondary-background"
+  | "--gd-avatar-secondary-foreground"
+  | "--gd-avatar-image-background"
+  | "--gd-avatar-more-background"
+  | "--gd-avatar-more-foreground"
+  | "--gd-avatar-transition-duration"
+  | "--gd-avatar-transition-easing"
+  | "--gd-avatar-group-size-20-overlap"
+  | "--gd-avatar-group-size-20-ring"
+  | "--gd-avatar-group-size-24-overlap"
+  | "--gd-avatar-group-size-24-ring"
+  | "--gd-avatar-group-size-28-overlap"
+  | "--gd-avatar-group-size-28-ring"
+  | "--gd-avatar-group-size-32-overlap"
+  | "--gd-avatar-group-size-32-ring"
+  | "--gd-avatar-group-size-40-overlap"
+  | "--gd-avatar-group-size-40-ring"
+  | "--gd-avatar-group-size-48-overlap"
+  | "--gd-avatar-group-size-48-ring"
+  | "--gd-avatar-group-size-64-overlap"
+  | "--gd-avatar-group-size-64-ring"
+  | "--gd-avatar-group-size-128-overlap"
+  | "--gd-avatar-group-size-128-ring";
 
 export const cssVars = {
   "color.neutral.0": "--gd-color-neutral-0",
@@ -2478,6 +2598,66 @@ export const cssVars = {
   "switch.disabled.thumb": "--gd-switch-disabled-thumb",
   "switch.transition.duration": "--gd-switch-transition-duration",
   "switch.transition.easing": "--gd-switch-transition-easing",
+  "avatar.font.family": "--gd-avatar-font-family",
+  "avatar.font.weight": "--gd-avatar-font-weight",
+  "avatar.radius": "--gd-avatar-radius",
+  "avatar.size.20.box": "--gd-avatar-size-20-box",
+  "avatar.size.20.font.size": "--gd-avatar-size-20-font-size",
+  "avatar.size.20.line-height": "--gd-avatar-size-20-line-height",
+  "avatar.size.20.icon": "--gd-avatar-size-20-icon",
+  "avatar.size.24.box": "--gd-avatar-size-24-box",
+  "avatar.size.24.font.size": "--gd-avatar-size-24-font-size",
+  "avatar.size.24.line-height": "--gd-avatar-size-24-line-height",
+  "avatar.size.24.icon": "--gd-avatar-size-24-icon",
+  "avatar.size.28.box": "--gd-avatar-size-28-box",
+  "avatar.size.28.font.size": "--gd-avatar-size-28-font-size",
+  "avatar.size.28.line-height": "--gd-avatar-size-28-line-height",
+  "avatar.size.28.icon": "--gd-avatar-size-28-icon",
+  "avatar.size.32.box": "--gd-avatar-size-32-box",
+  "avatar.size.32.font.size": "--gd-avatar-size-32-font-size",
+  "avatar.size.32.line-height": "--gd-avatar-size-32-line-height",
+  "avatar.size.32.icon": "--gd-avatar-size-32-icon",
+  "avatar.size.40.box": "--gd-avatar-size-40-box",
+  "avatar.size.40.font.size": "--gd-avatar-size-40-font-size",
+  "avatar.size.40.line-height": "--gd-avatar-size-40-line-height",
+  "avatar.size.40.icon": "--gd-avatar-size-40-icon",
+  "avatar.size.48.box": "--gd-avatar-size-48-box",
+  "avatar.size.48.font.size": "--gd-avatar-size-48-font-size",
+  "avatar.size.48.line-height": "--gd-avatar-size-48-line-height",
+  "avatar.size.48.icon": "--gd-avatar-size-48-icon",
+  "avatar.size.64.box": "--gd-avatar-size-64-box",
+  "avatar.size.64.font.size": "--gd-avatar-size-64-font-size",
+  "avatar.size.64.line-height": "--gd-avatar-size-64-line-height",
+  "avatar.size.64.icon": "--gd-avatar-size-64-icon",
+  "avatar.size.128.box": "--gd-avatar-size-128-box",
+  "avatar.size.128.font.size": "--gd-avatar-size-128-font-size",
+  "avatar.size.128.line-height": "--gd-avatar-size-128-line-height",
+  "avatar.size.128.icon": "--gd-avatar-size-128-icon",
+  "avatar.accent.background": "--gd-avatar-accent-background",
+  "avatar.accent.foreground": "--gd-avatar-accent-foreground",
+  "avatar.secondary.background": "--gd-avatar-secondary-background",
+  "avatar.secondary.foreground": "--gd-avatar-secondary-foreground",
+  "avatar.image.background": "--gd-avatar-image-background",
+  "avatar.more.background": "--gd-avatar-more-background",
+  "avatar.more.foreground": "--gd-avatar-more-foreground",
+  "avatar.transition.duration": "--gd-avatar-transition-duration",
+  "avatar.transition.easing": "--gd-avatar-transition-easing",
+  "avatar.group.size.20.overlap": "--gd-avatar-group-size-20-overlap",
+  "avatar.group.size.20.ring": "--gd-avatar-group-size-20-ring",
+  "avatar.group.size.24.overlap": "--gd-avatar-group-size-24-overlap",
+  "avatar.group.size.24.ring": "--gd-avatar-group-size-24-ring",
+  "avatar.group.size.28.overlap": "--gd-avatar-group-size-28-overlap",
+  "avatar.group.size.28.ring": "--gd-avatar-group-size-28-ring",
+  "avatar.group.size.32.overlap": "--gd-avatar-group-size-32-overlap",
+  "avatar.group.size.32.ring": "--gd-avatar-group-size-32-ring",
+  "avatar.group.size.40.overlap": "--gd-avatar-group-size-40-overlap",
+  "avatar.group.size.40.ring": "--gd-avatar-group-size-40-ring",
+  "avatar.group.size.48.overlap": "--gd-avatar-group-size-48-overlap",
+  "avatar.group.size.48.ring": "--gd-avatar-group-size-48-ring",
+  "avatar.group.size.64.overlap": "--gd-avatar-group-size-64-overlap",
+  "avatar.group.size.64.ring": "--gd-avatar-group-size-64-ring",
+  "avatar.group.size.128.overlap": "--gd-avatar-group-size-128-overlap",
+  "avatar.group.size.128.ring": "--gd-avatar-group-size-128-ring",
 } as const satisfies Record<TokenName, CssVarName>;
 
 export const tokens = {
@@ -3303,6 +3483,66 @@ export const tokens = {
   "switch.disabled.thumb": "var(--gd-color-neutral-0)",
   "switch.transition.duration": "var(--gd-motion-duration-fast)",
   "switch.transition.easing": "var(--gd-motion-easing-standard)",
+  "avatar.font.family": "var(--gd-typography-font-family-sans)",
+  "avatar.font.weight": "var(--gd-font-weight-medium)",
+  "avatar.radius": "var(--gd-radius-full)",
+  "avatar.size.20.box": "var(--gd-size-20)",
+  "avatar.size.20.font.size": "var(--gd-typography-size-body-micro)",
+  "avatar.size.20.line-height": "var(--gd-typography-line-height-body-micro)",
+  "avatar.size.20.icon": "var(--gd-size-12)",
+  "avatar.size.24.box": "var(--gd-size-24)",
+  "avatar.size.24.font.size": "var(--gd-typography-size-body-small)",
+  "avatar.size.24.line-height": "var(--gd-typography-line-height-body-small)",
+  "avatar.size.24.icon": "var(--gd-size-14)",
+  "avatar.size.28.box": "var(--gd-size-28)",
+  "avatar.size.28.font.size": "var(--gd-typography-size-body-secondary)",
+  "avatar.size.28.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "avatar.size.28.icon": "var(--gd-size-16)",
+  "avatar.size.32.box": "var(--gd-size-32)",
+  "avatar.size.32.font.size": "var(--gd-typography-size-body-secondary)",
+  "avatar.size.32.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "avatar.size.32.icon": "var(--gd-size-18)",
+  "avatar.size.40.box": "var(--gd-size-40)",
+  "avatar.size.40.font.size": "var(--gd-typography-size-body-primary)",
+  "avatar.size.40.line-height": "var(--gd-typography-line-height-body-primary)",
+  "avatar.size.40.icon": "var(--gd-size-24)",
+  "avatar.size.48.box": "var(--gd-size-48)",
+  "avatar.size.48.font.size": "var(--gd-typography-size-heading-md)",
+  "avatar.size.48.line-height": "var(--gd-typography-line-height-heading-md)",
+  "avatar.size.48.icon": "var(--gd-size-28)",
+  "avatar.size.64.box": "var(--gd-size-64)",
+  "avatar.size.64.font.size": "var(--gd-typography-size-heading-lg)",
+  "avatar.size.64.line-height": "var(--gd-typography-line-height-heading-lg)",
+  "avatar.size.64.icon": "var(--gd-size-36)",
+  "avatar.size.128.box": "var(--gd-size-128)",
+  "avatar.size.128.font.size": "var(--gd-typography-size-display-md)",
+  "avatar.size.128.line-height": "var(--gd-typography-line-height-display-md)",
+  "avatar.size.128.icon": "var(--gd-size-72)",
+  "avatar.accent.background": "var(--gd-color-neutral-975)",
+  "avatar.accent.foreground": "var(--gd-color-neutral-25)",
+  "avatar.secondary.background": "var(--gd-color-neutral-alpha-15)",
+  "avatar.secondary.foreground": "var(--gd-fg-color-default)",
+  "avatar.image.background": "var(--gd-color-neutral-alpha-15)",
+  "avatar.more.background": "var(--gd-color-neutral-100)",
+  "avatar.more.foreground": "var(--gd-fg-color-secondary)",
+  "avatar.transition.duration": "var(--gd-motion-duration-base)",
+  "avatar.transition.easing": "var(--gd-motion-easing-emphasized)",
+  "avatar.group.size.20.overlap": "var(--gd-size-4)",
+  "avatar.group.size.20.ring": "var(--gd-border-width-2)",
+  "avatar.group.size.24.overlap": "var(--gd-size-6)",
+  "avatar.group.size.24.ring": "var(--gd-border-width-2)",
+  "avatar.group.size.28.overlap": "var(--gd-size-6)",
+  "avatar.group.size.28.ring": "var(--gd-border-width-2)",
+  "avatar.group.size.32.overlap": "var(--gd-size-8)",
+  "avatar.group.size.32.ring": "var(--gd-border-width-2)",
+  "avatar.group.size.40.overlap": "var(--gd-size-10)",
+  "avatar.group.size.40.ring": "var(--gd-border-width-2)",
+  "avatar.group.size.48.overlap": "var(--gd-size-12)",
+  "avatar.group.size.48.ring": "var(--gd-border-width-2)",
+  "avatar.group.size.64.overlap": "var(--gd-size-16)",
+  "avatar.group.size.64.ring": "var(--gd-border-width-2)",
+  "avatar.group.size.128.overlap": "var(--gd-size-32)",
+  "avatar.group.size.128.ring": "var(--gd-border-width-4)",
 } as const satisfies Record<TokenName, string>;
 
 export type TokenMap = typeof tokens;

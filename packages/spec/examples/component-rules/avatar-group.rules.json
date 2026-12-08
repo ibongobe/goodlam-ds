@@ -1,0 +1,201 @@
+{
+  "$schema": "../../schemas/component-rules.schema.json",
+  "meta": {
+    "documentType": "component-rules",
+    "version": "0.1.0",
+    "status": "proposal",
+    "notes": "Machine mirror of packages/spec/rules/avatar-group.rules.md, which is the source of truth for AvatarGroup placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+  },
+  "componentId": "avatar-group",
+  "purpose": {
+    "summary": "AvatarGroup: a short stack of people (or coins) with a +N for the rest. Up to 5 avatars; when there are more, the fifth is a gray +N.",
+    "whenToUse": [
+      "Members of a project, chat or document on a card or header.",
+      "Participants of an event in a list row."
+    ]
+  },
+  "whenNotToUse": [
+    {
+      "case": "The full list of people matters: use a list with names."
+    },
+    {
+      "case": "One person: use Avatar."
+    }
+  ],
+  "contentRules": [
+    {
+      "id": "avatar-group-content-label",
+      "summary": "The group has an aria-label that says who they are (“Project members”) (proposal).",
+      "severity": "warning"
+    }
+  ],
+  "do": [
+    "Pass the avatars in a meaningful order (owner first) (proposal).",
+    "Let the +N count the hidden people; link it to the full list when needed."
+  ],
+  "dont": [
+    "Do not show more than 5 circles.",
+    "Do not change the overlap or the ring.",
+    "Do not mix sizes in one group."
+  ],
+  "antiSlop": [
+    {
+      "id": "use-tokens-not-raw-values",
+      "howItApplies": "Every avatar-group style comes from avatar-group.* tokens; no raw px or hex in scenarios."
+    },
+    {
+      "id": "no-generic-lorem-in-states",
+      "howItApplies": "Examples use real product copy."
+    },
+    {
+      "id": "stop-on-missing-data",
+      "howItApplies": "If a needed size, state, color or copy is not in the system, stop and ask."
+    }
+  ],
+  "prohibitions": [
+    {
+      "id": "avatar-group-max",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "An AvatarGroup shows at most 5 circles; with more people the last circle is a gray +N."
+    },
+    {
+      "id": "avatar-group-cutout",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Overlap and cut-out ring come from tokens (overlap 4 / 6 / 6 / 8 / 10 / 12 / 16 / 32, ring 2 px, 4 px at 128); the ring is a mask, not a border in the page color."
+    }
+  ],
+  "agentInstructions": {
+    "must": [
+      "Give the group an aria-label.",
+      "Pass Avatar children with names."
+    ],
+    "mustNot": ["Render more than 5 circles.", "Fake the ring with a border."],
+    "stopWhen": ["A vertical or wrapped stack is requested (not designed)."]
+  },
+  "groupRules": [
+    {
+      "id": "avatar-group-max",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "An AvatarGroup shows at most 5 circles; with more people the last circle is a gray +N.",
+      "rationale": "Evgeny (t62u): up to 5 avatars, the last one +N.",
+      "mcpCheck": "avatar-group-max",
+      "do": {
+        "label": "4 avatars + “+3”",
+        "notes": "7 members with max 5."
+      },
+      "dont": {
+        "label": "7 circles",
+        "notes": "Every member rendered in a long stack."
+      }
+    },
+    {
+      "id": "avatar-group-cutout",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Overlap and cut-out ring come from tokens (overlap 4 / 6 / 6 / 8 / 10 / 12 / 16 / 32, ring 2 px, 4 px at 128); the ring is a mask, not a border in the page color.",
+      "rationale": "Evgeny (t62u). A mask keeps the cut-out correct on any background.",
+      "mcpCheck": "avatar-group-cutout",
+      "do": {
+        "label": "Token overlap",
+        "notes": "`<AvatarGroup size=\"32\">`."
+      },
+      "dont": {
+        "label": "White border ring",
+        "notes": "A 2 px white border that shows on a gray card."
+      }
+    },
+    {
+      "id": "avatar-group-high-contrast",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
+      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). AvatarGroup has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
+      "do": {
+        "label": "Set the mode once on the root",
+        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
+      },
+      "dont": {
+        "label": "A per-component contrast prop",
+        "notes": "Not rendered: AvatarGroup has no contrast prop, and local color overrides break the theme-level mode."
+      }
+    },
+    {
+      "id": "avatar-group-motion-tokens",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "AvatarGroup animates the image fade-in of each avatar (emphasized easing) with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
+      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "do": {
+        "label": "Keep the built-in transitions",
+        "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
+      },
+      "dont": {
+        "label": "A custom transition class",
+        "notes": "Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion."
+      }
+    }
+  ],
+  "docs": {
+    "fumadocsPath": "/docs/avatar-group",
+    "notes": "Agent rules MD: packages/spec/rules/avatar-group.rules.md, served at /rules/avatar-group.rules.md; this JSON at /rules/avatar-group.rules.json."
+  },
+  "sizeUsage": [
+    {
+      "size": "20",
+      "use": "Rows and cards (32 is the default).",
+      "avoid": "",
+      "status": "proposal"
+    },
+    {
+      "size": "24",
+      "use": "Rows and cards (32 is the default).",
+      "avoid": "",
+      "status": "proposal"
+    },
+    {
+      "size": "28",
+      "use": "Rows and cards (32 is the default).",
+      "avoid": "",
+      "status": "proposal"
+    },
+    {
+      "size": "32",
+      "use": "Rows and cards (32 is the default).",
+      "avoid": "",
+      "status": "proposal"
+    },
+    {
+      "size": "40",
+      "use": "Headers and empty states.",
+      "avoid": "Dense rows.",
+      "status": "proposal"
+    },
+    {
+      "size": "48",
+      "use": "Headers and empty states.",
+      "avoid": "Dense rows.",
+      "status": "proposal"
+    },
+    {
+      "size": "64",
+      "use": "Headers and empty states.",
+      "avoid": "Dense rows.",
+      "status": "proposal"
+    },
+    {
+      "size": "128",
+      "use": "Headers and empty states.",
+      "avoid": "Dense rows.",
+      "status": "proposal"
+    }
+  ]
+}

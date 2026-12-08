@@ -1462,6 +1462,69 @@
             }
           }
         }
+      },
+      "avatar": {
+        "accent": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.1000}",
+            "$description": "Light HC accent: pure black. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.neutral.0}",
+            "$description": "Light HC accent letter: white. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "secondary": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral-alpha.30}",
+            "$description": "Light HC secondary: stronger tint. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "more": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.200}",
+            "$description": "Light HC +N circle: darker. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{fg.color.default}",
+            "$description": "Light HC +N text: full contrast. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        }
       }
     }
   }

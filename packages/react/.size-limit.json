@@ -47,5 +47,12 @@
     "limit": "21 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Avatar",
+    "path": "dist/avatar.js",
+    "limit": "20 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
   }
 ]

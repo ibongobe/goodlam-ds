@@ -637,6 +637,19 @@ export const STRICT_CHECKS: Record<string, StrictCheck> = {
     axes: { size: "switch-size-follows-text" },
     overrides: "switch-size-follows-text",
   },
+  avatar: {
+    axes: {
+      size: "avatar-tokens-only",
+      type: "avatar-tokens-only",
+      color: "avatar-tokens-only",
+    },
+    overrides: "avatar-tokens-only",
+  },
+  "avatar-group": {
+    axes: { size: "avatar-group-cutout" },
+    overrides: "avatar-group-cutout",
+    maxCount: [5, "avatar-group-max"],
+  },
 };
 
 /** Generic STRICT check for the primitives (input `component`). */

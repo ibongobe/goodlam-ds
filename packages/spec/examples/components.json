@@ -4598,6 +4598,678 @@
         "focus": "focus-visible double ring on the track, as Button.",
         "disabled": "isDisabled: not focusable, muted colors."
       }
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "status": "placeholder",
+      "notes": "Avatar (Evgeny, t62u): a circle in sizes 20 / 24 / 28 / 32 / 40 / 48 / 64 / 128. Types: image, icon, text (a letter), crypto (a coin icon). Icon and text sit on an accent (black) or secondary (gray) background. Crypto coins come from an icon library passed in as an element (proposal: web3icons, MIT). Figma: Avatar set (Size × Type × Color) with an icon instance swap. Rules: packages/spec/rules/avatar.rules.md.",
+      "package": "@goodlam/react",
+      "exportName": "Avatar",
+      "import": "@goodlam/react/avatar",
+      "base": {
+        "library": "none",
+        "exportName": "Avatar",
+        "import": "@goodlam/react/avatar",
+        "notes": "Plain span + img (no RAC needed): role img with the person / coin name as aria-label, or the img alt."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "Circle that clips the content.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "image",
+          "description": "Image (type image); fades in when loaded; falls back to the letter on error.",
+          "element": "img",
+          "required": false
+        },
+        {
+          "id": "icon",
+          "description": "Icon (type icon), Figma instance swap.",
+          "element": "svg",
+          "required": false
+        },
+        {
+          "id": "letter",
+          "description": "One letter (type text), from children or the first letter of name.",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "coin",
+          "description": "Crypto coin icon filling the circle (type crypto).",
+          "element": "svg",
+          "required": false
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["20", "24", "28", "32", "40", "48", "64", "128"],
+          "default": "32",
+          "status": "accepted",
+          "notes": "Evgeny (t62u): sizes 20–128. Default 32 is derived."
+        },
+        "type": {
+          "values": ["image", "icon", "text", "crypto"],
+          "default": "text",
+          "status": "accepted",
+          "notes": "Evgeny (t62u): image, icon, text letter, crypto coin. Default text is derived."
+        },
+        "color": {
+          "values": ["accent", "secondary"],
+          "default": "secondary",
+          "status": "accepted",
+          "notes": "Evgeny (t62u): icon and text sit on accent or secondary. Default secondary is derived."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "evgeny-t62u",
+          "description": "Static; not interactive. Wrap in a link or button when it should act."
+        },
+        {
+          "id": "loading",
+          "source": "derived-primitives",
+          "description": "Image loading: placeholder fill, then the image fades in (derived)."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "border-radius",
+          "token": "{avatar.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "font-family",
+          "token": "{avatar.font.family}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "property": "font-weight",
+          "token": "{avatar.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "20"
+          },
+          "property": "size",
+          "token": "{avatar.size.20.box}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "20"
+          },
+          "property": "font-size",
+          "token": "{avatar.size.20.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "20"
+          },
+          "property": "line-height",
+          "token": "{avatar.size.20.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "20"
+          },
+          "property": "size",
+          "token": "{avatar.size.20.icon}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "24"
+          },
+          "property": "size",
+          "token": "{avatar.size.24.box}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "24"
+          },
+          "property": "font-size",
+          "token": "{avatar.size.24.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "24"
+          },
+          "property": "line-height",
+          "token": "{avatar.size.24.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "24"
+          },
+          "property": "size",
+          "token": "{avatar.size.24.icon}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "28"
+          },
+          "property": "size",
+          "token": "{avatar.size.28.box}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "28"
+          },
+          "property": "font-size",
+          "token": "{avatar.size.28.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "28"
+          },
+          "property": "line-height",
+          "token": "{avatar.size.28.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "28"
+          },
+          "property": "size",
+          "token": "{avatar.size.28.icon}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "32"
+          },
+          "property": "size",
+          "token": "{avatar.size.32.box}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "32"
+          },
+          "property": "font-size",
+          "token": "{avatar.size.32.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "32"
+          },
+          "property": "line-height",
+          "token": "{avatar.size.32.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "32"
+          },
+          "property": "size",
+          "token": "{avatar.size.32.icon}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "40"
+          },
+          "property": "size",
+          "token": "{avatar.size.40.box}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "40"
+          },
+          "property": "font-size",
+          "token": "{avatar.size.40.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "40"
+          },
+          "property": "line-height",
+          "token": "{avatar.size.40.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "40"
+          },
+          "property": "size",
+          "token": "{avatar.size.40.icon}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "48"
+          },
+          "property": "size",
+          "token": "{avatar.size.48.box}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "48"
+          },
+          "property": "font-size",
+          "token": "{avatar.size.48.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "48"
+          },
+          "property": "line-height",
+          "token": "{avatar.size.48.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "48"
+          },
+          "property": "size",
+          "token": "{avatar.size.48.icon}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "64"
+          },
+          "property": "size",
+          "token": "{avatar.size.64.box}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "64"
+          },
+          "property": "font-size",
+          "token": "{avatar.size.64.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "64"
+          },
+          "property": "line-height",
+          "token": "{avatar.size.64.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "64"
+          },
+          "property": "size",
+          "token": "{avatar.size.64.icon}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "size": "128"
+          },
+          "property": "size",
+          "token": "{avatar.size.128.box}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "128"
+          },
+          "property": "font-size",
+          "token": "{avatar.size.128.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "letter",
+          "variant": {
+            "size": "128"
+          },
+          "property": "line-height",
+          "token": "{avatar.size.128.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "icon",
+          "variant": {
+            "size": "128"
+          },
+          "property": "size",
+          "token": "{avatar.size.128.icon}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "color": "accent"
+          },
+          "property": "background-color",
+          "token": "{avatar.accent.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "color": "accent"
+          },
+          "property": "color",
+          "token": "{avatar.accent.foreground}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "color": "secondary"
+          },
+          "property": "background-color",
+          "token": "{avatar.secondary.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "color": "secondary"
+          },
+          "property": "color",
+          "token": "{avatar.secondary.foreground}",
+          "status": "placeholder"
+        },
+        {
+          "part": "image",
+          "variant": {
+            "type": "image"
+          },
+          "property": "background-color",
+          "token": "{avatar.image.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "image",
+          "property": "transition-duration",
+          "token": "{avatar.transition.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "image",
+          "property": "transition-timing-function",
+          "token": "{avatar.transition.easing}",
+          "status": "placeholder"
+        }
+      ],
+      "a11y": {
+        "role": "img",
+        "name": "name (person or coin) as aria-label, or the image alt. Decorative avatars next to a visible name pass aria-hidden.",
+        "keyboard": "Not focusable.",
+        "focus": "None of its own.",
+        "disabled": "Not applicable."
+      }
+    },
+    {
+      "id": "avatar-group",
+      "name": "AvatarGroup",
+      "status": "placeholder",
+      "notes": "AvatarGroup (Evgeny, t62u): up to 5 overlapping avatars; when there are more, the last one is a gray +N. Overlap 4 / 6 / 6 / 8 / 10 / 12 / 16 / 32 per size; a 2 px cut-out ring between avatars (4 px at 128), drawn as a mask so it works on any background. Figma: AvatarGroup (Size, Avatar 1–5 booleans, +N). Rules: packages/spec/rules/avatar-group.rules.md.",
+      "package": "@goodlam/react",
+      "exportName": "AvatarGroup",
+      "import": "@goodlam/react/avatar",
+      "base": {
+        "library": "none",
+        "exportName": "AvatarGroup",
+        "import": "@goodlam/react/avatar",
+        "notes": "Plain div role group; children are Avatar elements."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "Row of avatars (role group, aria-label).",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "item",
+          "description": "Each avatar; all but the last are masked with the cut-out ring.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "more",
+          "description": "+N circle when there are more than max avatars.",
+          "element": "span",
+          "required": false
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["20", "24", "28", "32", "40", "48", "64", "128"],
+          "default": "32",
+          "status": "accepted",
+          "notes": "Same sizes as Avatar (t62u)."
+        },
+        "max": {
+          "values": ["2", "3", "4", "5"],
+          "default": "5",
+          "status": "accepted",
+          "notes": "Evgeny (t62u): up to 5 avatars, the last one is +N."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "evgeny-t62u",
+          "description": "Static row."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "item",
+          "variant": {
+            "size": "20"
+          },
+          "property": "overlap",
+          "token": "{avatar.group.size.20.overlap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "20"
+          },
+          "property": "ring",
+          "token": "{avatar.group.size.20.ring}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "24"
+          },
+          "property": "overlap",
+          "token": "{avatar.group.size.24.overlap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "24"
+          },
+          "property": "ring",
+          "token": "{avatar.group.size.24.ring}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "28"
+          },
+          "property": "overlap",
+          "token": "{avatar.group.size.28.overlap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "28"
+          },
+          "property": "ring",
+          "token": "{avatar.group.size.28.ring}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "32"
+          },
+          "property": "overlap",
+          "token": "{avatar.group.size.32.overlap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "32"
+          },
+          "property": "ring",
+          "token": "{avatar.group.size.32.ring}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "40"
+          },
+          "property": "overlap",
+          "token": "{avatar.group.size.40.overlap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "40"
+          },
+          "property": "ring",
+          "token": "{avatar.group.size.40.ring}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "48"
+          },
+          "property": "overlap",
+          "token": "{avatar.group.size.48.overlap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "48"
+          },
+          "property": "ring",
+          "token": "{avatar.group.size.48.ring}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "64"
+          },
+          "property": "overlap",
+          "token": "{avatar.group.size.64.overlap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "64"
+          },
+          "property": "ring",
+          "token": "{avatar.group.size.64.ring}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "128"
+          },
+          "property": "overlap",
+          "token": "{avatar.group.size.128.overlap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "item",
+          "variant": {
+            "size": "128"
+          },
+          "property": "ring",
+          "token": "{avatar.group.size.128.ring}",
+          "status": "placeholder"
+        },
+        {
+          "part": "more",
+          "property": "background-color",
+          "token": "{avatar.more.background}",
+          "status": "placeholder"
+        },
+        {
+          "part": "more",
+          "property": "color",
+          "token": "{avatar.more.foreground}",
+          "status": "placeholder"
+        }
+      ],
+      "a11y": {
+        "role": "group",
+        "name": "aria-label (for example “Project members”); the +N has an aria-label “N more”.",
+        "keyboard": "Not focusable.",
+        "focus": "None.",
+        "disabled": "Not applicable."
+      }
     }
   ]
 }

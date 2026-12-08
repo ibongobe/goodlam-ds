@@ -1978,6 +1978,82 @@
             }
           }
         }
+      },
+      "avatar": {
+        "accent": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.0}",
+            "$description": "Dark accent: white fill, as the dark accent Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.neutral.975}",
+            "$description": "Dark accent: black letter / icon.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "secondary": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral-alpha.40}",
+            "$description": "Dark HC secondary, as the dark HC secondary Button. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "image": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral-alpha.30}",
+            "$description": "Dark HC image placeholder. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "more": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.700}",
+            "$description": "Dark +N circle. Derived (proposal). High contrast: stronger.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{fg.color.default}",
+            "$description": "Dark HC +N text: full contrast. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        }
       }
     }
   }

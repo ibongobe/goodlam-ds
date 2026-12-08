@@ -15,7 +15,17 @@ const examplesDir = dirname(
 const catalog = loadCatalog(examplesDir);
 
 /** Primitives built after TextField: Label, Badge, Checkbox, Radio, Switch, Avatar. */
-const PRIMITIVES = ["label", "badge", "checkbox", "radio", "switch"];
+const PRIMITIVES = [
+  "label",
+  "badge",
+  "checkbox",
+  "radio",
+  "switch",
+  "avatar",
+  "avatar-group",
+];
+/** Token prefix per component (AvatarGroup tokens live under avatar.group.*). */
+const PREFIX: Record<string, string> = { "avatar-group": "avatar.group." };
 
 describe.each(PRIMITIVES)("%s (primitives)", (id) => {
   it("returns the rules MD, JSON mirror and API contract", () => {
@@ -39,7 +49,7 @@ describe.each(PRIMITIVES)("%s (primitives)", (id) => {
 
   it("component tokens alias base, role or typography only", () => {
     const tokens = listTokens(catalog, "component").filter((t) =>
-      t.path.startsWith(`${id}.`),
+      t.path.startsWith(PREFIX[id] ?? `${id}.`),
     );
     expect(tokens.length).toBeGreaterThan(5);
     for (const t of tokens) {
@@ -120,6 +130,34 @@ describe("check_violations component input", () => {
       "switch-size-follows-text",
       "switch-size-follows-text",
     ]);
+  });
+
+  it("avatar: designed sizes, types and colors only (avatar-tokens-only)", () => {
+    const ok = checkViolations(catalog, {
+      component: {
+        id: "avatar",
+        props: { size: "40", type: "crypto", color: "accent" },
+      },
+    });
+    expect(ok.violations).toEqual([]);
+    const bad = checkViolations(catalog, {
+      component: { id: "avatar", props: { size: "36", color: "pink" } },
+    });
+    expect(bad.violations.map((v) => v.rule)).toEqual([
+      "avatar-tokens-only",
+      "avatar-tokens-only",
+    ]);
+  });
+
+  it("avatar-group: at most 5 circles (avatar-group-max)", () => {
+    const ok = checkViolations(catalog, {
+      component: { id: "avatar-group", props: { size: "32" }, count: 5 },
+    });
+    expect(ok.violations).toEqual([]);
+    const bad = checkViolations(catalog, {
+      component: { id: "avatar-group", count: 7 },
+    });
+    expect(bad.violations[0]?.rule).toBe("avatar-group-max");
   });
 
   it("unknown component stops", () => {

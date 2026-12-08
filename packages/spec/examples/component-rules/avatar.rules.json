@@ -1,0 +1,227 @@
+{
+  "$schema": "../../schemas/component-rules.schema.json",
+  "meta": {
+    "documentType": "component-rules",
+    "version": "0.1.0",
+    "status": "proposal",
+    "notes": "Machine mirror of packages/spec/rules/avatar.rules.md, which is the source of truth for Avatar placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+  },
+  "componentId": "avatar",
+  "purpose": {
+    "summary": "Avatar: a person, team or coin shown as a circle. Sizes 20, 24, 28, 32, 40, 48, 64 or 128. Types: image, icon, text (one letter), crypto (coin icon). Icon and text sit on accent (black) or secondary (gray).",
+    "whenToUse": [
+      "Next to a person's or team's name in lists, comments, headers.",
+      "A coin or token next to its ticker (type crypto).",
+      "A stack of people on a card: AvatarGroup."
+    ]
+  },
+  "whenNotToUse": [
+    {
+      "case": "A status or count: use Badge."
+    },
+    {
+      "case": "A generic product icon or logo that is not a person, team or coin: use the icon on its own."
+    },
+    {
+      "case": "An action: wrap the avatar in a Button or link instead of adding behavior to it."
+    }
+  ],
+  "contentRules": [
+    {
+      "id": "avatar-content-letter",
+      "summary": "Text avatars show one letter (the first letter of the name), uppercase (proposal).",
+      "severity": "warning"
+    },
+    {
+      "id": "avatar-content-real-image",
+      "summary": "Use the real photo or coin; no stock faces or placeholder images in shipped UI.",
+      "severity": "error"
+    }
+  ],
+  "do": [
+    "Pass name: it is the accessible name and the letter fallback.",
+    "Use one size per list.",
+    "Use crypto icons from one library (proposal: web3icons, MIT)."
+  ],
+  "dont": [
+    "Do not restyle the circle (size, radius, colors).",
+    "Do not put two letters or a word in a text avatar.",
+    "Do not mix accent and secondary in one list without a reason (proposal)."
+  ],
+  "antiSlop": [
+    {
+      "id": "use-tokens-not-raw-values",
+      "howItApplies": "Every avatar style comes from avatar.* tokens; no raw px or hex in scenarios."
+    },
+    {
+      "id": "no-generic-lorem-in-states",
+      "howItApplies": "Examples use real product copy."
+    },
+    {
+      "id": "stop-on-missing-data",
+      "howItApplies": "If a needed size, state, color or copy is not in the system, stop and ask."
+    }
+  ],
+  "prohibitions": [
+    {
+      "id": "avatar-tokens-only",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Avatar is a circle in sizes 20, 24, 28, 32, 40, 48, 64 or 128 only, with the accent or secondary background for icon and text. No other sizes, shapes or colors."
+    },
+    {
+      "id": "avatar-name",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Every Avatar gets name (person or coin); a purely decorative avatar next to the visible name passes aria-hidden."
+    }
+  ],
+  "agentInstructions": {
+    "must": ["Pass name to every Avatar.", "Use a designed size and color."],
+    "mustNot": ["Set sizes or colors with classes.", "Invent coin icons."],
+    "stopWhen": [
+      "A square or rounded-square avatar is requested.",
+      "A status dot on the avatar is requested (not designed yet)."
+    ]
+  },
+  "groupRules": [
+    {
+      "id": "avatar-tokens-only",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Avatar is a circle in sizes 20, 24, 28, 32, 40, 48, 64 or 128 only, with the accent or secondary background for icon and text. No other sizes, shapes or colors.",
+      "rationale": "Evgeny (t62u): fixed sizes and two backgrounds.",
+      "mcpCheck": "avatar-tokens-only",
+      "do": {
+        "label": "Designed size",
+        "notes": "size=\"40\" color=\"accent\"."
+      },
+      "dont": {
+        "label": "Custom size or color",
+        "notes": "A 36 px avatar or a pink background set with classes."
+      }
+    },
+    {
+      "id": "avatar-name",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Every Avatar gets name (person or coin); a purely decorative avatar next to the visible name passes aria-hidden.",
+      "rationale": "WCAG 1.1.1: images need a text alternative.",
+      "mcpCheck": "avatar-name",
+      "do": {
+        "label": "Named",
+        "notes": "`<Avatar name=\"Anna Petrova\" type=\"image\" src=… />`."
+      },
+      "dont": {
+        "label": "Unnamed image",
+        "notes": "An image avatar without name or alt."
+      }
+    },
+    {
+      "id": "avatar-crypto-library",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Crypto avatars use coin icons from web3icons (@web3icons/react, MIT, 2,000+ tokens, branded variant) passed as icon; the Avatar does not bundle a coin set. Coin logos remain the trademarks of their projects.",
+      "rationale": "One maintained, MIT-licensed source; tree-shakeable per icon so only used coins ship. Alternative: cryptocurrency-icons (CC0) but unmaintained since 2022.",
+      "do": {
+        "label": "Library coin",
+        "notes": "`<Avatar type=\"crypto\" name=\"Bitcoin\" icon={<TokenBTC variant=\"branded\" />} />`."
+      },
+      "dont": {
+        "label": "Hand-drawn coin",
+        "notes": "A letter B on an orange circle."
+      }
+    },
+    {
+      "id": "avatar-high-contrast",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
+      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). Avatar has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
+      "do": {
+        "label": "Set the mode once on the root",
+        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
+      },
+      "dont": {
+        "label": "A per-component contrast prop",
+        "notes": "Not rendered: Avatar has no contrast prop, and local color overrides break the theme-level mode."
+      }
+    },
+    {
+      "id": "avatar-motion-tokens",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "Avatar animates the image fade-in when it loads (emphasized easing) with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
+      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "do": {
+        "label": "Keep the built-in transitions",
+        "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
+      },
+      "dont": {
+        "label": "A custom transition class",
+        "notes": "Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion."
+      }
+    }
+  ],
+  "docs": {
+    "fumadocsPath": "/docs/avatar",
+    "notes": "Agent rules MD: packages/spec/rules/avatar.rules.md, served at /rules/avatar.rules.md; this JSON at /rules/avatar.rules.json."
+  },
+  "sizeUsage": [
+    {
+      "size": "20",
+      "use": "Inline in text and dense tables.",
+      "avoid": "Profile headers.",
+      "status": "proposal"
+    },
+    {
+      "size": "24",
+      "use": "Dense lists and chips.",
+      "avoid": "Profile headers.",
+      "status": "proposal"
+    },
+    {
+      "size": "28",
+      "use": "Compact list rows.",
+      "avoid": "",
+      "status": "proposal"
+    },
+    {
+      "size": "32",
+      "use": "Default: list rows and comments.",
+      "avoid": "",
+      "status": "proposal"
+    },
+    {
+      "size": "40",
+      "use": "Cards and menus with a name and a second line.",
+      "avoid": "Dense tables.",
+      "status": "proposal"
+    },
+    {
+      "size": "48",
+      "use": "Larger cards and conversation headers.",
+      "avoid": "Dense tables.",
+      "status": "proposal"
+    },
+    {
+      "size": "64",
+      "use": "Profile cards.",
+      "avoid": "Lists.",
+      "status": "proposal"
+    },
+    {
+      "size": "128",
+      "use": "Profile pages and settings.",
+      "avoid": "Lists.",
+      "status": "proposal"
+    }
+  ]
+}

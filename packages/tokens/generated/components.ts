@@ -66,4 +66,28 @@ export const defaultSwitchSize = "20";
 
 export type SwitchState = "default" | "hover" | "pressed" | "focus-visible" | "disabled" | "selected";
 
-export type ComponentId = "button" | "text-field" | "label" | "badge" | "checkbox" | "radio" | "switch";
+export type AvatarSize = "20" | "24" | "28" | "32" | "40" | "48" | "64" | "128";
+export const avatarSizes = ["20", "24", "28", "32", "40", "48", "64", "128"] as const;
+export const defaultAvatarSize = "32";
+
+export type AvatarType = "image" | "icon" | "text" | "crypto";
+export const avatarTypes = ["image", "icon", "text", "crypto"] as const;
+export const defaultAvatarType = "text";
+
+export type AvatarColor = "accent" | "secondary";
+export const avatarColors = ["accent", "secondary"] as const;
+export const defaultAvatarColor = "secondary";
+
+export type AvatarState = "default" | "loading";
+
+export type AvatarGroupSize = "20" | "24" | "28" | "32" | "40" | "48" | "64" | "128";
+export const avatarGroupSizes = ["20", "24", "28", "32", "40", "48", "64", "128"] as const;
+export const defaultAvatarGroupSize = "32";
+
+export type AvatarGroupMax = "2" | "3" | "4" | "5";
+export const avatarGroupMaxs = ["2", "3", "4", "5"] as const;
+export const defaultAvatarGroupMax = "5";
+
+export type AvatarGroupState = "default";
+
+export type ComponentId = "button" | "text-field" | "label" | "badge" | "checkbox" | "radio" | "switch" | "avatar" | "avatar-group";

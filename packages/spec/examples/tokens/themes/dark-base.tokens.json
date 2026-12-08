@@ -1201,6 +1201,71 @@
             }
           }
         }
+      },
+      "avatar": {
+        "accent": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.0}",
+            "$description": "Dark accent: white fill, as the dark accent Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.neutral.975}",
+            "$description": "Dark accent: black letter / icon.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "secondary": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral-alpha.30}",
+            "$description": "Dark secondary, as the dark secondary Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "image": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral-alpha.30}",
+            "$description": "Dark image placeholder. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "more": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.800}",
+            "$description": "Dark +N circle. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        }
       }
     }
   }

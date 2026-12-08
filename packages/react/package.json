@@ -36,6 +36,10 @@
     "./switch": {
       "types": "./dist/switch.d.ts",
       "import": "./dist/switch.js"
+    },
+    "./avatar": {
+      "types": "./dist/avatar.d.ts",
+      "import": "./dist/avatar.js"
     }
   },
   "files": [

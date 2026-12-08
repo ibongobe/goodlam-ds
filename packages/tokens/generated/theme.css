@@ -491,4 +491,11 @@
   --color-gd-switch-disabled-off-track: var(--gd-switch-disabled-off-track);
   --color-gd-switch-disabled-on-track: var(--gd-switch-disabled-on-track);
   --color-gd-switch-disabled-thumb: var(--gd-switch-disabled-thumb);
+  --color-gd-avatar-accent-background: var(--gd-avatar-accent-background);
+  --color-gd-avatar-accent-foreground: var(--gd-avatar-accent-foreground);
+  --color-gd-avatar-secondary-background: var(--gd-avatar-secondary-background);
+  --color-gd-avatar-secondary-foreground: var(--gd-avatar-secondary-foreground);
+  --color-gd-avatar-image-background: var(--gd-avatar-image-background);
+  --color-gd-avatar-more-background: var(--gd-avatar-more-background);
+  --color-gd-avatar-more-foreground: var(--gd-avatar-more-foreground);
 }

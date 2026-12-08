@@ -1,4 +1,14 @@
 export {
+  Avatar,
+  AvatarGroup,
+  type AvatarGroupProps,
+  type AvatarProps,
+  type AvatarSize,
+  type AvatarType,
+  avatar as avatarStyles,
+  avatarGroup as avatarGroupStyles,
+} from "./avatar";
+export {
   Badge,
   type BadgeProps,
   badge as badgeStyles,

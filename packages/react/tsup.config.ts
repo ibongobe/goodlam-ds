@@ -10,6 +10,7 @@ export default defineConfig({
     checkbox: "src/checkbox.tsx",
     radio: "src/radio.tsx",
     switch: "src/switch.tsx",
+    avatar: "src/avatar.tsx",
   },
   format: ["esm"],
   dts: false,

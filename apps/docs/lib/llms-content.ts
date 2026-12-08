@@ -137,6 +137,8 @@ const PRIMITIVES: Array<[id: string, name: string]> = [
   ["checkbox", "Checkbox"],
   ["radio", "Radio"],
   ["switch", "Switch"],
+  ["avatar", "Avatar"],
+  ["avatar-group", "AvatarGroup"],
 ];
 
 const PAGE_EXTRAS: Record<string, () => string> = {
@@ -160,6 +162,8 @@ const PAGE_EXTRAS: Record<string, () => string> = {
           `- ${name} rules for agents (source of truth): [/rules/${id}.rules.md](/rules/${id}.rules.md) (JSON mirror: [/rules/${id}.rules.json](/rules/${id}.rules.json)).`,
       ),
     ].join("\n"),
+  "/docs/avatar": () =>
+    `## Avatar rules for agents\n\n${componentRulesMd("avatar")}\n\n## AvatarGroup rules for agents\n\n${componentRulesMd("avatar-group")}`,
   "/docs/button": () => `## Button rules for agents\n\n${buttonRulesMd()}`,
   "/docs/button-rules": () =>
     `## Button rules for agents\n\n${buttonRulesMd()}`,
