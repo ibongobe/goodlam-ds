@@ -457,6 +457,8 @@ export async function validateComponentRules(ajv = createAjv()) {
 const REACT_SOURCES = {
   button: "button.tsx",
   "text-field": "text-field.tsx",
+  radio: "radio.tsx",
+  checkbox: "checkbox.tsx",
   badge: "badge.tsx",
   label: "label.tsx",
 };

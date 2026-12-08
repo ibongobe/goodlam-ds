@@ -26,5 +26,19 @@
     "limit": "20 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Checkbox",
+    "path": "dist/checkbox.js",
+    "limit": "24 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Radio",
+    "path": "dist/radio.js",
+    "limit": "26 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
   }
 ]

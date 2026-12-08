@@ -1138,6 +1138,222 @@
             }
           }
         }
+      },
+      "checkbox": {
+        "unchecked": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.neutral.600}",
+            "$description": "Light HC: darker outline (3:1+ against the page). Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "checked": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.1000}",
+            "$description": "Light HC: pure black fill. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "disabled": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.neutral.400}",
+            "$description": "Light HC: stronger disabled border. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "checked": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.500}",
+              "$description": "Light HC: stronger disabled fill. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "invalid": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.red.700}",
+            "$description": "Light HC: deeper red. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "checked": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.red.700}",
+              "$description": "Light HC: deeper red fill. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "label": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.500}",
+              "$description": "Light HC: stronger disabled text. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "border": {
+          "width": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Light HC: 2 px border so the outline is easy to see. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        }
+      },
+      "radio": {
+        "unchecked": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.neutral.600}",
+            "$description": "Light HC: darker outline (3:1+ against the page). Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "checked": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.1000}",
+            "$description": "Light HC: pure black fill. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "disabled": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.neutral.400}",
+            "$description": "Light HC: stronger disabled border. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "checked": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.500}",
+              "$description": "Light HC: stronger disabled fill. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "invalid": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.red.700}",
+            "$description": "Light HC: deeper red. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "checked": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.red.700}",
+              "$description": "Light HC: deeper red fill. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "label": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.500}",
+              "$description": "Light HC: stronger disabled text. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "border": {
+          "width": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Light HC: 2 px border so the outline is easy to see. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        }
       }
     }
   }

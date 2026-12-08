@@ -263,6 +263,7 @@ export type TokenName =
   | "motion.duration.slow"
   | "motion.easing.standard"
   | "motion.easing.emphasized"
+  | "motion.scale.pressed"
   | "typography.size.display-xl"
   | "typography.size.display-lg"
   | "typography.size.display-md"
@@ -697,7 +698,101 @@ export type TokenName =
   | "badge.blue.tinted.foreground"
   | "badge.blue.tinted.bullet"
   | "badge.transition.duration"
-  | "badge.transition.easing";
+  | "badge.transition.easing"
+  | "checkbox.font.family"
+  | "checkbox.label.font.weight"
+  | "checkbox.label.color.default"
+  | "checkbox.label.color.disabled"
+  | "checkbox.size.11.control"
+  | "checkbox.size.11.gap"
+  | "checkbox.size.11.font.size"
+  | "checkbox.size.11.line-height"
+  | "checkbox.size.11.radius"
+  | "checkbox.size.11.mark"
+  | "checkbox.size.13.control"
+  | "checkbox.size.13.gap"
+  | "checkbox.size.13.font.size"
+  | "checkbox.size.13.line-height"
+  | "checkbox.size.13.radius"
+  | "checkbox.size.13.mark"
+  | "checkbox.size.15.control"
+  | "checkbox.size.15.gap"
+  | "checkbox.size.15.font.size"
+  | "checkbox.size.15.line-height"
+  | "checkbox.size.15.radius"
+  | "checkbox.size.15.mark"
+  | "checkbox.border.width"
+  | "checkbox.unchecked.border"
+  | "checkbox.unchecked.background"
+  | "checkbox.unchecked.state-layer"
+  | "checkbox.checked.background"
+  | "checkbox.checked.mark"
+  | "checkbox.checked.state-layer"
+  | "checkbox.state-layer.opacity.hover"
+  | "checkbox.state-layer.opacity.pressed"
+  | "checkbox.pressed.scale"
+  | "checkbox.focus.ring.inner.color"
+  | "checkbox.focus.ring.inner.width"
+  | "checkbox.focus.ring.outer.color"
+  | "checkbox.focus.ring.outer.width"
+  | "checkbox.disabled.background"
+  | "checkbox.disabled.border"
+  | "checkbox.disabled.checked.background"
+  | "checkbox.disabled.mark"
+  | "checkbox.invalid.border"
+  | "checkbox.invalid.checked.background"
+  | "checkbox.transition.duration"
+  | "checkbox.transition.easing"
+  | "checkbox.mark.duration"
+  | "checkbox.mark.easing"
+  | "checkbox.group.gap"
+  | "checkbox.group.gap-horizontal"
+  | "radio.font.family"
+  | "radio.label.font.weight"
+  | "radio.label.color.default"
+  | "radio.label.color.disabled"
+  | "radio.size.11.control"
+  | "radio.size.11.gap"
+  | "radio.size.11.font.size"
+  | "radio.size.11.line-height"
+  | "radio.size.11.dot"
+  | "radio.size.13.control"
+  | "radio.size.13.gap"
+  | "radio.size.13.font.size"
+  | "radio.size.13.line-height"
+  | "radio.size.13.dot"
+  | "radio.size.15.control"
+  | "radio.size.15.gap"
+  | "radio.size.15.font.size"
+  | "radio.size.15.line-height"
+  | "radio.size.15.dot"
+  | "radio.border.width"
+  | "radio.unchecked.border"
+  | "radio.unchecked.background"
+  | "radio.unchecked.state-layer"
+  | "radio.checked.background"
+  | "radio.checked.mark"
+  | "radio.checked.state-layer"
+  | "radio.state-layer.opacity.hover"
+  | "radio.state-layer.opacity.pressed"
+  | "radio.pressed.scale"
+  | "radio.focus.ring.inner.color"
+  | "radio.focus.ring.inner.width"
+  | "radio.focus.ring.outer.color"
+  | "radio.focus.ring.outer.width"
+  | "radio.disabled.background"
+  | "radio.disabled.border"
+  | "radio.disabled.checked.background"
+  | "radio.disabled.mark"
+  | "radio.invalid.border"
+  | "radio.invalid.checked.background"
+  | "radio.transition.duration"
+  | "radio.transition.easing"
+  | "radio.mark.duration"
+  | "radio.mark.easing"
+  | "radio.group.gap"
+  | "radio.group.gap-horizontal"
+  | "radio.radius";
 
 export type CssVarName =
   | "--gd-color-neutral-0"
@@ -955,6 +1050,7 @@ export type CssVarName =
   | "--gd-motion-duration-slow"
   | "--gd-motion-easing-standard"
   | "--gd-motion-easing-emphasized"
+  | "--gd-motion-scale-pressed"
   | "--gd-typography-size-display-xl"
   | "--gd-typography-size-display-lg"
   | "--gd-typography-size-display-md"
@@ -1389,7 +1485,101 @@ export type CssVarName =
   | "--gd-badge-blue-tinted-foreground"
   | "--gd-badge-blue-tinted-bullet"
   | "--gd-badge-transition-duration"
-  | "--gd-badge-transition-easing";
+  | "--gd-badge-transition-easing"
+  | "--gd-checkbox-font-family"
+  | "--gd-checkbox-label-font-weight"
+  | "--gd-checkbox-label-color-default"
+  | "--gd-checkbox-label-color-disabled"
+  | "--gd-checkbox-size-11-control"
+  | "--gd-checkbox-size-11-gap"
+  | "--gd-checkbox-size-11-font-size"
+  | "--gd-checkbox-size-11-line-height"
+  | "--gd-checkbox-size-11-radius"
+  | "--gd-checkbox-size-11-mark"
+  | "--gd-checkbox-size-13-control"
+  | "--gd-checkbox-size-13-gap"
+  | "--gd-checkbox-size-13-font-size"
+  | "--gd-checkbox-size-13-line-height"
+  | "--gd-checkbox-size-13-radius"
+  | "--gd-checkbox-size-13-mark"
+  | "--gd-checkbox-size-15-control"
+  | "--gd-checkbox-size-15-gap"
+  | "--gd-checkbox-size-15-font-size"
+  | "--gd-checkbox-size-15-line-height"
+  | "--gd-checkbox-size-15-radius"
+  | "--gd-checkbox-size-15-mark"
+  | "--gd-checkbox-border-width"
+  | "--gd-checkbox-unchecked-border"
+  | "--gd-checkbox-unchecked-background"
+  | "--gd-checkbox-unchecked-state-layer"
+  | "--gd-checkbox-checked-background"
+  | "--gd-checkbox-checked-mark"
+  | "--gd-checkbox-checked-state-layer"
+  | "--gd-checkbox-state-layer-opacity-hover"
+  | "--gd-checkbox-state-layer-opacity-pressed"
+  | "--gd-checkbox-pressed-scale"
+  | "--gd-checkbox-focus-ring-inner-color"
+  | "--gd-checkbox-focus-ring-inner-width"
+  | "--gd-checkbox-focus-ring-outer-color"
+  | "--gd-checkbox-focus-ring-outer-width"
+  | "--gd-checkbox-disabled-background"
+  | "--gd-checkbox-disabled-border"
+  | "--gd-checkbox-disabled-checked-background"
+  | "--gd-checkbox-disabled-mark"
+  | "--gd-checkbox-invalid-border"
+  | "--gd-checkbox-invalid-checked-background"
+  | "--gd-checkbox-transition-duration"
+  | "--gd-checkbox-transition-easing"
+  | "--gd-checkbox-mark-duration"
+  | "--gd-checkbox-mark-easing"
+  | "--gd-checkbox-group-gap"
+  | "--gd-checkbox-group-gap-horizontal"
+  | "--gd-radio-font-family"
+  | "--gd-radio-label-font-weight"
+  | "--gd-radio-label-color-default"
+  | "--gd-radio-label-color-disabled"
+  | "--gd-radio-size-11-control"
+  | "--gd-radio-size-11-gap"
+  | "--gd-radio-size-11-font-size"
+  | "--gd-radio-size-11-line-height"
+  | "--gd-radio-size-11-dot"
+  | "--gd-radio-size-13-control"
+  | "--gd-radio-size-13-gap"
+  | "--gd-radio-size-13-font-size"
+  | "--gd-radio-size-13-line-height"
+  | "--gd-radio-size-13-dot"
+  | "--gd-radio-size-15-control"
+  | "--gd-radio-size-15-gap"
+  | "--gd-radio-size-15-font-size"
+  | "--gd-radio-size-15-line-height"
+  | "--gd-radio-size-15-dot"
+  | "--gd-radio-border-width"
+  | "--gd-radio-unchecked-border"
+  | "--gd-radio-unchecked-background"
+  | "--gd-radio-unchecked-state-layer"
+  | "--gd-radio-checked-background"
+  | "--gd-radio-checked-mark"
+  | "--gd-radio-checked-state-layer"
+  | "--gd-radio-state-layer-opacity-hover"
+  | "--gd-radio-state-layer-opacity-pressed"
+  | "--gd-radio-pressed-scale"
+  | "--gd-radio-focus-ring-inner-color"
+  | "--gd-radio-focus-ring-inner-width"
+  | "--gd-radio-focus-ring-outer-color"
+  | "--gd-radio-focus-ring-outer-width"
+  | "--gd-radio-disabled-background"
+  | "--gd-radio-disabled-border"
+  | "--gd-radio-disabled-checked-background"
+  | "--gd-radio-disabled-mark"
+  | "--gd-radio-invalid-border"
+  | "--gd-radio-invalid-checked-background"
+  | "--gd-radio-transition-duration"
+  | "--gd-radio-transition-easing"
+  | "--gd-radio-mark-duration"
+  | "--gd-radio-mark-easing"
+  | "--gd-radio-group-gap"
+  | "--gd-radio-group-gap-horizontal"
+  | "--gd-radio-radius";
 
 export const cssVars = {
   "color.neutral.0": "--gd-color-neutral-0",
@@ -1647,6 +1837,7 @@ export const cssVars = {
   "motion.duration.slow": "--gd-motion-duration-slow",
   "motion.easing.standard": "--gd-motion-easing-standard",
   "motion.easing.emphasized": "--gd-motion-easing-emphasized",
+  "motion.scale.pressed": "--gd-motion-scale-pressed",
   "typography.size.display-xl": "--gd-typography-size-display-xl",
   "typography.size.display-lg": "--gd-typography-size-display-lg",
   "typography.size.display-md": "--gd-typography-size-display-md",
@@ -2082,6 +2273,100 @@ export const cssVars = {
   "badge.blue.tinted.bullet": "--gd-badge-blue-tinted-bullet",
   "badge.transition.duration": "--gd-badge-transition-duration",
   "badge.transition.easing": "--gd-badge-transition-easing",
+  "checkbox.font.family": "--gd-checkbox-font-family",
+  "checkbox.label.font.weight": "--gd-checkbox-label-font-weight",
+  "checkbox.label.color.default": "--gd-checkbox-label-color-default",
+  "checkbox.label.color.disabled": "--gd-checkbox-label-color-disabled",
+  "checkbox.size.11.control": "--gd-checkbox-size-11-control",
+  "checkbox.size.11.gap": "--gd-checkbox-size-11-gap",
+  "checkbox.size.11.font.size": "--gd-checkbox-size-11-font-size",
+  "checkbox.size.11.line-height": "--gd-checkbox-size-11-line-height",
+  "checkbox.size.11.radius": "--gd-checkbox-size-11-radius",
+  "checkbox.size.11.mark": "--gd-checkbox-size-11-mark",
+  "checkbox.size.13.control": "--gd-checkbox-size-13-control",
+  "checkbox.size.13.gap": "--gd-checkbox-size-13-gap",
+  "checkbox.size.13.font.size": "--gd-checkbox-size-13-font-size",
+  "checkbox.size.13.line-height": "--gd-checkbox-size-13-line-height",
+  "checkbox.size.13.radius": "--gd-checkbox-size-13-radius",
+  "checkbox.size.13.mark": "--gd-checkbox-size-13-mark",
+  "checkbox.size.15.control": "--gd-checkbox-size-15-control",
+  "checkbox.size.15.gap": "--gd-checkbox-size-15-gap",
+  "checkbox.size.15.font.size": "--gd-checkbox-size-15-font-size",
+  "checkbox.size.15.line-height": "--gd-checkbox-size-15-line-height",
+  "checkbox.size.15.radius": "--gd-checkbox-size-15-radius",
+  "checkbox.size.15.mark": "--gd-checkbox-size-15-mark",
+  "checkbox.border.width": "--gd-checkbox-border-width",
+  "checkbox.unchecked.border": "--gd-checkbox-unchecked-border",
+  "checkbox.unchecked.background": "--gd-checkbox-unchecked-background",
+  "checkbox.unchecked.state-layer": "--gd-checkbox-unchecked-state-layer",
+  "checkbox.checked.background": "--gd-checkbox-checked-background",
+  "checkbox.checked.mark": "--gd-checkbox-checked-mark",
+  "checkbox.checked.state-layer": "--gd-checkbox-checked-state-layer",
+  "checkbox.state-layer.opacity.hover": "--gd-checkbox-state-layer-opacity-hover",
+  "checkbox.state-layer.opacity.pressed": "--gd-checkbox-state-layer-opacity-pressed",
+  "checkbox.pressed.scale": "--gd-checkbox-pressed-scale",
+  "checkbox.focus.ring.inner.color": "--gd-checkbox-focus-ring-inner-color",
+  "checkbox.focus.ring.inner.width": "--gd-checkbox-focus-ring-inner-width",
+  "checkbox.focus.ring.outer.color": "--gd-checkbox-focus-ring-outer-color",
+  "checkbox.focus.ring.outer.width": "--gd-checkbox-focus-ring-outer-width",
+  "checkbox.disabled.background": "--gd-checkbox-disabled-background",
+  "checkbox.disabled.border": "--gd-checkbox-disabled-border",
+  "checkbox.disabled.checked.background": "--gd-checkbox-disabled-checked-background",
+  "checkbox.disabled.mark": "--gd-checkbox-disabled-mark",
+  "checkbox.invalid.border": "--gd-checkbox-invalid-border",
+  "checkbox.invalid.checked.background": "--gd-checkbox-invalid-checked-background",
+  "checkbox.transition.duration": "--gd-checkbox-transition-duration",
+  "checkbox.transition.easing": "--gd-checkbox-transition-easing",
+  "checkbox.mark.duration": "--gd-checkbox-mark-duration",
+  "checkbox.mark.easing": "--gd-checkbox-mark-easing",
+  "checkbox.group.gap": "--gd-checkbox-group-gap",
+  "checkbox.group.gap-horizontal": "--gd-checkbox-group-gap-horizontal",
+  "radio.font.family": "--gd-radio-font-family",
+  "radio.label.font.weight": "--gd-radio-label-font-weight",
+  "radio.label.color.default": "--gd-radio-label-color-default",
+  "radio.label.color.disabled": "--gd-radio-label-color-disabled",
+  "radio.size.11.control": "--gd-radio-size-11-control",
+  "radio.size.11.gap": "--gd-radio-size-11-gap",
+  "radio.size.11.font.size": "--gd-radio-size-11-font-size",
+  "radio.size.11.line-height": "--gd-radio-size-11-line-height",
+  "radio.size.11.dot": "--gd-radio-size-11-dot",
+  "radio.size.13.control": "--gd-radio-size-13-control",
+  "radio.size.13.gap": "--gd-radio-size-13-gap",
+  "radio.size.13.font.size": "--gd-radio-size-13-font-size",
+  "radio.size.13.line-height": "--gd-radio-size-13-line-height",
+  "radio.size.13.dot": "--gd-radio-size-13-dot",
+  "radio.size.15.control": "--gd-radio-size-15-control",
+  "radio.size.15.gap": "--gd-radio-size-15-gap",
+  "radio.size.15.font.size": "--gd-radio-size-15-font-size",
+  "radio.size.15.line-height": "--gd-radio-size-15-line-height",
+  "radio.size.15.dot": "--gd-radio-size-15-dot",
+  "radio.border.width": "--gd-radio-border-width",
+  "radio.unchecked.border": "--gd-radio-unchecked-border",
+  "radio.unchecked.background": "--gd-radio-unchecked-background",
+  "radio.unchecked.state-layer": "--gd-radio-unchecked-state-layer",
+  "radio.checked.background": "--gd-radio-checked-background",
+  "radio.checked.mark": "--gd-radio-checked-mark",
+  "radio.checked.state-layer": "--gd-radio-checked-state-layer",
+  "radio.state-layer.opacity.hover": "--gd-radio-state-layer-opacity-hover",
+  "radio.state-layer.opacity.pressed": "--gd-radio-state-layer-opacity-pressed",
+  "radio.pressed.scale": "--gd-radio-pressed-scale",
+  "radio.focus.ring.inner.color": "--gd-radio-focus-ring-inner-color",
+  "radio.focus.ring.inner.width": "--gd-radio-focus-ring-inner-width",
+  "radio.focus.ring.outer.color": "--gd-radio-focus-ring-outer-color",
+  "radio.focus.ring.outer.width": "--gd-radio-focus-ring-outer-width",
+  "radio.disabled.background": "--gd-radio-disabled-background",
+  "radio.disabled.border": "--gd-radio-disabled-border",
+  "radio.disabled.checked.background": "--gd-radio-disabled-checked-background",
+  "radio.disabled.mark": "--gd-radio-disabled-mark",
+  "radio.invalid.border": "--gd-radio-invalid-border",
+  "radio.invalid.checked.background": "--gd-radio-invalid-checked-background",
+  "radio.transition.duration": "--gd-radio-transition-duration",
+  "radio.transition.easing": "--gd-radio-transition-easing",
+  "radio.mark.duration": "--gd-radio-mark-duration",
+  "radio.mark.easing": "--gd-radio-mark-easing",
+  "radio.group.gap": "--gd-radio-group-gap",
+  "radio.group.gap-horizontal": "--gd-radio-group-gap-horizontal",
+  "radio.radius": "--gd-radio-radius",
 } as const satisfies Record<TokenName, CssVarName>;
 
 export const tokens = {
@@ -2340,6 +2625,7 @@ export const tokens = {
   "motion.duration.slow": "320ms",
   "motion.easing.standard": "cubic-bezier(0.2, 0, 0, 1)",
   "motion.easing.emphasized": "cubic-bezier(0.3, 1.4, 0.6, 1)",
+  "motion.scale.pressed": "0.92",
   "typography.size.display-xl": "var(--gd-size-80)",
   "typography.size.display-lg": "var(--gd-size-64)",
   "typography.size.display-md": "var(--gd-size-48)",
@@ -2775,6 +3061,100 @@ export const tokens = {
   "badge.blue.tinted.bullet": "var(--gd-color-blue-500)",
   "badge.transition.duration": "var(--gd-motion-duration-base)",
   "badge.transition.easing": "var(--gd-motion-easing-emphasized)",
+  "checkbox.font.family": "var(--gd-typography-font-family-sans)",
+  "checkbox.label.font.weight": "var(--gd-font-weight-regular)",
+  "checkbox.label.color.default": "var(--gd-fg-color-default)",
+  "checkbox.label.color.disabled": "var(--gd-color-neutral-300)",
+  "checkbox.size.11.control": "var(--gd-size-14)",
+  "checkbox.size.11.gap": "var(--gd-size-6)",
+  "checkbox.size.11.font.size": "var(--gd-typography-size-body-small)",
+  "checkbox.size.11.line-height": "var(--gd-typography-line-height-body-small)",
+  "checkbox.size.11.radius": "var(--gd-radius-4)",
+  "checkbox.size.11.mark": "var(--gd-size-10)",
+  "checkbox.size.13.control": "var(--gd-size-16)",
+  "checkbox.size.13.gap": "var(--gd-size-8)",
+  "checkbox.size.13.font.size": "var(--gd-typography-size-body-secondary)",
+  "checkbox.size.13.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "checkbox.size.13.radius": "var(--gd-radius-4)",
+  "checkbox.size.13.mark": "var(--gd-size-12)",
+  "checkbox.size.15.control": "var(--gd-size-18)",
+  "checkbox.size.15.gap": "var(--gd-size-8)",
+  "checkbox.size.15.font.size": "var(--gd-typography-size-body-primary)",
+  "checkbox.size.15.line-height": "var(--gd-typography-line-height-body-primary)",
+  "checkbox.size.15.radius": "var(--gd-radius-6)",
+  "checkbox.size.15.mark": "var(--gd-size-14)",
+  "checkbox.border.width": "var(--gd-border-width-1)",
+  "checkbox.unchecked.border": "var(--gd-color-neutral-300)",
+  "checkbox.unchecked.background": "var(--gd-bg-color-index-0)",
+  "checkbox.unchecked.state-layer": "var(--gd-color-neutral-500)",
+  "checkbox.checked.background": "var(--gd-color-neutral-975)",
+  "checkbox.checked.mark": "var(--gd-color-neutral-0)",
+  "checkbox.checked.state-layer": "var(--gd-color-neutral-0)",
+  "checkbox.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
+  "checkbox.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
+  "checkbox.pressed.scale": "var(--gd-motion-scale-pressed)",
+  "checkbox.focus.ring.inner.color": "var(--gd-bg-color-index-0)",
+  "checkbox.focus.ring.inner.width": "var(--gd-border-width-2)",
+  "checkbox.focus.ring.outer.color": "var(--gd-brand-color-default)",
+  "checkbox.focus.ring.outer.width": "var(--gd-border-width-2)",
+  "checkbox.disabled.background": "var(--gd-color-neutral-100)",
+  "checkbox.disabled.border": "var(--gd-color-neutral-200)",
+  "checkbox.disabled.checked.background": "var(--gd-color-neutral-300)",
+  "checkbox.disabled.mark": "var(--gd-color-neutral-0)",
+  "checkbox.invalid.border": "var(--gd-color-red-600)",
+  "checkbox.invalid.checked.background": "var(--gd-color-red-600)",
+  "checkbox.transition.duration": "var(--gd-motion-duration-fast)",
+  "checkbox.transition.easing": "var(--gd-motion-easing-standard)",
+  "checkbox.mark.duration": "var(--gd-motion-duration-base)",
+  "checkbox.mark.easing": "var(--gd-motion-easing-emphasized)",
+  "checkbox.group.gap": "var(--gd-size-8)",
+  "checkbox.group.gap-horizontal": "var(--gd-size-16)",
+  "radio.font.family": "var(--gd-typography-font-family-sans)",
+  "radio.label.font.weight": "var(--gd-font-weight-regular)",
+  "radio.label.color.default": "var(--gd-fg-color-default)",
+  "radio.label.color.disabled": "var(--gd-color-neutral-300)",
+  "radio.size.11.control": "var(--gd-size-14)",
+  "radio.size.11.gap": "var(--gd-size-6)",
+  "radio.size.11.font.size": "var(--gd-typography-size-body-small)",
+  "radio.size.11.line-height": "var(--gd-typography-line-height-body-small)",
+  "radio.size.11.dot": "var(--gd-size-6)",
+  "radio.size.13.control": "var(--gd-size-16)",
+  "radio.size.13.gap": "var(--gd-size-8)",
+  "radio.size.13.font.size": "var(--gd-typography-size-body-secondary)",
+  "radio.size.13.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "radio.size.13.dot": "var(--gd-size-6)",
+  "radio.size.15.control": "var(--gd-size-18)",
+  "radio.size.15.gap": "var(--gd-size-8)",
+  "radio.size.15.font.size": "var(--gd-typography-size-body-primary)",
+  "radio.size.15.line-height": "var(--gd-typography-line-height-body-primary)",
+  "radio.size.15.dot": "var(--gd-size-8)",
+  "radio.border.width": "var(--gd-border-width-1)",
+  "radio.unchecked.border": "var(--gd-color-neutral-300)",
+  "radio.unchecked.background": "var(--gd-bg-color-index-0)",
+  "radio.unchecked.state-layer": "var(--gd-color-neutral-500)",
+  "radio.checked.background": "var(--gd-color-neutral-975)",
+  "radio.checked.mark": "var(--gd-color-neutral-0)",
+  "radio.checked.state-layer": "var(--gd-color-neutral-0)",
+  "radio.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
+  "radio.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
+  "radio.pressed.scale": "var(--gd-motion-scale-pressed)",
+  "radio.focus.ring.inner.color": "var(--gd-bg-color-index-0)",
+  "radio.focus.ring.inner.width": "var(--gd-border-width-2)",
+  "radio.focus.ring.outer.color": "var(--gd-brand-color-default)",
+  "radio.focus.ring.outer.width": "var(--gd-border-width-2)",
+  "radio.disabled.background": "var(--gd-color-neutral-100)",
+  "radio.disabled.border": "var(--gd-color-neutral-200)",
+  "radio.disabled.checked.background": "var(--gd-color-neutral-300)",
+  "radio.disabled.mark": "var(--gd-color-neutral-0)",
+  "radio.invalid.border": "var(--gd-color-red-600)",
+  "radio.invalid.checked.background": "var(--gd-color-red-600)",
+  "radio.transition.duration": "var(--gd-motion-duration-fast)",
+  "radio.transition.easing": "var(--gd-motion-easing-standard)",
+  "radio.mark.duration": "var(--gd-motion-duration-base)",
+  "radio.mark.easing": "var(--gd-motion-easing-emphasized)",
+  "radio.group.gap": "var(--gd-size-8)",
+  "radio.group.gap-horizontal": "var(--gd-size-16)",
+  "radio.radius": "var(--gd-radius-full)",
 } as const satisfies Record<TokenName, string>;
 
 export type TokenMap = typeof tokens;

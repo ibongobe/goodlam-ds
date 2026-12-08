@@ -3993,5 +3993,1249 @@
         }
       }
     }
+  },
+  "checkbox": {
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{typography.font.family.sans}",
+        "$description": "Inter (t59u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/font/family"
+          }
+        }
+      }
+    },
+    "label": {
+      "font": {
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{font.weight.regular}",
+          "$description": "Item text weight regular. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/label/font/weight"
+            }
+          }
+        }
+      },
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{fg.color.default}",
+          "$description": "Item text: default text color.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/label/color/default"
+            }
+          }
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "Disabled item text, as Label. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/label/color/disabled"
+            }
+          }
+        }
+      }
+    },
+    "size": {
+      "11": {
+        "control": {
+          "$type": "dimension",
+          "$value": "{size.14}",
+          "$description": "Control size for 11 px text: tied to the text so it looks right (Evgeny, t62u). Value 14 derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/11/control"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Gap between control and text, 11 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/11/gap"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-small}",
+            "$description": "Item text 11 px (Evgeny, t62u: sizes tied to text 11/13/15).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "checkbox/size/11/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-small}",
+          "$description": "Item line height for 11 px text.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/11/line-height"
+            }
+          }
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.4}",
+          "$description": "Checkbox corner radius, 11 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/11/radius"
+            }
+          }
+        },
+        "mark": {
+          "$type": "dimension",
+          "$value": "{size.10}",
+          "$description": "Check mark / dash icon size, 11 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/11/mark"
+            }
+          }
+        }
+      },
+      "13": {
+        "control": {
+          "$type": "dimension",
+          "$value": "{size.16}",
+          "$description": "Control size for 13 px text: tied to the text so it looks right (Evgeny, t62u). Value 16 derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/13/control"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Gap between control and text, 13 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/13/gap"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-secondary}",
+            "$description": "Item text 13 px (Evgeny, t62u: sizes tied to text 11/13/15).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "checkbox/size/13/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-secondary}",
+          "$description": "Item line height for 13 px text.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/13/line-height"
+            }
+          }
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.4}",
+          "$description": "Checkbox corner radius, 13 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/13/radius"
+            }
+          }
+        },
+        "mark": {
+          "$type": "dimension",
+          "$value": "{size.12}",
+          "$description": "Check mark / dash icon size, 13 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/13/mark"
+            }
+          }
+        }
+      },
+      "15": {
+        "control": {
+          "$type": "dimension",
+          "$value": "{size.18}",
+          "$description": "Control size for 15 px text: tied to the text so it looks right (Evgeny, t62u). Value 18 derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/15/control"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Gap between control and text, 15 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/15/gap"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-primary}",
+            "$description": "Item text 15 px (Evgeny, t62u: sizes tied to text 11/13/15).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "checkbox/size/15/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-primary}",
+          "$description": "Item line height for 15 px text.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/15/line-height"
+            }
+          }
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.6}",
+          "$description": "Checkbox corner radius, 15 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/15/radius"
+            }
+          }
+        },
+        "mark": {
+          "$type": "dimension",
+          "$value": "{size.14}",
+          "$description": "Check mark / dash icon size, 15 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/size/15/mark"
+            }
+          }
+        }
+      }
+    },
+    "border": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{border-width.1}",
+        "$description": "Control border width. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/border/width"
+          }
+        }
+      }
+    },
+    "unchecked": {
+      "border": {
+        "$type": "color",
+        "$value": "{color.neutral.300}",
+        "$description": "Unselected: light gray outline (Evgeny, t62u reference).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "checkbox/unchecked/border"
+          }
+        }
+      },
+      "background": {
+        "$type": "color",
+        "$value": "{bg.color.index-0}",
+        "$description": "Unselected fill: the page surface.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/unchecked/background"
+          }
+        }
+      },
+      "state-layer": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$description": "Hover/pressed overlay on an unselected control, as Button. Derived.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/unchecked/state-layer"
+          }
+        }
+      }
+    },
+    "checked": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.neutral.975}",
+        "$description": "Selected: black (accent) fill (Evgeny, t62u reference).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "checkbox/checked/background"
+          }
+        }
+      },
+      "mark": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Selected: white mark / dot (Evgeny, t62u reference).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "checkbox/checked/mark"
+          }
+        }
+      },
+      "state-layer": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Hover/pressed overlay on a selected control (white, as the accent Button). Derived.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/checked/state-layer"
+          }
+        }
+      }
+    },
+    "state-layer": {
+      "opacity": {
+        "hover": {
+          "$type": "number",
+          "$value": "{state-layer.opacity.hover}",
+          "$description": "Shared hover overlay opacity (as Button).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/state-layer/opacity/hover"
+            }
+          }
+        },
+        "pressed": {
+          "$type": "number",
+          "$value": "{state-layer.opacity.pressed}",
+          "$description": "Shared pressed overlay opacity (as Button).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/state-layer/opacity/pressed"
+            }
+          }
+        }
+      }
+    },
+    "pressed": {
+      "scale": {
+        "$type": "number",
+        "$value": "{motion.scale.pressed}",
+        "$description": "Pressed: the control shrinks slightly. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/pressed/scale"
+          }
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "inner": {
+          "color": {
+            "$type": "color",
+            "$value": "{bg.color.index-0}",
+            "$description": "Focus-visible inner ring, as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "checkbox/focus/ring/inner/color"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Focus-visible inner ring width, as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "checkbox/focus/ring/inner/width"
+              }
+            }
+          }
+        },
+        "outer": {
+          "color": {
+            "$type": "color",
+            "$value": "{brand.color.default}",
+            "$description": "Focus-visible outer ring (brand), as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "checkbox/focus/ring/outer/color"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Focus-visible outer ring width, as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "checkbox/focus/ring/outer/width"
+              }
+            }
+          }
+        }
+      }
+    },
+    "disabled": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "Disabled unselected fill. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/disabled/background"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.neutral.200}",
+        "$description": "Disabled border. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/disabled/border"
+          }
+        }
+      },
+      "checked": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "Disabled selected fill. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/disabled/checked/background"
+            }
+          }
+        }
+      },
+      "mark": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Disabled mark. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/disabled/mark"
+          }
+        }
+      }
+    },
+    "invalid": {
+      "border": {
+        "$type": "color",
+        "$value": "{color.red.600}",
+        "$description": "Invalid: red border. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/invalid/border"
+          }
+        }
+      },
+      "checked": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.red.600}",
+          "$description": "Invalid and selected: red fill. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "checkbox/invalid/checked/background"
+            }
+          }
+        }
+      }
+    },
+    "transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.fast}",
+        "$description": "Color and state changes (standard easing).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/transition/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}",
+        "$description": "Standard easing for color and state changes.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/transition/easing"
+          }
+        }
+      }
+    },
+    "mark": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.base}",
+        "$description": "The check mark draws (emphasized easing).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/mark/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.emphasized}",
+        "$description": "Emphasized easing for the mark appearance.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/mark/easing"
+          }
+        }
+      }
+    },
+    "group": {
+      "gap": {
+        "$type": "dimension",
+        "$value": "{size.8}",
+        "$description": "Group: gap between the Label and the items, and between items. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/group/gap"
+          }
+        }
+      },
+      "gap-horizontal": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "Group, horizontal orientation: gap between items. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "checkbox/group/gap-horizontal"
+          }
+        }
+      }
+    }
+  },
+  "radio": {
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{typography.font.family.sans}",
+        "$description": "Inter (t59u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/font/family"
+          }
+        }
+      }
+    },
+    "label": {
+      "font": {
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{font.weight.regular}",
+          "$description": "Item text weight regular. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/label/font/weight"
+            }
+          }
+        }
+      },
+      "color": {
+        "default": {
+          "$type": "color",
+          "$value": "{fg.color.default}",
+          "$description": "Item text: default text color.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/label/color/default"
+            }
+          }
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "Disabled item text, as Label. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/label/color/disabled"
+            }
+          }
+        }
+      }
+    },
+    "size": {
+      "11": {
+        "control": {
+          "$type": "dimension",
+          "$value": "{size.14}",
+          "$description": "Control size for 11 px text: tied to the text so it looks right (Evgeny, t62u). Value 14 derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/11/control"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Gap between control and text, 11 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/11/gap"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-small}",
+            "$description": "Item text 11 px (Evgeny, t62u: sizes tied to text 11/13/15).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "radio/size/11/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-small}",
+          "$description": "Item line height for 11 px text.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/11/line-height"
+            }
+          }
+        },
+        "dot": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Selected dot diameter, 11 px text (white dot in a black circle, Evgeny t62u reference). Value derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/11/dot"
+            }
+          }
+        }
+      },
+      "13": {
+        "control": {
+          "$type": "dimension",
+          "$value": "{size.16}",
+          "$description": "Control size for 13 px text: tied to the text so it looks right (Evgeny, t62u). Value 16 derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/13/control"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Gap between control and text, 13 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/13/gap"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-secondary}",
+            "$description": "Item text 13 px (Evgeny, t62u: sizes tied to text 11/13/15).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "radio/size/13/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-secondary}",
+          "$description": "Item line height for 13 px text.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/13/line-height"
+            }
+          }
+        },
+        "dot": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Selected dot diameter, 13 px text (white dot in a black circle, Evgeny t62u reference). Value derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/13/dot"
+            }
+          }
+        }
+      },
+      "15": {
+        "control": {
+          "$type": "dimension",
+          "$value": "{size.18}",
+          "$description": "Control size for 15 px text: tied to the text so it looks right (Evgeny, t62u). Value 18 derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/15/control"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Gap between control and text, 15 px text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/15/gap"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-primary}",
+            "$description": "Item text 15 px (Evgeny, t62u: sizes tied to text 11/13/15).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "evgeny-t62u",
+                "figma": "radio/size/15/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-primary}",
+          "$description": "Item line height for 15 px text.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/15/line-height"
+            }
+          }
+        },
+        "dot": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Selected dot diameter, 15 px text (white dot in a black circle, Evgeny t62u reference). Value derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/size/15/dot"
+            }
+          }
+        }
+      }
+    },
+    "border": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{border-width.1}",
+        "$description": "Control border width. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/border/width"
+          }
+        }
+      }
+    },
+    "unchecked": {
+      "border": {
+        "$type": "color",
+        "$value": "{color.neutral.300}",
+        "$description": "Unselected: light gray outline (Evgeny, t62u reference).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "radio/unchecked/border"
+          }
+        }
+      },
+      "background": {
+        "$type": "color",
+        "$value": "{bg.color.index-0}",
+        "$description": "Unselected fill: the page surface.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/unchecked/background"
+          }
+        }
+      },
+      "state-layer": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$description": "Hover/pressed overlay on an unselected control, as Button. Derived.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/unchecked/state-layer"
+          }
+        }
+      }
+    },
+    "checked": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.neutral.975}",
+        "$description": "Selected: black (accent) fill (Evgeny, t62u reference).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "radio/checked/background"
+          }
+        }
+      },
+      "mark": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Selected: white mark / dot (Evgeny, t62u reference).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "radio/checked/mark"
+          }
+        }
+      },
+      "state-layer": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Hover/pressed overlay on a selected control (white, as the accent Button). Derived.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/checked/state-layer"
+          }
+        }
+      }
+    },
+    "state-layer": {
+      "opacity": {
+        "hover": {
+          "$type": "number",
+          "$value": "{state-layer.opacity.hover}",
+          "$description": "Shared hover overlay opacity (as Button).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/state-layer/opacity/hover"
+            }
+          }
+        },
+        "pressed": {
+          "$type": "number",
+          "$value": "{state-layer.opacity.pressed}",
+          "$description": "Shared pressed overlay opacity (as Button).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/state-layer/opacity/pressed"
+            }
+          }
+        }
+      }
+    },
+    "pressed": {
+      "scale": {
+        "$type": "number",
+        "$value": "{motion.scale.pressed}",
+        "$description": "Pressed: the control shrinks slightly. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/pressed/scale"
+          }
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "inner": {
+          "color": {
+            "$type": "color",
+            "$value": "{bg.color.index-0}",
+            "$description": "Focus-visible inner ring, as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "radio/focus/ring/inner/color"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Focus-visible inner ring width, as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "radio/focus/ring/inner/width"
+              }
+            }
+          }
+        },
+        "outer": {
+          "color": {
+            "$type": "color",
+            "$value": "{brand.color.default}",
+            "$description": "Focus-visible outer ring (brand), as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "radio/focus/ring/outer/color"
+              }
+            }
+          },
+          "width": {
+            "$type": "dimension",
+            "$value": "{border-width.2}",
+            "$description": "Focus-visible outer ring width, as Button.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "radio/focus/ring/outer/width"
+              }
+            }
+          }
+        }
+      }
+    },
+    "disabled": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "Disabled unselected fill. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/disabled/background"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.neutral.200}",
+        "$description": "Disabled border. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/disabled/border"
+          }
+        }
+      },
+      "checked": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "Disabled selected fill. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/disabled/checked/background"
+            }
+          }
+        }
+      },
+      "mark": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Disabled mark. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/disabled/mark"
+          }
+        }
+      }
+    },
+    "invalid": {
+      "border": {
+        "$type": "color",
+        "$value": "{color.red.600}",
+        "$description": "Invalid: red border. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/invalid/border"
+          }
+        }
+      },
+      "checked": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.red.600}",
+          "$description": "Invalid and selected: red fill. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "radio/invalid/checked/background"
+            }
+          }
+        }
+      }
+    },
+    "transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.fast}",
+        "$description": "Color and state changes (standard easing).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/transition/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}",
+        "$description": "Standard easing for color and state changes.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/transition/easing"
+          }
+        }
+      }
+    },
+    "mark": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.base}",
+        "$description": "The dot pops in (emphasized easing).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/mark/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.emphasized}",
+        "$description": "Emphasized easing for the mark appearance.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/mark/easing"
+          }
+        }
+      }
+    },
+    "group": {
+      "gap": {
+        "$type": "dimension",
+        "$value": "{size.8}",
+        "$description": "Group: gap between the Label and the items, and between items. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/group/gap"
+          }
+        }
+      },
+      "gap-horizontal": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "Group, horizontal orientation: gap between items. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "radio/group/gap-horizontal"
+          }
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}",
+      "$description": "Radio is a circle.",
+      "$extensions": {
+        "com.goodlam": {
+          "layer": "component",
+          "source": "derived-primitives",
+          "figma": "radio/radius"
+        }
+      }
+    }
   }
 }

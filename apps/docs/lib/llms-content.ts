@@ -134,6 +134,8 @@ function rulesJsonList(): string {
 const PRIMITIVES: Array<[id: string, name: string]> = [
   ["label", "Label"],
   ["badge", "Badge"],
+  ["checkbox", "Checkbox"],
+  ["radio", "Radio"],
 ];
 
 const PAGE_EXTRAS: Record<string, () => string> = {

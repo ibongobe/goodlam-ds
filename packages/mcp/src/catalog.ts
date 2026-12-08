@@ -625,6 +625,14 @@ export const STRICT_CHECKS: Record<string, StrictCheck> = {
     },
     overrides: "badge-tokens-only",
   },
+  checkbox: {
+    axes: { size: "checkbox-size-follows-text" },
+    overrides: "checkbox-size-follows-text",
+  },
+  radio: {
+    axes: { size: "radio-size-follows-text" },
+    overrides: "radio-size-follows-text",
+  },
 };
 
 /** Generic STRICT check for the primitives (input `component`). */

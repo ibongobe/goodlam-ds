@@ -48,4 +48,16 @@ export const defaultBadgeBullet = "true";
 
 export type BadgeState = "default";
 
-export type ComponentId = "button" | "text-field" | "label" | "badge";
+export type CheckboxSize = "11" | "13" | "15";
+export const checkboxSizes = ["11", "13", "15"] as const;
+export const defaultCheckboxSize = "13";
+
+export type CheckboxState = "default" | "hover" | "pressed" | "focus-visible" | "disabled" | "selected" | "indeterminate" | "invalid";
+
+export type RadioSize = "11" | "13" | "15";
+export const radioSizes = ["11", "13", "15"] as const;
+export const defaultRadioSize = "13";
+
+export type RadioState = "default" | "hover" | "pressed" | "focus-visible" | "disabled" | "selected" | "invalid";
+
+export type ComponentId = "button" | "text-field" | "label" | "badge" | "checkbox" | "radio";

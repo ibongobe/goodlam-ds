@@ -4516,6 +4516,20 @@
           }
         }
       }
+    },
+    "scale": {
+      "pressed": {
+        "$type": "number",
+        "$value": 0.92,
+        "$description": "Pressed scale for small controls (checkbox, radio): a slight shrink while pressed. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "derived-primitives",
+            "layer": "base",
+            "status": "proposal"
+          }
+        }
+      }
     }
   }
 }

@@ -7,6 +7,8 @@ export default defineConfig({
     "text-field": "src/text-field.tsx",
     label: "src/label.tsx",
     badge: "src/badge.tsx",
+    checkbox: "src/checkbox.tsx",
+    radio: "src/radio.tsx",
   },
   format: ["esm"],
   dts: false,

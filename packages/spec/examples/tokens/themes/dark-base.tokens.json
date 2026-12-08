@@ -793,6 +793,306 @@
             }
           }
         }
+      },
+      "checkbox": {
+        "unchecked": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.neutral.600}",
+            "$description": "Dark unselected outline. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "state-layer": {
+            "$type": "color",
+            "$value": "{color.neutral.0}",
+            "$description": "Dark hover overlay. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "checked": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.0}",
+            "$description": "Dark selected: white fill, like the dark accent Button. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "mark": {
+            "$type": "color",
+            "$value": "{color.neutral.975}",
+            "$description": "Dark selected: black mark. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "state-layer": {
+            "$type": "color",
+            "$value": "{color.neutral.1000}",
+            "$description": "Dark hover overlay on the white fill. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "disabled": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.850}",
+            "$description": "Dark disabled fill. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.neutral.750}",
+            "$description": "Dark disabled border. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "checked": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.700}",
+              "$description": "Dark disabled selected fill. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "mark": {
+            "$type": "color",
+            "$value": "{color.neutral.950}",
+            "$description": "Dark disabled mark. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "invalid": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.red.300}",
+            "$description": "Dark invalid border. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "checked": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.red.300}",
+              "$description": "Dark invalid selected fill. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "label": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.600}",
+              "$description": "Dark disabled item text, as Label. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        }
+      },
+      "radio": {
+        "unchecked": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.neutral.600}",
+            "$description": "Dark unselected outline. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "state-layer": {
+            "$type": "color",
+            "$value": "{color.neutral.0}",
+            "$description": "Dark hover overlay. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "checked": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.0}",
+            "$description": "Dark selected: white fill, like the dark accent Button. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "mark": {
+            "$type": "color",
+            "$value": "{color.neutral.975}",
+            "$description": "Dark selected: black mark. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "state-layer": {
+            "$type": "color",
+            "$value": "{color.neutral.1000}",
+            "$description": "Dark hover overlay on the white fill. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "disabled": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral.850}",
+            "$description": "Dark disabled fill. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.neutral.750}",
+            "$description": "Dark disabled border. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "checked": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.700}",
+              "$description": "Dark disabled selected fill. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "mark": {
+            "$type": "color",
+            "$value": "{color.neutral.950}",
+            "$description": "Dark disabled mark. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          }
+        },
+        "invalid": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.red.300}",
+            "$description": "Dark invalid border. Derived.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives"
+              }
+            }
+          },
+          "checked": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.red.300}",
+              "$description": "Dark invalid selected fill. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "label": {
+          "color": {
+            "disabled": {
+              "$type": "color",
+              "$value": "{color.neutral.600}",
+              "$description": "Dark disabled item text, as Label. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        }
       }
     }
   }
