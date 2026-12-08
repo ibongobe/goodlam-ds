@@ -56,10 +56,8 @@ function syncDocument(theme: DsTheme, mode: DsMode, viewport: DsViewport) {
   const styles = getComputedStyle(root);
   const brand =
     styles.getPropertyValue("--gd-brand").trim() ||
-    styles.getPropertyValue("--gd-color-green-500").trim();
-  const background = styles
-    .getPropertyValue("--gd-background-color-default")
-    .trim();
+    styles.getPropertyValue("--gd-color-aqua-500").trim();
+  const background = styles.getPropertyValue("--gd-bg-color-default").trim();
   if (brand && background) {
     applyBrand(root, { brand, background, theme, mode });
   }

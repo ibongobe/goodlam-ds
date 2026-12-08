@@ -19,7 +19,7 @@ export function TypographyShowcase() {
     <div className="gd-showcase">
       <p
         className="mb-4 text-sm"
-        style={{ color: "var(--gd-text-color-secondary)" }}
+        style={{ color: "var(--gd-fg-color-secondary)" }}
       >
         Inter variable, five weights on each of the 12 roles. Size, line height,
         and the gap after a role follow the viewport — switch Desktop / Tablet /
@@ -37,11 +37,11 @@ export function TypographyShowcase() {
               background:
                 item === weight
                   ? "var(--gd-brand-color-default)"
-                  : "var(--gd-background-color-index-4)",
+                  : "var(--gd-bg-color-index-4)",
               color:
                 item === weight
-                  ? "var(--gd-text-color-on-brand)"
-                  : "var(--gd-text-color-default)",
+                  ? "var(--gd-fg-color-on-brand)"
+                  : "var(--gd-fg-color-default)",
             }}
           >
             {item}
@@ -54,7 +54,7 @@ export function TypographyShowcase() {
             <div key={item.role}>
               <div
                 className="mb-2 font-mono text-xs"
-                style={{ color: "var(--gd-text-color-muted)" }}
+                style={{ color: "var(--gd-fg-color-muted)" }}
               >
                 {item.role} · tracking {item.tracking}% · gap{" "}
                 {item.viewport.desktop.gap} / {item.viewport.tablet.gap} /{" "}
@@ -62,8 +62,8 @@ export function TypographyShowcase() {
               </div>
               <p
                 style={{
-                  font: `var(--gd-text-style-${item.role}-${weight})`,
-                  letterSpacing: `var(--gd-text-style-${item.role}-${weight}-letter-spacing)`,
+                  font: `var(--gd-typography-style-${item.role}-${weight})`,
+                  letterSpacing: `var(--gd-typography-style-${item.role}-${weight}-letter-spacing)`,
                   margin: 0,
                 }}
               >
@@ -72,10 +72,10 @@ export function TypographyShowcase() {
               <p
                 className="mt-2 text-sm"
                 style={{
-                  font: `var(--gd-text-style-${item.role}-${weight})`,
-                  letterSpacing: `var(--gd-text-style-${item.role}-${weight}-letter-spacing)`,
+                  font: `var(--gd-typography-style-${item.role}-${weight})`,
+                  letterSpacing: `var(--gd-typography-style-${item.role}-${weight}-letter-spacing)`,
                   margin: 0,
-                  color: "var(--gd-text-color-secondary)",
+                  color: "var(--gd-fg-color-secondary)",
                 }}
               >
                 Cyrillic sample: Съешь ещё этих мягких французских булок
@@ -88,7 +88,7 @@ export function TypographyShowcase() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[40rem] text-left text-sm">
             <thead>
-              <tr style={{ color: "var(--gd-text-color-secondary)" }}>
+              <tr style={{ color: "var(--gd-fg-color-secondary)" }}>
                 <th className="py-2 pr-3">Role</th>
                 <th className="py-2 pr-3">Desktop</th>
                 <th className="py-2 pr-3">Tablet</th>
@@ -99,7 +99,7 @@ export function TypographyShowcase() {
               {roles.map((item) => (
                 <tr
                   key={item.role}
-                  className="border-t border-[color:var(--gd-background-color-index-4)]"
+                  className="border-t border-[color:var(--gd-bg-color-index-4)]"
                 >
                   <td className="py-2 pr-3 font-mono text-xs">{item.role}</td>
                   {(["desktop", "tablet", "mobile"] as const).map((vp) => (
@@ -119,7 +119,7 @@ export function TypographyShowcase() {
             <li key={item.id}>
               <span className="font-medium">{item.summary}</span>
               {item.pairing ? (
-                <span style={{ color: "var(--gd-text-color-secondary)" }}>
+                <span style={{ color: "var(--gd-fg-color-secondary)" }}>
                   {" "}
                   — {item.pairing.from} → {item.pairing.to}
                   {item.pairing.toWeight ? ` ${item.pairing.toWeight}` : ""}
@@ -133,8 +133,8 @@ export function TypographyShowcase() {
             <div key={role}>
               <p
                 style={{
-                  font: `var(--gd-text-style-${role}-semibold)`,
-                  letterSpacing: `var(--gd-text-style-${role}-semibold-letter-spacing)`,
+                  font: `var(--gd-typography-style-${role}-semibold)`,
+                  letterSpacing: `var(--gd-typography-style-${role}-semibold-letter-spacing)`,
                   margin: 0,
                   marginBottom: `var(--gd-typography-gap-${role})`,
                 }}
@@ -143,9 +143,9 @@ export function TypographyShowcase() {
               </p>
               <p
                 style={{
-                  font: "var(--gd-text-style-body-primary-medium)",
+                  font: "var(--gd-typography-style-body-primary-medium)",
                   letterSpacing:
-                    "var(--gd-text-style-body-primary-medium-letter-spacing)",
+                    "var(--gd-typography-style-body-primary-medium-letter-spacing)",
                   margin: 0,
                 }}
               >

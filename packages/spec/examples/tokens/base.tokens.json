@@ -332,21 +332,19 @@
         }
       }
     },
-    "green": {
+    "aqua": {
       "25": {
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
-          "components": [0.94902, 1, 0.968627],
-          "hex": "#f2fff7"
+          "components": [0.94902, 0.980392, 0.984314],
+          "hex": "#f2fafb"
         },
-        "$description": "green 25 #f2fff7 (figma-overlay)",
+        "$description": "aqua 25 #f2fafb (Figma palette, brand source, t54u)",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "filled": true,
-            "filledBecause": "step filled in by overlaying white or black on the 500 base",
-            "source": "figma-overlay"
+            "source": "figma-palette"
           }
         }
       },
@@ -354,16 +352,14 @@
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
-          "components": [0.901961, 1, 0.941176],
-          "hex": "#e6fff0"
+          "components": [0.898039, 0.964706, 0.968627],
+          "hex": "#e5f6f7"
         },
-        "$description": "green 50 #e6fff0 (figma-overlay)",
+        "$description": "aqua 50 #e5f6f7 (Figma palette, brand source, t54u)",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "filled": true,
-            "filledBecause": "step filled in by overlaying white or black on the 500 base",
-            "source": "figma-overlay"
+            "source": "figma-palette"
           }
         }
       },
@@ -371,16 +367,14 @@
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
-          "components": [0.85098, 0.996078, 0.909804],
-          "hex": "#d9fee8"
+          "components": [0.85098, 0.945098, 0.952941],
+          "hex": "#d9f1f3"
         },
-        "$description": "green 75 #d9fee8 (figma-overlay)",
+        "$description": "aqua 75 #d9f1f3 (Figma palette, brand source, t54u)",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "filled": true,
-            "filledBecause": "step filled in by overlaying white or black on the 500 base",
-            "source": "figma-overlay"
+            "source": "figma-palette"
           }
         }
       },
@@ -388,16 +382,14 @@
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
-          "components": [0.8, 0.996078, 0.878431],
-          "hex": "#ccfee0"
+          "components": [0.8, 0.929412, 0.941176],
+          "hex": "#ccedf0"
         },
-        "$description": "green 100 #ccfee0 (figma-overlay)",
+        "$description": "aqua 100 #ccedf0 (Figma palette, brand source, t54u)",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "filled": true,
-            "filledBecause": "step filled in by overlaying white or black on the 500 base",
-            "source": "figma-overlay"
+            "source": "figma-palette"
           }
         }
       },
@@ -405,16 +397,14 @@
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
-          "components": [0.701961, 0.996078, 0.819608],
-          "hex": "#b3fed1"
+          "components": [0.698039, 0.890196, 0.909804],
+          "hex": "#b2e3e8"
         },
-        "$description": "green 150 #b3fed1 (figma-overlay)",
+        "$description": "aqua 150 #b2e3e8 (Figma palette, brand source, t54u)",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "filled": true,
-            "filledBecause": "step filled in by overlaying white or black on the 500 base",
-            "source": "figma-overlay"
+            "source": "figma-palette"
           }
         }
       },
@@ -422,16 +412,14 @@
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
-          "components": [0.6, 0.992157, 0.756863],
-          "hex": "#99fdc1"
+          "components": [0.6, 0.854902, 0.878431],
+          "hex": "#99dae0"
         },
-        "$description": "green 200 #99fdc1 (figma-overlay)",
+        "$description": "aqua 200 #99dae0 (Figma palette, brand source, t54u)",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "filled": true,
-            "filledBecause": "step filled in by overlaying white or black on the 500 base",
-            "source": "figma-overlay"
+            "source": "figma-palette"
           }
         }
       },
@@ -439,16 +427,14 @@
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
-          "components": [0.4, 0.992157, 0.635294],
-          "hex": "#66fda2"
+          "components": [0.4, 0.784314, 0.819608],
+          "hex": "#66c8d1"
         },
-        "$description": "green 300 #66fda2 (figma-overlay)",
+        "$description": "aqua 300 #66c8d1 (Figma palette, brand source, t54u)",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "filled": true,
-            "filledBecause": "step filled in by overlaying white or black on the 500 base",
-            "source": "figma-overlay"
+            "source": "figma-palette"
           }
         }
       },
@@ -456,16 +442,14 @@
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
-          "components": [0.2, 0.988235, 0.513725],
-          "hex": "#33fc83"
+          "components": [0.2, 0.709804, 0.756863],
+          "hex": "#33b5c1"
         },
-        "$description": "green 400 #33fc83 (figma-overlay)",
+        "$description": "aqua 400 #33b5c1 (Figma palette, brand source, t54u)",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "filled": true,
-            "filledBecause": "step filled in by overlaying white or black on the 500 base",
-            "source": "figma-overlay"
+            "source": "figma-palette"
           }
         }
       },
@@ -473,14 +457,14 @@
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
-          "components": [0, 0.984314, 0.392157],
-          "hex": "#00fb64"
+          "components": [0.0, 0.639216, 0.698039],
+          "hex": "#00a3b2"
         },
-        "$description": "green 500 / Basic #00fb64",
+        "$description": "aqua 500 / Basic #00a3b2 (Figma palette, brand source, t54u)",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "figma-variable"
+            "source": "figma-palette"
           }
         }
       },
@@ -488,16 +472,14 @@
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
-          "components": [0, 0.788235, 0.313725],
-          "hex": "#00c950"
+          "components": [0.0, 0.509804, 0.556863],
+          "hex": "#00828e"
         },
-        "$description": "green 600 #00c950 (figma-overlay)",
+        "$description": "aqua 600 #00828e (Figma palette, brand source, t54u)",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "filled": true,
-            "filledBecause": "step filled in by overlaying white or black on the 500 base",
-            "source": "figma-overlay"
+            "source": "figma-palette"
           }
         }
       },
@@ -505,16 +487,14 @@
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
-          "components": [0, 0.592157, 0.235294],
-          "hex": "#00973c"
+          "components": [0.0, 0.384314, 0.419608],
+          "hex": "#00626b"
         },
-        "$description": "green 700 #00973c (figma-overlay)",
+        "$description": "aqua 700 #00626b (Figma palette, brand source, t54u)",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "filled": true,
-            "filledBecause": "step filled in by overlaying white or black on the 500 base",
-            "source": "figma-overlay"
+            "source": "figma-palette"
           }
         }
       },
@@ -522,16 +502,14 @@
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
-          "components": [0, 0.494118, 0.196078],
-          "hex": "#007e32"
+          "components": [0.0, 0.317647, 0.34902],
+          "hex": "#005159"
         },
-        "$description": "green 750 #007e32 (figma-overlay)",
+        "$description": "aqua 750 #005159 (Figma palette, brand source, t54u)",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "filled": true,
-            "filledBecause": "step filled in by overlaying white or black on the 500 base",
-            "source": "figma-overlay"
+            "source": "figma-palette"
           }
         }
       },
@@ -539,16 +517,14 @@
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
-          "components": [0, 0.392157, 0.156863],
-          "hex": "#006428"
+          "components": [0.0, 0.254902, 0.278431],
+          "hex": "#004147"
         },
-        "$description": "green 800 #006428 (figma-overlay)",
+        "$description": "aqua 800 #004147 (Figma palette, brand source, t54u)",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "filled": true,
-            "filledBecause": "step filled in by overlaying white or black on the 500 base",
-            "source": "figma-overlay"
+            "source": "figma-palette"
           }
         }
       },
@@ -556,16 +532,14 @@
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
-          "components": [0, 0.294118, 0.117647],
-          "hex": "#004b1e"
+          "components": [0.0, 0.192157, 0.207843],
+          "hex": "#003135"
         },
-        "$description": "green 850 #004b1e (figma-overlay)",
+        "$description": "aqua 850 #003135 (Figma palette, brand source, t54u)",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "filled": true,
-            "filledBecause": "step filled in by overlaying white or black on the 500 base",
-            "source": "figma-overlay"
+            "source": "figma-palette"
           }
         }
       },
@@ -573,16 +547,14 @@
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
-          "components": [0, 0.196078, 0.078431],
-          "hex": "#003214"
+          "components": [0.0, 0.129412, 0.141176],
+          "hex": "#002124"
         },
-        "$description": "green 900 #003214 (figma-overlay)",
+        "$description": "aqua 900 #002124 (Figma palette, brand source, t54u)",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "filled": true,
-            "filledBecause": "step filled in by overlaying white or black on the 500 base",
-            "source": "figma-overlay"
+            "source": "figma-palette"
           }
         }
       },
@@ -590,16 +562,14 @@
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
-          "components": [0, 0.14902, 0.058824],
-          "hex": "#00260f"
+          "components": [0.0, 0.094118, 0.105882],
+          "hex": "#00181b"
         },
-        "$description": "green 925 #00260f (figma-overlay)",
+        "$description": "aqua 925 #00181b (Figma palette, brand source, t54u)",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "filled": true,
-            "filledBecause": "step filled in by overlaying white or black on the 500 base",
-            "source": "figma-overlay"
+            "source": "figma-palette"
           }
         }
       },
@@ -607,18 +577,14 @@
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
-          "components": [0, 0.098039, 0.039216],
-          "hex": "#00190a"
+          "components": [0.0, 0.062745, 0.070588],
+          "hex": "#001012"
         },
-        "$description": "green 950 #00190a (figma-overlay)",
+        "$description": "aqua 950 #001012 (Figma palette, brand source, t54u)",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "filled": true,
-            "filledBecause": "step filled in by overlaying white or black on the 500 base",
-            "source": "figma-overlay",
-            "questionable": true,
-            "questionableReasons": ["dark green shifts toward olive"]
+            "source": "figma-palette"
           }
         }
       },
@@ -626,18 +592,286 @@
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
-          "components": [0, 0.05098, 0.019608],
-          "hex": "#000d05"
+          "components": [0.0, 0.031373, 0.035294],
+          "hex": "#000809"
         },
-        "$description": "green 975 #000d05 (figma-overlay)",
+        "$description": "aqua 975 #000809 (Figma palette, brand source, t54u)",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "filled": true,
-            "filledBecause": "step filled in by overlaying white or black on the 500 base",
-            "source": "figma-overlay",
-            "questionable": true,
-            "questionableReasons": ["dark green shifts toward olive"]
+            "source": "figma-palette"
+          }
+        }
+      }
+    },
+    "green": {
+      "25": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.94902, 0.988235, 0.960784],
+          "hex": "#f2fcf5"
+        },
+        "$description": "green 25 #f2fcf5 (Figma palette, replaced t54u)",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "figma-palette"
+          }
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.898039, 0.980392, 0.92549],
+          "hex": "#e5faec"
+        },
+        "$description": "green 50 #e5faec (Figma palette, replaced t54u)",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "figma-palette"
+          }
+        }
+      },
+      "75": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.85098, 0.968627, 0.886275],
+          "hex": "#d9f7e2"
+        },
+        "$description": "green 75 #d9f7e2 (Figma palette, replaced t54u)",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "figma-palette"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8, 0.960784, 0.847059],
+          "hex": "#ccf5d8"
+        },
+        "$description": "green 100 #ccf5d8 (Figma palette, replaced t54u)",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "figma-palette"
+          }
+        }
+      },
+      "150": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.698039, 0.941176, 0.772549],
+          "hex": "#b2f0c5"
+        },
+        "$description": "green 150 #b2f0c5 (Figma palette, replaced t54u)",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "figma-palette"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6, 0.921569, 0.694118],
+          "hex": "#99ebb1"
+        },
+        "$description": "green 200 #99ebb1 (Figma palette, replaced t54u)",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "figma-palette"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4, 0.878431, 0.545098],
+          "hex": "#66e08b"
+        },
+        "$description": "green 300 #66e08b (Figma palette, replaced t54u)",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "figma-palette"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2, 0.839216, 0.392157],
+          "hex": "#33d664"
+        },
+        "$description": "green 400 #33d664 (Figma palette, replaced t54u)",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "figma-palette"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0, 0.8, 0.239216],
+          "hex": "#00cc3d"
+        },
+        "$description": "green 500 / Basic #00cc3d (Figma palette, replaced t54u)",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "figma-palette"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0, 0.639216, 0.192157],
+          "hex": "#00a331"
+        },
+        "$description": "green 600 #00a331 (Figma palette, replaced t54u)",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "figma-palette"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0, 0.478431, 0.145098],
+          "hex": "#007a25"
+        },
+        "$description": "green 700 #007a25 (Figma palette, replaced t54u)",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "figma-palette"
+          }
+        }
+      },
+      "750": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0, 0.4, 0.121569],
+          "hex": "#00661f"
+        },
+        "$description": "green 750 #00661f (Figma palette, replaced t54u)",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "figma-palette"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0, 0.321569, 0.094118],
+          "hex": "#005218"
+        },
+        "$description": "green 800 #005218 (Figma palette, replaced t54u)",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "figma-palette"
+          }
+        }
+      },
+      "850": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0, 0.239216, 0.070588],
+          "hex": "#003d12"
+        },
+        "$description": "green 850 #003d12 (Figma palette, replaced t54u)",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "figma-palette"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0, 0.160784, 0.047059],
+          "hex": "#00290c"
+        },
+        "$description": "green 900 #00290c (Figma palette, replaced t54u)",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "figma-palette"
+          }
+        }
+      },
+      "925": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0, 0.121569, 0.035294],
+          "hex": "#001f09"
+        },
+        "$description": "green 925 #001f09 (Figma palette, replaced t54u)",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "figma-palette"
+          }
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0, 0.078431, 0.023529],
+          "hex": "#001406"
+        },
+        "$description": "green 950 #001406 (Figma palette, replaced t54u)",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "figma-palette"
+          }
+        }
+      },
+      "975": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0, 0.039216, 0.011765],
+          "hex": "#000a03"
+        },
+        "$description": "green 975 #000a03 (Figma palette, replaced t54u)",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "figma-palette"
           }
         }
       }
@@ -2208,6 +2442,56 @@
             "source": "figma-overlay",
             "questionable": true,
             "questionableReasons": ["hue shift of 13.7° from the #473dff base"]
+          }
+        }
+      }
+    },
+    "neutral-alpha": {
+      "15": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4, 0.4, 0.431373],
+          "hex": "#66666e",
+          "alpha": 0.15
+        },
+        "$description": "Neutral 500 (#66666e) at 15% alpha. Translucent fill that keeps the same tone on any background shade (t56u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "derived-t56u"
+          }
+        }
+      },
+      "32": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4, 0.4, 0.431373],
+          "hex": "#66666e",
+          "alpha": 0.32
+        },
+        "$description": "Neutral 500 (#66666e) at 32% alpha. Translucent fill that keeps the same tone on any background shade (t56u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "derived-t56u"
+          }
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4, 0.4, 0.431373],
+          "hex": "#66666e",
+          "alpha": 0.4
+        },
+        "$description": "Neutral 500 (#66666e) at 40% alpha. Translucent fill that keeps the same tone on any background shade (t56u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "base",
+            "source": "derived-t56u"
           }
         }
       }

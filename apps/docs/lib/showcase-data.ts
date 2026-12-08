@@ -31,6 +31,7 @@ export type TokenLike = {
 
 export const HUES = [
   "neutral",
+  "aqua",
   "green",
   "yellow",
   "orange",

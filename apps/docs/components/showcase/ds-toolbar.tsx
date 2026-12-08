@@ -20,12 +20,12 @@ function Segment<T extends string>({
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-xs tracking-wide text-[color:var(--gd-text-color-muted)] uppercase">
+      <span className="text-xs tracking-wide text-[color:var(--gd-fg-color-muted)] uppercase">
         {label}
       </span>
       <div
         className="flex flex-wrap gap-1 rounded-[var(--gd-radius-10)] p-1"
-        style={{ background: "var(--gd-background-color-index-4)" }}
+        style={{ background: "var(--gd-bg-color-index-4)" }}
       >
         {options.map((option) => {
           const active = option.id === value;
@@ -37,11 +37,11 @@ function Segment<T extends string>({
               className="rounded-[var(--gd-radius-8)] px-2.5 py-1 text-sm"
               style={{
                 background: active
-                  ? "var(--gd-background-color-default)"
+                  ? "var(--gd-bg-color-default)"
                   : "transparent",
                 color: active
-                  ? "var(--gd-text-color-default)"
-                  : "var(--gd-text-color-secondary)",
+                  ? "var(--gd-fg-color-default)"
+                  : "var(--gd-fg-color-secondary)",
                 boxShadow: active ? "var(--gd-shadow-drop-1)" : "none",
                 fontWeight: active ? 600 : 400,
               }}
@@ -64,8 +64,8 @@ export function DsToolbar() {
       className="gd-showcase sticky top-0 z-20 mb-6 border-b px-1 py-3"
       style={{
         background:
-          "color-mix(in srgb, var(--gd-background-color-default) 92%, transparent)",
-        borderColor: "var(--gd-background-color-index-4)",
+          "color-mix(in srgb, var(--gd-bg-color-default) 92%, transparent)",
+        borderColor: "var(--gd-bg-color-index-4)",
         backdropFilter: "blur(8px)",
       }}
     >

@@ -14,8 +14,8 @@ export function Badge({
       : tone === "ok"
         ? { bg: "var(--gd-color-green-100)", fg: "var(--gd-color-green-900)" }
         : {
-            bg: "var(--gd-background-color-index-4)",
-            fg: "var(--gd-text-color-secondary)",
+            bg: "var(--gd-bg-color-index-4)",
+            fg: "var(--gd-fg-color-secondary)",
           };
   return (
     <span

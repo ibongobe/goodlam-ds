@@ -688,7 +688,7 @@
           "inner": {
             "color": {
               "$type": "color",
-              "$value": "{background.color.index-0}",
+              "$value": "{bg.color.index-0}",
               "$description": "Inner focus ring: page background color, so the ring separates the button from the outer ring.",
               "$extensions": {
                 "com.goodlam": {
@@ -815,7 +815,7 @@
         "color": {
           "default": {
             "$type": "color",
-            "$value": "{text.color.on-brand}",
+            "$value": "{fg.color.on-brand}",
             "$description": "foreground color default (t32u).",
             "$extensions": {
               "com.goodlam": {
@@ -947,8 +947,8 @@
         "color": {
           "default": {
             "$type": "color",
-            "$value": "{color.neutral.75}",
-            "$description": "background color default (t32u).",
+            "$value": "{color.neutral-alpha.15}",
+            "$description": "Translucent fill: neutral 500 at 15% alpha. On the default page background it matches the previous solid neutral.75 (t56u); it keeps the same tone on any background shade.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -984,7 +984,7 @@
         "color": {
           "default": {
             "$type": "color",
-            "$value": "{text.color.default}",
+            "$value": "{fg.color.default}",
             "$description": "foreground color default (t32u).",
             "$extensions": {
               "com.goodlam": {
@@ -1116,7 +1116,7 @@
         "color": {
           "default": {
             "$type": "color",
-            "$value": "{background.color.transparent}",
+            "$value": "{bg.color.transparent}",
             "$description": "background color default (t32u).",
             "$extensions": {
               "com.goodlam": {
@@ -1526,7 +1526,7 @@
         "color": {
           "default": {
             "$type": "color",
-            "$value": "{background.color.transparent}",
+            "$value": "{bg.color.transparent}",
             "$description": "background color default (t32u).",
             "$extensions": {
               "com.goodlam": {

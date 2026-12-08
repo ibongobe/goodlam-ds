@@ -12,7 +12,7 @@ export function ColorShowcase() {
     <div className="gd-showcase">
       <p
         className="mb-4 text-sm"
-        style={{ color: "var(--gd-text-color-secondary)" }}
+        style={{ color: "var(--gd-fg-color-secondary)" }}
       >
         Hex values come from the JSON. Contrast is WCAG 2 against white and
         black. The “filled” and “questionable” flags also come from the tokens,
@@ -40,7 +40,7 @@ export function ColorShowcase() {
                   </div>
                   <div
                     className="space-y-1 p-2 text-[11px]"
-                    style={{ background: "var(--gd-background-color-index-2)" }}
+                    style={{ background: "var(--gd-bg-color-index-2)" }}
                   >
                     <div>on white {formatRatio(vsWhite)}</div>
                     <div>on black {formatRatio(vsBlack)}</div>
@@ -57,7 +57,7 @@ export function ColorShowcase() {
           <thead>
             <tr
               className="text-left"
-              style={{ color: "var(--gd-text-color-secondary)" }}
+              style={{ color: "var(--gd-fg-color-secondary)" }}
             >
               <th className="py-1 pr-3">Token</th>
               <th className="py-1 pr-3">Variable</th>
@@ -88,7 +88,7 @@ export function ColorShowcase() {
               />
               <span className="font-mono text-xs">{item.token}</span>
               <Badge>{item.hex}</Badge>
-              <span style={{ color: "var(--gd-text-color-secondary)" }}>
+              <span style={{ color: "var(--gd-fg-color-secondary)" }}>
                 {item.reasons.join("; ")}
               </span>
             </li>

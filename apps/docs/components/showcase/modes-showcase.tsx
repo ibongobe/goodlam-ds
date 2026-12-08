@@ -6,13 +6,16 @@ import {
 import { Badge, ShowcaseSection, TokenFlags } from "./ui";
 
 const ROLE_SWATCHES = [
-  { label: "background default", css: "--gd-background-color-default" },
-  { label: "background subtle", css: "--gd-background-color-subtle" },
-  { label: "text default", css: "--gd-text-color-default" },
-  { label: "text secondary", css: "--gd-text-color-secondary" },
-  { label: "text muted", css: "--gd-text-color-muted" },
+  { label: "bg default", css: "--gd-bg-color-default" },
+  { label: "bg subtle", css: "--gd-bg-color-subtle" },
+  { label: "fg default", css: "--gd-fg-color-default" },
+  { label: "fg secondary", css: "--gd-fg-color-secondary" },
+  { label: "fg muted", css: "--gd-fg-color-muted" },
+  { label: "fg brand", css: "--gd-fg-color-brand" },
   { label: "brand", css: "--gd-brand-color-default" },
-  { label: "on-brand", css: "--gd-text-color-on-brand" },
+  { label: "on-brand", css: "--gd-fg-color-on-brand" },
+  { label: "fixed dark", css: "--gd-fixed-color-dark" },
+  { label: "fixed light", css: "--gd-fixed-color-light" },
 ];
 
 export function ModesShowcase() {
@@ -24,7 +27,7 @@ export function ModesShowcase() {
     <div className="gd-showcase">
       <p
         className="mb-4 text-sm"
-        style={{ color: "var(--gd-text-color-secondary)" }}
+        style={{ color: "var(--gd-fg-color-secondary)" }}
       >
         Theme and mode are independent axes. Right now mode is base |
         high-contrast. Inclusive modes can be added on this same axis later
@@ -55,7 +58,7 @@ export function ModesShowcase() {
         {viewport?.notes ? (
           <p
             className="mt-2 text-sm"
-            style={{ color: "var(--gd-text-color-secondary)" }}
+            style={{ color: "var(--gd-fg-color-secondary)" }}
           >
             {viewport.notes}
           </p>
@@ -64,7 +67,7 @@ export function ModesShowcase() {
       <ShowcaseSection title="Breakpoint scale">
         <p
           className="mb-3 text-sm"
-          style={{ color: "var(--gd-text-color-secondary)" }}
+          style={{ color: "var(--gd-fg-color-secondary)" }}
         >
           Tailwind default min-widths, approved in t18u/t19u. Tokens are
           breakpoint.sm–2xl and also emitted as Tailwind @theme --breakpoint-*.
@@ -95,7 +98,7 @@ export function ModesShowcase() {
                 <Badge tone={block.status === "draft" ? "warn" : "ok"}>
                   {block.status ?? "—"}
                 </Badge>
-                <div style={{ color: "var(--gd-text-color-secondary)" }}>
+                <div style={{ color: "var(--gd-fg-color-secondary)" }}>
                   {block.description}
                 </div>
               </li>
@@ -112,13 +115,13 @@ export function ModesShowcase() {
                 style={{
                   background: `var(${item.css})`,
                   boxShadow: "var(--gd-shadow-drop-2)",
-                  border: "1px solid var(--gd-background-color-index-4)",
+                  border: "1px solid var(--gd-bg-color-index-4)",
                 }}
               />
               <div className="text-xs">{item.label}</div>
               <div
                 className="font-mono text-[11px]"
-                style={{ color: "var(--gd-text-color-muted)" }}
+                style={{ color: "var(--gd-fg-color-muted)" }}
               >
                 {item.css}
               </div>
@@ -129,14 +132,14 @@ export function ModesShowcase() {
       <ShowcaseSection title="How high contrast is built">
         <p
           className="mb-2 text-sm"
-          style={{ color: "var(--gd-text-color-secondary)" }}
+          style={{ color: "var(--gd-fg-color-secondary)" }}
         >
           Draft: the least extreme Neutral step that still meets 7:1 for primary
           text and 4.5:1 for secondary/muted.
         </p>
         <pre
           className="overflow-x-auto rounded-[var(--gd-radius-12)] p-3 text-xs"
-          style={{ background: "var(--gd-background-color-index-2)" }}
+          style={{ background: "var(--gd-bg-color-index-2)" }}
         >
           {JSON.stringify(intakeReport.highContrast, null, 2)}
         </pre>

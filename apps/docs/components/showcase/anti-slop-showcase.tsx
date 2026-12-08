@@ -8,7 +8,7 @@ export function AntiSlopShowcase() {
     <ShowcaseSection>
       <p
         className="mb-2 text-sm"
-        style={{ color: "var(--gd-text-color-secondary)" }}
+        style={{ color: "var(--gd-fg-color-secondary)" }}
       >
         Catalog status: {meta.status}. Accepted rules are derived from standing
         product decisions. Unconfirmed rules are marked <code>proposal</code>{" "}
@@ -18,7 +18,7 @@ export function AntiSlopShowcase() {
       {meta.notes ? (
         <p
           className="mb-4 text-sm"
-          style={{ color: "var(--gd-text-color-secondary)" }}
+          style={{ color: "var(--gd-fg-color-secondary)" }}
         >
           {meta.notes}
         </p>
@@ -28,7 +28,7 @@ export function AntiSlopShowcase() {
           <article
             key={rule.id}
             className="rounded-[var(--gd-radius-8)] p-4"
-            style={{ background: "var(--gd-background-color-index-2)" }}
+            style={{ background: "var(--gd-bg-color-index-2)" }}
           >
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <code className="text-xs">{rule.id}</code>
@@ -44,7 +44,7 @@ export function AntiSlopShowcase() {
             {rule.notes ? (
               <p
                 className="mt-2 text-xs"
-                style={{ color: "var(--gd-text-color-secondary)" }}
+                style={{ color: "var(--gd-fg-color-secondary)" }}
               >
                 {rule.notes}
               </p>

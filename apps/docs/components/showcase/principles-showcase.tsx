@@ -26,7 +26,7 @@ export function PrinciplesShowcase() {
     <ShowcaseSection>
       <p
         className="mb-4 text-sm"
-        style={{ color: "var(--gd-text-color-secondary)" }}
+        style={{ color: "var(--gd-fg-color-secondary)" }}
       >
         Authoritative text lives in the repo-root DESIGN.md. The lists below
         match that file. Still open: questionable palette steps, the
@@ -38,7 +38,7 @@ export function PrinciplesShowcase() {
           <li
             key={item}
             className="flex gap-2 rounded-[var(--gd-radius-8)] p-3 text-sm"
-            style={{ background: "var(--gd-background-color-index-2)" }}
+            style={{ background: "var(--gd-bg-color-index-2)" }}
           >
             <Badge tone="ok">must</Badge>
             <span>{item}</span>
@@ -51,7 +51,7 @@ export function PrinciplesShowcase() {
           <li
             key={item}
             className="flex gap-2 rounded-[var(--gd-radius-8)] p-3 text-sm"
-            style={{ background: "var(--gd-background-color-index-2)" }}
+            style={{ background: "var(--gd-bg-color-index-2)" }}
           >
             <Badge tone="warn">must not</Badge>
             <span>{item}</span>

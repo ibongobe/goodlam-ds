@@ -38,16 +38,6 @@
   ],
   "dirtyColors": [
     {
-      "token": "color.green.950",
-      "hex": "#00190a",
-      "reasons": ["dark green shifts toward olive"]
-    },
-    {
-      "token": "color.green.975",
-      "hex": "#000d05",
-      "reasons": ["dark green shifts toward olive"]
-    },
-    {
       "token": "color.yellow.850",
       "hex": "#493c00",
       "reasons": ["dark yellow loses purity and shifts toward olive / brown"]

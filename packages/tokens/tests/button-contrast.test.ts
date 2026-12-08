@@ -75,7 +75,7 @@ describe("button labels on tinted fills (text-on-tinted-fill-aa)", () => {
   const doc = loadTokensDocument();
   for (const [theme, mode] of THEMES) {
     const table = merge(doc, theme, mode);
-    const page = color("background.color.default", table).rgb;
+    const page = color("bg.color.default", table).rgb;
     for (const type of TYPES) {
       const p = `button.${type}`;
       const fillTok = color(`${p}.background.color.default`, table);

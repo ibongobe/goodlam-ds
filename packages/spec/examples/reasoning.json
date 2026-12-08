@@ -103,7 +103,7 @@
       "id": "button-types-2026-12-03",
       "status": "accepted",
       "summary": "Button types primary, accent, secondary, outline, danger, ghost (t32u/t33u).",
-      "decision": "Type axis in the Figma Button set: Accent, Primary, Secondary, Outline, Danger, Ghost, each with 6 sizes and 7 states (252 variants). Hover and pressed use the shared state-layer overlay (0.13/0.18) with a per-type overlay color from the palette. Primary uses brand.color.default and text.color.on-brand (contrast computed by applyBrand). Outline uses border-width.1 with border color tokens. Danger uses color.red. Disabled and skeleton alias accent for every type. Focus ring tokens alias accent's.",
+      "decision": "Type axis in the Figma Button set: Accent, Primary, Secondary, Outline, Danger, Ghost, each with 6 sizes and 7 states (252 variants). Hover and pressed use the shared state-layer overlay (0.13/0.18) with a per-type overlay color from the palette. Primary uses brand.color.default and fg.color.on-brand (contrast computed by applyBrand). Outline uses border-width.1 with border color tokens. Danger uses color.red. Disabled and skeleton alias accent for every type. Focus ring tokens alias accent's.",
       "rationale": "Evgeny (t32u, t33u): add these variations from frame 36:6459. Only default states were drawn in the frame; hover, pressed, disabled values were read from his library variants and mapped to the nearest palette step; loading, skeleton and focus are derived from accent.",
       "appliesTo": ["tokens.layers.component", "figma", "components.json"],
       "notes": "Date: 2026-12-03."

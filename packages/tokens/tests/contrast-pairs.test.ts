@@ -20,17 +20,17 @@ const CONTRAST_PAIRS: Array<{
   minimum: number;
 }> = [
   {
-    foreground: "text.color.default",
-    background: "background.color.default",
+    foreground: "fg.color.default",
+    background: "bg.color.default",
     minimum: 4.5,
   },
   {
-    foreground: "text.color.default",
-    background: "background.color.subtle",
+    foreground: "fg.color.default",
+    background: "bg.color.subtle",
     minimum: 4.5,
   },
   {
-    foreground: "text.color.on-brand",
+    foreground: "fg.color.on-brand",
     background: "brand.color.default",
     minimum: 4.5,
   },

@@ -44,16 +44,27 @@ The same applies to drafts and marks: `draft`, `questionable`, `generated`, and 
 
 - Do not invent missing tokens or “improve” Figma values, questionable colors, or the high-contrast draft.
 - Do not hard-code hex, px, or font families in component styles when a token exists — or in order to avoid creating a token you were not asked to add.
-- Scenarios and screens: do not use base primitives (`color.green.500`, `size.16`) or the typography primitives directly; use a component or a role token. Component tokens themselves may alias base, role, or typography.
+- Scenarios and screens: do not use base primitives (`color.green.500`, `size.16`) or the base font primitives (`font.*`) directly; use a component, a role token, or the semantic typography tokens (`typography.style.*`, `typography.font.*`, t54u). Component tokens themselves may alias base, role, or typography.
 - Do not add decorative UI, extra states, or lorem-ipsum content that is not in `components.json`.
 - Do not copy rules from the separate Antislop product.
 - Do not change license, pricing, or public-repo decisions.
 - Do not put `var()` into CSS media queries for breakpoints; `@theme --breakpoint-*` values must be static lengths that match the tokens.
 
+## Role groups (t54u)
+
+- `bg.color.*` — backgrounds of layouts and surfaces when building screens and flows (`bg.color.default`, `index-0`…`index-4`, `subtle`, `inverse`, `transparent`).
+- `fg.color.*` — text and icons (`fg.color.default`, `secondary`, `muted`, `inverse`, `on-brand`, `brand`). `fg.color.brand` follows `brand.color.default`. A `bg` brand color may be added later if needed; it does not exist yet.
+- `brand.color.default` — the user-editable brand, by default Aqua (`{color.aqua.500}`, `#00a3b2`).
+- `fixed.color.dark` / `fixed.color.light` — colors that do not change with the theme or mode (`{color.neutral.1000}` / `{color.neutral.0}`).
+- `control.*`, `state-layer.*` — shared control metrics and state-layer opacities.
+- Font family, weight and size aliases (`typography.font.*`) and the composite text styles (`typography.style.<role>.<weight>`) live in the **typography** layer, not in role.
+
+Renamed in t54u: `background.color.*` → `bg.color.*`, `text.color.*` → `fg.color.*`, `text.font.*` → `typography.font.*`, `text.style.*` → `typography.style.*` (CSS `--gd-background-color-*` → `--gd-bg-color-*`, and so on).
+
 ## How to pick a token
 
 1. Prefer a **component** token if the component already has one (for example `button.accent.background.color.default`).
-2. Otherwise use a **role** token (for example `text.color.default`, `background.color.default`).
+2. Otherwise use a **role** token (for example `fg.color.default`, `bg.color.default`).
 3. In scenarios and screens, do not reach into **base** (`color.green.500`, `size.12`). A component token may alias base, role, or typography.
 4. If the name you want does not exist, stop and ask. Do not invent `brand.color.hover` or extra border-width steps.
 

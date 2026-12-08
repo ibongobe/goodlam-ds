@@ -28,7 +28,7 @@ export function AgentsShowcase() {
     <ShowcaseSection>
       <p
         className="mb-4 text-sm"
-        style={{ color: "var(--gd-text-color-secondary)" }}
+        style={{ color: "var(--gd-fg-color-secondary)" }}
       >
         Authoritative text lives in the repo-root AGENTS.md. Feedback will use
         GitHub Issue templates in .github/ISSUE_TEMPLATE (bug, component
@@ -40,7 +40,7 @@ export function AgentsShowcase() {
           <article
             key={item.title}
             className="rounded-[var(--gd-radius-8)] p-4"
-            style={{ background: "var(--gd-background-color-index-2)" }}
+            style={{ background: "var(--gd-bg-color-index-2)" }}
           >
             <div className="mb-2">
               <Badge tone="ok">{item.title}</Badge>

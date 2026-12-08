@@ -7,7 +7,7 @@ import { ButtonAntiPatterns, ButtonUsageRules } from "./button-usage";
 import { RulesDownload } from "./rules-download";
 import { Badge, ShowcaseSection } from "./ui";
 
-const muted = { color: "var(--gd-text-color-secondary)" };
+const muted = { color: "var(--gd-fg-color-secondary)" };
 
 const PROPS: Array<[string, string, string, string]> = [
   [
@@ -72,6 +72,13 @@ const PROPS: Array<[string, string, string, string]> = [
   ],
 ];
 
+const BG_SHADES: Array<[string, string]> = [
+  ["bg.color.index-0", "var(--gd-bg-color-index-0)"],
+  ["bg.color.default", "var(--gd-bg-color-default)"],
+  ["bg.color.index-2", "var(--gd-bg-color-index-2)"],
+  ["bg.color.index-4", "var(--gd-bg-color-index-4)"],
+];
+
 const USAGE = `import { Button } from "@goodlam/react";
 
 <div style={{ display: "flex", gap: "var(--gd-button-group-gap-40)" }}>
@@ -115,7 +122,7 @@ export function ButtonShowcase() {
       <ShowcaseSection title="Code">
         <pre
           className="overflow-x-auto rounded-[var(--gd-radius-10)] p-4 text-xs leading-5"
-          style={{ background: "var(--gd-background-color-index-4)" }}
+          style={{ background: "var(--gd-bg-color-index-4)" }}
         >
           <code>{USAGE}</code>
         </pre>
@@ -137,7 +144,7 @@ export function ButtonShowcase() {
                 <tr
                   key={name}
                   className="border-t align-top"
-                  style={{ borderColor: "var(--gd-background-color-index-4)" }}
+                  style={{ borderColor: "var(--gd-bg-color-index-4)" }}
                 >
                   <td className="py-2 pr-4 font-mono text-xs">{name}</td>
                   <td className="py-2 pr-4 font-mono text-xs">{type}</td>
@@ -147,6 +154,34 @@ export function ButtonShowcase() {
               ))}
             </tbody>
           </table>
+        </div>
+      </ShowcaseSection>
+
+      <ShowcaseSection title="Secondary on background shades">
+        <p className="mb-4 text-sm" style={muted}>
+          The secondary fill is translucent: neutral 500 with alpha (
+          <code>button.secondary.background.color.default</code> →{" "}
+          <code>color.neutral-alpha.15</code> in light, <code>.32</code> in
+          dark, <code>.40</code> in dark high contrast). On the default page
+          background it matches the previous solid fill; on other shades it
+          keeps the same relative tone.
+        </p>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          {BG_SHADES.map(([name, bg]) => (
+            <div
+              key={name}
+              className="flex flex-col items-start gap-3 rounded-[var(--gd-radius-10)] border p-4"
+              style={{
+                background: bg,
+                borderColor: "var(--gd-bg-color-index-4)",
+              }}
+            >
+              <code className="text-xs" style={muted}>
+                {name}
+              </code>
+              <Button variant="secondary">Secondary</Button>
+            </div>
+          ))}
         </div>
       </ShowcaseSection>
 

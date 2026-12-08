@@ -3,11 +3,11 @@
   "$description": "Dark theme / base mode. Matches Figma color mode night.",
   "layers": {
     "role": {
-      "background": {
+      "bg": {
         "color": {
           "default": {
             "$type": "color",
-            "$value": "{background.color.index-1}",
+            "$value": "{bg.color.index-1}",
             "$description": "Default page background in night — bg/index-1 (#0c0c0d).",
             "$extensions": {
               "com.goodlam": {
@@ -73,7 +73,7 @@
           }
         }
       },
-      "text": {
+      "fg": {
         "color": {
           "default": {
             "$type": "color",
@@ -233,8 +233,8 @@
             "color": {
               "default": {
                 "$type": "color",
-                "$value": "{color.neutral.800}",
-                "$description": "background color default (t32u).",
+                "$value": "{color.neutral-alpha.32}",
+                "$description": "Translucent fill: neutral 500 at 32% alpha. On this theme's default background it matches the previous solid neutral.800 (t56u).",
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",

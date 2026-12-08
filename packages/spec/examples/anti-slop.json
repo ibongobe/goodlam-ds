@@ -59,9 +59,9 @@
       "id": "brand-through-role-only",
       "status": "accepted",
       "severity": "error",
-      "summary": "User-facing brand color is brand.color.default in the role layer. Components must not point at color.green.500 or another base swatch to represent the brand.",
+      "summary": "User-facing brand color is brand.color.default in the role layer. Components must not point at color.aqua.500 or another base swatch to represent the brand.",
       "appliesTo": ["tokens", "components", "agents"],
-      "notes": "The default alias is color.green.500 and is user-editable at the role token."
+      "notes": "The default alias is color.aqua.500 (Aqua, t54u) and is user-editable at the role token."
     },
     {
       "id": "do-not-copy-antislop-product",

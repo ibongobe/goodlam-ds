@@ -7,7 +7,7 @@ export function BorderShowcase() {
     <ShowcaseSection>
       <p
         className="mb-4 text-sm"
-        style={{ color: "var(--gd-text-color-secondary)" }}
+        style={{ color: "var(--gd-fg-color-secondary)" }}
       >
         Generated border-width scale: 0, 1, 2, 4, 8 px. 0, 2, 4, and 8 alias the
         size token of the same number. 1 is a hairline literal — the size scale
@@ -26,14 +26,14 @@ export function BorderShowcase() {
             </div>
             <div
               className="flex h-10 flex-1 items-center rounded-[var(--gd-radius-4)] px-3"
-              style={{ background: "var(--gd-background-color-index-2)" }}
+              style={{ background: "var(--gd-bg-color-index-2)" }}
             >
               <div
                 className="w-full rounded-[var(--gd-radius-4)]"
                 style={{
-                  background: "var(--gd-background-color-default)",
+                  background: "var(--gd-bg-color-default)",
                   borderStyle: "solid",
-                  borderColor: "var(--gd-text-color-default)",
+                  borderColor: "var(--gd-fg-color-default)",
                   borderWidth: `var(${item.cssVar})`,
                   minHeight: "1.5rem",
                 }}

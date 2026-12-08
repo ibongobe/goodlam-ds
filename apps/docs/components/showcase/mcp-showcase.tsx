@@ -36,7 +36,7 @@ export function McpShowcase() {
     <ShowcaseSection>
       <p
         className="mb-4 text-sm"
-        style={{ color: "var(--gd-text-color-secondary)" }}
+        style={{ color: "var(--gd-fg-color-secondary)" }}
       >
         Both the MCP server (@goodlam/mcp, official TypeScript SDK, stdio) and
         the Agent Skill (skills/goodlam-ds/SKILL.md) live in core. They read the
@@ -53,7 +53,7 @@ export function McpShowcase() {
           <article
             key={tool.name}
             className="rounded-[var(--gd-radius-8)] p-4"
-            style={{ background: "var(--gd-background-color-index-2)" }}
+            style={{ background: "var(--gd-bg-color-index-2)" }}
           >
             <div className="mb-2">
               <code className="text-xs">{tool.name}</code>

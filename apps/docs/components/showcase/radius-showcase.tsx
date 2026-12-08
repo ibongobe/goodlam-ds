@@ -6,7 +6,7 @@ export function RadiusShowcase() {
     <ShowcaseSection>
       <p
         className="mb-4 text-sm"
-        style={{ color: "var(--gd-text-color-secondary)" }}
+        style={{ color: "var(--gd-fg-color-secondary)" }}
       >
         Radii from the JSON. 38 is an exception and is kept. 28 was filled in to
         follow the size scale. 9999 is <code>radius.full</code>. Smooth corners

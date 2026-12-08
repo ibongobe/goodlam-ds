@@ -31,7 +31,7 @@ The `theme` axis is `light` | `dark`. The `mode` axis is `base` | `high-contrast
 
 - **base** — primitives (palette, size, radius, border-width, breakpoints, font family and weight, shadows). Theme-independent.
 - **typography** — the type scale by role: `typography.size`, `typography.line-height`, `typography.gap`, `letter-spacing` (`tokens/typography.tokens.json`). Aliases base. Only display and heading roles adapt across desktop/tablet/mobile.
-- **role** — semantics. This is where the swappable `brand.color.default` lives (`$extensions.com.goodlam.userEditable: true`), aliased by default to `color.green.500`. Brand hover was not defined in this Figma intake, so there is no `brand.color.hover` token. Names are long and specific, in the Pajamas style: `text.color.default`, `background.color.subtle`. They are easier to search for in code.
+- **role** — semantics. This is where the swappable `brand.color.default` lives (`$extensions.com.goodlam.userEditable: true`), aliased by default to `color.aqua.500` (Aqua `#00a3b2`, t54u). Brand hover was not defined in this Figma intake, so there is no `brand.color.hover` token. Names are long and specific, in the Pajamas style: `fg.color.default`, `bg.color.subtle`. They are easier to search for in code.
 - **component** — Button bindings, also with long names: `button.accent.background.color.hover`. Component tokens **alias base or role** (decision change 2026-12-03, t27u/t28u; they used to alias role only). The validator checks that component tokens are aliases, never raw values. Role tokens are scenario tokens (backgrounds, foregrounds, brand) and alias base. Scenarios and screens use components or role tokens only, never base directly (rule `scenarios-must-not-use-base`, checked by the MCP `check_violations` tool with `scope: scenario`).
 
 In Figma these are four Variables collections (`base` / `typography` / `role` / `components`). The Component collection is hidden from library publishing (`hiddenFromPublishing`) so designers in projects do not see extra component variables. The mapping is recorded in the manifest (`collections.*.figma`).
@@ -42,18 +42,18 @@ In Figma these are four Variables collections (`base` / `typography` / `role` / 
 - Five weights: `font.weight.light|regular|medium|semibold|bold` (300–700).
 - 12 roles with adaptive `typography.size.*` and `typography.line-height.*` (desktop / tablet / mobile from the `.typography` variables). Adaptivity lives in `$extensions.com.goodlam.viewport`. The typography mapping is accepted: mobile < 768, tablet 768–1023, desktop ≥ 1024. The underlying breakpoint scale is the Tailwind set (sm 640, md 768, lg 1024, xl 1280, 2xl 1536).
 - Tracking is the `letter-spacing.*` tokens of type `number`: a percent of the font size (as in Figma). In CSS this is `em` (`-2.3` → `-0.023em`).
-- Composite styles `text.style.{role}.{weight}` — official DTCG `typography` (12 roles × 5 weights).
+- Composite styles `typography.style.{role}.{weight}` — official DTCG `typography` (12 roles × 5 weights).
 - `rules.json` holds the accepted pairing rules (display/heading + `body-primary` medium), adaptive gaps from board 19:87, and the scale formulas. Details are in [07](07-token-scales-and-modes.md).
 
 ### Themes and brand
 
 Themes: `light` and `dark`. Display modes: **base** and **high-contrast** (a draft, generated from contrast rules). Collection values correspond to light / base (Figma day); the other combinations supply overrides. Neutral comes from Figma variables; discrepancies with the board are listed in [07](07-token-scales-and-modes.md) and in `figma-intake-notes.md`.
 
-`text.color.on-brand` in JSON is only a fallback until the runtime calculation (black, because on `#00fb64` it contrasts better than white). On-brand text color is computed by `applyBrand` (see [05](05-codegen.md)).
+`fg.color.on-brand` in JSON is only a fallback until the runtime calculation (black, because on Aqua `#00a3b2` it contrasts better than white: 6.9:1 against 3.0:1). On-brand text color is computed by `applyBrand` (see [05](05-codegen.md)).
 
 RTL: recorded in 0.1. The strategy in `meta.rtl` is CSS logical properties. Spacing tokens are named `padding-inline` / `padding-block`.
 
-The base green in base is kept as `#00fb64`. The brand is set in role.
+Base holds the Aqua scale (brand source) and the Green scale, both taken from the Figma palette (t54u: green 500 is now `#00cc3d`). The brand is set in role.
 
 ### Sync with Figma
 

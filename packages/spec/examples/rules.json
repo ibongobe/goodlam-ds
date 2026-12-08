@@ -453,7 +453,7 @@
       "status": "accepted",
       "severity": "error",
       "kind": "contrast",
-      "summary": "The pairs text.color.default on background.color.default and subtle, text.color.on-brand on brand.color.default, and the matching accent-button pairs must meet WCAG 2 of at least 4.5:1 in every theme × mode combination. High contrast targets 7:1 for primary text (draft).",
+      "summary": "The pairs fg.color.default on bg.color.default and subtle, fg.color.on-brand on brand.color.default, and the matching accent-button pairs must meet WCAG 2 of at least 4.5:1 in every theme × mode combination. High contrast targets 7:1 for primary text (draft).",
       "appliesTo": ["tokens", "packages/tokens"],
       "notes": "On-brand text color is computed by applyBrand: black or white, whichever is more contrasty. In dark + base the brand is softened if its contrast against the canvas is above 10:1; in high contrast there is no softening."
     },

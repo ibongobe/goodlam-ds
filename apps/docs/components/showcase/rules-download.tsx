@@ -8,11 +8,11 @@ export function RulesDownload({ rulesPage = true }: { rulesPage?: boolean }) {
   return (
     <div
       className="gd-showcase mt-4 flex flex-wrap items-center gap-3 rounded-[var(--gd-radius-12)] border p-4"
-      style={{ borderColor: "var(--gd-background-color-index-4)" }}
+      style={{ borderColor: "var(--gd-bg-color-index-4)" }}
     >
       <div className="mr-auto text-sm">
         <div className="font-semibold">Rules for agents</div>
-        <div style={{ color: "var(--gd-text-color-secondary)" }}>
+        <div style={{ color: "var(--gd-fg-color-secondary)" }}>
           Placement rules: allowed, forbidden (STRICT) and anti-patterns. Give
           the .md to your coding agent; the JSON is its machine mirror for MCP.
         </div>

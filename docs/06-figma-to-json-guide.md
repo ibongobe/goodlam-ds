@@ -23,7 +23,7 @@ In Figma one variable collection = one set of modes. Two independent “theme”
 
 Theme (light/dark, in Figma — day/night) and display mode (base / high-contrast) are different axes. High contrast in the JSON was generated automatically and is marked as a draft; it is not in Figma yet. System `prefers-contrast: more` is picked up in CSS if the page itself has not set a mode. Inclusive modes can later be added to the mode axis.
 
-Role and component variable names are **long and specific**, in the Pajamas style: they are easier to search for in code. In Figma, groups are separated by `/`, in JSON by `.` (`text/color/default` → `text.color.default`).
+Role and component variable names are **long and specific**, in the Pajamas style: they are easier to search for in code. In Figma, groups are separated by `/`, in JSON by `.` (`fg/color/default` → `fg.color.default`).
 
 ### 1. Base (primitives)
 
@@ -47,8 +47,8 @@ Four modes, left to right (the first is the default mode):
 
 Here are the semantic colors and role proxies that components alias:
 
-- background: `background/color/default`, `background/color/subtle`;
-- text: `text/color/default`;
+- background: `bg/color/default`, `bg/color/subtle`;
+- text: `fg/color/default`;
 - border and focus: `border/color/default`, `focus/ring/color/default`;
 - **brand and its hover**: `brand/color/default`, `brand/color/hover`;
 - typography and controls (role proxies kept from the intake): `text/font/size/sm`, `control/border/radius`, and so on. Since 2026-12-03 components alias `base` or `role` variables; scenarios and screens use components or role variables, never `base`.
@@ -57,7 +57,7 @@ The brand variable: `brand/color/default`. This is the one that can later be cha
 
 Hover: a separate `brand/color/hover` variable **in all four modes**. You set it in Figma; the code does not compute it with a formula.
 
-**Do not set by hand** the on-brand text color (`text/color/on-brand` or an equivalent) as a source of truth. In a product it is computed automatically: black or white, whichever contrasts better against the actual fill. If such a variable is needed for a Figma mock, it is only a preview; it is not a source of truth in the source of truth.
+**Do not set by hand** the on-brand text color (`fg/color/on-brand` or an equivalent) as a source of truth. In a product it is computed automatically: black or white, whichever contrasts better against the actual fill. If such a variable is needed for a Figma mock, it is only a preview; it is not a source of truth in the source of truth.
 
 In the dark theme a product may slightly soften the user’s brand if it glows too brightly on a dark canvas (the rule and the numbers are in document 05). In High mode this softening is not applied. For the palette in Figma, draw the colors as they are; softening is runtime behaviour for a user color, not a replacement of your modes.
 
@@ -149,8 +149,8 @@ For a start, built-in Figma export and import are enough. Tokens Studio is for w
 | Role, Light High Contrast / Dark Base / Dark High Contrast | `tokens/themes/light-high-contrast.tokens.json` / `dark-base.tokens.json` / `dark-high-contrast.tokens.json` |
 | Component collection, hidden from publishing | `tokens/components.tokens.json` |
 | `color/neutral/900` | `color.neutral.900` |
-| `text/color/default` | `text.color.default` |
-| `background/color/subtle` | `background.color.subtle` |
+| `fg/color/default` | `fg.color.default` |
+| `bg/color/subtle` | `bg.color.subtle` |
 | `brand/color/default` | `brand.color.default` (swappable brand) |
 | `brand/color/hover` | `brand.color.hover` (you set it, in every mode) |
 | `button/primary/background/color/hover` | `button.accent.background.color.hover` |

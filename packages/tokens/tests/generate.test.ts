@@ -41,7 +41,7 @@ describe("token codegen proof", () => {
     expect(css).toContain("--gd-border-width-8:");
     expect(css).not.toContain("draft breakpoints");
     expect(css).toContain("--gd-shadow-drop-1:");
-    expect(css).toContain("--gd-text-style-display-xl-regular:");
+    expect(css).toContain("--gd-typography-style-display-xl-regular:");
     expect(css).toContain("--gd-letter-spacing-display-xl:");
     expect(css).toContain("--gd-brand-used:");
     expect(css).not.toContain("color-mix(");

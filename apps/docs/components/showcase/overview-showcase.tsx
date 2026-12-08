@@ -5,10 +5,7 @@ export function OverviewShowcase() {
   const roles = typographyRoles();
   return (
     <div className="gd-showcase">
-      <p
-        className="text-sm"
-        style={{ color: "var(--gd-text-color-secondary)" }}
-      >
+      <p className="text-sm" style={{ color: "var(--gd-fg-color-secondary)" }}>
         The showcase reads tokens from the `@goodlam/spec` JSON and CSS from
         `@goodlam/tokens`. Values on these pages are not copied by hand. The
         theme, display mode, and viewport controls above apply to the whole
@@ -37,7 +34,7 @@ export function OverviewShowcase() {
           className="inline-flex items-center gap-3 rounded-[var(--gd-radius-16)] px-4 py-3"
           style={{
             background: "var(--gd-brand-color-default)",
-            color: "var(--gd-text-color-on-brand)",
+            color: "var(--gd-fg-color-on-brand)",
             boxShadow: "var(--gd-shadow-drop-3)",
           }}
         >
@@ -46,11 +43,11 @@ export function OverviewShowcase() {
         </div>
         <p
           className="mt-3 text-sm"
-          style={{ color: "var(--gd-text-color-secondary)" }}
+          style={{ color: "var(--gd-fg-color-secondary)" }}
         >
-          In base, green stays `#00fb64`. The user can change the brand. In the
-          dark base theme a brand that is too contrasty is softened; in high
-          contrast it is not.
+          By default the brand is Aqua `#00a3b2` (color.aqua.500). The user can
+          change the brand. In the dark base theme a brand that is too contrasty
+          is softened; in high contrast it is not.
         </p>
       </ShowcaseSection>
     </div>

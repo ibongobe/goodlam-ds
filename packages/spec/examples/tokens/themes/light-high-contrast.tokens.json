@@ -641,7 +641,7 @@
       }
     },
     "role": {
-      "background": {
+      "bg": {
         "color": {
           "default": {
             "$type": "color",
@@ -717,7 +717,7 @@
           }
         }
       },
-      "text": {
+      "fg": {
         "color": {
           "default": {
             "$type": "color",

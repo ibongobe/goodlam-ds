@@ -6,7 +6,7 @@ export function ShadowShowcase() {
     <ShowcaseSection>
       <p
         className="mb-4 text-sm"
-        style={{ color: "var(--gd-text-color-secondary)" }}
+        style={{ color: "var(--gd-fg-color-secondary)" }}
       >
         Geometry comes from Figma. In base mode the alpha is raised by one step
         on the opacity scale; in high contrast it is raised by one more. Use the
@@ -15,7 +15,7 @@ export function ShadowShowcase() {
       <div
         className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3"
         style={{
-          background: "var(--gd-background-color-index-2)",
+          background: "var(--gd-bg-color-index-2)",
           padding: 24,
           borderRadius: "var(--gd-radius-16)",
         }}
@@ -25,7 +25,7 @@ export function ShadowShowcase() {
             key={item.name}
             className="flex h-28 items-center justify-center rounded-[var(--gd-radius-16)]"
             style={{
-              background: "var(--gd-background-color-default)",
+              background: "var(--gd-bg-color-default)",
               boxShadow: `var(${item.cssVar})`,
             }}
           >

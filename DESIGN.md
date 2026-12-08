@@ -13,13 +13,24 @@ This document records accepted design principles. Details of scales, intake mark
 
 ## Token layers
 
-Three layers, with long, specific names (for example `text.color.default`, `button.accent.background.color.default`):
+Three layers, with long, specific names (for example `fg.color.default`, `button.accent.background.color.default`):
 
 1. **base** — primitives (palette, size, radius, border-width, breakpoints, font, shadows). Theme-independent.
-2. **role** — semantic tokens, including the user-editable brand color (`brand.color.default`, default `{color.green.500}`).
+2. **role** — semantic tokens, including the user-editable brand color (`brand.color.default`, default `{color.aqua.500}`).
 3. **component** — bindings for a component. Hidden from Figma library publishing.
 
-A `typography` layer holds the type scale (size, line height, gap, tracking; only display and heading roles adapt by viewport). Role tokens (scenarios: backgrounds, foregrounds, brand) alias base or typography. A component token aliases a **base**, **role**, or **typography** token (or another component token) and never holds a raw value. Scenarios and screens use components or role tokens only, never base tokens directly. *Decision change 2026-12-03 (t27u, clarified t28u): this replaces the earlier rule “components alias role only, never base.”*
+A `typography` layer holds the type scale (size, line height, gap, tracking; only display and heading roles adapt by viewport), the font family/weight/size aliases and the composite text styles. Role tokens (scenarios: bg, fg, brand, fixed) alias base, typography, or another role token. A component token aliases a **base**, **role**, or **typography** token (or another component token) and never holds a raw value. Scenarios and screens use components or role tokens only, never base tokens directly. *Decision change 2026-12-03 (t27u, clarified t28u): this replaces the earlier rule “components alias role only, never base.”*
+
+## Role groups (t54u)
+
+- `bg.color.*` — backgrounds of layouts and surfaces when building screens and flows (`bg.color.default`, `index-0`…`index-4`, `subtle`, `inverse`, `transparent`).
+- `fg.color.*` — text and icons (`fg.color.default`, `secondary`, `muted`, `inverse`, `on-brand`, `brand`). `fg.color.brand` follows `brand.color.default`. A `bg` brand color may be added later if needed; it does not exist yet.
+- `brand.color.default` — the user-editable brand, by default Aqua (`{color.aqua.500}`, `#00a3b2`).
+- `fixed.color.dark` / `fixed.color.light` — colors that do not change with the theme or mode (`{color.neutral.1000}` / `{color.neutral.0}`).
+- `control.*`, `state-layer.*` — shared control metrics and state-layer opacities.
+- Font family, weight and size aliases (`typography.font.*`) and the composite text styles (`typography.style.<role>.<weight>`) live in the **typography** layer, not in role.
+
+Renamed in t54u: `background.color.*` → `bg.color.*`, `text.color.*` → `fg.color.*`, `text.font.*` → `typography.font.*`, `text.style.*` → `typography.style.*` (CSS `--gd-background-color-*` → `--gd-bg-color-*`, and so on).
 
 ## Color, type, and scales
 
@@ -53,7 +64,7 @@ RTL is in v0. Use CSS logical properties (`padding-inline`, `margin-block`, `ins
 ## Must not
 
 - Do not invent tokens, colors, type sizes, copy, or component states that are not in the source of truth.
-- In scenarios and screens, do not use base tokens (or typography primitives) directly: use components or role tokens. Component tokens may alias base, role, or typography.
+- In scenarios and screens, do not use base tokens (including the `font.*` primitives) directly: use components, role tokens, or the semantic typography tokens (`typography.style.*`, `typography.font.*`). Component tokens may alias base, role, or typography.
 - Do not treat high contrast, questionable palette steps, or placeholder control paddings as final.
 - Do not “fix” muddy colors or rewrite Figma tables to fit a formula.
 - Do not add `brand.color.hover` (explicitly not needed at this foundation stage).

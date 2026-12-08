@@ -18,7 +18,7 @@ html > body[data-scroll-locked] {
 
 .gd-showcase {
   font-family: var(--gd-font-family-sans);
-  color: var(--gd-text-color-default);
+  color: var(--gd-fg-color-default);
 }
 
 .gd-smooth-corners {

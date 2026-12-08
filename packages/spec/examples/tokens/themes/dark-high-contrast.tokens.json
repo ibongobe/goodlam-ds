@@ -641,7 +641,7 @@
       }
     },
     "role": {
-      "background": {
+      "bg": {
         "color": {
           "default": {
             "$type": "color",
@@ -717,7 +717,7 @@
           }
         }
       },
-      "text": {
+      "fg": {
         "color": {
           "default": {
             "$type": "color",
@@ -882,8 +882,8 @@
             "color": {
               "default": {
                 "$type": "color",
-                "$value": "{color.neutral.800}",
-                "$description": "background color default (t32u).",
+                "$value": "{color.neutral-alpha.40}",
+                "$description": "Translucent fill: neutral 500 at 40% alpha. On this theme's default background it matches the previous solid neutral.800 (t56u).",
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
@@ -898,7 +898,7 @@
               "default": {
                 "$type": "color",
                 "$value": "{color.neutral.25}",
-                "$description": "Secondary label in dark high contrast. The draft role text.color.default (neutral.300) fails 4.5:1 on the pressed fill, so the label takes the nearest passing step (rule text-on-tinted-fill-aa, t34u).",
+                "$description": "Secondary label in dark high contrast. The draft role fg.color.default (neutral.300) fails 4.5:1 on the pressed fill, so the label takes the nearest passing step (rule text-on-tinted-fill-aa, t34u).",
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",

@@ -556,6 +556,1093 @@
           }
         }
       }
+    },
+    "font": {
+      "family": {
+        "sans": {
+          "$type": "fontFamily",
+          "$value": "{font.family.sans}",
+          "$description": "Sans family (Inter).",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        }
+      },
+      "weight": {
+        "medium": {
+          "$type": "fontWeight",
+          "$value": "{font.weight.medium}",
+          "$description": "Semantic medium weight.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        }
+      },
+      "size": {
+        "sm": {
+          "$type": "dimension",
+          "$value": "{typography.size.body-secondary}",
+          "$description": "Compact text size, matches body-secondary (14px on desktop).",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "figma-variable",
+              "layer": "typography"
+            }
+          }
+        }
+      }
+    },
+    "style": {
+      "display-xl": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-xl}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.display-xl}",
+            "lineHeight": "{typography.line-height.display-xl}"
+          },
+          "$description": "display-xl / light style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-xl}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.display-xl}",
+            "lineHeight": "{typography.line-height.display-xl}"
+          },
+          "$description": "display-xl / regular style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-xl}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.display-xl}",
+            "lineHeight": "{typography.line-height.display-xl}"
+          },
+          "$description": "display-xl / medium style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-xl}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.display-xl}",
+            "lineHeight": "{typography.line-height.display-xl}"
+          },
+          "$description": "display-xl / semibold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-xl}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.display-xl}",
+            "lineHeight": "{typography.line-height.display-xl}"
+          },
+          "$description": "display-xl / bold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        }
+      },
+      "display-lg": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-lg}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.display-lg}",
+            "lineHeight": "{typography.line-height.display-lg}"
+          },
+          "$description": "display-lg / light style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-lg}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.display-lg}",
+            "lineHeight": "{typography.line-height.display-lg}"
+          },
+          "$description": "display-lg / regular style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-lg}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.display-lg}",
+            "lineHeight": "{typography.line-height.display-lg}"
+          },
+          "$description": "display-lg / medium style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-lg}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.display-lg}",
+            "lineHeight": "{typography.line-height.display-lg}"
+          },
+          "$description": "display-lg / semibold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-lg}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.display-lg}",
+            "lineHeight": "{typography.line-height.display-lg}"
+          },
+          "$description": "display-lg / bold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        }
+      },
+      "display-md": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-md}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.display-md}",
+            "lineHeight": "{typography.line-height.display-md}"
+          },
+          "$description": "display-md / light style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-md}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.display-md}",
+            "lineHeight": "{typography.line-height.display-md}"
+          },
+          "$description": "display-md / regular style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-md}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.display-md}",
+            "lineHeight": "{typography.line-height.display-md}"
+          },
+          "$description": "display-md / medium style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-md}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.display-md}",
+            "lineHeight": "{typography.line-height.display-md}"
+          },
+          "$description": "display-md / semibold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-md}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.display-md}",
+            "lineHeight": "{typography.line-height.display-md}"
+          },
+          "$description": "display-md / bold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        }
+      },
+      "display-sm": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-sm}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.display-sm}",
+            "lineHeight": "{typography.line-height.display-sm}"
+          },
+          "$description": "display-sm / light style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-sm}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.display-sm}",
+            "lineHeight": "{typography.line-height.display-sm}"
+          },
+          "$description": "display-sm / regular style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-sm}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.display-sm}",
+            "lineHeight": "{typography.line-height.display-sm}"
+          },
+          "$description": "display-sm / medium style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-sm}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.display-sm}",
+            "lineHeight": "{typography.line-height.display-sm}"
+          },
+          "$description": "display-sm / semibold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.display-sm}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.display-sm}",
+            "lineHeight": "{typography.line-height.display-sm}"
+          },
+          "$description": "display-sm / bold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        }
+      },
+      "heading-xl": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-xl}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.heading-xl}",
+            "lineHeight": "{typography.line-height.heading-xl}"
+          },
+          "$description": "heading-xl / light style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-xl}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.heading-xl}",
+            "lineHeight": "{typography.line-height.heading-xl}"
+          },
+          "$description": "heading-xl / regular style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-xl}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.heading-xl}",
+            "lineHeight": "{typography.line-height.heading-xl}"
+          },
+          "$description": "heading-xl / medium style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-xl}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.heading-xl}",
+            "lineHeight": "{typography.line-height.heading-xl}"
+          },
+          "$description": "heading-xl / semibold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-xl}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.heading-xl}",
+            "lineHeight": "{typography.line-height.heading-xl}"
+          },
+          "$description": "heading-xl / bold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        }
+      },
+      "heading-lg": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-lg}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.heading-lg}",
+            "lineHeight": "{typography.line-height.heading-lg}"
+          },
+          "$description": "heading-lg / light style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-lg}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.heading-lg}",
+            "lineHeight": "{typography.line-height.heading-lg}"
+          },
+          "$description": "heading-lg / regular style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-lg}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.heading-lg}",
+            "lineHeight": "{typography.line-height.heading-lg}"
+          },
+          "$description": "heading-lg / medium style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-lg}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.heading-lg}",
+            "lineHeight": "{typography.line-height.heading-lg}"
+          },
+          "$description": "heading-lg / semibold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-lg}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.heading-lg}",
+            "lineHeight": "{typography.line-height.heading-lg}"
+          },
+          "$description": "heading-lg / bold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        }
+      },
+      "heading-md": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-md}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.heading-md}",
+            "lineHeight": "{typography.line-height.heading-md}"
+          },
+          "$description": "heading-md / light style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-md}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.heading-md}",
+            "lineHeight": "{typography.line-height.heading-md}"
+          },
+          "$description": "heading-md / regular style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-md}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.heading-md}",
+            "lineHeight": "{typography.line-height.heading-md}"
+          },
+          "$description": "heading-md / medium style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-md}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.heading-md}",
+            "lineHeight": "{typography.line-height.heading-md}"
+          },
+          "$description": "heading-md / semibold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.heading-md}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.heading-md}",
+            "lineHeight": "{typography.line-height.heading-md}"
+          },
+          "$description": "heading-md / bold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        }
+      },
+      "body-marketing": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-marketing}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.body-marketing}",
+            "lineHeight": "{typography.line-height.body-marketing}"
+          },
+          "$description": "body-marketing / light style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-marketing}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.body-marketing}",
+            "lineHeight": "{typography.line-height.body-marketing}"
+          },
+          "$description": "body-marketing / regular style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-marketing}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.body-marketing}",
+            "lineHeight": "{typography.line-height.body-marketing}"
+          },
+          "$description": "body-marketing / medium style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-marketing}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.body-marketing}",
+            "lineHeight": "{typography.line-height.body-marketing}"
+          },
+          "$description": "body-marketing / semibold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-marketing}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.body-marketing}",
+            "lineHeight": "{typography.line-height.body-marketing}"
+          },
+          "$description": "body-marketing / bold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        }
+      },
+      "body-primary": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-primary}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.body-primary}",
+            "lineHeight": "{typography.line-height.body-primary}"
+          },
+          "$description": "body-primary / light style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-primary}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.body-primary}",
+            "lineHeight": "{typography.line-height.body-primary}"
+          },
+          "$description": "body-primary / regular style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-primary}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.body-primary}",
+            "lineHeight": "{typography.line-height.body-primary}"
+          },
+          "$description": "body-primary / medium style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-primary}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.body-primary}",
+            "lineHeight": "{typography.line-height.body-primary}"
+          },
+          "$description": "body-primary / semibold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-primary}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.body-primary}",
+            "lineHeight": "{typography.line-height.body-primary}"
+          },
+          "$description": "body-primary / bold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        }
+      },
+      "body-secondary": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-secondary}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.body-secondary}",
+            "lineHeight": "{typography.line-height.body-secondary}"
+          },
+          "$description": "body-secondary / light style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-secondary}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.body-secondary}",
+            "lineHeight": "{typography.line-height.body-secondary}"
+          },
+          "$description": "body-secondary / regular style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-secondary}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.body-secondary}",
+            "lineHeight": "{typography.line-height.body-secondary}"
+          },
+          "$description": "body-secondary / medium style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-secondary}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.body-secondary}",
+            "lineHeight": "{typography.line-height.body-secondary}"
+          },
+          "$description": "body-secondary / semibold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-secondary}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.body-secondary}",
+            "lineHeight": "{typography.line-height.body-secondary}"
+          },
+          "$description": "body-secondary / bold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        }
+      },
+      "body-small": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-small}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.body-small}",
+            "lineHeight": "{typography.line-height.body-small}"
+          },
+          "$description": "body-small / light style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-small}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.body-small}",
+            "lineHeight": "{typography.line-height.body-small}"
+          },
+          "$description": "body-small / regular style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-small}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.body-small}",
+            "lineHeight": "{typography.line-height.body-small}"
+          },
+          "$description": "body-small / medium style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-small}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.body-small}",
+            "lineHeight": "{typography.line-height.body-small}"
+          },
+          "$description": "body-small / semibold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-small}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.body-small}",
+            "lineHeight": "{typography.line-height.body-small}"
+          },
+          "$description": "body-small / bold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        }
+      },
+      "body-micro": {
+        "light": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-micro}",
+            "fontWeight": "{font.weight.light}",
+            "letterSpacing": "{letter-spacing.body-micro}",
+            "lineHeight": "{typography.line-height.body-micro}"
+          },
+          "$description": "body-micro / light style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-micro}",
+            "fontWeight": "{font.weight.regular}",
+            "letterSpacing": "{letter-spacing.body-micro}",
+            "lineHeight": "{typography.line-height.body-micro}"
+          },
+          "$description": "body-micro / regular style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-micro}",
+            "fontWeight": "{font.weight.medium}",
+            "letterSpacing": "{letter-spacing.body-micro}",
+            "lineHeight": "{typography.line-height.body-micro}"
+          },
+          "$description": "body-micro / medium style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-micro}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.body-micro}",
+            "lineHeight": "{typography.line-height.body-micro}"
+          },
+          "$description": "body-micro / semibold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        },
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{typography.size.body-micro}",
+            "fontWeight": "{font.weight.bold}",
+            "letterSpacing": "{letter-spacing.body-micro}",
+            "lineHeight": "{typography.line-height.body-micro}"
+          },
+          "$description": "body-micro / bold style. Adaptive size and line height live in typography.size/line-height.",
+          "$extensions": {
+            "com.goodlam": {
+              "source": "decision-t16u",
+              "layer": "typography"
+            }
+          }
+        }
+      }
     }
   },
   "letter-spacing": {

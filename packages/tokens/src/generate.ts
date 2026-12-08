@@ -29,7 +29,7 @@ const HEADER_TS = `/**
 `;
 
 export const BRAND_TOKEN_PATH = "brand.color.default";
-export const ON_BRAND_TOKEN_PATH = "text.color.on-brand";
+export const ON_BRAND_TOKEN_PATH = "fg.color.on-brand";
 
 const THEME_SKIP = new Set([BRAND_TOKEN_PATH]);
 
@@ -299,7 +299,7 @@ function defaultBrandSource(defaults: Map<string, TokenNode>): string {
   if (brand && isAlias(brand.$value))
     return `var(${cssVarName(aliasPath(brand.$value))})`;
   if (brand) return cssValue(brand.$value, brand);
-  return `var(${cssVarName("color.green.500")})`;
+  return `var(${cssVarName("color.aqua.500")})`;
 }
 
 function defaultOnBrandSource(defaults: Map<string, TokenNode>): string {
@@ -633,7 +633,7 @@ function themeKey(
 export function generateThemeCss(): string {
   return `${HEADER_CSS}@import "./tokens.css";
 
-/* Tailwind v4 @theme: utilities like bg-gd-brand, text-gd-text-color-default, rounded-gd-md. */
+/* Tailwind v4 @theme: utilities like bg-gd-brand, text-gd-fg-color-default, rounded-gd-md. */
 @theme inline {
   --color-gd-brand: var(${BRAND_USED_VAR});
   --color-gd-on-brand: var(${ON_BRAND_VAR});

@@ -137,5 +137,5 @@ In Figma the state-layer is a full-size rectangle inside the component, corner r
 
 ### Button types (t32u, t33u)
 
-The Figma Button set has a Type axis: Accent, Primary, Secondary, Outline, Danger, Ghost. Each type has six sizes and seven states. Every type reuses the state-layer pattern above with its own overlay color token (`button.<type>.state-layer.color`). Primary takes its fill from `brand.color.default` and its text from `text.color.on-brand`. Outline adds `button.outline.border.color.*` and `button.outline.border.width.default`. Disabled, skeleton, and focus-ring tokens of the other types alias the accent tokens.
+The Figma Button set has a Type axis: Accent, Primary, Secondary, Outline, Danger, Ghost. Each type has six sizes and seven states. Every type reuses the state-layer pattern above with its own overlay color token (`button.<type>.state-layer.color`). Primary takes its fill from `brand.color.default` and its text from `fg.color.on-brand`. Outline adds `button.outline.border.color.*` and `button.outline.border.width.default`. Disabled, skeleton, and focus-ring tokens of the other types alias the accent tokens.
 

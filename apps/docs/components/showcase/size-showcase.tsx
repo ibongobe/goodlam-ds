@@ -8,7 +8,7 @@ export function SizeShowcase() {
     <ShowcaseSection>
       <p
         className="mb-4 text-sm"
-        style={{ color: "var(--gd-text-color-secondary)" }}
+        style={{ color: "var(--gd-fg-color-secondary)" }}
       >
         Size scale from the JSON. Formula: 0; 2–24 step 2; 28–48 step 4; 56–80
         step 8; 96–160 step 16; 192–256 step 32. 36 and 44 were added (t27u); no
@@ -21,7 +21,7 @@ export function SizeShowcase() {
             <div className="w-12 text-right font-mono text-xs">{item.px}px</div>
             <div
               className="h-3 flex-1 rounded-[var(--gd-radius-4)]"
-              style={{ background: "var(--gd-background-color-index-4)" }}
+              style={{ background: "var(--gd-bg-color-index-4)" }}
             >
               <div
                 className="h-3 rounded-[var(--gd-radius-4)]"

@@ -8,7 +8,7 @@ Builder: `packages/spec/scripts/build-intake-tokens.mjs`. Rebuild: `node package
 
 1. Neutral comes from Figma variables, not from the overlay on the board. Discrepancies are below.
 2. Every step of every color series was filled in, including Yellow `#f4c900`. Questionable colors are marked.
-3. In base, Green stays `#00fb64`. The brand lives in role: `brand.color.default` → `{color.green.500}`, `userEditable`.
+3. Base holds Aqua (`#00a3b2`) and Green (`#00cc3d`), both taken from the Figma palette (t54u). The brand lives in role: `brand.color.default` → `{color.aqua.500}`, `userEditable`. Before t54u the brand was green `#00fb64`.
 4. High contrast was generated automatically and is marked `draft` (kept as a draft in t19u). The showcase has base and high contrast modes together with light/dark. The mode axis is extensible.
 5. Inter variable is loaded from Google Fonts.
 6. Five weights on all 12 typography roles.
@@ -108,7 +108,7 @@ Steps without a variable, taken from the board (overlay) and marked `filled`: **
 
 ## Filled-in color series
 
-The 500 bases from Figma (variables, except Yellow): green `#00fb64`, yellow `#f4c900` (a literal from the board; there was no variable), orange `#ff7f17`, red `#da3737`, violet `#8700f5`, blue `#473dff`.
+The 500 bases from Figma (variables, except Yellow): aqua `#00a3b2` and green `#00cc3d` (palette, t54u), yellow `#f4c900` (a literal from the board; there was no variable), orange `#ff7f17`, red `#da3737`, violet `#8700f5`, blue `#473dff`.
 
 The remaining steps are an sRGB overlay of white or black in the same fractions as on the board (25=95% white, 50=90%, …, 400=20% white, 600=20% black, …, 975=95% black). They are marked `source: figma-overlay` and `filled`.
 
@@ -116,7 +116,6 @@ The remaining steps are an sRGB overlay of white or black in the same fractions 
 
 Check: OKLCH relative to the 500 base (hue shift ≥ 12°, chroma loss in the mid range, dark yellow/green shifting toward olive). This is not a correction, only a `questionable` mark in `$extensions.com.goodlam`.
 
-- `color.green.950` `#00190a`, `color.green.975` `#000d05` — dark green shifts toward olive
 - `color.yellow.850` `#493c00`, `900` `#312800`, `925` `#251e00`, `950` `#181400`, `975` `#0c0a00` — dark yellow loses purity and shifts toward olive / brown
 - `color.orange.950` `#190d02`, `color.orange.975` `#0d0601` — hue shift
 - `color.violet.975` `#07000c` — hue shift
@@ -136,7 +135,7 @@ Background index-2 / index-4 differ slightly from the canvas so layers stay dist
 
 ## What is not a final invention
 
-- **Questionable palette steps** (green 950–975, yellow 850–975, orange 950–975, violet 975, blue 50–200 and 975) stay marked. Values were not changed. Evgeny will review them (t19u).
+- **Questionable palette steps** (yellow 850–975, orange 950–975, violet 975, blue 50–200 and 975) stay marked. Values were not changed. Evgeny will review them (t19u).
 - **High contrast** stays a `draft` (t19u).
 - **`brand.color.hover`** is not added (t18u).
 - **Control paddings and radius** (`control.padding-inline` 12, `padding-block` 6, `control.border.radius` 6, `disabled-opacity` 0.5) were carried over from the previous placeholder and bound to the existing size scale; this is not a decision from a button mock.

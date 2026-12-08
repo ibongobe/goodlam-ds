@@ -12,8 +12,8 @@ The prefix is `--gd-` (recorded; it used to be `--gl-`). A dot in the token path
 | --- | --- |
 | `color.neutral.900` | `--gd-color-neutral-900` |
 | `brand.color.default` | `--gd-brand-color-default` |
-| `text.color.default` | `--gd-text-color-default` |
-| `text.color.on-brand` | `--gd-text-color-on-brand` |
+| `fg.color.default` | `--gd-fg-color-default` |
+| `fg.color.on-brand` | `--gd-fg-color-on-brand` |
 | `button.accent.background.color.hover` | `--gd-button-primary-background-color-hover` |
 | `button.padding-inline` | `--gd-button-padding-inline` |
 
@@ -25,7 +25,7 @@ Separately (a runtime convention, not a token path):
 - `--gd-brand-used` — the color that actually goes into the fill (in the light theme it matches `--gd-brand`; in the dark theme it may be softened, see below);
 - `--gd-on-brand` — the text color on that fill (computed automatically: black or white).
 
-`brand.color.default` aliases `var(--gd-brand-used)`. `text.color.on-brand` aliases `var(--gd-on-brand)`.
+`brand.color.default` aliases `var(--gd-brand-used)`. `fg.color.on-brand` aliases `var(--gd-on-brand)`.
 
 ## Layers
 
@@ -48,7 +48,7 @@ The architecture allows mode values (for example, modes for colour blindness) to
 
 Typography and pairing gaps adapt via `data-viewport` or the accepted typography mapping: tablet `max-width: 1023px`, mobile `max-width: 767px` (md 768 / lg 1024). The full breakpoint scale (sm 640, md 768, lg 1024, xl 1280, 2xl 1536) is emitted as `--gd-breakpoint-*` and as Tailwind `@theme` `--breakpoint-*` keys. Typography does not change at sm, xl, or 2xl.
 
-Composite `typography` tokens are written as a `font` value (weight size / line-height family) plus `--gd-text-style-…-letter-spacing`. Shadows are written as `box-shadow`. `letter-spacing.*` in CSS is `em`. Smooth corners: `--gd-radius-corner-shape` is `round` and becomes `squircle` only inside `@supports (corner-shape: squircle)`.
+Composite `typography` tokens are written as a `font` value (weight size / line-height family) plus `--gd-typography-style-…-letter-spacing`. Shadows are written as `box-shadow`. `letter-spacing.*` in CSS is `em`. Smooth corners: `--gd-radius-corner-shape` is `round` and becomes `squircle` only inside `@supports (corner-shape: squircle)`.
 
 On our browser floor (Chrome 111+, Safari 16.4+, Firefox 128+) `color-mix()`, `oklch`, and `prefers-contrast` are supported. The following are not in the floor and are therefore **not used**:
 
@@ -79,7 +79,7 @@ This must be computed at **runtime**, because the user may change the brand. The
 
 APCA (future WCAG 3) is **not used** in v0: it is not the current normative criterion, and on most colors the black/white choice matches WCAG 2. We can come back to it later if a finer model is needed. This is marked as a possible later refinement, not as a v0 decision.
 
-Fallback CSS without JS: the static value from the JSON (for the current green `#00fb64` — black). A CSS lightness threshold in `oklch` for a live `--gd-brand` is not available on our browser floor (relative color is required).
+Fallback CSS without JS: the static value from the JSON (for the current Aqua `#00a3b2` — black). A CSS lightness threshold in `oklch` for a live `--gd-brand` is not available on our browser floor (relative color is required).
 
 ### A too-contrasty brand in the dark theme (direction recorded, figures are a proposal)
 
@@ -87,7 +87,7 @@ If the user’s brand in the **dark theme** and **standard** mode glows too stro
 
 The rule, with figures marked as a **proposal**:
 
-- Background: `background.color.default` of the current dark theme (in base night this is `#0c0c0d`).
+- Background: `bg.color.default` of the current dark theme (in base night this is `#0c0c0d`).
 - Metric: the same WCAG 2 contrast ratio.
 - Ceiling: **10:1**. If the brand-to-canvas ratio is above 10:1, lightness is reduced in **oklch** (hue and chroma stay the same, channels are clipped in sRGB) until the ratio equals the ceiling.
 - Why 10:1 and not 7:1: 7:1 is the AAA *minimum* for normal text, not a ceiling for an accent fill. 10:1 cuts off “almost white on almost black” (~21:1) but still leaves a strong enough accent. The exact number can be shifted after live palettes in Figma.
@@ -106,7 +106,7 @@ Examples:
 | --- | --- | --- |
 | `--gd-brand-used` | `--color-gd-brand` | `bg-gd-brand`, `text-gd-brand` |
 | `--gd-on-brand` | `--color-gd-on-brand` | `text-gd-on-brand` |
-| `--gd-text-color-default` | `--color-gd-text-color-default` | `text-gd-text-color-default` |
+| `--gd-fg-color-default` | `--color-gd-fg-color-default` | `text-gd-fg-color-default` |
 | `--gd-size-12` | `--spacing-gd-12` | `p-gd-12` |
 | `--gd-radius-16` | `--radius-gd-16` | `rounded-gd-16` |
 | `--gd-typography-size-body-primary` | `--text-gd-body-primary` | `text-gd-body-primary` |
@@ -126,7 +126,7 @@ Import of the generated files: `@goodlam/tokens/tokens` and `@goodlam/tokens/com
 
 ## Contrast pairs
 
-In `packages/tokens/tests/contrast-pairs.test.ts`, every theme × mode combination (`light`/`dark` × `base`/`high-contrast`) checks the contrast of `text.color.default` on `background.color.default` / `background.color.subtle`, `text.color.on-brand` on `brand.color.default`, and the matching accent-button pairs (threshold 4.5:1, WCAG 2 AA). High contrast additionally targets 7:1 for primary text; that is a draft.
+In `packages/tokens/tests/contrast-pairs.test.ts`, every theme × mode combination (`light`/`dark` × `base`/`high-contrast`) checks the contrast of `fg.color.default` on `bg.color.default` / `bg.color.subtle`, `fg.color.on-brand` on `brand.color.default`, and the matching accent-button pairs (threshold 4.5:1, WCAG 2 AA). High contrast additionally targets 7:1 for primary text; that is a draft.
 
 ## Files and drift checks
 

@@ -41,8 +41,8 @@ const gapTokens = (
 ).button.group.gap;
 const px = (ref: string) => Number(ref.replace(/[{}]/g, "").split(".").pop());
 
-const muted = { color: "var(--gd-text-color-secondary)" };
-const line = { borderColor: "var(--gd-background-color-index-4)" };
+const muted = { color: "var(--gd-fg-color-secondary)" };
+const line = { borderColor: "var(--gd-bg-color-index-4)" };
 
 export function Group({ example }: { example: Example }) {
   const size = example.buttons[0]?.size ?? "40";
