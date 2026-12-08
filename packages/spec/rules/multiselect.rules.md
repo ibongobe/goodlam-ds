@@ -1,7 +1,7 @@
 # Multiselect rules for agents
 
 > **What this file is.** The source of truth for how to use and place the Multiselect: what is allowed, what is forbidden (STRICT), recommendations, and anti-patterns. Give it to your coding agent.
-> Multiselect **styles** (size, colors, states, typography, motion) are not described here: they live in the tokens (`multiselect.*`) and `components.json`.
+> Multiselect **styles** (size, colors, states, typography, motion) are not described here: they live in the tokens (`select.*`, shared with Select) and `components.json`.
 > `packages/spec/examples/component-rules/multiselect.rules.json` is the machine mirror of this file for MCP `check_violations` and the docs showcase; `pnpm validate` fails if the two disagree.
 
 Status: accepted rules come from Evgeny (t73u, Figma node 113-1598): all TextField properties (sizes 48 / 44 / 40 / 36 / 32 / 28, states hover, focus, loading, skeleton, disabled, danger, placeholder vs value, Label that can be hidden, helper, slot before / after, icon), the selected labels comma-separated and truncated, a selected-count Badge (neutral accent, black) in the field, the ListPopover (ListItem with checkbox; search variant with Selected / All items tabs), the chevron that turns on open with the motion tokens, theme-level high contrast. Everything marked **proposal** is derived and waits for review.
