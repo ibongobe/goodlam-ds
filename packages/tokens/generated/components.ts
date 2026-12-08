@@ -30,4 +30,22 @@ export const defaultLabelShowDescription = "true";
 
 export type LabelState = "default" | "disabled";
 
-export type ComponentId = "button" | "text-field" | "label";
+export type BadgeVariant = "neutral" | "danger" | "warning" | "success" | "violet" | "blue";
+export const badgeVariants = ["neutral", "danger", "warning", "success", "violet", "blue"] as const;
+export const defaultBadgeVariant = "neutral";
+
+export type BadgeAppearance = "filled" | "tinted";
+export const badgeAppearances = ["filled", "tinted"] as const;
+export const defaultBadgeAppearance = "filled";
+
+export type BadgeSize = "16" | "20" | "24" | "28";
+export const badgeSizes = ["16", "20", "24", "28"] as const;
+export const defaultBadgeSize = "20";
+
+export type BadgeBullet = "true" | "false";
+export const badgeBullets = ["true", "false"] as const;
+export const defaultBadgeBullet = "true";
+
+export type BadgeState = "default";
+
+export type ComponentId = "button" | "text-field" | "label" | "badge";

@@ -4,7 +4,7 @@
 > Label **styles** (size, colors, states, typography, motion) are not described here: they live in the tokens (`label.*`) and `components.json`.
 > `packages/spec/examples/component-rules/label.rules.json` is the machine mirror of this file for MCP `check_violations` and the docs showcase; `pnpm validate` fails if the two disagree.
 
-Status: accepted rules come from Evgeny (t60u, t62u): a dark 13 px title, a gray 11 px description, a toggle for the description, fields that can hide the label, and high contrast at the theme level. Everything marked **proposal** is derived and waits for review.
+Status: all rules accepted by Evgeny (t60u, t62u and the t62u follow-up): a dark 13 px medium title, a gray 11 px description 2 px under it, a toggle for the description, fields that can hide the label, theme-level high contrast and the motion tokens.
 
 ## When to use
 
@@ -13,17 +13,17 @@ Status: accepted rules come from Evgeny (t60u, t62u): a dark 13 px title, a gray
 
 ## When not to use
 
-- Page or section headings: use the typography heading roles, not Label (proposal).
-- Validation errors: they belong in the field's error message, not in the label description (proposal).
+- Page or section headings: use the typography heading roles, not Label.
+- Validation errors: they belong in the field's error message, not in the label description.
 - Long help text of more than one or two lines: stop and ask (a help pattern is not designed yet).
 
 ## Allowed
 
-- Use one Label per field or group, above it (proposal).
+- Use one Label per field or group, above it.
 - Take every style from label.* tokens; the component already does this.
 - Turn the description off (showDescription=false) when the title says enough (Evgeny, t62u).
 - Titles and descriptions come from the product copy. No lorem, no “Label” or “Description” in shipped UI.
-- The title is a short noun phrase in sentence case without a trailing colon (Work email, MCP tool usage) (proposal).
+- The title is a short noun phrase in sentence case without a trailing colon (Work email, MCP tool usage).
 
 ## Forbidden — STRICT (checked by MCP `check_violations`)
 
@@ -38,7 +38,7 @@ Correct — Title and description: title “MCP tool usage”, description “Ch
 
 ## Recommendations
 
-### `label-one-per-control` — RECOMMENDATION · proposal
+### `label-one-per-control` — RECOMMENDATION · accepted
 
 Each field or group has one visible Label, or an aria-label when the design hides the label. Do not stack two labels.
 
@@ -46,7 +46,7 @@ Why: One accessible name per control (WCAG 1.3.1, 4.1.2). Fields and groups can 
 
 Correct — One label on a radio group: title “Access”, three radios under it.
 
-### `label-description-short` — RECOMMENDATION · proposal
+### `label-description-short` — RECOMMENDATION · accepted
 
 Keep the description to one short sentence that helps choose or fill the value. Hide it when it repeats the title.
 
@@ -54,7 +54,7 @@ Why: The 11 px gray line is for a hint, not documentation; long text there is ha
 
 Correct — One helpful sentence: title “Default project”, description “New chats open in this project.”
 
-### `label-disabled-with-field` — RECOMMENDATION · proposal
+### `label-disabled-with-field` — RECOMMENDATION · accepted
 
 Use isDisabled on the Label only together with the disabled field or group it names.
 
@@ -68,13 +68,13 @@ When high contrast mode is enabled (it applies to the whole theme at the top lev
 
 Why: Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode="high-contrast" or prefers-contrast: more). Label has no own high-contrast switch: its tokens follow the role and theme values of the active mode.
 
-Correct — Set the mode once on the root: <html data-theme="light" data-mode="high-contrast"> and every component switches together.
+Correct — Set the mode once on the root: `data-theme="light" data-mode="high-contrast"` on the html element, and every component switches together.
 
-### `label-motion-tokens` — RECOMMENDATION · proposal
+### `label-motion-tokens` — RECOMMENDATION · accepted
 
-Label animates color changes (disabled) with the motion tokens (motion.duration.*, motion.easing.*). Do not add other transitions or durations; reduced motion turns them off.
+Label animates color changes (disabled) with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.
 
-Why: Evgeny (t62u): components animate smoothly. The durations and easings are proposals; prefers-reduced-motion collapses every motion.duration.* token to 0ms.
+Why: Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.
 
 Correct — Keep the built-in transitions: Use the component as is; it reads --gd-motion-* through its own tokens.
 
@@ -84,7 +84,7 @@ Correct — Keep the built-in transitions: Use the component as is; it reads --g
 General:
 
 - Do not restyle the title or description (size, weight, color).
-- Do not put links, buttons or icons inside the title (proposal).
+- Do not put links, buttons or icons inside the title.
 - Do not use the description for error messages.
 
 By rule (see /docs/label):

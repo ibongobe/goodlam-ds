@@ -1,4 +1,9 @@
 export {
+  Badge,
+  type BadgeProps,
+  badge as badgeStyles,
+} from "./badge";
+export {
   Button,
   type ButtonProps,
   type ButtonShape,

@@ -157,6 +157,16 @@ export type TokenName =
   | "color.neutral-alpha.15"
   | "color.neutral-alpha.30"
   | "color.neutral-alpha.40"
+  | "color.red-alpha.15"
+  | "color.red-alpha.25"
+  | "color.orange-alpha.15"
+  | "color.orange-alpha.25"
+  | "color.green-alpha.15"
+  | "color.green-alpha.25"
+  | "color.violet-alpha.15"
+  | "color.violet-alpha.25"
+  | "color.blue-alpha.15"
+  | "color.blue-alpha.25"
   | "opacity.1"
   | "opacity.3"
   | "opacity.5"
@@ -622,7 +632,72 @@ export type TokenName =
   | "label.description.color.default"
   | "label.description.color.disabled"
   | "label.transition.duration"
-  | "label.transition.easing";
+  | "label.transition.easing"
+  | "badge.font.family"
+  | "badge.font.weight"
+  | "badge.radius"
+  | "badge.size.16.height"
+  | "badge.size.16.font.size"
+  | "badge.size.16.line-height"
+  | "badge.size.16.padding-inline"
+  | "badge.size.16.gap"
+  | "badge.size.16.bullet.size"
+  | "badge.size.20.height"
+  | "badge.size.20.font.size"
+  | "badge.size.20.line-height"
+  | "badge.size.20.padding-inline"
+  | "badge.size.20.gap"
+  | "badge.size.20.bullet.size"
+  | "badge.size.24.height"
+  | "badge.size.24.font.size"
+  | "badge.size.24.line-height"
+  | "badge.size.24.padding-inline"
+  | "badge.size.24.gap"
+  | "badge.size.24.bullet.size"
+  | "badge.size.28.height"
+  | "badge.size.28.font.size"
+  | "badge.size.28.line-height"
+  | "badge.size.28.padding-inline"
+  | "badge.size.28.gap"
+  | "badge.size.28.bullet.size"
+  | "badge.neutral.filled.background"
+  | "badge.neutral.filled.foreground"
+  | "badge.neutral.filled.bullet"
+  | "badge.neutral.tinted.background"
+  | "badge.neutral.tinted.foreground"
+  | "badge.neutral.tinted.bullet"
+  | "badge.danger.filled.background"
+  | "badge.danger.filled.foreground"
+  | "badge.danger.filled.bullet"
+  | "badge.danger.tinted.background"
+  | "badge.danger.tinted.foreground"
+  | "badge.danger.tinted.bullet"
+  | "badge.warning.filled.background"
+  | "badge.warning.filled.foreground"
+  | "badge.warning.filled.bullet"
+  | "badge.warning.tinted.background"
+  | "badge.warning.tinted.foreground"
+  | "badge.warning.tinted.bullet"
+  | "badge.success.filled.background"
+  | "badge.success.filled.foreground"
+  | "badge.success.filled.bullet"
+  | "badge.success.tinted.background"
+  | "badge.success.tinted.foreground"
+  | "badge.success.tinted.bullet"
+  | "badge.violet.filled.background"
+  | "badge.violet.filled.foreground"
+  | "badge.violet.filled.bullet"
+  | "badge.violet.tinted.background"
+  | "badge.violet.tinted.foreground"
+  | "badge.violet.tinted.bullet"
+  | "badge.blue.filled.background"
+  | "badge.blue.filled.foreground"
+  | "badge.blue.filled.bullet"
+  | "badge.blue.tinted.background"
+  | "badge.blue.tinted.foreground"
+  | "badge.blue.tinted.bullet"
+  | "badge.transition.duration"
+  | "badge.transition.easing";
 
 export type CssVarName =
   | "--gd-color-neutral-0"
@@ -774,6 +849,16 @@ export type CssVarName =
   | "--gd-color-neutral-alpha-15"
   | "--gd-color-neutral-alpha-30"
   | "--gd-color-neutral-alpha-40"
+  | "--gd-color-red-alpha-15"
+  | "--gd-color-red-alpha-25"
+  | "--gd-color-orange-alpha-15"
+  | "--gd-color-orange-alpha-25"
+  | "--gd-color-green-alpha-15"
+  | "--gd-color-green-alpha-25"
+  | "--gd-color-violet-alpha-15"
+  | "--gd-color-violet-alpha-25"
+  | "--gd-color-blue-alpha-15"
+  | "--gd-color-blue-alpha-25"
   | "--gd-opacity-1"
   | "--gd-opacity-3"
   | "--gd-opacity-5"
@@ -1239,7 +1324,72 @@ export type CssVarName =
   | "--gd-label-description-color-default"
   | "--gd-label-description-color-disabled"
   | "--gd-label-transition-duration"
-  | "--gd-label-transition-easing";
+  | "--gd-label-transition-easing"
+  | "--gd-badge-font-family"
+  | "--gd-badge-font-weight"
+  | "--gd-badge-radius"
+  | "--gd-badge-size-16-height"
+  | "--gd-badge-size-16-font-size"
+  | "--gd-badge-size-16-line-height"
+  | "--gd-badge-size-16-padding-inline"
+  | "--gd-badge-size-16-gap"
+  | "--gd-badge-size-16-bullet-size"
+  | "--gd-badge-size-20-height"
+  | "--gd-badge-size-20-font-size"
+  | "--gd-badge-size-20-line-height"
+  | "--gd-badge-size-20-padding-inline"
+  | "--gd-badge-size-20-gap"
+  | "--gd-badge-size-20-bullet-size"
+  | "--gd-badge-size-24-height"
+  | "--gd-badge-size-24-font-size"
+  | "--gd-badge-size-24-line-height"
+  | "--gd-badge-size-24-padding-inline"
+  | "--gd-badge-size-24-gap"
+  | "--gd-badge-size-24-bullet-size"
+  | "--gd-badge-size-28-height"
+  | "--gd-badge-size-28-font-size"
+  | "--gd-badge-size-28-line-height"
+  | "--gd-badge-size-28-padding-inline"
+  | "--gd-badge-size-28-gap"
+  | "--gd-badge-size-28-bullet-size"
+  | "--gd-badge-neutral-filled-background"
+  | "--gd-badge-neutral-filled-foreground"
+  | "--gd-badge-neutral-filled-bullet"
+  | "--gd-badge-neutral-tinted-background"
+  | "--gd-badge-neutral-tinted-foreground"
+  | "--gd-badge-neutral-tinted-bullet"
+  | "--gd-badge-danger-filled-background"
+  | "--gd-badge-danger-filled-foreground"
+  | "--gd-badge-danger-filled-bullet"
+  | "--gd-badge-danger-tinted-background"
+  | "--gd-badge-danger-tinted-foreground"
+  | "--gd-badge-danger-tinted-bullet"
+  | "--gd-badge-warning-filled-background"
+  | "--gd-badge-warning-filled-foreground"
+  | "--gd-badge-warning-filled-bullet"
+  | "--gd-badge-warning-tinted-background"
+  | "--gd-badge-warning-tinted-foreground"
+  | "--gd-badge-warning-tinted-bullet"
+  | "--gd-badge-success-filled-background"
+  | "--gd-badge-success-filled-foreground"
+  | "--gd-badge-success-filled-bullet"
+  | "--gd-badge-success-tinted-background"
+  | "--gd-badge-success-tinted-foreground"
+  | "--gd-badge-success-tinted-bullet"
+  | "--gd-badge-violet-filled-background"
+  | "--gd-badge-violet-filled-foreground"
+  | "--gd-badge-violet-filled-bullet"
+  | "--gd-badge-violet-tinted-background"
+  | "--gd-badge-violet-tinted-foreground"
+  | "--gd-badge-violet-tinted-bullet"
+  | "--gd-badge-blue-filled-background"
+  | "--gd-badge-blue-filled-foreground"
+  | "--gd-badge-blue-filled-bullet"
+  | "--gd-badge-blue-tinted-background"
+  | "--gd-badge-blue-tinted-foreground"
+  | "--gd-badge-blue-tinted-bullet"
+  | "--gd-badge-transition-duration"
+  | "--gd-badge-transition-easing";
 
 export const cssVars = {
   "color.neutral.0": "--gd-color-neutral-0",
@@ -1391,6 +1541,16 @@ export const cssVars = {
   "color.neutral-alpha.15": "--gd-color-neutral-alpha-15",
   "color.neutral-alpha.30": "--gd-color-neutral-alpha-30",
   "color.neutral-alpha.40": "--gd-color-neutral-alpha-40",
+  "color.red-alpha.15": "--gd-color-red-alpha-15",
+  "color.red-alpha.25": "--gd-color-red-alpha-25",
+  "color.orange-alpha.15": "--gd-color-orange-alpha-15",
+  "color.orange-alpha.25": "--gd-color-orange-alpha-25",
+  "color.green-alpha.15": "--gd-color-green-alpha-15",
+  "color.green-alpha.25": "--gd-color-green-alpha-25",
+  "color.violet-alpha.15": "--gd-color-violet-alpha-15",
+  "color.violet-alpha.25": "--gd-color-violet-alpha-25",
+  "color.blue-alpha.15": "--gd-color-blue-alpha-15",
+  "color.blue-alpha.25": "--gd-color-blue-alpha-25",
   "opacity.1": "--gd-opacity-1",
   "opacity.3": "--gd-opacity-3",
   "opacity.5": "--gd-opacity-5",
@@ -1857,6 +2017,71 @@ export const cssVars = {
   "label.description.color.disabled": "--gd-label-description-color-disabled",
   "label.transition.duration": "--gd-label-transition-duration",
   "label.transition.easing": "--gd-label-transition-easing",
+  "badge.font.family": "--gd-badge-font-family",
+  "badge.font.weight": "--gd-badge-font-weight",
+  "badge.radius": "--gd-badge-radius",
+  "badge.size.16.height": "--gd-badge-size-16-height",
+  "badge.size.16.font.size": "--gd-badge-size-16-font-size",
+  "badge.size.16.line-height": "--gd-badge-size-16-line-height",
+  "badge.size.16.padding-inline": "--gd-badge-size-16-padding-inline",
+  "badge.size.16.gap": "--gd-badge-size-16-gap",
+  "badge.size.16.bullet.size": "--gd-badge-size-16-bullet-size",
+  "badge.size.20.height": "--gd-badge-size-20-height",
+  "badge.size.20.font.size": "--gd-badge-size-20-font-size",
+  "badge.size.20.line-height": "--gd-badge-size-20-line-height",
+  "badge.size.20.padding-inline": "--gd-badge-size-20-padding-inline",
+  "badge.size.20.gap": "--gd-badge-size-20-gap",
+  "badge.size.20.bullet.size": "--gd-badge-size-20-bullet-size",
+  "badge.size.24.height": "--gd-badge-size-24-height",
+  "badge.size.24.font.size": "--gd-badge-size-24-font-size",
+  "badge.size.24.line-height": "--gd-badge-size-24-line-height",
+  "badge.size.24.padding-inline": "--gd-badge-size-24-padding-inline",
+  "badge.size.24.gap": "--gd-badge-size-24-gap",
+  "badge.size.24.bullet.size": "--gd-badge-size-24-bullet-size",
+  "badge.size.28.height": "--gd-badge-size-28-height",
+  "badge.size.28.font.size": "--gd-badge-size-28-font-size",
+  "badge.size.28.line-height": "--gd-badge-size-28-line-height",
+  "badge.size.28.padding-inline": "--gd-badge-size-28-padding-inline",
+  "badge.size.28.gap": "--gd-badge-size-28-gap",
+  "badge.size.28.bullet.size": "--gd-badge-size-28-bullet-size",
+  "badge.neutral.filled.background": "--gd-badge-neutral-filled-background",
+  "badge.neutral.filled.foreground": "--gd-badge-neutral-filled-foreground",
+  "badge.neutral.filled.bullet": "--gd-badge-neutral-filled-bullet",
+  "badge.neutral.tinted.background": "--gd-badge-neutral-tinted-background",
+  "badge.neutral.tinted.foreground": "--gd-badge-neutral-tinted-foreground",
+  "badge.neutral.tinted.bullet": "--gd-badge-neutral-tinted-bullet",
+  "badge.danger.filled.background": "--gd-badge-danger-filled-background",
+  "badge.danger.filled.foreground": "--gd-badge-danger-filled-foreground",
+  "badge.danger.filled.bullet": "--gd-badge-danger-filled-bullet",
+  "badge.danger.tinted.background": "--gd-badge-danger-tinted-background",
+  "badge.danger.tinted.foreground": "--gd-badge-danger-tinted-foreground",
+  "badge.danger.tinted.bullet": "--gd-badge-danger-tinted-bullet",
+  "badge.warning.filled.background": "--gd-badge-warning-filled-background",
+  "badge.warning.filled.foreground": "--gd-badge-warning-filled-foreground",
+  "badge.warning.filled.bullet": "--gd-badge-warning-filled-bullet",
+  "badge.warning.tinted.background": "--gd-badge-warning-tinted-background",
+  "badge.warning.tinted.foreground": "--gd-badge-warning-tinted-foreground",
+  "badge.warning.tinted.bullet": "--gd-badge-warning-tinted-bullet",
+  "badge.success.filled.background": "--gd-badge-success-filled-background",
+  "badge.success.filled.foreground": "--gd-badge-success-filled-foreground",
+  "badge.success.filled.bullet": "--gd-badge-success-filled-bullet",
+  "badge.success.tinted.background": "--gd-badge-success-tinted-background",
+  "badge.success.tinted.foreground": "--gd-badge-success-tinted-foreground",
+  "badge.success.tinted.bullet": "--gd-badge-success-tinted-bullet",
+  "badge.violet.filled.background": "--gd-badge-violet-filled-background",
+  "badge.violet.filled.foreground": "--gd-badge-violet-filled-foreground",
+  "badge.violet.filled.bullet": "--gd-badge-violet-filled-bullet",
+  "badge.violet.tinted.background": "--gd-badge-violet-tinted-background",
+  "badge.violet.tinted.foreground": "--gd-badge-violet-tinted-foreground",
+  "badge.violet.tinted.bullet": "--gd-badge-violet-tinted-bullet",
+  "badge.blue.filled.background": "--gd-badge-blue-filled-background",
+  "badge.blue.filled.foreground": "--gd-badge-blue-filled-foreground",
+  "badge.blue.filled.bullet": "--gd-badge-blue-filled-bullet",
+  "badge.blue.tinted.background": "--gd-badge-blue-tinted-background",
+  "badge.blue.tinted.foreground": "--gd-badge-blue-tinted-foreground",
+  "badge.blue.tinted.bullet": "--gd-badge-blue-tinted-bullet",
+  "badge.transition.duration": "--gd-badge-transition-duration",
+  "badge.transition.easing": "--gd-badge-transition-easing",
 } as const satisfies Record<TokenName, CssVarName>;
 
 export const tokens = {
@@ -2009,6 +2234,16 @@ export const tokens = {
   "color.neutral-alpha.15": "color(srgb 0.392157 0.4 0.439216 / 0.15)",
   "color.neutral-alpha.30": "color(srgb 0.392157 0.4 0.439216 / 0.3)",
   "color.neutral-alpha.40": "color(srgb 0.392157 0.4 0.439216 / 0.4)",
+  "color.red-alpha.15": "color(srgb 0.854902 0.215686 0.215686 / 0.15)",
+  "color.red-alpha.25": "color(srgb 0.854902 0.215686 0.215686 / 0.25)",
+  "color.orange-alpha.15": "color(srgb 1 0.498039 0.090196 / 0.15)",
+  "color.orange-alpha.25": "color(srgb 1 0.498039 0.090196 / 0.25)",
+  "color.green-alpha.15": "color(srgb 0 0.8 0.239216 / 0.15)",
+  "color.green-alpha.25": "color(srgb 0 0.8 0.239216 / 0.25)",
+  "color.violet-alpha.15": "color(srgb 0.529412 0 0.960784 / 0.15)",
+  "color.violet-alpha.25": "color(srgb 0.529412 0 0.960784 / 0.25)",
+  "color.blue-alpha.15": "color(srgb 0.278431 0.239216 1 / 0.15)",
+  "color.blue-alpha.25": "color(srgb 0.278431 0.239216 1 / 0.25)",
   "opacity.1": "color(srgb 0 0 0 / 0.01)",
   "opacity.3": "color(srgb 0 0 0 / 0.03)",
   "opacity.5": "color(srgb 0 0 0 / 0.05)",
@@ -2475,6 +2710,71 @@ export const tokens = {
   "label.description.color.disabled": "var(--gd-color-neutral-300)",
   "label.transition.duration": "var(--gd-motion-duration-fast)",
   "label.transition.easing": "var(--gd-motion-easing-standard)",
+  "badge.font.family": "var(--gd-typography-font-family-sans)",
+  "badge.font.weight": "var(--gd-font-weight-medium)",
+  "badge.radius": "var(--gd-radius-full)",
+  "badge.size.16.height": "var(--gd-size-16)",
+  "badge.size.16.font.size": "var(--gd-typography-size-body-micro)",
+  "badge.size.16.line-height": "var(--gd-typography-line-height-body-micro)",
+  "badge.size.16.padding-inline": "var(--gd-size-4)",
+  "badge.size.16.gap": "var(--gd-size-2)",
+  "badge.size.16.bullet.size": "var(--gd-size-4)",
+  "badge.size.20.height": "var(--gd-size-20)",
+  "badge.size.20.font.size": "var(--gd-typography-size-body-small)",
+  "badge.size.20.line-height": "var(--gd-typography-line-height-body-small)",
+  "badge.size.20.padding-inline": "var(--gd-size-6)",
+  "badge.size.20.gap": "var(--gd-size-4)",
+  "badge.size.20.bullet.size": "var(--gd-size-6)",
+  "badge.size.24.height": "var(--gd-size-24)",
+  "badge.size.24.font.size": "var(--gd-typography-size-body-small)",
+  "badge.size.24.line-height": "var(--gd-typography-line-height-body-small)",
+  "badge.size.24.padding-inline": "var(--gd-size-8)",
+  "badge.size.24.gap": "var(--gd-size-4)",
+  "badge.size.24.bullet.size": "var(--gd-size-6)",
+  "badge.size.28.height": "var(--gd-size-28)",
+  "badge.size.28.font.size": "var(--gd-typography-size-body-secondary)",
+  "badge.size.28.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "badge.size.28.padding-inline": "var(--gd-size-10)",
+  "badge.size.28.gap": "var(--gd-size-6)",
+  "badge.size.28.bullet.size": "var(--gd-size-8)",
+  "badge.neutral.filled.background": "var(--gd-color-neutral-975)",
+  "badge.neutral.filled.foreground": "var(--gd-color-neutral-25)",
+  "badge.neutral.filled.bullet": "var(--gd-color-neutral-25)",
+  "badge.neutral.tinted.background": "var(--gd-color-neutral-alpha-15)",
+  "badge.neutral.tinted.foreground": "var(--gd-color-neutral-800)",
+  "badge.neutral.tinted.bullet": "var(--gd-color-neutral-500)",
+  "badge.danger.filled.background": "var(--gd-color-red-600)",
+  "badge.danger.filled.foreground": "var(--gd-color-neutral-0)",
+  "badge.danger.filled.bullet": "var(--gd-color-neutral-0)",
+  "badge.danger.tinted.background": "var(--gd-color-red-alpha-15)",
+  "badge.danger.tinted.foreground": "var(--gd-color-red-700)",
+  "badge.danger.tinted.bullet": "var(--gd-color-red-500)",
+  "badge.warning.filled.background": "var(--gd-color-orange-600)",
+  "badge.warning.filled.foreground": "var(--gd-color-neutral-0)",
+  "badge.warning.filled.bullet": "var(--gd-color-neutral-0)",
+  "badge.warning.tinted.background": "var(--gd-color-orange-alpha-15)",
+  "badge.warning.tinted.foreground": "var(--gd-color-orange-700)",
+  "badge.warning.tinted.bullet": "var(--gd-color-orange-500)",
+  "badge.success.filled.background": "var(--gd-color-green-600)",
+  "badge.success.filled.foreground": "var(--gd-color-neutral-0)",
+  "badge.success.filled.bullet": "var(--gd-color-neutral-0)",
+  "badge.success.tinted.background": "var(--gd-color-green-alpha-15)",
+  "badge.success.tinted.foreground": "var(--gd-color-green-700)",
+  "badge.success.tinted.bullet": "var(--gd-color-green-500)",
+  "badge.violet.filled.background": "var(--gd-color-violet-600)",
+  "badge.violet.filled.foreground": "var(--gd-color-neutral-0)",
+  "badge.violet.filled.bullet": "var(--gd-color-neutral-0)",
+  "badge.violet.tinted.background": "var(--gd-color-violet-alpha-15)",
+  "badge.violet.tinted.foreground": "var(--gd-color-violet-700)",
+  "badge.violet.tinted.bullet": "var(--gd-color-violet-500)",
+  "badge.blue.filled.background": "var(--gd-color-blue-600)",
+  "badge.blue.filled.foreground": "var(--gd-color-neutral-0)",
+  "badge.blue.filled.bullet": "var(--gd-color-neutral-0)",
+  "badge.blue.tinted.background": "var(--gd-color-blue-alpha-15)",
+  "badge.blue.tinted.foreground": "var(--gd-color-blue-700)",
+  "badge.blue.tinted.bullet": "var(--gd-color-blue-500)",
+  "badge.transition.duration": "var(--gd-motion-duration-base)",
+  "badge.transition.easing": "var(--gd-motion-easing-emphasized)",
 } as const satisfies Record<TokenName, string>;
 
 export type TokenMap = typeof tokens;

@@ -1198,6 +1198,330 @@
             }
           }
         }
+      },
+      "badge": {
+        "neutral": {
+          "filled": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral.0}",
+              "$description": "Dark: white fill, like the dark accent Button. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.neutral.975}",
+              "$description": "Dark: black text on the white fill. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.neutral.975}",
+              "$description": "Dark: black bullet on the white fill. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "tinted": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.neutral-alpha.30}",
+              "$description": "Dark neutral tint. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.neutral.0}",
+              "$description": "Dark neutral tinted text. Derived. High contrast: stronger.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.neutral.200}",
+              "$description": "Dark neutral tinted bullet. Derived. High contrast: stronger.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "danger": {
+          "tinted": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.red-alpha.25}",
+              "$description": "Dark: red tint at 25% so it reads on dark backgrounds. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.red.200}",
+              "$description": "Dark tinted text. Derived. High contrast: stronger.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.red.300}",
+              "$description": "Dark tinted bullet. Derived. High contrast: stronger.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "filled": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.red.700}",
+              "$description": "Dark HC: deeper fill so white text passes AA. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "warning": {
+          "tinted": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.orange-alpha.25}",
+              "$description": "Dark: orange tint at 25% so it reads on dark backgrounds. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.orange.200}",
+              "$description": "Dark tinted text. Derived. High contrast: stronger.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.orange.300}",
+              "$description": "Dark tinted bullet. Derived. High contrast: stronger.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "filled": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.orange.700}",
+              "$description": "Dark HC: deeper fill so white text passes AA. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "success": {
+          "tinted": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.green-alpha.25}",
+              "$description": "Dark: green tint at 25% so it reads on dark backgrounds. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.green.200}",
+              "$description": "Dark tinted text. Derived. High contrast: stronger.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.green.300}",
+              "$description": "Dark tinted bullet. Derived. High contrast: stronger.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "filled": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.green.700}",
+              "$description": "Dark HC: deeper fill so white text passes AA. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "violet": {
+          "tinted": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.violet-alpha.25}",
+              "$description": "Dark: violet tint at 25% so it reads on dark backgrounds. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.violet.200}",
+              "$description": "Dark tinted text. Derived. High contrast: stronger.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.violet.300}",
+              "$description": "Dark tinted bullet. Derived. High contrast: stronger.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "filled": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.violet.700}",
+              "$description": "Dark HC: deeper fill so white text passes AA. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        },
+        "blue": {
+          "tinted": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.blue-alpha.25}",
+              "$description": "Dark: blue tint at 25% so it reads on dark backgrounds. Derived.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.blue.200}",
+              "$description": "Dark tinted text. Derived. High contrast: stronger.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            },
+            "bullet": {
+              "$type": "color",
+              "$value": "{color.blue.300}",
+              "$description": "Dark tinted bullet. Derived. High contrast: stronger.",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          },
+          "filled": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.blue.700}",
+              "$description": "Dark HC: deeper fill so white text passes AA. Derived (proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-primitives"
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

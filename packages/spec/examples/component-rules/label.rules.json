@@ -16,10 +16,10 @@
   },
   "whenNotToUse": [
     {
-      "case": "Page or section headings: use the typography heading roles, not Label (proposal)."
+      "case": "Page or section headings: use the typography heading roles, not Label."
     },
     {
-      "case": "Validation errors: they belong in the field's error message, not in the label description (proposal)."
+      "case": "Validation errors: they belong in the field's error message, not in the label description."
     },
     {
       "case": "Long help text of more than one or two lines: stop and ask (a help pattern is not designed yet)."
@@ -33,18 +33,18 @@
     },
     {
       "id": "label-content-sentence-case",
-      "summary": "The title is a short noun phrase in sentence case without a trailing colon (Work email, MCP tool usage) (proposal).",
+      "summary": "The title is a short noun phrase in sentence case without a trailing colon (Work email, MCP tool usage).",
       "severity": "warning"
     }
   ],
   "do": [
-    "Use one Label per field or group, above it (proposal).",
+    "Use one Label per field or group, above it.",
     "Take every style from label.* tokens; the component already does this.",
     "Turn the description off (showDescription=false) when the title says enough (Evgeny, t62u)."
   ],
   "dont": [
     "Do not restyle the title or description (size, weight, color).",
-    "Do not put links, buttons or icons inside the title (proposal).",
+    "Do not put links, buttons or icons inside the title.",
     "Do not use the description for error messages."
   ],
   "antiSlop": [
@@ -105,7 +105,7 @@
     {
       "id": "label-one-per-control",
       "class": "recommendation",
-      "status": "proposal",
+      "status": "accepted",
       "severity": "warning",
       "summary": "Each field or group has one visible Label, or an aria-label when the design hides the label. Do not stack two labels.",
       "rationale": "One accessible name per control (WCAG 1.3.1, 4.1.2). Fields and groups can hide the visible label (Evgeny, t62u), then they need aria-label.",
@@ -121,7 +121,7 @@
     {
       "id": "label-description-short",
       "class": "recommendation",
-      "status": "proposal",
+      "status": "accepted",
       "severity": "warning",
       "summary": "Keep the description to one short sentence that helps choose or fill the value. Hide it when it repeats the title.",
       "rationale": "The 11 px gray line is for a hint, not documentation; long text there is hard to read.",
@@ -137,7 +137,7 @@
     {
       "id": "label-disabled-with-field",
       "class": "recommendation",
-      "status": "proposal",
+      "status": "accepted",
       "severity": "warning",
       "summary": "Use isDisabled on the Label only together with the disabled field or group it names.",
       "rationale": "The disabled colors signal that the whole control is unavailable; a disabled label on an enabled field is misleading.",
@@ -159,7 +159,7 @@
       "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). Label has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
       "do": {
         "label": "Set the mode once on the root",
-        "notes": "<html data-theme=\"light\" data-mode=\"high-contrast\"> and every component switches together."
+        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
       },
       "dont": {
         "label": "A per-component contrast prop",
@@ -169,10 +169,10 @@
     {
       "id": "label-motion-tokens",
       "class": "recommendation",
-      "status": "proposal",
+      "status": "accepted",
       "severity": "warning",
-      "summary": "Label animates color changes (disabled) with the motion tokens (motion.duration.*, motion.easing.*). Do not add other transitions or durations; reduced motion turns them off.",
-      "rationale": "Evgeny (t62u): components animate smoothly. The durations and easings are proposals; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "summary": "Label animates color changes (disabled) with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
+      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
       "do": {
         "label": "Keep the built-in transitions",
         "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."

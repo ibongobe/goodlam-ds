@@ -2964,11 +2964,11 @@
     "gap": {
       "$type": "dimension",
       "$value": "{size.2}",
-      "$description": "Gap between the title and the description. Derived (proposal).",
+      "$description": "Gap between the title and the description (Evgeny, t62u follow-up).",
       "$extensions": {
         "com.goodlam": {
           "layer": "component",
-          "source": "derived-primitives",
+          "source": "evgeny-t62u",
           "figma": "label/gap"
         }
       }
@@ -3004,11 +3004,11 @@
         "weight": {
           "$type": "fontWeight",
           "$value": "{font.weight.medium}",
-          "$description": "Title weight medium, as in the reference heading. Derived (proposal).",
+          "$description": "Title weight medium (Evgeny, t62u follow-up).",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "derived-primitives",
+              "source": "evgeny-t62u",
               "figma": "label/title/font/weight"
             }
           }
@@ -3141,6 +3141,854 @@
             "layer": "component",
             "source": "derived-primitives",
             "figma": "label/transition/easing"
+          }
+        }
+      }
+    }
+  },
+  "badge": {
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{typography.font.family.sans}",
+        "$description": "Inter (t59u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "badge/font/family"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.medium}",
+        "$description": "Badge text weight medium. Derived (proposal).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "badge/font/weight"
+          }
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}",
+      "$description": "Rounded pill (Evgeny, t62u: badges are rounded pills).",
+      "$extensions": {
+        "com.goodlam": {
+          "layer": "component",
+          "source": "evgeny-t62u",
+          "figma": "badge/radius"
+        }
+      }
+    },
+    "size": {
+      "16": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.16}",
+          "$description": "Badge height 16 (Evgeny, t62u: sizes 16, 20, 24, 28).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/size/16/height"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-micro}",
+            "$description": "Text size for the 16 badge (body-micro). Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "badge/size/16/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-micro}",
+          "$description": "Line height for the 16 badge. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/16/line-height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.4}",
+          "$description": "Horizontal padding for the 16 badge. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/16/padding-inline"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.2}",
+          "$description": "Gap between bullet and text for the 16 badge. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/16/gap"
+            }
+          }
+        },
+        "bullet": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.4}",
+            "$description": "Bullet diameter for the 16 badge. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "badge/size/16/bullet/size"
+              }
+            }
+          }
+        }
+      },
+      "20": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.20}",
+          "$description": "Badge height 20 (Evgeny, t62u: sizes 16, 20, 24, 28).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/size/20/height"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-small}",
+            "$description": "Text size for the 20 badge (body-small). Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "badge/size/20/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-small}",
+          "$description": "Line height for the 20 badge. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/20/line-height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Horizontal padding for the 20 badge. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/20/padding-inline"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.4}",
+          "$description": "Gap between bullet and text for the 20 badge. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/20/gap"
+            }
+          }
+        },
+        "bullet": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.6}",
+            "$description": "Bullet diameter for the 20 badge. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "badge/size/20/bullet/size"
+              }
+            }
+          }
+        }
+      },
+      "24": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.24}",
+          "$description": "Badge height 24 (Evgeny, t62u: sizes 16, 20, 24, 28).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/size/24/height"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-small}",
+            "$description": "Text size for the 24 badge (body-small). Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "badge/size/24/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-small}",
+          "$description": "Line height for the 24 badge. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/24/line-height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.8}",
+          "$description": "Horizontal padding for the 24 badge. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/24/padding-inline"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.4}",
+          "$description": "Gap between bullet and text for the 24 badge. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/24/gap"
+            }
+          }
+        },
+        "bullet": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.6}",
+            "$description": "Bullet diameter for the 24 badge. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "badge/size/24/bullet/size"
+              }
+            }
+          }
+        }
+      },
+      "28": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.28}",
+          "$description": "Badge height 28 (Evgeny, t62u: sizes 16, 20, 24, 28).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/size/28/height"
+            }
+          }
+        },
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-secondary}",
+            "$description": "Text size for the 28 badge (body-secondary). Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "badge/size/28/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-secondary}",
+          "$description": "Line height for the 28 badge. Derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/28/line-height"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{size.10}",
+          "$description": "Horizontal padding for the 28 badge. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/28/padding-inline"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{size.6}",
+          "$description": "Gap between bullet and text for the 28 badge. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/size/28/gap"
+            }
+          }
+        },
+        "bullet": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{size.8}",
+            "$description": "Bullet diameter for the 28 badge. Derived (proposal).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-primitives",
+                "figma": "badge/size/28/bullet/size"
+              }
+            }
+          }
+        }
+      }
+    },
+    "neutral": {
+      "filled": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral.975}",
+          "$description": "Neutral filled: accent black, as in the multiselect counter (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/neutral/filled/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.neutral.25}",
+          "$description": "White text on the neutral fill.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/neutral/filled/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.neutral.25}",
+          "$description": "White bullet on filled badges (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/neutral/filled/bullet"
+            }
+          }
+        }
+      },
+      "tinted": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral-alpha.15}",
+          "$description": "Neutral tinted: translucent gray. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/neutral/tinted/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.neutral.800}",
+          "$description": "Neutral tinted text. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/neutral/tinted/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.neutral.500}",
+          "$description": "Neutral tinted bullet. Derived (proposal).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-primitives",
+              "figma": "badge/neutral/tinted/bullet"
+            }
+          }
+        }
+      }
+    },
+    "danger": {
+      "filled": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.red.600}",
+          "$description": "Danger filled: solid red (Evgeny, t62u). Step 600 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/danger/filled/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "White text on a solid fill (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/danger/filled/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "White bullet on filled badges (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/danger/filled/bullet"
+            }
+          }
+        }
+      },
+      "tinted": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.red-alpha.15}",
+          "$description": "Danger tinted: translucent red (Evgeny, t62u). Alpha 15 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/danger/tinted/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.red.700}",
+          "$description": "Tinted text in the color (Evgeny, t62u). Step 700 so it passes AA on the tint (derived).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/danger/tinted/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.red.500}",
+          "$description": "Solid colored bullet on tinted badges (Evgeny, t62u). Step 500 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/danger/tinted/bullet"
+            }
+          }
+        }
+      }
+    },
+    "warning": {
+      "filled": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.orange.600}",
+          "$description": "Warning filled: solid orange (Evgeny, t62u). Step 600 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/warning/filled/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "White text on a solid fill (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/warning/filled/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "White bullet on filled badges (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/warning/filled/bullet"
+            }
+          }
+        }
+      },
+      "tinted": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.orange-alpha.15}",
+          "$description": "Warning tinted: translucent orange (Evgeny, t62u). Alpha 15 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/warning/tinted/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.orange.700}",
+          "$description": "Tinted text in the color (Evgeny, t62u). Step 700 so it passes AA on the tint (derived).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/warning/tinted/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.orange.500}",
+          "$description": "Solid colored bullet on tinted badges (Evgeny, t62u). Step 500 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/warning/tinted/bullet"
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "filled": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.green.600}",
+          "$description": "Success filled: solid green (Evgeny, t62u). Step 600 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/success/filled/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "White text on a solid fill (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/success/filled/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "White bullet on filled badges (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/success/filled/bullet"
+            }
+          }
+        }
+      },
+      "tinted": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.green-alpha.15}",
+          "$description": "Success tinted: translucent green (Evgeny, t62u). Alpha 15 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/success/tinted/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.green.700}",
+          "$description": "Tinted text in the color (Evgeny, t62u). Step 700 so it passes AA on the tint (derived).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/success/tinted/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.green.500}",
+          "$description": "Solid colored bullet on tinted badges (Evgeny, t62u). Step 500 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/success/tinted/bullet"
+            }
+          }
+        }
+      }
+    },
+    "violet": {
+      "filled": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.violet.600}",
+          "$description": "Violet filled: solid violet (Evgeny, t62u). Step 600 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/violet/filled/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "White text on a solid fill (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/violet/filled/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "White bullet on filled badges (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/violet/filled/bullet"
+            }
+          }
+        }
+      },
+      "tinted": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.violet-alpha.15}",
+          "$description": "Violet tinted: translucent violet (Evgeny, t62u). Alpha 15 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/violet/tinted/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.violet.700}",
+          "$description": "Tinted text in the color (Evgeny, t62u). Step 700 so it passes AA on the tint (derived).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/violet/tinted/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.violet.500}",
+          "$description": "Solid colored bullet on tinted badges (Evgeny, t62u). Step 500 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/violet/tinted/bullet"
+            }
+          }
+        }
+      }
+    },
+    "blue": {
+      "filled": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.blue.600}",
+          "$description": "Blue filled: solid blue (Evgeny, t62u). Step 600 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/blue/filled/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "White text on a solid fill (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/blue/filled/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "White bullet on filled badges (Evgeny, t62u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/blue/filled/bullet"
+            }
+          }
+        }
+      },
+      "tinted": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.blue-alpha.15}",
+          "$description": "Blue tinted: translucent blue (Evgeny, t62u). Alpha 15 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/blue/tinted/background"
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.blue.700}",
+          "$description": "Tinted text in the color (Evgeny, t62u). Step 700 so it passes AA on the tint (derived).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/blue/tinted/foreground"
+            }
+          }
+        },
+        "bullet": {
+          "$type": "color",
+          "$value": "{color.blue.500}",
+          "$description": "Solid colored bullet on tinted badges (Evgeny, t62u). Step 500 derived.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t62u",
+              "figma": "badge/blue/tinted/bullet"
+            }
+          }
+        }
+      }
+    },
+    "transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.base}",
+        "$description": "Appearance (fade + scale from 0.8) and color changes.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "badge/transition/duration"
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.emphasized}",
+        "$description": "Appearance easing (slight overshoot).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-primitives",
+            "figma": "badge/transition/easing"
           }
         }
       }

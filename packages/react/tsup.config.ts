@@ -6,6 +6,7 @@ export default defineConfig({
     button: "src/button.tsx",
     "text-field": "src/text-field.tsx",
     label: "src/label.tsx",
+    badge: "src/badge.tsx",
   },
   format: ["esm"],
   dts: false,

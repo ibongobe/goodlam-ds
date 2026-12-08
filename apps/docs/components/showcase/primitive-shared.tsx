@@ -154,11 +154,15 @@ export function MotionNote({ children }: { children: ReactNode }) {
     <ShowcaseSection title="Motion">
       <div className="text-sm">{children}</div>
       <p className="mt-2 text-xs" style={muted}>
-        Tokens (proposal): <code>motion.duration.fast</code> 120 ms,{" "}
-        <code>base</code> 200 ms, <code>slow</code> 320 ms;{" "}
-        <code>motion.easing.standard</code> cubic-bezier(0.2, 0, 0, 1),{" "}
-        <code>emphasized</code> cubic-bezier(0.3, 1.4, 0.6, 1).{" "}
-        <code>prefers-reduced-motion: reduce</code> sets every duration to 0 ms.
+        Motion tokens (accepted): <code>motion.duration.fast</code> 120 ms,{" "}
+        <code>base</code> 200 ms, <code>slow</code> 320 ms.{" "}
+        <code>motion.easing.standard</code> cubic-bezier(0.2, 0, 0, 1) is for
+        color and state changes (hover, pressed, focus, disabled, checked
+        fills); <code>motion.easing.emphasized</code> cubic-bezier(0.3, 1.4,
+        0.6, 1) is for movement and appearance (switch thumb, check mark and
+        radio dot pop-in, badge and popover enter). They are design tokens, not
+        a user-facing setting. <code>prefers-reduced-motion: reduce</code> sets
+        every duration to 0 ms.
       </p>
     </ShowcaseSection>
   );

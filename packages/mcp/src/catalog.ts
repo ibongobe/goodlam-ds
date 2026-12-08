@@ -617,6 +617,14 @@ type StrictCheck = {
  */
 export const STRICT_CHECKS: Record<string, StrictCheck> = {
   label: { overrides: "label-type-pairing" },
+  badge: {
+    axes: {
+      variant: "badge-tokens-only",
+      appearance: "badge-tokens-only",
+      size: "badge-tokens-only",
+    },
+    overrides: "badge-tokens-only",
+  },
 };
 
 /** Generic STRICT check for the primitives (input `component`). */

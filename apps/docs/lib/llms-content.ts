@@ -131,7 +131,10 @@ function rulesJsonList(): string {
 }
 
 /** Primitives with a rules MD (Label, Badge, Checkbox, Radio, Switch, Avatar). */
-const PRIMITIVES: Array<[id: string, name: string]> = [["label", "Label"]];
+const PRIMITIVES: Array<[id: string, name: string]> = [
+  ["label", "Label"],
+  ["badge", "Badge"],
+];
 
 const PAGE_EXTRAS: Record<string, () => string> = {
   ...Object.fromEntries(
