@@ -1886,7 +1886,7 @@
         },
         {
           "id": "slot-after",
-          "description": "Slot after the clear button: any node (Figma SLOT \"[] slot after\"). Stays while loading.",
+          "description": "Slot after the clear button: any node (Figma SLOT \"[] slot after\"). Stays while loading. In Figma the slot-after visibility is off by default, like slot before (accepted, Evgeny t66u).",
           "element": "span",
           "required": false
         },

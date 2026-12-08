@@ -3,8 +3,8 @@
   "meta": {
     "documentType": "component-rules",
     "version": "0.1.0",
-    "status": "proposal",
-    "notes": "Machine mirror of packages/spec/rules/form-layout.rules.md, the source of truth for form layout (input + button, input + text, vertical forms). Not a component: componentId form-layout is a layout pattern. Used by MCP check_violations (input: formLayout) and by the live Do / Don't examples in the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD and that layout values match their tokens. Only the vertical gap (16 px) is accepted (Evgeny, t60u); the rest are proposals."
+    "status": "accepted",
+    "notes": "Machine mirror of packages/spec/rules/form-layout.rules.md, the source of truth for form layout (input + button, input + text, vertical forms). Not a component: componentId form-layout is a layout pattern. Used by MCP check_violations (input: formLayout) and by the live Do / Don't examples in the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD and that layout values match their tokens. Accepted by Evgeny (t60u, t66u): vertical gap 16 px (whole field blocks), input + button row gap = button group gap, input + text row min 16 px, last field to actions 32 px, sections 32 px, button aligned to the field box. Proposal: label gap owned by the field, high contrast spacing."
   },
   "componentId": "form-layout",
   "purpose": {
@@ -52,7 +52,7 @@
     },
     {
       "id": "do-not-add-unrequested-tokens",
-      "howItApplies": "Only form.gap.vertical is a token (Evgeny's value); the other gaps are proposals and have no token."
+      "howItApplies": "Use the form.gap.* tokens (vertical, row, input-text, actions, section; accepted by Evgeny, t60u and t66u); do not add other layout tokens."
     },
     {
       "id": "stop-on-missing-data",
@@ -65,12 +65,21 @@
       "class": "strict",
       "status": "accepted",
       "severity": "error",
-      "summary": "In a vertical form the space is 16 px from an input to the next input or to text, and from text to an input. Use the token form.gap.vertical (16 px) for every one of these gaps."
+      "summary": "In a vertical form the space is 16 px from an input to the next input or to text, and from text to an input. Use the token form.gap.vertical (16 px) for every one of these gaps. The gap is measured between whole field blocks: label + field + helper text."
+    },
+    {
+      "id": "form-layout-row-alignment",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "In a row, a button is always aligned with the field box (the bottom edge of the control), never with the label above it. Fields with and without labels in one row keep their boxes on one line."
     }
   ],
   "agentInstructions": {
     "must": [
-      "Use 16 px (form.gap.vertical) from an input to the next input or text, and from text to an input, in a vertical form.",
+      "Use 16 px (form.gap.vertical) from an input to the next input or text, and from text to an input, in a vertical form, measured between whole field blocks including helper text.",
+      "Use the button group gap (form.gap.row) between an input and a button in a row; at least 16 px (form.gap.input-text) between an input and text in a row; 32 px (form.gap.actions) from the last field to the form actions; 32 px (form.gap.section) between sections.",
+      "Align a button in a row to the field box, never to the label (STRICT).",
       "Treat every rule marked proposal as a suggestion; say so when you use one."
     ],
     "mustNot": [
@@ -78,7 +87,7 @@
       "Add margin to a field, label or helper to adjust spacing."
     ],
     "stopWhen": [
-      "The layout needs a gap that is not 16 px between inputs and text and is not listed here as a proposal.",
+      "The layout needs a gap that is not one of the form.gap.* values.",
       "The layout is not a form (cards, page grids): there are no layout rules for it yet."
     ]
   },
@@ -88,8 +97,8 @@
       "class": "strict",
       "status": "accepted",
       "severity": "error",
-      "summary": "In a vertical form the space is 16 px from an input to the next input or to text, and from text to an input. Use the token form.gap.vertical (16 px) for every one of these gaps.",
-      "rationale": "Evgeny (t60u): in a form with several inputs stacked vertically, the spacing is 16 px from an input to the next input or to text, and from text to an input.",
+      "summary": "In a vertical form the space is 16 px from an input to the next input or to text, and from text to an input. Use the token form.gap.vertical (16 px) for every one of these gaps. The gap is measured between whole field blocks: label + field + helper text.",
+      "rationale": "Evgeny (t60u): in a form with several inputs stacked vertically, the spacing is 16 px from an input to the next input or to text, and from text to an input. t66u: the gap is measured between whole field blocks, including the helper text.",
       "tokens": ["{form.gap.vertical}"],
       "mcpCheck": "form-layout-vertical-gap",
       "do": {
@@ -150,15 +159,15 @@
     {
       "id": "form-layout-row-gap",
       "class": "recommendation",
-      "status": "proposal",
+      "status": "accepted",
       "severity": "warning",
-      "summary": "An input and a button in one row are separated by the button group gap of their size (8 px at 40: button.group.gap.N). Use the same size for both.",
-      "rationale": "No value from Evgeny yet. The accepted button-group gap (8 px at 40, t34u) and the accepted same-size rule are the nearest values.",
-      "tokens": ["{button.group.gap.40}"],
+      "summary": "An input and a button in one row are separated by the button group gap of their size (form.gap.row = button.group.gap.N): 8 px at size 40 (48: 10, 44 and 36: 8, 32 and 28: 6). Use the same size for both.",
+      "rationale": "Evgeny (t66u): the row gap is the button group gap. He remembered it as 10; the existing token button.group.gap.40 is 8 (10 is the gap of 48 px button groups), so the existing value 8 is used.",
+      "tokens": ["{form.gap.row}"],
       "do": {
-        "label": "Field and button in a row, 8 px apart",
+        "label": "Field and button in a row, 8 px apart at size 40",
         "direction": "row",
-        "gapToken": "{button.group.gap.40}",
+        "gapToken": "{form.gap.row}",
         "gap": 8,
         "stack": [
           {
@@ -200,15 +209,16 @@
     {
       "id": "form-layout-input-text-row",
       "class": "recommendation",
-      "status": "proposal",
+      "status": "accepted",
       "severity": "warning",
-      "summary": "Text next to an input in one row (a unit, a connector word such as “to”) sits 8 px from the field, the same as the row gap.",
-      "rationale": "No value from Evgeny for the horizontal input-and-text gap. Proposal: reuse the row gap.",
-      "tokens": ["{button.group.gap.40}"],
+      "summary": "Text next to an input in one row (a unit, a connector word such as “to”) sits at least 16 px from the field (form.gap.input-text, 16 px).",
+      "rationale": "Evgeny (t66u): for input + text in a row, increase the minimum to 16 px.",
+      "tokens": ["{form.gap.input-text}"],
       "do": {
-        "label": "Price range: field, text, field",
+        "label": "Price range: field, text, field, 16 px apart",
         "direction": "row",
-        "gap": 8,
+        "gapToken": "{form.gap.input-text}",
+        "gap": 16,
         "stack": [
           {
             "kind": "field",
@@ -229,9 +239,9 @@
         ]
       },
       "dont": {
-        "label": "Text glued to the field",
+        "label": "Text glued to the field (8 px or less)",
         "direction": "row",
-        "gap": 0,
+        "gap": 8,
         "stack": [
           {
             "kind": "field",
@@ -285,15 +295,16 @@
     {
       "id": "form-layout-actions-after-fields",
       "class": "recommendation",
-      "status": "proposal",
+      "status": "accepted",
       "severity": "warning",
-      "summary": "Form actions (submit, cancel) sit below the last input, 16 px from it, in a row with the button gap. Use one size for all fields and buttons in the form.",
-      "rationale": "Evgeny gave 16 px for inputs and text only. Buttons below the last input are not covered; the same 16 px is the nearest value (proposal).",
-      "tokens": ["{form.gap.vertical}"],
+      "summary": "Form actions (submit, cancel) sit below the last field, 32 px from its whole block (form.gap.actions, 32 px), in a row with the button group gap. Use one size for all fields and buttons in the form.",
+      "rationale": "Evgeny (t66u): last field to form actions = 32 px.",
+      "tokens": ["{form.gap.actions}"],
       "do": {
-        "label": "Buttons 16 px below the last field",
+        "label": "Buttons 32 px below the last field",
         "direction": "column",
-        "gap": 16,
+        "gapToken": "{form.gap.actions}",
+        "gap": 32,
         "stack": [
           {
             "kind": "field",
@@ -342,11 +353,11 @@
     {
       "id": "form-layout-section-gap",
       "class": "recommendation",
-      "status": "proposal",
+      "status": "accepted",
       "severity": "warning",
-      "summary": "Separate sections of a long form (for example “Profile” and “Billing”) with a larger gap than 16 px: 32 px, with the section title above its inputs.",
-      "rationale": "Not stated by Evgeny. Twice the input gap keeps sections readable (proposal).",
-      "tokens": ["{size.32}"],
+      "summary": "Separate sections of a long form (for example “Profile” and “Billing”) with a larger gap than 16 px: 32 px (form.gap.section), with the section title above its inputs.",
+      "rationale": "Evgeny (t66u): gap between form sections = 32 px.",
+      "tokens": ["{form.gap.section}"],
       "do": {
         "label": "Two sections, 32 px apart",
         "direction": "column",
@@ -418,11 +429,12 @@
     },
     {
       "id": "form-layout-row-alignment",
-      "class": "recommendation",
-      "status": "proposal",
-      "severity": "warning",
-      "summary": "In a row, align a button with the field box (the bottom edge of the control), not with the label above it. Fields with and without labels in one row keep their boxes on one line.",
-      "rationale": "A field with a label is taller than a button; centering the button on the whole field block would misalign the control edges (proposal).",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "In a row, a button is always aligned with the field box (the bottom edge of the control), never with the label above it. Fields with and without labels in one row keep their boxes on one line.",
+      "rationale": "Evgeny (t66u): mandatory, align by the field. A field with a label is taller than a button; centering the button on the whole field block would misalign the control edges.",
+      "mcpCheck": "form-layout-row-alignment",
       "do": {
         "label": "Button aligned to the field box",
         "direction": "row",
@@ -457,13 +469,23 @@
     },
     "rowGap": {
       "value": 8,
-      "token": "{button.group.gap.40}",
-      "status": "proposal"
+      "token": "{form.gap.row}",
+      "status": "accepted"
+    },
+    "inputTextRowGap": {
+      "value": 16,
+      "token": "{form.gap.input-text}",
+      "status": "accepted"
+    },
+    "actionsGap": {
+      "value": 32,
+      "token": "{form.gap.actions}",
+      "status": "accepted"
     },
     "sectionGap": {
       "value": 32,
-      "token": "{size.32}",
-      "status": "proposal"
+      "token": "{form.gap.section}",
+      "status": "accepted"
     }
   },
   "docs": {

@@ -605,7 +605,11 @@ export type TokenName =
   | "text-field.clear.icon.color"
   | "text-field.clear.border.radius"
   | "text-field.clear.hit-size"
-  | "form.gap.vertical";
+  | "form.gap.vertical"
+  | "form.gap.row"
+  | "form.gap.input-text"
+  | "form.gap.actions"
+  | "form.gap.section";
 
 export type CssVarName =
   | "--gd-color-neutral-0"
@@ -1205,7 +1209,11 @@ export type CssVarName =
   | "--gd-text-field-clear-icon-color"
   | "--gd-text-field-clear-border-radius"
   | "--gd-text-field-clear-hit-size"
-  | "--gd-form-gap-vertical";
+  | "--gd-form-gap-vertical"
+  | "--gd-form-gap-row"
+  | "--gd-form-gap-input-text"
+  | "--gd-form-gap-actions"
+  | "--gd-form-gap-section";
 
 export const cssVars = {
   "color.neutral.0": "--gd-color-neutral-0",
@@ -1806,6 +1814,10 @@ export const cssVars = {
   "text-field.clear.border.radius": "--gd-text-field-clear-border-radius",
   "text-field.clear.hit-size": "--gd-text-field-clear-hit-size",
   "form.gap.vertical": "--gd-form-gap-vertical",
+  "form.gap.row": "--gd-form-gap-row",
+  "form.gap.input-text": "--gd-form-gap-input-text",
+  "form.gap.actions": "--gd-form-gap-actions",
+  "form.gap.section": "--gd-form-gap-section",
 } as const satisfies Record<TokenName, CssVarName>;
 
 export const tokens = {
@@ -2402,11 +2414,15 @@ export const tokens = {
   "text-field.size.48.font.size": "var(--gd-typography-size-body-primary)",
   "text-field.size.48.line-height": "var(--gd-typography-line-height-body-primary)",
   "text-field.clear.size": "var(--gd-size-14)",
-  "text-field.clear.background.color": "var(--gd-color-neutral-alpha-30)",
+  "text-field.clear.background.color": "var(--gd-color-neutral-150)",
   "text-field.clear.icon.color": "var(--gd-bg-color-default)",
   "text-field.clear.border.radius": "var(--gd-radius-full)",
   "text-field.clear.hit-size": "var(--gd-size-24)",
   "form.gap.vertical": "var(--gd-size-16)",
+  "form.gap.row": "var(--gd-button-group-gap-40)",
+  "form.gap.input-text": "var(--gd-size-16)",
+  "form.gap.actions": "var(--gd-size-32)",
+  "form.gap.section": "var(--gd-size-32)",
 } as const satisfies Record<TokenName, string>;
 
 export type TokenMap = typeof tokens;

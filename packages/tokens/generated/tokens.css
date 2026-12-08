@@ -663,11 +663,15 @@
   --gd-text-field-size-48-font-size: var(--gd-typography-size-body-primary);
   --gd-text-field-size-48-line-height: var(--gd-typography-line-height-body-primary);
   --gd-text-field-clear-size: var(--gd-size-14);
-  --gd-text-field-clear-background-color: var(--gd-color-neutral-alpha-30);
+  --gd-text-field-clear-background-color: var(--gd-color-neutral-150);
   --gd-text-field-clear-icon-color: var(--gd-bg-color-default);
   --gd-text-field-clear-border-radius: var(--gd-radius-full);
   --gd-text-field-clear-hit-size: var(--gd-size-24);
   --gd-form-gap-vertical: var(--gd-size-16);
+  --gd-form-gap-row: var(--gd-button-group-gap-40);
+  --gd-form-gap-input-text: var(--gd-size-16);
+  --gd-form-gap-actions: var(--gd-size-32);
+  --gd-form-gap-section: var(--gd-size-32);
 }
 
 /* Smooth corners: squircle only when the engine supports it. Fallback is border-radius. */
@@ -1095,11 +1099,15 @@
   --gd-text-field-size-48-font-size: var(--gd-typography-size-body-primary);
   --gd-text-field-size-48-line-height: var(--gd-typography-line-height-body-primary);
   --gd-text-field-clear-size: var(--gd-size-14);
-  --gd-text-field-clear-background-color: var(--gd-color-neutral-alpha-30);
+  --gd-text-field-clear-background-color: var(--gd-color-neutral-150);
   --gd-text-field-clear-icon-color: var(--gd-bg-color-default);
   --gd-text-field-clear-border-radius: var(--gd-radius-full);
   --gd-text-field-clear-hit-size: var(--gd-size-24);
   --gd-form-gap-vertical: var(--gd-size-16);
+  --gd-form-gap-row: var(--gd-button-group-gap-40);
+  --gd-form-gap-input-text: var(--gd-size-16);
+  --gd-form-gap-actions: var(--gd-size-32);
+  --gd-form-gap-section: var(--gd-size-32);
 }
 
 :root:not([data-theme='dark'])[data-mode='high-contrast'],
@@ -1204,7 +1212,7 @@ html.dark:not([data-theme='light']):not([data-mode='high-contrast']):not([data-c
   --gd-text-field-foreground-color-disabled: var(--gd-color-neutral-600);
   --gd-text-field-danger-border-color: var(--gd-color-red-300);
   --gd-text-field-danger-helper-color: var(--gd-color-red-300);
-  --gd-text-field-clear-background-color: var(--gd-color-neutral-alpha-40);
+  --gd-text-field-clear-background-color: var(--gd-color-neutral-700);
 }
 
 [data-theme='dark'][data-mode='high-contrast'],

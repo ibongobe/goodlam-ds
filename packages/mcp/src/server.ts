@@ -276,7 +276,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
     "check_violations",
     {
       description:
-        "Check current component tokens, and an optional proposed alias or raw value, against accepted anti-slop and layering rules (components alias base or role; scenarios use components or role, never base). With `group`, check a button group against the STRICT rules in component-rules/button.rules.json (one emphasis per group, emphasis companions, single supporting style, same size, gap token by size, one danger, one loading). Icon-only buttons are allowed. With `textField`, check a TextField against the STRICT rules in component-rules/text-field.rules.json (designed sizes 48-28, icon size follows text, same size in a form row). Buttons in `group` may pass iconSize (button-icon-size-follows-text). With `formLayout`, check the gaps of a vertical form against form-layout-vertical-gap (16 px between inputs and text, form.gap.vertical). Does not invent a fix.",
+        "Check current component tokens, and an optional proposed alias or raw value, against accepted anti-slop and layering rules (components alias base or role; scenarios use components or role, never base). With `group`, check a button group against the STRICT rules in component-rules/button.rules.json (one emphasis per group, emphasis companions, single supporting style, same size, gap token by size, one danger, one loading). Icon-only buttons are allowed. With `textField`, check a TextField against the STRICT rules in component-rules/text-field.rules.json (designed sizes 48-28, icon size follows text, same size in a form row). Buttons in `group` may pass iconSize (button-icon-size-follows-text). With `formLayout`, check the gaps of a vertical form (16 px between inputs and text, form.gap.vertical), a horizontal row (input + button: button group gap; input + text: at least 16 px), the actions and section gaps (32 px) and the row alignment (button to the field box, STRICT). Does not invent a fix.",
       inputSchema: z.object({
         tokenPath: z.string().optional(),
         alias: z
@@ -357,11 +357,35 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
         formLayout: z
           .object({
             direction: z.enum(["vertical", "horizontal"]).optional(),
+            between: z
+              .enum(["input-button", "input-text"])
+              .optional()
+              .describe(
+                "In a horizontal row: input + button (button group gap) or input + text (at least 16 px)",
+              ),
+            size: z
+              .string()
+              .optional()
+              .describe("Size of the field and button in a row (default 40)"),
             gaps: z
               .array(z.union([z.string(), z.number()]))
               .optional()
               .describe(
                 "Gaps between stacked inputs and text, px or {form.gap.vertical}",
+              ),
+            actionsGap: z
+              .union([z.string(), z.number()])
+              .optional()
+              .describe("Gap from the last field to the form actions (32 px)"),
+            sectionGap: z
+              .union([z.string(), z.number()])
+              .optional()
+              .describe("Gap between form sections (32 px)"),
+            buttonAlignment: z
+              .enum(["field-box", "label", "block"])
+              .optional()
+              .describe(
+                "In a row, what the button is aligned to; only field-box is allowed (STRICT)",
               ),
           })
           .optional()

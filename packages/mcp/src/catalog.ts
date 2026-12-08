@@ -582,16 +582,30 @@ export function checkTextField(
 }
 
 export type FormLayoutInput = {
-  /** Only vertical forms have an accepted gap (t60u). */
+  /** Vertical: stacked inputs and text (16 px). Horizontal: an input next to a button or text (t66u). */
   direction?: "vertical" | "horizontal";
-  /** Gaps between stacked inputs and text: px numbers, "16px", or the token {form.gap.vertical}. */
+  /** What the gap separates in a horizontal row: input + button (button group gap) or input + text (at least 16 px). */
+  between?: "input-button" | "input-text";
+  /** Size of the field and button in a row; picks the button group gap (default 40). */
+  size?: string;
+  /** Gaps: px numbers, "16px", or a form token such as {form.gap.vertical}. */
   gaps?: Array<string | number>;
+  /** Gap from the last field to the form actions below it (accepted 32 px, t66u). */
+  actionsGap?: string | number;
+  /** Gap between form sections (accepted 32 px, t66u). */
+  sectionGap?: string | number;
+  /** In a row: what the button is aligned to. Only "field-box" is allowed (STRICT, t66u). */
+  buttonAlignment?: "field-box" | "label" | "block";
 };
 
 /**
- * STRICT form layout rule from component-rules/form-layout.rules.json (t60u):
- * 16 px (form.gap.vertical) from an input to the next input or text, and from
- * text to an input in a vertical form. Other gaps are proposals and not checked.
+ * Form layout rules from component-rules/form-layout.rules.json:
+ * - vertical: 16 px (form.gap.vertical) between whole field blocks (STRICT, accepted t60u/t66u);
+ * - horizontal input + button: the button group gap of the size (form.gap.row, 8 px at 40);
+ * - horizontal input + text: at least 16 px (form.gap.input-text);
+ * - last field to actions and between sections: 32 px (form.gap.actions, form.gap.section);
+ * - row alignment: a button aligns to the field box, never to the label (STRICT).
+ * Values and tokens come from the rules JSON `layout` block.
  */
 export function checkFormLayout(
   catalog: Catalog,
@@ -599,26 +613,115 @@ export function checkFormLayout(
 ): Violation[] {
   const v: Violation[] = [];
   const rules = catalog.componentRules["form-layout"];
-  const rule = (Array.isArray(rules?.prohibitions) ? rules.prohibitions : [])
-    .filter(isObject)
-    .find((r) => r.id === "form-layout-vertical-gap");
-  if (!rule || form.direction === "horizontal") return v;
-  const layout = (isObject(rules?.layout) ? rules.layout : {}) as {
-    verticalGap?: { value?: number; token?: string };
-  };
-  const want = layout.verticalGap?.value ?? 16;
-  const token = layout.verticalGap?.token ?? "{form.gap.vertical}";
-  for (const gap of form.gaps ?? []) {
-    const px = typeof gap === "number" ? gap : Number.parseFloat(String(gap));
-    const isToken = typeof gap === "string" && gap.trim() === token;
-    if (isToken || px === want) continue;
+  const rulesList = (
+    Array.isArray(rules?.groupRules) ? rules.groupRules : []
+  ).filter(isObject);
+  const status = (id: string) =>
+    rulesList.find((r) => r.id === id)?.status === "accepted"
+      ? "error"
+      : "warning";
+  type L = { value?: number; token?: string };
+  const layout = (isObject(rules?.layout) ? rules.layout : {}) as Record<
+    string,
+    L
+  >;
+  const toPx = (gap: string | number) =>
+    typeof gap === "number" ? gap : Number.parseFloat(String(gap));
+  const matches = (gap: string | number, token: string) =>
+    typeof gap === "string" && gap.trim() === token;
+
+  if (form.direction !== "horizontal") {
+    const want = layout.verticalGap?.value ?? 16;
+    const token = layout.verticalGap?.token ?? "{form.gap.vertical}";
+    for (const gap of form.gaps ?? []) {
+      if (matches(gap, token) || toPx(gap) === want) continue;
+      v.push({
+        rule: "form-layout-vertical-gap",
+        severity: "error",
+        message: `Vertical form gap "${gap}". Use ${want} px (${token}) between inputs and text, measured between whole field blocks.`,
+      });
+    }
+  } else if (form.between === "input-text") {
+    const want = layout.inputTextRowGap?.value ?? 16;
+    const token = layout.inputTextRowGap?.token ?? "{form.gap.input-text}";
+    for (const gap of form.gaps ?? []) {
+      if (matches(gap, token) || toPx(gap) >= want) continue;
+      v.push({
+        rule: "form-layout-input-text-row",
+        severity: status("form-layout-input-text-row"),
+        message: `Input + text in a row: gap "${gap}" is below the minimum ${want} px (${token}).`,
+      });
+    }
+  } else if (form.between === "input-button") {
+    const size = String(form.size ?? "40");
+    const groupToken = `{button.group.gap.${size}}`;
+    const groupPx = tokenPx(catalog, `button.group.gap.${size}`);
+    for (const gap of form.gaps ?? []) {
+      if (matches(gap, groupToken) || matches(gap, "{form.gap.row}")) continue;
+      if (groupPx !== undefined && toPx(gap) === groupPx) continue;
+      v.push({
+        rule: "form-layout-row-gap",
+        severity: status("form-layout-row-gap"),
+        message: `Input + button in a row at size ${size}: gap "${gap}". Use the button group gap ${groupPx ?? "?"} px (${groupToken}).`,
+      });
+    }
+  }
+  for (const [key, field, ruleId, fallbackToken] of [
+    [
+      "actionsGap",
+      form.actionsGap,
+      "form-layout-actions-after-fields",
+      "{form.gap.actions}",
+    ],
+    [
+      "sectionGap",
+      form.sectionGap,
+      "form-layout-section-gap",
+      "{form.gap.section}",
+    ],
+  ] as const) {
+    if (field === undefined) continue;
+    const want = layout[key]?.value ?? 32;
+    const token = layout[key]?.token ?? fallbackToken;
+    if (matches(field, token) || toPx(field) === want) continue;
     v.push({
-      rule: "form-layout-vertical-gap",
-      severity: rule.severity === "warning" ? "warning" : "error",
-      message: `Vertical form gap "${gap}". Use ${want} px (${token}) between inputs and text.`,
+      rule: ruleId,
+      severity: status(ruleId),
+      message: `${ruleId}: gap "${field}". Use ${want} px (${token}).`,
     });
   }
+  if (
+    form.buttonAlignment !== undefined &&
+    form.buttonAlignment !== "field-box"
+  )
+    v.push({
+      rule: "form-layout-row-alignment",
+      severity: "error",
+      message: `Button in a row aligned to "${form.buttonAlignment}". Align it to the field box, never to the label.`,
+    });
   return v;
+}
+
+function tokenPx(catalog: Catalog, path: string): number | undefined {
+  let cur: string | undefined = path;
+  for (let i = 0; i < 5 && cur; i++) {
+    const t = catalog.tokens.find((x) => x.path === cur);
+    if (!t) return undefined;
+    const raw = t.value;
+    if (typeof raw === "object" && raw !== null && "value" in raw) {
+      const n = Number((raw as { value: unknown }).value);
+      return Number.isFinite(n) ? n : undefined;
+    }
+    const val = String(raw);
+    const m = /^\{(.+)\}$/.exec(val.trim());
+    if (m) {
+      cur = m[1];
+      continue;
+    }
+    const n = Number.parseFloat(val.replace("px", ""));
+    return Number.isFinite(n) ? n : undefined;
+  }
+  return undefined;
 }
 
 function isLikelyRawValue(value: string): boolean {

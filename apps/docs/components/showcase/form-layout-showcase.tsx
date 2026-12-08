@@ -54,34 +54,43 @@ const doc = rulesDoc as unknown as {
 
 const GAP_ROWS: Array<[string, string, string, string]> = [
   [
-    "Vertical form: input → next input, input → text, text → input",
+    "Vertical form: input → next input, input → text, text → input (whole field blocks, helper included)",
     "16 px",
     "form.gap.vertical",
     "accepted",
   ],
   [
     "Input + button in a row",
-    "8 px at size 40 (button group gap of the size)",
-    "button.group.gap.N",
-    "proposal",
+    "button group gap of the size: 8 px at 40 (48: 10)",
+    "form.gap.row = button.group.gap.N",
+    "accepted",
   ],
-  ["Input + text in a row", "8 px", "button.group.gap.N", "proposal"],
+  [
+    "Input + text in a row",
+    "at least 16 px",
+    "form.gap.input-text",
+    "accepted",
+  ],
   [
     "Label → field, field → helper",
     "8 px, owned by the field",
     "text-field.gap",
     "sample",
   ],
-  ["Last input → form actions", "16 px", "form.gap.vertical", "proposal"],
-  ["Form section → next section", "32 px", "size.32", "proposal"],
+  ["Last field → form actions", "32 px", "form.gap.actions", "accepted"],
+  ["Form section → next section", "32 px", "form.gap.section", "accepted"],
 ];
 
 function Stack({ ex }: { ex: Example }) {
   const row = ex.direction === "row";
-  const gap =
-    ex.gapToken === "{form.gap.vertical}"
-      ? "var(--gd-form-gap-vertical)"
-      : `${ex.gap ?? 0}px`;
+  const gapTokens: Record<string, string> = {
+    "{form.gap.vertical}": "var(--gd-form-gap-vertical)",
+    "{form.gap.row}": "var(--gd-form-gap-row)",
+    "{form.gap.input-text}": "var(--gd-form-gap-input-text)",
+    "{form.gap.actions}": "var(--gd-form-gap-actions)",
+    "{form.gap.section}": "var(--gd-form-gap-section)",
+  };
+  const gap = (ex.gapToken && gapTokens[ex.gapToken]) || `${ex.gap ?? 0}px`;
   return (
     <div
       className={row ? "flex flex-wrap items-end" : "flex flex-col"}
@@ -183,10 +192,13 @@ export function FormLayoutShowcase() {
     <>
       <ShowcaseSection>
         <p className="mb-4 text-sm" style={muted}>
-          {doc.purpose.summary} Only the vertical gap is accepted (Evgeny,
-          t60u): <strong>16 px</strong> from an input to the next input or text,
-          and from text to an input. Everything marked proposal waits for his
-          answers.
+          {doc.purpose.summary} Accepted by Evgeny (t60u, t66u):{" "}
+          <strong>16 px</strong> vertical between stacked inputs and text,
+          measured between whole field blocks including helper text; the input +
+          button row gap is the button group gap (8 px at 40); input + text in a
+          row at least 16 px; last field to form actions 32 px; sections 32 px;
+          a button in a row always aligns to the field box. Everything marked
+          proposal waits for his answers.
         </p>
         <div className="max-w-[320px]">
           <Stack ex={rules[0].do as Example} />
@@ -250,8 +262,8 @@ export function FormLayoutShowcase() {
       <ShowcaseSection title="Rules">
         <p id="rules" className="mb-4 text-sm" style={muted}>
           The STRICT rule fails MCP <code>check_violations</code> (input{" "}
-          <code>formLayout</code>). The accepted value comes from Evgeny (t60u);
-          the rest are proposals for review.
+          <code>formLayout</code>). The accepted values come from Evgeny (t60u,
+          t66u); the rest are proposals for review.
         </p>
         <div className="space-y-6">
           {rules.map((r) => (

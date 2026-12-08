@@ -390,11 +390,56 @@ describe("Form layout (t60u)", () => {
     ]);
   });
 
-  it("does not check horizontal gaps (proposals only)", () => {
-    const r = checkViolations(catalog, {
-      formLayout: { direction: "horizontal", gaps: [8, 24] },
+  it("horizontal input + button: accepts the button group gap (8 at 40), flags others", () => {
+    const ok = checkViolations(catalog, {
+      formLayout: {
+        direction: "horizontal",
+        between: "input-button",
+        gaps: [8, "{button.group.gap.40}", "{form.gap.row}"],
+      },
     });
-    expect(r.violations).toHaveLength(0);
+    expect(ok.violations).toHaveLength(0);
+    const bad = checkViolations(catalog, {
+      formLayout: {
+        direction: "horizontal",
+        between: "input-button",
+        gaps: [10],
+      },
+    });
+    expect(bad.violations.map((x) => x.rule)).toEqual(["form-layout-row-gap"]);
+    expect(bad.violations[0]?.message).toContain("8 px");
+  });
+
+  it("horizontal input + text: minimum 16", () => {
+    const r = checkViolations(catalog, {
+      formLayout: {
+        direction: "horizontal",
+        between: "input-text",
+        gaps: [8, 16, 24],
+      },
+    });
+    expect(r.violations.map((x) => x.rule)).toEqual([
+      "form-layout-input-text-row",
+    ]);
+  });
+
+  it("actions and section gaps 32, row alignment to the field box", () => {
+    const ok = checkViolations(catalog, {
+      formLayout: {
+        actionsGap: 32,
+        sectionGap: "{form.gap.section}",
+        buttonAlignment: "field-box",
+      },
+    });
+    expect(ok.violations).toHaveLength(0);
+    const bad = checkViolations(catalog, {
+      formLayout: { actionsGap: 16, sectionGap: 24, buttonAlignment: "label" },
+    });
+    expect(bad.violations.map((x) => x.rule)).toEqual([
+      "form-layout-actions-after-fields",
+      "form-layout-section-gap",
+      "form-layout-row-alignment",
+    ]);
   });
 
   it("form.gap.vertical is a 16 px token", () => {

@@ -411,7 +411,17 @@ export async function validateComponentRules(ajv = createAjv()) {
       };
       for (const [key, l] of Object.entries(data.layout)) {
         if (!l.token) continue;
-        const v = find(String(l.token).replace(/[{}]/g, ""))?.$value;
+        let v = find(String(l.token).replace(/[{}]/g, ""))?.$value;
+        // Follow component -> component aliases (form.gap.row -> button.group.gap.40 -> size.8).
+        for (
+          let i = 0;
+          i < 5 && typeof v === "string" && /^\{.+\}$/.test(v);
+          i++
+        ) {
+          const next = find(v.replace(/[{}]/g, ""))?.$value;
+          if (next === undefined) break;
+          v = next;
+        }
         const px = /^\{size\.(\d+)\}$/.exec(String(v))
           ? Number(RegExp.$1)
           : typeof v === "object"

@@ -289,7 +289,7 @@
       "id": "text-field-t60u-2026-12-08",
       "status": "proposal",
       "summary": "PROPOSAL: TextField t60u: label 13 px, plain clear button with a 24 px hit area, icon after separate from slot after, light gray clear circle.",
-      "decision": "Accepted by Evgeny: clear stays after the text and shows when there is a value (focus or hover); hit area 24 x 24 invisible, visual 14 px; label 13 px (body-secondary) at every size, helper stays 11 (his Figma mock still shows 11); clear is a plain <button type=button aria-label=Clear> and the TextField budget is back to 20 kB (18,996 B); derived icon pairs, paddings and radii accepted. Element order from Figma node 111:578: icon before, slot before, input, clear, slot after, icon after; the spinner takes the icon-after place. Clear circle: his mock draws bg.color.inverse at 20% layer opacity (light gray). Component tokens cannot hold a raw 20% and the opacity scale has no 20 step, so the nearest existing token is used: color.neutral-alpha.30 (dark: neutral-alpha.40; high contrast: fg.color.muted, solid); the x is bg.color.default as in the mock. The mapping and the low contrast of the x in the base themes (about 1.6:1) wait for his decision.",
+      "decision": "Accepted by Evgeny: clear stays after the text and shows when there is a value (focus or hover); hit area 24 x 24 invisible, visual 14 px; label 13 px (body-secondary) at every size, helper stays 11 (his Figma mock still shows 11); clear is a plain <button type=button aria-label=Clear> and the TextField budget is back to 20 kB (18,996 B); derived icon pairs, paddings and radii accepted. Element order from Figma node 111:578: icon before, slot before, input, clear, slot after, icon after; the spinner takes the icon-after place. Clear circle: his mock draws bg.color.inverse at 20% layer opacity (light gray). t66u: Evgeny asked for the nearest solid gray without transparency. Light: color.neutral.150 (#d1d1d4; target about #cdcdcd); dark: color.neutral.700 (#3c3d43; target about #414143); high contrast: fg.color.muted (kept). The x is bg.color.default as in the mock; its low contrast on the circle in the base themes stays open.",
       "rationale": "Evgeny (t60u): the six answers to the t59 questions, the node 111-578 order, the light gray clear circle.",
       "appliesTo": [
         "components",
@@ -332,6 +332,13 @@
         "figma"
       ],
       "notes": "Date: 2026-12-08."
+    },
+    {
+      "id": "form-layout-t66u-2026-12-08",
+      "summary": "Form layout t66u: accepted gaps and row alignment; solid clear circle.",
+      "decision": "Accepted by Evgeny (t66u): input + button row gap = the button group gap (form.gap.row = button.group.gap.N: 8 px at 40; 48: 10; 44 and 36: 8; 32 and 28: 6); input + text in a row at least 16 px (form.gap.input-text); the 16 px vertical gap is measured between whole field blocks including helper text; last field to form actions 32 px (form.gap.actions); sections 32 px (form.gap.section); in a row the button always aligns to the field box, never to the label (STRICT); clear circle = nearest solid gray, no transparency (light neutral 150, dark neutral 700; HC fg.color.muted kept); Figma slot-after hidden by default. Still proposal: label-to-field margin owned by the field.",
+      "rationale": "Evgeny remembered the button group gap as 10, but button.group.gap.40 is 8 (10 is the gap of 48 px button groups). The existing token is used and the mismatch is reported. Clear target = bg inverse at 20% over the field: light about #cdcdcd -> neutral 150 #d1d1d4; dark about #414143 -> neutral 700 #3c3d43. HC text colors are fixed on feat/primitives and not touched here.",
+      "status": "accepted"
     }
   ]
 }

@@ -2919,12 +2919,12 @@
       "background": {
         "color": {
           "$type": "color",
-          "$value": "{color.neutral-alpha.30}",
-          "$description": "Clear circle fill: light gray. Evgeny's Figma mock draws bg inverse at 20% layer opacity (about #cdcdce on white). Component tokens cannot hold a raw 20%, and the opacity scale has no 20 step, so the nearest existing token is used: color.neutral-alpha.30 (30% of neutral 500, about #d0d0d2 on white). Derived, waits for Evgeny.",
+          "$value": "{color.neutral.150}",
+          "$description": "Clear circle fill: solid light gray, no transparency (Evgeny t66u). His Figma mock draws bg inverse at 20% layer opacity over the field, about #cdcdcd on white. The nearest solid neutral step is neutral 150 (#d1d1d4). Dark: neutral 700; high contrast: fg.color.muted.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "derived-t60u",
+              "source": "evgeny-t66u",
               "figma": "text-field/clear/background/color"
             }
           }
@@ -2983,6 +2983,54 @@
             "layer": "component",
             "source": "evgeny-t60u",
             "figma": "form/gap/vertical"
+          }
+        }
+      },
+      "row": {
+        "$type": "dimension",
+        "$value": "{button.group.gap.40}",
+        "$description": "Input + button in one row: the button group gap of the size (8 px at 40; 48: 10, 44/36: 8, 32/28: 6). Evgeny (t66u) accepted the button group gap and remembered 10, but button.group.gap.40 is 8.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t66u",
+            "figma": "form/gap/row"
+          }
+        }
+      },
+      "input-text": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "Input + text in one row: minimum gap 16 px (Evgeny t66u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t66u",
+            "figma": "form/gap/input-text"
+          }
+        }
+      },
+      "actions": {
+        "$type": "dimension",
+        "$value": "{size.32}",
+        "$description": "Last field to the form actions below it: 32 px (Evgeny t66u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t66u",
+            "figma": "form/gap/actions"
+          }
+        }
+      },
+      "section": {
+        "$type": "dimension",
+        "$value": "{size.32}",
+        "$description": "Gap between form sections: 32 px (Evgeny t66u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t66u",
+            "figma": "form/gap/section"
           }
         }
       }

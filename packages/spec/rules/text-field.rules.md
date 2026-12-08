@@ -41,7 +41,7 @@ Shared with Button (`components.json` → `sizeScale`; `pnpm validate` checks th
 | 32 | body-secondary 13/20 | 18 | 8 | 4 | 10 |
 | 28 | body-small 11/18 | 16 | 6 | 4 | 8 |
 
-The label is 13/20 (body-secondary, the same as the body text) at every size, including 48 and 44 (input text 15) and 28 (input text 11); the helper stays 11/18 (Evgeny's Figma mock). Inside the field, in this order (Figma node 111:578): icon before, slot before, text, clear, slot after, icon after. While loading the spinner takes the icon-after place; slot after and clear stay available. The clear button is a light gray 14 px circle (color.neutral-alpha.30; the Figma mock draws bg.color.inverse at 20% layer opacity, which has no token, so the nearest existing token is used and waits for Evgeny) with a 24 x 24 px hit area.
+The label is 13/20 (body-secondary, the same as the body text) at every size, including 48 and 44 (input text 15) and 28 (input text 11); the helper stays 11/18 (Evgeny's Figma mock). Inside the field, in this order (Figma node 111:578): icon before, slot before, text, clear, slot after, icon after. While loading the spinner takes the icon-after place; slot after and clear stay available. The clear button is a light gray 14 px circle (solid color.neutral.150; dark: neutral.700; high contrast: fg.color.muted. Evgeny t66u: the nearest solid gray, no transparency, to the Figma mock, which draws bg.color.inverse at 20% layer opacity) with a 24 x 24 px hit area.
 
 ## Allowed
 
