@@ -102,11 +102,11 @@ Why: Evgeny (t72u) wants the style as a theme or layout-level setting, not separ
 
 Correct — Sharp finance screen: AppShell layoutStyle sharp: flat 1 px borders, radius 6 cards, square full-bleed panel.
 
-### `layout-density-control-size` — STRICT · proposal
+### `layout-density-control-size` — STRICT · accepted
 
 Size the controls in page headers, filter rows, cards and toolbars from the density: 40 in standard, 32 in compact, 44 on phones (useLayout().controlSize). One size per row: buttons, fields, selects and tabs in a row share it.
 
-Why: The request: compact puts elements closer and uses smaller sizes (36 / 32 instead of 40). Taking the size from the layout keeps a row aligned, as the accepted Button and TextField same-size rules require.
+Why: Evgeny (t73u): compact controls are 32 px (not 36). The standard 40 and the phone 44 are derived (proposal). Taking the size from the layout keeps a row aligned, as the accepted Button and TextField same-size rules require.
 
 Correct — Compact filter row: Three Select at 32 and a secondary Button at 32 in one row.
 
@@ -137,11 +137,11 @@ Why: Keeps the main action visible at every width without wrapping a header into
 
 Correct — Dashboard at 900 px: Title, an overflow button (Export, Share) and “Add product”.
 
-### `layout-kanban-mobile-snap` — RECOMMENDATION · proposal
+### `layout-kanban-mobile-snap` — RECOMMENDATION · accepted
 
 A kanban board scrolls sideways at every width. Below 768 px each column takes 85% of the width with scroll snap, so the next column peeks in; from 768 px columns are at least 272 px wide and the board scrolls when they do not fit. Do not squeeze columns to fit and do not stack them on phones.
 
-Why: Snap keeps one column readable at a time and the peek shows there is more. Stacked columns push the later stages far down and hide the board structure (proposal; the alternative is a status Tabs switch).
+Why: Evgeny (t73u): a board scrolls sideways on phones (not stacked, no column switch). The snap and the 85% column width are derived (proposal): snap keeps one column readable and the peek shows there is more.
 
 Correct — Board on a phone: Column “In progress” at 85% width, “Review” peeking at the right edge.
 
@@ -153,11 +153,11 @@ Why: Spans follow the grid, so the KPI values keep a readable width and the char
 
 Correct — Dashboard at 900 px: KPI cards 2 x 2, the chart full width, Visitors and Recent orders side by side.
 
-### `layout-container-width` — RECOMMENDATION · proposal
+### `layout-container-width` — RECOMMENDATION · accepted
 
 Use the wide container (up to 1536 px) for dashboards, the narrow one (up to 1024 px) for forms, settings and reading pages, and the full width for boards. Center the container on wider screens and keep the page padding of the density.
 
-Why: Long lines and very wide forms are hard to scan; boards need all the width they can get.
+Why: Evgeny (t73u): the maximum content width of 1536 px is accepted. The narrow 1024 px container is derived (proposal). Long lines and very wide forms are hard to scan; boards need all the width they can get.
 
 Correct — Finance settings form: Container narrow, 1024 px max, centered.
 
@@ -186,6 +186,14 @@ Why: Accepted by Evgeny (t60u, t66u); the layout does not change form spacing in
 Correct — Transfer form in a card: Fields 16 px apart, Send 32 px below the last field.
 
 
+### `layout-sharp-buttons` — RECOMMENDATION · accepted
+
+In the sharp style buttons and fields use a 6 px radius (Button shape rounded) set by the layout style tokens; the rounded style uses pill buttons. Figma cannot switch the Button shape with a variable, so sharp layouts in Figma use the Rounded shape variant of Button by hand. Do not set the shape or radius on buttons in a layout.
+
+Why: Evgeny (t73u): sharp-style buttons stay Rounded in Figma because the shape cannot be driven by the layout-style variable; in code the radius is 6 (layout.style.sharp.control-radius).
+
+Correct — Sharp finance screen: Buttons with radius 6 from AppShell layoutStyle="sharp"; in Figma, Button shape Rounded.
+
 ## Anti-patterns
 
 General:
@@ -211,6 +219,7 @@ By rule (live examples on /docs/layouts):
 - `layout-panel-full-bleed-mobile` (RECOMMENDATION) — Rounded inset panel on a phone: 8 px gaps around a radius 16 panel inside the device frame.
 - `layout-motion` (RECOMMENDATION) — Cards sliding in on every page change: Each navigation replays a 600 ms entrance.
 - `layout-forms-follow-form-layout` (RECOMMENDATION) — Compact density shrinks form gaps to 8 px: Density changes the control size, not the accepted form gaps.
+- `layout-sharp-buttons` (RECOMMENDATION) — Pill buttons in a sharp layout: A Button with shape="pill" inside AppShell layoutStyle="sharp".
 
 ## Agent instructions
 

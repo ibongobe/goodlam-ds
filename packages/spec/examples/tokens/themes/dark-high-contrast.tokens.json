@@ -780,6 +780,319 @@
             }
           }
         }
+      },
+      "status": {
+        "success": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.green.200}",
+            "$description": "Status success: text and icon color on a page or card surface.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "role",
+                "source": "proposal-t73u",
+                "status": "proposal",
+                "figma": "status/success/foreground"
+              }
+            }
+          },
+          "background": {
+            "$type": "color",
+            "$value": "{color.green-alpha.25}",
+            "$description": "Status success: translucent tint behind status text, icons and rows.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "role",
+                "source": "proposal-t73u",
+                "status": "proposal",
+                "figma": "status/success/background"
+              }
+            }
+          },
+          "solid": {
+            "$type": "color",
+            "$value": "{color.green.400}",
+            "$description": "Status success: solid mark (dot, bar, progress, icon fill); at least 3:1 on the surface (4.5:1 in high contrast).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "role",
+                "source": "proposal-t73u",
+                "status": "proposal",
+                "figma": "status/success/solid"
+              }
+            }
+          }
+        },
+        "warning": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.orange.200}",
+            "$description": "Status warning: text and icon color on a page or card surface.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "role",
+                "source": "proposal-t73u",
+                "status": "proposal",
+                "figma": "status/warning/foreground"
+              }
+            }
+          },
+          "background": {
+            "$type": "color",
+            "$value": "{color.orange-alpha.25}",
+            "$description": "Status warning: translucent tint behind status text, icons and rows.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "role",
+                "source": "proposal-t73u",
+                "status": "proposal",
+                "figma": "status/warning/background"
+              }
+            }
+          },
+          "solid": {
+            "$type": "color",
+            "$value": "{color.orange.400}",
+            "$description": "Status warning: solid mark (dot, bar, progress, icon fill); at least 3:1 on the surface (4.5:1 in high contrast).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "role",
+                "source": "proposal-t73u",
+                "status": "proposal",
+                "figma": "status/warning/solid"
+              }
+            }
+          }
+        },
+        "danger": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.red.200}",
+            "$description": "Status danger: text and icon color on a page or card surface.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "role",
+                "source": "proposal-t73u",
+                "status": "proposal",
+                "figma": "status/danger/foreground"
+              }
+            }
+          },
+          "background": {
+            "$type": "color",
+            "$value": "{color.red-alpha.25}",
+            "$description": "Status danger: translucent tint behind status text, icons and rows.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "role",
+                "source": "proposal-t73u",
+                "status": "proposal",
+                "figma": "status/danger/background"
+              }
+            }
+          },
+          "solid": {
+            "$type": "color",
+            "$value": "{color.red.400}",
+            "$description": "Status danger: solid mark (dot, bar, progress, icon fill); at least 3:1 on the surface (4.5:1 in high contrast).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "role",
+                "source": "proposal-t73u",
+                "status": "proposal",
+                "figma": "status/danger/solid"
+              }
+            }
+          }
+        },
+        "info": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.blue.200}",
+            "$description": "Status info: text and icon color on a page or card surface.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "role",
+                "source": "proposal-t73u",
+                "status": "proposal",
+                "figma": "status/info/foreground"
+              }
+            }
+          },
+          "background": {
+            "$type": "color",
+            "$value": "{color.blue-alpha.25}",
+            "$description": "Status info: translucent tint behind status text, icons and rows.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "role",
+                "source": "proposal-t73u",
+                "status": "proposal",
+                "figma": "status/info/background"
+              }
+            }
+          },
+          "solid": {
+            "$type": "color",
+            "$value": "{color.blue.300}",
+            "$description": "Status info: solid mark (dot, bar, progress, icon fill); at least 3:1 on the surface (4.5:1 in high contrast).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "role",
+                "source": "proposal-t73u",
+                "status": "proposal",
+                "figma": "status/info/solid"
+              }
+            }
+          }
+        },
+        "neutral": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.neutral.0}",
+            "$description": "Status neutral: text and icon color on a page or card surface.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "role",
+                "source": "proposal-t73u",
+                "status": "proposal",
+                "figma": "status/neutral/foreground"
+              }
+            }
+          },
+          "background": {
+            "$type": "color",
+            "$value": "{color.neutral-alpha.30}",
+            "$description": "Status neutral: translucent tint behind status text, icons and rows.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "role",
+                "source": "proposal-t73u",
+                "status": "proposal",
+                "figma": "status/neutral/background"
+              }
+            }
+          },
+          "solid": {
+            "$type": "color",
+            "$value": "{color.neutral.300}",
+            "$description": "Status neutral: solid mark (dot, bar, progress, icon fill); at least 3:1 on the surface (4.5:1 in high contrast).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "role",
+                "source": "proposal-t73u",
+                "status": "proposal",
+                "figma": "status/neutral/solid"
+              }
+            }
+          }
+        }
+      },
+      "viz": {
+        "1": {
+          "$type": "color",
+          "$value": "{color.aqua.400}",
+          "$description": "Categorical data series 1 (aqua); at least 3:1 on the surface (4.5:1 in high contrast).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "role",
+              "source": "proposal-t73u",
+              "status": "proposal",
+              "figma": "viz/1"
+            }
+          }
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{color.blue.300}",
+          "$description": "Categorical data series 2 (blue); at least 3:1 on the surface (4.5:1 in high contrast).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "role",
+              "source": "proposal-t73u",
+              "status": "proposal",
+              "figma": "viz/2"
+            }
+          }
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{color.orange.400}",
+          "$description": "Categorical data series 3 (orange); at least 3:1 on the surface (4.5:1 in high contrast).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "role",
+              "source": "proposal-t73u",
+              "status": "proposal",
+              "figma": "viz/3"
+            }
+          }
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{color.violet.300}",
+          "$description": "Categorical data series 4 (violet); at least 3:1 on the surface (4.5:1 in high contrast).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "role",
+              "source": "proposal-t73u",
+              "status": "proposal",
+              "figma": "viz/4"
+            }
+          }
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{color.green.400}",
+          "$description": "Categorical data series 5 (green); at least 3:1 on the surface (4.5:1 in high contrast).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "role",
+              "source": "proposal-t73u",
+              "status": "proposal",
+              "figma": "viz/5"
+            }
+          }
+        },
+        "6": {
+          "$type": "color",
+          "$value": "{color.yellow.400}",
+          "$description": "Categorical data series 6 (yellow); at least 3:1 on the surface (4.5:1 in high contrast).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "role",
+              "source": "proposal-t73u",
+              "status": "proposal",
+              "figma": "viz/6"
+            }
+          }
+        },
+        "7": {
+          "$type": "color",
+          "$value": "{color.red.400}",
+          "$description": "Categorical data series 7 (red); at least 3:1 on the surface (4.5:1 in high contrast).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "role",
+              "source": "proposal-t73u",
+              "status": "proposal",
+              "figma": "viz/7"
+            }
+          }
+        },
+        "8": {
+          "$type": "color",
+          "$value": "{color.neutral.400}",
+          "$description": "Categorical data series 8 (neutral); at least 3:1 on the surface (4.5:1 in high contrast).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "role",
+              "source": "proposal-t73u",
+              "status": "proposal",
+              "figma": "viz/8"
+            }
+          }
+        }
       }
     },
     "component": {

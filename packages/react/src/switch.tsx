@@ -21,6 +21,8 @@ export const switchStyles = tv({
     root: [
       "group inline-flex w-fit shrink-0 cursor-pointer items-center outline-none",
       "data-disabled:cursor-default",
+      // Touch hit area (t73u, proposal): at least 44 x 44 px on coarse pointers, centered on the track; the visual size does not change.
+      "pointer-coarse:relative pointer-coarse:before:absolute pointer-coarse:before:start-[min(0px,calc((100%-var(--gd-switch-touch-target-size))/2))] pointer-coarse:before:top-[min(0px,calc((100%-var(--gd-switch-touch-target-size))/2))] pointer-coarse:before:h-[max(100%,var(--gd-switch-touch-target-size))] pointer-coarse:before:w-[max(100%,var(--gd-switch-touch-target-size))] pointer-coarse:before:content-['']",
     ],
     track: [
       "relative inline-block shrink-0 overflow-visible rounded-(--gd-switch-radius) bg-(--gd-switch-off-track)",

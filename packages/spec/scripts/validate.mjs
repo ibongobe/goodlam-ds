@@ -511,8 +511,8 @@ const REACT_SOURCES = {
   checkbox: "checkbox.tsx",
   badge: "badge.tsx",
   label: "label.tsx",
-  "app-shell": "layout.tsx",
-  card: "layout.tsx",
+  "app-shell": "app-shell.tsx",
+  card: "card.tsx",
 };
 
 function readDestructuredDefaults(source, componentName) {

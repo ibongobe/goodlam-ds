@@ -47,6 +47,7 @@ import {
   AppSidebar,
   AppTopBar,
   Bars,
+  ChannelBar,
   Delta,
   type Kpi,
   KpiCard,
@@ -365,6 +366,9 @@ function DashboardScreen() {
                     ]
               }
             />
+          </Card>
+          <Card title="Sales by channel" className="mt-(--gl-gutter)">
+            <ChannelBar />
           </Card>
         </GridItem>
         <GridItem span={{ wide: 4 }}>
@@ -714,7 +718,7 @@ const TXS = [
 ];
 
 const amountColor = (a: string) =>
-  a.startsWith("+") ? "var(--gd-layout-data-positive-color)" : undefined;
+  a.startsWith("+") ? "var(--gd-status-success-foreground)" : undefined;
 
 function Transactions() {
   const c = useCtl();

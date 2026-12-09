@@ -112,6 +112,14 @@ Why: Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 12
 Correct — Keep the built-in transitions: Use the component as is; it reads --gd-motion-* through its own tokens.
 
 
+### `checkbox-touch-hit-area` — RECOMMENDATION · proposal
+
+On touch screens (coarse pointer) the Checkbox has a hit area of at least 44 x 44 px around the control. The control keeps its visual size (14 / 16 / 18 px); a 44 px pseudo-element extends the label hit area. Do not enlarge the visual control or add padding to get the target.
+
+Why: Evgeny (t73u, layouts question 5): add a 44 px hit area to Checkbox and Switch at the component level. 44 px is the common touch minimum (Apple HIG, WCAG 2.5.5 AAA); WCAG 2.2 AA asks 24 px (2.5.8). Built with the pointer-coarse variant and the checkbox.touch-target.size token, so mouse layouts do not change. Neighbouring targets closer than 44 px share the overlap, the later one wins; keep list rows about 44 px apart on phones.
+
+Correct — Use the component as is: A Checkbox in a 44 px tall row on a phone: the whole 44 px area toggles it.
+
 ## Anti-patterns
 
 General:
@@ -131,6 +139,7 @@ By rule (see /docs/checkbox):
 - `checkbox-outline-contrast` (RECOMMENDATION) — Bare controls in a dense grid: A table of unlabeled checkboxes with no row text.
 - `checkbox-high-contrast` (RECOMMENDATION) — A per-component contrast prop: Not rendered: Checkbox has no contrast prop, and local color overrides break the theme-level mode.
 - `checkbox-motion-tokens` (RECOMMENDATION) — A custom transition class: Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion.
+- `checkbox-touch-hit-area` (RECOMMENDATION) — Padding to enlarge the target: A Checkbox wrapped in a div with p-4 to reach 44 px; the extra area is not part of the control and breaks alignment.
 
 ## Agent instructions
 

@@ -30,6 +30,8 @@ export const checkbox = tv({
     root: [
       "group inline-flex w-fit cursor-pointer items-start font-(family-name:--gd-checkbox-font-family) outline-none",
       "data-disabled:cursor-default",
+      // Touch hit area (t73u, proposal): a 44 px pseudo-element on coarse pointers; the visual size does not change.
+      "pointer-coarse:relative pointer-coarse:before:absolute pointer-coarse:before:h-(--gd-checkbox-touch-target-size) pointer-coarse:before:content-['']",
     ],
     control: [
       "relative inline-flex shrink-0 items-center justify-center overflow-hidden border-solid border-(length:--gd-checkbox-border-width)",
@@ -70,26 +72,45 @@ export const checkbox = tv({
   variants: {
     size: {
       "11": {
-        root: "gap-(--gd-checkbox-size-11-gap)",
+        root: [
+          "gap-(--gd-checkbox-size-11-gap)",
+          "pointer-coarse:before:top-[calc(var(--gd-checkbox-size-11-line-height)/2-var(--gd-checkbox-touch-target-size)/2)]",
+          "pointer-coarse:before:start-[calc((var(--gd-checkbox-size-11-control)-var(--gd-checkbox-touch-target-size))/2)]",
+        ],
         control:
           "mt-[calc((var(--gd-checkbox-size-11-line-height)-var(--gd-checkbox-size-11-control))/2)] size-(--gd-checkbox-size-11-control) rounded-(--gd-checkbox-size-11-radius)",
         mark: "size-(--gd-checkbox-size-11-mark)",
         text: "text-(length:--gd-checkbox-size-11-font-size) leading-(--gd-checkbox-size-11-line-height)",
       },
       "13": {
-        root: "gap-(--gd-checkbox-size-13-gap)",
+        root: [
+          "gap-(--gd-checkbox-size-13-gap)",
+          "pointer-coarse:before:top-[calc(var(--gd-checkbox-size-13-line-height)/2-var(--gd-checkbox-touch-target-size)/2)]",
+          "pointer-coarse:before:start-[calc((var(--gd-checkbox-size-13-control)-var(--gd-checkbox-touch-target-size))/2)]",
+        ],
         control:
           "mt-[calc((var(--gd-checkbox-size-13-line-height)-var(--gd-checkbox-size-13-control))/2)] size-(--gd-checkbox-size-13-control) rounded-(--gd-checkbox-size-13-radius)",
         mark: "size-(--gd-checkbox-size-13-mark)",
         text: "text-(length:--gd-checkbox-size-13-font-size) leading-(--gd-checkbox-size-13-line-height)",
       },
       "15": {
-        root: "gap-(--gd-checkbox-size-15-gap)",
+        root: [
+          "gap-(--gd-checkbox-size-15-gap)",
+          "pointer-coarse:before:top-[calc(var(--gd-checkbox-size-15-line-height)/2-var(--gd-checkbox-touch-target-size)/2)]",
+          "pointer-coarse:before:start-[calc((var(--gd-checkbox-size-15-control)-var(--gd-checkbox-touch-target-size))/2)]",
+        ],
         control:
           "mt-[calc((var(--gd-checkbox-size-15-line-height)-var(--gd-checkbox-size-15-control))/2)] size-(--gd-checkbox-size-15-control) rounded-(--gd-checkbox-size-15-radius)",
         mark: "size-(--gd-checkbox-size-15-mark)",
         text: "text-(length:--gd-checkbox-size-15-font-size) leading-(--gd-checkbox-size-15-line-height)",
       },
+    },
+    /** No label text: the hit area is a square centered on the control. */
+    bare: {
+      true: {
+        root: "pointer-coarse:before:w-(--gd-checkbox-touch-target-size)",
+      },
+      false: { root: "pointer-coarse:before:end-0" },
     },
     horizontal: {
       true: {
@@ -120,7 +141,7 @@ export function Checkbox({
   ...props
 }: CheckboxProps) {
   const groupSize = useContext(SizeContext);
-  const s = checkbox({ size: groupSize ?? size });
+  const s = checkbox({ size: groupSize ?? size, bare: children == null });
   return (
     <AriaCheckbox
       {...props}

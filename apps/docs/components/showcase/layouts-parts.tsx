@@ -296,8 +296,8 @@ export function Delta({
 }) {
   const color =
     value >= 0
-      ? "var(--gd-layout-data-positive-color)"
-      : "var(--gd-layout-data-negative-color)";
+      ? "var(--gd-status-success-foreground)"
+      : "var(--gd-status-danger-foreground)";
   return (
     <span className="text-xs">
       <span className="font-medium" style={{ color }}>
@@ -334,7 +334,7 @@ export function Bars({
           rx={1.5}
           fill={
             i === data.length - 1
-              ? "var(--gd-layout-chart-series-primary)"
+              ? "var(--gd-viz-1)"
               : "var(--gd-layout-chart-track-color)"
           }
         />
@@ -386,20 +386,20 @@ export function LineChart({
         ))}
         <path
           d={`${pathFor(a, W, H, max)} L${W},${H} L0,${H} Z`}
-          fill="var(--gd-layout-chart-series-primary)"
+          fill="var(--gd-viz-1)"
           opacity={0.08}
         />
         <path
           d={pathFor(a, W, H, max)}
           fill="none"
-          stroke="var(--gd-layout-chart-series-primary)"
+          stroke="var(--gd-viz-1)"
           strokeWidth={2}
           vectorEffect="non-scaling-stroke"
         />
         <path
           d={pathFor(b, W, H, max)}
           fill="none"
-          stroke="var(--gd-layout-chart-series-secondary)"
+          stroke="var(--gd-viz-8)"
           strokeWidth={2}
           strokeDasharray="6 4"
           vectorEffect="non-scaling-stroke"
@@ -466,5 +466,47 @@ export function StatusBadge({ status }: { status: keyof typeof STATUS }) {
     <Badge size="20" variant={STATUS[status]} appearance="tinted" bullet>
       {status}
     </Badge>
+  );
+}
+
+/** Sales split: a segmented bar and a legend on the categorical data tokens (viz.1 to viz.8). */
+export const CHANNELS = [
+  { name: "Website", pct: 42, color: "var(--gd-viz-1)" },
+  { name: "Instagram", pct: 24, color: "var(--gd-viz-2)" },
+  { name: "Referral", pct: 16, color: "var(--gd-viz-3)" },
+  { name: "Email", pct: 11, color: "var(--gd-viz-4)" },
+  { name: "Other", pct: 7, color: "var(--gd-viz-8)" },
+];
+
+export function ChannelBar() {
+  return (
+    <div className="flex flex-col gap-4">
+      <div
+        role="img"
+        aria-label={`Sales by channel: ${CHANNELS.map((c) => `${c.name} ${c.pct}%`).join(", ")}`}
+        className="flex h-3 w-full gap-0.5 overflow-hidden rounded-full"
+      >
+        {CHANNELS.map((c) => (
+          <span
+            key={c.name}
+            className="h-full first:rounded-s-full last:rounded-e-full"
+            style={{ width: `${c.pct}%`, background: c.color }}
+          />
+        ))}
+      </div>
+      <ul className="grid grid-cols-[repeat(auto-fit,minmax(120px,1fr))] gap-x-4 gap-y-2">
+        {CHANNELS.map((c) => (
+          <li key={c.name} className="flex items-center gap-2 text-sm">
+            <span
+              aria-hidden="true"
+              className="size-2.5 shrink-0 rounded-[3px]"
+              style={{ background: c.color }}
+            />
+            <span className="min-w-0 flex-1 truncate">{c.name}</span>
+            <span className="font-medium tabular-nums">{c.pct}%</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

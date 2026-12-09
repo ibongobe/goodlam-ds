@@ -62,9 +62,31 @@ const COMPONENTS = [
     limitKb: 75,
   },
   { name: "Tabs", entry: "src/tabs.tsx", out: "tabs.js", limitKb: 20 },
-  // AppShell, Sidebar, TopBar, PageHeader, Card, Grid + the phone drawer (RAC
-  // Modal + Dialog: focus trap, Escape, scroll lock) + Button + Badge: 37.2 kB (t72u, reported).
-  { name: "Layout", entry: "src/layout.tsx", out: "layout.js", limitKb: 38 },
+  // Layout parts (t72u, t73u): one entry per part, each with its own limit.
+  // Limits = measured size + about 1 kB (t73u).
+  {
+    name: "AppShell",
+    entry: "src/app-shell.tsx",
+    out: "app-shell.js",
+    limitKb: 37,
+  },
+  { name: "Sidebar", entry: "src/sidebar.tsx", out: "sidebar.js", limitKb: 24 },
+  { name: "TopBar", entry: "src/top-bar.tsx", out: "top-bar.js", limitKb: 22 },
+  {
+    name: "PageHeader",
+    entry: "src/page-header.tsx",
+    out: "page-header.js",
+    limitKb: 1,
+  },
+  { name: "Card", entry: "src/card.tsx", out: "card.js", limitKb: 1 },
+  { name: "Grid", entry: "src/grid.tsx", out: "grid.js", limitKb: 1 },
+  // The barrel with every layout part (what `@goodlam/react/layout` pulls in).
+  {
+    name: "Layout (all parts)",
+    entry: "src/layout.tsx",
+    out: "layout.js",
+    limitKb: 39,
+  },
 ];
 const method =
   "esbuild minify ESM, gzip -9, external react/react-dom, RAC + tailwind-variants included";

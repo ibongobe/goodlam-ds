@@ -159,6 +159,65 @@ describe("layout tokens and constants", () => {
   });
 });
 
+describe("rail search (t73u, proposal)", () => {
+  const search = <input aria-label="Search the store" />;
+  it("rail: the search field is hidden and a Search icon button expands the sidebar and focuses the field", async () => {
+    const { container } = render(
+      <AppShell
+        breakpoint="tablet"
+        sidebar={
+          <Sidebar header={<span>Oxtra</span>} search={search}>
+            <SidebarSection>
+              <SidebarItem>Orders</SidebarItem>
+            </SidebarSection>
+          </Sidebar>
+        }
+      >
+        <p>content</p>
+      </AppShell>,
+    );
+    expect(screen.queryByLabelText("Search the store")).toBeNull();
+    const btn = screen.getByRole("button", { name: "Search" });
+    await act(async () => {
+      fireEvent.click(btn);
+    });
+    expect(container.querySelector("aside[data-collapsed]")).toBeNull();
+    expect(document.activeElement).toBe(
+      screen.getByLabelText("Search the store"),
+    );
+  });
+  it("expanded: no Search icon button, the field is shown", () => {
+    render(
+      <AppShell breakpoint="desktop" sidebar={<Sidebar search={search} />}>
+        <p>content</p>
+      </AppShell>,
+    );
+    expect(screen.queryByRole("button", { name: "Search" })).toBeNull();
+    expect(screen.getByLabelText("Search the store")).toBeTruthy();
+  });
+});
+
+describe("per-part entry points (t73u)", () => {
+  it("every part is importable from its own module and is the same object as in the barrel", async () => {
+    const parts = [
+      ["./app-shell", "AppShell"],
+      ["./sidebar", "Sidebar"],
+      ["./top-bar", "TopBar"],
+      ["./page-header", "PageHeader"],
+      ["./card", "Card"],
+      ["./grid", "Grid"],
+    ] as const;
+    const barrel = (await import("./layout")) as Record<string, unknown>;
+    for (const [path, name] of parts) {
+      const mod = (await import(/* @vite-ignore */ path)) as Record<
+        string,
+        unknown
+      >;
+      expect(mod[name]).toBe(barrel[name]);
+    }
+  });
+});
+
 describe("AppShell", () => {
   it("desktop: expanded sidebar, collapse to the rail with the toggle", () => {
     const { container } = shell("desktop");

@@ -1,6 +1,9 @@
 import IconCheck from "@tabler/icons-react/icons/IconCheck";
 import IconChevronDown from "@tabler/icons-react/icons/IconChevronDown";
 import IconChevronRight from "@tabler/icons-react/icons/IconChevronRight";
+import IconLayoutSidebarLeftCollapse from "@tabler/icons-react/icons/IconLayoutSidebarLeftCollapse";
+import IconLayoutSidebarLeftExpand from "@tabler/icons-react/icons/IconLayoutSidebarLeftExpand";
+import IconMenu2 from "@tabler/icons-react/icons/IconMenu2";
 import IconSearch from "@tabler/icons-react/icons/IconSearch";
 import IconX from "@tabler/icons-react/icons/IconX";
 
@@ -21,3 +24,10 @@ export const ICON_CHEVRON_RIGHT = <IconChevronRight {...props} />;
 export const ICON_CHECK = <IconCheck {...props} />;
 export const ICON_SEARCH = <IconSearch {...props} />;
 export const ICON_X = <IconX {...props} />;
+export const ICON_MENU = <IconMenu2 {...props} />;
+export const ICON_LAYOUT_SIDEBAR_COLLAPSE = (
+  <IconLayoutSidebarLeftCollapse {...props} />
+);
+export const ICON_LAYOUT_SIDEBAR_EXPAND = (
+  <IconLayoutSidebarLeftExpand {...props} />
+);

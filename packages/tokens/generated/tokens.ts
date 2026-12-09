@@ -406,6 +406,29 @@ export type TokenName =
   | "state-layer.opacity.pressed"
   | "fixed.color.dark"
   | "fixed.color.light"
+  | "status.success.foreground"
+  | "status.success.background"
+  | "status.success.solid"
+  | "status.warning.foreground"
+  | "status.warning.background"
+  | "status.warning.solid"
+  | "status.danger.foreground"
+  | "status.danger.background"
+  | "status.danger.solid"
+  | "status.info.foreground"
+  | "status.info.background"
+  | "status.info.solid"
+  | "status.neutral.foreground"
+  | "status.neutral.background"
+  | "status.neutral.solid"
+  | "viz.1"
+  | "viz.2"
+  | "viz.3"
+  | "viz.4"
+  | "viz.5"
+  | "viz.6"
+  | "viz.7"
+  | "viz.8"
   | "button.font.weight"
   | "button.font.family"
   | "button.disabled-opacity"
@@ -842,6 +865,7 @@ export type TokenName =
   | "checkbox.mark.easing"
   | "checkbox.group.gap"
   | "checkbox.group.gap-horizontal"
+  | "checkbox.touch-target.size"
   | "radio.font.family"
   | "radio.label.font.weight"
   | "radio.label.color.default"
@@ -923,6 +947,7 @@ export type TokenName =
   | "switch.disabled.thumb"
   | "switch.transition.duration"
   | "switch.transition.easing"
+  | "switch.touch-target.size"
   | "avatar.font.family"
   | "avatar.font.weight"
   | "avatar.radius"
@@ -1380,11 +1405,6 @@ export type TokenName =
   | "layout.caption.line-height"
   | "layout.title.font.size"
   | "layout.title.line-height"
-  | "layout.data.positive.color"
-  | "layout.data.negative.color"
-  | "layout.data.warning.color"
-  | "layout.chart.series.primary"
-  | "layout.chart.series.secondary"
   | "layout.chart.track.color"
   | "layout.style.rounded.shell.background"
   | "layout.style.rounded.sidebar.background"
@@ -1821,6 +1841,29 @@ export type CssVarName =
   | "--gd-state-layer-opacity-pressed"
   | "--gd-fixed-color-dark"
   | "--gd-fixed-color-light"
+  | "--gd-status-success-foreground"
+  | "--gd-status-success-background"
+  | "--gd-status-success-solid"
+  | "--gd-status-warning-foreground"
+  | "--gd-status-warning-background"
+  | "--gd-status-warning-solid"
+  | "--gd-status-danger-foreground"
+  | "--gd-status-danger-background"
+  | "--gd-status-danger-solid"
+  | "--gd-status-info-foreground"
+  | "--gd-status-info-background"
+  | "--gd-status-info-solid"
+  | "--gd-status-neutral-foreground"
+  | "--gd-status-neutral-background"
+  | "--gd-status-neutral-solid"
+  | "--gd-viz-1"
+  | "--gd-viz-2"
+  | "--gd-viz-3"
+  | "--gd-viz-4"
+  | "--gd-viz-5"
+  | "--gd-viz-6"
+  | "--gd-viz-7"
+  | "--gd-viz-8"
   | "--gd-button-font-weight"
   | "--gd-button-font-family"
   | "--gd-button-disabled-opacity"
@@ -2257,6 +2300,7 @@ export type CssVarName =
   | "--gd-checkbox-mark-easing"
   | "--gd-checkbox-group-gap"
   | "--gd-checkbox-group-gap-horizontal"
+  | "--gd-checkbox-touch-target-size"
   | "--gd-radio-font-family"
   | "--gd-radio-label-font-weight"
   | "--gd-radio-label-color-default"
@@ -2338,6 +2382,7 @@ export type CssVarName =
   | "--gd-switch-disabled-thumb"
   | "--gd-switch-transition-duration"
   | "--gd-switch-transition-easing"
+  | "--gd-switch-touch-target-size"
   | "--gd-avatar-font-family"
   | "--gd-avatar-font-weight"
   | "--gd-avatar-radius"
@@ -2795,11 +2840,6 @@ export type CssVarName =
   | "--gd-layout-caption-line-height"
   | "--gd-layout-title-font-size"
   | "--gd-layout-title-line-height"
-  | "--gd-layout-data-positive-color"
-  | "--gd-layout-data-negative-color"
-  | "--gd-layout-data-warning-color"
-  | "--gd-layout-chart-series-primary"
-  | "--gd-layout-chart-series-secondary"
   | "--gd-layout-chart-track-color"
   | "--gd-layout-style-rounded-shell-background"
   | "--gd-layout-style-rounded-sidebar-background"
@@ -3236,6 +3276,29 @@ export const cssVars = {
   "state-layer.opacity.pressed": "--gd-state-layer-opacity-pressed",
   "fixed.color.dark": "--gd-fixed-color-dark",
   "fixed.color.light": "--gd-fixed-color-light",
+  "status.success.foreground": "--gd-status-success-foreground",
+  "status.success.background": "--gd-status-success-background",
+  "status.success.solid": "--gd-status-success-solid",
+  "status.warning.foreground": "--gd-status-warning-foreground",
+  "status.warning.background": "--gd-status-warning-background",
+  "status.warning.solid": "--gd-status-warning-solid",
+  "status.danger.foreground": "--gd-status-danger-foreground",
+  "status.danger.background": "--gd-status-danger-background",
+  "status.danger.solid": "--gd-status-danger-solid",
+  "status.info.foreground": "--gd-status-info-foreground",
+  "status.info.background": "--gd-status-info-background",
+  "status.info.solid": "--gd-status-info-solid",
+  "status.neutral.foreground": "--gd-status-neutral-foreground",
+  "status.neutral.background": "--gd-status-neutral-background",
+  "status.neutral.solid": "--gd-status-neutral-solid",
+  "viz.1": "--gd-viz-1",
+  "viz.2": "--gd-viz-2",
+  "viz.3": "--gd-viz-3",
+  "viz.4": "--gd-viz-4",
+  "viz.5": "--gd-viz-5",
+  "viz.6": "--gd-viz-6",
+  "viz.7": "--gd-viz-7",
+  "viz.8": "--gd-viz-8",
   "button.font.weight": "--gd-button-font-weight",
   "button.font.family": "--gd-button-font-family",
   "button.disabled-opacity": "--gd-button-disabled-opacity",
@@ -3672,6 +3735,7 @@ export const cssVars = {
   "checkbox.mark.easing": "--gd-checkbox-mark-easing",
   "checkbox.group.gap": "--gd-checkbox-group-gap",
   "checkbox.group.gap-horizontal": "--gd-checkbox-group-gap-horizontal",
+  "checkbox.touch-target.size": "--gd-checkbox-touch-target-size",
   "radio.font.family": "--gd-radio-font-family",
   "radio.label.font.weight": "--gd-radio-label-font-weight",
   "radio.label.color.default": "--gd-radio-label-color-default",
@@ -3753,6 +3817,7 @@ export const cssVars = {
   "switch.disabled.thumb": "--gd-switch-disabled-thumb",
   "switch.transition.duration": "--gd-switch-transition-duration",
   "switch.transition.easing": "--gd-switch-transition-easing",
+  "switch.touch-target.size": "--gd-switch-touch-target-size",
   "avatar.font.family": "--gd-avatar-font-family",
   "avatar.font.weight": "--gd-avatar-font-weight",
   "avatar.radius": "--gd-avatar-radius",
@@ -4210,11 +4275,6 @@ export const cssVars = {
   "layout.caption.line-height": "--gd-layout-caption-line-height",
   "layout.title.font.size": "--gd-layout-title-font-size",
   "layout.title.line-height": "--gd-layout-title-line-height",
-  "layout.data.positive.color": "--gd-layout-data-positive-color",
-  "layout.data.negative.color": "--gd-layout-data-negative-color",
-  "layout.data.warning.color": "--gd-layout-data-warning-color",
-  "layout.chart.series.primary": "--gd-layout-chart-series-primary",
-  "layout.chart.series.secondary": "--gd-layout-chart-series-secondary",
   "layout.chart.track.color": "--gd-layout-chart-track-color",
   "layout.style.rounded.shell.background": "--gd-layout-style-rounded-shell-background",
   "layout.style.rounded.sidebar.background": "--gd-layout-style-rounded-sidebar-background",
@@ -4652,6 +4712,29 @@ export const tokens = {
   "state-layer.opacity.pressed": "0.18",
   "fixed.color.dark": "var(--gd-color-neutral-1000)",
   "fixed.color.light": "var(--gd-color-neutral-0)",
+  "status.success.foreground": "var(--gd-color-green-700)",
+  "status.success.background": "var(--gd-color-green-alpha-15)",
+  "status.success.solid": "var(--gd-color-green-600)",
+  "status.warning.foreground": "var(--gd-color-orange-700)",
+  "status.warning.background": "var(--gd-color-orange-alpha-15)",
+  "status.warning.solid": "var(--gd-color-orange-600)",
+  "status.danger.foreground": "var(--gd-color-red-600)",
+  "status.danger.background": "var(--gd-color-red-alpha-15)",
+  "status.danger.solid": "var(--gd-color-red-500)",
+  "status.info.foreground": "var(--gd-color-blue-600)",
+  "status.info.background": "var(--gd-color-blue-alpha-15)",
+  "status.info.solid": "var(--gd-color-blue-500)",
+  "status.neutral.foreground": "var(--gd-color-neutral-600)",
+  "status.neutral.background": "var(--gd-color-neutral-alpha-15)",
+  "status.neutral.solid": "var(--gd-color-neutral-500)",
+  "viz.1": "var(--gd-color-aqua-600)",
+  "viz.2": "var(--gd-color-blue-400)",
+  "viz.3": "var(--gd-color-orange-600)",
+  "viz.4": "var(--gd-color-violet-400)",
+  "viz.5": "var(--gd-color-green-600)",
+  "viz.6": "var(--gd-color-yellow-700)",
+  "viz.7": "var(--gd-color-red-500)",
+  "viz.8": "var(--gd-color-neutral-400)",
   "button.font.weight": "var(--gd-font-weight-medium)",
   "button.font.family": "var(--gd-font-family-sans)",
   "button.disabled-opacity": "var(--gd-control-disabled-opacity)",
@@ -5088,6 +5171,7 @@ export const tokens = {
   "checkbox.mark.easing": "var(--gd-motion-easing-emphasized)",
   "checkbox.group.gap": "var(--gd-size-8)",
   "checkbox.group.gap-horizontal": "var(--gd-size-16)",
+  "checkbox.touch-target.size": "var(--gd-size-44)",
   "radio.font.family": "var(--gd-typography-font-family-sans)",
   "radio.label.font.weight": "var(--gd-font-weight-regular)",
   "radio.label.color.default": "var(--gd-fg-color-default)",
@@ -5169,6 +5253,7 @@ export const tokens = {
   "switch.disabled.thumb": "var(--gd-color-neutral-0)",
   "switch.transition.duration": "var(--gd-motion-duration-fast)",
   "switch.transition.easing": "var(--gd-motion-easing-standard)",
+  "switch.touch-target.size": "var(--gd-size-44)",
   "avatar.font.family": "var(--gd-typography-font-family-sans)",
   "avatar.font.weight": "var(--gd-font-weight-medium)",
   "avatar.radius": "var(--gd-radius-full)",
@@ -5626,11 +5711,6 @@ export const tokens = {
   "layout.caption.line-height": "var(--gd-typography-line-height-body-micro)",
   "layout.title.font.size": "var(--gd-typography-size-heading-lg)",
   "layout.title.line-height": "var(--gd-typography-line-height-heading-lg)",
-  "layout.data.positive.color": "var(--gd-badge-success-tinted-foreground)",
-  "layout.data.negative.color": "var(--gd-badge-danger-tinted-foreground)",
-  "layout.data.warning.color": "var(--gd-badge-warning-tinted-foreground)",
-  "layout.chart.series.primary": "var(--gd-fg-color-default)",
-  "layout.chart.series.secondary": "var(--gd-fg-color-muted)",
   "layout.chart.track.color": "var(--gd-bg-color-index-4)",
   "layout.style.rounded.shell.background": "var(--gd-bg-color-default)",
   "layout.style.rounded.sidebar.background": "var(--gd-bg-color-default)",

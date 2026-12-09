@@ -166,8 +166,10 @@ export function LayoutsShowcase() {
           AppShell, never per component. Theme and high contrast come from the
           toolbar above. The preview is a real AppShell at the device width: it
           measures its own width, so the sidebar, header, grid and lists change
-          exactly as they would in the app. All layout tokens and rules are
-          proposals (t72u).
+          exactly as they would in the app. Accepted (t73u): compact controls
+          are 32, boards scroll sideways on phones, content is at most 1536
+          wide, and sharp-style buttons are Rounded in Figma. Every other layout
+          token and rule is a proposal.
         </p>
         <div className="mb-4 flex flex-wrap gap-4">
           <Switcher
@@ -289,6 +291,95 @@ export function LayoutsShowcase() {
             </tbody>
           </table>
         </div>
+      </ShowcaseSection>
+
+      <ShowcaseSection title="Status and data tokens (proposal, t73u)">
+        <p className="mb-4 text-sm" style={muted}>
+          Dedicated tokens for statuses (
+          <code>--gd-status-&lt;kind&gt;-foreground</code>,{" "}
+          <code>-background</code>, <code>-solid</code>) and a categorical
+          palette for charts (<code>--gd-viz-1</code> to <code>--gd-viz-8</code>
+          ). They follow light, dark and high contrast; text reaches 4.5:1 (7:1
+          in high contrast), marks and series 3:1 (4.5:1). Never rely on color
+          alone: label series and statuses with text.
+        </p>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-3">
+          {(["success", "warning", "danger", "info", "neutral"] as const).map(
+            (k) => (
+              <div
+                key={k}
+                className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium"
+                style={{
+                  background: `var(--gd-status-${k}-background)`,
+                  color: `var(--gd-status-${k}-foreground)`,
+                }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="size-2.5 rounded-full"
+                  style={{ background: `var(--gd-status-${k}-solid)` }}
+                />
+                status.{k}
+              </div>
+            ),
+          )}
+        </div>
+        <div className="mt-4 flex flex-wrap gap-3">
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+            <div key={n} className="flex items-center gap-2 text-sm">
+              <span
+                aria-hidden="true"
+                className="size-6 rounded-md"
+                style={{ background: `var(--gd-viz-${n})` }}
+              />
+              viz.{n}
+            </div>
+          ))}
+        </div>
+      </ShowcaseSection>
+
+      <ShowcaseSection title="Imports and sizes (gzip, React Aria included)">
+        <p className="mb-4 text-sm" style={muted}>
+          Every part has its own entry point and size limit; the bundler drops
+          the parts you do not import (checked by{" "}
+          <code>pnpm --filter @goodlam/react size:treeshake</code>). AppShell
+          includes the phone drawer (React Aria Modal and Dialog) and the
+          default TopBar, so it contains a Button.
+        </p>
+        <table className="w-full border-collapse text-sm">
+          <thead>
+            <tr className="border-b" style={line}>
+              <th className="py-2 pe-4 text-start font-medium" style={muted}>
+                Import
+              </th>
+              <th className="py-2 pe-4 text-start font-medium" style={muted}>
+                Measured
+              </th>
+              <th className="py-2 text-start font-medium" style={muted}>
+                Limit
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              ["@goodlam/react/app-shell", "35.4 kB", "37 kB"],
+              ["@goodlam/react/sidebar", "23.0 kB", "24 kB"],
+              ["@goodlam/react/top-bar", "21.4 kB", "22 kB"],
+              ["@goodlam/react/page-header", "0.8 kB", "1 kB"],
+              ["@goodlam/react/card", "0.6 kB", "1 kB"],
+              ["@goodlam/react/grid", "0.7 kB", "1 kB"],
+              ["@goodlam/react/layout (all parts)", "38.2 kB", "39 kB"],
+            ].map((r) => (
+              <tr key={r[0]} className="border-b" style={line}>
+                <td className="py-2 pe-4">
+                  <code>{r[0]}</code>
+                </td>
+                <td className="py-2 pe-4">{r[1]}</td>
+                <td className="py-2">{r[2]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </ShowcaseSection>
 
       <ShowcaseSection title="Rules">

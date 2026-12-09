@@ -112,9 +112,51 @@
     "ignore": ["react", "react-dom"]
   },
   {
-    "name": "Layout",
+    "name": "AppShell",
+    "path": "dist/app-shell.js",
+    "limit": "37 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Sidebar",
+    "path": "dist/sidebar.js",
+    "limit": "24 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "TopBar",
+    "path": "dist/top-bar.js",
+    "limit": "22 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "PageHeader",
+    "path": "dist/page-header.js",
+    "limit": "1 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Card",
+    "path": "dist/card.js",
+    "limit": "1 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Grid",
+    "path": "dist/grid.js",
+    "limit": "1 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Layout (all parts)",
     "path": "dist/layout.js",
-    "limit": "38 kB",
+    "limit": "39 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
   }
