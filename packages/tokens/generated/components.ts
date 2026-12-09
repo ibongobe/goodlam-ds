@@ -190,4 +190,15 @@ export const defaultGridWidth = "wide";
 
 export type GridState = "default";
 
-export type ComponentId = "button" | "text-field" | "text-area" | "label" | "badge" | "checkbox" | "radio" | "switch" | "avatar" | "avatar-group" | "hotkey" | "list-item" | "popover" | "select" | "multiselect" | "tabs" | "app-shell" | "sidebar" | "top-bar" | "page-header" | "card" | "grid";
+export type TooltipVariant = "plain" | "rich";
+export const tooltipVariants = ["plain", "rich"] as const;
+export const defaultTooltipVariant = "plain";
+
+/** Proposal: Side and alignment; the panel flips to the opposite side and shifts along the edge when it does not fit (tooltip.collision-padding). */
+export type TooltipPlacement = "top" | "top start" | "top end" | "bottom" | "bottom start" | "bottom end" | "left" | "left start" | "left end" | "right" | "right start" | "right end";
+export const tooltipPlacements = ["top", "top start", "top end", "bottom", "bottom start", "bottom end", "left", "left start", "left end", "right", "right start", "right end"] as const;
+export const defaultTooltipPlacement = "top";
+
+export type TooltipState = "closed" | "entering" | "open" | "exiting" | "flipped";
+
+export type ComponentId = "button" | "text-field" | "text-area" | "label" | "badge" | "checkbox" | "radio" | "switch" | "avatar" | "avatar-group" | "hotkey" | "list-item" | "popover" | "select" | "multiselect" | "tabs" | "app-shell" | "sidebar" | "top-bar" | "page-header" | "card" | "grid" | "tooltip";

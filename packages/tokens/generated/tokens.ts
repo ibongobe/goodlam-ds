@@ -5872,7 +5872,7 @@ export const tokens = {
   "tooltip.offset": "var(--gd-size-8)",
   "tooltip.collision-padding": "var(--gd-size-8)",
   "tooltip.arrow.size": "var(--gd-size-8)",
-  "tooltip.arrow.inset": "var(--gd-size-12)",
+  "tooltip.arrow.inset": "var(--gd-size-4)",
   "tooltip.transition.enter.duration": "var(--gd-motion-duration-fast)",
   "tooltip.transition.exit.duration": "var(--gd-motion-duration-fast)",
   "tooltip.transition.easing": "var(--gd-motion-easing-emphasized)",

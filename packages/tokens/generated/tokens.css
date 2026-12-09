@@ -1508,7 +1508,7 @@
   --gd-tooltip-offset: var(--gd-size-8);
   --gd-tooltip-collision-padding: var(--gd-size-8);
   --gd-tooltip-arrow-size: var(--gd-size-8);
-  --gd-tooltip-arrow-inset: var(--gd-size-12);
+  --gd-tooltip-arrow-inset: var(--gd-size-4);
   --gd-tooltip-transition-enter-duration: var(--gd-motion-duration-fast);
   --gd-tooltip-transition-exit-duration: var(--gd-motion-duration-fast);
   --gd-tooltip-transition-easing: var(--gd-motion-easing-emphasized);
@@ -2800,7 +2800,7 @@
   --gd-tooltip-offset: var(--gd-size-8);
   --gd-tooltip-collision-padding: var(--gd-size-8);
   --gd-tooltip-arrow-size: var(--gd-size-8);
-  --gd-tooltip-arrow-inset: var(--gd-size-12);
+  --gd-tooltip-arrow-inset: var(--gd-size-4);
   --gd-tooltip-transition-enter-duration: var(--gd-motion-duration-fast);
   --gd-tooltip-transition-exit-duration: var(--gd-motion-duration-fast);
   --gd-tooltip-transition-easing: var(--gd-motion-easing-emphasized);

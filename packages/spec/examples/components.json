@@ -11110,7 +11110,7 @@
         },
         {
           "id": "arrow",
-          "description": "Optional arrow (hasArrow): an 8 px square turned 45 degrees, centered on the trigger and kept tooltip.arrow.inset away from the corners.",
+          "description": "Optional arrow (hasArrow): an 8 px square turned 45 degrees, centered on the trigger and kept clear of the panel corners (radius + tooltip.arrow.inset).",
           "element": "span",
           "required": false
         },

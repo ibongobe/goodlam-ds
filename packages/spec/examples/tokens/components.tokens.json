@@ -13676,8 +13676,8 @@
       },
       "inset": {
         "$type": "dimension",
-        "$value": "{size.12}",
-        "$description": "Closest the arrow gets to a panel corner when the panel is shifted. Proposal (derived, t75u).",
+        "$value": "{size.4}",
+        "$description": "Minimum straight edge between the arrow base and the start of the panel corner radius: the arrow center stays at least radius + inset + half the arrow base from the panel edge. Proposal (derived, t75u).",
         "$extensions": {
           "com.goodlam": {
             "layer": "component",
