@@ -30,6 +30,8 @@ export const radio = tv({
     root: [
       "group inline-flex w-fit cursor-pointer items-start font-(family-name:--gd-radio-font-family) outline-none",
       "data-disabled:cursor-default",
+      // Touch hit area (t76u, proposal): a 44 px pseudo-element on coarse pointers; the visual size does not change.
+      "pointer-coarse:relative pointer-coarse:before:absolute pointer-coarse:before:h-(--gd-radio-touch-target-size) pointer-coarse:before:content-['']",
     ],
     control: [
       "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-(--gd-radio-radius) border-solid border-(length:--gd-radio-border-width)",
@@ -66,26 +68,45 @@ export const radio = tv({
   variants: {
     size: {
       "11": {
-        root: "gap-(--gd-radio-size-11-gap)",
+        root: [
+          "gap-(--gd-radio-size-11-gap)",
+          "pointer-coarse:before:top-[calc(var(--gd-radio-size-11-line-height)/2-var(--gd-radio-touch-target-size)/2)]",
+          "pointer-coarse:before:start-[calc((var(--gd-radio-size-11-control)-var(--gd-radio-touch-target-size))/2)]",
+        ],
         control:
           "mt-[calc((var(--gd-radio-size-11-line-height)-var(--gd-radio-size-11-control))/2)] size-(--gd-radio-size-11-control)",
         mark: "size-(--gd-radio-size-11-dot)",
         text: "text-(length:--gd-radio-size-11-font-size) leading-(--gd-radio-size-11-line-height)",
       },
       "13": {
-        root: "gap-(--gd-radio-size-13-gap)",
+        root: [
+          "gap-(--gd-radio-size-13-gap)",
+          "pointer-coarse:before:top-[calc(var(--gd-radio-size-13-line-height)/2-var(--gd-radio-touch-target-size)/2)]",
+          "pointer-coarse:before:start-[calc((var(--gd-radio-size-13-control)-var(--gd-radio-touch-target-size))/2)]",
+        ],
         control:
           "mt-[calc((var(--gd-radio-size-13-line-height)-var(--gd-radio-size-13-control))/2)] size-(--gd-radio-size-13-control)",
         mark: "size-(--gd-radio-size-13-dot)",
         text: "text-(length:--gd-radio-size-13-font-size) leading-(--gd-radio-size-13-line-height)",
       },
       "15": {
-        root: "gap-(--gd-radio-size-15-gap)",
+        root: [
+          "gap-(--gd-radio-size-15-gap)",
+          "pointer-coarse:before:top-[calc(var(--gd-radio-size-15-line-height)/2-var(--gd-radio-touch-target-size)/2)]",
+          "pointer-coarse:before:start-[calc((var(--gd-radio-size-15-control)-var(--gd-radio-touch-target-size))/2)]",
+        ],
         control:
           "mt-[calc((var(--gd-radio-size-15-line-height)-var(--gd-radio-size-15-control))/2)] size-(--gd-radio-size-15-control)",
         mark: "size-(--gd-radio-size-15-dot)",
         text: "text-(length:--gd-radio-size-15-font-size) leading-(--gd-radio-size-15-line-height)",
       },
+    },
+    /** No label text: the hit area is a square centered on the control. */
+    bare: {
+      true: {
+        root: "pointer-coarse:before:w-(--gd-radio-touch-target-size)",
+      },
+      false: { root: "pointer-coarse:before:end-0" },
     },
     horizontal: {
       true: {
@@ -116,7 +137,7 @@ export function Radio({
   ...props
 }: RadioProps) {
   const groupSize = useContext(SizeContext);
-  const s = radio({ size: groupSize ?? size });
+  const s = radio({ size: groupSize ?? size, bare: children == null });
   return (
     <AriaRadio
       {...props}

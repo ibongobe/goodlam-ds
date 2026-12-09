@@ -1,6 +1,7 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Checkbox } from "./checkbox";
+import { Radio, RadioGroup } from "./radio";
 import { Switch } from "./switch";
 
 /**
@@ -23,6 +24,29 @@ describe("touch hit area", () => {
     const cls = container.querySelector("[data-checkbox]")?.className ?? "";
     expect(cls).toContain(
       "pointer-coarse:before:w-(--gd-checkbox-touch-target-size)",
+    );
+    expect(cls).not.toContain("pointer-coarse:before:end-0");
+  });
+  it("Radio: coarse-pointer pseudo-element from radio.touch-target.size (t76u)", () => {
+    const { container } = render(
+      <RadioGroup aria-label="Billing">
+        <Radio value="a">Monthly</Radio>
+      </RadioGroup>,
+    );
+    const cls = container.querySelector("[data-radio]")?.className ?? "";
+    expect(cls).toContain("pointer-coarse:before:absolute");
+    expect(cls).toContain("--gd-radio-touch-target-size");
+    expect(cls).toContain("pointer-coarse:before:end-0");
+  });
+  it("Radio without a label centers a square on the control", () => {
+    const { container } = render(
+      <RadioGroup aria-label="Billing">
+        <Radio value="b" aria-label="Option B" />
+      </RadioGroup>,
+    );
+    const cls = container.querySelector("[data-radio]")?.className ?? "";
+    expect(cls).toContain(
+      "pointer-coarse:before:w-(--gd-radio-touch-target-size)",
     );
     expect(cls).not.toContain("pointer-coarse:before:end-0");
   });

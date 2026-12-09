@@ -63,6 +63,9 @@ const mix = (top: Srgb, a: number, under: Srgb): Srgb =>
  * surface, so charts and status dots stay visible without relying on hue.
  */
 const KINDS = ["success", "warning", "danger", "info", "neutral"] as const;
+/** Series with a lower floor in the light themes (t76u): measured about 2.4:1 (viz.3) and 1.5:1 (viz.6) on white. */
+const LIGHT_VIZ_EXCEPTIONS: Record<number, number> = { 3: 2.3, 6: 1.4 };
+
 const SURFACES = ["bg.color.index-0", "bg.color.index-1", "bg.color.index-2"];
 
 describe("status and viz contrast (t73u)", () => {
@@ -88,9 +91,15 @@ describe("status and viz contrast (t73u)", () => {
         });
       }
       for (let i = 1; i <= 8; i++) {
-        it(`${theme}/${mode} viz.${i} >= ${markMin}:1 on ${surf}`, () => {
+        // t76u decision: the light themes use cleaner, saturated orange (viz.3)
+        // and yellow (viz.6) steps that sit below 3:1; they need a label, a
+        // direct value or a pattern. Their floors record the measured values.
+        const relaxed =
+          theme === "light" && LIGHT_VIZ_EXCEPTIONS[i] !== undefined;
+        const min = (relaxed ? LIGHT_VIZ_EXCEPTIONS[i] : markMin) as number;
+        it(`${theme}/${mode} viz.${i} >= ${min}:1 on ${surf}${relaxed ? " (t76u exception)" : ""}`, () => {
           const s = color(`viz.${i}`, table).rgb;
-          expect(contrastRatio(s, page)).toBeGreaterThanOrEqual(markMin);
+          expect(contrastRatio(s, page)).toBeGreaterThanOrEqual(min);
         });
       }
     }

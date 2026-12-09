@@ -485,10 +485,10 @@
   --gd-status-neutral-solid: var(--gd-color-neutral-500);
   --gd-viz-1: var(--gd-color-aqua-600);
   --gd-viz-2: var(--gd-color-blue-400);
-  --gd-viz-3: var(--gd-color-orange-600);
+  --gd-viz-3: var(--gd-color-orange-500);
   --gd-viz-4: var(--gd-color-violet-400);
   --gd-viz-5: var(--gd-color-green-600);
-  --gd-viz-6: var(--gd-color-yellow-700);
+  --gd-viz-6: var(--gd-color-yellow-500);
   --gd-viz-7: var(--gd-color-red-500);
   --gd-viz-8: var(--gd-color-neutral-400);
   --gd-button-font-weight: var(--gd-font-weight-medium);
@@ -976,6 +976,7 @@
   --gd-radio-group-gap: var(--gd-size-8);
   --gd-radio-group-gap-horizontal: var(--gd-size-16);
   --gd-radio-radius: var(--gd-radius-full);
+  --gd-radio-touch-target-size: var(--gd-size-44);
   --gd-switch-size-16-track-height: var(--gd-size-16);
   --gd-switch-size-16-track-width: var(--gd-size-28);
   --gd-switch-size-16-thumb: var(--gd-size-12);
@@ -1738,10 +1739,10 @@
   --gd-status-neutral-solid: var(--gd-color-neutral-500);
   --gd-viz-1: var(--gd-color-aqua-600);
   --gd-viz-2: var(--gd-color-blue-400);
-  --gd-viz-3: var(--gd-color-orange-600);
+  --gd-viz-3: var(--gd-color-orange-500);
   --gd-viz-4: var(--gd-color-violet-400);
   --gd-viz-5: var(--gd-color-green-600);
-  --gd-viz-6: var(--gd-color-yellow-700);
+  --gd-viz-6: var(--gd-color-yellow-500);
   --gd-viz-7: var(--gd-color-red-500);
   --gd-viz-8: var(--gd-color-neutral-400);
   --gd-button-font-weight: var(--gd-font-weight-medium);
@@ -2229,6 +2230,7 @@
   --gd-radio-group-gap: var(--gd-size-8);
   --gd-radio-group-gap-horizontal: var(--gd-size-16);
   --gd-radio-radius: var(--gd-radius-full);
+  --gd-radio-touch-target-size: var(--gd-size-44);
   --gd-switch-size-16-track-height: var(--gd-size-16);
   --gd-switch-size-16-track-width: var(--gd-size-28);
   --gd-switch-size-16-thumb: var(--gd-size-12);
@@ -2800,10 +2802,10 @@
   --gd-status-neutral-solid: var(--gd-color-neutral-500);
   --gd-viz-1: var(--gd-color-aqua-700);
   --gd-viz-2: var(--gd-color-blue-500);
-  --gd-viz-3: var(--gd-color-orange-700);
+  --gd-viz-3: var(--gd-color-orange-500);
   --gd-viz-4: var(--gd-color-violet-500);
   --gd-viz-5: var(--gd-color-green-700);
-  --gd-viz-6: var(--gd-color-yellow-750);
+  --gd-viz-6: var(--gd-color-yellow-500);
   --gd-viz-7: var(--gd-color-red-600);
   --gd-viz-8: var(--gd-color-neutral-500);
   --gd-text-field-border-color-default: var(--gd-fg-color-muted);
@@ -3008,10 +3010,10 @@
     --gd-status-neutral-solid: var(--gd-color-neutral-500);
     --gd-viz-1: var(--gd-color-aqua-700);
     --gd-viz-2: var(--gd-color-blue-500);
-    --gd-viz-3: var(--gd-color-orange-700);
+    --gd-viz-3: var(--gd-color-orange-500);
     --gd-viz-4: var(--gd-color-violet-500);
     --gd-viz-5: var(--gd-color-green-700);
-    --gd-viz-6: var(--gd-color-yellow-750);
+    --gd-viz-6: var(--gd-color-yellow-500);
     --gd-viz-7: var(--gd-color-red-600);
     --gd-viz-8: var(--gd-color-neutral-500);
     --gd-text-field-border-color-default: var(--gd-fg-color-muted);

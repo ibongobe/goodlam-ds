@@ -301,7 +301,10 @@ export function LayoutsShowcase() {
           palette for charts (<code>--gd-viz-1</code> to <code>--gd-viz-8</code>
           ). They follow light, dark and high contrast; text reaches 4.5:1 (7:1
           in high contrast), marks and series 3:1 (4.5:1). Never rely on color
-          alone: label series and statuses with text.
+          alone: label series and statuses with text. In the light themes viz.3
+          (orange) and viz.6 (yellow) use clean saturated steps that are below
+          3:1 on the surface (t76u); pair them with a label, a direct value or a
+          pattern.
         </p>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-3">
           {(["success", "warning", "danger", "info", "neutral"] as const).map(

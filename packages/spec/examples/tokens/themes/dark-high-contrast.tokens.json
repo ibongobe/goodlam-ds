@@ -1018,7 +1018,7 @@
         "3": {
           "$type": "color",
           "$value": "{color.orange.400}",
-          "$description": "Categorical data series 3 (orange); at least 3:1 on the surface (4.5:1 in high contrast).",
+          "$description": "Categorical data series 3 (orange, clean saturated step); in the light themes below 3:1 on the surface by decision (t76u) for a cleaner hue, so pair it with a label, a direct value or a pattern. Dark themes reach 3:1 (4.5:1 in high contrast).",
           "$extensions": {
             "com.goodlam": {
               "layer": "role",
@@ -1057,7 +1057,7 @@
         "6": {
           "$type": "color",
           "$value": "{color.yellow.400}",
-          "$description": "Categorical data series 6 (yellow); at least 3:1 on the surface (4.5:1 in high contrast).",
+          "$description": "Categorical data series 6 (yellow, clean saturated step); in the light themes below 3:1 on the surface by decision (t76u) for a cleaner hue, so pair it with a label, a direct value or a pattern. Dark themes reach 3:1 (4.5:1 in high contrast).",
           "$extensions": {
             "com.goodlam": {
               "layer": "role",

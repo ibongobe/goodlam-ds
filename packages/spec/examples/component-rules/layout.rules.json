@@ -291,7 +291,9 @@
       "severity": "error",
       "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows. Layouts follow the theme: card borders and hairlines switch to fg.color.muted, the flat active item gets a border, and spacing, radius and breakpoints stay the same. Never add colors, borders or shadows to fake or switch off high contrast.",
       "rationale": "Evgeny (t60u): high contrast is a theme-level accessibility mode (data-mode=high-contrast on the root). layout.divider.color and the sharp active-item border have high-contrast overrides in the theme files.",
-      "tokens": ["{layout.divider.color}"],
+      "tokens": [
+        "{layout.divider.color}"
+      ],
       "mcpCheck": "layout-high-contrast",
       "do": {
         "label": "Sharp dashboard in high contrast",
@@ -361,7 +363,10 @@
       "severity": "warning",
       "summary": "Use the wide container (up to 1536 px) for dashboards, the narrow one (up to 1024 px) for forms, settings and reading pages, and the full width for boards. Center the container on wider screens and keep the page padding of the density.",
       "rationale": "Evgeny (t73u): the maximum content width of 1536 px is accepted. The narrow 1024 px container is derived (proposal). Long lines and very wide forms are hard to scan; boards need all the width they can get.",
-      "tokens": ["{layout.container.max-width}", "{layout.container.narrow}"],
+      "tokens": [
+        "{layout.container.max-width}",
+        "{layout.container.narrow}"
+      ],
       "do": {
         "label": "Finance settings form",
         "notes": "Container narrow, 1024 px max, centered."
@@ -430,7 +435,9 @@
       "severity": "warning",
       "summary": "In the sharp style buttons and fields use a 6 px radius (Button shape rounded) set by the layout style tokens; the rounded style uses pill buttons. Figma cannot switch the Button shape with a variable, so sharp layouts in Figma use the Rounded shape variant of Button by hand. Do not set the shape or radius on buttons in a layout.",
       "rationale": "Evgeny (t73u): sharp-style buttons stay Rounded in Figma because the shape cannot be driven by the layout-style variable; in code the radius is 6 (layout.style.sharp.control-radius).",
-      "tokens": ["{layout.style.sharp.control-radius}"],
+      "tokens": [
+        "{layout.style.sharp.control-radius}"
+      ],
       "do": {
         "label": "Sharp finance screen",
         "notes": "Buttons with radius 6 from AppShell layoutStyle=\"sharp\"; in Figma, Button shape Rounded."
@@ -445,8 +452,8 @@
       "class": "recommendation",
       "status": "proposal",
       "severity": "warning",
-      "summary": "Color statuses, deltas, money in / out and alerts with the status tokens (status.success, warning, danger, info, neutral: foreground for text and icons, background for the tint, solid for dots, bars and progress) and chart series with the categorical tokens viz.1 to viz.8 (viz.8 is neutral, for “Other” and comparison series). Do not borrow Badge tokens or raw colors for data, and never carry meaning by color alone: add text, a sign, an icon or a direct label.",
-      "rationale": "Evgeny (t73u, layouts question 4: “do what you think is right”): data colors were borrowed from the tinted Badge tokens, which ties charts to a component. Dedicated role tokens keep charts and statuses independent, have light, dark and high-contrast values from the palette, and reach WCAG contrast (text 4.5:1, marks and series 3:1; 7:1 and 4.5:1 in high contrast), tested in packages/tokens. Series order and hues are derived and wait for review.",
+      "summary": "Color statuses, deltas, money in / out and alerts with the status tokens (status.success, warning, danger, info, neutral: foreground for text and icons, background for the tint, solid for dots, bars and progress) and chart series with the categorical tokens viz.1 to viz.8 (viz.8 is neutral, for “Other” and comparison series). Do not borrow Badge tokens or raw colors for data, and never carry meaning by color alone: add text, a sign, an icon or a direct label. In the light themes viz.3 (orange) and viz.6 (yellow) use clean saturated steps that are below 3:1 on the surface (about 2.4:1 and 1.5:1 on white); always give them a label, a direct value or a pattern (stripes, dots), and do not use them for thin lines or small dots on white.",
+      "rationale": "Evgeny (t73u, layouts question 4: “do what you think is right”): data colors were borrowed from the tinted Badge tokens, which ties charts to a component. Dedicated role tokens keep charts and statuses independent, have light, dark and high-contrast values from the palette, and reach WCAG contrast (text 4.5:1, marks and series 3:1; 7:1 and 4.5:1 in high contrast), tested in packages/tokens. Series order and hues are derived and wait for review. Evgeny (t76u): replace the muddy orange and yellow with cleaner hues and accept lower contrast on those two series. Light and light high contrast: viz.3 orange.500 (#ff7f17), viz.6 yellow.500 (#f4c900). Dark and dark high contrast stay orange.400 and yellow.400, which are already clean and reach 3:1. The contrast test records the lower floors for these two series in the light themes.",
       "tokens": [
         "{status.success.foreground}",
         "{status.danger.foreground}",
@@ -483,7 +490,7 @@
       "status": "proposal",
       "severity": "warning",
       "summary": "Import layout parts from their own entry points (@goodlam/react/app-shell, /sidebar, /top-bar, /page-header, /card, /grid) or from the package root; both are tree-shaken. Each part has its own size limit (AppShell 37, Sidebar 24, TopBar 22, PageHeader 1, Card 1, Grid 1 kB gzip, React Aria included), and the whole layout is 39 kB.",
-      "rationale": "Evgeny (t73u, layouts question 8: “what is better?”): per-part entry points, so a screen that needs only Card and Grid pays about 1 kB instead of the 38 kB layout bundle. AppShell contains the phone drawer (React Aria Modal and Dialog) and the default TopBar (a Button), so it stays the largest part. Verified by pnpm --filter @goodlam/react size:treeshake.",
+      "rationale": "Evgeny (t73u, layouts question 8: “what is better?”): per-part entry points, so a screen that needs only Card and Grid pays about 1 kB instead of the 38 kB layout bundle. AppShell contains the phone drawer (React Aria Modal and Dialog) and the default TopBar (a Button), so it stays the largest part. Verified by pnpm --filter @goodlam/react size:treeshake. Evgeny (t76u): do not split the default TopBar out of AppShell; keep the API. AppShell stays about 35 kB (limit 37 kB).",
       "do": {
         "label": "A settings page",
         "notes": "import { Card } from \"@goodlam/react/card\" and Grid from \"@goodlam/react/grid\" inside an existing shell."

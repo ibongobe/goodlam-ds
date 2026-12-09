@@ -914,6 +914,7 @@ export type TokenName =
   | "radio.group.gap"
   | "radio.group.gap-horizontal"
   | "radio.radius"
+  | "radio.touch-target.size"
   | "switch.size.16.track.height"
   | "switch.size.16.track.width"
   | "switch.size.16.thumb"
@@ -2350,6 +2351,7 @@ export type CssVarName =
   | "--gd-radio-group-gap"
   | "--gd-radio-group-gap-horizontal"
   | "--gd-radio-radius"
+  | "--gd-radio-touch-target-size"
   | "--gd-switch-size-16-track-height"
   | "--gd-switch-size-16-track-width"
   | "--gd-switch-size-16-thumb"
@@ -3786,6 +3788,7 @@ export const cssVars = {
   "radio.group.gap": "--gd-radio-group-gap",
   "radio.group.gap-horizontal": "--gd-radio-group-gap-horizontal",
   "radio.radius": "--gd-radio-radius",
+  "radio.touch-target.size": "--gd-radio-touch-target-size",
   "switch.size.16.track.height": "--gd-switch-size-16-track-height",
   "switch.size.16.track.width": "--gd-switch-size-16-track-width",
   "switch.size.16.thumb": "--gd-switch-size-16-thumb",
@@ -4732,10 +4735,10 @@ export const tokens = {
   "status.neutral.solid": "var(--gd-color-neutral-500)",
   "viz.1": "var(--gd-color-aqua-600)",
   "viz.2": "var(--gd-color-blue-400)",
-  "viz.3": "var(--gd-color-orange-600)",
+  "viz.3": "var(--gd-color-orange-500)",
   "viz.4": "var(--gd-color-violet-400)",
   "viz.5": "var(--gd-color-green-600)",
-  "viz.6": "var(--gd-color-yellow-700)",
+  "viz.6": "var(--gd-color-yellow-500)",
   "viz.7": "var(--gd-color-red-500)",
   "viz.8": "var(--gd-color-neutral-400)",
   "button.font.weight": "var(--gd-font-weight-medium)",
@@ -5223,6 +5226,7 @@ export const tokens = {
   "radio.group.gap": "var(--gd-size-8)",
   "radio.group.gap-horizontal": "var(--gd-size-16)",
   "radio.radius": "var(--gd-radius-full)",
+  "radio.touch-target.size": "var(--gd-size-44)",
   "switch.size.16.track.height": "var(--gd-size-16)",
   "switch.size.16.track.width": "var(--gd-size-28)",
   "switch.size.16.thumb": "var(--gd-size-12)",
