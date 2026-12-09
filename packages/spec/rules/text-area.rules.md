@@ -4,7 +4,7 @@
 > Textarea **styles** (size, colors, states, typography, height range, handle, counter, motion) are not described here: they live in the tokens (`text-area.*`) and `components.json`.
 > `packages/spec/examples/component-rules/text-area.rules.json` is the machine mirror of this file for MCP `check_violations` and the live showcase examples; `pnpm validate` fails if the two disagree.
 
-Status: accepted rules come from Evgeny (t60u, t62u, t68u): the TextField states, sizes, paddings, radius and type, the 13 px label and 11 px helper, high contrast, the counter in the helper row, motion through the motion tokens. Everything marked **proposal** (the height range, the handle, the soft limit, the keyboard step, the label and motion rules) is derived from the accepted TextField rules or from accessibility guidance and waits for review.
+Status: accepted rules come from Evgeny (t60u, t62u, t68u): the TextField states, sizes, paddings, radius and type, the 13 px label and 11 px helper, high contrast, the counter in the helper row, motion through the motion tokens; t74u: the custom resize grip stays (Tabler has no such icon). Everything marked **proposal** (the height range, the handle, the soft limit, the keyboard step, the label and motion rules) is derived from the accepted TextField rules or from accessibility guidance and waits for review.
 
 ## When to use
 

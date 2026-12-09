@@ -4,7 +4,7 @@
 > TextField **styles** (size, colors, states, typography) are not described here: they live in the tokens (`text-field.*`) and `components.json`.
 > `packages/spec/examples/component-rules/text-field.rules.json` is the machine mirror of this file for MCP `check_violations` and the live showcase examples; `pnpm validate` fails if the two disagree.
 
-Status: accepted rules come from Evgeny (t57u, t59u, t60u): the Button sizes, 13 px text with an 18 px icon, the paddings, icon sizes and radii per size, the 13 px label, the clear button. Everything marked **proposal** is derived from the accepted Button rules or from accessibility guidance and waits for review.
+Status: accepted rules come from Evgeny (t57u, t59u, t60u): the Button sizes, 13 px text with an 18 px icon, the paddings, icon sizes and radii per size, the 13 px label, the clear button; t74u: the larger clear x (7 px in the 14 px circle) stays. Everything marked **proposal** is derived from the accepted Button rules or from accessibility guidance and waits for review.
 
 ## When to use
 

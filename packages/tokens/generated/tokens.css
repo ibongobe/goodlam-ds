@@ -925,6 +925,7 @@
   --gd-checkbox-transition-easing: var(--gd-motion-easing-standard);
   --gd-checkbox-mark-duration: var(--gd-motion-duration-base);
   --gd-checkbox-mark-easing: var(--gd-motion-easing-emphasized);
+  --gd-checkbox-mark-stroke-width: var(--gd-border-width-2);
   --gd-checkbox-group-gap: var(--gd-size-8);
   --gd-checkbox-group-gap-horizontal: var(--gd-size-16);
   --gd-checkbox-touch-target-size: var(--gd-size-44);
@@ -2177,6 +2178,7 @@
   --gd-checkbox-transition-easing: var(--gd-motion-easing-standard);
   --gd-checkbox-mark-duration: var(--gd-motion-duration-base);
   --gd-checkbox-mark-easing: var(--gd-motion-easing-emphasized);
+  --gd-checkbox-mark-stroke-width: var(--gd-border-width-2);
   --gd-checkbox-group-gap: var(--gd-size-8);
   --gd-checkbox-group-gap-horizontal: var(--gd-size-16);
   --gd-checkbox-touch-target-size: var(--gd-size-44);

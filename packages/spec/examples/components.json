@@ -11,7 +11,7 @@
     "package": "@tabler/icons-react",
     "dependency": "peer",
     "status": "accepted",
-    "notes": "Decision t46u (Evgeny): Tabler is the icon set. Review t76u (Evgeny, accepted): 24 px master, 1.5 px stroke; the Figma source is the \"icon\" page (node 163-6241: icon/<tabler-name> and symbol/brand-*). Code: @tabler/icons-react (MIT), imported one icon at a time from the per-icon subpath (@tabler/icons-react/icons/IconX) with stroke 1.5; Figma: instances of the icon page components. The DS glyphs (chevrons, check, search, clear x) are Tabler; @tabler/icons-react is a peer dependency of @goodlam/react (not bundled). Icon size tokens stay 16 / 18 / 20 (and 24). Proposal (derived from the Figma masters, which are outlined with Scale constraints): the stroke scales with the icon, 1.5 at 24, 1.125 at 18, 1 at 16. Symbols (symbol/*) are never recolored. Rules: packages/spec/rules/icons.rules.md."
+    "notes": "Decision t46u (Evgeny): Tabler is the icon set. Review t76u (Evgeny, accepted): 24 px master, 1.5 px stroke; the Figma source is the \"icon\" page (node 163-6241: icon/<tabler-name> and symbol/brand-*). Code: @tabler/icons-react (MIT), imported one icon at a time from the per-icon subpath (@tabler/icons-react/icons/IconX) with stroke 1.5; Figma: instances of the icon page components. The DS glyphs (chevrons, check, search, clear x) are Tabler; @tabler/icons-react is a peer dependency of @goodlam/react (not bundled). Icon size tokens stay 16 / 18 / 20 (and 24). Accepted (Evgeny, t74u): the stroke scales with the icon, 1.5 at 24, 1.125 at 18, 1 at 16 (the Figma masters are outlined with Scale constraints). Symbols (symbol/*) are never recolored. Rules: packages/spec/rules/icons.rules.md."
   },
   "sizeScale": {
     "status": "accepted",
@@ -4628,6 +4628,12 @@
           "part": "mark",
           "property": "transition-timing-function",
           "token": "{checkbox.mark.easing}",
+          "status": "placeholder"
+        },
+        {
+          "part": "mark",
+          "property": "stroke-width",
+          "token": "{checkbox.mark.stroke-width}",
           "status": "placeholder"
         },
         {

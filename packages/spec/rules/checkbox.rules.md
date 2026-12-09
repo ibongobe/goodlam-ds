@@ -4,7 +4,7 @@
 > Checkbox **styles** (size, colors, states, typography, motion) are not described here: they live in the tokens (`checkbox.*`) and `components.json`.
 > `packages/spec/examples/component-rules/checkbox.rules.json` is the machine mirror of this file for MCP `check_violations` and the docs showcase; `pnpm validate` fails if the two disagree.
 
-Status: accepted rules come from Evgeny (t62u): states like Button, checked / unchecked / indeterminate, an optional text, sizes tied to text 11 / 13 / 15, groups with the Label on top and a slot for more items, theme-level high contrast and the motion tokens. Everything marked **proposal** is derived and waits for review.
+Status: accepted rules come from Evgeny (t62u): states like Button, checked / unchecked / indeterminate, an optional text, sizes tied to text 11 / 13 / 15, groups with the Label on top and a slot for more items, theme-level high contrast and the motion tokens; t74u: the custom animated check / minus marks stay (not Tabler), with a 2 px mark stroke at every size. Everything marked **proposal** is derived and waits for review.
 
 ## When to use
 
@@ -111,6 +111,14 @@ Why: Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 12
 
 Correct — Keep the built-in transitions: Use the component as is; it reads --gd-motion-* through its own tokens.
 
+### `checkbox-custom-mark` — RECOMMENDATION · accepted
+
+The check and minus (indeterminate) marks are the custom animated marks drawn for the control, not Tabler icons. Their stroke is 2 px at every size (11 / 13 / 15), the same for the check and the minus (`checkbox.mark.stroke-width`). Do not swap them for an icon or change the mark stroke.
+
+Why: Evgeny (t74u): keep the current animated check / minus marks; he changed the stroke thickness of the check in Figma (Checkbox set 131:255: 2 px on the check and the dash at all three sizes).
+
+Correct — Built-in marks: Use Checkbox as is; the marks come from the component.
+
 
 ### `checkbox-touch-hit-area` — RECOMMENDATION · proposal
 
@@ -139,6 +147,7 @@ By rule (see /docs/checkbox):
 - `checkbox-outline-contrast` (RECOMMENDATION) — Bare controls in a dense grid: A table of unlabeled checkboxes with no row text.
 - `checkbox-high-contrast` (RECOMMENDATION) — A per-component contrast prop: Not rendered: Checkbox has no contrast prop, and local color overrides break the theme-level mode.
 - `checkbox-motion-tokens` (RECOMMENDATION) — A custom transition class: Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion.
+- `checkbox-custom-mark` (RECOMMENDATION) — A Tabler check in the box: Not rendered: replacing the animated mark drops the draw animation and changes the 2 px stroke.
 - `checkbox-touch-hit-area` (RECOMMENDATION) — Padding to enlarge the target: A Checkbox wrapped in a div with p-4 to reach 44 px; the extra area is not part of the control and breaks alignment.
 
 ## Agent instructions

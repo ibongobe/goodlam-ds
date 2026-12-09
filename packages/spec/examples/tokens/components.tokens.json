@@ -5776,6 +5776,18 @@
             "figma": "checkbox/mark/easing"
           }
         }
+      },
+      "stroke-width": {
+        "$type": "dimension",
+        "$value": "{border-width.2}",
+        "$description": "Stroke of the check and minus marks, 2 px at every size (11 / 13 / 15), the same for both marks (Evgeny changed it in Figma, accepted t74u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t74u",
+            "figma": "checkbox/mark/stroke-width"
+          }
+        }
       }
     },
     "group": {

@@ -12,7 +12,7 @@ Status: accepted rules come from Evgeny (t46u: Tabler is the icon set; t76u revi
 | Figma | Page `icon` (163-6241): components `icon/<tabler-name>` (outline and filled grids by category) and `symbol/brand-*`. 24 × 24 masters, vectors outlined, Scale constraints. Use instances of these components; do not draw or paste SVGs. | accepted |
 | Code | `@tabler/icons-react` (MIT, Paweł Kuna), a peer dependency of `@goodlam/react`. Import one icon at a time from its subpath: `import IconX from "@tabler/icons-react/icons/IconX"`, and pass `stroke={1.5}`. | accepted |
 | DS glyphs | Chevron down (Select), chevron right (ListItem), check (Select option), search (ListPopover), x (TextField clear) are Tabler, drawn through `packages/react/src/icons.tsx`. | accepted |
-| Not Tabler (yet) | The Checkbox check / minus marks (animated stroke, drawn for the control) and the Textarea resize grip stay custom. | proposal (question to Evgeny) |
+| Not Tabler | The Checkbox check / minus marks (animated stroke, drawn for the control) and the Textarea resize grip stay custom. The spinners (Button, TextField, Textarea, Popover) stay the current CSS ring, not Tabler `loader-2`. | accepted (Evgeny, t74u) |
 
 ## Rules
 
@@ -28,11 +28,11 @@ Icons use the 1.5 px stroke at the 24 px master: `stroke={1.5}` in code (the Tab
 
 Why: Evgeny (t76u): "based on Tabler, 24px size / 1.5px stroke".
 
-### `icons-stroke-scales` — RECOMMENDATION · proposal
+### `icons-stroke-scales` — RECOMMENDATION · accepted
 
 The stroke scales with the icon: 1.5 at 24, 1.125 at 18, 1 at 16 (code: `stroke={1.5}` is in viewBox units, so a CSS-sized icon scales it; Figma: the outlined masters use Scale constraints). Do not keep a fixed 1.5 px at small sizes.
 
-Why: derived from the Figma masters (outlined vectors with Scale constraints). Waiting for Evgeny's confirmation.
+Why: derived from the Figma masters (outlined vectors with Scale constraints). Evgeny (t74u): keep it.
 
 ### `icons-size-tokens` — STRICT · accepted
 
