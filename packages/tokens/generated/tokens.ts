@@ -836,6 +836,7 @@ export type TokenName =
   | "checkbox.transition.easing"
   | "checkbox.mark.duration"
   | "checkbox.mark.easing"
+  | "checkbox.mark.stroke-width"
   | "checkbox.group.gap"
   | "checkbox.group.gap-horizontal"
   | "radio.font.family"
@@ -2155,6 +2156,7 @@ export type CssVarName =
   | "--gd-checkbox-transition-easing"
   | "--gd-checkbox-mark-duration"
   | "--gd-checkbox-mark-easing"
+  | "--gd-checkbox-mark-stroke-width"
   | "--gd-checkbox-group-gap"
   | "--gd-checkbox-group-gap-horizontal"
   | "--gd-radio-font-family"
@@ -3474,6 +3476,7 @@ export const cssVars = {
   "checkbox.transition.easing": "--gd-checkbox-transition-easing",
   "checkbox.mark.duration": "--gd-checkbox-mark-duration",
   "checkbox.mark.easing": "--gd-checkbox-mark-easing",
+  "checkbox.mark.stroke-width": "--gd-checkbox-mark-stroke-width",
   "checkbox.group.gap": "--gd-checkbox-group-gap",
   "checkbox.group.gap-horizontal": "--gd-checkbox-group-gap-horizontal",
   "radio.font.family": "--gd-radio-font-family",
@@ -4794,6 +4797,7 @@ export const tokens = {
   "checkbox.transition.easing": "var(--gd-motion-easing-standard)",
   "checkbox.mark.duration": "var(--gd-motion-duration-base)",
   "checkbox.mark.easing": "var(--gd-motion-easing-emphasized)",
+  "checkbox.mark.stroke-width": "var(--gd-border-width-2)",
   "checkbox.group.gap": "var(--gd-size-8)",
   "checkbox.group.gap-horizontal": "var(--gd-size-16)",
   "radio.font.family": "var(--gd-typography-font-family-sans)",

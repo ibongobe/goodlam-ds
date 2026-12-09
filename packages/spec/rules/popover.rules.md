@@ -4,7 +4,7 @@
 > Popover **styles** (size, colors, states, typography, motion) are not described here: they live in the tokens (`popover.*`) and `components.json`.
 > `packages/spec/examples/component-rules/popover.rules.json` is the machine mirror of this file for MCP `check_violations` and the docs showcase; `pnpm validate` fails if the two disagree.
 
-Status: accepted rules come from Evgeny (t72u): white rounded panel; empty with a slot or a list (dropdown menu) with groups split by dividers and a danger group after a divider; sizes with size-dependent radius; min and max width as tokens; loading as a centered spinner; ListPopover with search, Selected / All items tabs and a footer count; token shadow, harder in high contrast; enter / exit with the emphasized easing and reduced motion respected. Everything marked **proposal** is derived and waits for review.
+Status: accepted rules come from Evgeny (t72u): white rounded panel; empty with a slot or a list (dropdown menu) with groups split by dividers and a danger group after a divider; sizes with size-dependent radius; min and max width as tokens; loading as a centered spinner; ListPopover with search, Selected / All items tabs and a footer count; token shadow, harder in high contrast; enter / exit with the emphasized easing and reduced motion respected; t74u: no lazy-loading of the popover body, it stays as is. Everything marked **proposal** is derived and waits for review.
 
 ## When to use
 

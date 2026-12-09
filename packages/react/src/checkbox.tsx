@@ -24,6 +24,10 @@ import { Label } from "./label";
  * - Size follows the text: 11 | 13 | 15 (control 14 / 16 / 18).
  * - Motion: colors with the standard easing; the check mark draws
  *   (stroke-dashoffset) with the emphasized easing. Reduced motion → 0 ms.
+ * - The check / minus marks stay custom (animated stroke, not Tabler). Their
+ *   stroke is checkbox.mark.stroke-width (2 px) at every size (t74u). The svg
+ *   viewBox is 16 and the svg is sized by checkbox.size.N.mark, so the stroke
+ *   is converted to viewBox units: 16 × stroke ÷ mark size.
  */
 export const checkbox = tv({
   slots: {
@@ -55,7 +59,7 @@ export const checkbox = tv({
       "group-data-disabled:opacity-0",
     ],
     mark: [
-      "relative fill-none stroke-current [stroke-width:2.5] [stroke-linecap:round] [stroke-linejoin:round] [stroke-dasharray:24] [stroke-dashoffset:24]",
+      "relative fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-dasharray:24] [stroke-dashoffset:24]",
       "transition-[stroke-dashoffset] duration-(--gd-checkbox-mark-duration) ease-(--gd-checkbox-mark-easing)",
       "group-data-selected:[stroke-dashoffset:0] group-data-indeterminate:[stroke-dashoffset:0]",
     ],
@@ -73,21 +77,21 @@ export const checkbox = tv({
         root: "gap-(--gd-checkbox-size-11-gap)",
         control:
           "mt-[calc((var(--gd-checkbox-size-11-line-height)-var(--gd-checkbox-size-11-control))/2)] size-(--gd-checkbox-size-11-control) rounded-(--gd-checkbox-size-11-radius)",
-        mark: "size-(--gd-checkbox-size-11-mark)",
+        mark: "size-(--gd-checkbox-size-11-mark) [stroke-width:calc(16*var(--gd-checkbox-mark-stroke-width)/var(--gd-checkbox-size-11-mark))]",
         text: "text-(length:--gd-checkbox-size-11-font-size) leading-(--gd-checkbox-size-11-line-height)",
       },
       "13": {
         root: "gap-(--gd-checkbox-size-13-gap)",
         control:
           "mt-[calc((var(--gd-checkbox-size-13-line-height)-var(--gd-checkbox-size-13-control))/2)] size-(--gd-checkbox-size-13-control) rounded-(--gd-checkbox-size-13-radius)",
-        mark: "size-(--gd-checkbox-size-13-mark)",
+        mark: "size-(--gd-checkbox-size-13-mark) [stroke-width:calc(16*var(--gd-checkbox-mark-stroke-width)/var(--gd-checkbox-size-13-mark))]",
         text: "text-(length:--gd-checkbox-size-13-font-size) leading-(--gd-checkbox-size-13-line-height)",
       },
       "15": {
         root: "gap-(--gd-checkbox-size-15-gap)",
         control:
           "mt-[calc((var(--gd-checkbox-size-15-line-height)-var(--gd-checkbox-size-15-control))/2)] size-(--gd-checkbox-size-15-control) rounded-(--gd-checkbox-size-15-radius)",
-        mark: "size-(--gd-checkbox-size-15-mark)",
+        mark: "size-(--gd-checkbox-size-15-mark) [stroke-width:calc(16*var(--gd-checkbox-mark-stroke-width)/var(--gd-checkbox-size-15-mark))]",
         text: "text-(length:--gd-checkbox-size-15-font-size) leading-(--gd-checkbox-size-15-line-height)",
       },
     },

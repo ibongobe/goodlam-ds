@@ -231,6 +231,22 @@
         "label": "A custom transition class",
         "notes": "Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion."
       }
+    },
+    {
+      "id": "checkbox-custom-mark",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "The check and minus (indeterminate) marks are the custom animated marks drawn for the control, not Tabler icons. Their stroke is 2 px at every size (11 / 13 / 15), the same for the check and the minus (`checkbox.mark.stroke-width`). Do not swap them for an icon or change the mark stroke.",
+      "rationale": "Evgeny (t74u): keep the current animated check / minus marks; he changed the stroke thickness of the check in Figma (Checkbox set 131:255: 2 px on the check and the dash at all three sizes).",
+      "do": {
+        "label": "Built-in marks",
+        "notes": "Use Checkbox as is; the marks come from the component."
+      },
+      "dont": {
+        "label": "A Tabler check in the box",
+        "notes": "Not rendered: replacing the animated mark drops the draw animation and changes the 2 px stroke."
+      }
     }
   ],
   "docs": {

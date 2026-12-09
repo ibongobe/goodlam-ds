@@ -898,6 +898,7 @@
   --gd-checkbox-transition-easing: var(--gd-motion-easing-standard);
   --gd-checkbox-mark-duration: var(--gd-motion-duration-base);
   --gd-checkbox-mark-easing: var(--gd-motion-easing-emphasized);
+  --gd-checkbox-mark-stroke-width: var(--gd-border-width-2);
   --gd-checkbox-group-gap: var(--gd-size-8);
   --gd-checkbox-group-gap-horizontal: var(--gd-size-16);
   --gd-radio-font-family: var(--gd-typography-font-family-sans);
@@ -2038,6 +2039,7 @@
   --gd-checkbox-transition-easing: var(--gd-motion-easing-standard);
   --gd-checkbox-mark-duration: var(--gd-motion-duration-base);
   --gd-checkbox-mark-easing: var(--gd-motion-easing-emphasized);
+  --gd-checkbox-mark-stroke-width: var(--gd-border-width-2);
   --gd-checkbox-group-gap: var(--gd-size-8);
   --gd-checkbox-group-gap-horizontal: var(--gd-size-16);
   --gd-radio-font-family: var(--gd-typography-font-family-sans);
