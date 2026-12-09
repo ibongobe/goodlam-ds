@@ -62,6 +62,8 @@ const COMPONENTS = [
     limitKb: 75,
   },
   { name: "Tabs", entry: "src/tabs.tsx", out: "tabs.js", limitKb: 20 },
+  // Hand-written, no RAC (t75u): 9.5 kB measured incl. tailwind-variants/lite.
+  { name: "Tooltip", entry: "src/tooltip.tsx", out: "tooltip.js", limitKb: 11 },
   // Layout parts (t72u, t73u): one entry per part, each with its own limit.
   // Limits = measured size + about 1 kB (t73u).
   {

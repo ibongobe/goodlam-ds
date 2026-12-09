@@ -112,6 +112,13 @@
     "ignore": ["react", "react-dom"]
   },
   {
+    "name": "Tooltip",
+    "path": "dist/tooltip.js",
+    "limit": "11 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
+  },
+  {
     "name": "AppShell",
     "path": "dist/app-shell.js",
     "limit": "37 kB",

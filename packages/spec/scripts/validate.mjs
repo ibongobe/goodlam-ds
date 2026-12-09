@@ -498,6 +498,7 @@ const REACT_SOURCES = {
   button: "button.tsx",
   "text-field": "text-field.tsx",
   tabs: "tabs.tsx",
+  tooltip: "tooltip.tsx",
   multiselect: "multiselect.tsx",
   select: "select.tsx",
   popover: "popover.tsx",

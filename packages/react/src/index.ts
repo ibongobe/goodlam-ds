@@ -176,3 +176,21 @@ export {
   textArea as textAreaStyles,
   textAreaVars,
 } from "./textarea";
+export {
+  computeTooltipPosition,
+  TOOLTIP_COLLISION_PADDING,
+  TOOLTIP_DELAY,
+  TOOLTIP_OFFSET,
+  TOOLTIP_WARMUP,
+  Tooltip,
+  TooltipActions,
+  TooltipBody,
+  TooltipMedia,
+  type TooltipPlacement,
+  type TooltipPosition,
+  type TooltipProps,
+  type TooltipSide,
+  TooltipTitle,
+  type TooltipVariant,
+  tooltip as tooltipStyles,
+} from "./tooltip";

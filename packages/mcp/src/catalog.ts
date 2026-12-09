@@ -1018,13 +1018,13 @@ type StrictCheck = {
   axes?: Record<string, string>;
   /** STRICT rule id reported for any style override. */
   overrides?: string;
-  /** [max items, STRICT rule id] for group components. */
-  maxCount?: [number, string];
+  /** [max items, STRICT rule id, optional message tail] for group components. */
+  maxCount?: [number, string, string?];
 };
 
 /**
  * STRICT rules of the primitives (Label, Badge, Checkbox, Radio, Switch,
- * Avatar, Hotkey, ListItem, Popover, Select, Multiselect, Tabs) that MCP can check from a component description. Rule ids match the
+ * Avatar, Hotkey, ListItem, Popover, Select, Multiselect, Tabs, Tooltip) that MCP can check from a component description. Rule ids match the
  * prohibitions in component-rules/<id>.rules.json.
  */
 export const STRICT_CHECKS: Record<string, StrictCheck> = {
@@ -1083,6 +1083,16 @@ export const STRICT_CHECKS: Record<string, StrictCheck> = {
     axes: { variant: "tabs-tokens-only", size: "tabs-tokens-only" },
     overrides: "tabs-tokens-only",
   },
+  // count = Buttons in a rich tooltip's TooltipActions.
+  tooltip: {
+    axes: { variant: "tooltip-tokens-only", placement: "tooltip-tokens-only" },
+    overrides: "tooltip-tokens-only",
+    maxCount: [
+      2,
+      "tooltip-rich-actions-max",
+      " Buttons in TooltipActions (size 32, at most one primary).",
+    ],
+  },
 };
 
 /** Generic STRICT check for the primitives (input `component`). */
@@ -1138,7 +1148,7 @@ export function checkComponent(
     v.push({
       rule: check.maxCount[1],
       severity: "error",
-      message: `${id}: ${input.count} items; show at most ${check.maxCount[0]} (the last one is the +N count).`,
+      message: `${id}: ${input.count} items; show at most ${check.maxCount[0]}${check.maxCount[2] ?? " (the last one is the +N count)."}`,
     });
   return v;
 }

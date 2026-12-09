@@ -493,7 +493,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
             id: z
               .string()
               .describe(
-                "Component id, for example label, badge, checkbox, radio, switch, avatar, avatar-group, hotkey, list-item, popover, select, multiselect, tabs",
+                "Component id, for example label, badge, checkbox, radio, switch, avatar, avatar-group, hotkey, list-item, popover, select, multiselect, tabs, tooltip",
               ),
             props: z
               .record(

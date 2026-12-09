@@ -19,6 +19,7 @@ export default defineConfig({
     select: "src/select.tsx",
     multiselect: "src/multiselect.tsx",
     tabs: "src/tabs.tsx",
+    tooltip: "src/tooltip.tsx",
     layout: "src/layout.tsx",
     "app-shell": "src/app-shell.tsx",
     sidebar: "src/sidebar.tsx",
