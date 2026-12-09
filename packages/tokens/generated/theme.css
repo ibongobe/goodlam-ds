@@ -627,4 +627,13 @@
   --color-gd-layout-style-sharp-nav-item-active-background: var(--gd-layout-style-sharp-nav-item-active-background);
   --color-gd-layout-style-sharp-nav-item-active-border-color: var(--gd-layout-style-sharp-nav-item-active-border-color);
   --shadow-gd-layout-style-sharp-nav-item-active-shadow: var(--gd-layout-style-sharp-nav-item-active-shadow);
+  --color-gd-tooltip-plain-background-color: var(--gd-tooltip-plain-background-color);
+  --color-gd-tooltip-plain-foreground-color: var(--gd-tooltip-plain-foreground-color);
+  --shadow-gd-tooltip-plain-shadow: var(--gd-tooltip-plain-shadow);
+  --color-gd-tooltip-rich-background-color: var(--gd-tooltip-rich-background-color);
+  --color-gd-tooltip-rich-border-color: var(--gd-tooltip-rich-border-color);
+  --shadow-gd-tooltip-rich-shadow: var(--gd-tooltip-rich-shadow);
+  --color-gd-tooltip-rich-media-background-color: var(--gd-tooltip-rich-media-background-color);
+  --color-gd-tooltip-rich-title-foreground-color: var(--gd-tooltip-rich-title-foreground-color);
+  --color-gd-tooltip-rich-body-foreground-color: var(--gd-tooltip-rich-body-foreground-color);
 }

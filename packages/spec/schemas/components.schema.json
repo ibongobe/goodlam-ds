@@ -399,6 +399,26 @@
             },
             "motion": {
               "type": "string"
+            },
+            "touch": {
+              "type": "string"
+            }
+          }
+        },
+        "props": {
+          "type": "object",
+          "description": "Optional API props that are not variant axes (defaults, units, status). Keys are prop names.",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["type"],
+            "additionalProperties": false,
+            "properties": {
+              "type": { "type": "string" },
+              "required": { "type": "boolean" },
+              "default": {},
+              "unit": { "type": "string" },
+              "status": { "type": "string" },
+              "notes": { "type": "string" }
             }
           }
         }

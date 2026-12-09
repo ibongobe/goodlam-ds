@@ -1,0 +1,329 @@
+{
+  "$schema": "../../schemas/component-rules.schema.json",
+  "meta": {
+    "documentType": "component-rules",
+    "version": "0.1.0",
+    "status": "proposal",
+    "notes": "Machine mirror of packages/spec/rules/tooltip.rules.md, which is the source of truth for Tooltip placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+  },
+  "componentId": "tooltip",
+  "purpose": {
+    "summary": "Tooltip: a short hint next to a control (plain), or a small interactive card with media, text and actions (rich). Plain uses the inverse surface; rich uses the Popover surface (tooltip.rich.* alias popover.*).",
+    "whenToUse": [
+      "Plain: name or explain an icon-only control (\"Copy link\", \"Archive\"), or show a truncated value in full.",
+      "Plain: a keyboard shortcut next to the action name (\"Bold ⌘B\").",
+      "Rich: a preview on hover or focus (a player card, a feature teaser with an image or a short video) with up to 2 follow-up actions."
+    ]
+  },
+  "whenNotToUse": [
+    {
+      "case": "Information the user must read to finish a task: show it on the page (helper text, Label description)."
+    },
+    {
+      "case": "Errors and validation: use the field's danger helper text."
+    },
+    {
+      "case": "A list of actions or choices: use a Popover menu (MenuTrigger + PopoverMenu)."
+    },
+    {
+      "case": "Forms, long text or more than 2 actions: use a Popover with PopoverDialog, or a dialog (not built yet)."
+    },
+    {
+      "case": "Disabled controls: they get no hover or focus; explain why next to the control instead."
+    }
+  ],
+  "contentRules": [
+    {
+      "id": "tooltip-content-plain-short",
+      "summary": "Plain text is a fragment in sentence case without a final period, up to about 60 characters (one line, two at most): \"Copy link\", not \"Click here to copy the link.\" (proposal).",
+      "severity": "warning"
+    },
+    {
+      "id": "tooltip-content-rich-title",
+      "summary": "A rich tooltip has a short title (2–5 words) and a body of 1–3 lines; action labels are verbs (\"Open profile\", \"Invite\") (proposal).",
+      "severity": "warning"
+    }
+  ],
+  "do": [
+    "Wrap exactly one focusable element (a Button, an icon Button, a link, or an element with tabIndex 0).",
+    "Give icon-only triggers their own aria-label; the plain tooltip is a description, not the name.",
+    "Put rich content in TooltipMedia, TooltipTitle, TooltipBody and TooltipActions, in that order.",
+    "Name a rich tooltip with TooltipTitle, or aria-label when there is no title."
+  ],
+  "dont": [
+    "Do not put links, Buttons, inputs or images in a plain tooltip.",
+    "Do not put the only copy of important information in a tooltip.",
+    "Do not open tooltips on click on desktop (except the rich tap toggle on touch).",
+    "Do not nest tooltips or show more than one at a time.",
+    "Do not put a tooltip on a disabled control."
+  ],
+  "antiSlop": [
+    {
+      "id": "use-tokens-not-raw-values",
+      "howItApplies": "Every tooltip style comes from tooltip.* tokens; no raw px or hex in scenarios."
+    },
+    {
+      "id": "no-generic-lorem-in-states",
+      "howItApplies": "Examples use real product copy."
+    },
+    {
+      "id": "stop-on-missing-data",
+      "howItApplies": "If a needed size, state, color or copy is not in the system, stop and ask."
+    }
+  ],
+  "prohibitions": [
+    {
+      "id": "tooltip-tokens-only",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Tooltip comes in two variants, plain and rich, and 12 placements (top / bottom / left / right, each centered, start or end); every style comes from tooltip.* tokens (rich aliases popover.*). No other variants or style overrides."
+    },
+    {
+      "id": "tooltip-plain-not-interactive",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "A plain tooltip holds text only (a Hotkey for a shortcut is allowed; it is not interactive): no links, Buttons, inputs, images or video. Anything interactive or visual goes in the rich variant."
+    },
+    {
+      "id": "tooltip-trigger-focusable",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "The trigger is one focusable element with its own accessible name, so the tooltip opens on keyboard focus too. An icon-only Button keeps its aria-label; the plain tooltip only describes it."
+    },
+    {
+      "id": "tooltip-rich-actions-max",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "A rich tooltip has at most 2 actions: Goodlam Buttons size 32 in TooltipActions, at most one of them primary (accent or brand), aligned to the end."
+    },
+    {
+      "id": "tooltip-rich-dismissible",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "A rich tooltip opens without moving focus, never traps focus, stays open while the pointer or focus is on the trigger or the panel, and closes on Escape (focus returns to the trigger) and when both are left."
+    }
+  ],
+  "agentInstructions": {
+    "must": [
+      "Use the Goodlam Tooltip from @goodlam/react/tooltip (not RAC Tooltip, title attributes or a hand-made hover box).",
+      "Use variant=\"rich\" for anything with media or actions; keep plain tooltips to short text.",
+      "Give the trigger its own accessible name."
+    ],
+    "mustNot": [
+      "Put interactive content or media in a plain tooltip.",
+      "Restyle the tooltip with classes or set its width.",
+      "Use a tooltip for information the user must see."
+    ],
+    "stopWhen": [
+      "A tooltip size, color or third variant is requested (only plain and rich exist).",
+      "A rich tooltip needs more than 2 actions, a form or scrolling content (use a Popover or a dialog).",
+      "A plain tooltip must work on touch (not designed)."
+    ]
+  },
+  "groupRules": [
+    {
+      "id": "tooltip-tokens-only",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "Tooltip comes in two variants, plain and rich, and 12 placements (top / bottom / left / right, each centered, start or end); every style comes from tooltip.* tokens (rich aliases popover.*). No other variants or style overrides.",
+      "rationale": "Evgeny (t75u): tooltips have a plain text variant and a variant with custom content (image / video, buttons and so on). One look per variant keeps hints recognizable; sizes and colors are derived (proposal).",
+      "mcpCheck": "tooltip-tokens-only",
+      "do": {
+        "label": "Built-in variants",
+        "notes": "`<Tooltip content=\"Copy link\">` and `<Tooltip variant=\"rich\" content={…}>`."
+      },
+      "dont": {
+        "label": "Custom tooltip",
+        "notes": "Not rendered: an aqua tooltip, a 14 px text size or a w-[480px] panel set with classes."
+      }
+    },
+    {
+      "id": "tooltip-plain-not-interactive",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "A plain tooltip holds text only (a Hotkey for a shortcut is allowed; it is not interactive): no links, Buttons, inputs, images or video. Anything interactive or visual goes in the rich variant.",
+      "rationale": "role tooltip must not contain interactive content (WAI-ARIA), and the plain tooltip closes as soon as the pointer leaves the trigger, so its content cannot be reached. Derived.",
+      "mcpCheck": "tooltip-plain-not-interactive",
+      "do": {
+        "label": "Rich for actions",
+        "notes": "`<Tooltip variant=\"rich\" content={<TooltipActions>…</TooltipActions>}>`."
+      },
+      "dont": {
+        "label": "A button in a hint",
+        "notes": "Not rendered: \"Copied! Undo\" with an Undo link inside a plain tooltip."
+      }
+    },
+    {
+      "id": "tooltip-trigger-focusable",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "The trigger is one focusable element with its own accessible name, so the tooltip opens on keyboard focus too. An icon-only Button keeps its aria-label; the plain tooltip only describes it.",
+      "rationale": "Hover-only tooltips exclude keyboard and screen reader users (WCAG 1.4.13, 2.1.1). Derived.",
+      "mcpCheck": "tooltip-trigger-focusable",
+      "do": {
+        "label": "Named icon Button",
+        "notes": "`<Tooltip content=\"Archive\"><Button aria-label=\"Archive\" iconBefore={<IconArchive />} /></Tooltip>`."
+      },
+      "dont": {
+        "label": "A plain span",
+        "notes": "Not rendered: a tooltip on a non-focusable icon or a disabled Button."
+      }
+    },
+    {
+      "id": "tooltip-rich-actions-max",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "A rich tooltip has at most 2 actions: Goodlam Buttons size 32 in TooltipActions, at most one of them primary (accent or brand), aligned to the end.",
+      "rationale": "Evgeny (t75u): tooltips have a plain text variant and a variant with custom content (image / video, buttons and so on). A hover card is a glance, not a form; more actions belong in a Popover or a page. Derived.",
+      "mcpCheck": "tooltip-rich-actions-max",
+      "do": {
+        "label": "Two actions",
+        "notes": "\"Open profile\" (secondary) and \"Invite\" (accent)."
+      },
+      "dont": {
+        "label": "A toolbar in a tooltip",
+        "notes": "Not rendered: four Buttons and a menu in one rich tooltip."
+      }
+    },
+    {
+      "id": "tooltip-rich-dismissible",
+      "class": "strict",
+      "status": "proposal",
+      "severity": "error",
+      "summary": "A rich tooltip opens without moving focus, never traps focus, stays open while the pointer or focus is on the trigger or the panel, and closes on Escape (focus returns to the trigger) and when both are left.",
+      "rationale": "WCAG 1.4.13 (content on hover or focus: dismissible, hoverable, persistent). A non-modal dialog that does not steal focus keeps reading order for screen readers. Derived.",
+      "mcpCheck": "tooltip-rich-dismissible",
+      "do": {
+        "label": "Built-in behavior",
+        "notes": "Use the component; it renders the panel right after the trigger, so Tab moves into it."
+      },
+      "dont": {
+        "label": "A focus trap",
+        "notes": "Not rendered: a rich tooltip that grabs focus on hover or keeps Tab inside it."
+      }
+    },
+    {
+      "id": "tooltip-placement",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Use top (default) for hints on controls in a row and bottom for controls at the top edge (top bars, table headers); left / right for vertical rails and icon sidebars. Let the component flip and shift; do not pick a side to dodge a clipping container.",
+      "rationale": "One default side makes hints predictable; collision handling covers the edges. Derived.",
+      "do": {
+        "label": "Rail hint",
+        "notes": "`placement=\"right\"` on the collapsed sidebar icons."
+      },
+      "dont": {
+        "label": "Random sides",
+        "notes": "Not rendered: neighbouring icon Buttons with top, left and bottom tooltips."
+      }
+    },
+    {
+      "id": "tooltip-arrow",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Keep the arrow on (hasArrow, default) when the trigger is small (icons, avatars, badges); turn it off for rich cards on large triggers where it points at nothing in particular. One choice per screen.",
+      "rationale": "Evgeny (t75u brief): the arrow is optional. When to use it is derived.",
+      "do": {
+        "label": "Icon hint",
+        "notes": "A plain tooltip with an arrow on a 32 px icon Button."
+      },
+      "dont": {
+        "label": "Mixed arrows",
+        "notes": "Not rendered: arrows on some toolbar tooltips and not on others."
+      }
+    },
+    {
+      "id": "tooltip-delays",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Keep the default delays: plain opens after 500 ms of hover and closes after 100 ms; rich opens after 300 ms and closes 300 ms after the pointer leaves both. Keyboard focus opens at once, and after one tooltip closes the next opens at once for 500 ms (warm-up).",
+      "rationale": "Short enough to feel responsive, long enough not to flash while the pointer passes over a toolbar. Derived (proposal values).",
+      "do": {
+        "label": "Defaults",
+        "notes": "No delay props: the component uses the shared timing."
+      },
+      "dont": {
+        "label": "Instant flicker",
+        "notes": "Not rendered: `delay={0}` on every Button of a toolbar."
+      }
+    },
+    {
+      "id": "tooltip-rich-media",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Rich media is one image or one muted, looping, short video (no sound, up to about 10 s) at the top, full width, in TooltipMedia; give images alt text (or alt=\"\" when the title says it all).",
+      "rationale": "Evgeny (t75u): tooltips have a plain text variant and a variant with custom content (image / video, buttons and so on). One visual keeps the card readable at 320 px; autoplay with sound is hostile on hover. Derived.",
+      "do": {
+        "label": "Feature teaser",
+        "notes": "A 16:9 muted loop above the title \"Live scoreboard\"."
+      },
+      "dont": {
+        "label": "A gallery",
+        "notes": "Not rendered: three images and a carousel in one tooltip."
+      }
+    },
+    {
+      "id": "tooltip-high-contrast",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
+      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). Tooltip has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
+      "do": {
+        "label": "Set the mode once on the root",
+        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
+      },
+      "dont": {
+        "label": "A per-component contrast prop",
+        "notes": "Not rendered: Tooltip has no contrast prop, and local color overrides break the theme-level mode."
+      }
+    },
+    {
+      "id": "tooltip-motion-tokens",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "Tooltip animates the panel appearance (fade + short slide from the trigger side) with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
+      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "do": {
+        "label": "Keep the built-in transitions",
+        "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
+      },
+      "dont": {
+        "label": "A custom transition class",
+        "notes": "Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion."
+      }
+    }
+  ],
+  "docs": {
+    "fumadocsPath": "/docs/tooltip",
+    "notes": "Agent rules MD: packages/spec/rules/tooltip.rules.md, served at /rules/tooltip.rules.md; this JSON at /rules/tooltip.rules.json."
+  },
+  "variantUsage": [
+    {
+      "variant": "plain",
+      "use": "Default: one line of text (two at most) that names or explains the trigger.",
+      "avoid": "Links, buttons, images or anything interactive inside.",
+      "status": "proposal"
+    },
+    {
+      "variant": "rich",
+      "use": "Media, a title, a body and up to 2 actions; the user can move onto it and Tab into it.",
+      "avoid": "Plain hints dressed up with a title; content that must stay on screen.",
+      "status": "proposal"
+    }
+  ]
+}

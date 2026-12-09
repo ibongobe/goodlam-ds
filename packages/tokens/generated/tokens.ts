@@ -1441,7 +1441,46 @@ export type TokenName =
   | "layout.style.sharp.nav.item.active.background"
   | "layout.style.sharp.nav.item.active.border.color"
   | "layout.style.sharp.nav.item.active.shadow"
-  | "layout.style.sharp.control.radius";
+  | "layout.style.sharp.control.radius"
+  | "tooltip.font.family"
+  | "tooltip.offset"
+  | "tooltip.collision-padding"
+  | "tooltip.arrow.size"
+  | "tooltip.arrow.inset"
+  | "tooltip.transition.enter.duration"
+  | "tooltip.transition.exit.duration"
+  | "tooltip.transition.easing"
+  | "tooltip.transition.distance"
+  | "tooltip.plain.background.color"
+  | "tooltip.plain.foreground.color"
+  | "tooltip.plain.padding-block"
+  | "tooltip.plain.padding-inline"
+  | "tooltip.plain.border.radius"
+  | "tooltip.plain.max-width"
+  | "tooltip.plain.font.size"
+  | "tooltip.plain.font.weight"
+  | "tooltip.plain.line-height"
+  | "tooltip.plain.shadow"
+  | "tooltip.rich.background.color"
+  | "tooltip.rich.border.color"
+  | "tooltip.rich.border.width"
+  | "tooltip.rich.border.radius"
+  | "tooltip.rich.shadow"
+  | "tooltip.rich.padding"
+  | "tooltip.rich.min-width"
+  | "tooltip.rich.max-width"
+  | "tooltip.rich.gap"
+  | "tooltip.rich.media.border.radius"
+  | "tooltip.rich.media.background.color"
+  | "tooltip.rich.text.gap"
+  | "tooltip.rich.title.font.size"
+  | "tooltip.rich.title.font.weight"
+  | "tooltip.rich.title.line-height"
+  | "tooltip.rich.title.foreground.color"
+  | "tooltip.rich.body.font.size"
+  | "tooltip.rich.body.line-height"
+  | "tooltip.rich.body.foreground.color"
+  | "tooltip.rich.actions.gap";
 
 export type CssVarName =
   | "--gd-color-neutral-0"
@@ -2877,7 +2916,46 @@ export type CssVarName =
   | "--gd-layout-style-sharp-nav-item-active-background"
   | "--gd-layout-style-sharp-nav-item-active-border-color"
   | "--gd-layout-style-sharp-nav-item-active-shadow"
-  | "--gd-layout-style-sharp-control-radius";
+  | "--gd-layout-style-sharp-control-radius"
+  | "--gd-tooltip-font-family"
+  | "--gd-tooltip-offset"
+  | "--gd-tooltip-collision-padding"
+  | "--gd-tooltip-arrow-size"
+  | "--gd-tooltip-arrow-inset"
+  | "--gd-tooltip-transition-enter-duration"
+  | "--gd-tooltip-transition-exit-duration"
+  | "--gd-tooltip-transition-easing"
+  | "--gd-tooltip-transition-distance"
+  | "--gd-tooltip-plain-background-color"
+  | "--gd-tooltip-plain-foreground-color"
+  | "--gd-tooltip-plain-padding-block"
+  | "--gd-tooltip-plain-padding-inline"
+  | "--gd-tooltip-plain-border-radius"
+  | "--gd-tooltip-plain-max-width"
+  | "--gd-tooltip-plain-font-size"
+  | "--gd-tooltip-plain-font-weight"
+  | "--gd-tooltip-plain-line-height"
+  | "--gd-tooltip-plain-shadow"
+  | "--gd-tooltip-rich-background-color"
+  | "--gd-tooltip-rich-border-color"
+  | "--gd-tooltip-rich-border-width"
+  | "--gd-tooltip-rich-border-radius"
+  | "--gd-tooltip-rich-shadow"
+  | "--gd-tooltip-rich-padding"
+  | "--gd-tooltip-rich-min-width"
+  | "--gd-tooltip-rich-max-width"
+  | "--gd-tooltip-rich-gap"
+  | "--gd-tooltip-rich-media-border-radius"
+  | "--gd-tooltip-rich-media-background-color"
+  | "--gd-tooltip-rich-text-gap"
+  | "--gd-tooltip-rich-title-font-size"
+  | "--gd-tooltip-rich-title-font-weight"
+  | "--gd-tooltip-rich-title-line-height"
+  | "--gd-tooltip-rich-title-foreground-color"
+  | "--gd-tooltip-rich-body-font-size"
+  | "--gd-tooltip-rich-body-line-height"
+  | "--gd-tooltip-rich-body-foreground-color"
+  | "--gd-tooltip-rich-actions-gap";
 
 export const cssVars = {
   "color.neutral.0": "--gd-color-neutral-0",
@@ -4314,6 +4392,45 @@ export const cssVars = {
   "layout.style.sharp.nav.item.active.border.color": "--gd-layout-style-sharp-nav-item-active-border-color",
   "layout.style.sharp.nav.item.active.shadow": "--gd-layout-style-sharp-nav-item-active-shadow",
   "layout.style.sharp.control.radius": "--gd-layout-style-sharp-control-radius",
+  "tooltip.font.family": "--gd-tooltip-font-family",
+  "tooltip.offset": "--gd-tooltip-offset",
+  "tooltip.collision-padding": "--gd-tooltip-collision-padding",
+  "tooltip.arrow.size": "--gd-tooltip-arrow-size",
+  "tooltip.arrow.inset": "--gd-tooltip-arrow-inset",
+  "tooltip.transition.enter.duration": "--gd-tooltip-transition-enter-duration",
+  "tooltip.transition.exit.duration": "--gd-tooltip-transition-exit-duration",
+  "tooltip.transition.easing": "--gd-tooltip-transition-easing",
+  "tooltip.transition.distance": "--gd-tooltip-transition-distance",
+  "tooltip.plain.background.color": "--gd-tooltip-plain-background-color",
+  "tooltip.plain.foreground.color": "--gd-tooltip-plain-foreground-color",
+  "tooltip.plain.padding-block": "--gd-tooltip-plain-padding-block",
+  "tooltip.plain.padding-inline": "--gd-tooltip-plain-padding-inline",
+  "tooltip.plain.border.radius": "--gd-tooltip-plain-border-radius",
+  "tooltip.plain.max-width": "--gd-tooltip-plain-max-width",
+  "tooltip.plain.font.size": "--gd-tooltip-plain-font-size",
+  "tooltip.plain.font.weight": "--gd-tooltip-plain-font-weight",
+  "tooltip.plain.line-height": "--gd-tooltip-plain-line-height",
+  "tooltip.plain.shadow": "--gd-tooltip-plain-shadow",
+  "tooltip.rich.background.color": "--gd-tooltip-rich-background-color",
+  "tooltip.rich.border.color": "--gd-tooltip-rich-border-color",
+  "tooltip.rich.border.width": "--gd-tooltip-rich-border-width",
+  "tooltip.rich.border.radius": "--gd-tooltip-rich-border-radius",
+  "tooltip.rich.shadow": "--gd-tooltip-rich-shadow",
+  "tooltip.rich.padding": "--gd-tooltip-rich-padding",
+  "tooltip.rich.min-width": "--gd-tooltip-rich-min-width",
+  "tooltip.rich.max-width": "--gd-tooltip-rich-max-width",
+  "tooltip.rich.gap": "--gd-tooltip-rich-gap",
+  "tooltip.rich.media.border.radius": "--gd-tooltip-rich-media-border-radius",
+  "tooltip.rich.media.background.color": "--gd-tooltip-rich-media-background-color",
+  "tooltip.rich.text.gap": "--gd-tooltip-rich-text-gap",
+  "tooltip.rich.title.font.size": "--gd-tooltip-rich-title-font-size",
+  "tooltip.rich.title.font.weight": "--gd-tooltip-rich-title-font-weight",
+  "tooltip.rich.title.line-height": "--gd-tooltip-rich-title-line-height",
+  "tooltip.rich.title.foreground.color": "--gd-tooltip-rich-title-foreground-color",
+  "tooltip.rich.body.font.size": "--gd-tooltip-rich-body-font-size",
+  "tooltip.rich.body.line-height": "--gd-tooltip-rich-body-line-height",
+  "tooltip.rich.body.foreground.color": "--gd-tooltip-rich-body-foreground-color",
+  "tooltip.rich.actions.gap": "--gd-tooltip-rich-actions-gap",
 } as const satisfies Record<TokenName, CssVarName>;
 
 export const tokens = {
@@ -5751,6 +5868,45 @@ export const tokens = {
   "layout.style.sharp.nav.item.active.border.color": "var(--gd-bg-color-transparent)",
   "layout.style.sharp.nav.item.active.shadow": "var(--gd-shadow-none)",
   "layout.style.sharp.control.radius": "var(--gd-radius-6)",
+  "tooltip.font.family": "var(--gd-typography-font-family-sans)",
+  "tooltip.offset": "var(--gd-size-8)",
+  "tooltip.collision-padding": "var(--gd-size-8)",
+  "tooltip.arrow.size": "var(--gd-size-8)",
+  "tooltip.arrow.inset": "var(--gd-size-12)",
+  "tooltip.transition.enter.duration": "var(--gd-motion-duration-fast)",
+  "tooltip.transition.exit.duration": "var(--gd-motion-duration-fast)",
+  "tooltip.transition.easing": "var(--gd-motion-easing-emphasized)",
+  "tooltip.transition.distance": "var(--gd-popover-transition-distance)",
+  "tooltip.plain.background.color": "var(--gd-bg-color-inverse)",
+  "tooltip.plain.foreground.color": "var(--gd-fg-color-inverse)",
+  "tooltip.plain.padding-block": "var(--gd-size-4)",
+  "tooltip.plain.padding-inline": "var(--gd-size-8)",
+  "tooltip.plain.border.radius": "var(--gd-radius-6)",
+  "tooltip.plain.max-width": "var(--gd-size-256)",
+  "tooltip.plain.font.size": "var(--gd-typography-size-body-small)",
+  "tooltip.plain.font.weight": "var(--gd-font-weight-medium)",
+  "tooltip.plain.line-height": "var(--gd-typography-line-height-body-small)",
+  "tooltip.plain.shadow": "var(--gd-shadow-drop-2)",
+  "tooltip.rich.background.color": "var(--gd-popover-background-color)",
+  "tooltip.rich.border.color": "var(--gd-popover-border-color)",
+  "tooltip.rich.border.width": "var(--gd-popover-border-width)",
+  "tooltip.rich.border.radius": "var(--gd-radius-16)",
+  "tooltip.rich.shadow": "var(--gd-popover-shadow)",
+  "tooltip.rich.padding": "var(--gd-size-12)",
+  "tooltip.rich.min-width": "var(--gd-size-192)",
+  "tooltip.rich.max-width": "var(--gd-size-320)",
+  "tooltip.rich.gap": "var(--gd-size-12)",
+  "tooltip.rich.media.border.radius": "var(--gd-radius-4)",
+  "tooltip.rich.media.background.color": "var(--gd-bg-color-index-2)",
+  "tooltip.rich.text.gap": "var(--gd-label-gap)",
+  "tooltip.rich.title.font.size": "var(--gd-typography-size-body-secondary)",
+  "tooltip.rich.title.font.weight": "var(--gd-label-title-font-weight)",
+  "tooltip.rich.title.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "tooltip.rich.title.foreground.color": "var(--gd-fg-color-default)",
+  "tooltip.rich.body.font.size": "var(--gd-typography-size-body-secondary)",
+  "tooltip.rich.body.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "tooltip.rich.body.foreground.color": "var(--gd-fg-color-secondary)",
+  "tooltip.rich.actions.gap": "var(--gd-button-group-gap-32)",
 } as const satisfies Record<TokenName, string>;
 
 export type TokenMap = typeof tokens;

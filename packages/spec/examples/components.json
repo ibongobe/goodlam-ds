@@ -11080,6 +11080,544 @@
         "focus": "Not focusable.",
         "disabled": "Not applicable."
       }
+    },
+    {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "status": "placeholder",
+      "notes": "Tooltip (Evgeny, t75u): two variants. Plain: short text on the inverse surface, non-interactive (role tooltip, aria-describedby on the trigger); opens on hover after a delay and on keyboard focus, closes on Escape, blur and pointer leave. Rich: custom content (media image / video, title, body, action Buttons) on the Popover surface; interactive: opens on hover and focus, stays open while the pointer moves onto it (hover bridge), Tab moves from the trigger into it (non-modal dialog, rendered right after the trigger in the DOM and lifted to the top layer), closes on Escape and after a short delay when the pointer and focus leave both; on touch a tap toggles it. Placement top / bottom / left / right with start / end alignment, flip and shift on collision, optional arrow, max width from tokens, open / close delays, controlled or uncontrolled. Motion: fade + short slide from the trigger side (tooltip.transition.*), off with reduced motion. Hand-written (no RAC) to fit the size budget. Figma: page Tooltip. Rules: packages/spec/rules/tooltip.rules.md. Everything not stated by Evgeny is a proposal.",
+      "package": "@goodlam/react",
+      "exportName": "Tooltip",
+      "import": "@goodlam/react/tooltip",
+      "base": {
+        "library": "none",
+        "exportName": "Tooltip",
+        "import": "@goodlam/react/tooltip",
+        "notes": "Hand-written: RAC Tooltip alone costs about 14 kB gzip and cannot host interactive content (role tooltip), and RAC Popover + Dialog about 26 kB. One small engine serves both variants: placement with flip / shift and arrow, hover and focus intent with delays and a shared warm-up, Escape, outside tap, the Popover API top layer when available (position fixed otherwise)."
+      },
+      "anatomy": [
+        {
+          "id": "trigger",
+          "description": "The child element (a Button, an icon Button, a link, a text with tabIndex 0). Wrapped in a display: contents span that listens for hover and focus.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "root",
+          "description": "The floating panel. Plain: role tooltip, referenced by aria-describedby. Rich: role dialog (non-modal), named by the title or aria-label.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "arrow",
+          "description": "Optional arrow (hasArrow): an 8 px square turned 45 degrees, centered on the trigger and kept tooltip.arrow.inset away from the corners.",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "media",
+          "description": "Rich: TooltipMedia slot for an image or a video (full width, media radius).",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "text",
+          "description": "Rich: title and body block.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "title",
+          "description": "Rich: TooltipTitle, 13/20 medium; names the dialog.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "body",
+          "description": "Rich: TooltipBody, 13/20 secondary text.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "actions",
+          "description": "Rich: TooltipActions, up to 2 Goodlam Buttons size 32, aligned to the end.",
+          "element": "div",
+          "required": false
+        }
+      ],
+      "variants": {
+        "variant": {
+          "values": ["plain", "rich"],
+          "default": "plain",
+          "status": "placeholder",
+          "notes": "Evgeny (t75u): plain text and custom content (image / video, buttons and so on)."
+        },
+        "placement": {
+          "values": [
+            "top",
+            "top start",
+            "top end",
+            "bottom",
+            "bottom start",
+            "bottom end",
+            "left",
+            "left start",
+            "left end",
+            "right",
+            "right start",
+            "right end"
+          ],
+          "default": "top",
+          "status": "proposal",
+          "notes": "Side and alignment; the panel flips to the opposite side and shifts along the edge when it does not fit (tooltip.collision-padding)."
+        }
+      },
+      "props": {
+        "content": {
+          "type": "ReactNode",
+          "required": true,
+          "notes": "Plain: the text. Rich: TooltipMedia / TooltipTitle / TooltipBody / TooltipActions."
+        },
+        "children": {
+          "type": "ReactElement",
+          "required": true,
+          "notes": "One focusable trigger element."
+        },
+        "hasArrow": {
+          "type": "boolean",
+          "default": true,
+          "status": "proposal"
+        },
+        "delay": {
+          "type": "number",
+          "default": {
+            "plain": 500,
+            "rich": 300
+          },
+          "unit": "ms",
+          "status": "proposal",
+          "notes": "Hover open delay; keyboard focus opens at once; within 500 ms after another tooltip closed the next one opens at once (warm-up)."
+        },
+        "closeDelay": {
+          "type": "number",
+          "default": {
+            "plain": 100,
+            "rich": 300
+          },
+          "unit": "ms",
+          "status": "proposal",
+          "notes": "Delay after the pointer leaves the trigger and the panel; the rich delay covers the move onto the panel."
+        },
+        "maxWidth": {
+          "type": "number",
+          "unit": "px",
+          "notes": "Escape hatch; the default is tooltip.<variant>.max-width."
+        },
+        "isOpen / defaultOpen / onOpenChange": {
+          "type": "boolean / (isOpen) => void",
+          "notes": "Controlled or uncontrolled."
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "aria-label": {
+          "type": "string",
+          "notes": "Rich without a TooltipTitle: names the dialog."
+        }
+      },
+      "states": [
+        {
+          "id": "closed",
+          "source": "goodlam",
+          "description": "Nothing rendered."
+        },
+        {
+          "id": "entering",
+          "source": "evgeny-t75u",
+          "description": "Fade + short slide from the trigger side (tooltip.transition.enter.duration, emphasized easing)."
+        },
+        {
+          "id": "open",
+          "source": "evgeny-t75u",
+          "description": "Plain: text hint. Rich: interactive panel, keeps open while hovered or focused."
+        },
+        {
+          "id": "exiting",
+          "source": "goodlam",
+          "description": "Fade + slide back (tooltip.transition.exit.duration)."
+        },
+        {
+          "id": "flipped",
+          "source": "goodlam",
+          "prop": "data-placement",
+          "description": "data-placement is the side actually used after flip; the arrow and the slide follow it."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "font-family",
+          "token": "{tooltip.font.family}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "offset",
+          "token": "{tooltip.offset}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "collision-padding",
+          "token": "{tooltip.collision-padding}",
+          "status": "placeholder"
+        },
+        {
+          "part": "arrow",
+          "property": "size",
+          "token": "{tooltip.arrow.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "arrow",
+          "property": "inset",
+          "token": "{tooltip.arrow.inset}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "state": "entering",
+          "property": "transition-duration",
+          "token": "{tooltip.transition.enter.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "state": "exiting",
+          "property": "transition-duration",
+          "token": "{tooltip.transition.exit.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "transition-timing-function",
+          "token": "{tooltip.transition.easing}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "state": "entering",
+          "property": "translate",
+          "token": "{tooltip.transition.distance}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "background-color",
+          "token": "{tooltip.plain.background.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "color",
+          "token": "{tooltip.plain.foreground.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "padding-block",
+          "token": "{tooltip.plain.padding-block}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "padding-inline",
+          "token": "{tooltip.plain.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "border-radius",
+          "token": "{tooltip.plain.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "max-width",
+          "token": "{tooltip.plain.max-width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "font-size",
+          "token": "{tooltip.plain.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "line-height",
+          "token": "{tooltip.plain.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "font-weight",
+          "token": "{tooltip.plain.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "box-shadow",
+          "token": "{tooltip.plain.shadow}",
+          "status": "placeholder"
+        },
+        {
+          "part": "arrow",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "background-color",
+          "token": "{tooltip.plain.background.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "background-color",
+          "token": "{tooltip.rich.background.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "border-color",
+          "token": "{tooltip.rich.border.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "border-width",
+          "token": "{tooltip.rich.border.width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "box-shadow",
+          "token": "{tooltip.rich.shadow}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "padding",
+          "token": "{tooltip.rich.padding}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "border-radius",
+          "token": "{tooltip.rich.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "min-width",
+          "token": "{tooltip.rich.min-width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "max-width",
+          "token": "{tooltip.rich.max-width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "gap",
+          "token": "{tooltip.rich.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "arrow",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "background-color",
+          "token": "{tooltip.rich.background.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "arrow",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "border-color",
+          "token": "{tooltip.rich.border.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "media",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "border-radius",
+          "token": "{tooltip.rich.media.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "media",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "background-color",
+          "token": "{tooltip.rich.media.background.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "text",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "gap",
+          "token": "{tooltip.rich.text.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "title",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "font-size",
+          "token": "{tooltip.rich.title.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "title",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "line-height",
+          "token": "{tooltip.rich.title.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "title",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "font-weight",
+          "token": "{tooltip.rich.title.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "title",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "color",
+          "token": "{tooltip.rich.title.foreground.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "body",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "font-size",
+          "token": "{tooltip.rich.body.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "body",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "line-height",
+          "token": "{tooltip.rich.body.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "body",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "color",
+          "token": "{tooltip.rich.body.foreground.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "actions",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "gap",
+          "token": "{tooltip.rich.actions.gap}",
+          "status": "placeholder"
+        }
+      ],
+      "a11y": {
+        "role": "Plain: tooltip (WAI-ARIA tooltip pattern). Rich: non-modal dialog (toggletip-like); role tooltip must not hold interactive content.",
+        "name": "Plain: the trigger needs its own accessible name (an icon Button needs aria-label); the tooltip text is its description (aria-describedby). Rich: named by TooltipTitle (aria-labelledby) or aria-label; the trigger gets aria-expanded and aria-controls while it is open.",
+        "keyboard": "Focus on the trigger (keyboard only) opens at once. Escape closes and keeps or returns focus to the trigger. Rich: Tab from the trigger moves into the panel (it follows the trigger in the DOM); Tab past the last control leaves it and closes it.",
+        "focus": "Focus never moves on open; the panel is not a focus trap.",
+        "touch": "Plain: not shown on touch (keep the information elsewhere). Rich: a tap on the trigger toggles it; a tap outside closes it.",
+        "disabled": "isDisabled turns the tooltip off. Do not put tooltips on disabled controls (they get no hover or focus)."
+      }
     }
   ]
 }

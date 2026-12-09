@@ -15,7 +15,7 @@ Status: accepted rules come from Evgeny (t72u): white rounded panel; empty with 
 ## When not to use
 
 - Content that needs the user's full attention or a form with several fields: use a modal dialog (not built yet).
-- A short hint on hover: use a tooltip (not built yet).
+- A short hint on hover: use a Tooltip (plain); a hover card with media or actions: Tooltip variant="rich".
 - Choosing one value in a form: use a Select (not built yet) or Radio.
 
 ## Choosing a size
@@ -130,5 +130,5 @@ Must not:
 - Build custom tabs inside a popover.
 
 Stop and ask when:
-- A modal, sheet or tooltip is requested (not built yet).
+- A modal or sheet is requested (not built yet).
 - Nested submenus with more than one level are requested (not designed).

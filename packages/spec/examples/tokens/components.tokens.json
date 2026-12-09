@@ -13621,5 +13621,523 @@
         }
       }
     }
+  },
+  "tooltip": {
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{typography.font.family.sans}",
+        "$description": "Inter (t59u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-tooltip",
+            "figma": "tooltip/font/family"
+          }
+        }
+      }
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": "{size.8}",
+      "$description": "Distance from the trigger to the panel edge (both variants). Proposal (derived, t75u).",
+      "$extensions": {
+        "com.goodlam": {
+          "layer": "component",
+          "source": "derived-tooltip",
+          "figma": "tooltip/offset"
+        }
+      }
+    },
+    "collision-padding": {
+      "$type": "dimension",
+      "$value": "{size.8}",
+      "$description": "Minimum distance from the viewport edge when the panel flips or shifts. Proposal (derived, t75u).",
+      "$extensions": {
+        "com.goodlam": {
+          "layer": "component",
+          "source": "derived-tooltip",
+          "figma": "tooltip/collision-padding"
+        }
+      }
+    },
+    "arrow": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{size.8}",
+        "$description": "Arrow: an 8 px square turned 45 degrees, half of it outside the panel (about 6 px tall). Optional (hasArrow). Proposal (derived, t75u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-tooltip",
+            "figma": "tooltip/arrow/size"
+          }
+        }
+      },
+      "inset": {
+        "$type": "dimension",
+        "$value": "{size.12}",
+        "$description": "Closest the arrow gets to a panel corner when the panel is shifted. Proposal (derived, t75u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-tooltip",
+            "figma": "tooltip/arrow/inset"
+          }
+        }
+      }
+    },
+    "transition": {
+      "enter": {
+        "duration": {
+          "$type": "duration",
+          "$value": "{motion.duration.fast}",
+          "$description": "Enter: fade + short slide from the trigger side, fast (120 ms) so hints feel instant. Proposal (derived, t75u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tooltip",
+              "figma": "tooltip/transition/enter/duration"
+            }
+          }
+        }
+      },
+      "exit": {
+        "duration": {
+          "$type": "duration",
+          "$value": "{motion.duration.fast}",
+          "$description": "Exit: fade + slide back. Proposal (derived, t75u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tooltip",
+              "figma": "tooltip/transition/exit/duration"
+            }
+          }
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.emphasized}",
+        "$description": "Appearance uses the emphasized easing (motion rule, t62u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "evgeny-t62u",
+            "figma": "tooltip/transition/easing"
+          }
+        }
+      },
+      "distance": {
+        "$type": "dimension",
+        "$value": "{popover.transition.distance}",
+        "$description": "Slide distance: the Popover value (4 px), for consistent overlays.",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-tooltip",
+            "figma": "tooltip/transition/distance"
+          }
+        }
+      }
+    },
+    "plain": {
+      "background": {
+        "color": {
+          "$type": "color",
+          "$value": "{bg.color.inverse}",
+          "$description": "Plain tooltip: the inverse surface (dark on light pages, light on dark); the high contrast themes make it black / white through the role token. Proposal (derived, t75u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tooltip",
+              "figma": "tooltip/plain/background/color"
+            }
+          }
+        }
+      },
+      "foreground": {
+        "color": {
+          "$type": "color",
+          "$value": "{fg.color.inverse}",
+          "$description": "Plain tooltip text on the inverse surface. Proposal (derived, t75u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tooltip",
+              "figma": "tooltip/plain/foreground/color"
+            }
+          }
+        }
+      },
+      "padding-block": {
+        "$type": "dimension",
+        "$value": "{size.4}",
+        "$description": "Plain tooltip vertical padding (11/18 text gives a 26 px panel). Proposal (derived, t75u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-tooltip",
+            "figma": "tooltip/plain/padding-block"
+          }
+        }
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{size.8}",
+        "$description": "Plain tooltip side padding. Proposal (derived, t75u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-tooltip",
+            "figma": "tooltip/plain/padding-inline"
+          }
+        }
+      },
+      "border": {
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.6}",
+          "$description": "Plain tooltip radius. Proposal (derived, t75u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tooltip",
+              "figma": "tooltip/plain/border/radius"
+            }
+          }
+        }
+      },
+      "max-width": {
+        "$type": "dimension",
+        "$value": "{size.256}",
+        "$description": "Plain tooltip max width; longer text wraps (keep it to one or two lines). Proposal (derived, t75u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-tooltip",
+            "figma": "tooltip/plain/max-width"
+          }
+        }
+      },
+      "font": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{typography.size.body-small}",
+          "$description": "Plain tooltip text 11 px (body-small). Proposal (derived, t75u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tooltip",
+              "figma": "tooltip/plain/font/size"
+            }
+          }
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{font.weight.medium}",
+          "$description": "Plain tooltip weight medium: small light-on-dark text reads better. Proposal (derived, t75u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tooltip",
+              "figma": "tooltip/plain/font/weight"
+            }
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{typography.line-height.body-small}",
+        "$description": "Plain tooltip line height 18 (body-small).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-tooltip",
+            "figma": "tooltip/plain/line-height"
+          }
+        }
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{shadow.drop.2}",
+        "$description": "Plain tooltip shadow (light); the high contrast themes make it harder through the theme shadow tokens. Proposal (derived, t75u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-tooltip",
+            "figma": "tooltip/plain/shadow"
+          }
+        }
+      }
+    },
+    "rich": {
+      "background": {
+        "color": {
+          "$type": "color",
+          "$value": "{popover.background.color}",
+          "$description": "Rich tooltip: the Popover panel (alias), so dark and high contrast follow it.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tooltip",
+              "figma": "tooltip/rich/background/color"
+            }
+          }
+        }
+      },
+      "border": {
+        "color": {
+          "$type": "color",
+          "$value": "{popover.border.color}",
+          "$description": "Rich tooltip edge: the Popover border (alias; darker in high contrast).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tooltip",
+              "figma": "tooltip/rich/border/color"
+            }
+          }
+        },
+        "width": {
+          "$type": "dimension",
+          "$value": "{popover.border.width}",
+          "$description": "Rich tooltip edge width: the Popover border width.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tooltip",
+              "figma": "tooltip/rich/border/width"
+            }
+          }
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.16}",
+          "$description": "Rich tooltip radius = media radius + padding (concentric, as the Popover). Proposal (derived, t75u).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tooltip",
+              "figma": "tooltip/rich/border/radius"
+            }
+          }
+        }
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{popover.shadow}",
+        "$description": "Rich tooltip shadow: the Popover shadow (alias; harder in high contrast).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-tooltip",
+            "figma": "tooltip/rich/shadow"
+          }
+        }
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{size.12}",
+        "$description": "Rich tooltip padding. Proposal (derived, t75u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-tooltip",
+            "figma": "tooltip/rich/padding"
+          }
+        }
+      },
+      "min-width": {
+        "$type": "dimension",
+        "$value": "{size.192}",
+        "$description": "Rich tooltip min width. Proposal (derived, t75u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-tooltip",
+            "figma": "tooltip/rich/min-width"
+          }
+        }
+      },
+      "max-width": {
+        "$type": "dimension",
+        "$value": "{size.320}",
+        "$description": "Rich tooltip max width (the Popover 36 max width). Proposal (derived, t75u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-tooltip",
+            "figma": "tooltip/rich/max-width"
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{size.12}",
+        "$description": "Gap between media, text and actions. Proposal (derived, t75u).",
+        "$extensions": {
+          "com.goodlam": {
+            "layer": "component",
+            "source": "derived-tooltip",
+            "figma": "tooltip/rich/gap"
+          }
+        }
+      },
+      "media": {
+        "border": {
+          "radius": {
+            "$type": "dimension",
+            "$value": "{radius.4}",
+            "$description": "Media (image / video) radius: panel radius minus padding (concentric). Proposal (derived, t75u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tooltip",
+                "figma": "tooltip/rich/media/border/radius"
+              }
+            }
+          }
+        },
+        "background": {
+          "color": {
+            "$type": "color",
+            "$value": "{bg.color.index-2}",
+            "$description": "Media placeholder fill while the image or video loads. Proposal (derived, t75u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tooltip",
+                "figma": "tooltip/rich/media/background/color"
+              }
+            }
+          }
+        }
+      },
+      "text": {
+        "gap": {
+          "$type": "dimension",
+          "$value": "{label.gap}",
+          "$description": "Gap between the title and the body: the Label title / description gap (2 px).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tooltip",
+              "figma": "tooltip/rich/text/gap"
+            }
+          }
+        }
+      },
+      "title": {
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-secondary}",
+            "$description": "Title 13 px (body-secondary), as the Label title.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tooltip",
+                "figma": "tooltip/rich/title/font/size"
+              }
+            }
+          },
+          "weight": {
+            "$type": "fontWeight",
+            "$value": "{label.title.font.weight}",
+            "$description": "Title weight: the Label title weight (medium).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tooltip",
+                "figma": "tooltip/rich/title/font/weight"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-secondary}",
+          "$description": "Title line height 20.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tooltip",
+              "figma": "tooltip/rich/title/line-height"
+            }
+          }
+        },
+        "foreground": {
+          "color": {
+            "$type": "color",
+            "$value": "{fg.color.default}",
+            "$description": "Title color: default text.",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tooltip",
+                "figma": "tooltip/rich/title/foreground/color"
+              }
+            }
+          }
+        }
+      },
+      "body": {
+        "font": {
+          "size": {
+            "$type": "dimension",
+            "$value": "{typography.size.body-secondary}",
+            "$description": "Body 13 px (body-secondary). Proposal (derived, t75u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tooltip",
+                "figma": "tooltip/rich/body/font/size"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{typography.line-height.body-secondary}",
+          "$description": "Body line height 20.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tooltip",
+              "figma": "tooltip/rich/body/line-height"
+            }
+          }
+        },
+        "foreground": {
+          "color": {
+            "$type": "color",
+            "$value": "{fg.color.secondary}",
+            "$description": "Body color: secondary text. Proposal (derived, t75u).",
+            "$extensions": {
+              "com.goodlam": {
+                "layer": "component",
+                "source": "derived-tooltip",
+                "figma": "tooltip/rich/body/foreground/color"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "gap": {
+          "$type": "dimension",
+          "$value": "{button.group.gap.32}",
+          "$description": "Gap between action Buttons: the Button group gap at size 32 (6 px).",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "derived-tooltip",
+              "figma": "tooltip/rich/actions/gap"
+            }
+          }
+        }
+      }
+    }
   }
 }
