@@ -73,7 +73,11 @@ function WithOverflow({
         items={shown}
         slotAfter={
           <MenuTrigger>
-            <Button variant="ghost" size={size} iconAfter={<IconChevronDown />}>
+            <Button
+              variant="ghost"
+              size={size}
+              iconAfter={<IconChevronDown stroke={1.5} />}
+            >
               More
             </Button>
             <Popover size="36" placement="bottom end">
@@ -114,23 +118,37 @@ function Simple({
   icons = false,
   selected = "all",
   label,
+  hasTrack,
 }: {
   variant?: TabsVariant;
   size?: TabsSize;
   icons?: boolean;
   selected?: string;
   label?: string;
+  hasTrack?: boolean;
 }) {
   return (
-    <Tabs variant={variant} size={size} defaultSelectedKey={selected}>
+    <Tabs
+      variant={variant}
+      size={size}
+      defaultSelectedKey={selected}
+      hasTrack={hasTrack}
+    >
       <TabList aria-label={label ?? `Players ${variant} ${size}`}>
-        <Tab id="selected" count={3} icon={icons ? <IconStar /> : undefined}>
+        <Tab
+          id="selected"
+          count={3}
+          icon={icons ? <IconStar stroke={1.5} /> : undefined}
+        >
           Selected
         </Tab>
-        <Tab id="all" icon={icons ? <IconUsers /> : undefined}>
+        <Tab id="all" icon={icons ? <IconUsers stroke={1.5} /> : undefined}>
           All items
         </Tab>
-        <Tab id="archive" icon={icons ? <IconArchive /> : undefined}>
+        <Tab
+          id="archive"
+          icon={icons ? <IconArchive stroke={1.5} /> : undefined}
+        >
           Archive
         </Tab>
       </TabList>
@@ -164,8 +182,7 @@ function StateDemo({
     const a = ATTR[state];
     const root = ref.current;
     if (!a || !root) return;
-    // RAC builds the collection after the first commit, so the tab element can
-    // appear (or be replaced) later: re-apply on DOM changes.
+    // Re-apply after React re-renders the tab (it owns these attributes).
     const apply = () => {
       const el = root.querySelector('[role="tab"]');
       if (el && el.getAttribute(a) !== "true") el.setAttribute(a, "true");
@@ -202,11 +219,11 @@ export function TabsShowcase() {
     <>
       <ShowcaseSection>
         <p className="mb-4 text-sm" style={muted}>
-          The real <code>@goodlam/react</code> Tabs (RAC Tabs with a RAC
-          SelectionIndicator), styled only by <code>--gd-tabs-*</code>{" "}
-          variables; sizes alias <code>--gd-button-size-*</code>.{" "}
-          {comp("tabs").notes} Component status: placeholder. Click the tabs to
-          see the indicator slide.
+          The real <code>@goodlam/react</code> Tabs (hand-written on the
+          WAI-ARIA tabs pattern, about 8 kB gzip), styled only by{" "}
+          <code>--gd-tabs-*</code> variables; sizes alias{" "}
+          <code>--gd-button-size-*</code>. {comp("tabs").notes} Component
+          status: placeholder. Click the tabs to see the indicator slide.
         </p>
         <Caption>Underline, size 40: five tabs and a More menu</Caption>
         <div className="mb-8 max-w-[680px]">
@@ -229,6 +246,18 @@ export function TabsShowcase() {
             )),
           )}
         </div>
+        <Caption>
+          Track on (default) and off: <code>hasTrack=&#123;false&#125;</code>
+        </Caption>
+        <Grid>
+          <Simple variant="underline" size="36" label="With track" />
+          <Simple
+            variant="underline"
+            size="36"
+            hasTrack={false}
+            label="Without track"
+          />
+        </Grid>
         <Caption>With icons (all tabs or none)</Caption>
         <Grid>
           <Simple variant="underline" icons />
@@ -260,8 +289,8 @@ export function TabsShowcase() {
       </ModesPreview>
       <StylesTable id="tabs" />
       <MotionNote>
-        The indicator (the 2 px line or the dark pill) is a RAC
-        SelectionIndicator: it slides from the old tab to the new one with{" "}
+        The indicator (the 2 px brand line or the dark pill) is one element per
+        tab list: it slides from the old tab to the new one with{" "}
         <code>tabs.indicator.transition.*</code> (base 200 ms, emphasized
         easing: it is movement), animating translate and width. Label color,
         fill and overlay use <code>tabs.transition.*</code> (fast 120 ms,
@@ -276,6 +305,21 @@ export function TabsShowcase() {
             do: <WithOverflow variant="underline" size="36" />,
           },
           "tabs-pills-one-dark": { do: <Simple variant="pills" size="36" /> },
+          "tabs-track-optional": {
+            do: (
+              <div
+                className="rounded-lg border pt-2"
+                style={{ borderColor: "var(--gd-popover-divider-color)" }}
+              >
+                <Simple
+                  variant="underline"
+                  size="36"
+                  hasTrack={false}
+                  label="Card tabs"
+                />
+              </div>
+            ),
+          },
         }}
       />
       <CodeBlock
@@ -296,7 +340,19 @@ export function TabsShowcase() {
             "Tabs variant",
             '"underline" | "pills"',
             '"underline"',
-            "Underline: text tabs on a track. Pills: gray tabs, the selected one dark.",
+            "Underline: text tabs with a brand indicator. Pills: gray tabs, the selected one dark.",
+          ],
+          [
+            "Tabs hasTrack",
+            "boolean",
+            "true",
+            "Underline: the 1 px track under the whole bar (Figma boolean Track). ListPopover / Multiselect: hasTabsTrack.",
+          ],
+          [
+            "Tabs keyboardActivation",
+            '"automatic" | "manual"',
+            '"automatic"',
+            "Automatic: arrows select. Manual: arrows move focus, Enter / Space select.",
           ],
           [
             "Tabs size",
@@ -308,7 +364,7 @@ export function TabsShowcase() {
             "Tabs selectedKey / defaultSelectedKey / onSelectionChange",
             "Key",
             "—",
-            "RAC Tabs selection; keyboardActivation, isDisabled, disabledKeys too.",
+            "Controlled or uncontrolled selection (default: the first enabled tab); isDisabled and disabledKeys too.",
           ],
           [
             "TabList aria-label",
@@ -334,7 +390,12 @@ export function TabsShowcase() {
             "—",
             "Count Badge after the label (size 20 for 48–40, 16 for 36–28).",
           ],
-          ["Tab isDisabled", "boolean", "false", "Skipped by the arrow keys."],
+          [
+            "Tab isDisabled",
+            "boolean",
+            "false",
+            "Disabled text; the count dims with tabs.count.opacity.disabled; skipped by the arrow keys.",
+          ],
           ["TabPanel id", "Key", "—", "Content of the tab with the same id."],
         ]}
       />

@@ -4,7 +4,7 @@
 > Tabs **styles** (size, colors, states, typography, motion) are not described here: they live in the tokens (`tabs.*`) and `components.json`.
 > `packages/spec/examples/component-rules/tabs.rules.json` is the machine mirror of this file for MCP `check_violations` and the docs showcase; `pnpm validate` fails if the two disagree.
 
-Status: accepted rules come from Evgeny (t74u; there are no mocks, the look is designed within the DS): two variants, underline and rounded pills (in pills the selected tab is dark and the unselected tabs gray); a tab has the Button properties (sizes, optional icon, optional count Badge); groups of up to 5 tabs with a right slot for an overflow control; React Aria Tabs; an animated indicator that slides between tabs, instant with reduced motion; theme-level high contrast. Everything marked **proposal** is derived and waits for review.
+Status: accepted rules come from Evgeny (t74u; there are no mocks, the look is designed within the DS): two variants, underline and rounded pills (in pills the selected tab is dark and the unselected tabs gray); a tab has the Button properties (sizes, optional icon, optional count Badge); groups of up to 5 tabs with a right slot for an overflow control; React Aria Tabs; an animated indicator that slides between tabs, instant with reduced motion; theme-level high contrast. Review t76u (Evgeny, accepted): underline tabs have no side padding and gaps 24–12 by size; the indicator is the brand color (aqua, darker / lighter in high contrast); the pill gray is the secondary Button fill; the track is a separate element that can be turned off (hasTrack; Figma boolean Track; in the popover too); a disabled tab dims its count; the focus ring surrounds the whole tab in both variants; icons are Tabler 24 / 1.5. The DS Tabs are hand-written on the WAI-ARIA pattern (same API, about 8 kB instead of 40 kB). Everything marked **proposal** is derived and waits for review.
 
 ## When to use
 
@@ -75,6 +75,38 @@ Why: Evgeny (t74u): groups of up to 5 with a right slot for overflow. Wrapping b
 
 Correct — Overflow: Four tabs and a "More" Button in slotAfter.
 
+### `tabs-underline-spacing` — STRICT · accepted
+
+Underline tabs have no side padding: the label is the tab and the indicator spans it; tabs are spaced by tabs.underline.size.N.gap (24 / 24 / 20 / 16 / 16 / 12 for 48–28).
+
+Why: Evgeny (t76u): zero side padding and gaps 24 to 12 accepted.
+
+Correct — Token spacing: `<Tabs variant="underline" size="36">`: 16 px between labels.
+
+### `tabs-indicator-brand` — STRICT · accepted
+
+The underline indicator is the brand color (tabs.underline.indicator.color → brand.color.default, aqua 500); high contrast uses aqua 700 (light, 7.1:1) and aqua 300 (dark, 10.7:1). The selected label stays the default text color.
+
+Why: Evgeny (t76u): the indicator is the brand color from the brand / accent role token, with a suitable high-contrast value. The HC values are chosen by contrast (proposal values inside an accepted rule).
+
+Correct — Token color: The component reads tabs.underline.indicator.color; the ListPopover tabs alias it.
+
+### `tabs-disabled-count` — STRICT · accepted
+
+A disabled tab dims its count Badge with tabs.count.opacity.disabled (the control disabled opacity, 0.5), like its label; the Badge keeps its colors.
+
+Why: Evgeny (t76u): a disabled tab dims its count with opacity, like the label.
+
+Correct — Built-in: `<Tab isDisabled count={4}>`: the component dims the Badge.
+
+### `tabs-focus-whole-tab` — STRICT · accepted
+
+The focus ring (the Button double ring) surrounds the whole tab in both variants: pills ring the pill; underline tabs ring the label area extended by tabs.underline.size.N.focus-ring.padding-inline (half the gap, proposal) on each side, from top to bottom of the tab.
+
+Why: Evgeny (t76u): the focus ring surrounds the whole tab in both variants.
+
+Correct — Keyboard focus: Tab into the list: the selected tab shows the ring; arrows move it.
+
 
 ## Recommendations
 
@@ -92,7 +124,15 @@ The indicator (the underline or the dark pill) slides from the old tab to the ne
 
 Why: Evgeny (t74u): an animated indicator that slides between tabs; reduced motion makes it instant. Sliding is movement, so the emphasized easing applies (motion rule).
 
-Correct — Built-in indicator: Use the component; it renders a RAC SelectionIndicator.
+Correct — Built-in indicator: Use the component; it renders one indicator per list that slides to the selected tab.
+
+### `tabs-track-optional` — RECOMMENDATION · accepted
+
+The underline track (the 1 px line under the whole bar) is a separate element: on by default, turned off with `hasTrack={false}` (Figma: boolean Track; ListPopover / Multiselect: `hasTabsTrack`) when a divider or card edge already sits under the tabs.
+
+Why: Evgeny (t76u): the track is a separate element that can be turned off, with a prop in code and a boolean in Figma, on pages and in the popover. When to turn it off is derived (proposal).
+
+Correct — No double line: `<Tabs hasTrack={false}>` on top of a card that has its own top border.
 
 ### `tabs-variant-choice` — RECOMMENDATION · proposal
 
@@ -143,6 +183,11 @@ By rule (see /docs/tabs):
 - `tabs-one-row` (STRICT) — Wrapped tabs: Not rendered: eight tabs on two lines.
 - `tabs-max-five` (RECOMMENDATION) — Seven tabs in a row: Not rendered: seven tabs squeezed into a card.
 - `tabs-indicator-slide` (RECOMMENDATION) — A static border: Not rendered: a border-bottom on the selected tab that jumps without motion.
+- `tabs-underline-spacing` (STRICT) — Padded underline tabs: Not rendered: px-4 on underline tabs, or a gap set with classes.
+- `tabs-indicator-brand` (STRICT) — Hard-coded aqua: Not rendered: `bg-[#00a3b2]` or an aqua label on the selected tab.
+- `tabs-track-optional` (RECOMMENDATION) — Two lines: Not rendered: the track right above a 1 px divider.
+- `tabs-disabled-count` (STRICT) — Bright count: Not rendered: a full-color Badge on a disabled tab, or a gray Badge variant swapped in by hand.
+- `tabs-focus-whole-tab` (STRICT) — Text-only ring: Not rendered: an outline hugging only the label text, or no ring.
 - `tabs-variant-choice` (RECOMMENDATION) — Mixed: Not rendered: pills inside an underline tab panel header.
 - `tabs-icons-all-or-none` (RECOMMENDATION) — One icon: Not rendered: an icon on the first tab only.
 - `tabs-high-contrast` (RECOMMENDATION) — A per-component contrast prop: Not rendered: Tabs has no contrast prop, and local color overrides break the theme-level mode.
@@ -151,7 +196,7 @@ By rule (see /docs/tabs):
 ## Agent instructions
 
 Must:
-- Use RAC Tabs through the Goodlam Tabs, TabList, Tab and TabPanel.
+- Use the Goodlam Tabs, TabList, Tab and TabPanel (not RAC Tabs or a hand-made tablist).
 - Label the TabList.
 - Use up to 5 tabs and the right slot for more.
 
@@ -162,5 +207,5 @@ Must not:
 
 Stop and ask when:
 - More than 5 views must be always visible.
-- Vertical tabs are requested (not designed yet).
+- Vertical tabs or link tabs (href) are requested (not designed or built yet).
 - A size outside 48–28 or a third variant is requested.

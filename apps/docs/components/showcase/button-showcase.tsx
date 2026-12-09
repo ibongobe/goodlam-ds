@@ -2,7 +2,7 @@
 
 import { Button, TextField } from "@goodlam/react";
 import components from "@goodlam/spec/examples/components.json";
-import { IconArrowRight, IconPlus } from "@tabler/icons-react";
+import { IconArrowRight, IconChevronDown, IconPlus } from "@tabler/icons-react";
 import { DemoButtonView, SIZES, STATES, VARIANTS } from "./button-shared";
 import { ButtonAntiPatterns, ButtonUsageRules } from "./button-usage";
 import { RulesDownload } from "./rules-download";
@@ -146,17 +146,54 @@ export function ButtonShowcase() {
           attributes RAC sets); every button is interactive.
         </p>
         <div className="flex flex-wrap items-center gap-3">
-          <Button variant="accent" iconBefore={<IconPlus />}>
+          <Button variant="accent" iconBefore={<IconPlus stroke={1.5} />}>
             New project
           </Button>
-          <Button variant="primary" iconAfter={<IconArrowRight />}>
+          <Button variant="primary" iconAfter={<IconArrowRight stroke={1.5} />}>
             Continue
           </Button>
           <Button variant="secondary">Secondary</Button>
           <Button variant="outline">Outline</Button>
           <Button variant="danger">Delete</Button>
           <Button variant="ghost">Ghost</Button>
-          <Button variant="ghost" iconBefore={<IconPlus />} aria-label="Add" />
+          <Button
+            variant="ghost"
+            iconBefore={<IconPlus stroke={1.5} />}
+            aria-label="Add"
+          />
+        </div>
+        <p className="mt-6 mb-3 text-sm" style={muted}>
+          Trailing icon (<code>iconAfter</code>; Figma boolean Icon after and
+          swap Icon after): a chevron for a control that opens a menu, as the
+          Tabs &quot;More&quot;. Icons are Tabler, 1.5 stroke.
+        </p>
+        <div
+          className="flex flex-wrap items-center gap-3"
+          data-trailing-icons=""
+        >
+          <Button variant="ghost" iconAfter={<IconChevronDown stroke={1.5} />}>
+            More
+          </Button>
+          <Button
+            variant="secondary"
+            iconAfter={<IconChevronDown stroke={1.5} />}
+          >
+            Sort
+          </Button>
+          <Button
+            variant="outline"
+            size="36"
+            iconAfter={<IconChevronDown stroke={1.5} />}
+          >
+            Filter
+          </Button>
+          <Button
+            variant="primary"
+            size="32"
+            iconAfter={<IconArrowRight stroke={1.5} />}
+          >
+            Next
+          </Button>
         </div>
       </ShowcaseSection>
 
@@ -275,16 +312,24 @@ export function ButtonShowcase() {
               <span className="w-10 font-mono text-xs" style={muted}>
                 {size}
               </span>
-              <Button size={size} variant="secondary" iconBefore={<IconPlus />}>
+              <Button
+                size={size}
+                variant="secondary"
+                iconBefore={<IconPlus stroke={1.5} />}
+              >
                 Add member
               </Button>
-              <Button size={size} variant="outline" iconBefore={<IconPlus />}>
+              <Button
+                size={size}
+                variant="outline"
+                iconBefore={<IconPlus stroke={1.5} />}
+              >
                 Export
               </Button>
               <Button
                 size={size}
                 variant="accent"
-                iconAfter={<IconArrowRight />}
+                iconAfter={<IconArrowRight stroke={1.5} />}
               >
                 Continue
               </Button>
@@ -307,10 +352,14 @@ export function ButtonShowcase() {
               <span className="w-10 font-mono text-xs" style={muted}>
                 {size}
               </span>
-              <Button size={size} iconBefore={<IconPlus />}>
+              <Button size={size} iconBefore={<IconPlus stroke={1.5} />}>
                 Pill
               </Button>
-              <Button size={size} shape="rounded" iconBefore={<IconPlus />}>
+              <Button
+                size={size}
+                shape="rounded"
+                iconBefore={<IconPlus stroke={1.5} />}
+              >
                 Rounded
               </Button>
               <div className="flex w-80 items-center gap-(--gd-button-group-gap-40)">

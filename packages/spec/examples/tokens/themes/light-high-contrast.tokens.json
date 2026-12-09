@@ -1723,6 +1723,19 @@
       },
       "tabs": {
         "underline": {
+          "indicator": {
+            "color": {
+              "$type": "color",
+              "$value": "{color.aqua.700}",
+              "$description": "High contrast: darker aqua, 7.1:1 on white (brand.color.default is 3.1:1).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "evgeny-t76u"
+                }
+              }
+            }
+          },
           "track": {
             "color": {
               "$type": "color",

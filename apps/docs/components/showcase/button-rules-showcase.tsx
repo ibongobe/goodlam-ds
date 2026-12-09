@@ -106,7 +106,11 @@ export function Panel({
             color: "var(--gd-color-neutral-0)",
           }}
         >
-          {ok ? <IconCheck size={12} /> : <IconX size={12} />}
+          {ok ? (
+            <IconCheck stroke={1.5} size={12} />
+          ) : (
+            <IconX stroke={1.5} size={12} />
+          )}
         </span>
         {ok ? "Do" : "Don't"} — {example.label}
       </div>

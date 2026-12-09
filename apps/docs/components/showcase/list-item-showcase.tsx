@@ -36,7 +36,7 @@ function Anatomy() {
         <ListItem
           id="full"
           className={SHOW_HOVER}
-          icon={<IconSettings />}
+          icon={<IconSettings stroke={1.5} />}
           slotBefore={<Avatar name="Anna" size="20" />}
           description="Gray description line"
           slotAfter={
@@ -52,7 +52,12 @@ function Anatomy() {
         <ListItem id="plain" hasCheckbox={false}>
           Text only
         </ListItem>
-        <ListItem id="dis" icon={<IconLink />} hotkey={["⌘", "L"]} isDisabled>
+        <ListItem
+          id="dis"
+          icon={<IconLink stroke={1.5} />}
+          hotkey={["⌘", "L"]}
+          isDisabled
+        >
           Disabled
         </ListItem>
       </PopoverMenu>
@@ -64,13 +69,17 @@ function Actions() {
   return (
     <StaticPanel size="36" width={260}>
       <PopoverMenu aria-label="Actions">
-        <ListItem id="copy" icon={<IconCopy />} hotkey={["⌘", "C"]}>
+        <ListItem
+          id="copy"
+          icon={<IconCopy stroke={1.5} />}
+          hotkey={["⌘", "C"]}
+        >
           Copy
         </ListItem>
-        <ListItem id="link" icon={<IconLink />} hasChevron>
+        <ListItem id="link" icon={<IconLink stroke={1.5} />} hasChevron>
           Share
         </ListItem>
-        <ListItem id="del" icon={<IconTrash />} variant="danger">
+        <ListItem id="del" icon={<IconTrash stroke={1.5} />} variant="danger">
           Delete
         </ListItem>
       </PopoverMenu>
@@ -101,13 +110,17 @@ export function ListItemShowcase() {
               <PopoverMenu aria-label={`Size ${size}`}>
                 <ListItem
                   id="a"
-                  icon={<IconSettings />}
+                  icon={<IconSettings stroke={1.5} />}
                   hotkey={["⌘", ","]}
                   description={size === "28" ? undefined : "Description"}
                 >
                   {`Size ${size}`}
                 </ListItem>
-                <ListItem id="b" icon={<IconTrash />} variant="danger">
+                <ListItem
+                  id="b"
+                  icon={<IconTrash stroke={1.5} />}
+                  variant="danger"
+                >
                   Delete
                 </ListItem>
               </PopoverMenu>
@@ -134,7 +147,7 @@ import { MenuTrigger } from "react-aria-components";
   <Button>Actions</Button>
   <Popover size="36">
     <PopoverMenu>
-      <ListItem icon={<IconCopy />} hotkey={["⌘", "C"]}>Copy</ListItem>
+      <ListItem icon={<IconCopy stroke={1.5} />} hotkey={["⌘", "C"]}>Copy</ListItem>
       <ListItem variant="danger">Delete</ListItem>
     </PopoverMenu>
   </Popover>

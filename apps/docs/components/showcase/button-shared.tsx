@@ -67,7 +67,7 @@ export type DemoButton = {
 
 export function DemoButtonView({ b }: { b: DemoButton }) {
   const state = b.state ?? "default";
-  const icon = b.iconOnly ? <IconX /> : undefined;
+  const icon = b.iconOnly ? <IconX stroke={1.5} /> : undefined;
   return (
     <ForcedState attr={STATE_ATTR[state as DemoState] ?? null}>
       <Button
@@ -79,8 +79,10 @@ export function DemoButtonView({ b }: { b: DemoButton }) {
         isSkeleton={state === "skeleton"}
         fullWidth={b.fullWidth}
         aria-label={b.ariaLabel}
-        iconBefore={icon ?? (b.iconBefore ? <IconPlus /> : undefined)}
-        iconAfter={b.iconAfter ? <IconArrowRight /> : undefined}
+        iconBefore={
+          icon ?? (b.iconBefore ? <IconPlus stroke={1.5} /> : undefined)
+        }
+        iconAfter={b.iconAfter ? <IconArrowRight stroke={1.5} /> : undefined}
       >
         {b.iconOnly ? null : (b.label ?? "Button")}
       </Button>

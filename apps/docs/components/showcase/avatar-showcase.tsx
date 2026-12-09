@@ -40,10 +40,15 @@ function Types({ size = "40" as const }: { size?: "40" }) {
         type="icon"
         name="Team"
         color="accent"
-        icon={<IconUsers />}
+        icon={<IconUsers stroke={1.5} />}
         size={size}
       />
-      <Avatar type="icon" name="Guests" icon={<IconUsers />} size={size} />
+      <Avatar
+        type="icon"
+        name="Guests"
+        icon={<IconUsers stroke={1.5} />}
+        size={size}
+      />
       <Avatar
         type="crypto"
         name="Bitcoin"

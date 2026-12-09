@@ -11676,12 +11676,26 @@
           "gap": {
             "$type": "dimension",
             "$value": "{size.24}",
-            "$description": "Underline tabs, size 48: space between tabs (no side padding; the indicator spans the label). Derived (proposal).",
+            "$description": "Underline tabs, size 48: space between tabs (no side padding; the indicator spans the label). Evgeny t76u: accepted.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-tabs",
+                "source": "evgeny-t76u",
                 "figma": "tabs/underline/size/48/gap"
+              }
+            }
+          },
+          "focus-ring": {
+            "padding-inline": {
+              "$type": "dimension",
+              "$value": "{size.12}",
+              "$description": "Underline tabs, size 48: the focus ring reaches half the gap past each side so it surrounds the whole tab, not only the label (Evgeny t76u: the ring hugs the whole tab; the half-gap value is derived, proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-tabs",
+                  "figma": "tabs/underline/size/48/focus-ring/padding-inline"
+                }
               }
             }
           }
@@ -11690,12 +11704,26 @@
           "gap": {
             "$type": "dimension",
             "$value": "{size.24}",
-            "$description": "Underline tabs, size 44: space between tabs (no side padding; the indicator spans the label). Derived (proposal).",
+            "$description": "Underline tabs, size 44: space between tabs (no side padding; the indicator spans the label). Evgeny t76u: accepted.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-tabs",
+                "source": "evgeny-t76u",
                 "figma": "tabs/underline/size/44/gap"
+              }
+            }
+          },
+          "focus-ring": {
+            "padding-inline": {
+              "$type": "dimension",
+              "$value": "{size.12}",
+              "$description": "Underline tabs, size 44: the focus ring reaches half the gap past each side so it surrounds the whole tab, not only the label (Evgeny t76u: the ring hugs the whole tab; the half-gap value is derived, proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-tabs",
+                  "figma": "tabs/underline/size/44/focus-ring/padding-inline"
+                }
               }
             }
           }
@@ -11704,12 +11732,26 @@
           "gap": {
             "$type": "dimension",
             "$value": "{size.20}",
-            "$description": "Underline tabs, size 40: space between tabs (no side padding; the indicator spans the label). Derived (proposal).",
+            "$description": "Underline tabs, size 40: space between tabs (no side padding; the indicator spans the label). Evgeny t76u: accepted.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-tabs",
+                "source": "evgeny-t76u",
                 "figma": "tabs/underline/size/40/gap"
+              }
+            }
+          },
+          "focus-ring": {
+            "padding-inline": {
+              "$type": "dimension",
+              "$value": "{size.10}",
+              "$description": "Underline tabs, size 40: the focus ring reaches half the gap past each side so it surrounds the whole tab, not only the label (Evgeny t76u: the ring hugs the whole tab; the half-gap value is derived, proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-tabs",
+                  "figma": "tabs/underline/size/40/focus-ring/padding-inline"
+                }
               }
             }
           }
@@ -11718,12 +11760,26 @@
           "gap": {
             "$type": "dimension",
             "$value": "{size.16}",
-            "$description": "Underline tabs, size 36: space between tabs (no side padding; the indicator spans the label). Derived (proposal). Matches the 16 px of the ListPopover tabs.",
+            "$description": "Underline tabs, size 36: space between tabs (no side padding; the indicator spans the label). Evgeny t76u: accepted. Matches the 16 px of the ListPopover tabs.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-tabs",
+                "source": "evgeny-t76u",
                 "figma": "tabs/underline/size/36/gap"
+              }
+            }
+          },
+          "focus-ring": {
+            "padding-inline": {
+              "$type": "dimension",
+              "$value": "{size.8}",
+              "$description": "Underline tabs, size 36: the focus ring reaches half the gap past each side so it surrounds the whole tab, not only the label (Evgeny t76u: the ring hugs the whole tab; the half-gap value is derived, proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-tabs",
+                  "figma": "tabs/underline/size/36/focus-ring/padding-inline"
+                }
               }
             }
           }
@@ -11732,12 +11788,26 @@
           "gap": {
             "$type": "dimension",
             "$value": "{size.16}",
-            "$description": "Underline tabs, size 32: space between tabs (no side padding; the indicator spans the label). Derived (proposal).",
+            "$description": "Underline tabs, size 32: space between tabs (no side padding; the indicator spans the label). Evgeny t76u: accepted.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-tabs",
+                "source": "evgeny-t76u",
                 "figma": "tabs/underline/size/32/gap"
+              }
+            }
+          },
+          "focus-ring": {
+            "padding-inline": {
+              "$type": "dimension",
+              "$value": "{size.8}",
+              "$description": "Underline tabs, size 32: the focus ring reaches half the gap past each side so it surrounds the whole tab, not only the label (Evgeny t76u: the ring hugs the whole tab; the half-gap value is derived, proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-tabs",
+                  "figma": "tabs/underline/size/32/focus-ring/padding-inline"
+                }
               }
             }
           }
@@ -11746,12 +11816,26 @@
           "gap": {
             "$type": "dimension",
             "$value": "{size.12}",
-            "$description": "Underline tabs, size 28: space between tabs (no side padding; the indicator spans the label). Derived (proposal).",
+            "$description": "Underline tabs, size 28: space between tabs (no side padding; the indicator spans the label). Evgeny t76u: accepted.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "derived-tabs",
+                "source": "evgeny-t76u",
                 "figma": "tabs/underline/size/28/gap"
+              }
+            }
+          },
+          "focus-ring": {
+            "padding-inline": {
+              "$type": "dimension",
+              "$value": "{size.6}",
+              "$description": "Underline tabs, size 28: the focus ring reaches half the gap past each side so it surrounds the whole tab, not only the label (Evgeny t76u: the ring hugs the whole tab; the half-gap value is derived, proposal).",
+              "$extensions": {
+                "com.goodlam": {
+                  "layer": "component",
+                  "source": "derived-tabs",
+                  "figma": "tabs/underline/size/28/focus-ring/padding-inline"
+                }
               }
             }
           }
@@ -11800,12 +11884,12 @@
       "indicator": {
         "color": {
           "$type": "color",
-          "$value": "{fg.color.default}",
-          "$description": "Underline: the selected indicator line. Derived (proposal).",
+          "$value": "{brand.color.default}",
+          "$description": "Underline: the selected indicator line in the brand color, aqua (Evgeny t76u). High contrast: a darker / lighter aqua.",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "derived-tabs",
+              "source": "evgeny-t76u",
               "figma": "tabs/underline/indicator/color"
             }
           }
@@ -11827,7 +11911,7 @@
         "color": {
           "$type": "color",
           "$value": "{color.neutral.75}",
-          "$description": "Underline: the line under the whole tab list (same values as the Popover divider). Derived (proposal).",
+          "$description": "Underline: the track, a separate line under the whole tab list that can be turned off (Evgeny t76u; Tabs hasTrack, Figma \"Track\"). Same values as the Popover divider (proposal).",
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
@@ -11956,11 +12040,11 @@
           "default": {
             "$type": "color",
             "$value": "{button.secondary.background.color.default}",
-            "$description": "Pills: unselected tabs are gray — the secondary Button fill (alias; Evgeny t74u).",
+            "$description": "Pills: unselected tabs are gray — the secondary Button fill (alias; Evgeny t74u; the gray accepted t76u).",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "evgeny-t74u",
+                "source": "evgeny-t76u",
                 "figma": "tabs/pills/background/color/default"
               }
             }
@@ -12064,6 +12148,22 @@
             "layer": "component",
             "source": "derived-tabs",
             "figma": "tabs/slot/gap"
+          }
+        }
+      }
+    },
+    "count": {
+      "opacity": {
+        "disabled": {
+          "$type": "number",
+          "$value": "{control.disabled-opacity}",
+          "$description": "A disabled tab dims its count Badge with opacity, like its label (Evgeny t76u); the value is the shared control disabled opacity, 0.5.",
+          "$extensions": {
+            "com.goodlam": {
+              "layer": "component",
+              "source": "evgeny-t76u",
+              "figma": "tabs/count/opacity/disabled"
+            }
           }
         }
       }

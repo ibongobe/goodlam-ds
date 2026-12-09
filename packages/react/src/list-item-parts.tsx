@@ -5,6 +5,7 @@ import { Text } from "react-aria-components/Text";
 import { tv } from "tailwind-variants/lite";
 import { CheckboxIndicator, type CheckboxSize } from "./checkbox";
 import { Hotkey, HotkeyContext, type HotkeySize } from "./hotkey";
+import { ICON_CHECK, ICON_CHEVRON_RIGHT } from "./icons";
 import type { ListItemSize } from "./list-size-context";
 
 /**
@@ -46,9 +47,9 @@ export const listItem = tv({
     description:
       "text-(length:--li-dfs) leading-(--li-dlh) text-(--gd-list-item-description-color-default) group-data-disabled/li:text-(--gd-list-item-foreground-color-disabled)",
     chevron:
-      "relative shrink-0 size-(--li-icon) text-(--gd-list-item-chevron-color-default) group-data-disabled/li:text-(--gd-list-item-foreground-color-disabled)",
+      "relative flex shrink-0 size-(--li-icon) *:size-full text-(--gd-list-item-chevron-color-default) group-data-disabled/li:text-(--gd-list-item-foreground-color-disabled)",
     check:
-      "relative shrink-0 size-(--li-icon) text-(--gd-select-option-check-color) group-data-disabled/li:text-(--gd-list-item-foreground-color-disabled) transition-opacity duration-(--gd-list-item-transition-duration) ease-(--gd-list-item-transition-easing)",
+      "relative flex shrink-0 size-(--li-icon) *:size-full text-(--gd-select-option-check-color) group-data-disabled/li:text-(--gd-list-item-foreground-color-disabled) transition-opacity duration-(--gd-list-item-transition-duration) ease-(--gd-list-item-transition-easing)",
   },
   variants: {
     variant: {
@@ -101,34 +102,10 @@ export function listItemVars(size: ListItemSize): CSSProperties {
   } as CSSProperties;
 }
 
-const CHEVRON = (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M9 6l6 6l-6 6" />
-  </svg>
-);
+const CHEVRON = ICON_CHEVRON_RIGHT;
 
 // Checkmark for a selected option in a single Select (trailing, proposal).
-const CHECK = (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M5 12l5 5l10 -10" />
-  </svg>
-);
+const CHECK = ICON_CHECK;
 
 /** The parts every list row shows (shared by ListItem on RAC MenuItem and SelectOption on RAC ListBoxItem). */
 export interface ListItemContentProps {

@@ -87,11 +87,39 @@
       "status": "proposal",
       "severity": "error",
       "summary": "Tabs stay on one row: no wrapping and no horizontal scroll that hides tabs; views that do not fit go into the overflow control in the right slot."
+    },
+    {
+      "id": "tabs-underline-spacing",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Underline tabs have no side padding: the label is the tab and the indicator spans it; tabs are spaced by tabs.underline.size.N.gap (24 / 24 / 20 / 16 / 16 / 12 for 48–28)."
+    },
+    {
+      "id": "tabs-indicator-brand",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "The underline indicator is the brand color (tabs.underline.indicator.color → brand.color.default, aqua 500); high contrast uses aqua 700 (light, 7.1:1) and aqua 300 (dark, 10.7:1). The selected label stays the default text color."
+    },
+    {
+      "id": "tabs-disabled-count",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "A disabled tab dims its count Badge with tabs.count.opacity.disabled (the control disabled opacity, 0.5), like its label; the Badge keeps its colors."
+    },
+    {
+      "id": "tabs-focus-whole-tab",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "The focus ring (the Button double ring) surrounds the whole tab in both variants: pills ring the pill; underline tabs ring the label area extended by tabs.underline.size.N.focus-ring.padding-inline (half the gap, proposal) on each side, from top to bottom of the tab."
     }
   ],
   "agentInstructions": {
     "must": [
-      "Use RAC Tabs through the Goodlam Tabs, TabList, Tab and TabPanel.",
+      "Use the Goodlam Tabs, TabList, Tab and TabPanel (not RAC Tabs or a hand-made tablist).",
       "Label the TabList.",
       "Use up to 5 tabs and the right slot for more."
     ],
@@ -102,7 +130,7 @@
     ],
     "stopWhen": [
       "More than 5 views must be always visible.",
-      "Vertical tabs are requested (not designed yet).",
+      "Vertical tabs or link tabs (href) are requested (not designed or built yet).",
       "A size outside 48–28 or a third variant is requested."
     ]
   },
@@ -183,11 +211,95 @@
       "rationale": "Evgeny (t74u): an animated indicator that slides between tabs; reduced motion makes it instant. Sliding is movement, so the emphasized easing applies (motion rule).",
       "do": {
         "label": "Built-in indicator",
-        "notes": "Use the component; it renders a RAC SelectionIndicator."
+        "notes": "Use the component; it renders one indicator per list that slides to the selected tab."
       },
       "dont": {
         "label": "A static border",
         "notes": "Not rendered: a border-bottom on the selected tab that jumps without motion."
+      }
+    },
+    {
+      "id": "tabs-underline-spacing",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Underline tabs have no side padding: the label is the tab and the indicator spans it; tabs are spaced by tabs.underline.size.N.gap (24 / 24 / 20 / 16 / 16 / 12 for 48–28).",
+      "rationale": "Evgeny (t76u): zero side padding and gaps 24 to 12 accepted.",
+      "mcpCheck": "tabs-underline-spacing",
+      "do": {
+        "label": "Token spacing",
+        "notes": "`<Tabs variant=\"underline\" size=\"36\">`: 16 px between labels."
+      },
+      "dont": {
+        "label": "Padded underline tabs",
+        "notes": "Not rendered: px-4 on underline tabs, or a gap set with classes."
+      }
+    },
+    {
+      "id": "tabs-indicator-brand",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "The underline indicator is the brand color (tabs.underline.indicator.color → brand.color.default, aqua 500); high contrast uses aqua 700 (light, 7.1:1) and aqua 300 (dark, 10.7:1). The selected label stays the default text color.",
+      "rationale": "Evgeny (t76u): the indicator is the brand color from the brand / accent role token, with a suitable high-contrast value. The HC values are chosen by contrast (proposal values inside an accepted rule).",
+      "mcpCheck": "tabs-indicator-brand",
+      "do": {
+        "label": "Token color",
+        "notes": "The component reads tabs.underline.indicator.color; the ListPopover tabs alias it."
+      },
+      "dont": {
+        "label": "Hard-coded aqua",
+        "notes": "Not rendered: `bg-[#00a3b2]` or an aqua label on the selected tab."
+      }
+    },
+    {
+      "id": "tabs-track-optional",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "The underline track (the 1 px line under the whole bar) is a separate element: on by default, turned off with `hasTrack={false}` (Figma: boolean Track; ListPopover / Multiselect: `hasTabsTrack`) when a divider or card edge already sits under the tabs.",
+      "rationale": "Evgeny (t76u): the track is a separate element that can be turned off, with a prop in code and a boolean in Figma, on pages and in the popover. When to turn it off is derived (proposal).",
+      "do": {
+        "label": "No double line",
+        "notes": "`<Tabs hasTrack={false}>` on top of a card that has its own top border."
+      },
+      "dont": {
+        "label": "Two lines",
+        "notes": "Not rendered: the track right above a 1 px divider."
+      }
+    },
+    {
+      "id": "tabs-disabled-count",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "A disabled tab dims its count Badge with tabs.count.opacity.disabled (the control disabled opacity, 0.5), like its label; the Badge keeps its colors.",
+      "rationale": "Evgeny (t76u): a disabled tab dims its count with opacity, like the label.",
+      "mcpCheck": "tabs-disabled-count",
+      "do": {
+        "label": "Built-in",
+        "notes": "`<Tab isDisabled count={4}>`: the component dims the Badge."
+      },
+      "dont": {
+        "label": "Bright count",
+        "notes": "Not rendered: a full-color Badge on a disabled tab, or a gray Badge variant swapped in by hand."
+      }
+    },
+    {
+      "id": "tabs-focus-whole-tab",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "The focus ring (the Button double ring) surrounds the whole tab in both variants: pills ring the pill; underline tabs ring the label area extended by tabs.underline.size.N.focus-ring.padding-inline (half the gap, proposal) on each side, from top to bottom of the tab.",
+      "rationale": "Evgeny (t76u): the focus ring surrounds the whole tab in both variants.",
+      "mcpCheck": "tabs-focus-whole-tab",
+      "do": {
+        "label": "Keyboard focus",
+        "notes": "Tab into the list: the selected tab shows the ring; arrows move it."
+      },
+      "dont": {
+        "label": "Text-only ring",
+        "notes": "Not rendered: an outline hugging only the label text, or no ring."
       }
     },
     {

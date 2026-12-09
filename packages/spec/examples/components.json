@@ -9,9 +9,9 @@
   "icons": {
     "library": "Tabler Icons",
     "package": "@tabler/icons-react",
-    "dependency": "peer-optional",
+    "dependency": "peer",
     "status": "accepted",
-    "notes": "Decision t46u (Evgeny): Tabler is the icon set. Component icon slots (for example Button iconBefore / iconAfter) accept any React node; pass Tabler icons, for example <IconPlus />. @tabler/icons-react is an optional peer dependency of @goodlam/react: it is not bundled, and consumers install it only when they use icons."
+    "notes": "Decision t46u (Evgeny): Tabler is the icon set. Review t76u (Evgeny, accepted): 24 px master, 1.5 px stroke; the Figma source is the \"icon\" page (node 163-6241: icon/<tabler-name> and symbol/brand-*). Code: @tabler/icons-react (MIT), imported one icon at a time from the per-icon subpath (@tabler/icons-react/icons/IconX) with stroke 1.5; Figma: instances of the icon page components. The DS glyphs (chevrons, check, search, clear x) are Tabler; @tabler/icons-react is a peer dependency of @goodlam/react (not bundled). Icon size tokens stay 16 / 18 / 20 (and 24). Proposal (derived from the Figma masters, which are outlined with Scale constraints): the stroke scales with the icon, 1.5 at 24, 1.125 at 18, 1 at 16. Symbols (symbol/*) are never recolored. Rules: packages/spec/rules/icons.rules.md."
   },
   "sizeScale": {
     "status": "accepted",
@@ -7015,7 +7015,7 @@
       "id": "popover",
       "name": "Popover",
       "status": "placeholder",
-      "notes": "Popover (Evgeny, t72u): a white rounded floating panel. (a) Empty with a slot (PopoverDialog); (b) list popover / dropdown menu (PopoverMenu): ListItem rows in groups (up to 5 per group) split by divider lines, danger items in a group after a divider; (c) ListPopover: search (TextField) + tabs Selected (neutral count Badge) / All items + list with checkboxes + footer count. Loading: only a centered spinner. Sizes follow the item size 40 / 36 / 32 / 28; radius depends on size; min and max width are tokens. Shadow from tokens, harder in high contrast. Enter / exit with the emphasized easing; reduced motion turns it off. Figma: Popover set (Type × Size) and previews. Rules: packages/spec/rules/popover.rules.md.",
+      "notes": "Popover (Evgeny, t72u): a white rounded floating panel. (a) Empty with a slot (PopoverDialog); (b) list popover / dropdown menu (PopoverMenu): ListItem rows in groups (up to 5 per group) split by divider lines, danger items in a group after a divider; (c) ListPopover: search (TextField) + tabs Selected (neutral count Badge) / All items + list with checkboxes + footer count. Loading: only a centered spinner. Sizes follow the item size 40 / 36 / 32 / 28; radius depends on size; min and max width are tokens. Shadow from tokens, harder in high contrast. Enter / exit with the emphasized easing; reduced motion turns it off. The tabs line (the Tabs track, popover.divider.*) can be turned off with hasTabsTrack (t76u; Figma boolean \"Show tabs track\"). Figma: Popover set (Type × Size) and previews. Rules: packages/spec/rules/popover.rules.md.",
       "package": "@goodlam/react",
       "exportName": "Popover",
       "import": "@goodlam/react/popover",
@@ -9432,45 +9432,51 @@
       "id": "tabs",
       "name": "Tabs",
       "status": "placeholder",
-      "notes": "Tabs (Evgeny, t74u; no mocks, designed within the DS): two variants, underline and rounded pills (selected pill dark, unselected gray). A tab has the Button properties: sizes 48 / 44 / 40 / 36 / 32 / 28, an optional icon and an optional count Badge. Groups of up to 5 tabs are recommended, with a right slot for an overflow control (for example \"More\" opening the ListPopover). The indicator (line or dark pill) slides between tabs with tabs.indicator.transition.*; reduced motion makes it instant. tabs.size.* alias button.size.*; pill colors alias the secondary / accent Button. The ListPopover search variant (and Multiselect) render Tabs underline size 36; popover.tabs.* alias tabs.*. Figma: page Tabs. Rules: packages/spec/rules/tabs.rules.md.",
+      "notes": "Tabs (Evgeny, t74u; no mocks, designed within the DS): two variants, underline and rounded pills (selected pill dark, unselected gray). A tab has the Button properties: sizes 48 / 44 / 40 / 36 / 32 / 28, an optional icon and an optional count Badge. Groups of up to 5 tabs are recommended, with a right slot for an overflow control (for example \"More\" opening the ListPopover). The indicator (a brand aqua line, or the dark pill) slides between tabs with tabs.indicator.transition.*; reduced motion makes it instant. Review t76u (Evgeny): underline tabs have no side padding and gap 12; the indicator is the brand color; the track is a separate element (hasTrack, Figma boolean Track) also in the popover; a disabled tab dims its count; the focus ring surrounds the whole tab. Hand-written on the WAI-ARIA tabs pattern (no RAC) to fit the size budget. tabs.size.* alias button.size.*; pill colors alias the secondary / accent Button. The ListPopover search variant (and Multiselect) render Tabs underline size 36; popover.tabs.* alias tabs.*. Figma: page Tabs. Rules: packages/spec/rules/tabs.rules.md.",
       "package": "@goodlam/react",
       "exportName": "Tabs",
       "import": "@goodlam/react/tabs",
       "base": {
-        "library": "react-aria-components",
+        "library": "none",
         "exportName": "Tabs",
-        "import": "react-aria-components/Tabs",
-        "notes": "RAC Tabs, TabList, Tab, TabPanel; the indicator is RAC SelectionIndicator (a shared element that animates translate and width between tabs)."
+        "import": "@goodlam/react/tabs",
+        "notes": "Hand-written WAI-ARIA tabs (t76u): RAC Tabs cost 40 kB gzip standalone (RAC collections + selection + focus); the DS version is about 8 kB with the same API: roving tabindex, arrows (RTL-aware, wrap, disabled skipped), Home / End, automatic or manual activation, aria-selected / aria-controls / aria-labelledby. One indicator per list animates translate and width to the selected tab."
       },
       "anatomy": [
         {
           "id": "root",
-          "description": "RAC Tabs: the tab bar and the panels.",
+          "description": "Tabs: the tab bar and the panels.",
           "element": "div",
           "required": true
         },
         {
           "id": "bar",
-          "description": "The row with the tab list and the right slot; the underline track runs under the whole bar.",
+          "description": "The row with the tab list and the right slot.",
           "element": "div",
           "required": true
         },
         {
+          "id": "track",
+          "description": "Underline only: the 1 px line under the whole bar, a separate element (hasTrack, default true; Figma boolean Track). Evgeny t76u.",
+          "element": "span",
+          "required": false
+        },
+        {
           "id": "list",
-          "description": "RAC TabList (role tablist): up to 5 tabs recommended.",
+          "description": "TabList (role tablist): up to 5 tabs recommended.",
           "element": "div",
           "required": true
         },
         {
           "id": "tab",
-          "description": "RAC Tab (role tab): Button sizes; label, optional icon, optional count.",
+          "description": "Tab (role tab): Button sizes; label, optional icon, optional count. Underline: no side padding; the focus ring extends half the gap past each side.",
           "element": "div",
           "required": true
         },
         {
           "id": "indicator",
-          "description": "RAC SelectionIndicator in the selected tab: a 2 px line (underline) or the dark pill (pills); slides to the new tab.",
-          "element": "div",
+          "description": "One per list: a 2 px brand line (underline) or the dark pill (pills); slides to the selected tab.",
+          "element": "span",
           "required": true
         },
         {
@@ -9493,7 +9499,7 @@
         },
         {
           "id": "count",
-          "description": "Optional count: the Goodlam Badge, neutral filled, size 20 (48–40) or 16 (36–28); light on the selected pill.",
+          "description": "Optional count: the Goodlam Badge, neutral filled, size 20 (48–40) or 16 (36–28); light on the selected pill; dimmed with tabs.count.opacity.disabled on a disabled tab.",
           "element": "span",
           "required": false
         },
@@ -9505,7 +9511,7 @@
         },
         {
           "id": "panel",
-          "description": "RAC TabPanel for the selected tab.",
+          "description": "TabPanel (role tabpanel) for the selected tab; tab stop with a focus ring.",
           "element": "div",
           "required": true
         }
@@ -9532,14 +9538,14 @@
         },
         {
           "id": "hovered",
-          "source": "react-aria-components",
-          "prop": "isHovered",
+          "source": "goodlam",
+          "prop": "data-hovered",
           "description": "Underline: the label turns default text color. Pills: the state-layer overlay."
         },
         {
           "id": "pressed",
-          "source": "react-aria-components",
-          "prop": "isPressed",
+          "source": "goodlam",
+          "prop": "data-pressed",
           "description": "Pills: the pressed overlay."
         },
         {
@@ -9550,15 +9556,15 @@
         },
         {
           "id": "focusVisible",
-          "source": "react-aria-components",
-          "prop": "isFocusVisible",
-          "description": "The Button double focus ring."
+          "source": "evgeny-t76u",
+          "prop": "data-focus-visible",
+          "description": "The Button double focus ring around the whole tab: underline extends it by tabs.underline.size.N.focus-ring.padding-inline (half the gap) on each side; pills ring the pill."
         },
         {
           "id": "disabled",
-          "source": "react-aria-components",
+          "source": "evgeny-t76u",
           "prop": "isDisabled",
-          "description": "Disabled text (and fill for pills); skipped by the arrow keys."
+          "description": "Disabled text (and fill for pills); the count dims with tabs.count.opacity.disabled; skipped by the arrow keys."
         }
       ],
       "tokenBindings": [
@@ -9640,21 +9646,28 @@
           "status": "placeholder"
         },
         {
-          "part": "bar",
+          "part": "track",
           "variant": {
             "variant": "underline"
           },
-          "property": "border-bottom-color",
+          "property": "background-color",
           "token": "{tabs.underline.track.color}",
           "status": "placeholder"
         },
         {
-          "part": "bar",
+          "part": "track",
           "variant": {
             "variant": "underline"
           },
-          "property": "border-bottom-width",
+          "property": "height",
           "token": "{tabs.underline.track.width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "count",
+          "state": "disabled",
+          "property": "opacity",
+          "token": "{tabs.count.opacity.disabled}",
           "status": "placeholder"
         },
         {
@@ -9859,6 +9872,16 @@
           "status": "placeholder"
         },
         {
+          "part": "tab",
+          "variant": {
+            "size": "48",
+            "variant": "underline"
+          },
+          "property": "focus-ring-padding-inline",
+          "token": "{tabs.underline.size.48.focus-ring.padding-inline}",
+          "status": "placeholder"
+        },
+        {
           "part": "list",
           "variant": {
             "size": "48",
@@ -9941,6 +9964,16 @@
           },
           "property": "gap",
           "token": "{tabs.underline.size.44.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "44",
+            "variant": "underline"
+          },
+          "property": "focus-ring-padding-inline",
+          "token": "{tabs.underline.size.44.focus-ring.padding-inline}",
           "status": "placeholder"
         },
         {
@@ -10029,6 +10062,16 @@
           "status": "placeholder"
         },
         {
+          "part": "tab",
+          "variant": {
+            "size": "40",
+            "variant": "underline"
+          },
+          "property": "focus-ring-padding-inline",
+          "token": "{tabs.underline.size.40.focus-ring.padding-inline}",
+          "status": "placeholder"
+        },
+        {
           "part": "list",
           "variant": {
             "size": "40",
@@ -10111,6 +10154,16 @@
           },
           "property": "gap",
           "token": "{tabs.underline.size.36.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "tab",
+          "variant": {
+            "size": "36",
+            "variant": "underline"
+          },
+          "property": "focus-ring-padding-inline",
+          "token": "{tabs.underline.size.36.focus-ring.padding-inline}",
           "status": "placeholder"
         },
         {
@@ -10199,6 +10252,16 @@
           "status": "placeholder"
         },
         {
+          "part": "tab",
+          "variant": {
+            "size": "32",
+            "variant": "underline"
+          },
+          "property": "focus-ring-padding-inline",
+          "token": "{tabs.underline.size.32.focus-ring.padding-inline}",
+          "status": "placeholder"
+        },
+        {
           "part": "list",
           "variant": {
             "size": "32",
@@ -10284,6 +10347,16 @@
           "status": "placeholder"
         },
         {
+          "part": "tab",
+          "variant": {
+            "size": "28",
+            "variant": "underline"
+          },
+          "property": "focus-ring-padding-inline",
+          "token": "{tabs.underline.size.28.focus-ring.padding-inline}",
+          "status": "placeholder"
+        },
+        {
           "part": "list",
           "variant": {
             "size": "28",
@@ -10295,9 +10368,9 @@
         }
       ],
       "a11y": {
-        "role": "tablist / tab / tabpanel (RAC Tabs)",
+        "role": "tablist / tab / tabpanel (WAI-ARIA tabs pattern)",
         "name": "TabList needs aria-label (or aria-labelledby); each tab is named by its label (and count).",
-        "keyboard": "Arrow left / right move between tabs and select them (keyboardActivation automatic, default); Home / End; Tab moves into the panel. The right slot is a separate tab stop.",
+        "keyboard": "One tab stop (roving tabindex). Arrow left / right (mirrored in RTL) move between tabs, wrap and skip disabled tabs; Home / End; automatic activation selects on move (default), manual selects on Enter / Space. Tab moves into the panel. The right slot is a separate tab stop.",
         "focus": "Button double ring on the focused tab; the panel shows a ring when it takes focus.",
         "disabled": "isDisabled on a tab or on Tabs; disabled tabs are skipped."
       }
