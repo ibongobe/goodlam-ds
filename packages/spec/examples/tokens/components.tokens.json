@@ -12438,8 +12438,8 @@
         "$extensions": {
           "com.goodlam": {
             "layer": "component",
-            "source": "proposal-t72u",
-            "status": "proposal",
+            "source": "evgeny-t73u",
+            "status": "accepted",
             "figma": "layout/container/max-width"
           }
         }
@@ -12767,8 +12767,8 @@
           "$extensions": {
             "com.goodlam": {
               "layer": "component",
-              "source": "proposal-t72u",
-              "status": "proposal",
+              "source": "evgeny-t73u",
+              "status": "accepted",
               "figma": "layout/density/compact/control-size"
             }
           }

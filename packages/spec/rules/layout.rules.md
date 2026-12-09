@@ -4,7 +4,7 @@
 > Layout **values** live in the `layout.*` tokens (breakpoints, columns, gutters, paddings, radii, surfaces, motion) and in `components.json` (app-shell, sidebar, top-bar, page-header, card, grid).
 > `packages/spec/examples/component-rules/layout.rules.json` is the machine mirror of this file for MCP `check_violations` (input: `layout`); `pnpm validate` fails if the two disagree or if a value differs from its token.
 
-Status: every rule here is a **proposal** (t72u) and waits for Evgeny. The form layout rules inside forms are accepted (16 px between fields, 32 px before actions and between sections, buttons aligned to the field box).
+Status: accepted by Evgeny (t73u): compact controls are 32 px, boards scroll sideways on phones, the maximum content width is 1536 px, and sharp-style buttons stay Rounded in Figma (radius 6 in code). Every other rule here is a **proposal** (t72u, t73u) and waits for Evgeny. The form layout rules inside forms are accepted (16 px between fields, 32 px before actions and between sections, buttons aligned to the field box).
 
 ## When to use
 
@@ -28,7 +28,7 @@ The style and the density are set once on `AppShell` (`layoutStyle`, `density`) 
 | Content panel | Inset 8 px, radius 16, gray background | Full-bleed, square, page background |
 | Cards | Radius 14, 1 px border; KPI strip: gray strip + inner white card radius 10 | Radius 6, 1 px border; KPI strip is flat |
 | Active nav item | White raised pill (radius full, border, shadow drop 1) | Flat gray fill, radius 4, no shadow |
-| Buttons and fields | Pill buttons, field radius by size | Rounded buttons; field, select, textarea and button radius 6 |
+| Buttons and fields | Pill buttons, field radius by size | Rounded buttons; field, select, textarea and button radius 6 (in Figma the sharp buttons use the Rounded shape by hand) |
 
 | Density | Controls | Gutters (phone / tablet / desktop) | Page padding | Card padding | Nav row | Rail |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -90,7 +90,7 @@ Correct — Tablet at 900 px: Icon rail 64 px with icons and counts in the acces
 
 Below 768 px every interactive target is at least 44 x 44 px: buttons, sidebar rows, tabs, icon actions. Compact density does not apply on phones. With a fine pointer the minimum is 24 x 24 px (WCAG 2.5.8).
 
-Why: 44 px is the common touch minimum (Apple HIG, WCAG 2.5.5 AAA); 24 px is the WCAG 2.2 AA minimum. useLayout().controlSize returns 44 on phones in both densities.
+Why: 44 px is the common touch minimum (Apple HIG, WCAG 2.5.5 AAA); 24 px is the WCAG 2.2 AA minimum. useLayout().controlSize returns 44 on phones in both densities. Checkbox and Switch keep their visual size and extend their own hit area to 44 px on coarse pointers (t73u, proposal; see checkbox-touch-hit-area and switch-touch-hit-area).
 
 Correct — Phone filters: Select and Tabs at size 44, sidebar rows 44 px in the drawer.
 
@@ -194,6 +194,30 @@ Why: Evgeny (t73u): sharp-style buttons stay Rounded in Figma because the shape 
 
 Correct — Sharp finance screen: Buttons with radius 6 from AppShell layoutStyle="sharp"; in Figma, Button shape Rounded.
 
+### `layout-status-data-tokens` — RECOMMENDATION · proposal
+
+Color statuses, deltas, money in / out and alerts with the status tokens (status.success, warning, danger, info, neutral: foreground for text and icons, background for the tint, solid for dots, bars and progress) and chart series with the categorical tokens viz.1 to viz.8 (viz.8 is neutral, for “Other” and comparison series). Do not borrow Badge tokens or raw colors for data, and never carry meaning by color alone: add text, a sign, an icon or a direct label.
+
+Why: Evgeny (t73u, layouts question 4: “do what you think is right”): data colors were borrowed from the tinted Badge tokens, which ties charts to a component. Dedicated role tokens keep charts and statuses independent, have light, dark and high-contrast values from the palette, and reach WCAG contrast (text 4.5:1, marks and series 3:1; 7:1 and 4.5:1 in high contrast), tested in packages/tokens. Series order and hues are derived and wait for review.
+
+Correct — Revenue delta and channel split: +12.4% in status.success.foreground with the sign; a channel bar in viz.1 to viz.4 with the name and the percent in a legend.
+
+### `layout-rail-search` — RECOMMENDATION · proposal
+
+When the sidebar is an icon rail, the search field becomes a Search icon button (Tabler search, accessible name “Search”) under the collapse button. It expands the sidebar and moves focus to the search field. In the drawer and in the expanded sidebar the field is shown as usual. Do not hide the search in the rail without the icon.
+
+Why: Evgeny (t73u, layouts question 6): try the search as an icon in the collapsed sidebar and keep it if it looks good. Checked in the tablet and collapsed desktop screenshots: it fits the rail rhythm and keeps search one tap away.
+
+Correct — Tablet rail: Icon button Search below the logo; press it and the 224 px sidebar opens with the field focused.
+
+### `layout-part-imports` — RECOMMENDATION · proposal
+
+Import layout parts from their own entry points (@goodlam/react/app-shell, /sidebar, /top-bar, /page-header, /card, /grid) or from the package root; both are tree-shaken. Each part has its own size limit (AppShell 37, Sidebar 24, TopBar 22, PageHeader 1, Card 1, Grid 1 kB gzip, React Aria included), and the whole layout is 39 kB.
+
+Why: Evgeny (t73u, layouts question 8: “what is better?”): per-part entry points, so a screen that needs only Card and Grid pays about 1 kB instead of the 38 kB layout bundle. AppShell contains the phone drawer (React Aria Modal and Dialog) and the default TopBar (a Button), so it stays the largest part. Verified by pnpm --filter @goodlam/react size:treeshake.
+
+Correct — A settings page: import { Card } from "@goodlam/react/card" and Grid from "@goodlam/react/grid" inside an existing shell.
+
 ## Anti-patterns
 
 General:
@@ -220,6 +244,9 @@ By rule (live examples on /docs/layouts):
 - `layout-motion` (RECOMMENDATION) — Cards sliding in on every page change: Each navigation replays a 600 ms entrance.
 - `layout-forms-follow-form-layout` (RECOMMENDATION) — Compact density shrinks form gaps to 8 px: Density changes the control size, not the accepted form gaps.
 - `layout-sharp-buttons` (RECOMMENDATION) — Pill buttons in a sharp layout: A Button with shape="pill" inside AppShell layoutStyle="sharp".
+- `layout-status-data-tokens` (RECOMMENDATION) — Color-only series: Five unlabeled colored bars with no legend, or a red and a green line told apart only by hue.
+- `layout-rail-search` (RECOMMENDATION) — Search missing in the rail: The field is hidden and no icon replaces it; search is reachable only after expanding by hand.
+- `layout-part-imports` (RECOMMENDATION) — Layout barrel for one part: import { Card } from "@goodlam/react/layout" in a component that is loaded on every page and a bundler without tree shaking.
 
 ## Agent instructions
 

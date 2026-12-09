@@ -10388,7 +10388,7 @@
       "notes": "App frame (t72u): sidebar slot, phone top bar, content panel, phone action bar and the drawer. Owns the layout style (rounded: inset gray panel, raised pill; sharp: flat, full-bleed, 1 px borders) and the density (standard, compact) and passes them down as local --gl-* variables and useLayout() (controlSize, buttonShape, breakpoint). Breakpoints are measured on the shell width. Figma: page Layouts. Rules: packages/spec/rules/layout.rules.md (all proposals).",
       "package": "@goodlam/react",
       "exportName": "AppShell",
-      "import": "@goodlam/react/layout",
+      "import": "@goodlam/react/app-shell",
       "base": {
         "library": "react-aria-components",
         "exportName": "ModalOverlay",
@@ -10562,7 +10562,7 @@
       "notes": "Sidebar content (t72u): header (logo or workspace switcher) with the collapse button, search (TextField + Hotkey ⌘K), SidebarSection groups with small uppercase captions, SidebarItem rows (icon, label, optional count Badge) and a footer pinned at the bottom (Settings, Help). Expanded, icon rail or drawer comes from the AppShell. Figma: page Layouts. Rules: packages/spec/rules/layout.rules.md (all proposals).",
       "package": "@goodlam/react",
       "exportName": "Sidebar",
-      "import": "@goodlam/react/layout",
+      "import": "@goodlam/react/sidebar",
       "base": {
         "library": "none",
         "exportName": "Sidebar",
@@ -10719,7 +10719,7 @@
       "notes": "Phone top bar (t72u): menu button (opens the drawer) or a back button, the screen title, at most two icon actions. 56 px high, 44 px buttons. Figma: page Layouts. Rules: packages/spec/rules/layout.rules.md (all proposals).",
       "package": "@goodlam/react",
       "exportName": "TopBar",
-      "import": "@goodlam/react/layout",
+      "import": "@goodlam/react/top-bar",
       "base": {
         "library": "none",
         "exportName": "TopBar",
@@ -10802,7 +10802,7 @@
       "notes": "Page header (t72u): breadcrumbs, the h1 title with status badges, a meta line, secondary actions and the primary action. From 1024 px all actions sit on the right; below 1024 the secondary actions collapse into one overflow button (compactActions); on phones the primary action moves to the AppShell action bar. Figma: page Layouts. Rules: packages/spec/rules/layout.rules.md (all proposals).",
       "package": "@goodlam/react",
       "exportName": "PageHeader",
-      "import": "@goodlam/react/layout",
+      "import": "@goodlam/react/page-header",
       "base": {
         "library": "none",
         "exportName": "PageHeader",
@@ -10897,7 +10897,7 @@
       "notes": "Panel / card (t72u): default (one surface, title and actions in the header) or strip (a header strip with a nested inner card, as the KPI cards of the Oxtra reference; flat in the sharp style). Figma: page Layouts. Rules: packages/spec/rules/layout.rules.md (all proposals).",
       "package": "@goodlam/react",
       "exportName": "Card",
-      "import": "@goodlam/react/layout",
+      "import": "@goodlam/react/card",
       "base": {
         "library": "none",
         "exportName": "Card",
@@ -11005,7 +11005,7 @@
       "notes": "Container + Grid + GridItem (t72u): the content container (wide 1536, narrow 1024, full) with the page padding, and a 4 / 8 / 12 column grid with the density gutter. GridItem spans are set per breakpoint and clamp to the columns. Figma: page Layouts. Rules: packages/spec/rules/layout.rules.md (all proposals).",
       "package": "@goodlam/react",
       "exportName": "Grid",
-      "import": "@goodlam/react/layout",
+      "import": "@goodlam/react/grid",
       "base": {
         "library": "none",
         "exportName": "Grid",

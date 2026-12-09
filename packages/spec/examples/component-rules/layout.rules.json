@@ -4,7 +4,7 @@
     "documentType": "component-rules",
     "version": "0.1.0",
     "status": "proposal",
-    "notes": "Machine mirror of packages/spec/rules/layout.rules.md, the source of truth for app layouts (t72u). Not a component: componentId layout is a layout pattern. Used by MCP check_violations (input: layout). pnpm validate checks that rule ids, classes, statuses and texts match the MD and that layout values match their tokens. Every rule is a proposal waiting for Evgeny."
+    "notes": "Machine mirror of packages/spec/rules/layout.rules.md, the source of truth for app layouts (t72u). Not a component: componentId layout is a layout pattern. Used by MCP check_violations (input: layout). pnpm validate checks that rule ids, classes, statuses and texts match the MD and that layout values match their tokens. Accepted by Evgeny (t73u): compact controls 32 px, sideways kanban on phones, 1536 px maximum content width, sharp-style buttons Rounded in Figma. Every other rule is a proposal waiting for Evgeny."
   },
   "componentId": "layout",
   "purpose": {
@@ -210,7 +210,7 @@
       "status": "proposal",
       "severity": "error",
       "summary": "Below 768 px every interactive target is at least 44 x 44 px: buttons, sidebar rows, tabs, icon actions. Compact density does not apply on phones. With a fine pointer the minimum is 24 x 24 px (WCAG 2.5.8).",
-      "rationale": "44 px is the common touch minimum (Apple HIG, WCAG 2.5.5 AAA); 24 px is the WCAG 2.2 AA minimum. useLayout().controlSize returns 44 on phones in both densities.",
+      "rationale": "44 px is the common touch minimum (Apple HIG, WCAG 2.5.5 AAA); 24 px is the WCAG 2.2 AA minimum. useLayout().controlSize returns 44 on phones in both densities. Checkbox and Switch keep their visual size and extend their own hit area to 44 px on coarse pointers (t73u, proposal; see checkbox-touch-hit-area and switch-touch-hit-area).",
       "tokens": [
         "{layout.touch-target.min}",
         "{layout.touch-target.pointer-min}"
@@ -439,6 +439,59 @@
         "label": "Pill buttons in a sharp layout",
         "notes": "A Button with shape=\"pill\" inside AppShell layoutStyle=\"sharp\"."
       }
+    },
+    {
+      "id": "layout-status-data-tokens",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Color statuses, deltas, money in / out and alerts with the status tokens (status.success, warning, danger, info, neutral: foreground for text and icons, background for the tint, solid for dots, bars and progress) and chart series with the categorical tokens viz.1 to viz.8 (viz.8 is neutral, for “Other” and comparison series). Do not borrow Badge tokens or raw colors for data, and never carry meaning by color alone: add text, a sign, an icon or a direct label.",
+      "rationale": "Evgeny (t73u, layouts question 4: “do what you think is right”): data colors were borrowed from the tinted Badge tokens, which ties charts to a component. Dedicated role tokens keep charts and statuses independent, have light, dark and high-contrast values from the palette, and reach WCAG contrast (text 4.5:1, marks and series 3:1; 7:1 and 4.5:1 in high contrast), tested in packages/tokens. Series order and hues are derived and wait for review.",
+      "tokens": [
+        "{status.success.foreground}",
+        "{status.danger.foreground}",
+        "{viz.1}"
+      ],
+      "do": {
+        "label": "Revenue delta and channel split",
+        "notes": "+12.4% in status.success.foreground with the sign; a channel bar in viz.1 to viz.4 with the name and the percent in a legend."
+      },
+      "dont": {
+        "label": "Color-only series",
+        "notes": "Five unlabeled colored bars with no legend, or a red and a green line told apart only by hue."
+      }
+    },
+    {
+      "id": "layout-rail-search",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "When the sidebar is an icon rail, the search field becomes a Search icon button (Tabler search, accessible name “Search”) under the collapse button. It expands the sidebar and moves focus to the search field. In the drawer and in the expanded sidebar the field is shown as usual. Do not hide the search in the rail without the icon.",
+      "rationale": "Evgeny (t73u, layouts question 6): try the search as an icon in the collapsed sidebar and keep it if it looks good. Checked in the tablet and collapsed desktop screenshots: it fits the rail rhythm and keeps search one tap away.",
+      "do": {
+        "label": "Tablet rail",
+        "notes": "Icon button Search below the logo; press it and the 224 px sidebar opens with the field focused."
+      },
+      "dont": {
+        "label": "Search missing in the rail",
+        "notes": "The field is hidden and no icon replaces it; search is reachable only after expanding by hand."
+      }
+    },
+    {
+      "id": "layout-part-imports",
+      "class": "recommendation",
+      "status": "proposal",
+      "severity": "warning",
+      "summary": "Import layout parts from their own entry points (@goodlam/react/app-shell, /sidebar, /top-bar, /page-header, /card, /grid) or from the package root; both are tree-shaken. Each part has its own size limit (AppShell 37, Sidebar 24, TopBar 22, PageHeader 1, Card 1, Grid 1 kB gzip, React Aria included), and the whole layout is 39 kB.",
+      "rationale": "Evgeny (t73u, layouts question 8: “what is better?”): per-part entry points, so a screen that needs only Card and Grid pays about 1 kB instead of the 38 kB layout bundle. AppShell contains the phone drawer (React Aria Modal and Dialog) and the default TopBar (a Button), so it stays the largest part. Verified by pnpm --filter @goodlam/react size:treeshake.",
+      "do": {
+        "label": "A settings page",
+        "notes": "import { Card } from \"@goodlam/react/card\" and Grid from \"@goodlam/react/grid\" inside an existing shell."
+      },
+      "dont": {
+        "label": "Layout barrel for one part",
+        "notes": "import { Card } from \"@goodlam/react/layout\" in a component that is loaded on every page and a bundler without tree shaking."
+      }
     }
   ],
   "layout": {
@@ -515,7 +568,7 @@
     "controlCompact": {
       "value": 32,
       "token": "{layout.density.compact.control-size}",
-      "status": "proposal"
+      "status": "accepted"
     },
     "touchTarget": {
       "value": 44,
@@ -560,7 +613,7 @@
     "containerWide": {
       "value": 1536,
       "token": "{layout.container.max-width}",
-      "status": "proposal"
+      "status": "accepted"
     },
     "containerNarrow": {
       "value": 1024,
