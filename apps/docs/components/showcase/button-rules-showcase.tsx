@@ -228,8 +228,8 @@ export function ButtonRulesShowcase() {
           Button. STRICT rules are enforced by MCP <code>check_violations</code>{" "}
           with a <code>group</code> input; RECOMMENDATION rules are guidance.
           Rules with status <em>proposal</em> are derived from UX heuristics and
-          wait for Evgeny&apos;s confirmation. Button styles live in the tokens,
-          not in the rules.
+          wait for &apos;s confirmation. Button styles live in the tokens, not
+          in the rules.
         </p>
       </ShowcaseSection>
 

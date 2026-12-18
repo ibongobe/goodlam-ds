@@ -125,8 +125,8 @@ export function BadgeShowcase() {
       <ShowcaseSection title="Contrast">
         <p className="mb-2 text-sm" style={muted}>
           Every text/fill pair reaches WCAG AA 4.5:1 in all four modes except
-          these (kept for the solid orange and green look; high contrast uses
-          step 700 and passes):
+          these (kept for the solid orange and green look; the theme uses step
+          700 and passes):
         </p>
         <table className="text-left text-xs">
           <tbody>
@@ -198,7 +198,7 @@ export function BadgeShowcase() {
             "variant",
             '"neutral" | "danger" | "warning" | "success" | "violet" | "blue"',
             '"neutral"',
-            "Color by meaning (Evgeny, t62u).",
+            "Color by meaning (, ).",
           ],
           [
             "appearance",

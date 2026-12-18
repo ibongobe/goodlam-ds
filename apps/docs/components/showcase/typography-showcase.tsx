@@ -78,7 +78,7 @@ export function TypographyShowcase() {
                   color: "var(--gd-fg-color-secondary)",
                 }}
               >
-                Cyrillic sample: Съешь ещё этих мягких французских булок
+                Sample: The quick brown fox jumps over the lazy dog.
               </p>
             </div>
           ))}

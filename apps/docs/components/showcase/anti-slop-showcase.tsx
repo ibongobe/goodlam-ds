@@ -12,7 +12,7 @@ export function AntiSlopShowcase() {
       >
         Catalog status: {meta.status}. Accepted rules are derived from standing
         product decisions. Unconfirmed rules are marked <code>proposal</code>{" "}
-        and are not binding until Evgeny confirms them. Rules from the separate
+        and are not binding until confirms them. Rules from the separate
         Antislop product were not copied over.
       </p>
       {meta.notes ? (

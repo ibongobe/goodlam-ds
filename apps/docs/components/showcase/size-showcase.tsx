@@ -11,8 +11,8 @@ export function SizeShowcase() {
         style={{ color: "var(--gd-fg-color-secondary)" }}
       >
         Size scale from the JSON. Formula: 0; 2–24 step 2; 28–48 step 4; 56–80
-        step 8; 96–160 step 16; 192–256 step 32. 36 and 44 were added (t27u); no
-        other steps had to be filled in.
+        step 8; 96–160 step 16; 192–256 step 32. 36 and 44 were added; no other
+        steps had to be filled in.
       </p>
       <div className="space-y-2">
         {items.map((item) => (

@@ -12,7 +12,7 @@ import {
 } from "react";
 
 export type DsTheme = "light" | "dark";
-export type DsMode = "base" | "high-contrast";
+export type DsMode = "base";
 export type DsViewport = "auto" | "desktop" | "tablet" | "mobile";
 
 interface DsAppearanceValue {
@@ -44,11 +44,8 @@ function syncDocument(theme: DsTheme, mode: DsMode, viewport: DsViewport) {
   const root = document.documentElement;
   root.setAttribute("data-theme", theme);
   root.classList.toggle("dark", theme === "dark");
-  root.setAttribute("data-mode", mode);
-  root.setAttribute(
-    "data-contrast",
-    mode === "high-contrast" ? "high" : "standard",
-  );
+  root.setAttribute("data-mode", "base");
+  root.setAttribute("data-contrast", "standard");
   if (viewport === "auto") root.removeAttribute("data-viewport");
   else root.setAttribute("data-viewport", viewport);
   root.style.colorScheme = theme;
@@ -70,16 +67,15 @@ export function DsAppearanceProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const nextTheme = readStore(THEME_KEY, ["light", "dark"], "light");
-    const nextMode = readStore(MODE_KEY, ["base", "high-contrast"], "base");
     const nextViewport = readStore(
       VIEWPORT_KEY,
       ["auto", "desktop", "tablet", "mobile"],
       "auto",
     );
     setThemeState(nextTheme);
-    setModeState(nextMode);
+    setModeState("base");
     setViewportState(nextViewport);
-    syncDocument(nextTheme, nextMode, nextViewport);
+    syncDocument(nextTheme, "base", nextViewport);
   }, []);
 
   useEffect(() => {

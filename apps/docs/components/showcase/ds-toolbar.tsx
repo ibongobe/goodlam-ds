@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  type DsMode,
   type DsTheme,
   type DsViewport,
   useDsAppearance,
@@ -56,8 +55,7 @@ function Segment<T extends string>({
 }
 
 export function DsToolbar() {
-  const { theme, mode, viewport, setTheme, setMode, setViewport } =
-    useDsAppearance();
+  const { theme, viewport, setTheme, setViewport } = useDsAppearance();
 
   return (
     <div
@@ -77,15 +75,6 @@ export function DsToolbar() {
           options={[
             { id: "light", label: "Light" },
             { id: "dark", label: "Dark" },
-          ]}
-        />
-        <Segment<DsMode>
-          label="Mode"
-          value={mode}
-          onChange={setMode}
-          options={[
-            { id: "base", label: "Base" },
-            { id: "high-contrast", label: "High contrast" },
           ]}
         />
         <Segment<DsViewport>

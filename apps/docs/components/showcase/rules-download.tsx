@@ -44,11 +44,22 @@ export function RulesDownload({
         download={`${component}.rules.json`}
         className={link}
         style={{
+          background: "var(--gd-button-tinted-background-color-default)",
+          color: "var(--gd-button-tinted-foreground-color-default)",
+        }}
+      >
+        <IconDownload stroke={1.5} size={16} aria-hidden /> Rules JSON
+      </a>
+      <a
+        href={`/rules/${component}.styles.json`}
+        download={`${component}.styles.json`}
+        className={link}
+        style={{
           background: "var(--gd-button-secondary-background-color-default)",
           color: "var(--gd-button-secondary-foreground-color-default)",
         }}
       >
-        <IconDownload stroke={1.5} size={16} aria-hidden /> JSON
+        <IconDownload stroke={1.5} size={16} aria-hidden /> Styles JSON
       </a>
       {rulesPage ? (
         <a href={rulesHref} className="text-sm font-medium underline">

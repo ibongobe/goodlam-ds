@@ -62,7 +62,7 @@ const doc = rulesDoc as unknown as {
 const GAP_ROWS: Array<[string, string, string, string]> = [
   [
     "Vertical form: input → next input, input → text, text → input (whole field blocks, helper included)",
-    "16 px",
+    "8 px",
     "form.gap.vertical",
     "accepted",
   ],
@@ -199,13 +199,12 @@ export function FormLayoutShowcase() {
     <>
       <ShowcaseSection>
         <p className="mb-4 text-sm" style={muted}>
-          {doc.purpose.summary} Accepted by Evgeny (t60u, t66u):{" "}
-          <strong>16 px</strong> vertical between stacked inputs and text,
-          measured between whole field blocks including helper text; the input +
-          button row gap is the button group gap (8 px at 40); input + text in a
-          row at least 16 px; last field to form actions 32 px; sections 32 px;
-          a button in a row always aligns to the field box. Everything marked
-          proposal waits for his answers.
+          {doc.purpose.summary} Vertical space between stacked fields is{" "}
+          <strong>8 px</strong>, measured between whole field blocks including
+          helper text. An input and a button in a row use the button group gap
+          (8 px at size 40). Input and text in a row stay at least 16 px apart.
+          The last field sits 32 px above the actions, and sections are 32 px
+          apart. A button in a row aligns to the field box.
         </p>
         <div className="max-w-[320px]">
           <Stack ex={rules[0].do as Example} />
@@ -269,8 +268,8 @@ export function FormLayoutShowcase() {
       <ShowcaseSection title="Rules">
         <p id="rules" className="mb-4 text-sm" style={muted}>
           The STRICT rule fails MCP <code>check_violations</code> (input{" "}
-          <code>formLayout</code>). The accepted values come from Evgeny (t60u,
-          t66u); the rest are proposals for review.
+          <code>formLayout</code>). The accepted values come from (, ); the rest
+          are proposals for review.
         </p>
         <div className="space-y-6">
           {rules.map((r) => (
@@ -282,7 +281,7 @@ export function FormLayoutShowcase() {
               <p className="text-sm">{r.summary}</p>
               {r.rationale ? (
                 <p className="mt-1 text-xs" style={muted}>
-                  Why: {r.rationale}
+                  {r.rationale}
                 </p>
               ) : null}
               <div className="mt-3 grid gap-3 md:grid-cols-2">

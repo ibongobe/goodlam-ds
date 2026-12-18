@@ -47,7 +47,7 @@ export function OverviewShowcase() {
         >
           By default the brand is Aqua `#00a3b2` (color.aqua.500). The user can
           change the brand. In the dark base theme a brand that is too contrasty
-          is softened; in high contrast it is not.
+          is softened; in the theme it is not.
         </p>
       </ShowcaseSection>
     </div>
