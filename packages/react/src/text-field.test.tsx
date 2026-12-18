@@ -9,6 +9,13 @@ const Icon = () => (
   </svg>
 );
 
+function press(el: Element, type: "pointerdown" | "mousedown" = "pointerdown") {
+  const EventCtor = type === "pointerdown" ? PointerEvent : MouseEvent;
+  const event = new EventCtor(type, { bubbles: true, cancelable: true });
+  el.dispatchEvent(event);
+  return event;
+}
+
 describe("TextField", () => {
   it("associates the label with the input", () => {
     render(<TextField label="Organization ID" placeholder="org-…" />);
@@ -235,6 +242,74 @@ describe("TextField", () => {
     expect(texts).toContain("Shown to your team.");
     expect(texts).toContain("Helper text.");
     expect(document.querySelector("[data-label]")).not.toBeNull();
+  });
+
+  it("pressing the field padding, edge, icon, or slot focuses the input", () => {
+    render(
+      <TextField
+        label="Site"
+        iconBefore={<Icon />}
+        slotBefore={<b>https://</b>}
+        iconAfter={<Icon />}
+      />,
+    );
+    const input = screen.getByRole("textbox");
+    const field = input.parentElement as HTMLElement;
+    expect(input.className).toContain("h-full");
+    expect(input.className).toContain("flex-1");
+    expect(input.className).toContain("min-w-0");
+    expect(field.className).toContain("cursor-text");
+
+    const edge = press(field);
+    expect(edge.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(input);
+
+    input.blur();
+    press(field, "mousedown");
+    expect(document.activeElement).toBe(input);
+
+    input.blur();
+    const icon = field.querySelector("svg") as SVGElement;
+    press(icon);
+    expect(document.activeElement).toBe(input);
+
+    input.blur();
+    press(screen.getByText("https://"));
+    expect(document.activeElement).toBe(input);
+  });
+
+  it("pressing the clear button does not cancel its click", () => {
+    render(<TextField label="Name" defaultValue="Ann" />);
+    const input = screen.getByRole("textbox") as HTMLInputElement;
+    const clear = screen.getByRole("button", { name: "Clear" });
+    expect(press(clear).defaultPrevented).toBe(false);
+    fireEvent.click(clear);
+    expect(input.value).toBe("");
+    expect(document.activeElement).toBe(input);
+  });
+
+  it("a disabled field does not focus from a press on the box", () => {
+    render(<TextField label="Name" isDisabled />);
+    const input = screen.getByRole("textbox");
+    const down = press(input.parentElement as HTMLElement);
+    expect(down.defaultPrevented).toBe(false);
+    expect(document.activeElement).not.toBe(input);
+  });
+
+  it("a read-only field still focuses from a press on the box", () => {
+    render(<TextField label="Name" isReadOnly defaultValue="Ann" />);
+    const input = screen.getByRole("textbox");
+    press(input.parentElement as HTMLElement);
+    expect(document.activeElement).toBe(input);
+  });
+
+  it("clicking the inline label focuses the input", () => {
+    render(<TextField label="Name" labelPlacement="inline-end" />);
+    const input = screen.getByRole("textbox");
+    const name = screen.getByText("Name");
+    expect(name.closest("label")).toHaveAttribute("for", input.id);
+    press(name);
+    expect(document.activeElement).toBe(input);
   });
 
   it("hides the label visually with isLabelHidden and keeps the name", () => {

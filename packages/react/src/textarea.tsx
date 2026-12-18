@@ -20,6 +20,7 @@ import {
   Text,
 } from "react-aria-components/TextField";
 import { tv } from "tailwind-variants/lite";
+import { focusControlOnSurfacePointerDown } from "./field-surface";
 import { Label } from "./label";
 import type { LabelPlacement } from "./text-field";
 
@@ -58,7 +59,7 @@ export const textArea = tv({
     ],
     label: "",
     field: [
-      "group/field relative block overflow-hidden h-(--ta-h) min-h-(--ta-min) max-h-(--ta-max)",
+      "group/field relative flex flex-col overflow-hidden h-(--ta-h) min-h-(--ta-min) max-h-(--ta-max)",
       "rounded-(--ta-r) bg-(--gd-text-area-background-color-default) cursor-text",
       "[--ta-bd:var(--gd-text-area-border-color-default)] shadow-[0_0_0_var(--gd-text-area-border-width)_var(--ta-bd)]",
       "data-focus-within:[--ta-bd:var(--gd-text-area-border-color-focus)]",
@@ -71,7 +72,7 @@ export const textArea = tv({
       "transition-opacity duration-(--gd-text-area-transition-duration) ease-(--gd-text-area-transition-easing) motion-reduce:transition-none",
     ],
     input: [
-      "relative block size-full min-w-0 resize-none overflow-y-auto bg-transparent outline-none",
+      "relative box-border block h-full min-h-0 w-full min-w-0 flex-1 resize-none overflow-y-auto bg-transparent outline-none",
       "py-(--ta-pb) pl-[calc(var(--ta-px)+var(--ta-ipx))] pr-[calc(var(--ta-px)+var(--ta-ipx))]",
       "text-(length:--ta-fs) leading-(--ta-lh) text-(--gd-text-area-value-color) caret-(--gd-text-area-caret-color)",
       "placeholder:text-(--gd-text-area-placeholder-color)",
@@ -292,7 +293,9 @@ export function TextArea({
     const el = fieldRef.current;
     if (!el || e.button !== 0) return;
     e.preventDefault();
-    e.currentTarget.setPointerCapture(e.pointerId);
+    if (typeof e.currentTarget.setPointerCapture === "function") {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
     drag.current = { y: e.clientY, h: el.offsetHeight };
     setDragging(true);
   };
@@ -361,6 +364,12 @@ export function TextArea({
           description={labelDescription}
           descriptionId={labelDescription != null ? labelDescId : undefined}
           isDisabled={disabled}
+          onPointerDown={(event) =>
+            focusControlOnSurfacePointerDown(event, areaRef.current, !!disabled)
+          }
+          onMouseDown={(event) =>
+            focusControlOnSurfacePointerDown(event, areaRef.current, !!disabled)
+          }
         >
           {label}
         </Label>
@@ -371,6 +380,12 @@ export function TextArea({
         isDisabled={disabled}
         isInvalid={invalid || undefined}
         className={s.field()}
+        onPointerDown={(event) =>
+          focusControlOnSurfacePointerDown(event, areaRef.current, !!disabled)
+        }
+        onMouseDown={(event) =>
+          focusControlOnSurfacePointerDown(event, areaRef.current, !!disabled)
+        }
         style={
           {
             "--ta-min": px(minHeight, "var(--gd-text-area-height-min)"),

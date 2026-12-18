@@ -17,6 +17,7 @@ import {
   Text,
 } from "react-aria-components/TextField";
 import { tv } from "tailwind-variants/lite";
+import { focusControlOnSurfacePointerDown } from "./field-surface";
 import { ICON_X } from "./icons";
 import { Label } from "./label";
 
@@ -34,6 +35,8 @@ import { Label } from "./label";
  * - Clear (t59u, t60u): a plain button (aria-label "Clear"), shown when the
  *   field has a value and is focused or hovered. The visible circle is 14 px;
  *   the hit area is 24 x 24 (invisible).
+ * - The input fills the field. A press on the padding, a decorative icon, or
+ *   the label focuses it. Buttons inside the field, such as clear, keep their press.
  * - hover: state-layer overlay (rules.state-layer-overlay), like Button.
  * - focus: the stroke turns text-field.border.color.focus (outside stroke,
  *   drawn with a box-shadow as in Figma).
@@ -57,10 +60,11 @@ export const textField = tv({
     ],
     layer:
       "pointer-events-none absolute inset-0 rounded-[inherit] bg-(--gd-text-field-state-layer-color) opacity-0 group-data-hovered/field:opacity-(--gd-text-field-state-layer-opacity-hover)",
-    icon: "relative flex shrink-0 size-(--tf-icon) text-(--gd-text-field-icon-color) group-data-disabled/field:text-(--gd-text-field-foreground-color-disabled) *:size-full",
+    icon: "pointer-events-none relative flex shrink-0 size-(--tf-icon) text-(--gd-text-field-icon-color) group-data-disabled/field:text-(--gd-text-field-foreground-color-disabled) *:size-full",
     slot: "relative flex shrink-0 items-center text-(--gd-text-field-icon-color) group-data-disabled/field:text-(--gd-text-field-foreground-color-disabled) [&_svg]:size-(--tf-icon)",
     input: [
-      "relative min-w-0 flex-1 bg-transparent outline-none px-(--tf-ipx)",
+      "relative box-border h-full min-w-0 flex-1 self-stretch bg-transparent outline-none px-(--tf-ipx)",
+      "py-[calc((var(--tf-h)-var(--tf-lh))/2)]",
       "text-(length:--tf-fs) leading-(--tf-lh) text-(--gd-text-field-value-color) caret-(--gd-text-field-caret-color)",
       "placeholder:text-(--gd-text-field-placeholder-color)",
       "data-disabled:text-(--gd-text-field-foreground-color-disabled) data-disabled:placeholder:text-(--gd-text-field-foreground-color-disabled)",
@@ -75,7 +79,7 @@ export const textField = tv({
       "group-focus-visible/clear:shadow-[0_0_0_var(--gd-text-field-border-width)_var(--gd-text-field-border-color-focus)]",
     ],
     spinner:
-      "relative shrink-0 size-(--tf-icon) animate-spin rounded-full motion-reduce:animate-none [background:conic-gradient(#0000,var(--gd-text-field-spinner-color))] [mask:radial-gradient(closest-side,#0000_78%,#000_80%)]",
+      "pointer-events-none relative shrink-0 size-(--tf-icon) animate-spin rounded-full motion-reduce:animate-none [background:conic-gradient(#0000,var(--gd-text-field-spinner-color))] [mask:radial-gradient(closest-side,#0000_78%,#000_80%)]",
     helper:
       "w-fit text-(length:--gd-text-field-helper-font-size) leading-(--gd-text-field-helper-line-height) text-(--gd-text-field-helper-color) group-data-invalid/tf:text-(--gd-text-field-danger-helper-color)",
   },
@@ -237,6 +241,20 @@ export function TextField({
           description={labelDescription}
           descriptionId={labelDescription != null ? labelDescId : undefined}
           isDisabled={disabled}
+          onPointerDown={(event) =>
+            focusControlOnSurfacePointerDown(
+              event,
+              inputRef.current,
+              !!disabled,
+            )
+          }
+          onMouseDown={(event) =>
+            focusControlOnSurfacePointerDown(
+              event,
+              inputRef.current,
+              !!disabled,
+            )
+          }
         >
           {label}
         </Label>
@@ -246,6 +264,12 @@ export function TextField({
         isDisabled={disabled}
         isInvalid={isInvalid}
         className={s.field()}
+        onPointerDown={(event) =>
+          focusControlOnSurfacePointerDown(event, inputRef.current, !!disabled)
+        }
+        onMouseDown={(event) =>
+          focusControlOnSurfacePointerDown(event, inputRef.current, !!disabled)
+        }
       >
         <span aria-hidden className={s.layer()} />
         {iconBefore != null && (
