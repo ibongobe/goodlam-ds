@@ -73,9 +73,9 @@ export function RadioShowcase() {
         <p className="text-sm" style={muted}>
           Selected fill vs page and the white dot vs fill reach 3:1 in every
           mode. The unselected stroke is the TextField stroke (bg.color.index-4,
-          Evgeny t70u), below 3:1 in base light and dark; in high contrast it is
-          just darker (fg.color.muted) and 1.5 px, and passes. Always show the
-          option text next to the control.
+          ), below 3:1 in base light and dark; in the theme it is just darker
+          (fg.color.muted) and 1.5 px, and passes. Always show the option text
+          next to the control.
         </p>
       </ShowcaseSection>
       <StylesTable id="radio" />
@@ -120,7 +120,7 @@ export function RadioShowcase() {
         rows={[
           ["children", "ReactNode", "—", "Option text (Figma: Label)."],
           ["value", "string", "—", "Option value (required)."],
-          ["size", '"11" | "13" | "15"', '"13"', "Tied to the text (t62u)."],
+          ["size", '"11" | "13" | "15"', '"13"', "Tied to the text."],
           ["isDisabled / isInvalid", "boolean", "false", "Disabled / invalid."],
           [
             "RadioGroup label / description / size / orientation / value",

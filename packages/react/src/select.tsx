@@ -190,6 +190,7 @@ export function Select({
   label,
   labelDescription,
   isLabelHidden = false,
+  labelPlacement = "top",
   placeholder = "Select",
   description,
   errorMessage,
@@ -207,7 +208,11 @@ export function Select({
   emptyLabel = "No options",
   ...props
 }: SelectProps) {
-  const s = selectField({ skeleton: isSkeleton, hideLabel: isLabelHidden });
+  const s = selectField({
+    skeleton: isSkeleton,
+    hideLabel: isLabelHidden,
+    labelPlacement,
+  });
   const labelDescId = useId();
   const disabled = isDisabled || isSkeleton;
   const showError = Boolean(isInvalid) && errorMessage != null;
@@ -227,6 +232,7 @@ export function Select({
       isDisabled={disabled}
       isInvalid={isInvalid}
       data-size={size}
+      data-label-placement={labelPlacement}
       data-skeleton={isSkeleton || undefined}
       data-pending={isPending || undefined}
       ref={(el: HTMLDivElement | null) => {

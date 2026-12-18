@@ -4,7 +4,7 @@
     "documentType": "component-rules",
     "version": "0.1.0",
     "status": "proposal",
-    "notes": "Machine mirror of packages/spec/rules/list-item.rules.md, which is the source of truth for ListItem placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+    "notes": "Machine mirror of packages/spec/rules/list-item.rules.md, which is the source of truth for ListItem placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from; the rest are proposals for review."
   },
   "componentId": "list-item",
   "purpose": {
@@ -29,7 +29,7 @@
   "contentRules": [
     {
       "id": "list-item-content-verb",
-      "summary": "Action items start with a verb or name the place they lead to; 1–3 words (proposal).",
+      "summary": "Action items start with a verb or name the place they lead to; 1–3 words.",
       "severity": "warning"
     },
     {
@@ -106,7 +106,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "Parts keep the order checkbox – icon – slot – text (+ description) – slot – Hotkey – chevron-right; each part is optional, none is reordered.",
-      "rationale": "Evgeny (t72u): left-to-right order and toggleable parts.",
+      "rationale": ": left-to-right order and toggleable parts.",
       "mcpCheck": "list-item-order",
       "do": {
         "label": "Built-in order",
@@ -123,11 +123,11 @@
       "status": "accepted",
       "severity": "error",
       "summary": "variant=\"danger\" only for destructive or irreversible actions, placed in a group after a divider at the end of the menu (before pure navigation).",
-      "rationale": "Evgeny (t72u): after a divider a destructive item variant (reference: Завершить ведение, Техническое поражение).",
+      "rationale": ": after a divider a destructive item variant (reference: End the session, Technical forfeit).",
       "mcpCheck": "list-item-danger",
       "do": {
         "label": "Danger group",
-        "notes": "Divider, then Завершить ведение and Техническое поражение in red."
+        "notes": "Divider, then End the session and Technical forfeit in red."
       },
       "dont": {
         "label": "Red in the middle",
@@ -140,7 +140,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "States come from the component: hover / keyboard focus show the light-gray rounded highlight, pressed is darker, focus-visible adds the ring, disabled mutes text and skips the item. No skeleton and no loading on items.",
-      "rationale": "Evgeny (t72u): all Button states except skeleton and loading.",
+      "rationale": ": all Button states except skeleton and loading.",
       "mcpCheck": "list-item-states",
       "do": {
         "label": "isDisabled",
@@ -168,28 +168,12 @@
       }
     },
     {
-      "id": "list-item-high-contrast",
-      "class": "recommendation",
-      "status": "accepted",
-      "severity": "warning",
-      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
-      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). ListItem has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
-      "do": {
-        "label": "Set the mode once on the root",
-        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
-      },
-      "dont": {
-        "label": "A per-component contrast prop",
-        "notes": "Not rendered: ListItem has no contrast prop, and local color overrides break the theme-level mode."
-      }
-    },
-    {
       "id": "list-item-motion-tokens",
       "class": "recommendation",
       "status": "accepted",
       "severity": "warning",
-      "summary": "ListItem animates the highlight and colors on hover, press and focus (standard easing) with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
-      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "summary": "ListItem animates the highlight opacity and label color on hover, press, and focus with {motion.duration.fast} and {motion.easing.standard}. Icons use the semantic foreground token and follow that color. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+      "rationale": "A shared motion scale keeps every control on the same clock. A local duration or a bounce easing makes one component feel like a different kit, and it ignores reduced motion.",
       "do": {
         "label": "Keep the built-in transitions",
         "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
@@ -229,5 +213,33 @@
       "avoid": "Touch, two-line items.",
       "status": "proposal"
     }
-  ]
+  ],
+  "motion": {
+    "summary": "ListItem animates the highlight opacity and label color on hover, press, and focus with {motion.duration.fast} and {motion.easing.standard}. Icons use the semantic foreground token and follow that color. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": [],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "hover",
+        "properties": ["opacity", "color"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      },
+      {
+        "phase": "press",
+        "properties": ["opacity"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      },
+      {
+        "phase": "focus",
+        "properties": ["box-shadow"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      }
+    ]
+  }
 }

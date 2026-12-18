@@ -1,6 +1,7 @@
 "use client";
 
 import { applyBrand } from "@goodlam/tokens";
+import { useTheme } from "fumadocs-ui/provider/base";
 import {
   createContext,
   type ReactNode,
@@ -12,7 +13,7 @@ import {
 } from "react";
 
 export type DsTheme = "light" | "dark";
-export type DsMode = "base" | "high-contrast";
+export type DsMode = "base";
 export type DsViewport = "auto" | "desktop" | "tablet" | "mobile";
 
 interface DsAppearanceValue {
@@ -26,31 +27,16 @@ interface DsAppearanceValue {
 
 const DsAppearanceContext = createContext<DsAppearanceValue | null>(null);
 
-const THEME_KEY = "gd-theme";
 const MODE_KEY = "gd-mode";
-const VIEWPORT_KEY = "gd-viewport";
 
-function readStore<T extends string>(
-  key: string,
-  allowed: T[],
-  fallback: T,
-): T {
-  if (typeof window === "undefined") return fallback;
-  const value = window.localStorage.getItem(key);
-  return allowed.includes(value as T) ? (value as T) : fallback;
-}
-
-function syncDocument(theme: DsTheme, mode: DsMode, viewport: DsViewport) {
+function syncDocument(theme: DsTheme, mode: DsMode) {
   const root = document.documentElement;
   root.setAttribute("data-theme", theme);
   root.classList.toggle("dark", theme === "dark");
-  root.setAttribute("data-mode", mode);
-  root.setAttribute(
-    "data-contrast",
-    mode === "high-contrast" ? "high" : "standard",
-  );
-  if (viewport === "auto") root.removeAttribute("data-viewport");
-  else root.setAttribute("data-viewport", viewport);
+  root.classList.toggle("light", theme === "light");
+  root.setAttribute("data-mode", "base");
+  root.setAttribute("data-contrast", "standard");
+  root.removeAttribute("data-viewport");
   root.style.colorScheme = theme;
 
   const styles = getComputedStyle(root);
@@ -64,41 +50,30 @@ function syncDocument(theme: DsTheme, mode: DsMode, viewport: DsViewport) {
 }
 
 export function DsAppearanceProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<DsTheme>("light");
+  const { resolvedTheme, setTheme: setNextTheme } = useTheme();
+  const theme: DsTheme = resolvedTheme === "dark" ? "dark" : "light";
   const [mode, setModeState] = useState<DsMode>("base");
-  const [viewport, setViewportState] = useState<DsViewport>("auto");
+  const viewport: DsViewport = "auto";
 
   useEffect(() => {
-    const nextTheme = readStore(THEME_KEY, ["light", "dark"], "light");
-    const nextMode = readStore(MODE_KEY, ["base", "high-contrast"], "base");
-    const nextViewport = readStore(
-      VIEWPORT_KEY,
-      ["auto", "desktop", "tablet", "mobile"],
-      "auto",
-    );
-    setThemeState(nextTheme);
-    setModeState(nextMode);
-    setViewportState(nextViewport);
-    syncDocument(nextTheme, nextMode, nextViewport);
-  }, []);
+    if (!resolvedTheme) return;
+    const frame = requestAnimationFrame(() => syncDocument(theme, "base"));
+    return () => cancelAnimationFrame(frame);
+  }, [resolvedTheme, theme]);
 
-  useEffect(() => {
-    syncDocument(theme, mode, viewport);
-    window.localStorage.setItem(THEME_KEY, theme);
-    window.localStorage.setItem(MODE_KEY, mode);
-    window.localStorage.setItem(VIEWPORT_KEY, viewport);
-  }, [theme, mode, viewport]);
-
-  const setTheme = useCallback((next: DsTheme) => setThemeState(next), []);
-  const setMode = useCallback((next: DsMode) => setModeState(next), []);
-  const setViewport = useCallback(
-    (next: DsViewport) => setViewportState(next),
-    [],
+  const setTheme = useCallback(
+    (next: DsTheme) => setNextTheme(next),
+    [setNextTheme],
   );
+  const setMode = useCallback((next: DsMode) => {
+    setModeState(next);
+    window.localStorage.setItem(MODE_KEY, next);
+  }, []);
+  const setViewport = useCallback((_next: DsViewport) => {}, []);
 
   const value = useMemo(
     () => ({ theme, mode, viewport, setTheme, setMode, setViewport }),
-    [theme, mode, viewport, setTheme, setMode, setViewport],
+    [theme, mode, setTheme, setMode, setViewport],
   );
 
   return (

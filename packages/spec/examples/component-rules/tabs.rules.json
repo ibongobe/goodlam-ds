@@ -4,7 +4,7 @@
     "documentType": "component-rules",
     "version": "0.1.0",
     "status": "proposal",
-    "notes": "Machine mirror of packages/spec/rules/tabs.rules.md, which is the source of truth for Tabs placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+    "notes": "Machine mirror of packages/spec/rules/tabs.rules.md, which is the source of truth for Tabs placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from; the rest are proposals for review."
   },
   "componentId": "tabs",
   "purpose": {
@@ -31,12 +31,12 @@
   "contentRules": [
     {
       "id": "tabs-content-labels",
-      "summary": "Labels are 1–2 words in sentence case, nouns for views (\"Selected\", \"All items\"); keep the same form across the group (proposal).",
+      "summary": "Labels are 1–2 words in sentence case, nouns for views (\"Selected\", \"All items\"); keep the same form across the group.",
       "severity": "warning"
     },
     {
       "id": "tabs-content-count",
-      "summary": "A count Badge shows how many items the view holds (\"Selected 3\"); no status words or dots in it (proposal).",
+      "summary": "A count Badge shows how many items the view holds (\"Selected 3\"); no status words or dots in it.",
       "severity": "warning"
     }
   ],
@@ -100,7 +100,7 @@
       "class": "strict",
       "status": "accepted",
       "severity": "error",
-      "summary": "The underline indicator is the brand color (tabs.underline.indicator.color → brand.color.default, aqua 500); high contrast uses aqua 700 (light, 7.1:1) and aqua 300 (dark, 10.7:1). The selected label stays the default text color."
+      "summary": "The selected label stays the default text color."
     },
     {
       "id": "tabs-disabled-count",
@@ -141,7 +141,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "Tabs come in two variants, underline and pills, and the Button sizes 48 / 44 / 40 / 36 / 32 / 28; every style comes from tabs.* tokens (size aliases button.size.*). No other variants, sizes or style overrides.",
-      "rationale": "Evgeny (t74u): two variants, underline and rounded pills; a tab has the Button properties (sizes).",
+      "rationale": ": two variants, underline and rounded pills; a tab has the Button properties (sizes).",
       "mcpCheck": "tabs-tokens-only",
       "do": {
         "label": "Built-in variants",
@@ -158,7 +158,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "In pills only the selected tab is dark (tabs.pills.background.color.selected, the accent Button fill); every unselected tab is gray (the secondary Button fill).",
-      "rationale": "Evgeny (t74u): in pills the selected tab is dark and unselected tabs are gray.",
+      "rationale": ": in pills the selected tab is dark and unselected tabs are gray.",
       "mcpCheck": "tabs-pills-one-dark",
       "do": {
         "label": "One dark pill",
@@ -175,7 +175,7 @@
       "status": "proposal",
       "severity": "error",
       "summary": "Tabs stay on one row: no wrapping and no horizontal scroll that hides tabs; views that do not fit go into the overflow control in the right slot.",
-      "rationale": "Evgeny (t74u): groups of up to 5 with a right slot for overflow. Wrapping breaks the indicator and the arrow-key order. Derived as STRICT.",
+      "rationale": ": groups of up to 5 with a right slot for overflow. Wrapping breaks the indicator and the arrow-key order. Derived as STRICT.",
       "mcpCheck": "tabs-one-row",
       "do": {
         "label": "Overflow",
@@ -192,7 +192,7 @@
       "status": "accepted",
       "severity": "warning",
       "summary": "Show up to 5 tabs in a group; put the rest behind a \"More\" control (a ghost Button opening a ListPopover) in the right slot.",
-      "rationale": "Evgeny (t74u): recommend groups of up to 5 tabs, with a right slot for an overflow control.",
+      "rationale": ": recommend groups of up to 5 tabs, with a right slot for an overflow control.",
       "do": {
         "label": "5 + More",
         "notes": "`<TabList slotAfter={<MoreButton />}>` with 5 tabs."
@@ -208,7 +208,7 @@
       "status": "accepted",
       "severity": "warning",
       "summary": "The indicator (the underline or the dark pill) slides from the old tab to the new one with tabs.indicator.transition.* (base duration, emphasized easing); reduced motion makes it instant. Label colors change with the standard easing.",
-      "rationale": "Evgeny (t74u): an animated indicator that slides between tabs; reduced motion makes it instant. Sliding is movement, so the emphasized easing applies (motion rule).",
+      "rationale": ": an animated indicator that slides between tabs; reduced motion makes it instant. Sliding is movement, so the emphasized easing applies (motion rule).",
       "do": {
         "label": "Built-in indicator",
         "notes": "Use the component; it renders one indicator per list that slides to the selected tab."
@@ -224,7 +224,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "Underline tabs have no side padding: the label is the tab and the indicator spans it; tabs are spaced by tabs.underline.size.N.gap (24 / 24 / 20 / 16 / 16 / 12 for 48–28).",
-      "rationale": "Evgeny (t76u): zero side padding and gaps 24 to 12 accepted.",
+      "rationale": ": zero side padding and gaps 24 to 12 accepted.",
       "mcpCheck": "tabs-underline-spacing",
       "do": {
         "label": "Token spacing",
@@ -240,8 +240,8 @@
       "class": "strict",
       "status": "accepted",
       "severity": "error",
-      "summary": "The underline indicator is the brand color (tabs.underline.indicator.color → brand.color.default, aqua 500); high contrast uses aqua 700 (light, 7.1:1) and aqua 300 (dark, 10.7:1). The selected label stays the default text color.",
-      "rationale": "Evgeny (t76u): the indicator is the brand color from the brand / accent role token, with a suitable high-contrast value. The HC values are chosen by contrast (proposal values inside an accepted rule).",
+      "summary": "The selected label stays the default text color.",
+      "rationale": "The HC values are chosen by contrast (proposal values inside an accepted rule).",
       "mcpCheck": "tabs-indicator-brand",
       "do": {
         "label": "Token color",
@@ -258,7 +258,7 @@
       "status": "accepted",
       "severity": "warning",
       "summary": "The underline track (the 1 px line under the whole bar) is a separate element: on by default, turned off with `hasTrack={false}` (Figma: boolean Track; ListPopover / Multiselect: `hasTabsTrack`) when a divider or card edge already sits under the tabs.",
-      "rationale": "Evgeny (t76u): the track is a separate element that can be turned off, with a prop in code and a boolean in Figma, on pages and in the popover. When to turn it off is derived (proposal).",
+      "rationale": ": the track is a separate element that can be turned off, with a prop in code and a boolean in Figma, on pages and in the popover. When to turn it off is derived.",
       "do": {
         "label": "No double line",
         "notes": "`<Tabs hasTrack={false}>` on top of a card that has its own top border."
@@ -274,7 +274,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "A disabled tab dims its count Badge with tabs.count.opacity.disabled (the control disabled opacity, 0.5), like its label; the Badge keeps its colors.",
-      "rationale": "Evgeny (t76u): a disabled tab dims its count with opacity, like the label.",
+      "rationale": ": a disabled tab dims its count with opacity, like the label.",
       "mcpCheck": "tabs-disabled-count",
       "do": {
         "label": "Built-in",
@@ -291,7 +291,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "The focus ring (the Button double ring) surrounds the whole tab in both variants: pills ring the pill; underline tabs ring the label area extended by tabs.underline.size.N.focus-ring.padding-inline (half the gap, proposal) on each side, from top to bottom of the tab.",
-      "rationale": "Evgeny (t76u): the focus ring surrounds the whole tab in both variants.",
+      "rationale": ": the focus ring surrounds the whole tab in both variants.",
       "mcpCheck": "tabs-focus-whole-tab",
       "do": {
         "label": "Keyboard focus",
@@ -335,28 +335,12 @@
       }
     },
     {
-      "id": "tabs-high-contrast",
-      "class": "recommendation",
-      "status": "accepted",
-      "severity": "warning",
-      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
-      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). Tabs has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
-      "do": {
-        "label": "Set the mode once on the root",
-        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
-      },
-      "dont": {
-        "label": "A per-component contrast prop",
-        "notes": "Not rendered: Tabs has no contrast prop, and local color overrides break the theme-level mode."
-      }
-    },
-    {
       "id": "tabs-motion-tokens",
       "class": "recommendation",
       "status": "accepted",
       "severity": "warning",
-      "summary": "Tabs animates the sliding indicator and the label and fill colors with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
-      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "summary": "Tabs slides the indicator with {motion.duration.base} and {motion.easing.emphasized} (preset tabs-indicator) and animates label and fill color with {motion.duration.fast} and {motion.easing.standard}. Icons inherit the tab foreground token. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+      "rationale": "A shared motion scale keeps every control on the same clock. A local duration or a bounce easing makes one component feel like a different kit, and it ignores reduced motion.",
       "do": {
         "label": "Keep the built-in transitions",
         "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
@@ -422,5 +406,26 @@
       "avoid": "Touch, page sections.",
       "status": "proposal"
     }
-  ]
+  ],
+  "motion": {
+    "summary": "Tabs slides the indicator with {motion.duration.base} and {motion.easing.emphasized} (preset tabs-indicator) and animates label and fill color with {motion.duration.fast} and {motion.easing.standard}. Icons inherit the tab foreground token. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["tabs-indicator"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "state",
+        "properties": ["translate", "width"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Indicator jumps."
+      },
+      {
+        "phase": "hover",
+        "properties": ["color", "background-color"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      }
+    ]
+  }
 }

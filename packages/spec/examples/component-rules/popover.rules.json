@@ -4,7 +4,7 @@
     "documentType": "component-rules",
     "version": "0.1.0",
     "status": "proposal",
-    "notes": "Machine mirror of packages/spec/rules/popover.rules.md, which is the source of truth for Popover placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+    "notes": "Machine mirror of packages/spec/rules/popover.rules.md, which is the source of truth for Popover placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from; the rest are proposals for review."
   },
   "componentId": "popover",
   "purpose": {
@@ -20,7 +20,7 @@
       "case": "Content that needs the user's full attention or a form with several fields: use a modal dialog (not built yet)."
     },
     {
-      "case": "A short hint on hover: use a tooltip (not built yet)."
+      "case": "A short hint on hover: use a Tooltip (plain); a hover card with media or actions: Tooltip variant rich."
     },
     {
       "case": "Choosing one value in a form: use a Select (not built yet) or Radio."
@@ -34,7 +34,7 @@
     },
     {
       "id": "popover-content-count",
-      "summary": "ListPopover footers show the count of items shown (\"12 items\") or selected, nothing else (proposal).",
+      "summary": "ListPopover footers show the count of items shown (\"12 items\") or selected, nothing else.",
       "severity": "warning"
     }
   ],
@@ -99,7 +99,7 @@
       "Build custom tabs inside a popover."
     ],
     "stopWhen": [
-      "A modal, sheet or tooltip is requested (not built yet).",
+      "A modal or sheet is requested (not built yet).",
       "Nested submenus with more than one level are requested (not designed)."
     ]
   },
@@ -110,7 +110,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "Panel padding, radius, min and max width, border and shadow come from popover.* tokens per size; the radius grows with the size (16 / 12 / 12 / 10).",
-      "rationale": "Evgeny (t72u): popover sizes, radius depends on size, min and max width as tokens, shadow from tokens. Values derived (radius = item radius + padding).",
+      "rationale": ": popover sizes, radius depends on size, min and max width as tokens, shadow from tokens. Values derived (radius = item radius + padding).",
       "mcpCheck": "popover-tokens-only",
       "do": {
         "label": "Sized popover",
@@ -127,10 +127,10 @@
       "status": "accepted",
       "severity": "warning",
       "summary": "Menus group items in PopoverSection blocks of up to 5 items, split by PopoverDivider lines.",
-      "rationale": "Evgeny (t72u): items, 5 per group, groups separated by a divider line.",
+      "rationale": ": items, 5 per group, groups separated by a divider line.",
       "do": {
         "label": "Groups of ≤ 5",
-        "notes": "Заявка на игру, Стартовый состав, Настройки игры, Подключения | Замес, Сменить стороны | Завершить ведение, Техническое поражение | К списку игр."
+        "notes": "Game request, Starting lineup, Game settings, Connections | Mix, Switch sides | End the session, Technical forfeit | Back to the games."
       },
       "dont": {
         "label": "One long list",
@@ -143,15 +143,15 @@
       "status": "accepted",
       "severity": "error",
       "summary": "Danger items sit in their own group after a divider; never first in the menu.",
-      "rationale": "Evgeny (t72u): after a divider, the destructive item variant.",
+      "rationale": ": after a divider, the destructive item variant.",
       "mcpCheck": "popover-danger-after-divider",
       "do": {
         "label": "Divider, then red",
-        "notes": "… | Завершить ведение, Техническое поражение | К списку игр."
+        "notes": "… | End the session, Technical forfeit | Back to the games."
       },
       "dont": {
         "label": "Red first",
-        "notes": "Техническое поражение as the first item."
+        "notes": "Technical forfeit as the first item."
       }
     },
     {
@@ -160,7 +160,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "While loading, the popover shows only a centered spinner (isLoading); no skeleton rows.",
-      "rationale": "Evgeny (t72u): loading is just a centered spinner, no skeleton.",
+      "rationale": ": loading is just a centered spinner, no skeleton.",
       "mcpCheck": "popover-loading",
       "do": {
         "label": "isLoading",
@@ -177,7 +177,7 @@
       "status": "accepted",
       "severity": "warning",
       "summary": "ListPopover's Selected / All items tabs are the Goodlam Tabs, underline, size 36; popover.tabs.* alias tabs.* (the indicator slides between the tabs). ListPopover props did not change.",
-      "rationale": "Evgeny (t72u, t74u): simple tabs first, then the real Tabs underline inside the ListPopover, with popover.tabs.* aliasing the Tabs tokens.",
+      "rationale": ": simple tabs first, then the real Tabs underline inside the ListPopover, with popover.tabs.* aliasing the Tabs tokens.",
       "do": {
         "label": "Use ListPopover",
         "notes": "`<ListPopover items={…} />` with its tabs."
@@ -188,28 +188,12 @@
       }
     },
     {
-      "id": "popover-high-contrast",
-      "class": "recommendation",
-      "status": "accepted",
-      "severity": "warning",
-      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
-      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). Popover has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
-      "do": {
-        "label": "Set the mode once on the root",
-        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
-      },
-      "dont": {
-        "label": "A per-component contrast prop",
-        "notes": "Not rendered: Popover has no contrast prop, and local color overrides break the theme-level mode."
-      }
-    },
-    {
       "id": "popover-motion-tokens",
       "class": "recommendation",
       "status": "accepted",
       "severity": "warning",
-      "summary": "Popover animates its appearance: fade and a short slide from the trigger on enter and exit (emphasized easing) with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
-      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "summary": "Popover opens and closes with fade plus a short slide ({motion.duration.base} enter, {motion.duration.fast} exit, {motion.easing.emphasized}, distance {motion.distance.short}), preset popover. The empty state does not animate on its own. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+      "rationale": "A shared motion scale keeps every control on the same clock. A local duration or a bounce easing makes one component feel like a different kit, and it ignores reduced motion.",
       "do": {
         "label": "Keep the built-in transitions",
         "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
@@ -249,5 +233,28 @@
       "avoid": "Touch.",
       "status": "proposal"
     }
-  ]
+  ],
+  "motion": {
+    "summary": "Popover opens and closes with fade plus a short slide ({motion.duration.base} enter, {motion.duration.fast} exit, {motion.easing.emphasized}, distance {motion.distance.short}), preset popover. The empty state does not animate on its own. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["popover"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "enter",
+        "properties": ["opacity", "translate"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Opacity only, no slide.",
+        "distance": "{motion.distance.short}"
+      },
+      {
+        "phase": "exit",
+        "properties": ["opacity", "translate"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Opacity only, no slide.",
+        "distance": "{motion.distance.short}"
+      }
+    ]
+  }
 }

@@ -4,8 +4,6 @@
 > Textarea **styles** (size, colors, states, typography, height range, handle, counter, motion) are not described here: they live in the tokens (`text-area.*`) and `components.json`.
 > `packages/spec/examples/component-rules/text-area.rules.json` is the machine mirror of this file for MCP `check_violations` and the live showcase examples; `pnpm validate` fails if the two disagree.
 
-Status: accepted rules come from Evgeny (t60u, t62u, t68u): the TextField states, sizes, paddings, radius and type, the 13 px label and 11 px helper, high contrast, the counter in the helper row, motion through the motion tokens; t74u: the custom resize grip stays (Tabler has no such icon). Everything marked **proposal** (the height range, the handle, the soft limit, the keyboard step, the label and motion rules) is derived from the accepted TextField rules or from accessibility guidance and waits for review.
-
 ## When to use
 
 - Text that runs over more than one line: comments, descriptions, messages, feedback, notes.
@@ -21,12 +19,12 @@ Status: accepted rules come from Evgeny (t60u, t62u, t68u): the TextField states
 
 | Size | Use for | Avoid | Status |
 | --- | --- | --- | --- |
-| 48 | Touch-first and mobile forms (proposal, as TextField). |  | proposal |
-| 44 | Large forms and dialogs on touch devices (proposal, as TextField). |  | proposal |
-| 40 | Default size for desktop forms, dialogs and settings. |  | accepted |
-| 36 | Compact forms, cards and side panels (proposal, as TextField). |  | proposal |
-| 32 | Dense UI: comment boxes in tables and side panels (proposal, as TextField). |  | proposal |
-| 28 | Very dense UI: inline notes in table rows (proposal, as TextField). |  | proposal |
+| 48 | Touch-first and mobile forms (proposal, as TextField). | | proposal |
+| 44 | Large forms and dialogs on touch devices (proposal, as TextField). | | proposal |
+| 40 | Default size for desktop forms, dialogs and settings. | | accepted |
+| 36 | Compact forms, cards and side panels (proposal, as TextField). | | proposal |
+| 32 | Dense UI: comment boxes in tables and side panels (proposal, as TextField). | | proposal |
+| 28 | Very dense UI: inline notes in table rows (proposal, as TextField). | | proposal |
 
 ## Size dependencies
 
@@ -53,12 +51,13 @@ The label is 13/20 and the helper 11/18 at every size (the same as the TextField
 
 ## Allowed
 
-- Put a visible label above the field, or hide it with isLabelHidden and keep the accessible name (proposal).
-- Show a character limit with maxLength; keep the helper text for guidance (proposal).
-- Leave the height range and the handle to the component; pass minHeight, maxHeight or defaultHeight only when the content needs another range (proposal).
+- The label is optional. Place it on top, or inline at the end of the field. An unlabeled field uses aria-label.
+- Put a visible label above the field, or hide it with isLabelHidden and keep the accessible name.
+- Show a character limit with maxLength; keep the helper text for guidance.
+- Leave the height range and the handle to the component; pass minHeight, maxHeight or defaultHeight only when the content needs another range.
 - Take every style from text-area.* tokens; the component already does this.
 - Labels, placeholders, helper and error texts come from the product copy. No lorem, no “Placeholder” or “Label” in shipped UI or in state examples.
-- Set maxLength to the real limit of the product or the API, not to a round number that looks good (proposal).
+- Set maxLength to the real limit of the product or the API, not to a round number that looks good.
 
 ## Forbidden — STRICT (checked by MCP `check_violations`)
 
@@ -66,7 +65,7 @@ The label is 13/20 and the helper 11/18 at every size (the same as the TextField
 
 Use one of the Textarea sizes 48, 44, 40, 36, 32 or 28 (the TextField and Button sizes). The size sets text, paddings and radius; do not restyle the field to look smaller or larger.
 
-Why: Evgeny (t68u): the Textarea has the same sizes, paddings, radius and type as the TextField. The height is not part of the size: it comes from the height range and the handle.
+: the Textarea has the same sizes, paddings, radius and type as the TextField. The height is not part of the size: it comes from the height range and the handle.
 
 Correct — A 36 px Textarea in a compact panel: label “Comment”, placeholder “Add a comment”, size 36
 
@@ -74,7 +73,7 @@ Correct — A 36 px Textarea in a compact panel: label “Comment”, placeholde
 
 Set the height only through the minHeight, maxHeight and defaultHeight props (px) or the text-area.height.* tokens. Never set height, min-height, max-height, rows or CSS resize on the field, and keep minHeight not larger than maxHeight.
 
-Why: The field starts at text-area.height.min (80 px) and the user drags the handle up to text-area.height.max (256 px); beyond that the text scrolls inside. A second height mechanism fights the handle and the tokens. Defaults are a proposal.
+The field starts at text-area.height.min (80 px) and the user drags the handle up to text-area.height.max (256 px); beyond that the text scrolls inside. A second height mechanism fights the handle and the tokens. Defaults are a proposal.
 
 Correct — A taller field for long answers: label “Describe the problem”, placeholder “What happened?”, minHeight 120, maxHeight 320
 
@@ -82,7 +81,7 @@ Correct — A taller field for long answers: label “Describe the problem”, p
 
 Give every Textarea an accessible name: a visible label, a visually hidden label (isLabelHidden), or aria-label. The placeholder is never the only name.
 
-Why: Evgeny (t67u) wants the label to be optional, so the name has to come from somewhere else when it is hidden (WCAG 1.3.1, 4.1.2). The placeholder disappears as soon as the user types.
+wants the label to be optional, so the name has to come from somewhere else when it is hidden (WCAG 1.3.1, 4.1.2). The placeholder disappears as soon as the user types.
 
 Correct — Hidden label that is still named: label “Reply”, label hidden, placeholder “Write a reply”
 
@@ -90,26 +89,20 @@ Correct — Hidden label that is still named: label “Reply”, label hidden, p
 
 Show a character limit with the maxLength prop. The counter at the right of the helper row, the danger color past the limit and the screen-reader text come with it. Do not build a separate counter or put the count in the helper text.
 
-Why: Evgeny (t68u): the counter sits in the description row at the right, like 42/200, and turns danger when exceeded. One counter keeps the format, the colors and the announcement the same everywhere.
+: the counter sits in the description row at the right, like 42/200, and turns danger when exceeded. One counter keeps the format, the colors and the announcement the same everywhere.
 
 Correct — Counter from maxLength: label “Bio”, value “Product designer in Berlin.”, maxLength 200, helper “Shown on your public profile.”
 
-### `text-area-high-contrast` — STRICT · accepted
-
-When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows. The Textarea follows the theme: never set colors, borders or shadows on it to fake or to switch off high contrast.
-
-Why: Evgeny (t60u): high contrast is an accessibility mode of the whole theme (data-mode=high-contrast on the root), not a per-component prop. The Textarea tokens alias the TextField tokens, so the stroke, handle, counter and text colors follow the HC theme with no extra override.
-
-Correct — Plain Textarea; the theme switches it to high contrast: label “Comment”, placeholder “Add a comment”
-
 ### `text-area-motion-tokens` — STRICT · accepted
+
+Textarea animates stroke, fill, helper color, and the counter color with {motion.duration.fast} and {motion.easing.standard}. The drag handle color uses the same tokens. The counter text is the live length, and the danger color is the exceeded token, not a fixed sample such as 42/200. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.
+
 
 Animate only through the text-area.transition.* tokens (motion.duration.fast with motion.easing.standard). Do not add transition, animation, duration or easing classes, and do not animate the height.
 
-Why: Evgeny (t62u): components animate only through the motion tokens; standard easing is for color and state changes. The tokens are design tokens, not a user setting. The handle changes the height directly, so the field follows the pointer.
+: components animate only through the motion tokens; standard easing is for color and state changes. The tokens are design tokens, not a user setting. The handle changes the height directly, so the field follows the pointer.
 
 Correct — Plain Textarea; hover, focus and danger fade by the tokens: label “Comment”, placeholder “Add a comment”, focus
-
 
 ## Recommendations
 
@@ -117,7 +110,7 @@ Correct — Plain Textarea; hover, focus and danger fade by the tokens: label �
 
 Use the Textarea for text that runs over more than one line (comments, descriptions, messages). A name, an email or a search term is a TextField.
 
-Why: A tall box for a one-word answer wastes space and suggests a long answer is expected.
+A tall box for a one-word answer wastes space and suggests a long answer is expected.
 
 Correct — A comment is multi-line: label “Comment”, placeholder “Add a comment”
 
@@ -125,7 +118,7 @@ Correct — A comment is multi-line: label “Comment”, placeholder “Add a c
 
 Keep the resize handle on (isResizable, default true). Turn it off only where the layout fixes the height, for example a composer docked to the bottom of a chat.
 
-Why: People type longer answers than a designer expects, and the handle lets them see all of it. A fixed height with the handle off hides text behind a scrollbar.
+People type longer answers than a designer expects, and the handle lets them see all of it. A fixed height with the handle off hides text behind a scrollbar.
 
 Correct — Handle on for a free-form answer: label “Feedback”, placeholder “Tell us more”, value “The export button is hard to find.”
 
@@ -133,7 +126,7 @@ Correct — Handle on for a free-form answer: label “Feedback”, placeholder 
 
 Prefer the soft limit (maxLength alone): the counter and the field turn danger when the text is too long and the user decides what to cut. Add isLimitEnforced only when the server cuts the text anyway.
 
-Why: With the native limit, a long paste is cut silently and the counter never shows the overflow. The soft limit keeps the whole text visible and says by how much it is over.
+With the native limit, a long paste is cut silently and the counter never shows the overflow. The soft limit keeps the whole text visible and says by how much it is over.
 
 Correct — Soft limit: the overflow is visible: label “Summary”, value “A short summary that is a little too long for the field.”, maxLength 40, danger, error “Cut the summary to 40 characters.”
 
@@ -141,7 +134,7 @@ Correct — Soft limit: the overflow is visible: label “Summary”, value “A
 
 Hide the label only where the surrounding UI names the field (a reply box under a comment, a chat composer). Keep the visible label in forms.
 
-Why: Evgeny (t67u): the label can be turned off. A visible label stays the best name for a field in a form (WCAG 3.3.2); a hidden one still needs isLabelHidden or aria-label.
+: the label can be turned off. A visible label stays the best name for a field in a form (WCAG 3.3.2); a hidden one still needs isLabelHidden or aria-label.
 
 Correct — Reply box under a comment, label hidden: label “Reply”, label hidden, placeholder “Write a reply”
 
@@ -149,7 +142,7 @@ Correct — Reply box under a comment, label hidden: label “Reply”, label hi
 
 In the danger state, say what is wrong and how to fix it in errorMessage under the field. Do not rely on the red stroke or the red counter alone.
 
-Why: Color alone does not explain the error (WCAG 1.4.1, 3.3.1). errorMessage is announced with the field.
+Color alone does not explain the error (WCAG 1.4.1, 3.3.1). errorMessage is announced with the field.
 
 Correct — Specific error message: label “Comment”, value “ok”, danger, error “Write at least 20 characters so we can act on it.”
 
@@ -157,7 +150,7 @@ Correct — Specific error message: label “Comment”, value “ok”, danger,
 
 Do not disable a Textarea without saying why. Put the reason in the helper text.
 
-Why: Disabled fields are not focusable and give no feedback. Same rule as TextField.
+Disabled fields are not focusable and give no feedback. Same rule as TextField.
 
 Correct — Disabled with a reason: label “Notes”, value “Reviewed by finance.”, disabled, helper “Locked after approval.”
 
@@ -165,16 +158,14 @@ Correct — Disabled with a reason: label “Notes”, value “Reviewed by fina
 
 Use skeleton only while the surrounding form is loading, never to show that a value is being checked (use loading).
 
-Why: Skeleton means not yet loaded; loading means working. Same rule as TextField and Button.
+Skeleton means not yet loaded; loading means working. Same rule as TextField and Button.
 
 Correct — Skeleton while the form loads: label “Notes”, skeleton, helper “Shown while the profile loads.”
-
-
 ## Anti-patterns
 
 General:
 
-- Do not use the placeholder as the label (proposal).
+- Do not use the placeholder as the label.
 - Do not override the field height, padding, radius, colors, font, transition or handle.
 - Do not invent sizes, a second resize handle or a second counter.
 
@@ -184,7 +175,6 @@ By rule (live examples on /docs/textarea):
 - `text-area-height-range` (STRICT) — Fixed height set with a class, handle dragged past it: Not rendered: a class such as h-[300px] or an inline height breaks the handle range and ignores the tokens.
 - `text-area-accessible-name` (STRICT) — No label, no aria-label: placeholder “Write a reply”
 - `text-area-counter-from-max-length` (STRICT) — Count typed into the helper text: label “Bio”, value “Product designer in Berlin.”, helper “27 of 200 characters”
-- `text-area-high-contrast` (STRICT) — A hard-coded border color or shadow to make one field look high contrast: Not rendered: a class or style that sets colors or shadows on the field breaks the token contract; set data-mode=high-contrast on the theme root instead.
 - `text-area-motion-tokens` (STRICT) — A custom 500 ms ease-in-out transition on the field: Not rendered: a class that sets its own duration or easing bypasses the motion tokens and ignores prefers-reduced-motion.
 - `text-area-multi-line-only` (RECOMMENDATION) — A first name in a Textarea: label “First name”, value “Anna”
 - `text-area-keep-handle` (RECOMMENDATION) — Handle off on a long free-form answer: label “Feedback”, value “The export button is hard to find.”, handle off
@@ -196,21 +186,20 @@ By rule (live examples on /docs/textarea):
 
 ## How the Textarea relates to other components
 
-- Label primitive: the Textarea has its own RAC label slot with the TextField label tokens. When the Label primitive (feat/primitives) lands, replace that slot by `<Label>` (it renders a RAC Label and an optional description, so the field wiring stays); no token or rule changes (proposal).
+- Label primitive: the Textarea has its own RAC label slot with the TextField label tokens. When the Label primitive (feat/primitives) lands, replace that slot by `<Label>` (it renders a RAC Label and an optional description, so the field wiring stays); no token or rule changes.
 - Motion tokens: `motion.*` come with feat/primitives; this branch carries the identical base tokens so the two merge without a conflict.
 
 ## Agent instructions
 
 Must:
-- Give every Textarea an accessible name: a visible label, isLabelHidden with a label, or aria-label (proposal).
-- Pass isInvalid together with an errorMessage that says how to fix the text (proposal).
-- Use maxLength for a character limit and let the component show the counter (proposal).
-- Pick the size from the row: the same size as the other fields and buttons around it (proposal).
+- Give every Textarea an accessible name: a visible label, isLabelHidden with a label, or aria-label.
+- Pass isInvalid together with an errorMessage that says how to fix the text.
+- Use maxLength for a character limit and let the component show the counter.
+- Pick the size from the row: the same size as the other fields and buttons around it.
 
 Must not:
 - Set a height, padding, radius, color, font, transition or resize on the field.
-- Use the placeholder as the only label (proposal).
-- Build a custom counter, handle or high-contrast style.
+- Use the placeholder as the only label.
 
 Stop and ask when:
 - The design needs a size outside 48-28, a field that grows without limit (auto-grow), rich text or an action inside the field.

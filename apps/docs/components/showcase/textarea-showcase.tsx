@@ -192,7 +192,7 @@ const STYLE_GROUPS: Array<{ title: string; note: string; paths: string[] }> = [
   },
   {
     title: "Counter (helper row, right)",
-    note: "Shown when maxLength is set. Evgeny (t68u): danger color when exceeded.",
+    note: "Shown when maxLength is set.: danger color when exceeded.",
     paths: [
       "text-area.counter.font.size",
       "text-area.counter.line-height",
@@ -208,7 +208,7 @@ const STYLE_GROUPS: Array<{ title: string; note: string; paths: string[] }> = [
   },
   {
     title: "Shared with TextField (aliases)",
-    note: "The same values, so a TextField, dark or high-contrast change reaches the Textarea.",
+    note: "The same values, so a TextField, dark or theme change reaches the Textarea.",
     paths: [
       "text-area.border.color.default",
       "text-area.border.color.focus",
@@ -428,8 +428,7 @@ export function TextAreaShowcase() {
           the same states, sizes, paddings, radius and type, a 13 px label and
           an 11 px helper, plus a drag handle at the bottom-right, a height
           range and a character counter. Use the Theme and Mode switchers above
-          for light, dark and high contrast. Component status: placeholder
-          (waiting for approval).
+          for light, dark. Component status: placeholder (waiting for approval).
         </p>
         <div className="grid max-w-[720px] gap-6 sm:grid-cols-2">
           <TextArea
@@ -521,11 +520,11 @@ export function TextAreaShowcase() {
           ))}
         </div>
         <p className="mt-4 text-xs" style={muted}>
-          High contrast: <code>data-mode=&quot;high-contrast&quot;</code> on the
-          theme root. When high contrast mode is enabled (it applies to the
-          whole theme at the top level), components use higher-contrast colors
-          and harder shadows. The Textarea needs no override of its own: its
-          tokens alias the TextField tokens, which carry the HC values (stroke{" "}
+          High contrast: <code>data-mode=&quot;theme&quot;</code> on the theme
+          root. When the theme mode is enabled (it applies to the whole theme at
+          the top level), components use higher-contrast colors and harder
+          shadows. The Textarea needs no override of its own: its tokens alias
+          the TextField tokens, which carry the HC values (stroke{" "}
           <code>fg.color.muted</code>).
         </p>
       </ShowcaseSection>
@@ -708,8 +707,8 @@ export function TextAreaShowcase() {
       <ShowcaseSection title="Rules">
         <p id="rules" className="mb-4 text-sm" style={muted}>
           STRICT rules fail MCP <code>check_violations</code> (input{" "}
-          <code>textArea</code>). Accepted rules come from Evgeny (t60u, t62u,
-          t68u); the rest are proposals for review.
+          <code>textArea</code>). Accepted rules come from (, , ); the rest are
+          proposals for review.
         </p>
         <div className="space-y-6">
           {rules.map((r) => (
@@ -721,7 +720,7 @@ export function TextAreaShowcase() {
               <p className="text-sm">{r.summary}</p>
               {r.rationale ? (
                 <p className="mt-1 text-xs" style={muted}>
-                  Why: {r.rationale}
+                  {r.rationale}
                 </p>
               ) : null}
               <div className="mt-3 grid gap-3 md:grid-cols-2">

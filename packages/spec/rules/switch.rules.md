@@ -4,12 +4,10 @@
 > Switch **styles** (size, colors, states, typography, motion) are not described here: they live in the tokens (`switch.*`) and `components.json`.
 > `packages/spec/examples/component-rules/switch.rules.json` is the machine mirror of this file for MCP `check_violations` and the docs showcase; `pnpm validate` fails if the two disagree.
 
-Status: accepted rules come from Evgeny (t62u): off / on, states like Button, no text in the component, sizes 16 / 20 / 24, theme-level high contrast and the motion tokens (the thumb moves with the emphasized easing). Everything marked **proposal** is derived and waits for review.
-
 ## When to use
 
 - A setting that takes effect at once (“Notifications”, “Dark mode”).
-- A row in a settings list with the text on the left and the switch on the right (proposal).
+- A row in a settings list with the text on the left and the switch on the right.
 
 ## When not to use
 
@@ -22,16 +20,16 @@ Status: accepted rules come from Evgeny (t62u): off / on, states like Button, no
 | Size | Use for | Avoid | Status |
 | --- | --- | --- | --- |
 | 16 | Dense rows with 11 px text. | Touch-first layouts. | proposal |
-| 20 | Default: settings rows with 13 px text. |  | proposal |
+| 20 | Default: settings rows with 13 px text. | | proposal |
 | 24 | Larger layouts with 15 px text, touch. | Dense tables. | proposal |
 
 ## Allowed
 
 - Apply the change as soon as the switch toggles.
-- Put the switch at the end of the row, aligned to the first line of the text (proposal).
+- Put the switch at the end of the row, aligned to the first line of the text.
 - Give every switch an accessible name.
-- The text that names a switch describes the setting, not the action (“Notifications”, not “Turn on notifications”) (proposal).
-- Do not add “On” / “Off” text next to the switch; the position and color carry the state, and the role announces it (proposal).
+- The text that names a switch describes the setting, not the action (“Notifications”, not “Turn on notifications”).
+- Do not add “On” / “Off” text next to the switch; the position and color carry the state, and the role announces it.
 
 ## Forbidden — STRICT (checked by MCP `check_violations`)
 
@@ -39,7 +37,7 @@ Status: accepted rules come from Evgeny (t62u): off / on, states like Button, no
 
 Switch has no text of its own, so every Switch gets aria-label or aria-labelledby that points at the visible text next to it.
 
-Why: Evgeny (t62u): the switch is without text. WCAG 4.1.2 needs a name for every control.
+: the switch is without text. WCAG 4.1.2 needs a name for every control.
 
 Correct — Named by the row text: `<Switch aria-labelledby="notif-label" />` next to “Notifications”.
 
@@ -47,10 +45,9 @@ Correct — Named by the row text: `<Switch aria-labelledby="notif-label" />` ne
 
 Switch size is 16, 20 or 24 only; match it to the text in the row (11 → 16, 13 → 20, 15 → 24, proposal pairing). Do not restyle it.
 
-Why: Evgeny (t62u): sizes 16 / 20 / 24.
+: sizes 16 / 20 / 24.
 
 Correct — 20 next to 13 px text: size="20" in a settings row.
-
 
 ## Recommendations
 
@@ -58,43 +55,29 @@ Correct — 20 next to 13 px text: size="20" in a settings row.
 
 Use Switch only when the change applies immediately; in a form with a submit button use Checkbox.
 
-Why: A switch looks like a physical toggle; users expect the effect at once (NN/g, Apple HIG).
+A switch looks like a physical toggle; users expect the effect at once (NN/g, Apple HIG).
 
 Correct — Instant setting: “Dark mode” switches the theme right away.
 
 ### `switch-off-contrast` — RECOMMENDATION · proposal
 
-The off track (neutral 150) is 1.5:1 against the page and the white thumb, below the 3:1 non-text contrast; the thumb shadow and the row text carry it. High contrast uses neutral 400 (3.7:1) and a harder shadow.
+The off track (neutral 150) is 1.5:1 against the page and the white thumb, below the 3:1 non-text contrast; the thumb shadow and the row text carry it.
 
-Why: WCAG 1.4.11 asks 3:1 for the parts needed to identify a control. Reported for review.
+
+WCAG 1.4.11 asks 3:1 for the parts needed to identify a control. Reported for review.
 
 Correct — Switch in a labeled row: Text on the left, switch on the right.
 
-### `switch-high-contrast-stroke` — RECOMMENDATION · proposal
-
-Proposal (from Evgeny's Checkbox / Radio high-contrast stroke, t70u): in high contrast the off track could get the same control stroke, fg.color.muted at 1.5 px inside the track, so all controls share one high-contrast outline. Not built yet; today high contrast only darkens the off track (neutral 400 / 500).
-
-Why: Consistency: Checkbox, Radio and TextField would share one high-contrast stroke. Waits for Evgeny.
-
-Correct — One HC stroke for all controls: Off track with a 1.5 px fg.color.muted stroke in high contrast.
-
-### `switch-high-contrast` — RECOMMENDATION · accepted
-
-When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.
-
-Why: Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode="high-contrast" or prefers-contrast: more). Switch has no own high-contrast switch: its tokens follow the role and theme values of the active mode.
-
-Correct — Set the mode once on the root: `data-theme="light" data-mode="high-contrast"` on the html element, and every component switches together.
-
 ### `switch-motion-tokens` — RECOMMENDATION · accepted
+
+Switch animates the track color with {motion.duration.fast} and {motion.easing.standard}, and the thumb slide with {motion.duration.base} and {motion.easing.emphasized}. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.
+
 
 Switch animates track color changes (standard easing), the thumb slide and the pressed stretch (emphasized easing) with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.
 
-Why: Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.
+: components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.
 
 Correct — Keep the built-in transitions: Use the component as is; it reads --gd-motion-* through its own tokens.
-
-
 ## Anti-patterns
 
 General:
@@ -109,8 +92,6 @@ By rule (see /docs/switch):
 - `switch-size-follows-text` (STRICT) — Custom size: A 32 px switch built with classes.
 - `switch-immediate` (RECOMMENDATION) — Switch in a form: “Accept terms” switch above a Submit button.
 - `switch-off-contrast` (RECOMMENDATION) — Lone off switch on gray: An off switch on a gray surface without text.
-- `switch-high-contrast-stroke` (RECOMMENDATION) — Per-component HC outlines: Each control picks its own HC border color and width.
-- `switch-high-contrast` (RECOMMENDATION) — A per-component contrast prop: Not rendered: Switch has no contrast prop, and local color overrides break the theme-level mode.
 - `switch-motion-tokens` (RECOMMENDATION) — A custom transition class: Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion.
 
 ## Agent instructions

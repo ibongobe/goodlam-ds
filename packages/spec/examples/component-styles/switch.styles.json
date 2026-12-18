@@ -1,0 +1,185 @@
+{
+  "$schema": "../../schemas/component-styles.schema.json",
+  "componentId": "switch",
+  "themes": ["light", "dark"],
+  "summary": "Switch animates the track color with {motion.duration.fast} and {motion.easing.standard}, and the thumb slide with {motion.duration.base} and {motion.easing.emphasized}. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+  "variants": {
+    "size": ["16", "20", "24"]
+  },
+  "sizes": ["16", "20", "24"],
+  "states": [
+    "default",
+    "hover",
+    "pressed",
+    "focus-visible",
+    "disabled",
+    "selected"
+  ],
+  "tokens": {
+    "switch.size.16.track.height": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "switch.size.16.track.width": {
+      "type": "dimension",
+      "light": "{size.28}"
+    },
+    "switch.size.16.thumb": {
+      "type": "dimension",
+      "light": "{size.12}"
+    },
+    "switch.size.16.thumb-pressed": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "switch.size.20.track.height": {
+      "type": "dimension",
+      "light": "{size.20}"
+    },
+    "switch.size.20.track.width": {
+      "type": "dimension",
+      "light": "{size.36}"
+    },
+    "switch.size.20.thumb": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "switch.size.20.thumb-pressed": {
+      "type": "dimension",
+      "light": "{size.20}"
+    },
+    "switch.size.24.track.height": {
+      "type": "dimension",
+      "light": "{size.24}"
+    },
+    "switch.size.24.track.width": {
+      "type": "dimension",
+      "light": "{size.44}"
+    },
+    "switch.size.24.thumb": {
+      "type": "dimension",
+      "light": "{size.20}"
+    },
+    "switch.size.24.thumb-pressed": {
+      "type": "dimension",
+      "light": "{size.24}"
+    },
+    "switch.track.padding": {
+      "type": "dimension",
+      "light": "{size.2}"
+    },
+    "switch.radius": {
+      "type": "dimension",
+      "light": "{radius.full}"
+    },
+    "switch.off.track": {
+      "type": "color",
+      "light": "{color.neutral.150}",
+      "dark": "{color.neutral.750}"
+    },
+    "switch.off.thumb": {
+      "type": "color",
+      "light": "{color.neutral.0}"
+    },
+    "switch.off.state-layer": {
+      "type": "color",
+      "light": "{color.neutral.500}",
+      "dark": "{color.neutral.0}"
+    },
+    "switch.on.track": {
+      "type": "color",
+      "light": "{color.neutral.975}",
+      "dark": "{color.neutral.0}"
+    },
+    "switch.on.thumb": {
+      "type": "color",
+      "light": "{color.neutral.0}",
+      "dark": "{color.neutral.975}"
+    },
+    "switch.on.state-layer": {
+      "type": "color",
+      "light": "{color.neutral.0}",
+      "dark": "{color.neutral.1000}"
+    },
+    "switch.thumb.shadow": {
+      "type": "shadow",
+      "light": "{shadow.drop.1}"
+    },
+    "switch.thumb.duration": {
+      "type": "duration",
+      "light": "{motion.duration.base}"
+    },
+    "switch.thumb.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.emphasized}"
+    },
+    "switch.state-layer.opacity.hover": {
+      "type": "number",
+      "light": "{state-layer.opacity.hover}"
+    },
+    "switch.state-layer.opacity.pressed": {
+      "type": "number",
+      "light": "{state-layer.opacity.pressed}"
+    },
+    "switch.focus.ring.inner.color": {
+      "type": "color",
+      "light": "{bg.color.index-0}"
+    },
+    "switch.focus.ring.inner.width": {
+      "type": "dimension",
+      "light": "{border-width.2}"
+    },
+    "switch.focus.ring.outer.color": {
+      "type": "color",
+      "light": "{brand.color.default}"
+    },
+    "switch.focus.ring.outer.width": {
+      "type": "dimension",
+      "light": "{border-width.2}"
+    },
+    "switch.disabled.off.track": {
+      "type": "color",
+      "light": "{color.neutral.100}",
+      "dark": "{color.neutral.850}"
+    },
+    "switch.disabled.on.track": {
+      "type": "color",
+      "light": "{color.neutral.300}",
+      "dark": "{color.neutral.700}"
+    },
+    "switch.disabled.thumb": {
+      "type": "color",
+      "light": "{color.neutral.0}",
+      "dark": "{color.neutral.600}"
+    },
+    "switch.transition.duration": {
+      "type": "duration",
+      "light": "{motion.duration.fast}"
+    },
+    "switch.transition.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.standard}"
+    }
+  },
+  "motion": {
+    "summary": "Switch animates the track color with {motion.duration.fast} and {motion.easing.standard}, and the thumb slide with {motion.duration.base} and {motion.easing.emphasized}. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": [],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "state",
+        "properties": ["background-color"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant color."
+      },
+      {
+        "phase": "state",
+        "properties": ["left", "width"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Thumb jumps, no slide."
+      }
+    ]
+  }
+}

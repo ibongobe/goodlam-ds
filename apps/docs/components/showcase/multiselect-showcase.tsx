@@ -33,7 +33,7 @@ import { ShowcaseSection } from "./ui";
 const doc = rulesDoc as unknown as RulesDoc;
 const PICKED = ["1", "3", "4", "6", "7"];
 
-/** Evgeny's reference (Figma node 113-1598): Label, world-pin icon, "Value, value2, val…", count 12, chevron, helper. */
+/** the reference (Figma node 113-1598): Label, world-pin icon, "Value, value2, val…", count 12, chevron, helper. */
 const REFERENCE = Array.from({ length: 14 }, (_, i) => ({
   id: String(i + 1),
   label: i === 0 ? "Value" : `value${i + 1}`,

@@ -111,6 +111,28 @@ describe("Select", () => {
     );
   });
 
+  it("pressing the chevron or the leading icon opens the list", () => {
+    const { unmount } = render(<Select label="Country" items={ITEMS} />);
+    const chevron = document.querySelector("[data-chevron]") as HTMLElement;
+    fireEvent.click(chevron);
+    expect(screen.getByRole("listbox")).toBeTruthy();
+    unmount();
+
+    render(
+      <Select
+        label="Country"
+        items={ITEMS}
+        iconBefore={
+          <svg data-testid="leading" viewBox="0 0 16 16" aria-hidden>
+            <circle cx="8" cy="8" r="6" />
+          </svg>
+        }
+      />,
+    );
+    fireEvent.click(screen.getByTestId("leading"));
+    expect(screen.getByRole("listbox")).toBeTruthy();
+  });
+
   it("hidden label keeps the name", () => {
     render(<Select label="Country" isLabelHidden items={ITEMS} />);
     expect(screen.getByRole("button", { name: /Country/ })).toBeTruthy();

@@ -59,24 +59,15 @@ export function comp(id: string): Comp {
 const MODES = [
   { theme: "light", mode: "base", title: "Light" },
   { theme: "dark", mode: "base", title: "Dark" },
-  { theme: "light", mode: "high-contrast", title: "Light · high contrast" },
-  { theme: "dark", mode: "high-contrast", title: "Dark · high contrast" },
 ] as const;
 
-/**
- * The same content in light, dark and both high-contrast modes. Each panel
- * sets data-theme / data-mode, exactly as an app sets them on its root.
- */
+/** The same content in light and dark. Each panel sets data-theme. */
 export function ModesPreview({ children }: { children: ReactNode }) {
   return (
-    <ShowcaseSection title="Themes and high contrast">
+    <ShowcaseSection title="Light and dark">
       <p className="mb-4 text-sm" style={muted}>
-        High contrast is a theme-level mode: set{" "}
-        <code>data-mode=&quot;high-contrast&quot;</code> (or let{" "}
-        <code>prefers-contrast: more</code> apply it) once on the root, and
-        every component switches to higher-contrast colors and harder shadows
-        through the role and theme tokens. There is no per-component contrast
-        prop.
+        v1 ships light and dark. Set <code>data-theme</code> once on the root
+        and every component follows the role tokens.
       </p>
       <div className="grid gap-3 md:grid-cols-2">
         {MODES.map((m) => (
@@ -110,7 +101,7 @@ export function StylesTable({ id }: { id: string }) {
       <p className="mb-3 text-sm" style={muted}>
         Every visual value is a <code>--gd-{id}-*</code> variable from the JSON
         tokens; the table is read from <code>components.json</code>{" "}
-        (tokenBindings). Status stays placeholder until Evgeny approves.
+        (tokenBindings).
       </p>
       <div className="max-h-[420px] overflow-auto">
         <table className="w-full text-left text-xs">
@@ -180,7 +171,7 @@ export function StatesTable({ id }: { id: string }) {
               <td className="py-1.5 pr-4">{s.description}</td>
               <td className="py-1.5">
                 <Badge tone={s.source.startsWith("evgeny") ? "ok" : "warn"}>
-                  {s.source.startsWith("evgeny") ? "Evgeny" : "derived"}
+                  {s.source.startsWith("evgeny") ? "" : "derived"}
                 </Badge>
               </td>
             </tr>
@@ -280,8 +271,7 @@ export function RulesSections({
       <ShowcaseSection title="Rules">
         <p id="rules" className="mb-4 text-sm" style={muted}>
           STRICT rules fail MCP <code>check_violations</code> (input{" "}
-          <code>component</code>). Accepted rules come from Evgeny; the rest are
-          proposals for review.
+          <code>component</code>). The line under each rule is the rationale.
         </p>
         <div className="space-y-6">
           {doc.groupRules.map((r) => (
@@ -293,7 +283,7 @@ export function RulesSections({
               <p className="text-sm">{r.summary}</p>
               {r.rationale ? (
                 <p className="mt-1 text-xs" style={muted}>
-                  Why: {r.rationale}
+                  {r.rationale}
                 </p>
               ) : null}
               <div className="mt-3 grid gap-3 md:grid-cols-2">

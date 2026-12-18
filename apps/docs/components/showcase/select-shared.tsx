@@ -81,14 +81,14 @@ export const COUNTRIES = [
 ];
 
 export const PLAYERS = [
-  { id: "1", label: "Анна Петрова", description: "Капитан" },
-  { id: "2", label: "Борис Смирнов" },
-  { id: "3", label: "Вера Ковалёва" },
-  { id: "4", label: "Глеб Орлов", description: "Запасной" },
-  { id: "5", label: "Дарья Лебедева" },
-  { id: "6", label: "Егор Волков" },
-  { id: "7", label: "Жанна Соколова" },
-  { id: "8", label: "Захар Морозов" },
+  { id: "1", label: "Anna Petrova", description: "Captain" },
+  { id: "2", label: "Boris Smirnov" },
+  { id: "3", label: "Vera Kovaleva" },
+  { id: "4", label: "Gleb Orlov", description: "Substitute" },
+  { id: "5", label: "Daria Lebedeva" },
+  { id: "6", label: "Egor Volkov" },
+  { id: "7", label: "Zhanna Sokolova" },
+  { id: "8", label: "Zakhar Morozov" },
 ];
 
 export function Caption({ children }: { children: ReactNode }) {

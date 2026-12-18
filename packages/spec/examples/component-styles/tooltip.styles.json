@@ -1,0 +1,206 @@
+{
+  "$schema": "../../schemas/component-styles.schema.json",
+  "componentId": "tooltip",
+  "themes": ["light", "dark"],
+  "summary": "Tooltip opens and closes with fade plus a short slide ({motion.duration.base} enter, {motion.duration.fast} exit, {motion.easing.emphasized}, distance {motion.distance.short}), preset tooltip. Plain tooltips are not interactive while they move. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+  "variants": {
+    "variant": ["plain", "rich"],
+    "placement": [
+      "top",
+      "top start",
+      "top end",
+      "bottom",
+      "bottom start",
+      "bottom end",
+      "left",
+      "left start",
+      "left end",
+      "right",
+      "right start",
+      "right end"
+    ]
+  },
+  "sizes": [],
+  "states": ["closed", "entering", "open", "exiting", "flipped"],
+  "tokens": {
+    "tooltip.font.family": {
+      "type": "fontFamily",
+      "light": "{typography.font.family.sans}"
+    },
+    "tooltip.offset": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "tooltip.collision-padding": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "tooltip.arrow.size": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "tooltip.arrow.inset": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "tooltip.transition.enter.duration": {
+      "type": "duration",
+      "light": "{motion.duration.fast}"
+    },
+    "tooltip.transition.exit.duration": {
+      "type": "duration",
+      "light": "{motion.duration.fast}"
+    },
+    "tooltip.transition.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.emphasized}"
+    },
+    "tooltip.transition.distance": {
+      "type": "dimension",
+      "light": "{motion.distance.short}"
+    },
+    "tooltip.plain.background.color": {
+      "type": "color",
+      "light": "{bg.color.inverse}"
+    },
+    "tooltip.plain.foreground.color": {
+      "type": "color",
+      "light": "{fg.color.inverse}"
+    },
+    "tooltip.plain.padding-block": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "tooltip.plain.padding-inline": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "tooltip.plain.border.radius": {
+      "type": "dimension",
+      "light": "{radius.6}"
+    },
+    "tooltip.plain.max-width": {
+      "type": "dimension",
+      "light": "{size.256}"
+    },
+    "tooltip.plain.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "tooltip.plain.font.weight": {
+      "type": "fontWeight",
+      "light": "{font.weight.medium}"
+    },
+    "tooltip.plain.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-small}"
+    },
+    "tooltip.plain.shadow": {
+      "type": "shadow",
+      "light": "{shadow.drop.2}"
+    },
+    "tooltip.rich.background.color": {
+      "type": "color",
+      "light": "{popover.background.color}"
+    },
+    "tooltip.rich.border.color": {
+      "type": "color",
+      "light": "{popover.border.color}"
+    },
+    "tooltip.rich.border.width": {
+      "type": "dimension",
+      "light": "{popover.border.width}"
+    },
+    "tooltip.rich.border.radius": {
+      "type": "dimension",
+      "light": "{radius.16}"
+    },
+    "tooltip.rich.shadow": {
+      "type": "shadow",
+      "light": "{popover.shadow}"
+    },
+    "tooltip.rich.padding": {
+      "type": "dimension",
+      "light": "{size.12}"
+    },
+    "tooltip.rich.min-width": {
+      "type": "dimension",
+      "light": "{size.192}"
+    },
+    "tooltip.rich.max-width": {
+      "type": "dimension",
+      "light": "{size.320}"
+    },
+    "tooltip.rich.gap": {
+      "type": "dimension",
+      "light": "{size.12}"
+    },
+    "tooltip.rich.media.border.radius": {
+      "type": "dimension",
+      "light": "{radius.4}"
+    },
+    "tooltip.rich.media.background.color": {
+      "type": "color",
+      "light": "{bg.color.index-2}"
+    },
+    "tooltip.rich.text.gap": {
+      "type": "dimension",
+      "light": "{label.gap}"
+    },
+    "tooltip.rich.title.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-secondary}"
+    },
+    "tooltip.rich.title.font.weight": {
+      "type": "fontWeight",
+      "light": "{label.title.font.weight}"
+    },
+    "tooltip.rich.title.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-secondary}"
+    },
+    "tooltip.rich.title.foreground.color": {
+      "type": "color",
+      "light": "{fg.color.default}"
+    },
+    "tooltip.rich.body.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-secondary}"
+    },
+    "tooltip.rich.body.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-secondary}"
+    },
+    "tooltip.rich.body.foreground.color": {
+      "type": "color",
+      "light": "{fg.color.secondary}"
+    },
+    "tooltip.rich.actions.gap": {
+      "type": "dimension",
+      "light": "{button.group.gap.32}"
+    }
+  },
+  "motion": {
+    "summary": "Tooltip opens and closes with fade plus a short slide ({motion.duration.base} enter, {motion.duration.fast} exit, {motion.easing.emphasized}, distance {motion.distance.short}), preset tooltip. Plain tooltips are not interactive while they move. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["tooltip"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "enter",
+        "properties": ["opacity", "translate"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Opacity only, no slide.",
+        "distance": "{motion.distance.short}"
+      },
+      {
+        "phase": "exit",
+        "properties": ["opacity", "translate"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Opacity only, no slide.",
+        "distance": "{motion.distance.short}"
+      }
+    ]
+  }
+}

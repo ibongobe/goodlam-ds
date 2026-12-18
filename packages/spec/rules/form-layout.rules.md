@@ -4,7 +4,7 @@
 > Component **styles** are not described here: they live in the tokens and `components.json`. The layout tokens are `form.gap.vertical`, `form.gap.row`, `form.gap.input-text`, `form.gap.actions` and `form.gap.section`.
 > `packages/spec/examples/component-rules/form-layout.rules.json` is the machine mirror of this file for MCP `check_violations` and the live showcase examples; `pnpm validate` fails if the two disagree.
 
-Status: accepted by Evgeny (t60u, t66u): **16 px** vertical between stacked inputs and text, measured between whole field blocks including helper text; the input + button row gap = the button group gap (8 px at 40); input + text in a row at least 16 px; last field to form actions 32 px; sections 32 px; a button in a row always aligns to the field box (STRICT). Everything marked **proposal** is derived and waits for his answers.
+Status: accepted by: **16 px** vertical between stacked inputs and text, measured between whole field blocks including helper text; the input + button row gap = the button group gap (8 px at 40); input + text in a row at least 16 px; last field to form actions 32 px; sections 32 px; a button in a row always aligns to the field box (STRICT). Everything marked **proposal** is derived and waits for his answers.
 
 ## When to use
 
@@ -25,7 +25,7 @@ Status: accepted by Evgeny (t60u, t66u): **16 px** vertical between stacked inpu
 | Vertical form: input → next input, input → text, text → input (whole field blocks, helper included) | 16 px | `form.gap.vertical` | accepted |
 | Input + button in a row | button group gap of the size: 8 px at 40 (48: 10) | `form.gap.row` = `button.group.gap.N` | accepted |
 | Input + text in a row | at least 16 px | `form.gap.input-text` | accepted |
-| Label → field, field → helper | 8 px, owned by the field | `text-field.gap` | from Evgeny's sample |
+| Label → field, field → helper | 8 px, owned by the field | `text-field.gap` | from the sample |
 | Last field → form actions | 32 px | `form.gap.actions` | accepted |
 | Form section → next section | 32 px | `form.gap.section` | accepted |
 
@@ -40,9 +40,12 @@ Status: accepted by Evgeny (t60u, t66u): **16 px** vertical between stacked inpu
 
 ### `form-layout-vertical-gap` — STRICT · accepted
 
+In a vertical form the space is 8 px from an input to the next input or to text, and from text to an input. Use the token form.gap.vertical (8 px) for every one of these gaps. The gap is measured between whole field blocks: label + field + helper text.
+
+
 In a vertical form the space is 16 px from an input to the next input or to text, and from text to an input. Use the token form.gap.vertical (16 px) for every one of these gaps. The gap is measured between whole field blocks: label + field + helper text.
 
-Why: Evgeny (t60u): in a form with several inputs stacked vertically, the spacing is 16 px from an input to the next input or to text, and from text to an input. t66u: the gap is measured between whole field blocks, including the helper text.
+: in a form with several inputs stacked vertically, the spacing is 16 px from an input to the next input or to text, and from text to an input.: the gap is measured between whole field blocks, including the helper text.
 
 Correct — Inputs and text 16 px apart: column, gap 16 px: field “Full name” · field “Work email” · text “We send the invoice to this address.” · field “Organization ID”
 
@@ -50,10 +53,9 @@ Correct — Inputs and text 16 px apart: column, gap 16 px: field “Full name�
 
 In a row, a button is always aligned with the field box (the bottom edge of the control), never with the label above it. Fields with and without labels in one row keep their boxes on one line.
 
-Why: Evgeny (t66u): mandatory, align by the field. A field with a label is taller than a button; centering the button on the whole field block would misalign the control edges.
+: mandatory, align by the field. A field with a label is taller than a button; centering the button on the whole field block would misalign the control edges.
 
 Correct — Button aligned to the field box: row, gap 8 px: field “Email” (size 40) · accent button “Subscribe” (size 40, rounded)
-
 
 ## Recommendations
 
@@ -61,7 +63,7 @@ Correct — Button aligned to the field box: row, gap 8 px: field “Email” (s
 
 An input and a button in one row are separated by the button group gap of their size (form.gap.row = button.group.gap.N): 8 px at size 40 (48: 10, 44 and 36: 8, 32 and 28: 6). Use the same size for both.
 
-Why: Evgeny (t66u, confirmed t69u): the row gap is the button group gap, and it stays 8 px at size 40 to keep the spacing grids intact (10 is the gap of 48 px button groups).
+: the row gap is the button group gap, and it stays 8 px at size 40 to keep the spacing grids intact (10 is the gap of 48 px button groups).
 
 Correct — Field and button in a row, 8 px apart at size 40: row, gap 8 px: field “Email” (size 40) · accent button “Subscribe” (size 40, rounded)
 
@@ -69,7 +71,7 @@ Correct — Field and button in a row, 8 px apart at size 40: row, gap 8 px: fie
 
 Text next to an input in one row (a unit, a connector word such as “to”) sits at least 16 px from the field (form.gap.input-text, 16 px).
 
-Why: Evgeny (t66u): for input + text in a row, increase the minimum to 16 px.
+: for input + text in a row, increase the minimum to 16 px.
 
 Correct — Price range: field, text, field, 16 px apart: row, gap 16 px: field “From” (size 40) · text “to” · field “To” (size 40)
 
@@ -77,7 +79,7 @@ Correct — Price range: field, text, field, 16 px apart: row, gap 16 px: field 
 
 Do not add margin between a field and its own label or helper. The TextField owns that spacing (text-field.gap, 8 px).
 
-Why: text-field.gap comes from Evgeny's sample. A second margin on top of it breaks the 16 px form rhythm (proposal).
+text-field.gap comes from the sample. A second margin on top of it breaks the 16 px form rhythm.
 
 Correct — Label and helper spaced by the field: column, gap 16 px: field “Work email” · field “Phone”
 
@@ -85,7 +87,7 @@ Correct — Label and helper spaced by the field: column, gap 16 px: field “Wo
 
 Form actions (submit, cancel) sit below the last field, 32 px from its whole block (form.gap.actions, 32 px), in a row with the button group gap. Use one size for all fields and buttons in the form.
 
-Why: Evgeny (t66u): last field to form actions = 32 px.
+: last field to form actions = 32 px.
 
 Correct — Buttons 32 px below the last field: column, gap 32 px: field “Full name” · field “Work email” · accent button “Save” (size 40, rounded)
 
@@ -93,18 +95,9 @@ Correct — Buttons 32 px below the last field: column, gap 32 px: field “Full
 
 Separate sections of a long form (for example “Profile” and “Billing”) with a larger gap than 16 px: 32 px (form.gap.section), with the section title above its inputs.
 
-Why: Evgeny (t66u): gap between form sections = 32 px.
+: gap between form sections = 32 px.
 
 Correct — Two sections, 32 px apart: column, gap 32 px: field “Full name” · field “Card number”
-
-### `form-layout-high-contrast` — RECOMMENDATION · proposal
-
-When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows. A form keeps the same gaps in high contrast; do not add colors, borders or shadows to a form to compensate.
-
-Why: Evgeny (t60u): high contrast is a theme-level accessibility mode. Components switch through theme tokens; spacing does not change with it. That the gaps stay the same is derived (proposal).
-
-Correct — Same 16 px gaps in the HC theme; fields switch by themselves: column, gap 16 px: field “Full name” · field “Work email” · text “We send the invoice to this address.”
-
 
 ## Anti-patterns
 
@@ -116,13 +109,12 @@ General:
 
 By rule (live examples on /docs/form-layout):
 
-- `form-layout-vertical-gap` (STRICT) — Mixed gaps: 8, 24 and 16: column, gap 24 px: field “Full name” · field “Work email” · text “We send the invoice to this address.” · field “Organization ID”
+- `form-layout-vertical-gap` (STRICT) — Mixed gaps: 4, 24 and 12: column, gap 24 px: field “Full name” · field “Work email” · text “We send the invoice to this address.” · field “Organization ID”
 - `form-layout-row-gap` (RECOMMENDATION) — Row with a 24 px gap: row, gap 24 px: field “Email” (size 40) · accent button “Subscribe” (size 40, rounded)
 - `form-layout-input-text-row` (RECOMMENDATION) — Text glued to the field (8 px or less): row, gap 8 px: field “From” (size 40) · text “to” · field “To” (size 40)
 - `form-layout-label-gap-owned-by-field` (RECOMMENDATION) — Extra margin pushing the label away from the field: Not rendered: a wrapper class that adds margin between the label and the field overrides the component spacing.
 - `form-layout-actions-after-fields` (RECOMMENDATION) — Buttons stuck to the last field: column, gap 4 px: field “Full name” · field “Work email” · accent button “Save” (size 40, rounded)
 - `form-layout-section-gap` (RECOMMENDATION) — Sections with the same 16 px gap as inputs: column, gap 16 px: field “Full name” · field “Card number”
-- `form-layout-high-contrast` (RECOMMENDATION) — A hand-made border or shadow on a form block to look high contrast: Not rendered: the theme (data-mode=high-contrast) already changes the component colors and shadows; per-form overrides break the token contract.
 - `form-layout-row-alignment` (STRICT) — Button centered on label + field + helper: Not rendered: align-items center on a row with a labeled field moves the button up and off the field box.
 
 ## Agent instructions
@@ -140,3 +132,9 @@ Must not:
 Stop and ask when:
 - The layout needs a gap that is not one of the form.gap.* values.
 - The layout is not a form (cards, page grids): there are no layout rules for it yet.
+
+### `form-layout-motion` — RECOMMENDATION · accepted
+
+Form layout does not animate gaps. Fields, checks, and buttons inside a form use their own motion rules. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.
+
+A shared motion scale keeps every control on the same clock. A local duration or a bounce easing makes one component feel like a different kit, and it ignores reduced motion.

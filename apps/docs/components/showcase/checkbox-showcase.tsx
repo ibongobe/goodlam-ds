@@ -71,11 +71,10 @@ export function CheckboxShowcase() {
       <ShowcaseSection title="Contrast">
         <p className="text-sm" style={muted}>
           Selected fill vs page and white mark vs fill reach 3:1 in every mode.
-          The unselected stroke is the TextField stroke (bg.color.index-4,
-          Evgeny t70u): 1.2:1 in light and 1.4:1 in dark, below the 3:1 non-text
-          requirement. In high contrast the stroke is just darker
-          (fg.color.muted) and 1.5 px: 7.8:1 and 8.4:1. Always show the item
-          text next to the control.
+          The unselected stroke is the TextField stroke (bg.color.index-4, ):
+          1.2:1 in light and 1.4:1 in dark, below the 3:1 non-text requirement.
+          In the theme the stroke is just darker (fg.color.muted) and 1.5 px:
+          7.8:1 and 8.4:1. Always show the item text next to the control.
         </p>
       </ShowcaseSection>
       <StylesTable id="checkbox" />
@@ -122,9 +121,9 @@ export function CheckboxShowcase() {
       <PropsTable
         rows={[
           ["children", "ReactNode", "—", "Item text (Figma: Label)."],
-          ["size", '"11" | "13" | "15"', '"13"', "Tied to the text (t62u)."],
+          ["size", '"11" | "13" | "15"', '"13"', "Tied to the text."],
           ["isSelected / defaultSelected", "boolean", "—", "Checked."],
-          ["isIndeterminate", "boolean", "false", "Dash mark (t62u)."],
+          ["isIndeterminate", "boolean", "false", "Dash mark."],
           ["isDisabled / isInvalid", "boolean", "false", "Disabled / invalid."],
           [
             "CheckboxGroup label / description / size / orientation",

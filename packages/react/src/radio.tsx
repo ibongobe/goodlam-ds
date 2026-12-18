@@ -35,7 +35,7 @@ export const radio = tv({
       "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-(--gd-radio-radius) border-solid border-(length:--gd-radio-border-width)",
       "border-(--gd-radio-unchecked-border) bg-(--gd-radio-unchecked-background) text-(--gd-radio-checked-mark)",
       "transition-[background-color,border-color,box-shadow,scale] duration-(--gd-radio-transition-duration) ease-(--gd-radio-transition-easing)",
-      "group-data-pressed:scale-(--gd-radio-pressed-scale)",
+      "group-data-pressed:scale-(--gd-radio-pressed-scale) motion-reduce:transform-none group-data-[motion=reduce]/motion:transform-none",
       "group-data-selected:border-(--gd-radio-checked-background) group-data-selected:bg-(--gd-radio-checked-background)",
       "group-data-invalid:border-(--gd-radio-invalid-border)",
       "group-data-invalid:group-data-selected:border-(--gd-radio-invalid-checked-background) group-data-invalid:group-data-selected:bg-(--gd-radio-invalid-checked-background)",

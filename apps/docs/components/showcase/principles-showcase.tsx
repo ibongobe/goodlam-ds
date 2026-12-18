@@ -14,7 +14,7 @@ const MUST = [
 const MUST_NOT = [
   "Do not invent tokens, colors, type sizes, copy, or component states that are not in the source of truth.",
   "Do not alias a component token to a base token.",
-  "Do not treat high contrast, questionable palette steps, or placeholder control paddings as final.",
+  "Do not treat the theme, questionable palette steps, or placeholder control paddings as final.",
   "Do not “fix” muddy colors or rewrite Figma tables to fit a formula.",
   "Do not add brand.color.hover (explicitly not needed at this foundation stage).",
   "Do not silently copy rules from the separate Antislop product.",
@@ -29,8 +29,8 @@ export function PrinciplesShowcase() {
         style={{ color: "var(--gd-fg-color-secondary)" }}
       >
         Authoritative text lives in the repo-root DESIGN.md. The lists below
-        match that file. Still open: questionable palette steps, the
-        high-contrast draft, and placeholder control metrics.
+        match that file. Still open: questionable palette steps, the theme
+        draft, and placeholder control metrics.
       </p>
       <h3 className="mb-2 text-base font-semibold">Must</h3>
       <ul className="mb-6 space-y-2">

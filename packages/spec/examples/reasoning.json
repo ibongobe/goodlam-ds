@@ -37,9 +37,9 @@
     {
       "id": "layering-components-base-or-role-2026-12-03",
       "status": "accepted",
-      "summary": "Decision change 2026-12-03 (t27u, clarified t28u): components alias base or role; scenarios and screens never use base directly.",
+      "summary": "Decision change 2026-12-03: components alias base or role; scenarios and screens never use base directly.",
       "decision": "Layers: base holds all primitives. Role holds scenario tokens (backgrounds, foregrounds, brand) and aliases base or typography. Component tokens alias base or role (or other component tokens) and never hold raw values. Scenarios and screens use components or role tokens only, never base. Figma mirrors this with three collections: base, role, components (components hidden from publishing). Role and components have modes light, dark, light-high-contrast, dark-high-contrast.",
-      "rationale": "Evgeny (t27u, t28u): one unbreakable logic. Components may inherit base or role under the hood; the real constraint is on consumers: a designer or agent building a scenario picks a component or a role token, never a base primitive. This replaces the earlier rule (t13u/t16u) that components alias role only and never base, which forced proxy tokens such as control.size.*.",
+      "rationale": ": one unbreakable logic. Components may inherit base or role under the hood; the real constraint is on consumers: a designer or agent building a scenario picks a component or a role token, never a base primitive. This replaces the earlier rule that components alias role only and never base, which forced proxy tokens such as control.size.*.",
       "appliesTo": [
         "tokens.layers.component",
         "tokens.layers.role",
@@ -60,7 +60,7 @@
       "status": "accepted",
       "summary": "The black Button is the accent variant; there is no primary color before components.",
       "decision": "Rename button.primary.* to button.accent.* and variant primary to accent. A green brand button comes later as a brand variant. Button has no border: no stroke and no border-width token.",
-      "rationale": "Evgeny (t27u): do not define a primary color ahead of components; the black button is the accent button.",
+      "rationale": ": do not define a primary color ahead of components; the black button is the accent button.",
       "appliesTo": [
         "tokens.layers.component.button",
         "components.button",
@@ -71,9 +71,9 @@
     {
       "id": "typography-layer-and-adaptive-roles-2026-12-03",
       "status": "accepted",
-      "summary": "Typography is its own layer and Figma collection; only display and heading roles adapt (t29u, 2026-12-03).",
+      "summary": "Typography is its own layer and Figma collection; only display and heading roles adapt.",
       "decision": "New layer `typography` (tokens/typography.tokens.json) holds typography.size, typography.line-height, typography.gap and letter-spacing, moved out of role and base. Figma collection `typography` has modes desktop, tablet, mobile. Display and heading roles differ per mode; body roles (including note and description) have the same value in all modes. Components may alias base, role, or typography; role may alias typography; scenarios use components, role, or typography, never base. Figma text styles are created for every text.style composite and bound to variables.",
-      "rationale": "Evgeny (t29u): adaptivity is a property of headings only; body text stays fixed, so control fonts (Button) do not change by viewport.",
+      "rationale": ": adaptivity is a property of headings only; body text stays fixed, so control fonts (Button) do not change by viewport.",
       "appliesTo": [
         "tokens.layers.typography",
         "tokens.collections",
@@ -86,9 +86,9 @@
     {
       "id": "state-layer-and-dark-accent-2026-12-03",
       "status": "accepted",
-      "summary": "Accent hover and pressed use a shared state-layer overlay; dark accent default, hover and pressed are one palette step lighter (t31u, 2026-12-03).",
+      "summary": "Accent hover and pressed use a shared state-layer overlay; dark accent default, hover and pressed are one palette step lighter.",
       "decision": "Hover and pressed are not solid off-palette fills. A state-layer sits on the default fill. Overlay color comes from the palette (accent: color.neutral.0 in light, color.neutral.1000 in dark). Overlay opacity uses existing opacity-scale steps: hover 13, pressed 18 (stronger). Shared role tokens state-layer.opacity.hover and state-layer.opacity.pressed are reused by later variants such as secondary. In dark, button.accent.background.color.default moves one palette step lighter (neutral.25 → neutral.0) so default, hover and pressed all read lighter; disabled and skeleton stay on their previous dark values. Loading and skeleton still hide content with a raw layer opacity of 0, not a token. The Figma spinner stays static; a gradient spinner is implemented in code.",
-      "rationale": "Evgeny (t31u): use only variables or a mask layer with opacity, the same mechanism future secondary buttons will use; in the dark theme make default, hover and pressed half a tone lighter except disabled and skeleton; no opacity token for hiding loading/skeleton content; Figma spinner can stay static, code will do the gradient spinner.",
+      "rationale": ": use only variables or a mask layer with opacity, the same mechanism future secondary buttons will use; in the dark theme make default, hover and pressed half a tone lighter except disabled and skeleton; no opacity token for hiding loading/skeleton content; Figma spinner can stay static, code will do the gradient spinner.",
       "appliesTo": [
         "tokens.layers.role",
         "tokens.layers.component",
@@ -102,18 +102,18 @@
     {
       "id": "button-types-2026-12-03",
       "status": "accepted",
-      "summary": "Button types primary, accent, secondary, outline, danger, ghost (t32u/t33u).",
+      "summary": "Button types primary, accent, secondary, outline, danger, ghost.",
       "decision": "Type axis in the Figma Button set: Accent, Primary, Secondary, Outline, Danger, Ghost, each with 6 sizes and 7 states (252 variants). Hover and pressed use the shared state-layer overlay (0.13/0.18) with a per-type overlay color from the palette. Primary uses brand.color.default and fg.color.on-brand (contrast computed by applyBrand). Outline uses border-width.1 with border color tokens. Danger uses color.red. Disabled and skeleton alias accent for every type. Focus ring tokens alias accent's.",
-      "rationale": "Evgeny (t32u, t33u): add these variations from frame 36:6459. Only default states were drawn in the frame; hover, pressed, disabled values were read from his library variants and mapped to the nearest palette step; loading, skeleton and focus are derived from accent.",
+      "rationale": ": add these variations from frame 36:6459. Only default states were drawn in the frame; hover, pressed, disabled values were read from his library variants and mapped to the nearest palette step; loading, skeleton and focus are derived from accent.",
       "appliesTo": ["tokens.layers.component", "figma", "components.json"],
       "notes": "Date: 2026-12-03."
     },
     {
-      "id": "button-t34u-2026-12-03",
+      "id": "button--2026-12-03",
       "status": "accepted",
-      "summary": "Button t34u: double focus ring kept, systemic text contrast, systemic dark pressed, destructive renamed to danger, React Button, group rules.",
+      "summary": "Button: double focus ring kept, systemic text contrast, systemic dark pressed, destructive renamed to danger, React Button, group rules.",
       "decision": "Focus stays the double ring. Rule text-on-tinted-fill-aa: label text over a tinted fill (and over the hover/pressed overlay composite) must reach WCAG AA 4.5:1 in every theme and mode; the nearest same-hue palette step that passes is chosen (darker in light, lighter in dark) and checked by packages/tokens/tests/button-contrast.test.ts. Applied: danger label red.600 (light) / red.300 (dark); dark-high-contrast secondary label neutral.25. Dark pressed uses the same state-layer overlay approach as light (pressed is the stronger opacity step of the same color). Destructive renamed to danger in Figma, tokens, components.json, React and docs. Group gap tokens button.group.gap.N: 40 → size.8 (given), others height × 0.2 rounded to the nearest 2 px step. Group rules live in component-rules/button.rules.json; STRICT ones are checked by MCP check_violations (group input).",
-      "rationale": "Evgeny (t34u): double ring; make contrast and pressed systemic; rename to danger; build the React component and showcase; one primary OR accent per group, companions only outline/secondary/ghost, one non-emphasis style per group (strict). The remaining rules are derived from UX heuristics and stay proposals.",
+      "rationale": ": double ring; make contrast and pressed systemic; rename to danger; build the React component and showcase; one primary OR accent per group, companions only outline/secondary/ghost, one non-emphasis style per group (strict). The remaining rules are derived from UX heuristics and stay proposals.",
       "appliesTo": [
         "tokens.layers.component",
         "figma",
@@ -128,49 +128,49 @@
     {
       "id": "button-icon-only-allowed-2026-12-03",
       "status": "accepted",
-      "summary": "Icon-only buttons are fully allowed; the invented rule button-icon-only-needs-label was removed (t43u).",
+      "summary": "Icon-only buttons are fully allowed; the invented rule button-icon-only-needs-label was removed.",
       "decision": "Removed button-icon-only-needs-label from button.rules.json (group rule and prohibition), the related Do item, the generated MD and /rules download, the showcase, and MCP check_violations. aria-label for icon-only buttons stays an accessibility requirement of the React component, documented only in the props table.",
-      "rationale": "Evgeny (t43u): there is no rule against icon-only buttons; it was invented.",
+      "rationale": ": there is no rule against icon-only buttons; it was invented.",
       "appliesTo": ["component-rules", "mcp", "docs"],
       "notes": "Date: 2026-12-03."
     },
     {
       "id": "button-rules-md-source-2026-12-03",
       "status": "accepted",
-      "summary": "Agent rules MD is the source of truth for button placement rules; JSON describes styles only (t44u).",
+      "summary": "Agent rules MD is the source of truth for button placement rules; JSON describes styles only.",
       "decision": "packages/spec/rules/button.rules.md is hand-maintained and served at /rules/button.rules.md. component-rules/button.rules.json stays as its machine mirror for MCP check_violations and the showcase examples; pnpm validate checks they agree. The MD generator was removed. Tokens and components.json hold styles only. button-group-same-size is accepted as STRICT.",
-      "rationale": "Evgeny (t44u): JSON describes only button styles; the agent rules MD holds what is allowed and forbidden plus anti-patterns; buttons in a group use one size (strict).",
+      "rationale": ": JSON describes only button styles; the agent rules MD holds what is allowed and forbidden plus anti-patterns; buttons in a group use one size (strict).",
       "appliesTo": ["component-rules", "docs", "mcp"],
       "notes": "Date: 2026-12-03."
     },
     {
       "id": "icons-tabler-2026-12-04",
       "status": "accepted",
-      "summary": "Tabler Icons (@tabler/icons-react) is the icon set (t46u).",
+      "summary": "Tabler Icons (@tabler/icons-react) is the icon set.",
       "decision": "Component icon slots (for example Button iconBefore / iconAfter) are filled with Tabler icons. @tabler/icons-react is an optional peer dependency of @goodlam/react: icon slots accept any React node, so the library is not bundled into components and consumers install it only when they use icons. The docs showcase uses Tabler instead of lucide-react. Recorded in components.json (top-level icons).",
-      "rationale": "Evgeny (t46u): \"Иконки tabler возьми\". Optional peer keeps the Button bundle unchanged and avoids forcing an icon library on consumers who do not use icons.",
+      "rationale": ": \" tabler \". Optional peer keeps the Button bundle unchanged and avoids forcing an icon library on consumers who do not use icons.",
       "appliesTo": ["components.json", "@goodlam/react", "docs"],
       "notes": "Date: 2026-12-04."
     },
     {
       "id": "button-default-size-48-2026-12-04",
       "status": "deprecated",
-      "summary": "Default Button size 48 (t46u) was superseded by t47u: the default is 40.",
-      "decision": "t46u set the React Button default size from 40 to 48 to match components.json. t47u supersedes that: the default is 40 in React, components.json, and generated components.ts. pnpm validate still checks that React default props match components.json.",
-      "rationale": "Evgeny (t46u) chose 48. Evgeny (t47u): \"Давай 40 тогда\". The default is 40.",
+      "summary": "Default Button size 48 was superseded by: the default is 40.",
+      "decision": " set the React Button default size from 40 to 48 to match components.json. supersedes that: the default is 40 in React, components.json, and generated components.ts. pnpm validate still checks that React default props match components.json.",
+      "rationale": " chose 48.: \" 40 \". The default is 40.",
       "appliesTo": [
         "@goodlam/react",
         "components.json",
         "packages/spec/scripts/validate.mjs"
       ],
-      "notes": "Date: 2026-12-04. Superseded by t47u (default 40)."
+      "notes": "Date: 2026-12-04. Superseded by (default 40)."
     },
     {
       "id": "strict-proposal-rules-binding-2026-12-04",
       "status": "accepted",
-      "summary": "STRICT rules are binding errors even when their status is proposal (t46u).",
+      "summary": "STRICT rules are binding errors even when their status is proposal.",
       "decision": "A rule with class STRICT is enforced as an error regardless of status (accepted or proposal). RECOMMENDATION rules with status proposal stay advice until confirmed. MCP check_violations keeps returning severity error for STRICT rules.",
-      "rationale": "Evgeny (t46u): \"Ошибкой\".",
+      "rationale": ": \"\".",
       "appliesTo": [
         "component-rules",
         "AGENTS.md",
@@ -182,32 +182,32 @@
     {
       "id": "distribution-npm-2026-12-04",
       "status": "accepted",
-      "summary": "Goodlam DS packages are distributed via npm (t46u).",
+      "summary": "Goodlam DS packages are distributed via npm.",
       "decision": "@goodlam/spec, @goodlam/tokens, @goodlam/react, and @goodlam/mcp are prepared for npm (publishable metadata, initial version 0.1.0, Changesets). Publishing itself waits for an explicit yes.",
-      "rationale": "Evgeny (t46u): \"Нпм раздаем\".",
+      "rationale": ": \" \".",
       "appliesTo": ["packages", "release"],
       "notes": "Date: 2026-12-04."
     },
     {
       "id": "button-default-size-40-2026-12-04",
       "status": "accepted",
-      "summary": "Default Button size is 40 (t47u).",
-      "decision": "The React Button default size is 40, matching components.json variants.size.default and generated components.ts defaultButtonSize. The button.rules.md size-40 row (\"Default size for desktop forms, dialogs, and page actions\") is accepted, not a proposal. Token binding statuses in components.json stay placeholder until Evgeny approves them one by one.",
-      "rationale": "Evgeny (t47u): \"Давай 40 тогда\".",
+      "summary": "Default Button size is 40.",
+      "decision": "The React Button default size is 40, matching components.json variants.size.default and generated components.ts defaultButtonSize. The button.rules.md size-40 row (\"Default size for desktop forms, dialogs, and page actions\") is accepted, not a proposal. Token binding statuses in components.json stay placeholder until approves them one by one.",
+      "rationale": ": \" 40 \".",
       "appliesTo": [
         "@goodlam/react",
         "components.json",
         "packages/spec/rules/button.rules.md",
         "packages/spec/scripts/validate.mjs"
       ],
-      "notes": "Date: 2026-12-04. Supersedes button-default-size-48-2026-12-04 (t46u)."
+      "notes": "Date: 2026-12-04. Supersedes button-default-size-48-2026-12-04."
     },
     {
       "id": "aqua-brand-bg-fg-roles-2026-12-08",
       "status": "accepted",
-      "summary": "Brand is Aqua; role groups bg/fg; fixed colors; font tokens moved to typography (t54u, t56u).",
-      "decision": "brand.color.default aliases color.aqua.500 (#00a3b2) from the Figma palette; base color.green.* replaced with the palette green (500 #00cc3d). Role groups renamed background.* -> bg.* (layout and flow backgrounds) and text.color.* -> fg.* (text and icons). Added fg.color.brand and fixed.color.dark / fixed.color.light (neutral 1000 / 0, same in every theme and mode; confirmed t58u). text.font.* -> typography.font.* and text.style.* -> typography.style.* moved to the typography layer (confirmed t58u). Secondary button fill is translucent: neutral 500 with alpha (t56u).",
-      "rationale": "Evgeny (t54u, t55u, t56u); confirmations t58u.",
+      "summary": "Brand is Aqua; role groups bg/fg; fixed colors; font tokens moved to typography.",
+      "decision": "brand.color.default aliases color.aqua.500 (#00a3b2) from the Figma palette; base color.green.* replaced with the palette green (500 #00cc3d). Role groups renamed background.* -> bg.* (layout and flow backgrounds) and text.color.* -> fg.* (text and icons). Added fg.color.brand and fixed.color.dark / fixed.color.light (neutral 1000 / 0, same in every theme and mode; confirmed ). text.font.* -> typography.font.* and text.style.* -> typography.style.* moved to the typography layer (confirmed ). Secondary button fill is translucent: neutral 500 with alpha.",
+      "rationale": "; confirmations.",
       "appliesTo": [
         "tokens.layers.base",
         "tokens.layers.role",
@@ -220,18 +220,18 @@
     {
       "id": "brand-button-fixed-white-2026-12-08",
       "status": "accepted",
-      "summary": "Brand (primary) button label, icons and spinner are fixed white (t57u).",
-      "decision": "button.primary.foreground.color.default and button.primary.spinner.color.default use fixed.color.light (#ffffff) in every theme and state where the label is shown. This replaces the automatic black/white on-brand choice (fg.color.on-brand) for brand buttons. Disabled and skeleton keep the shared disabled colors. Trade-off accepted by Evgeny: white on Aqua 500 is 3.05:1, below WCAG AA 4.5:1 for normal text (passes 3:1 for large text and UI graphics). In dark themes the white hover/pressed state-layer lowers it to about 2.65:1 / 2.5:1.",
-      "rationale": "Evgeny (t57u, confirmed t58u): the text, icons and spinner of brand buttons are fixed white.",
+      "summary": "Brand (primary) button label, icons and spinner are fixed white.",
+      "decision": "button.primary.foreground.color.default and button.primary.spinner.color.default use fixed.color.light (#ffffff) in every theme and state where the label is shown. This replaces the automatic black/white on-brand choice (fg.color.on-brand) for brand buttons. Disabled and skeleton keep the shared disabled colors. Trade-off accepted by: white on Aqua 500 is 3.05:1, below WCAG AA 4.5:1 for normal text (passes 3:1 for large text and UI graphics). In dark themes the white hover/pressed state-layer lowers it to about 2.65:1 / 2.5:1.",
+      "rationale": ": the text, icons and spinner of brand buttons are fixed white.",
       "appliesTo": ["tokens.layers.component", "figma", "@goodlam/react"],
       "notes": "Date: 2026-12-08."
     },
     {
       "id": "cooler-neutral-a-fg-brand-aqua-600-2026-12-08",
       "status": "accepted",
-      "summary": "Cooler neutral option A (base #646670); fg.color.brand = aqua 600 (t58u).",
+      "summary": "Cooler neutral option A (base #646670); fg.color.brand = aqua 600.",
       "decision": "The whole neutral scale is rebuilt as white/black overlays of Neutral Basic #646670 (option A, slightly cooler), in Figma variables and JSON. neutral-alpha primitives use #646670. Secondary alphas recomputed against the new solid equivalents: light 15%, dark 30% (was 32%), dark high contrast 40%. fg.color.brand aliases color.aqua.600 (#00828e, 4.58:1 on white) instead of brand.color.default.",
-      "rationale": "Evgeny (t58u): picked option A; fg.color.brand = aqua 600.",
+      "rationale": ": picked option A; fg.color.brand = aqua 600.",
       "appliesTo": [
         "tokens.layers.base",
         "tokens.layers.role",
@@ -243,9 +243,9 @@
     {
       "id": "body-13-type-scale-2026-12-08",
       "status": "proposal",
-      "summary": "PROPOSAL: Body text 13 px; body type steps and line heights rebuilt around it (t59u).",
-      "decision": "typography.size.body-secondary = 13 px (Evgeny). Other body steps: micro 10→9, small 12→11, primary 16→15, marketing 18→17 (the 2 px spacing between roles and the 13/14 ratio give the same numbers). Line heights from the documented lh rule (interpolate the lh/size ratio, round to 2 px under 20 px): micro 16→14, the others unchanged (18, 20, 22, 24). Body gaps unchanged. Odd sizes live in base font.size.{9,11,13,15,17}, not on the spacing size scale. Display and heading roles unchanged. Font family Inter everywhere (it already was in tokens; the docs now force the loaded next/font Inter into --gd-font-family-sans).",
-      "rationale": "Evgeny (t59u): \"боди начертание вместо 14 сделай 13 и перестрой везде сетки размерные относительно этого размера\", \"фон фемили везде давай inter\". Only 13 px and Inter are stated; the other steps are derived and wait for review.",
+      "summary": "PROPOSAL: Body text 13 px; body type steps and line heights rebuilt around it.",
+      "decision": "typography.size.body-secondary = 13 px . Other body steps: micro 10→9, small 12→11, primary 16→15, marketing 18→17 (the 2 px spacing between roles and the 13/14 ratio give the same numbers). Line heights from the documented lh rule (interpolate the lh/size ratio, round to 2 px under 20 px): micro 16→14, the others unchanged (18, 20, 22, 24). Body gaps unchanged. Odd sizes live in base font.size.{9,11,13,15,17}, not on the spacing size scale. Display and heading roles unchanged. Font family Inter everywhere (it already was in tokens; the docs now force the loaded next/font Inter into --gd-font-family-sans).",
+      "rationale": ": \" 14 13 \", \" inter\". Only 13 px and Inter are stated; the other steps are derived and.",
       "appliesTo": [
         "tokens.layers.base",
         "tokens.layers.typography",
@@ -257,9 +257,9 @@
     {
       "id": "size-scale-text-icon-2026-12-08",
       "status": "proposal",
-      "summary": "PROPOSAL: Shared size table for Button and TextField: size → text → icon → padding → radius (t59u).",
-      "decision": "components.json sizeScale. 13 px text pairs with an 18 px icon (accepted); 11 → 16 and 15 → 20 keep the ratio (proposal). Button icons: 48/44 22→20, 40/36 20→18, 32 18, 28 16. Button paddings and gaps follow the height and did not change. TextField sizes = Button heights; 40 = sample (padding 10, text padding 6, radius 12); other sizes step like Button (padding 12/12/10/8/8/6, text padding 6/6/6/4/4/4); radius = height × 0.3 rounded to the nearest radius step (14/14/12/10/10/8; radius.14 filled). Button shape=rounded uses the same radii. pnpm validate checks the tokens against the table; MCP get_component_rules returns it.",
-      "rationale": "Evgeny (t59u): \"К шрифту 13pt подходит 18px иконка, это нужно зашить в файл с правилами и зависимости размеров\", \"добавь уже разных размеров таких же как кнопки меняя размерности паддингов размеров и скруглений\", \"вариант кнопки не полностью скругленной а такие же скругления как у инпутов\".",
+      "summary": "PROPOSAL: Shared size table for Button and TextField: size → text → icon → padding → radius.",
+      "decision": "components.json sizeScale. 13 px text pairs with an 18 px icon (accepted); 11 → 16 and 15 → 20 keep the ratio. Button icons: 48/44 22→20, 40/36 20→18, 32 18, 28 16. Button paddings and gaps follow the height and did not change. TextField sizes = Button heights; 40 = sample (padding 10, text padding 6, radius 12); other sizes step like Button (padding 12/12/10/8/8/6, text padding 6/6/6/4/4/4); radius = height × 0.3 rounded to the nearest radius step (14/14/12/10/10/8; radius.14 filled). Button shape=rounded uses the same radii. pnpm validate checks the tokens against the table; MCP get_component_rules returns it.",
+      "rationale": ": \" 13pt 18px, \", \" \", \" \".",
       "appliesTo": [
         "components",
         "tokens.layers.component",
@@ -272,9 +272,9 @@
     {
       "id": "text-field-v2-2026-12-08",
       "status": "proposal",
-      "summary": "PROPOSAL: TextField v2: page-colored fill in light, clear button, slot before / after, six sizes (t59u).",
-      "decision": "Light fill = bg.color.default (bg/index-1, neutral 0, the page background); dark keeps bg.color.subtle. Clear button: RAC Button, aria-label Clear, a 14 px inverse circle with an x as in Evgeny's Figma mock (TextField Frame 2, icon/x-small; Hover+Filled, Focus+Filled, also Focus+Placeholder, which the text does not ask for), inline SVG, no icon dependency, shown when the field has a value and is focused or hovered, clears and returns focus to the input; order icon before, slot before, input, clear, slot after. Loading: the spinner takes the slot-after place, clear stays available, the field stays editable. iconAfter is replaced by slotAfter (the sample's arrow). text-field-single-size replaced by text-field-designed-sizes (accepted), text-field-icon-size-follows-text (accepted) and text-field-row-same-size (STRICT proposal). TextField size budget raised to 24 kB (RAC Button +5.0 kB); waits for confirmation.",
-      "rationale": "Evgeny (t59u): \"В светлой теме фон у инпута в цвет фона практически белый, в темной теме оставь как сейчас\", the clear button on focus and hover in a filled field, \"slot before и slot after как и было ранее\".",
+      "summary": "PROPOSAL: TextField v2: page-colored fill in light, clear button, slot before / after, six sizes.",
+      "decision": "Light fill = bg.color.default (bg/index-1, neutral 0, the page background); dark keeps bg.color.subtle. Clear button: RAC Button, aria-label Clear, a 14 px inverse circle with an x as in the Figma mock (TextField Frame 2, icon/x-small; Hover+Filled, Focus+Filled, also Focus+Placeholder, which the text does not ask for), inline SVG, no icon dependency, shown when the field has a value and is focused or hovered, clears and returns focus to the input; order icon before, slot before, input, clear, slot after. Loading: the spinner takes the slot-after place, clear stays available, the field stays editable. iconAfter is replaced by slotAfter (the sample's arrow). text-field-single-size replaced by text-field-designed-sizes (accepted), text-field-icon-size-follows-text (accepted) and text-field-row-same-size (STRICT proposal). TextField size budget raised to 24 kB (RAC Button +5.0 kB); waits for confirmation.",
+      "rationale": ": \", \", the clear button on focus and hover in a filled field, \"slot before slot after \".",
       "appliesTo": [
         "components",
         "tokens.layers.component",
@@ -286,11 +286,11 @@
       "notes": "Date: 2026-12-08."
     },
     {
-      "id": "text-field-t60u-2026-12-08",
+      "id": "text-field--2026-12-08",
       "status": "proposal",
-      "summary": "PROPOSAL: TextField t60u: label 13 px, plain clear button with a 24 px hit area, icon after separate from slot after, light gray clear circle.",
-      "decision": "Accepted by Evgeny: clear stays after the text and shows when there is a value (focus or hover); hit area 24 x 24 invisible, visual 14 px; label 13 px (body-secondary) at every size, helper stays 11 (his Figma mock still shows 11); clear is a plain <button type=button aria-label=Clear> and the TextField budget is back to 20 kB (18,996 B); derived icon pairs, paddings and radii accepted. Element order from Figma node 111:578: icon before, slot before, input, clear, slot after, icon after; the spinner takes the icon-after place. Clear circle: his mock draws bg.color.inverse at 20% layer opacity (light gray). t66u: Evgeny asked for the nearest solid gray without transparency. Light: color.neutral.150 (#d1d1d4; target about #cdcdcd); dark: color.neutral.700 (#3c3d43; target about #414143); high contrast: fg.color.muted (kept). The x is bg.color.default as in the mock; its low contrast on the circle in the base themes stays open.",
-      "rationale": "Evgeny (t60u): the six answers to the t59 questions, the node 111-578 order, the light gray clear circle.",
+      "summary": "PROPOSAL: TextField: label 13 px, plain clear button with a 24 px hit area, icon after separate from slot after, light gray clear circle.",
+      "decision": "Accepted by: clear stays after the text and shows when there is a value (focus or hover); hit area 24 x 24 invisible, visual 14 px; label 13 px (body-secondary) at every size, helper stays 11 (his Figma mock still shows 11); clear is a plain <button type=button aria-label=Clear> and the TextField budget is back to 20 kB (18,996 B); derived icon pairs, paddings and radii accepted. Element order from Figma node 111:578: icon before, slot before, input, clear, slot after, icon after; the spinner takes the icon-after place. Clear circle: his mock draws bg.color.inverse at 20% layer opacity (light gray).: asked for the nearest solid gray without transparency. Light: color.neutral.150 (#d1d1d4; target about #cdcdcd); dark: color.neutral.700 (#3c3d43; target about #414143); high contrast: fg.color.muted (kept). The x is bg.color.default as in the mock; its low contrast on the circle in the base themes stays open.",
+      "rationale": ": the six answers to the t59 questions, the node 111-578 order, the light gray clear circle.",
       "appliesTo": [
         "components",
         "tokens.layers.component",
@@ -304,9 +304,9 @@
     {
       "id": "button-icon-label-gap-2026-12-08",
       "status": "proposal",
-      "summary": "PROPOSAL: Button icon-to-label distance about 8 px at size 40, other sizes scaled (t60u).",
-      "decision": "Icon-to-label distance = gap + label padding. Evgeny's reference shows about 8 px at size 40 (was 8 + 6 = 14). Gap tokens become 2, 2, 2, 2, 2, 0 for sizes 48, 44, 40, 36, 32, 28, so the distance is 8, 8, 8, 6, 6, 4 (old 14, 14, 14, 10, 10, 8: same 8/14 ratio on the 2 px grid). Only the 40 value is his; the rest wait for review. Label padding is unchanged, so text-only buttons keep their look.",
-      "rationale": "Evgeny (t60u): the icon is too far from the label; reference screenshot with Export and Add member.",
+      "summary": "PROPOSAL: Button icon-to-label distance about 8 px at size 40, other sizes scaled.",
+      "decision": "Icon-to-label distance = gap + label padding. the reference shows about 8 px at size 40 (was 8 + 6 = 14). Gap tokens become 2, 2, 2, 2, 2, 0 for sizes 48, 44, 40, 36, 32, 28, so the distance is 8, 8, 8, 6, 6, 4 (old 14, 14, 14, 10, 10, 8: same 8/14 ratio on the 2 px grid). Only the 40 value is his; the rest. Label padding is unchanged, so text-only buttons keep their look.",
+      "rationale": ": the icon is too far from the label; reference screenshot with Export and Add member.",
       "appliesTo": [
         "components",
         "tokens.layers.component",
@@ -320,9 +320,9 @@
     {
       "id": "form-layout-2026-12-08",
       "status": "proposal",
-      "summary": "PROPOSAL: form layout rules; only the 16 px vertical gap is accepted (t60u).",
+      "summary": "PROPOSAL: form layout rules; only the 16 px vertical gap is accepted.",
       "decision": "Accepted: in a vertical form the gap is 16 px from an input to the next input or text, and from text to an input (token form.gap.vertical). Proposals: input + button row gap = button group gap (8 at 40), input + text row 8, label to field owned by the field, actions 16 below the last input, section gap 32, row alignment to the field box.",
-      "rationale": "Evgeny (t60u): rules for the placement of input + button or text, for example 16 px between vertical inputs.",
+      "rationale": ": rules for the placement of input + button or text, for example 16 px between vertical inputs.",
       "appliesTo": [
         "components",
         "tokens.layers.component",
@@ -334,18 +334,18 @@
       "notes": "Date: 2026-12-08."
     },
     {
-      "id": "form-layout-t66u-2026-12-08",
-      "summary": "Form layout t66u: accepted gaps and row alignment; solid clear circle.",
-      "decision": "Accepted by Evgeny (t66u): input + button row gap = the button group gap (form.gap.row = button.group.gap.N: 8 px at 40; 48: 10; 44 and 36: 8; 32 and 28: 6); input + text in a row at least 16 px (form.gap.input-text); the 16 px vertical gap is measured between whole field blocks including helper text; last field to form actions 32 px (form.gap.actions); sections 32 px (form.gap.section); in a row the button always aligns to the field box, never to the label (STRICT); clear circle = nearest solid gray, no transparency (light neutral 150, dark neutral 700; HC fg.color.muted kept); Figma slot-after hidden by default. Still proposal: label-to-field margin owned by the field.",
-      "rationale": "The row gap stays the button group gap, 8 px at size 40 (10 is the gap of 48 px button groups). Evgeny confirmed this in t69u to keep the spacing grids intact, so there is no open mismatch. Clear target = bg inverse at 20% over the field: light about #cdcdcd -> neutral 150 #d1d1d4; dark about #414143 -> neutral 700 #3c3d43. HC text colors are fixed on feat/primitives and not touched here.",
+      "id": "form-layout--2026-12-08",
+      "summary": "Form layout: accepted gaps and row alignment; solid clear circle.",
+      "decision": "Accepted by: input + button row gap = the button group gap (form.gap.row = button.group.gap.N: 8 px at 40; 48: 10; 44 and 36: 8; 32 and 28: 6); input + text in a row at least 16 px (form.gap.input-text); the 16 px vertical gap is measured between whole field blocks including helper text; last field to form actions 32 px (form.gap.actions); sections 32 px (form.gap.section); in a row the button always aligns to the field box, never to the label (STRICT); clear circle = nearest solid gray, no transparency (light neutral 150, dark neutral 700; HC fg.color.muted kept); Figma slot-after hidden by default. Still proposal: label-to-field margin owned by the field.",
+      "rationale": "The row gap stays the button group gap, 8 px at size 40 (10 is the gap of 48 px button groups). confirmed this in to keep the spacing grids intact, so there is no open mismatch. Clear target = bg inverse at 20% over the field: light about #cdcdcd -> neutral 150 #d1d1d4; dark about #414143 -> neutral 700 #3c3d43. HC text colors are fixed on feat/primitives and not touched here.",
       "status": "accepted"
     },
     {
-      "id": "text-area-t68u-2026-12-08",
+      "id": "text-area--2026-12-08",
       "status": "proposal",
-      "summary": "PROPOSAL: Textarea (t68u): the TextField, taller, with a drag handle, a height range and a character counter.",
-      "decision": "Accepted by Evgeny (t68u): the TextField states, sizes 48-28 with the same paddings, radius and type, label 13 and helper 11, high contrast, a taller field with an adjustable height and a drag handle at the bottom-right, min and max height as props and tokens, a counter at the right of the helper row when maxLength is set (danger when exceeded), motion through the motion tokens, the label can be hidden. Proposals: height range 80 to 256 px for every size (text-area.height.min / max), handle = two diagonal strokes 12 px in a 24 px hit area, keyboard on the handle (ArrowUp / ArrowDown one line, Home / End), maxLength as a soft limit (isLimitEnforced for the native limit), the field turns invalid when exceeded, block padding = field padding. Tokens alias text-field.* wherever the two are the same, so a TextField or high-contrast change reaches the Textarea. The motion tokens are copied unchanged from feat/primitives (same names and values) with the generator support, so the branches merge without a conflict.",
-      "rationale": "Evgeny (t60u, t62u, t67u, t68u). One source of truth for what the two fields share; a separate token set only for what the Textarea adds.",
+      "summary": "PROPOSAL: Textarea: the TextField, taller, with a drag handle, a height range and a character counter.",
+      "decision": "Accepted by: the TextField states, sizes 48-28 with the same paddings, radius and type, label 13 and helper 11, high contrast, a taller field with an adjustable height and a drag handle at the bottom-right, min and max height as props and tokens, a counter at the right of the helper row when maxLength is set (danger when exceeded), motion through the motion tokens, the label can be hidden. Proposals: height range 80 to 256 px for every size (text-area.height.min / max), handle = two diagonal strokes 12 px in a 24 px hit area, keyboard on the handle (ArrowUp / ArrowDown one line, Home / End), maxLength as a soft limit (isLimitEnforced for the native limit), the field turns invalid when exceeded, block padding = field padding. Tokens alias text-field.* wherever the two are the same, so a TextField or high-contrast change reaches the Textarea. The motion tokens are copied unchanged from feat/primitives (same names and values) with the generator support, so the branches merge without a conflict.",
+      "rationale": ". One source of truth for what the two fields share; a separate token set only for what the Textarea adds.",
       "appliesTo": [
         "components",
         "tokens.layers.component",

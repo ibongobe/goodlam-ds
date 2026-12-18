@@ -9,8 +9,8 @@ export function ShadowShowcase() {
         style={{ color: "var(--gd-fg-color-secondary)" }}
       >
         Geometry comes from Figma. In base mode the alpha is raised by one step
-        on the opacity scale; in high contrast it is raised by one more. Use the
-        mode switch in the toolbar above to compare.
+        on the opacity scale; in the theme it is raised by one more. Use the
+        theme toggle in the sidebar to compare.
       </p>
       <div
         className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3"

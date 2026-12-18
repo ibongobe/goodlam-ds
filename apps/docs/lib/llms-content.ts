@@ -145,6 +145,10 @@ const PRIMITIVES: Array<[id: string, name: string]> = [
   ["select", "Select"],
   ["multiselect", "Multiselect"],
   ["tabs", "Tabs"],
+  ["tooltip", "Tooltip"],
+  ["card", "Card"],
+  ["list", "List"],
+  ["motion", "Motion"],
 ];
 
 const PAGE_EXTRAS: Record<string, () => string> = {
@@ -173,8 +177,6 @@ const PAGE_EXTRAS: Record<string, () => string> = {
   "/docs/avatar": () =>
     `## Avatar rules for agents\n\n${componentRulesMd("avatar")}\n\n## AvatarGroup rules for agents\n\n${componentRulesMd("avatar-group")}`,
   "/docs/button": () => `## Button rules for agents\n\n${buttonRulesMd()}`,
-  "/docs/button-rules": () =>
-    `## Button rules for agents\n\n${buttonRulesMd()}`,
   "/docs/text-field": () =>
     `## TextField rules for agents\n\n${componentRulesMd("text-field")}`,
   "/docs/textarea": () =>
@@ -266,7 +268,7 @@ export function llmsIndexExtras(): string {
     "- [TextField rules machine mirror (.json)](/rules/text-field.rules.json): used by MCP `check_violations`",
     "- [Textarea rules for agents (.md)](/rules/text-area.rules.md): source of truth for Textarea usage rules — when to use, allowed, forbidden (STRICT), recommendations, anti-patterns",
     "- [Textarea rules machine mirror (.json)](/rules/text-area.rules.json): used by MCP `check_violations`",
-    "- [Form layout rules for agents (.md)](/rules/form-layout.rules.md): source of truth for how inputs, text and buttons are laid out in forms — accepted 16 px vertical gap, proposals, rules, anti-patterns",
+    "- [Form layout rules for agents (.md)](/rules/form-layout.rules.md): source of truth for how inputs, text and buttons are laid out in forms — 8 px vertical gap, rules, anti-patterns",
     "- [Form layout rules machine mirror (.json)](/rules/form-layout.rules.json): used by MCP `check_violations`",
     ...PRIMITIVES.flatMap(([id, name]) => [
       `- [${name} rules for agents (.md)](/rules/${id}.rules.md): source of truth for ${name} usage rules`,

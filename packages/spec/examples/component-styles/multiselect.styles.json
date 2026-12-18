@@ -1,0 +1,495 @@
+{
+  "$schema": "../../schemas/component-styles.schema.json",
+  "componentId": "multiselect",
+  "themes": ["light", "dark"],
+  "summary": "Multiselect uses the Select stroke, state layer, and chevron timings ({motion.duration.fast}/{motion.easing.standard} for color, {motion.duration.base}/{motion.easing.emphasized} for the chevron). The count badge uses the Badge scale-fade. The menu uses the Popover preset. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+  "variants": {
+    "size": ["48", "44", "40", "36", "32", "28"]
+  },
+  "sizes": ["48", "44", "40", "36", "32", "28"],
+  "states": [
+    "default",
+    "hovered",
+    "focused",
+    "open",
+    "pending",
+    "skeleton",
+    "disabled",
+    "invalid"
+  ],
+  "tokens": {
+    "select.gap": {
+      "type": "dimension",
+      "light": "{text-field.gap}"
+    },
+    "select.content.gap": {
+      "type": "dimension",
+      "light": "{text-field.content.gap}"
+    },
+    "select.icon.color": {
+      "type": "color",
+      "light": "{text-field.icon.color}"
+    },
+    "select.border.width": {
+      "type": "dimension",
+      "light": "{text-field.border.width}"
+    },
+    "select.border.color.default": {
+      "type": "color",
+      "light": "{text-field.border.color.default}"
+    },
+    "select.border.color.focus": {
+      "type": "color",
+      "light": "{text-field.border.color.focus}"
+    },
+    "select.skeleton.radius": {
+      "type": "dimension",
+      "light": "{text-field.skeleton.radius}"
+    },
+    "select.font.family": {
+      "type": "fontFamily",
+      "light": "{text-field.font.family}"
+    },
+    "select.font.weight": {
+      "type": "fontWeight",
+      "light": "{text-field.font.weight}"
+    },
+    "select.helper.font.size": {
+      "type": "dimension",
+      "light": "{text-field.helper.font.size}"
+    },
+    "select.helper.line-height": {
+      "type": "dimension",
+      "light": "{text-field.helper.line-height}"
+    },
+    "select.helper.color": {
+      "type": "color",
+      "light": "{text-field.helper.color}"
+    },
+    "select.value.color": {
+      "type": "color",
+      "light": "{text-field.value.color}"
+    },
+    "select.value.gap": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "select.placeholder.color": {
+      "type": "color",
+      "light": "{text-field.placeholder.color}"
+    },
+    "select.spinner.color": {
+      "type": "color",
+      "light": "{text-field.spinner.color}"
+    },
+    "select.background.color.default": {
+      "type": "color",
+      "light": "{text-field.background.color.default}"
+    },
+    "select.background.color.disabled": {
+      "type": "color",
+      "light": "{text-field.background.color.disabled}"
+    },
+    "select.background.color.skeleton": {
+      "type": "color",
+      "light": "{text-field.background.color.skeleton}"
+    },
+    "select.foreground.color.disabled": {
+      "type": "color",
+      "light": "{text-field.foreground.color.disabled}"
+    },
+    "select.state-layer.color": {
+      "type": "color",
+      "light": "{text-field.state-layer.color}"
+    },
+    "select.state-layer.opacity.hover": {
+      "type": "number",
+      "light": "{text-field.state-layer.opacity.hover}"
+    },
+    "select.danger.border.color": {
+      "type": "color",
+      "light": "{text-field.danger.border.color}"
+    },
+    "select.danger.helper.color": {
+      "type": "color",
+      "light": "{text-field.danger.helper.color}"
+    },
+    "select.size.48.height": {
+      "type": "dimension",
+      "light": "{text-field.size.48.height}"
+    },
+    "select.size.48.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.48.padding-inline}"
+    },
+    "select.size.48.input.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.48.input.padding-inline}"
+    },
+    "select.size.48.icon.size": {
+      "type": "dimension",
+      "light": "{text-field.size.48.icon.size}"
+    },
+    "select.size.48.border.radius": {
+      "type": "dimension",
+      "light": "{text-field.size.48.border.radius}"
+    },
+    "select.size.48.font.size": {
+      "type": "dimension",
+      "light": "{text-field.size.48.font.size}"
+    },
+    "select.size.48.line-height": {
+      "type": "dimension",
+      "light": "{text-field.size.48.line-height}"
+    },
+    "select.size.48.padding-inline-end": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "select.size.48.chevron.size": {
+      "type": "dimension",
+      "light": "{text-field.size.48.icon.size}"
+    },
+    "select.size.48.count.height": {
+      "type": "dimension",
+      "light": "{size.18}"
+    },
+    "select.size.48.count.padding-inline": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "select.size.48.count.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-secondary}"
+    },
+    "select.size.48.count.line-height": {
+      "type": "dimension",
+      "light": "{size.18}"
+    },
+    "select.size.44.height": {
+      "type": "dimension",
+      "light": "{text-field.size.44.height}"
+    },
+    "select.size.44.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.44.padding-inline}"
+    },
+    "select.size.44.input.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.44.input.padding-inline}"
+    },
+    "select.size.44.icon.size": {
+      "type": "dimension",
+      "light": "{text-field.size.44.icon.size}"
+    },
+    "select.size.44.border.radius": {
+      "type": "dimension",
+      "light": "{text-field.size.44.border.radius}"
+    },
+    "select.size.44.font.size": {
+      "type": "dimension",
+      "light": "{text-field.size.44.font.size}"
+    },
+    "select.size.44.line-height": {
+      "type": "dimension",
+      "light": "{text-field.size.44.line-height}"
+    },
+    "select.size.44.padding-inline-end": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "select.size.44.chevron.size": {
+      "type": "dimension",
+      "light": "{text-field.size.44.icon.size}"
+    },
+    "select.size.44.count.height": {
+      "type": "dimension",
+      "light": "{size.18}"
+    },
+    "select.size.44.count.padding-inline": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "select.size.44.count.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-secondary}"
+    },
+    "select.size.44.count.line-height": {
+      "type": "dimension",
+      "light": "{size.18}"
+    },
+    "select.size.40.height": {
+      "type": "dimension",
+      "light": "{text-field.size.40.height}"
+    },
+    "select.size.40.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.40.padding-inline}"
+    },
+    "select.size.40.input.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.40.input.padding-inline}"
+    },
+    "select.size.40.icon.size": {
+      "type": "dimension",
+      "light": "{text-field.size.40.icon.size}"
+    },
+    "select.size.40.border.radius": {
+      "type": "dimension",
+      "light": "{text-field.size.40.border.radius}"
+    },
+    "select.size.40.font.size": {
+      "type": "dimension",
+      "light": "{text-field.size.40.font.size}"
+    },
+    "select.size.40.line-height": {
+      "type": "dimension",
+      "light": "{text-field.size.40.line-height}"
+    },
+    "select.size.40.padding-inline-end": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "select.size.40.chevron.size": {
+      "type": "dimension",
+      "light": "{text-field.size.40.icon.size}"
+    },
+    "select.size.40.count.height": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "select.size.40.count.padding-inline": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "select.size.40.count.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "select.size.40.count.line-height": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "select.size.36.height": {
+      "type": "dimension",
+      "light": "{text-field.size.36.height}"
+    },
+    "select.size.36.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.36.padding-inline}"
+    },
+    "select.size.36.input.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.36.input.padding-inline}"
+    },
+    "select.size.36.icon.size": {
+      "type": "dimension",
+      "light": "{text-field.size.36.icon.size}"
+    },
+    "select.size.36.border.radius": {
+      "type": "dimension",
+      "light": "{text-field.size.36.border.radius}"
+    },
+    "select.size.36.font.size": {
+      "type": "dimension",
+      "light": "{text-field.size.36.font.size}"
+    },
+    "select.size.36.line-height": {
+      "type": "dimension",
+      "light": "{text-field.size.36.line-height}"
+    },
+    "select.size.36.padding-inline-end": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "select.size.36.chevron.size": {
+      "type": "dimension",
+      "light": "{text-field.size.36.icon.size}"
+    },
+    "select.size.36.count.height": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "select.size.36.count.padding-inline": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "select.size.36.count.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "select.size.36.count.line-height": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "select.size.32.height": {
+      "type": "dimension",
+      "light": "{text-field.size.32.height}"
+    },
+    "select.size.32.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.32.padding-inline}"
+    },
+    "select.size.32.input.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.32.input.padding-inline}"
+    },
+    "select.size.32.icon.size": {
+      "type": "dimension",
+      "light": "{text-field.size.32.icon.size}"
+    },
+    "select.size.32.border.radius": {
+      "type": "dimension",
+      "light": "{text-field.size.32.border.radius}"
+    },
+    "select.size.32.font.size": {
+      "type": "dimension",
+      "light": "{text-field.size.32.font.size}"
+    },
+    "select.size.32.line-height": {
+      "type": "dimension",
+      "light": "{text-field.size.32.line-height}"
+    },
+    "select.size.32.padding-inline-end": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "select.size.32.chevron.size": {
+      "type": "dimension",
+      "light": "{text-field.size.32.icon.size}"
+    },
+    "select.size.32.count.height": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "select.size.32.count.padding-inline": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "select.size.32.count.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "select.size.32.count.line-height": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "select.size.28.height": {
+      "type": "dimension",
+      "light": "{text-field.size.28.height}"
+    },
+    "select.size.28.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.28.padding-inline}"
+    },
+    "select.size.28.input.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.28.input.padding-inline}"
+    },
+    "select.size.28.icon.size": {
+      "type": "dimension",
+      "light": "{text-field.size.28.icon.size}"
+    },
+    "select.size.28.border.radius": {
+      "type": "dimension",
+      "light": "{text-field.size.28.border.radius}"
+    },
+    "select.size.28.font.size": {
+      "type": "dimension",
+      "light": "{text-field.size.28.font.size}"
+    },
+    "select.size.28.line-height": {
+      "type": "dimension",
+      "light": "{text-field.size.28.line-height}"
+    },
+    "select.size.28.padding-inline-end": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "select.size.28.chevron.size": {
+      "type": "dimension",
+      "light": "{text-field.size.28.icon.size}"
+    },
+    "select.size.28.count.height": {
+      "type": "dimension",
+      "light": "{size.14}"
+    },
+    "select.size.28.count.padding-inline": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "select.size.28.count.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-micro}"
+    },
+    "select.size.28.count.line-height": {
+      "type": "dimension",
+      "light": "{size.14}"
+    },
+    "select.count.font.weight": {
+      "type": "fontWeight",
+      "light": "{text-field.font.weight}"
+    },
+    "select.count.border.radius": {
+      "type": "dimension",
+      "light": "{badge.radius}"
+    },
+    "select.count.background.color": {
+      "type": "color",
+      "light": "{badge.neutral.filled.background}"
+    },
+    "select.count.foreground.color": {
+      "type": "color",
+      "light": "{badge.neutral.filled.foreground}"
+    },
+    "select.chevron.color.default": {
+      "type": "color",
+      "light": "{text-field.icon.color}"
+    },
+    "select.chevron.color.disabled": {
+      "type": "color",
+      "light": "{text-field.foreground.color.disabled}"
+    },
+    "select.chevron.transition.duration": {
+      "type": "duration",
+      "light": "{motion.duration.base}"
+    },
+    "select.chevron.transition.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.emphasized}"
+    },
+    "select.transition.duration": {
+      "type": "duration",
+      "light": "{motion.duration.fast}"
+    },
+    "select.transition.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.standard}"
+    },
+    "select.option.check.color": {
+      "type": "color",
+      "light": "{list-item.foreground.color.default}"
+    }
+  },
+  "motion": {
+    "summary": "Multiselect uses the Select stroke, state layer, and chevron timings ({motion.duration.fast}/{motion.easing.standard} for color, {motion.duration.base}/{motion.easing.emphasized} for the chevron). The count badge uses the Badge scale-fade. The menu uses the Popover preset. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["popover", "scale-fade"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "focus",
+        "properties": ["box-shadow"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      },
+      {
+        "phase": "open",
+        "properties": ["rotate"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Chevron jumps."
+      }
+    ]
+  }
+}

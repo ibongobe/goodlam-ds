@@ -4,8 +4,6 @@
 > Label **styles** (size, colors, states, typography, motion) are not described here: they live in the tokens (`label.*`) and `components.json`.
 > `packages/spec/examples/component-rules/label.rules.json` is the machine mirror of this file for MCP `check_violations` and the docs showcase; `pnpm validate` fails if the two disagree.
 
-Status: all rules accepted by Evgeny (t60u, t62u and the t62u follow-up): a dark 13 px medium title, a gray 11 px description 2 px under it, a toggle for the description, fields that can hide the label, theme-level high contrast and the motion tokens.
-
 ## When to use
 
 - On top of a TextField, Select, RadioGroup or CheckboxGroup to name the value and, when needed, explain it in one line.
@@ -21,7 +19,7 @@ Status: all rules accepted by Evgeny (t60u, t62u and the t62u follow-up): a dark
 
 - Use one Label per field or group, above it.
 - Take every style from label.* tokens; the component already does this.
-- Turn the description off (showDescription=false) when the title says enough (Evgeny, t62u).
+- Turn the description off (showDescription=false) when the title says enough (, ).
 - Titles and descriptions come from the product copy. No lorem, no “Label” or “Description” in shipped UI.
 - The title is a short noun phrase in sentence case without a trailing colon (Work email, MCP tool usage).
 
@@ -31,10 +29,9 @@ Status: all rules accepted by Evgeny (t60u, t62u and the t62u follow-up): a dark
 
 The title is 13 px body-secondary in the default text color; the description is 11 px body-small in the secondary (gray) color. Do not change sizes or colors.
 
-Why: Evgeny (t62u): Label text dark 13, description gray 11.
+: Label text dark 13, description gray 11.
 
 Correct — Title and description: title “MCP tool usage”, description “Choose which projects can call Goodlam MCP tools.”
-
 
 ## Recommendations
 
@@ -42,7 +39,7 @@ Correct — Title and description: title “MCP tool usage”, description “Ch
 
 Each field or group has one visible Label, or an aria-label when the design hides the label. Do not stack two labels.
 
-Why: One accessible name per control (WCAG 1.3.1, 4.1.2). Fields and groups can hide the visible label (Evgeny, t62u), then they need aria-label.
+One accessible name per control (WCAG 1.3.1, 4.1.2). Fields and groups can hide the visible label (, ), then they need aria-label.
 
 Correct — One label on a radio group: title “Access”, three radios under it.
 
@@ -50,7 +47,7 @@ Correct — One label on a radio group: title “Access”, three radios under i
 
 Keep the description to one short sentence that helps choose or fill the value. Hide it when it repeats the title.
 
-Why: The 11 px gray line is for a hint, not documentation; long text there is hard to read.
+The 11 px gray line is for a hint, not documentation; long text there is hard to read.
 
 Correct — One helpful sentence: title “Default project”, description “New chats open in this project.”
 
@@ -58,27 +55,20 @@ Correct — One helpful sentence: title “Default project”, description “Ne
 
 Use isDisabled on the Label only together with the disabled field or group it names.
 
-Why: The disabled colors signal that the whole control is unavailable; a disabled label on an enabled field is misleading.
+The disabled colors signal that the whole control is unavailable; a disabled label on an enabled field is misleading.
 
 Correct — Disabled group, disabled label: RadioGroup isDisabled; its Label follows.
 
-### `label-high-contrast` — RECOMMENDATION · accepted
-
-When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.
-
-Why: Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode="high-contrast" or prefers-contrast: more). Label has no own high-contrast switch: its tokens follow the role and theme values of the active mode.
-
-Correct — Set the mode once on the root: `data-theme="light" data-mode="high-contrast"` on the html element, and every component switches together.
-
 ### `label-motion-tokens` — RECOMMENDATION · accepted
+
+Label animates the title and description color when the field is disabled, with {motion.duration.fast} and {motion.easing.standard}. It does not move. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.
+
 
 Label animates color changes (disabled) with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.
 
-Why: Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.
+: components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.
 
 Correct — Keep the built-in transitions: Use the component as is; it reads --gd-motion-* through its own tokens.
-
-
 ## Anti-patterns
 
 General:
@@ -93,7 +83,6 @@ By rule (see /docs/label):
 - `label-one-per-control` (RECOMMENDATION) — A heading plus a Label for the same field: title “Email” above a field that also has label “Email”.
 - `label-description-short` (RECOMMENDATION) — A paragraph in the description: Three lines of policy text under the title.
 - `label-disabled-with-field` (RECOMMENDATION) — Gray label on an active field: isDisabled on the Label only.
-- `label-high-contrast` (RECOMMENDATION) — A per-component contrast prop: Not rendered: Label has no contrast prop, and local color overrides break the theme-level mode.
 - `label-motion-tokens` (RECOMMENDATION) — A custom transition class: Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion.
 
 ## Agent instructions

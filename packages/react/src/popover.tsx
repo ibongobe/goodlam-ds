@@ -20,7 +20,9 @@ import {
 import { ProgressBar } from "react-aria-components/ProgressBar";
 import { Separator } from "react-aria-components/Separator";
 import { tv } from "tailwind-variants/lite";
+import { Button } from "./button";
 import { type ListItemSize, ListItemSizeContext } from "./list-size-context";
+import { MOTION_REDUCE_SPATIAL } from "./motion";
 
 /**
  * Goodlam Popover (t72u): a floating white panel (RAC Popover). Every visual
@@ -42,7 +44,7 @@ export const popover = tv({
       "min-w-(--po-min) max-w-(--po-max) p-(--po-p) rounded-(--po-r)",
       "bg-(--gd-popover-background-color) border-solid border-(length:--gd-popover-border-width) border-(--gd-popover-border-color) shadow-(--gd-popover-shadow)",
       "font-(family-name:--gd-popover-font-family)",
-      "transition-[opacity,translate] duration-(--gd-popover-transition-enter-duration) ease-(--gd-popover-transition-easing)",
+      `transition-[opacity,translate] duration-(--gd-popover-transition-enter-duration) ease-(--gd-popover-transition-easing) ${MOTION_REDUCE_SPATIAL}`,
       "starting:opacity-0 data-exiting:opacity-0 data-exiting:duration-(--gd-popover-transition-exit-duration)",
       "data-[placement=bottom]:starting:-translate-y-(--gd-popover-transition-distance) data-[placement=bottom]:data-exiting:-translate-y-(--gd-popover-transition-distance)",
       "data-[placement=top]:starting:translate-y-(--gd-popover-transition-distance) data-[placement=top]:data-exiting:translate-y-(--gd-popover-transition-distance)",
@@ -62,8 +64,7 @@ export const popover = tv({
       "my-(--gd-popover-divider-margin-block) h-(length:--gd-popover-divider-width) shrink-0 border-0 bg-(--gd-popover-divider-color)",
     footer:
       "shrink-0 px-(--po-ipx) pt-(--gd-popover-footer-padding-block) pb-[calc(var(--gd-popover-footer-padding-block)-var(--po-p))] mt-(--gd-popover-divider-margin-block) border-t-(length:--gd-popover-divider-width) border-solid border-(--gd-popover-divider-color) text-(length:--gd-popover-footer-font-size) leading-(--gd-popover-footer-line-height) text-(--gd-popover-footer-foreground-color) tabular-nums",
-    empty:
-      "px-(--po-ipx) py-(--gd-popover-footer-padding-block) text-center text-(length:--gd-popover-tabs-font-size) leading-(--gd-popover-tabs-line-height) text-(--gd-popover-empty-foreground-color)",
+    empty: "p-(--gd-popover-empty-padding)",
   },
 });
 
@@ -246,17 +247,38 @@ export function PopoverFooter({
   );
 }
 
-/** Gray line for an empty list or no search results. */
+/** Empty search or empty list: dashed inset, heading, caption, ghost Clear. */
 export function PopoverEmpty({
   className,
+  title,
+  description = "Try a different query",
+  clearLabel = "Clear",
+  onClear,
   children,
 }: {
   className?: string;
-  children: ReactNode;
+  title?: ReactNode;
+  description?: ReactNode;
+  clearLabel?: string;
+  onClear?: () => void;
+  children?: ReactNode;
 }) {
+  const heading = title ?? children ?? "Nothing found";
   return (
     <div data-popover-empty="" className={popover().empty({ className })}>
-      {children}
+      <div className="flex flex-col items-center gap-(--gd-popover-empty-inset-gap) rounded-(--gd-popover-empty-inset-radius) border border-dashed border-(length:--gd-popover-empty-inset-border-width) border-(--gd-popover-empty-inset-border-color) p-(--gd-popover-empty-inset-padding) text-center">
+        <p className="font-(--gd-popover-empty-title-font-weight) text-(length:--gd-popover-empty-title-font-size) leading-(--gd-popover-empty-title-line-height) text-(--gd-popover-empty-title-color)">
+          {heading}
+        </p>
+        {description != null && (
+          <p className="text-(length:--gd-popover-empty-caption-font-size) leading-(--gd-popover-empty-caption-line-height) text-(--gd-popover-empty-caption-color)">
+            {description}
+          </p>
+        )}
+        <Button variant="ghost" size="28" onPress={onClear}>
+          {clearLabel}
+        </Button>
+      </div>
     </div>
   );
 }

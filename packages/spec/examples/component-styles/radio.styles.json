@@ -1,0 +1,250 @@
+{
+  "$schema": "../../schemas/component-styles.schema.json",
+  "componentId": "radio",
+  "themes": ["light", "dark"],
+  "summary": "Radio animates fill and stroke on hover with {motion.duration.fast} and {motion.easing.standard}, the pressed scale with {motion.scale.pressed}, and the dot pop-in with {motion.duration.base} and {motion.easing.emphasized}. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+  "variants": {
+    "size": ["11", "13", "15"]
+  },
+  "sizes": ["11", "13", "15"],
+  "states": [
+    "default",
+    "hover",
+    "pressed",
+    "focus-visible",
+    "disabled",
+    "selected",
+    "invalid"
+  ],
+  "tokens": {
+    "radio.font.family": {
+      "type": "fontFamily",
+      "light": "{typography.font.family.sans}"
+    },
+    "radio.label.font.weight": {
+      "type": "fontWeight",
+      "light": "{font.weight.regular}"
+    },
+    "radio.label.color.default": {
+      "type": "color",
+      "light": "{fg.color.default}"
+    },
+    "radio.label.color.disabled": {
+      "type": "color",
+      "light": "{color.neutral.300}",
+      "dark": "{color.neutral.600}"
+    },
+    "radio.size.11.control": {
+      "type": "dimension",
+      "light": "{size.14}"
+    },
+    "radio.size.11.gap": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "radio.size.11.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "radio.size.11.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-small}"
+    },
+    "radio.size.11.dot": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "radio.size.13.control": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "radio.size.13.gap": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "radio.size.13.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-secondary}"
+    },
+    "radio.size.13.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-secondary}"
+    },
+    "radio.size.13.dot": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "radio.size.15.control": {
+      "type": "dimension",
+      "light": "{size.18}"
+    },
+    "radio.size.15.gap": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "radio.size.15.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-primary}"
+    },
+    "radio.size.15.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-primary}"
+    },
+    "radio.size.15.dot": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "radio.border.width": {
+      "type": "dimension",
+      "light": "{border-width.1}"
+    },
+    "radio.unchecked.border": {
+      "type": "color",
+      "light": "{bg.color.index-4}"
+    },
+    "radio.unchecked.background": {
+      "type": "color",
+      "light": "{bg.color.index-0}"
+    },
+    "radio.unchecked.hover.background": {
+      "type": "color",
+      "light": "{color.neutral.100}",
+      "dark": "{color.neutral.800}"
+    },
+    "radio.unchecked.pressed.background": {
+      "type": "color",
+      "light": "{color.neutral.150}",
+      "dark": "{color.neutral.750}"
+    },
+    "radio.checked.background": {
+      "type": "color",
+      "light": "{color.neutral.975}",
+      "dark": "{color.neutral.0}"
+    },
+    "radio.checked.mark": {
+      "type": "color",
+      "light": "{color.neutral.0}",
+      "dark": "{color.neutral.975}"
+    },
+    "radio.checked.state-layer": {
+      "type": "color",
+      "light": "{color.neutral.0}",
+      "dark": "{color.neutral.1000}"
+    },
+    "radio.state-layer.opacity.hover": {
+      "type": "number",
+      "light": "{state-layer.opacity.hover}"
+    },
+    "radio.state-layer.opacity.pressed": {
+      "type": "number",
+      "light": "{state-layer.opacity.pressed}"
+    },
+    "radio.pressed.scale": {
+      "type": "number",
+      "light": "{motion.scale.pressed}"
+    },
+    "radio.focus.ring.inner.color": {
+      "type": "color",
+      "light": "{bg.color.index-0}"
+    },
+    "radio.focus.ring.inner.width": {
+      "type": "dimension",
+      "light": "{border-width.2}"
+    },
+    "radio.focus.ring.outer.color": {
+      "type": "color",
+      "light": "{brand.color.default}"
+    },
+    "radio.focus.ring.outer.width": {
+      "type": "dimension",
+      "light": "{border-width.2}"
+    },
+    "radio.disabled.background": {
+      "type": "color",
+      "light": "{color.neutral.100}",
+      "dark": "{color.neutral.850}"
+    },
+    "radio.disabled.border": {
+      "type": "color",
+      "light": "{color.neutral.200}",
+      "dark": "{color.neutral.750}"
+    },
+    "radio.disabled.checked.background": {
+      "type": "color",
+      "light": "{color.neutral.300}",
+      "dark": "{color.neutral.700}"
+    },
+    "radio.disabled.mark": {
+      "type": "color",
+      "light": "{color.neutral.0}",
+      "dark": "{color.neutral.950}"
+    },
+    "radio.invalid.border": {
+      "type": "color",
+      "light": "{color.red.600}",
+      "dark": "{color.red.300}"
+    },
+    "radio.invalid.checked.background": {
+      "type": "color",
+      "light": "{color.red.600}",
+      "dark": "{color.red.300}"
+    },
+    "radio.transition.duration": {
+      "type": "duration",
+      "light": "{motion.duration.fast}"
+    },
+    "radio.transition.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.standard}"
+    },
+    "radio.mark.duration": {
+      "type": "duration",
+      "light": "{motion.duration.base}"
+    },
+    "radio.mark.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.emphasized}"
+    },
+    "radio.group.gap": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "radio.group.gap-horizontal": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "radio.radius": {
+      "type": "dimension",
+      "light": "{radius.full}"
+    }
+  },
+  "motion": {
+    "summary": "Radio animates fill and stroke on hover with {motion.duration.fast} and {motion.easing.standard}, the pressed scale with {motion.scale.pressed}, and the dot pop-in with {motion.duration.base} and {motion.easing.emphasized}. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["press", "scale-fade"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "hover",
+        "properties": ["background-color", "border-color"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      },
+      {
+        "phase": "press",
+        "properties": ["scale"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "No scale.",
+        "scale": "{motion.scale.pressed}"
+      },
+      {
+        "phase": "state",
+        "properties": ["opacity", "scale"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Dot appears at once."
+      }
+    ]
+  }
+}

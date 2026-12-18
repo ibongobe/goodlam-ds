@@ -21,10 +21,9 @@ describe.each(["select", "multiselect"])("%s", (id) => {
     expect(r.rulesJson?.componentId).toBe(id);
     expect(r.api?.id).toBe(id);
     expect(r.sizeScale).not.toBeNull();
-    expect(r.rulesMarkdown).toContain(
-      "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
-    );
-    expect(r.rulesMarkdown).toContain(`\`${id}-high-contrast\``);
+    expect(r.rulesMarkdown).toContain("prefers-reduced-motion");
+    expect(r.rulesMarkdown).not.toContain("high-contrast");
+    expect(r.stylesJson?.componentId).toBe(id);
     expect(r.rulesMarkdown).toContain(`\`${id}-motion-tokens\``);
     const ids = new Set(
       ((r.rulesJson?.prohibitions ?? []) as Array<{ id: string }>).map(

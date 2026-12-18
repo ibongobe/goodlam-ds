@@ -1,0 +1,210 @@
+{
+  "$schema": "../../schemas/component-styles.schema.json",
+  "componentId": "avatar",
+  "themes": ["light", "dark"],
+  "summary": "Avatar fades the image in when it loads with {motion.duration.slow} and {motion.easing.emphasized}. Color does not animate on hover. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+  "variants": {
+    "size": ["20", "24", "28", "32", "40", "48", "64", "128"],
+    "type": ["image", "icon", "text", "crypto"],
+    "color": ["accent", "secondary"]
+  },
+  "sizes": ["20", "24", "28", "32", "40", "48", "64", "128"],
+  "states": ["default", "loading"],
+  "tokens": {
+    "avatar.font.family": {
+      "type": "fontFamily",
+      "light": "{typography.font.family.sans}"
+    },
+    "avatar.font.weight": {
+      "type": "fontWeight",
+      "light": "{font.weight.medium}"
+    },
+    "avatar.radius": {
+      "type": "dimension",
+      "light": "{radius.full}"
+    },
+    "avatar.size.20.box": {
+      "type": "dimension",
+      "light": "{size.20}"
+    },
+    "avatar.size.20.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-micro}"
+    },
+    "avatar.size.20.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-micro}"
+    },
+    "avatar.size.20.icon": {
+      "type": "dimension",
+      "light": "{size.12}"
+    },
+    "avatar.size.24.box": {
+      "type": "dimension",
+      "light": "{size.24}"
+    },
+    "avatar.size.24.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "avatar.size.24.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-small}"
+    },
+    "avatar.size.24.icon": {
+      "type": "dimension",
+      "light": "{size.14}"
+    },
+    "avatar.size.28.box": {
+      "type": "dimension",
+      "light": "{size.28}"
+    },
+    "avatar.size.28.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-secondary}"
+    },
+    "avatar.size.28.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-secondary}"
+    },
+    "avatar.size.28.icon": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "avatar.size.32.box": {
+      "type": "dimension",
+      "light": "{size.32}"
+    },
+    "avatar.size.32.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-secondary}"
+    },
+    "avatar.size.32.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-secondary}"
+    },
+    "avatar.size.32.icon": {
+      "type": "dimension",
+      "light": "{size.18}"
+    },
+    "avatar.size.40.box": {
+      "type": "dimension",
+      "light": "{size.40}"
+    },
+    "avatar.size.40.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-primary}"
+    },
+    "avatar.size.40.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-primary}"
+    },
+    "avatar.size.40.icon": {
+      "type": "dimension",
+      "light": "{size.24}"
+    },
+    "avatar.size.48.box": {
+      "type": "dimension",
+      "light": "{size.48}"
+    },
+    "avatar.size.48.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.heading-md}"
+    },
+    "avatar.size.48.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.heading-md}"
+    },
+    "avatar.size.48.icon": {
+      "type": "dimension",
+      "light": "{size.28}"
+    },
+    "avatar.size.64.box": {
+      "type": "dimension",
+      "light": "{size.64}"
+    },
+    "avatar.size.64.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.heading-lg}"
+    },
+    "avatar.size.64.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.heading-lg}"
+    },
+    "avatar.size.64.icon": {
+      "type": "dimension",
+      "light": "{size.36}"
+    },
+    "avatar.size.128.box": {
+      "type": "dimension",
+      "light": "{size.128}"
+    },
+    "avatar.size.128.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.display-md}"
+    },
+    "avatar.size.128.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.display-md}"
+    },
+    "avatar.size.128.icon": {
+      "type": "dimension",
+      "light": "{size.72}"
+    },
+    "avatar.accent.background": {
+      "type": "color",
+      "light": "{color.neutral.975}",
+      "dark": "{color.neutral.0}"
+    },
+    "avatar.accent.foreground": {
+      "type": "color",
+      "light": "{color.neutral.25}",
+      "dark": "{color.neutral.975}"
+    },
+    "avatar.secondary.background": {
+      "type": "color",
+      "light": "{color.neutral-alpha.15}",
+      "dark": "{color.neutral-alpha.30}"
+    },
+    "avatar.secondary.foreground": {
+      "type": "color",
+      "light": "{fg.color.default}"
+    },
+    "avatar.image.background": {
+      "type": "color",
+      "light": "{color.neutral-alpha.15}",
+      "dark": "{color.neutral-alpha.30}"
+    },
+    "avatar.more.background": {
+      "type": "color",
+      "light": "{color.neutral.100}",
+      "dark": "{color.neutral.800}"
+    },
+    "avatar.more.foreground": {
+      "type": "color",
+      "light": "{fg.color.secondary}"
+    },
+    "avatar.transition.duration": {
+      "type": "duration",
+      "light": "{motion.duration.base}"
+    },
+    "avatar.transition.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.emphasized}"
+    }
+  },
+  "motion": {
+    "summary": "Avatar fades the image in when it loads with {motion.duration.slow} and {motion.easing.emphasized}. Color does not animate on hover. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["fade"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "enter",
+        "properties": ["opacity"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Image appears at once."
+      }
+    ]
+  }
+}

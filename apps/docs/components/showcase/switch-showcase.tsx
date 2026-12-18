@@ -124,7 +124,7 @@ export function SwitchShowcase() {
       />
       <PropsTable
         rows={[
-          ["size", '"16" | "20" | "24"', '"20"', "Track height (t62u)."],
+          ["size", '"16" | "20" | "24"', '"20"', "Track height."],
           [
             "aria-label / aria-labelledby",
             "string",

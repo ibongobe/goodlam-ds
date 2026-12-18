@@ -1,6 +1,6 @@
 {
   "$schema": "../../schemas/token-collection.schema.json",
-  "$description": "Goodlam DS base primitives from the DS-for-agents Figma intake (December 2026) and the t16u/t18u decisions. Theme-independent.",
+  "$description": "Goodlam DS base primitives from the DS-for-agents Figma intake (December 2026) and the / decisions. Theme-independent.",
   "color": {
     "neutral": {
       "0": {
@@ -10,11 +10,11 @@
           "components": [1.0, 1.0, 1.0],
           "hex": "#ffffff"
         },
-        "$description": "neutral 0 #ffffff (white/black overlay of Neutral Basic #646670, cooler neutral option A, t58u)",
+        "$description": "neutral 0 #ffffff (white/black overlay of Neutral Basic #646670, cooler neutral option A, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "overlay-t58u"
+            "source": "overlay-"
           }
         }
       },
@@ -25,11 +25,11 @@
           "components": [0.968627, 0.968627, 0.972549],
           "hex": "#f7f7f8"
         },
-        "$description": "neutral 25 #f7f7f8 (white/black overlay of Neutral Basic #646670, cooler neutral option A, t58u)",
+        "$description": "neutral 25 #f7f7f8 (white/black overlay of Neutral Basic #646670, cooler neutral option A, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "overlay-t58u"
+            "source": "overlay-"
           }
         }
       },
@@ -40,11 +40,11 @@
           "components": [0.941176, 0.941176, 0.945098],
           "hex": "#f0f0f1"
         },
-        "$description": "neutral 50 #f0f0f1 (white/black overlay of Neutral Basic #646670, cooler neutral option A, t58u)",
+        "$description": "neutral 50 #f0f0f1 (white/black overlay of Neutral Basic #646670, cooler neutral option A, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "overlay-t58u"
+            "source": "overlay-"
           }
         }
       },
@@ -55,11 +55,11 @@
           "components": [0.909804, 0.909804, 0.917647],
           "hex": "#e8e8ea"
         },
-        "$description": "neutral 75 #e8e8ea (white/black overlay of Neutral Basic #646670, cooler neutral option A, t58u)",
+        "$description": "neutral 75 #e8e8ea (white/black overlay of Neutral Basic #646670, cooler neutral option A, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "overlay-t58u"
+            "source": "overlay-"
           }
         }
       },
@@ -70,11 +70,11 @@
           "components": [0.878431, 0.878431, 0.886275],
           "hex": "#e0e0e2"
         },
-        "$description": "neutral 100 #e0e0e2 (white/black overlay of Neutral Basic #646670, cooler neutral option A, t58u)",
+        "$description": "neutral 100 #e0e0e2 (white/black overlay of Neutral Basic #646670, cooler neutral option A, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "overlay-t58u"
+            "source": "overlay-"
           }
         }
       },
@@ -85,11 +85,11 @@
           "components": [0.819608, 0.819608, 0.831373],
           "hex": "#d1d1d4"
         },
-        "$description": "neutral 150 #d1d1d4 (white/black overlay of Neutral Basic #646670, cooler neutral option A, t58u)",
+        "$description": "neutral 150 #d1d1d4 (white/black overlay of Neutral Basic #646670, cooler neutral option A, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "overlay-t58u"
+            "source": "overlay-"
           }
         }
       },
@@ -100,11 +100,11 @@
           "components": [0.756863, 0.760784, 0.776471],
           "hex": "#c1c2c6"
         },
-        "$description": "neutral 200 #c1c2c6 (white/black overlay of Neutral Basic #646670, cooler neutral option A, t58u)",
+        "$description": "neutral 200 #c1c2c6 (white/black overlay of Neutral Basic #646670, cooler neutral option A, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "overlay-t58u"
+            "source": "overlay-"
           }
         }
       },
@@ -115,11 +115,11 @@
           "components": [0.635294, 0.639216, 0.662745],
           "hex": "#a2a3a9"
         },
-        "$description": "neutral 300 #a2a3a9 (white/black overlay of Neutral Basic #646670, cooler neutral option A, t58u)",
+        "$description": "neutral 300 #a2a3a9 (white/black overlay of Neutral Basic #646670, cooler neutral option A, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "overlay-t58u"
+            "source": "overlay-"
           }
         }
       },
@@ -130,11 +130,11 @@
           "components": [0.513725, 0.521569, 0.552941],
           "hex": "#83858d"
         },
-        "$description": "neutral 400 #83858d (white/black overlay of Neutral Basic #646670, cooler neutral option A, t58u)",
+        "$description": "neutral 400 #83858d (white/black overlay of Neutral Basic #646670, cooler neutral option A, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "overlay-t58u"
+            "source": "overlay-"
           }
         }
       },
@@ -145,11 +145,11 @@
           "components": [0.392157, 0.4, 0.439216],
           "hex": "#646670"
         },
-        "$description": "neutral 500 #646670 (white/black overlay of Neutral Basic #646670, cooler neutral option A, t58u)",
+        "$description": "neutral 500 #646670 (white/black overlay of Neutral Basic #646670, cooler neutral option A, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "overlay-t58u"
+            "source": "overlay-"
           }
         }
       },
@@ -160,11 +160,11 @@
           "components": [0.313725, 0.321569, 0.352941],
           "hex": "#50525a"
         },
-        "$description": "neutral 600 #50525a (white/black overlay of Neutral Basic #646670, cooler neutral option A, t58u)",
+        "$description": "neutral 600 #50525a (white/black overlay of Neutral Basic #646670, cooler neutral option A, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "overlay-t58u"
+            "source": "overlay-"
           }
         }
       },
@@ -175,11 +175,11 @@
           "components": [0.235294, 0.239216, 0.262745],
           "hex": "#3c3d43"
         },
-        "$description": "neutral 700 #3c3d43 (white/black overlay of Neutral Basic #646670, cooler neutral option A, t58u)",
+        "$description": "neutral 700 #3c3d43 (white/black overlay of Neutral Basic #646670, cooler neutral option A, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "overlay-t58u"
+            "source": "overlay-"
           }
         }
       },
@@ -190,11 +190,11 @@
           "components": [0.196078, 0.2, 0.219608],
           "hex": "#323338"
         },
-        "$description": "neutral 750 #323338 (white/black overlay of Neutral Basic #646670, cooler neutral option A, t58u)",
+        "$description": "neutral 750 #323338 (white/black overlay of Neutral Basic #646670, cooler neutral option A, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "overlay-t58u"
+            "source": "overlay-"
           }
         }
       },
@@ -205,11 +205,11 @@
           "components": [0.156863, 0.160784, 0.176471],
           "hex": "#28292d"
         },
-        "$description": "neutral 800 #28292d (white/black overlay of Neutral Basic #646670, cooler neutral option A, t58u)",
+        "$description": "neutral 800 #28292d (white/black overlay of Neutral Basic #646670, cooler neutral option A, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "overlay-t58u"
+            "source": "overlay-"
           }
         }
       },
@@ -220,11 +220,11 @@
           "components": [0.117647, 0.121569, 0.133333],
           "hex": "#1e1f22"
         },
-        "$description": "neutral 850 #1e1f22 (white/black overlay of Neutral Basic #646670, cooler neutral option A, t58u)",
+        "$description": "neutral 850 #1e1f22 (white/black overlay of Neutral Basic #646670, cooler neutral option A, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "overlay-t58u"
+            "source": "overlay-"
           }
         }
       },
@@ -235,11 +235,11 @@
           "components": [0.078431, 0.078431, 0.086275],
           "hex": "#141416"
         },
-        "$description": "neutral 900 #141416 (white/black overlay of Neutral Basic #646670, cooler neutral option A, t58u)",
+        "$description": "neutral 900 #141416 (white/black overlay of Neutral Basic #646670, cooler neutral option A, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "overlay-t58u"
+            "source": "overlay-"
           }
         }
       },
@@ -250,11 +250,11 @@
           "components": [0.058824, 0.058824, 0.066667],
           "hex": "#0f0f11"
         },
-        "$description": "neutral 925 #0f0f11 (white/black overlay of Neutral Basic #646670, cooler neutral option A, t58u)",
+        "$description": "neutral 925 #0f0f11 (white/black overlay of Neutral Basic #646670, cooler neutral option A, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "overlay-t58u"
+            "source": "overlay-"
           }
         }
       },
@@ -265,11 +265,11 @@
           "components": [0.039216, 0.039216, 0.043137],
           "hex": "#0a0a0b"
         },
-        "$description": "neutral 950 #0a0a0b (white/black overlay of Neutral Basic #646670, cooler neutral option A, t58u)",
+        "$description": "neutral 950 #0a0a0b (white/black overlay of Neutral Basic #646670, cooler neutral option A, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "overlay-t58u"
+            "source": "overlay-"
           }
         }
       },
@@ -280,11 +280,11 @@
           "components": [0.019608, 0.019608, 0.023529],
           "hex": "#050506"
         },
-        "$description": "neutral 975 #050506 (white/black overlay of Neutral Basic #646670, cooler neutral option A, t58u)",
+        "$description": "neutral 975 #050506 (white/black overlay of Neutral Basic #646670, cooler neutral option A, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "overlay-t58u"
+            "source": "overlay-"
           }
         }
       },
@@ -295,11 +295,11 @@
           "components": [0.0, 0.0, 0.0],
           "hex": "#000000"
         },
-        "$description": "neutral 1000 #000000 (white/black overlay of Neutral Basic #646670, cooler neutral option A, t58u)",
+        "$description": "neutral 1000 #000000 (white/black overlay of Neutral Basic #646670, cooler neutral option A, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "overlay-t58u"
+            "source": "overlay-"
           }
         }
       }
@@ -312,7 +312,7 @@
           "components": [0.94902, 0.980392, 0.984314],
           "hex": "#f2fafb"
         },
-        "$description": "aqua 25 #f2fafb (Figma palette, brand source, t54u)",
+        "$description": "aqua 25 #f2fafb (Figma palette, brand source, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -327,7 +327,7 @@
           "components": [0.898039, 0.964706, 0.968627],
           "hex": "#e5f6f7"
         },
-        "$description": "aqua 50 #e5f6f7 (Figma palette, brand source, t54u)",
+        "$description": "aqua 50 #e5f6f7 (Figma palette, brand source, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -342,7 +342,7 @@
           "components": [0.85098, 0.945098, 0.952941],
           "hex": "#d9f1f3"
         },
-        "$description": "aqua 75 #d9f1f3 (Figma palette, brand source, t54u)",
+        "$description": "aqua 75 #d9f1f3 (Figma palette, brand source, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -357,7 +357,7 @@
           "components": [0.8, 0.929412, 0.941176],
           "hex": "#ccedf0"
         },
-        "$description": "aqua 100 #ccedf0 (Figma palette, brand source, t54u)",
+        "$description": "aqua 100 #ccedf0 (Figma palette, brand source, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -372,7 +372,7 @@
           "components": [0.698039, 0.890196, 0.909804],
           "hex": "#b2e3e8"
         },
-        "$description": "aqua 150 #b2e3e8 (Figma palette, brand source, t54u)",
+        "$description": "aqua 150 #b2e3e8 (Figma palette, brand source, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -387,7 +387,7 @@
           "components": [0.6, 0.854902, 0.878431],
           "hex": "#99dae0"
         },
-        "$description": "aqua 200 #99dae0 (Figma palette, brand source, t54u)",
+        "$description": "aqua 200 #99dae0 (Figma palette, brand source, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -402,7 +402,7 @@
           "components": [0.4, 0.784314, 0.819608],
           "hex": "#66c8d1"
         },
-        "$description": "aqua 300 #66c8d1 (Figma palette, brand source, t54u)",
+        "$description": "aqua 300 #66c8d1 (Figma palette, brand source, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -417,7 +417,7 @@
           "components": [0.2, 0.709804, 0.756863],
           "hex": "#33b5c1"
         },
-        "$description": "aqua 400 #33b5c1 (Figma palette, brand source, t54u)",
+        "$description": "aqua 400 #33b5c1 (Figma palette, brand source, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -432,7 +432,7 @@
           "components": [0.0, 0.639216, 0.698039],
           "hex": "#00a3b2"
         },
-        "$description": "aqua 500 / Basic #00a3b2 (Figma palette, brand source, t54u)",
+        "$description": "aqua 500 / Basic #00a3b2 (Figma palette, brand source, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -447,7 +447,7 @@
           "components": [0.0, 0.509804, 0.556863],
           "hex": "#00828e"
         },
-        "$description": "aqua 600 #00828e (Figma palette, brand source, t54u)",
+        "$description": "aqua 600 #00828e (Figma palette, brand source, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -462,7 +462,7 @@
           "components": [0.0, 0.384314, 0.419608],
           "hex": "#00626b"
         },
-        "$description": "aqua 700 #00626b (Figma palette, brand source, t54u)",
+        "$description": "aqua 700 #00626b (Figma palette, brand source, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -477,7 +477,7 @@
           "components": [0.0, 0.317647, 0.34902],
           "hex": "#005159"
         },
-        "$description": "aqua 750 #005159 (Figma palette, brand source, t54u)",
+        "$description": "aqua 750 #005159 (Figma palette, brand source, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -492,7 +492,7 @@
           "components": [0.0, 0.254902, 0.278431],
           "hex": "#004147"
         },
-        "$description": "aqua 800 #004147 (Figma palette, brand source, t54u)",
+        "$description": "aqua 800 #004147 (Figma palette, brand source, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -507,7 +507,7 @@
           "components": [0.0, 0.192157, 0.207843],
           "hex": "#003135"
         },
-        "$description": "aqua 850 #003135 (Figma palette, brand source, t54u)",
+        "$description": "aqua 850 #003135 (Figma palette, brand source, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -522,7 +522,7 @@
           "components": [0.0, 0.129412, 0.141176],
           "hex": "#002124"
         },
-        "$description": "aqua 900 #002124 (Figma palette, brand source, t54u)",
+        "$description": "aqua 900 #002124 (Figma palette, brand source, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -537,7 +537,7 @@
           "components": [0.0, 0.094118, 0.105882],
           "hex": "#00181b"
         },
-        "$description": "aqua 925 #00181b (Figma palette, brand source, t54u)",
+        "$description": "aqua 925 #00181b (Figma palette, brand source, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -552,7 +552,7 @@
           "components": [0.0, 0.062745, 0.070588],
           "hex": "#001012"
         },
-        "$description": "aqua 950 #001012 (Figma palette, brand source, t54u)",
+        "$description": "aqua 950 #001012 (Figma palette, brand source, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -567,7 +567,7 @@
           "components": [0.0, 0.031373, 0.035294],
           "hex": "#000809"
         },
-        "$description": "aqua 975 #000809 (Figma palette, brand source, t54u)",
+        "$description": "aqua 975 #000809 (Figma palette, brand source, )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -584,7 +584,7 @@
           "components": [0.94902, 0.988235, 0.960784],
           "hex": "#f2fcf5"
         },
-        "$description": "green 25 #f2fcf5 (Figma palette, replaced t54u)",
+        "$description": "green 25 #f2fcf5 (Figma palette, replaced )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -599,7 +599,7 @@
           "components": [0.898039, 0.980392, 0.92549],
           "hex": "#e5faec"
         },
-        "$description": "green 50 #e5faec (Figma palette, replaced t54u)",
+        "$description": "green 50 #e5faec (Figma palette, replaced )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -614,7 +614,7 @@
           "components": [0.85098, 0.968627, 0.886275],
           "hex": "#d9f7e2"
         },
-        "$description": "green 75 #d9f7e2 (Figma palette, replaced t54u)",
+        "$description": "green 75 #d9f7e2 (Figma palette, replaced )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -629,7 +629,7 @@
           "components": [0.8, 0.960784, 0.847059],
           "hex": "#ccf5d8"
         },
-        "$description": "green 100 #ccf5d8 (Figma palette, replaced t54u)",
+        "$description": "green 100 #ccf5d8 (Figma palette, replaced )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -644,7 +644,7 @@
           "components": [0.698039, 0.941176, 0.772549],
           "hex": "#b2f0c5"
         },
-        "$description": "green 150 #b2f0c5 (Figma palette, replaced t54u)",
+        "$description": "green 150 #b2f0c5 (Figma palette, replaced )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -659,7 +659,7 @@
           "components": [0.6, 0.921569, 0.694118],
           "hex": "#99ebb1"
         },
-        "$description": "green 200 #99ebb1 (Figma palette, replaced t54u)",
+        "$description": "green 200 #99ebb1 (Figma palette, replaced )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -674,7 +674,7 @@
           "components": [0.4, 0.878431, 0.545098],
           "hex": "#66e08b"
         },
-        "$description": "green 300 #66e08b (Figma palette, replaced t54u)",
+        "$description": "green 300 #66e08b (Figma palette, replaced )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -689,7 +689,7 @@
           "components": [0.2, 0.839216, 0.392157],
           "hex": "#33d664"
         },
-        "$description": "green 400 #33d664 (Figma palette, replaced t54u)",
+        "$description": "green 400 #33d664 (Figma palette, replaced )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -704,7 +704,7 @@
           "components": [0.0, 0.8, 0.239216],
           "hex": "#00cc3d"
         },
-        "$description": "green 500 / Basic #00cc3d (Figma palette, replaced t54u)",
+        "$description": "green 500 / Basic #00cc3d (Figma palette, replaced )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -719,7 +719,7 @@
           "components": [0.0, 0.639216, 0.192157],
           "hex": "#00a331"
         },
-        "$description": "green 600 #00a331 (Figma palette, replaced t54u)",
+        "$description": "green 600 #00a331 (Figma palette, replaced )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -734,7 +734,7 @@
           "components": [0.0, 0.478431, 0.145098],
           "hex": "#007a25"
         },
-        "$description": "green 700 #007a25 (Figma palette, replaced t54u)",
+        "$description": "green 700 #007a25 (Figma palette, replaced )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -749,7 +749,7 @@
           "components": [0.0, 0.4, 0.121569],
           "hex": "#00661f"
         },
-        "$description": "green 750 #00661f (Figma palette, replaced t54u)",
+        "$description": "green 750 #00661f (Figma palette, replaced )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -764,7 +764,7 @@
           "components": [0.0, 0.321569, 0.094118],
           "hex": "#005218"
         },
-        "$description": "green 800 #005218 (Figma palette, replaced t54u)",
+        "$description": "green 800 #005218 (Figma palette, replaced )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -779,7 +779,7 @@
           "components": [0.0, 0.239216, 0.070588],
           "hex": "#003d12"
         },
-        "$description": "green 850 #003d12 (Figma palette, replaced t54u)",
+        "$description": "green 850 #003d12 (Figma palette, replaced )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -794,7 +794,7 @@
           "components": [0.0, 0.160784, 0.047059],
           "hex": "#00290c"
         },
-        "$description": "green 900 #00290c (Figma palette, replaced t54u)",
+        "$description": "green 900 #00290c (Figma palette, replaced )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -809,7 +809,7 @@
           "components": [0.0, 0.121569, 0.035294],
           "hex": "#001f09"
         },
-        "$description": "green 925 #001f09 (Figma palette, replaced t54u)",
+        "$description": "green 925 #001f09 (Figma palette, replaced )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -824,7 +824,7 @@
           "components": [0.0, 0.078431, 0.023529],
           "hex": "#001406"
         },
-        "$description": "green 950 #001406 (Figma palette, replaced t54u)",
+        "$description": "green 950 #001406 (Figma palette, replaced )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -839,7 +839,7 @@
           "components": [0.0, 0.039216, 0.011765],
           "hex": "#000a03"
         },
-        "$description": "green 975 #000a03 (Figma palette, replaced t54u)",
+        "$description": "green 975 #000a03 (Figma palette, replaced )",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -2427,11 +2427,11 @@
           "hex": "#646670",
           "alpha": 0.15
         },
-        "$description": "Neutral 500 (#646670) at 15% alpha. Translucent fill that keeps the same tone on any background shade (t56u, recomputed t58u).",
+        "$description": "Neutral 500 (#646670) at 15% alpha. Translucent fill that keeps the same tone on any background shade.",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "derived-t56u"
+            "source": "derived-"
           }
         }
       },
@@ -2443,11 +2443,11 @@
           "hex": "#646670",
           "alpha": 0.3
         },
-        "$description": "Neutral 500 (#646670) at 30% alpha. Translucent fill that keeps the same tone on any background shade (t56u, recomputed t58u).",
+        "$description": "Neutral 500 (#646670) at 30% alpha. Translucent fill that keeps the same tone on any background shade.",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "derived-t56u"
+            "source": "derived-"
           }
         }
       },
@@ -2459,11 +2459,11 @@
           "hex": "#646670",
           "alpha": 0.4
         },
-        "$description": "Neutral 500 (#646670) at 40% alpha. Translucent fill that keeps the same tone on any background shade (t56u, recomputed t58u).",
+        "$description": "Neutral 500 (#646670) at 40% alpha. Translucent fill that keeps the same tone on any background shade.",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
-            "source": "derived-t56u"
+            "source": "derived-"
           }
         }
       }
@@ -2477,7 +2477,7 @@
           "hex": "#da3737",
           "alpha": 0.15
         },
-        "$description": "Red 500 (#da3737) at 15% alpha. Translucent tint for tinted badges (derived, proposal).",
+        "$description": "Red 500 (#da3737) at 15% alpha. Translucent tint for tinted badges.",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -2493,7 +2493,7 @@
           "hex": "#da3737",
           "alpha": 0.25
         },
-        "$description": "Red 500 (#da3737) at 25% alpha. Translucent tint for tinted badges (derived, proposal).",
+        "$description": "Red 500 (#da3737) at 25% alpha. Translucent tint for tinted badges.",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -2511,7 +2511,7 @@
           "hex": "#ff7f17",
           "alpha": 0.15
         },
-        "$description": "Orange 500 (#ff7f17) at 15% alpha. Translucent tint for tinted badges (derived, proposal).",
+        "$description": "Orange 500 (#ff7f17) at 15% alpha. Translucent tint for tinted badges.",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -2527,7 +2527,7 @@
           "hex": "#ff7f17",
           "alpha": 0.25
         },
-        "$description": "Orange 500 (#ff7f17) at 25% alpha. Translucent tint for tinted badges (derived, proposal).",
+        "$description": "Orange 500 (#ff7f17) at 25% alpha. Translucent tint for tinted badges.",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -2545,7 +2545,7 @@
           "hex": "#00cc3d",
           "alpha": 0.15
         },
-        "$description": "Green 500 (#00cc3d) at 15% alpha. Translucent tint for tinted badges (derived, proposal).",
+        "$description": "Green 500 (#00cc3d) at 15% alpha. Translucent tint for tinted badges.",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -2561,7 +2561,7 @@
           "hex": "#00cc3d",
           "alpha": 0.25
         },
-        "$description": "Green 500 (#00cc3d) at 25% alpha. Translucent tint for tinted badges (derived, proposal).",
+        "$description": "Green 500 (#00cc3d) at 25% alpha. Translucent tint for tinted badges.",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -2579,7 +2579,7 @@
           "hex": "#8700f5",
           "alpha": 0.15
         },
-        "$description": "Violet 500 (#8700f5) at 15% alpha. Translucent tint for tinted badges (derived, proposal).",
+        "$description": "Violet 500 (#8700f5) at 15% alpha. Translucent tint for tinted badges.",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -2595,7 +2595,7 @@
           "hex": "#8700f5",
           "alpha": 0.25
         },
-        "$description": "Violet 500 (#8700f5) at 25% alpha. Translucent tint for tinted badges (derived, proposal).",
+        "$description": "Violet 500 (#8700f5) at 25% alpha. Translucent tint for tinted badges.",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -2613,7 +2613,7 @@
           "hex": "#473dff",
           "alpha": 0.15
         },
-        "$description": "Blue 500 (#473dff) at 15% alpha. Translucent tint for tinted badges (derived, proposal).",
+        "$description": "Blue 500 (#473dff) at 15% alpha. Translucent tint for tinted badges.",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -2629,7 +2629,7 @@
           "hex": "#473dff",
           "alpha": 0.25
         },
-        "$description": "Blue 500 (#473dff) at 25% alpha. Translucent tint for tinted badges (derived, proposal).",
+        "$description": "Blue 500 (#473dff) at 25% alpha. Translucent tint for tinted badges.",
         "$extensions": {
           "com.goodlam": {
             "layer": "base",
@@ -3072,8 +3072,8 @@
       "$extensions": {
         "com.goodlam": {
           "layer": "base",
-          "source": "decision-t27u",
-          "note": "Accepted by Evgeny (t27u). Fills the step-4 band 28-48 of the size scale."
+          "source": "decision-",
+          "note": "Accepted by. Fills the step-4 band 28-48 of the size scale."
         }
       }
     },
@@ -3101,8 +3101,8 @@
       "$extensions": {
         "com.goodlam": {
           "layer": "base",
-          "source": "decision-t27u",
-          "note": "Accepted by Evgeny (t27u). Fills the step-4 band 28-48 of the size scale."
+          "source": "decision-",
+          "note": "Accepted by. Fills the step-4 band 28-48 of the size scale."
         }
       }
     },
@@ -3294,7 +3294,7 @@
         "value": 288,
         "unit": "px"
       },
-      "$description": "Size 288px. Popover widths and max height (derived, proposal).",
+      "$description": "Size 288px. Popover widths and max height.",
       "$extensions": {
         "com.goodlam": {
           "source": "derived-menu",
@@ -3309,7 +3309,7 @@
         "value": 320,
         "unit": "px"
       },
-      "$description": "Size 320px. Popover widths and max height (derived, proposal).",
+      "$description": "Size 320px. Popover widths and max height.",
       "$extensions": {
         "com.goodlam": {
           "source": "derived-menu",
@@ -3324,7 +3324,7 @@
         "value": 384,
         "unit": "px"
       },
-      "$description": "Size 384px. Popover widths and max height (derived, proposal).",
+      "$description": "Size 384px. Popover widths and max height.",
       "$extensions": {
         "com.goodlam": {
           "source": "derived-menu",
@@ -3410,13 +3410,13 @@
     "14": {
       "$type": "dimension",
       "$value": "{size.14}",
-      "$description": "Radius 14px, filled in to follow the size scale (t59u).",
+      "$description": "Radius 14px, filled in to follow the size scale.",
       "$extensions": {
         "com.goodlam": {
           "source": "derived",
           "layer": "base",
           "filled": true,
-          "filledBecause": "TextField and Button rounded at 48 and 44 px: height x 0.3 = 14.4 / 13.2 px; the step of 2 continues from 12 to 14 like size (t59u)"
+          "filledBecause": "TextField and Button rounded at 48 and 44 px: height x 0.3 = 14.4 / 13.2 px; the step of 2 continues from 12 to 14 like size "
         }
       }
     },
@@ -3638,10 +3638,10 @@
         "value": 1.5,
         "unit": "px"
       },
-      "$description": "Stroke 1.5px for controls in high contrast (Evgeny, t70u: checkbox / radio HC stroke is 1.5 px instead of 2). Accepted.",
+      "$description": "Stroke 1.5px for controls in high contrast (,: checkbox / radio HC stroke is 1.5 px instead of 2). Accepted.",
       "$extensions": {
         "com.goodlam": {
-          "source": "evgeny-t70u",
+          "source": "figma",
           "layer": "base",
           "exception": true,
           "notes": "Not a size-scale step; added for the high-contrast control stroke."
@@ -3656,13 +3656,13 @@
         "value": 640,
         "unit": "px"
       },
-      "$description": "Minimum width 640px for the sm breakpoint (Tailwind scale, t18u).",
+      "$description": "Minimum width 640px for the sm breakpoint (Tailwind scale, ).",
       "$extensions": {
         "com.goodlam": {
-          "source": "decision-t18u",
+          "source": "decision-",
           "layer": "base",
           "generated": true,
-          "notes": "Tailwind default breakpoint, approved in t18u/t19u. The typography mobile/tablet/desktop mapping uses md (768) and lg (1024)."
+          "notes": "Tailwind default breakpoint, approved in /. The typography mobile/tablet/desktop mapping uses md (768) and lg (1024)."
         }
       }
     },
@@ -3672,13 +3672,13 @@
         "value": 768,
         "unit": "px"
       },
-      "$description": "Minimum width 768px for the md breakpoint (Tailwind scale, t18u).",
+      "$description": "Minimum width 768px for the md breakpoint (Tailwind scale, ).",
       "$extensions": {
         "com.goodlam": {
-          "source": "decision-t18u",
+          "source": "decision-",
           "layer": "base",
           "generated": true,
-          "notes": "Tailwind default breakpoint, approved in t18u/t19u. The typography mobile/tablet/desktop mapping uses md (768) and lg (1024)."
+          "notes": "Tailwind default breakpoint, approved in /. The typography mobile/tablet/desktop mapping uses md (768) and lg (1024)."
         }
       }
     },
@@ -3688,13 +3688,13 @@
         "value": 1024,
         "unit": "px"
       },
-      "$description": "Minimum width 1024px for the lg breakpoint (Tailwind scale, t18u).",
+      "$description": "Minimum width 1024px for the lg breakpoint (Tailwind scale, ).",
       "$extensions": {
         "com.goodlam": {
-          "source": "decision-t18u",
+          "source": "decision-",
           "layer": "base",
           "generated": true,
-          "notes": "Tailwind default breakpoint, approved in t18u/t19u. The typography mobile/tablet/desktop mapping uses md (768) and lg (1024)."
+          "notes": "Tailwind default breakpoint, approved in /. The typography mobile/tablet/desktop mapping uses md (768) and lg (1024)."
         }
       }
     },
@@ -3704,13 +3704,13 @@
         "value": 1280,
         "unit": "px"
       },
-      "$description": "Minimum width 1280px for the xl breakpoint (Tailwind scale, t18u).",
+      "$description": "Minimum width 1280px for the xl breakpoint (Tailwind scale, ).",
       "$extensions": {
         "com.goodlam": {
-          "source": "decision-t18u",
+          "source": "decision-",
           "layer": "base",
           "generated": true,
-          "notes": "Tailwind default breakpoint, approved in t18u/t19u. The typography mobile/tablet/desktop mapping uses md (768) and lg (1024)."
+          "notes": "Tailwind default breakpoint, approved in /. The typography mobile/tablet/desktop mapping uses md (768) and lg (1024)."
         }
       }
     },
@@ -3720,13 +3720,13 @@
         "value": 1536,
         "unit": "px"
       },
-      "$description": "Minimum width 1536px for the 2xl breakpoint (Tailwind scale, t18u).",
+      "$description": "Minimum width 1536px for the 2xl breakpoint (Tailwind scale, ).",
       "$extensions": {
         "com.goodlam": {
-          "source": "decision-t18u",
+          "source": "decision-",
           "layer": "base",
           "generated": true,
-          "notes": "Tailwind default breakpoint, approved in t18u/t19u. The typography mobile/tablet/desktop mapping uses md (768) and lg (1024)."
+          "notes": "Tailwind default breakpoint, approved in /. The typography mobile/tablet/desktop mapping uses md (768) and lg (1024)."
         }
       }
     }
@@ -3736,10 +3736,10 @@
       "sans": {
         "$type": "fontFamily",
         "$value": ["Inter", "system-ui", "sans-serif"],
-        "$description": "Inter variable from Google Fonts, per the t16u decision. The showcase loads it with next/font/google.",
+        "$description": "Inter variable from Google Fonts, per the decision. The showcase loads it with next/font/google.",
         "$extensions": {
           "com.goodlam": {
-            "source": "decision-t16u",
+            "source": "decision-",
             "layer": "base"
           }
         }
@@ -3752,7 +3752,7 @@
         "$description": "Weight light (300).",
         "$extensions": {
           "com.goodlam": {
-            "source": "decision-t16u",
+            "source": "decision-",
             "layer": "base"
           }
         }
@@ -3763,7 +3763,7 @@
         "$description": "Weight regular (400).",
         "$extensions": {
           "com.goodlam": {
-            "source": "decision-t16u",
+            "source": "decision-",
             "layer": "base"
           }
         }
@@ -3774,7 +3774,7 @@
         "$description": "Weight medium (500).",
         "$extensions": {
           "com.goodlam": {
-            "source": "decision-t16u",
+            "source": "decision-",
             "layer": "base"
           }
         }
@@ -3785,7 +3785,7 @@
         "$description": "Weight semibold (600).",
         "$extensions": {
           "com.goodlam": {
-            "source": "decision-t16u",
+            "source": "decision-",
             "layer": "base"
           }
         }
@@ -3796,14 +3796,14 @@
         "$description": "Weight bold (700).",
         "$extensions": {
           "com.goodlam": {
-            "source": "decision-t16u",
+            "source": "decision-",
             "layer": "base"
           }
         }
       }
     },
     "size": {
-      "$description": "Font-size steps that are not on the spacing size scale (t59u). Body text is 13 px (Evgeny); the other body steps keep the old 2 px spacing between roles and the 13/14 ratio, which give the same numbers: 9, 11, 13, 15, 17. Spacing never uses these.",
+      "$description": "Font-size steps that are not on the spacing size scale. Body text is 13 px ; the other body steps keep the old 2 px spacing between roles and the 13/14 ratio, which give the same numbers: 9, 11, 13, 15, 17. Spacing never uses these.",
       "9": {
         "$type": "dimension",
         "$value": {
@@ -3813,7 +3813,7 @@
         "$description": "Font size 9px, used by body-micro.",
         "$extensions": {
           "com.goodlam": {
-            "source": "derived-t59u",
+            "source": "derived-",
             "layer": "base"
           }
         }
@@ -3827,7 +3827,7 @@
         "$description": "Font size 11px, used by body-small.",
         "$extensions": {
           "com.goodlam": {
-            "source": "derived-t59u",
+            "source": "derived-",
             "layer": "base"
           }
         }
@@ -3838,10 +3838,10 @@
           "value": 13,
           "unit": "px"
         },
-        "$description": "Font size 13px, used by body-secondary (body text, Evgeny t59u).",
+        "$description": "Font size 13px, used by body-secondary (body text, ).",
         "$extensions": {
           "com.goodlam": {
-            "source": "evgeny-t59u",
+            "source": "figma",
             "layer": "base"
           }
         }
@@ -3855,7 +3855,7 @@
         "$description": "Font size 15px, used by body-primary.",
         "$extensions": {
           "com.goodlam": {
-            "source": "derived-t59u",
+            "source": "derived-",
             "layer": "base"
           }
         }
@@ -3869,7 +3869,7 @@
         "$description": "Font size 17px, used by body-marketing.",
         "$extensions": {
           "com.goodlam": {
-            "source": "derived-t59u",
+            "source": "derived-",
             "layer": "base"
           }
         }
@@ -3945,7 +3945,7 @@
             "source": "figma-effect-style",
             "layer": "base",
             "opacityBump": 1,
-            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale (t16u #9)."
+            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale."
           }
         }
       },
@@ -4016,7 +4016,7 @@
             "source": "figma-effect-style",
             "layer": "base",
             "opacityBump": 1,
-            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale (t16u #9)."
+            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale."
           }
         }
       },
@@ -4087,7 +4087,7 @@
             "source": "figma-effect-style",
             "layer": "base",
             "opacityBump": 1,
-            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale (t16u #9)."
+            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale."
           }
         }
       },
@@ -4158,7 +4158,7 @@
             "source": "figma-effect-style",
             "layer": "base",
             "opacityBump": 1,
-            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale (t16u #9)."
+            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale."
           }
         }
       },
@@ -4229,7 +4229,7 @@
             "source": "figma-effect-style",
             "layer": "base",
             "opacityBump": 1,
-            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale (t16u #9)."
+            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale."
           }
         }
       },
@@ -4300,7 +4300,7 @@
             "source": "figma-effect-style",
             "layer": "base",
             "opacityBump": 1,
-            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale (t16u #9)."
+            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale."
           }
         }
       },
@@ -4371,7 +4371,7 @@
             "source": "figma-effect-style",
             "layer": "base",
             "opacityBump": 1,
-            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale (t16u #9)."
+            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale."
           }
         }
       },
@@ -4442,7 +4442,7 @@
             "source": "figma-effect-style",
             "layer": "base",
             "opacityBump": 1,
-            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale (t16u #9)."
+            "notes": "Geometry as in Figma; alpha raised by one step on the opacity scale."
           }
         }
       }
@@ -4504,7 +4504,7 @@
     }
   },
   "motion": {
-    "$description": "Motion primitives (accepted by Evgeny, t62u follow-up). Design tokens, not a user-facing setting: components animate only through them. Standard easing is for color and state changes (hover, pressed, focus, disabled, checked fills); emphasized easing is for movement and appearance (switch thumb, check mark and radio dot pop-in, badge and popover enter). prefers-reduced-motion: reduce collapses every duration to 0ms in the generated CSS.",
+    "$description": "Motion primitives. Components and the Motion presets animate only through these tokens. Standard easing is for color and state. Emphasized easing is for movement and appearance. prefers-reduced-motion collapses every duration to 0ms.",
     "duration": {
       "fast": {
         "$type": "duration",
@@ -4515,7 +4515,7 @@
         "$description": "Fast: hover, pressed and focus color changes, state-layer fades.",
         "$extensions": {
           "com.goodlam": {
-            "source": "evgeny-t62u",
+            "source": "figma",
             "layer": "base",
             "status": "accepted"
           }
@@ -4530,7 +4530,7 @@
         "$description": "Base: control state changes (check mark, radio dot, switch thumb, badge appearance).",
         "$extensions": {
           "com.goodlam": {
-            "source": "evgeny-t62u",
+            "source": "figma",
             "layer": "base",
             "status": "accepted"
           }
@@ -4545,7 +4545,7 @@
         "$description": "Slow: larger content changes (avatar image fade-in).",
         "$extensions": {
           "com.goodlam": {
-            "source": "evgeny-t62u",
+            "source": "figma",
             "layer": "base",
             "status": "accepted"
           }
@@ -4559,7 +4559,7 @@
         "$description": "Standard: quick start, soft stop. For color and state changes (hover, pressed, focus, disabled, checked fills).",
         "$extensions": {
           "com.goodlam": {
-            "source": "evgeny-t62u",
+            "source": "figma",
             "layer": "base",
             "status": "accepted"
           }
@@ -4571,7 +4571,7 @@
         "$description": "Emphasized: a small overshoot. For movement and appearance (switch thumb, check mark and radio dot pop-in, badge and popover enter).",
         "$extensions": {
           "com.goodlam": {
-            "source": "evgeny-t62u",
+            "source": "figma",
             "layer": "base",
             "status": "accepted"
           }
@@ -4582,12 +4582,50 @@
       "pressed": {
         "$type": "number",
         "$value": 0.92,
-        "$description": "Pressed scale for small controls (checkbox, radio): a slight shrink while pressed. Derived (proposal).",
+        "$description": "Pressed scale for small controls (checkbox, radio): a slight shrink while pressed. Derived.",
         "$extensions": {
           "com.goodlam": {
             "source": "derived-primitives",
             "layer": "base",
             "status": "proposal"
+          }
+        }
+      },
+      "enter": {
+        "$type": "number",
+        "$value": 0.96,
+        "$description": "Enter scale for scale-fade. Pressed scale stays motion.scale.pressed.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma",
+            "layer": "base",
+            "status": "accepted"
+          }
+        }
+      }
+    },
+    "distance": {
+      "short": {
+        "$type": "dimension",
+        "$value": "{size.4}",
+        "$description": "Short slide for popover and tooltip enter and exit.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma",
+            "layer": "base",
+            "status": "accepted"
+          }
+        }
+      },
+      "medium": {
+        "$type": "dimension",
+        "$value": "{size.8}",
+        "$description": "Slide distance for slide-up, slide-down, and collapse.",
+        "$extensions": {
+          "com.goodlam": {
+            "source": "figma",
+            "layer": "base",
+            "status": "accepted"
           }
         }
       }

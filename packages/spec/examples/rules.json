@@ -4,7 +4,7 @@
     "documentType": "rules",
     "version": "0.1.0",
     "status": "accepted",
-    "notes": "Rules from the DS-for-agents Figma intake and the t16u/t18u/t19u decisions. Figma values are not changed except for the agreed edits (shadows +1 alpha step, Inter instead of Rooftop, filled-in scale steps are marked). Border widths and the Tailwind breakpoint scale were generated in t18u and marked generated. Formulas describe the existing series and how to fill missing steps."
+    "notes": "Rules from the DS-for-agents Figma intake and the // decisions. Figma values are not changed except for the agreed edits (shadows +1 alpha step, Inter instead of Rooftop, filled-in scale steps are marked). Border widths and the Tailwind breakpoint scale were generated in and marked generated. Formulas describe the existing series and how to fill missing steps."
   },
   "rules": [
     {
@@ -13,7 +13,7 @@
       "severity": "error",
       "summary": "Use token references in component styles, not raw hex/px values.",
       "appliesTo": ["components", "packages/react"],
-      "notes": "Standing layer rule: components alias base or role; role aliases base; scenarios and screens use components or role only, never base (decision change 2026-12-03, t27u/t28u)."
+      "notes": "Standing layer rule: components alias base or role; role aliases base; scenarios and screens use components or role only, never base (decision change 2026-12-03, /)."
     },
     {
       "id": "use-declared-rac-base",
@@ -35,7 +35,7 @@
       "status": "accepted",
       "severity": "info",
       "kind": "scale",
-      "summary": "The size scale uses a piecewise-constant step; the step doubles as the range grows. 36 and 44 were added (t27u) to complete the step-4 band 28-48.",
+      "summary": "The size scale uses a piecewise-constant step; the step doubles as the range grows. 36 and 44 were added to complete the step-4 band 28-48.",
       "appliesTo": ["tokens", "figma"],
       "formula": {
         "id": "size-piecewise",
@@ -76,7 +76,7 @@
         "filled": ["size.36", "size.44"],
         "exceptions": [
           "size.0 appears as a label on the board; there was no Figma variable; the 0px value was taken from the board",
-          "size.36 and size.44 were added at Evgeny's request (t27u) for Button heights 36/44; they extend the step-4 band that ran 28-32 to 28-48"
+          "size.36 and size.44 were added at the request for Button heights 36/44; they extend the step-4 band that ran 28-32 to 28-48"
         ]
       },
       "notes": "The next step after 256 under the same formula is 288, if needed."
@@ -171,7 +171,7 @@
           "the index-7 far layer returns to opacity/5, even though index-6 already uses opacity/8"
         ]
       },
-      "notes": "Original Figma alphas are not emitted into CSS; they are documented in figma-intake-notes. Hairline on the higher indexes is also raised under the general t16u #9 rule."
+      "notes": "Original Figma alphas are not emitted into CSS; they are documented in figma-intake-notes. Hairline on the higher indexes is also raised under the general #9 rule."
     },
     {
       "id": "scale-breakpoint",
@@ -193,7 +193,7 @@
         "filled": [],
         "exceptions": []
       },
-      "notes": "Approved in t18u/t19u. Figma typography adaptivity maps as mobile < 768, tablet 768–1023, desktop ≥ 1024. sm, xl, and 2xl do not change typography roles."
+      "notes": "Approved in /. Figma typography adaptivity maps as mobile < 768, tablet 768–1023, desktop ≥ 1024. sm, xl, and 2xl do not change typography roles."
     },
     {
       "id": "scale-border-width",
@@ -221,7 +221,7 @@
         ],
         "exceptions": ["border-width.1 is not a size step"]
       },
-      "notes": "Generated in t18u. There was no border-width scale in the Figma intake. Do not treat this as a Figma value; it can be revised after a later intake."
+      "notes": "Generated in. There was no border-width scale in the Figma intake. Do not treat this as a Figma value; it can be revised after a later intake."
     },
     {
       "id": "typography-line-height-progression",
@@ -237,7 +237,7 @@
         "outputs": ["typography.line-height.*"],
         "filled": [],
         "exceptions": [
-          "All 12 roles on desktop/tablet/mobile come from the .typography variables, not from the formula"
+          "All 12 roles on desktop/tablet/mobile come from the.typography variables, not from the formula"
         ]
       }
     },
@@ -421,14 +421,14 @@
       "status": "accepted",
       "severity": "error",
       "kind": "scale",
-      "summary": "Size and line height of the 7 display and heading roles adapt across desktop / tablet / mobile. The 5 body roles (including note and description text) do not adapt: the same value on every viewport (t29u).",
+      "summary": "Size and line height of the 7 display and heading roles adapt across desktop / tablet / mobile. The 5 body roles (including note and description text) do not adapt: the same value on every viewport.",
       "appliesTo": ["tokens", "packages/tokens", "apps/docs"],
       "formula": {
         "id": "typography-viewports",
-        "expression": "Only display-xl…display-sm and heading-xl…heading-md adapt. body-marketing, body-primary, body-secondary, body-small, and body-micro have one value for size, line height, and gap in all three modes. Desktop is the default. Tablet: max-width: 1023px (below the lg / 1024 breakpoint). Mobile: max-width: 767px (below the md / 768 breakpoint). The data-viewport=desktop|tablet|mobile attribute disables the media queries and pins the set. The underlying breakpoint scale is the Tailwind set (sm 640, md 768, lg 1024, xl 1280, 2xl 1536), accepted in t18u/t19u. Typography does not change at sm, xl, or 2xl.",
+        "expression": "Only display-xl…display-sm and heading-xl…heading-md adapt. body-marketing, body-primary, body-secondary, body-small, and body-micro have one value for size, line height, and gap in all three modes. Desktop is the default. Tablet: max-width: 1023px (below the lg / 1024 breakpoint). Mobile: max-width: 767px (below the md / 768 breakpoint). The data-viewport=desktop|tablet|mobile attribute disables the media queries and pins the set. The underlying breakpoint scale is the Tailwind set (sm 640, md 768, lg 1024, xl 1280, 2xl 1536), accepted in /. Typography does not change at sm, xl, or 2xl.",
         "status": "accepted"
       },
-      "notes": "Revised in t29u (2026-12-03): earlier all 12 roles adapted. Tokens live in the typography layer / Figma collection `typography` (modes desktop, tablet, mobile). Breakpoint tokens live at breakpoint.sm–2xl. The typography mapping uses md and lg only."
+      "notes": "Revised in (2026-12-03): earlier all 12 roles adapted. Tokens live in the typography layer / Figma collection `typography` (modes desktop, tablet, mobile). Breakpoint tokens live at breakpoint.sm–2xl. The typography mapping uses md and lg only."
     },
     {
       "id": "css-smooth-corners",
@@ -469,7 +469,7 @@
         "figma",
         "packages/spec/examples/components.json"
       ],
-      "notes": "Accepted in t31u (2026-12-03). Role tokens state-layer.opacity.hover (0.13) and state-layer.opacity.pressed (0.18) are the shared steps; component tokens alias them. Accent overlay color is color.neutral.0 in light (white on the black fill) and color.neutral.1000 in dark (black on the light fill). Do not introduce off-palette hex values for hover or pressed. Hover 13 matches the original accent frame (~#232323 over #050505). Pressed uses the next stronger step, 18. Pressed always uses the stronger step (18) with the same overlay color as hover, in every theme. In light the overlay usually darkens the fill; in dark it usually lightens it, so pressed reads further from the default fill than hover in both themes (systemic, t34u)."
+      "notes": "Accepted in (2026-12-03). Role tokens state-layer.opacity.hover (0.13) and state-layer.opacity.pressed (0.18) are the shared steps; component tokens alias them. Accent overlay color is color.neutral.0 in light (white on the black fill) and color.neutral.1000 in dark (black on the light fill). Do not introduce off-palette hex values for hover or pressed. Hover 13 matches the original accent frame (~#232323 over #050505). Pressed uses the next stronger step, 18. Pressed always uses the stronger step (18) with the same overlay color as hover, in every theme. In light the overlay usually darkens the fill; in dark it usually lightens it, so pressed reads further from the default fill than hover in both themes (systemic, )."
     },
     {
       "id": "text-on-tinted-fill-aa",
@@ -478,7 +478,7 @@
       "kind": "contrast",
       "summary": "Text and icons on any button fill (default, and hover / pressed composited with the state-layer) meet WCAG 2 AA 4.5:1 in every theme × mode. When a design value fails, take the nearest palette step of the same hue that passes: darker in light, lighter in dark. Disabled and skeleton are exempt.",
       "appliesTo": ["tokens", "packages/tokens", "figma"],
-      "notes": "t34u. Checked by packages/tokens/tests/button-contrast.test.ts for all six button types. Applied: danger label red.500 → red.600 (light), red.400 → red.300 (dark); secondary label in dark high contrast → neutral.25."
+      "notes": ". Checked by packages/tokens/tests/button-contrast.test.ts for all six button types. Applied: danger label red.500 → red.600 (light), red.400 → red.300 (dark); secondary label in dark high contrast → neutral.25."
     }
   ]
 }

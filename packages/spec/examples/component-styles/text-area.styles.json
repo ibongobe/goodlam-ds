@@ -1,0 +1,364 @@
+{
+  "$schema": "../../schemas/component-styles.schema.json",
+  "componentId": "text-area",
+  "themes": ["light", "dark"],
+  "summary": "Textarea animates stroke, fill, helper color, and the counter color with {motion.duration.fast} and {motion.easing.standard}. The drag handle color uses the same tokens. The counter text is the live length, and the danger color is the exceeded token, not a fixed sample such as 42/200. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+  "variants": {
+    "size": ["48", "44", "40", "36", "32", "28"]
+  },
+  "sizes": ["48", "44", "40", "36", "32", "28"],
+  "states": [
+    "default",
+    "hovered",
+    "focus-within",
+    "disabled",
+    "pending",
+    "skeleton",
+    "invalid",
+    "exceeded",
+    "resizing"
+  ],
+  "tokens": {
+    "text-area.gap": {
+      "type": "dimension",
+      "light": "{text-field.gap}"
+    },
+    "text-area.border.width": {
+      "type": "dimension",
+      "light": "{text-field.border.width}"
+    },
+    "text-area.border.color.default": {
+      "type": "color",
+      "light": "{text-field.border.color.default}"
+    },
+    "text-area.border.color.focus": {
+      "type": "color",
+      "light": "{text-field.border.color.focus}"
+    },
+    "text-area.skeleton.radius": {
+      "type": "dimension",
+      "light": "{text-field.skeleton.radius}"
+    },
+    "text-area.font.family": {
+      "type": "fontFamily",
+      "light": "{text-field.font.family}"
+    },
+    "text-area.font.weight": {
+      "type": "fontWeight",
+      "light": "{text-field.font.weight}"
+    },
+    "text-area.label.font.size": {
+      "type": "dimension",
+      "light": "{text-field.label.font.size}"
+    },
+    "text-area.label.line-height": {
+      "type": "dimension",
+      "light": "{text-field.label.line-height}"
+    },
+    "text-area.label.color": {
+      "type": "color",
+      "light": "{text-field.label.color}"
+    },
+    "text-area.helper.font.size": {
+      "type": "dimension",
+      "light": "{text-field.helper.font.size}"
+    },
+    "text-area.helper.line-height": {
+      "type": "dimension",
+      "light": "{text-field.helper.line-height}"
+    },
+    "text-area.helper.color": {
+      "type": "color",
+      "light": "{text-field.helper.color}"
+    },
+    "text-area.value.color": {
+      "type": "color",
+      "light": "{text-field.value.color}"
+    },
+    "text-area.placeholder.color": {
+      "type": "color",
+      "light": "{text-field.placeholder.color}"
+    },
+    "text-area.caret.color": {
+      "type": "color",
+      "light": "{text-field.caret.color}"
+    },
+    "text-area.background.color.default": {
+      "type": "color",
+      "light": "{text-field.background.color.default}"
+    },
+    "text-area.background.color.disabled": {
+      "type": "color",
+      "light": "{text-field.background.color.disabled}"
+    },
+    "text-area.background.color.skeleton": {
+      "type": "color",
+      "light": "{text-field.background.color.skeleton}"
+    },
+    "text-area.foreground.color.disabled": {
+      "type": "color",
+      "light": "{text-field.foreground.color.disabled}"
+    },
+    "text-area.state-layer.color": {
+      "type": "color",
+      "light": "{text-field.state-layer.color}"
+    },
+    "text-area.state-layer.opacity.hover": {
+      "type": "number",
+      "light": "{text-field.state-layer.opacity.hover}"
+    },
+    "text-area.spinner.color": {
+      "type": "color",
+      "light": "{text-field.spinner.color}"
+    },
+    "text-area.danger.border.color": {
+      "type": "color",
+      "light": "{text-field.danger.border.color}"
+    },
+    "text-area.danger.helper.color": {
+      "type": "color",
+      "light": "{text-field.danger.helper.color}"
+    },
+    "text-area.size.48.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.48.padding-inline}"
+    },
+    "text-area.size.48.input.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.48.input.padding-inline}"
+    },
+    "text-area.size.48.border.radius": {
+      "type": "dimension",
+      "light": "{text-field.size.48.border.radius}"
+    },
+    "text-area.size.48.font.size": {
+      "type": "dimension",
+      "light": "{text-field.size.48.font.size}"
+    },
+    "text-area.size.48.line-height": {
+      "type": "dimension",
+      "light": "{text-field.size.48.line-height}"
+    },
+    "text-area.size.48.icon.size": {
+      "type": "dimension",
+      "light": "{text-field.size.48.icon.size}"
+    },
+    "text-area.size.48.padding-block": {
+      "type": "dimension",
+      "light": "{text-field.size.48.padding-inline}"
+    },
+    "text-area.size.44.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.44.padding-inline}"
+    },
+    "text-area.size.44.input.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.44.input.padding-inline}"
+    },
+    "text-area.size.44.border.radius": {
+      "type": "dimension",
+      "light": "{text-field.size.44.border.radius}"
+    },
+    "text-area.size.44.font.size": {
+      "type": "dimension",
+      "light": "{text-field.size.44.font.size}"
+    },
+    "text-area.size.44.line-height": {
+      "type": "dimension",
+      "light": "{text-field.size.44.line-height}"
+    },
+    "text-area.size.44.icon.size": {
+      "type": "dimension",
+      "light": "{text-field.size.44.icon.size}"
+    },
+    "text-area.size.44.padding-block": {
+      "type": "dimension",
+      "light": "{text-field.size.44.padding-inline}"
+    },
+    "text-area.size.40.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.40.padding-inline}"
+    },
+    "text-area.size.40.input.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.40.input.padding-inline}"
+    },
+    "text-area.size.40.border.radius": {
+      "type": "dimension",
+      "light": "{text-field.size.40.border.radius}"
+    },
+    "text-area.size.40.font.size": {
+      "type": "dimension",
+      "light": "{text-field.size.40.font.size}"
+    },
+    "text-area.size.40.line-height": {
+      "type": "dimension",
+      "light": "{text-field.size.40.line-height}"
+    },
+    "text-area.size.40.icon.size": {
+      "type": "dimension",
+      "light": "{text-field.size.40.icon.size}"
+    },
+    "text-area.size.40.padding-block": {
+      "type": "dimension",
+      "light": "{text-field.size.40.padding-inline}"
+    },
+    "text-area.size.36.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.36.padding-inline}"
+    },
+    "text-area.size.36.input.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.36.input.padding-inline}"
+    },
+    "text-area.size.36.border.radius": {
+      "type": "dimension",
+      "light": "{text-field.size.36.border.radius}"
+    },
+    "text-area.size.36.font.size": {
+      "type": "dimension",
+      "light": "{text-field.size.36.font.size}"
+    },
+    "text-area.size.36.line-height": {
+      "type": "dimension",
+      "light": "{text-field.size.36.line-height}"
+    },
+    "text-area.size.36.icon.size": {
+      "type": "dimension",
+      "light": "{text-field.size.36.icon.size}"
+    },
+    "text-area.size.36.padding-block": {
+      "type": "dimension",
+      "light": "{text-field.size.36.padding-inline}"
+    },
+    "text-area.size.32.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.32.padding-inline}"
+    },
+    "text-area.size.32.input.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.32.input.padding-inline}"
+    },
+    "text-area.size.32.border.radius": {
+      "type": "dimension",
+      "light": "{text-field.size.32.border.radius}"
+    },
+    "text-area.size.32.font.size": {
+      "type": "dimension",
+      "light": "{text-field.size.32.font.size}"
+    },
+    "text-area.size.32.line-height": {
+      "type": "dimension",
+      "light": "{text-field.size.32.line-height}"
+    },
+    "text-area.size.32.icon.size": {
+      "type": "dimension",
+      "light": "{text-field.size.32.icon.size}"
+    },
+    "text-area.size.32.padding-block": {
+      "type": "dimension",
+      "light": "{text-field.size.32.padding-inline}"
+    },
+    "text-area.size.28.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.28.padding-inline}"
+    },
+    "text-area.size.28.input.padding-inline": {
+      "type": "dimension",
+      "light": "{text-field.size.28.input.padding-inline}"
+    },
+    "text-area.size.28.border.radius": {
+      "type": "dimension",
+      "light": "{text-field.size.28.border.radius}"
+    },
+    "text-area.size.28.font.size": {
+      "type": "dimension",
+      "light": "{text-field.size.28.font.size}"
+    },
+    "text-area.size.28.line-height": {
+      "type": "dimension",
+      "light": "{text-field.size.28.line-height}"
+    },
+    "text-area.size.28.icon.size": {
+      "type": "dimension",
+      "light": "{text-field.size.28.icon.size}"
+    },
+    "text-area.size.28.padding-block": {
+      "type": "dimension",
+      "light": "{text-field.size.28.padding-inline}"
+    },
+    "text-area.height.min": {
+      "type": "dimension",
+      "light": "{size.80}"
+    },
+    "text-area.height.max": {
+      "type": "dimension",
+      "light": "{size.256}"
+    },
+    "text-area.handle.size": {
+      "type": "dimension",
+      "light": "{size.12}"
+    },
+    "text-area.handle.hit-size": {
+      "type": "dimension",
+      "light": "{size.24}"
+    },
+    "text-area.handle.color.default": {
+      "type": "color",
+      "light": "{text-field.icon.color}"
+    },
+    "text-area.handle.color.active": {
+      "type": "color",
+      "light": "{fg.color.secondary}"
+    },
+    "text-area.counter.font.size": {
+      "type": "dimension",
+      "light": "{text-field.helper.font.size}"
+    },
+    "text-area.counter.line-height": {
+      "type": "dimension",
+      "light": "{text-field.helper.line-height}"
+    },
+    "text-area.counter.gap": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "text-area.counter.color.default": {
+      "type": "color",
+      "light": "{text-field.helper.color}"
+    },
+    "text-area.counter.color.exceeded": {
+      "type": "color",
+      "light": "{text-field.danger.helper.color}"
+    },
+    "text-area.transition.duration": {
+      "type": "duration",
+      "light": "{motion.duration.fast}"
+    },
+    "text-area.transition.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.standard}"
+    }
+  },
+  "motion": {
+    "summary": "Textarea animates stroke, fill, helper color, and the counter color with {motion.duration.fast} and {motion.easing.standard}. The drag handle color uses the same tokens. The counter text is the live length, and the danger color is the exceeded token, not a fixed sample such as 42/200. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": [],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "focus",
+        "properties": ["box-shadow", "background-color"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      },
+      {
+        "phase": "state",
+        "properties": ["color"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      }
+    ]
+  }
+}

@@ -4,8 +4,6 @@
 > Badge **styles** (size, colors, states, typography, motion) are not described here: they live in the tokens (`badge.*`) and `components.json`.
 > `packages/spec/examples/component-rules/badge.rules.json` is the machine mirror of this file for MCP `check_violations` and the docs showcase; `pnpm validate` fails if the two disagree.
 
-Status: accepted rules come from Evgeny (t62u): rounded pills, sizes 16/20/24/28, six colors (neutral black, danger red, warning orange, success green, violet, blue), filled and tinted appearances, a bullet toggle, and high contrast at the theme level. Everything marked **proposal** is derived and waits for review.
-
 ## When to use
 
 - A short status next to an item: Active, Failed, Draft.
@@ -14,8 +12,8 @@ Status: accepted rules come from Evgeny (t62u): rounded pills, sizes 16/20/24/28
 ## When not to use
 
 - Clickable filters or tags that can be removed: a Chip / Tag component (not designed yet; stop and ask).
-- Long text or sentences: use body text or an inline message (proposal).
-- Toggling a selection: use Tabs, a segmented control or a Checkbox (proposal).
+- Long text or sentences: use body text or an inline message.
+- Toggling a selection: use Tabs, a segmented control or a Checkbox.
 
 ## Choosing a variant
 
@@ -33,16 +31,16 @@ Status: accepted rules come from Evgeny (t62u): rounded pills, sizes 16/20/24/28
 | Size | Use for | Avoid | Status |
 | --- | --- | --- | --- |
 | 16 | Dense tables and counters next to 11 px text. | Body text rows. | proposal |
-| 20 | Default: lists, tabs and cards with 13 px text. |  | proposal |
+| 20 | Default: lists, tabs and cards with 13 px text. | | proposal |
 | 24 | Headers and toolbars with 32–40 px controls. | Dense tables. | proposal |
 | 28 | Large headers and hero rows with 40–48 px controls. | Inside lists. | proposal |
 
 ## Allowed
 
 - Pick the color by meaning (variant usage table).
-- Use the same size for badges in one row or list (proposal).
-- Use one appearance per area: filled for strong signals, tinted for calm lists (proposal).
-- One or two words or a number. Sentence case, no trailing punctuation (proposal).
+- Use the same size for badges in one row or list.
+- Use one appearance per area: filled for strong signals, tinted for calm lists.
+- One or two words or a number. Sentence case, no trailing punctuation.
 - Real product statuses and counts; no “Badge” or lorem in shipped UI.
 
 ## Forbidden — STRICT (checked by MCP `check_violations`)
@@ -51,10 +49,9 @@ Status: accepted rules come from Evgeny (t62u): rounded pills, sizes 16/20/24/28
 
 Badges use only the designed sizes (16, 20, 24, 28), colors (neutral, danger, warning, success, violet, blue) and appearances (filled, tinted). No custom colors, sizes or radius.
 
-Why: Evgeny (t62u): sizes 16/20/24/28, six colors, filled and tinted, rounded pills.
+: sizes 16/20/24/28, six colors, filled and tinted, rounded pills.
 
 Correct — Designed values: variant="warning" appearance="tinted" size="20" — “Expiring”.
-
 
 ## Recommendations
 
@@ -62,7 +59,7 @@ Correct — Designed values: variant="warning" appearance="tinted" size="20" —
 
 Color carries meaning: danger for errors, warning for attention, success for done. Do not use a status color for decoration, and do not rely on color alone — the text says the status.
 
-Why: WCAG 1.4.1 (use of color); consistent meaning across the product.
+WCAG 1.4.1 (use of color); consistent meaning across the product.
 
 Correct — Status in words and color: success “Active”, danger “Failed”.
 
@@ -70,42 +67,36 @@ Correct — Status in words and color: success “Active”, danger “Failed”
 
 A badge that shows only a number gets context: visible text next to it, or role="img" with an aria-label (“3 unread”).
 
-Why: A bare “3” is meaningless for screen readers.
+A bare “3” is meaningless for screen readers.
 
 Correct — Count with context: `<Badge role="img" aria-label="3 selected">3</Badge>` on a multiselect.
 
 ### `badge-filled-contrast` — RECOMMENDATION · proposal
 
-Filled warning and success badges (white on orange 600 / green 600) are below AA 4.5:1 for small text; keep them short and pair them with the status word. High contrast uses step 700 and passes AA.
+Filled warning and success badges (white on orange 600 / green 600) are below AA 4.5:1 for small text; keep them short and pair them with the status word.
 
-Why: Measured: white on orange 600 is 3.83:1, white on green 600 is 3.34:1 (Evgeny asked for solid orange and green; reported for review).
+
+Measured: white on orange 600 is 3.83:1, white on green 600 is 3.34:1 ( asked for solid orange and green; reported for review).
 
 Correct — Short status: warning filled “Pending”.
 
-### `badge-high-contrast` — RECOMMENDATION · accepted
-
-When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.
-
-Why: Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode="high-contrast" or prefers-contrast: more). Badge has no own high-contrast switch: its tokens follow the role and theme values of the active mode.
-
-Correct — Set the mode once on the root: `data-theme="light" data-mode="high-contrast"` on the html element, and every component switches together.
-
 ### `badge-motion-tokens` — RECOMMENDATION · accepted
+
+Badge enters with fade and scale ({motion.duration.base}, {motion.easing.emphasized}, scale {motion.scale.enter}) and animates color with the same duration. Hover and press are not interactive. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.
+
 
 Badge animates its appearance (fade + scale) and color changes with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.
 
-Why: Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.
+: components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.
 
 Correct — Keep the built-in transitions: Use the component as is; it reads --gd-motion-* through its own tokens.
-
-
 ## Anti-patterns
 
 General:
 
 - Do not restyle the badge (colors, radius, font size).
 - Do not make the badge clickable; it has no hover or focus states.
-- Do not mix filled and tinted badges in the same list (proposal).
+- Do not mix filled and tinted badges in the same list.
 
 By rule (see /docs/badge):
 
@@ -113,7 +104,6 @@ By rule (see /docs/badge):
 - `badge-meaning-color` (RECOMMENDATION) — Color only: A red empty dot badge with no text and no label.
 - `badge-count-label` (RECOMMENDATION) — Bare number: A “12” badge with no label anywhere.
 - `badge-filled-contrast` (RECOMMENDATION) — Long text on a filled warning badge: “Payment method expires next week”.
-- `badge-high-contrast` (RECOMMENDATION) — A per-component contrast prop: Not rendered: Badge has no contrast prop, and local color overrides break the theme-level mode.
 - `badge-motion-tokens` (RECOMMENDATION) — A custom transition class: Not rendered: transition-all duration-700 on the component breaks the shared timing and ignores reduced motion.
 
 ## Agent instructions

@@ -722,7 +722,7 @@
           "default": {
             "$type": "color",
             "$value": "{color.neutral.0}",
-            "$description": "High contrast: stronger than the base theme (was {color.neutral.300}, which was lower contrast than base). Proposal, primitives HC pass (Evgeny: high contrast makes colors more contrasting).",
+            "$description": "High contrast: stronger than the base theme (was {color.neutral.300}, which was lower contrast than base). Proposal, primitives HC pass (: high contrast makes colors more contrasting).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
@@ -734,7 +734,7 @@
           "secondary": {
             "$type": "color",
             "$value": "{color.neutral.150}",
-            "$description": "High contrast: stronger than the base theme (was {color.neutral.400}, which was lower contrast than base). Proposal, primitives HC pass (Evgeny: high contrast makes colors more contrasting).",
+            "$description": "High contrast: stronger than the base theme (was {color.neutral.400}, which was lower contrast than base). Proposal, primitives HC pass (: high contrast makes colors more contrasting).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
@@ -746,7 +746,7 @@
           "muted": {
             "$type": "color",
             "$value": "{color.neutral.300}",
-            "$description": "High contrast: stronger than the base theme (was {color.neutral.400}, which was lower contrast than base). Proposal, primitives HC pass (Evgeny: high contrast makes colors more contrasting).",
+            "$description": "High contrast: stronger than the base theme (was {color.neutral.400}, which was lower contrast than base). Proposal, primitives HC pass (: high contrast makes colors more contrasting).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
@@ -758,7 +758,7 @@
           "inverse": {
             "$type": "color",
             "$value": "{color.neutral.1000}",
-            "$description": "High contrast: stronger than the base theme (was {color.neutral.600}, which was lower contrast than base). Proposal, primitives HC pass (Evgeny: high contrast makes colors more contrasting).",
+            "$description": "High contrast: stronger than the base theme (was {color.neutral.600}, which was lower contrast than base). Proposal, primitives HC pass (: high contrast makes colors more contrasting).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
@@ -790,11 +790,11 @@
               "default": {
                 "$type": "color",
                 "$value": "{color.neutral.0}",
-                "$description": "Accent button fill in dark: one palette step lighter than the previous inversion (neutral.25 → neutral.0), t31u. Disabled and skeleton are unchanged.",
+                "$description": "Accent button fill in dark: one palette step lighter than the previous inversion (neutral.25 → neutral.0),. Disabled and skeleton are unchanged.",
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
-                    "source": "decision-t31u"
+                    "source": "decision-"
                   }
                 }
               },
@@ -805,7 +805,7 @@
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
-                    "source": "provisional-t30u"
+                    "source": "provisional-"
                   }
                 }
               },
@@ -816,7 +816,7 @@
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
-                    "source": "provisional-t30u"
+                    "source": "provisional-"
                   }
                 }
               }
@@ -831,7 +831,7 @@
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
-                    "source": "decision-t27u"
+                    "source": "decision-"
                   }
                 }
               },
@@ -842,7 +842,7 @@
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
-                    "source": "provisional-t30u"
+                    "source": "provisional-"
                   }
                 }
               }
@@ -856,7 +856,7 @@
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "decision-t31u"
+                  "source": "decision-"
                 }
               }
             }
@@ -871,23 +871,62 @@
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "derived-t32u"
+                  "source": "derived-"
                 }
               }
             }
           }
         },
-        "secondary": {
+        "ghost": {
+          "foreground": {
+            "color": {
+              "default": {
+                "$type": "color",
+                "$value": "{color.neutral.150}",
+                "$description": "foreground color default.",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "derived-"
+                  }
+                }
+              },
+              "hover": {
+                "$type": "color",
+                "$value": "{color.neutral.50}",
+                "$description": "foreground color hover.",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "derived-"
+                  }
+                }
+              },
+              "pressed": {
+                "$type": "color",
+                "$value": "{color.neutral.300}",
+                "$description": "foreground color pressed.",
+                "$extensions": {
+                  "com.goodlam": {
+                    "layer": "component",
+                    "source": "derived-"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tinted": {
           "background": {
             "color": {
               "default": {
                 "$type": "color",
                 "$value": "{color.neutral-alpha.40}",
-                "$description": "Translucent fill: neutral 500 (#646670) at 40% alpha. On this theme's default background it matches the solid neutral.800 (#28292d) (t56u, recomputed t58u).",
+                "$description": "Translucent fill: neutral 500 (#646670) at 40% alpha. On this theme's default background it matches the solid neutral.800 (#28292d).",
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
-                    "source": "derived-t32u"
+                    "source": "derived-"
                   }
                 }
               }
@@ -898,50 +937,50 @@
               "default": {
                 "$type": "color",
                 "$value": "{color.neutral.25}",
-                "$description": "Secondary label in dark high contrast. The draft role fg.color.default (neutral.300) fails 4.5:1 on the pressed fill, so the label takes the nearest passing step (rule text-on-tinted-fill-aa, t34u).",
+                "$description": "Secondary label in dark high contrast. The draft role fg.color.default (neutral.300) fails 4.5:1 on the pressed fill, so the label takes the nearest passing step (rule text-on-tinted-fill-aa, ).",
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
-                    "source": "contrast-rule-t34u"
+                    "source": "contrast-rule-"
                   }
                 }
               }
             }
           }
         },
-        "outline": {
+        "secondary": {
           "foreground": {
             "color": {
               "default": {
                 "$type": "color",
                 "$value": "{color.neutral.150}",
-                "$description": "foreground color default (t32u).",
+                "$description": "foreground color default.",
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
-                    "source": "derived-t32u"
+                    "source": "derived-"
                   }
                 }
               },
               "hover": {
                 "$type": "color",
                 "$value": "{color.neutral.50}",
-                "$description": "foreground color hover (t32u).",
+                "$description": "foreground color hover.",
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
-                    "source": "derived-t32u"
+                    "source": "derived-"
                   }
                 }
               },
               "pressed": {
                 "$type": "color",
                 "$value": "{color.neutral.300}",
-                "$description": "foreground color pressed (t32u).",
+                "$description": "foreground color pressed.",
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
-                    "source": "derived-t32u"
+                    "source": "derived-"
                   }
                 }
               }
@@ -952,50 +991,50 @@
               "default": {
                 "$type": "color",
                 "$value": "{fg.color.muted}",
-                "$description": "Outline button border default in dark high contrast: fg.color.muted. High contrast (t60u, derived, waits for Evgeny): non-text boundary of a control needs 3:1 against the surface, so it follows a role color of the HC theme instead of the pale base step.",
+                "$description": "Outline button border default in dark high contrast: fg.color.muted. High contrast: non-text boundary of a control needs 3:1 against the surface, so it follows a role color of the HC theme instead of the pale base step.",
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
-                    "source": "derived-t60u"
+                    "source": "derived-"
                   }
                 }
               },
               "hover": {
                 "$type": "color",
                 "$value": "{fg.color.secondary}",
-                "$description": "Outline button border hover in dark high contrast: fg.color.secondary. High contrast (t60u, derived, waits for Evgeny): non-text boundary of a control needs 3:1 against the surface, so it follows a role color of the HC theme instead of the pale base step.",
+                "$description": "Outline button border hover in dark high contrast: fg.color.secondary. High contrast: non-text boundary of a control needs 3:1 against the surface, so it follows a role color of the HC theme instead of the pale base step.",
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
-                    "source": "derived-t60u"
+                    "source": "derived-"
                   }
                 }
               },
               "pressed": {
                 "$type": "color",
                 "$value": "{fg.color.default}",
-                "$description": "Outline button border pressed in dark high contrast: fg.color.default. High contrast (t60u, derived, waits for Evgeny): non-text boundary of a control needs 3:1 against the surface, so it follows a role color of the HC theme instead of the pale base step.",
+                "$description": "Outline button border pressed in dark high contrast: fg.color.default. High contrast: non-text boundary of a control needs 3:1 against the surface, so it follows a role color of the HC theme instead of the pale base step.",
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
-                    "source": "derived-t60u"
+                    "source": "derived-"
                   }
                 }
               }
             }
           }
         },
-        "danger": {
+        "danger-tinted": {
           "background": {
             "color": {
               "default": {
                 "$type": "color",
                 "$value": "{color.red.850}",
-                "$description": "background color default (t32u).",
+                "$description": "background color default.",
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
-                    "source": "derived-t32u"
+                    "source": "derived-"
                   }
                 }
               }
@@ -1006,11 +1045,11 @@
               "default": {
                 "$type": "color",
                 "$value": "{color.red.300}",
-                "$description": "Danger label in dark. Frame used ~red.400; moved to red.300, the nearest step that meets 4.5:1 on default, hover and pressed fills (rule text-on-tinted-fill-aa, t34u).",
+                "$description": "Danger label in dark. Frame used ~red.400; moved to red.300, the nearest step that meets 4.5:1 on default, hover and pressed fills (rule text-on-tinted-fill-aa, ).",
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
-                    "source": "derived-t32u"
+                    "source": "derived-"
                   }
                 }
               }
@@ -1024,46 +1063,7 @@
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "derived-t32u"
-                }
-              }
-            }
-          }
-        },
-        "ghost": {
-          "foreground": {
-            "color": {
-              "default": {
-                "$type": "color",
-                "$value": "{color.neutral.150}",
-                "$description": "foreground color default (t32u).",
-                "$extensions": {
-                  "com.goodlam": {
-                    "layer": "component",
-                    "source": "derived-t32u"
-                  }
-                }
-              },
-              "hover": {
-                "$type": "color",
-                "$value": "{color.neutral.50}",
-                "$description": "foreground color hover (t32u).",
-                "$extensions": {
-                  "com.goodlam": {
-                    "layer": "component",
-                    "source": "derived-t32u"
-                  }
-                }
-              },
-              "pressed": {
-                "$type": "color",
-                "$value": "{color.neutral.300}",
-                "$description": "foreground color pressed (t32u).",
-                "$extensions": {
-                  "com.goodlam": {
-                    "layer": "component",
-                    "source": "derived-t32u"
-                  }
+                  "source": "derived-"
                 }
               }
             }
@@ -1080,18 +1080,18 @@
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "derived-t57u"
+                  "source": "derived-"
                 }
               }
             },
             "default": {
               "$type": "color",
               "$value": "{fg.color.muted}",
-              "$description": "Field stroke in dark high contrast: fg.color.muted (3:1 or more against the field). High contrast (t60u, derived, waits for Evgeny): non-text boundary of a control needs 3:1 against the surface, so it follows a role color of the HC theme instead of the pale base step.",
+              "$description": "Field stroke in dark high contrast: fg.color.muted (3:1 or more against the field). High contrast: non-text boundary of a control needs 3:1 against the surface, so it follows a role color of the HC theme instead of the pale base step.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "derived-t60u"
+                  "source": "derived-"
                 }
               }
             }
@@ -1106,7 +1106,7 @@
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "derived-t57u"
+                  "source": "derived-"
                 }
               }
             },
@@ -1117,18 +1117,18 @@
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "derived-t57u"
+                  "source": "derived-"
                 }
               }
             },
             "default": {
               "$type": "color",
               "$value": "{bg.color.subtle}",
-              "$description": "Field fill in dark: unchanged (bg.color.subtle, Evgeny t59u: keep dark as it is).",
+              "$description": "Field fill in dark: unchanged (bg.color.subtle,: keep dark as it is).",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "evgeny-t59u"
+                  "source": "figma"
                 }
               }
             }
@@ -1143,7 +1143,7 @@
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "derived-t57u"
+                  "source": "derived-"
                 }
               }
             }
@@ -1158,7 +1158,7 @@
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "derived-t57u"
+                  "source": "derived-"
                 }
               }
             }
@@ -1171,7 +1171,7 @@
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "derived-t57u"
+                  "source": "derived-"
                 }
               }
             }
@@ -1182,11 +1182,11 @@
             "color": {
               "$type": "color",
               "$value": "{fg.color.muted}",
-              "$description": "Clear circle fill in dark high contrast: fg.color.muted, a solid mid-gray (the x then reads at 3:1 or more against it). Derived, waits for Evgeny.",
+              "$description": "Clear circle fill in dark high contrast: fg.color.muted, a solid mid-gray (the x then reads at 3:1 or more against it). Derived, waits for.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "derived-t60u"
+                  "source": "derived-"
                 }
               }
             }
@@ -1338,7 +1338,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.red.700}",
-              "$description": "Dark HC: deeper fill so white text passes AA. Derived (proposal).",
+              "$description": "Dark HC: deeper fill so white text passes AA. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1388,7 +1388,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.orange.700}",
-              "$description": "Dark HC: deeper fill so white text passes AA. Derived (proposal).",
+              "$description": "Dark HC: deeper fill so white text passes AA. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1438,7 +1438,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.green.700}",
-              "$description": "Dark HC: deeper fill so white text passes AA. Derived (proposal).",
+              "$description": "Dark HC: deeper fill so white text passes AA. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1488,7 +1488,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.violet.700}",
-              "$description": "Dark HC: deeper fill so white text passes AA. Derived (proposal).",
+              "$description": "Dark HC: deeper fill so white text passes AA. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1538,7 +1538,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.blue.700}",
-              "$description": "Dark HC: deeper fill so white text passes AA. Derived (proposal).",
+              "$description": "Dark HC: deeper fill so white text passes AA. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1554,11 +1554,11 @@
           "border": {
             "$type": "color",
             "$value": "{fg.color.muted}",
-            "$description": "Dark HC: the stroke is just darker (fg.color.muted, as the TextField stroke in Figma). Evgeny, t70u (Figma 131:433). Accepted.",
+            "$description": "Dark HC: the stroke is just darker (fg.color.muted, as the TextField stroke in Figma)., (Figma 131:433). Accepted.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "evgeny-t70u"
+                "source": "figma"
               }
             }
           },
@@ -1566,7 +1566,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.neutral.800}",
-              "$description": "Dark unselected hover: the box is already the darkest step (neutral 1000), so hover lifts it to neutral 800, visible on the default and subtle dark backgrounds. Derived (proposal, t71u).",
+              "$description": "Dark unselected hover: the box is already the darkest step (neutral 1000), so hover lifts it to neutral 800, visible on the default and subtle dark backgrounds. Derived (proposal, ).",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1579,7 +1579,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.neutral.750}",
-              "$description": "Dark unselected pressed: neutral 750. Derived (proposal, t71u).",
+              "$description": "Dark unselected pressed: neutral 750. Derived (proposal, ).",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1593,7 +1593,7 @@
           "background": {
             "$type": "color",
             "$value": "{color.neutral.0}",
-            "$description": "Dark HC: pure white fill. Derived (proposal).",
+            "$description": "Dark HC: pure white fill. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1717,11 +1717,11 @@
           "width": {
             "$type": "dimension",
             "$value": "{border-width.1-5}",
-            "$description": "Dark HC: 1.5 px stroke (Evgeny, t70u). Accepted.",
+            "$description": "Dark HC: 1.5 px stroke (, ). Accepted.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "evgeny-t70u"
+                "source": "figma"
               }
             }
           }
@@ -1732,11 +1732,11 @@
           "border": {
             "$type": "color",
             "$value": "{fg.color.muted}",
-            "$description": "Dark HC: the stroke is just darker (fg.color.muted, as the TextField stroke in Figma). Evgeny, t70u (Figma 131:433). Accepted.",
+            "$description": "Dark HC: the stroke is just darker (fg.color.muted, as the TextField stroke in Figma)., (Figma 131:433). Accepted.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "evgeny-t70u"
+                "source": "figma"
               }
             }
           },
@@ -1744,7 +1744,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.neutral.800}",
-              "$description": "Dark unselected hover: the box is already the darkest step (neutral 1000), so hover lifts it to neutral 800, visible on the default and subtle dark backgrounds. Derived (proposal, t71u).",
+              "$description": "Dark unselected hover: the box is already the darkest step (neutral 1000), so hover lifts it to neutral 800, visible on the default and subtle dark backgrounds. Derived (proposal, ).",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1757,7 +1757,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.neutral.750}",
-              "$description": "Dark unselected pressed: neutral 750. Derived (proposal, t71u).",
+              "$description": "Dark unselected pressed: neutral 750. Derived (proposal, ).",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1771,7 +1771,7 @@
           "background": {
             "$type": "color",
             "$value": "{color.neutral.0}",
-            "$description": "Dark HC: pure white fill. Derived (proposal).",
+            "$description": "Dark HC: pure white fill. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1895,11 +1895,11 @@
           "width": {
             "$type": "dimension",
             "$value": "{border-width.1-5}",
-            "$description": "Dark HC: 1.5 px stroke (Evgeny, t70u). Accepted.",
+            "$description": "Dark HC: 1.5 px stroke (, ). Accepted.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "evgeny-t70u"
+                "source": "figma"
               }
             }
           }
@@ -1910,7 +1910,7 @@
           "track": {
             "$type": "color",
             "$value": "{color.neutral.500}",
-            "$description": "Dark off track. Derived (proposal). High contrast: stronger.",
+            "$description": "Dark off track. Derived. High contrast: stronger.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1934,7 +1934,7 @@
           "track": {
             "$type": "color",
             "$value": "{color.neutral.0}",
-            "$description": "Dark on: white track, like the dark accent Button. Derived (proposal).",
+            "$description": "Dark on: white track, like the dark accent Button. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1945,7 +1945,7 @@
           "thumb": {
             "$type": "color",
             "$value": "{color.neutral.1000}",
-            "$description": "Dark on: black thumb on the white track. Derived (proposal). High contrast: stronger.",
+            "$description": "Dark on: black thumb on the white track. Derived. High contrast: stronger.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -2034,7 +2034,7 @@
           "background": {
             "$type": "color",
             "$value": "{color.neutral-alpha.40}",
-            "$description": "Dark HC secondary, as the dark HC secondary Button. Derived (proposal).",
+            "$description": "Dark HC secondary, as the dark HC secondary Button. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -2047,7 +2047,7 @@
           "background": {
             "$type": "color",
             "$value": "{color.neutral-alpha.30}",
-            "$description": "Dark HC image placeholder. Derived (proposal).",
+            "$description": "Dark HC image placeholder. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -2060,7 +2060,7 @@
           "background": {
             "$type": "color",
             "$value": "{color.neutral.700}",
-            "$description": "Dark +N circle. Derived (proposal). High contrast: stronger.",
+            "$description": "Dark +N circle. Derived. High contrast: stronger.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -2071,7 +2071,7 @@
           "foreground": {
             "$type": "color",
             "$value": "{fg.color.default}",
-            "$description": "Dark HC +N text: full contrast. Derived (proposal).",
+            "$description": "Dark HC +N text: full contrast. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -2087,7 +2087,7 @@
             "default": {
               "$type": "color",
               "$value": "{color.neutral.700}",
-              "$description": "Dark keycap plate. Derived (proposal). High contrast: stronger.",
+              "$description": "Dark keycap plate. Derived. High contrast: stronger.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -2098,7 +2098,7 @@
             "disabled": {
               "$type": "color",
               "$value": "{color.neutral.900}",
-              "$description": "Dark disabled keycap. Derived (proposal).",
+              "$description": "Dark disabled keycap. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -2113,7 +2113,7 @@
             "disabled": {
               "$type": "color",
               "$value": "{color.neutral.600}",
-              "$description": "Dark disabled key text. Derived (proposal).",
+              "$description": "Dark disabled key text. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -2124,7 +2124,7 @@
             "default": {
               "$type": "color",
               "$value": "{fg.color.default}",
-              "$description": "Dark HC key text: full contrast. Derived (proposal).",
+              "$description": "Dark HC key text: full contrast. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -2141,7 +2141,7 @@
             "disabled": {
               "$type": "color",
               "$value": "{color.neutral.600}",
-              "$description": "Dark disabled item text. Derived (proposal).",
+              "$description": "Dark disabled item text. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -2186,7 +2186,7 @@
             "default": {
               "$type": "color",
               "$value": "{fg.color.secondary}",
-              "$description": "Dark HC chevron: stronger. Derived (proposal).",
+              "$description": "Dark HC chevron: stronger. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -2202,7 +2202,7 @@
           "color": {
             "$type": "color",
             "$value": "{bg.color.index-2}",
-            "$description": "Dark panel: one step above the page. Derived (proposal).",
+            "$description": "Dark panel: one step above the page. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -2215,7 +2215,7 @@
           "color": {
             "$type": "color",
             "$value": "{fg.color.muted}",
-            "$description": "High contrast edge: darker (the HC stroke rule). Derived (proposal).",
+            "$description": "High contrast edge: darker (the HC stroke rule). Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -2228,7 +2228,7 @@
           "color": {
             "$type": "color",
             "$value": "{fg.color.muted}",
-            "$description": "High contrast divider: darker. Derived (proposal).",
+            "$description": "High contrast divider: darker. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -2248,7 +2248,7 @@
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "evgeny-t76u"
+                  "source": "figma"
                 }
               }
             }
