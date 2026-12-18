@@ -25,8 +25,8 @@ export function ModesShowcase() {
         className="mb-4 text-sm"
         style={{ color: "var(--gd-fg-color-secondary)" }}
       >
-        v1 uses two themes, light and dark. The toolbar switches the whole
-        showcase. Viewport only changes the typography roles that adapt.
+        v1 uses two themes, light and dark. The sidebar theme toggle switches
+        the whole showcase.
       </p>
       <ShowcaseSection title="Axes from the manifest">
         <ul className="space-y-2 text-sm">

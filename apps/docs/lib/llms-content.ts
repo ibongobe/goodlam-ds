@@ -177,8 +177,6 @@ const PAGE_EXTRAS: Record<string, () => string> = {
   "/docs/avatar": () =>
     `## Avatar rules for agents\n\n${componentRulesMd("avatar")}\n\n## AvatarGroup rules for agents\n\n${componentRulesMd("avatar-group")}`,
   "/docs/button": () => `## Button rules for agents\n\n${buttonRulesMd()}`,
-  "/docs/button-rules": () =>
-    `## Button rules for agents\n\n${buttonRulesMd()}`,
   "/docs/text-field": () =>
     `## TextField rules for agents\n\n${componentRulesMd("text-field")}`,
   "/docs/textarea": () =>

@@ -7,7 +7,7 @@ const link =
 export function RulesDownload({
   rulesPage = true,
   component = "button",
-  rulesHref = "/docs/button-rules",
+  rulesHref = "#rules",
 }: {
   rulesPage?: boolean;
   /** Component id: serves /rules/<id>.rules.md and .json. */

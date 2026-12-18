@@ -23,8 +23,7 @@ export function TypographyShowcase() {
       >
         Inter variable, five weights on each of the 12 roles. Size, line height,
         and the gap after a role follow the viewport — switch Desktop / Tablet /
-        Mobile in the toolbar above. Values are read from the JSON; type sizes
-        are not copied onto the page.
+        Values are read from the JSON; type sizes are not copied onto the page.
       </p>
       <div className="mb-6 flex flex-wrap gap-1">
         {TYPE_WEIGHTS.map((item) => (
