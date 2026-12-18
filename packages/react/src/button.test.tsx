@@ -4,12 +4,13 @@ import { describe, expect, it } from "vitest";
 import { Button, type ButtonSize, type ButtonVariant } from "./button";
 
 const VARIANTS: ButtonVariant[] = [
-  "primary",
   "accent",
+  "primary",
+  "tinted",
   "secondary",
-  "outline",
-  "danger",
   "ghost",
+  "danger",
+  "danger-tinted",
 ];
 const SIZES: ButtonSize[] = ["48", "44", "40", "36", "32", "28"];
 const Icon = () => (
@@ -69,11 +70,11 @@ describe("Button", () => {
     );
   });
 
-  it("outline uses the border width and border color tokens", () => {
-    render(<Button variant="outline">Back</Button>);
+  it("secondary uses the border width and border color tokens", () => {
+    render(<Button variant="secondary">Back</Button>);
     const cls = screen.getByRole("button").getAttribute("style") ?? "";
-    expect(cls).toContain("--gd-button-outline-border-width-default");
-    expect(cls).toContain("--gd-button-outline-border-color-hover");
+    expect(cls).toContain("--gd-button-secondary-border-width-default");
+    expect(cls).toContain("--gd-button-secondary-border-color-hover");
   });
 
   it("has a state layer for hover and pressed", () => {

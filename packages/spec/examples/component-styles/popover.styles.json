@@ -1,0 +1,295 @@
+{
+  "$schema": "../../schemas/component-styles.schema.json",
+  "componentId": "popover",
+  "themes": ["light", "dark"],
+  "summary": "Popover opens and closes with fade plus a short slide ({motion.duration.base} enter, {motion.duration.fast} exit, {motion.easing.emphasized}, distance {motion.distance.short}), preset popover. The empty state does not animate on its own. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+  "variants": {
+    "size": ["40", "36", "32", "28"]
+  },
+  "sizes": ["40", "36", "32", "28"],
+  "states": ["default", "loading", "entering", "exiting", "selected"],
+  "tokens": {
+    "popover.font.family": {
+      "type": "fontFamily",
+      "light": "{typography.font.family.sans}"
+    },
+    "popover.background.color": {
+      "type": "color",
+      "light": "{bg.color.index-1}",
+      "dark": "{bg.color.index-2}"
+    },
+    "popover.border.color": {
+      "type": "color",
+      "light": "{color.neutral.75}",
+      "dark": "{color.neutral.800}"
+    },
+    "popover.border.width": {
+      "type": "dimension",
+      "light": "{border-width.1}"
+    },
+    "popover.shadow": {
+      "type": "shadow",
+      "light": "{shadow.drop.5}"
+    },
+    "popover.size.40.padding": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "popover.size.40.border.radius": {
+      "type": "dimension",
+      "light": "{radius.16}"
+    },
+    "popover.size.40.min-width": {
+      "type": "dimension",
+      "light": "{size.224}"
+    },
+    "popover.size.40.max-width": {
+      "type": "dimension",
+      "light": "{size.384}"
+    },
+    "popover.size.40.offset": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "popover.size.36.padding": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "popover.size.36.border.radius": {
+      "type": "dimension",
+      "light": "{radius.12}"
+    },
+    "popover.size.36.min-width": {
+      "type": "dimension",
+      "light": "{size.192}"
+    },
+    "popover.size.36.max-width": {
+      "type": "dimension",
+      "light": "{size.320}"
+    },
+    "popover.size.36.offset": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "popover.size.32.padding": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "popover.size.32.border.radius": {
+      "type": "dimension",
+      "light": "{radius.12}"
+    },
+    "popover.size.32.min-width": {
+      "type": "dimension",
+      "light": "{size.192}"
+    },
+    "popover.size.32.max-width": {
+      "type": "dimension",
+      "light": "{size.320}"
+    },
+    "popover.size.32.offset": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "popover.size.28.padding": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "popover.size.28.border.radius": {
+      "type": "dimension",
+      "light": "{radius.10}"
+    },
+    "popover.size.28.min-width": {
+      "type": "dimension",
+      "light": "{size.160}"
+    },
+    "popover.size.28.max-width": {
+      "type": "dimension",
+      "light": "{size.288}"
+    },
+    "popover.size.28.offset": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "popover.max-height": {
+      "type": "dimension",
+      "light": "{size.384}"
+    },
+    "popover.divider.color": {
+      "type": "color",
+      "light": "{color.neutral.75}",
+      "dark": "{color.neutral.800}"
+    },
+    "popover.divider.width": {
+      "type": "dimension",
+      "light": "{border-width.1}"
+    },
+    "popover.divider.margin-block": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "popover.header.gap": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "popover.tabs.gap": {
+      "type": "dimension",
+      "light": "{tabs.underline.size.36.gap}"
+    },
+    "popover.tabs.font.size": {
+      "type": "dimension",
+      "light": "{tabs.size.36.font.size}"
+    },
+    "popover.tabs.font.weight": {
+      "type": "fontWeight",
+      "light": "{tabs.font.weight}"
+    },
+    "popover.tabs.line-height": {
+      "type": "dimension",
+      "light": "{tabs.size.36.line-height}"
+    },
+    "popover.tabs.height": {
+      "type": "dimension",
+      "light": "{tabs.size.36.height}"
+    },
+    "popover.tabs.foreground.color.default": {
+      "type": "color",
+      "light": "{tabs.underline.foreground.color.default}"
+    },
+    "popover.tabs.foreground.color.selected": {
+      "type": "color",
+      "light": "{tabs.underline.foreground.color.selected}"
+    },
+    "popover.tabs.indicator.color": {
+      "type": "color",
+      "light": "{tabs.underline.indicator.color}"
+    },
+    "popover.tabs.indicator.width": {
+      "type": "dimension",
+      "light": "{tabs.underline.indicator.width}"
+    },
+    "popover.footer.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "popover.footer.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-small}"
+    },
+    "popover.footer.foreground.color": {
+      "type": "color",
+      "light": "{fg.color.muted}"
+    },
+    "popover.footer.padding-block": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "popover.loading.min-height": {
+      "type": "dimension",
+      "light": "{size.96}"
+    },
+    "popover.loading.spinner.size": {
+      "type": "dimension",
+      "light": "{size.20}"
+    },
+    "popover.loading.spinner.color": {
+      "type": "color",
+      "light": "{fg.color.muted}"
+    },
+    "popover.empty.padding": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "popover.empty.foreground.color": {
+      "type": "color",
+      "light": "{fg.color.muted}"
+    },
+    "popover.empty.inset.padding": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "popover.empty.inset.gap": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "popover.empty.inset.radius": {
+      "type": "dimension",
+      "light": "{radius.8}"
+    },
+    "popover.empty.inset.border.width": {
+      "type": "dimension",
+      "light": "{border-width.1}"
+    },
+    "popover.empty.inset.border.color": {
+      "type": "color",
+      "light": "{bg.color.index-4}"
+    },
+    "popover.empty.title.color": {
+      "type": "color",
+      "light": "{fg.color.default}"
+    },
+    "popover.empty.title.font-size": {
+      "type": "dimension",
+      "light": "{typography.size.body-secondary}"
+    },
+    "popover.empty.title.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-secondary}"
+    },
+    "popover.empty.title.font-weight": {
+      "type": "fontWeight",
+      "light": "{font.weight.medium}"
+    },
+    "popover.empty.caption.color": {
+      "type": "color",
+      "light": "{fg.color.secondary}"
+    },
+    "popover.empty.caption.font-size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "popover.empty.caption.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-small}"
+    },
+    "popover.transition.enter.duration": {
+      "type": "duration",
+      "light": "{motion.duration.base}"
+    },
+    "popover.transition.exit.duration": {
+      "type": "duration",
+      "light": "{motion.duration.fast}"
+    },
+    "popover.transition.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.emphasized}"
+    },
+    "popover.transition.distance": {
+      "type": "dimension",
+      "light": "{motion.distance.short}"
+    }
+  },
+  "motion": {
+    "summary": "Popover opens and closes with fade plus a short slide ({motion.duration.base} enter, {motion.duration.fast} exit, {motion.easing.emphasized}, distance {motion.distance.short}), preset popover. The empty state does not animate on its own. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["popover"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "enter",
+        "properties": ["opacity", "translate"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Opacity only, no slide.",
+        "distance": "{motion.distance.short}"
+      },
+      {
+        "phase": "exit",
+        "properties": ["opacity", "translate"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Opacity only, no slide.",
+        "distance": "{motion.distance.short}"
+      }
+    ]
+  }
+}

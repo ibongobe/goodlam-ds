@@ -54,12 +54,12 @@ export const tabs = tv({
       "data-disabled:[&_[data-count]]:opacity-(--gd-tabs-count-opacity-disabled)",
     ],
     indicator:
-      "pointer-events-none absolute start-0 z-[1] w-(--ti-w) translate-x-(--ti-x) data-[ready]:transition-[translate,width] duration-(--gd-tabs-indicator-transition-duration) ease-(--gd-tabs-indicator-transition-easing) motion-reduce:transition-none",
+      "pointer-events-none absolute start-0 z-[1] w-(--ti-w) translate-x-(--ti-x) data-[ready]:transition-[translate,width] duration-(--gd-tabs-indicator-transition-duration) ease-(--gd-tabs-indicator-transition-easing) motion-reduce:transition-none group-data-[motion=reduce]/motion:transition-none",
     layer:
       "absolute inset-0 z-[2] rounded-[inherit] bg-(--gd-tabs-state-layer-color) opacity-0 transition-opacity duration-(--gd-tabs-transition-duration) ease-(--gd-tabs-transition-easing) group-data-hovered:opacity-(--gd-tabs-state-layer-opacity-hover) group-data-pressed:opacity-(--gd-tabs-state-layer-opacity-pressed) group-data-disabled:opacity-0",
     content: "relative z-[3] inline-flex items-center gap-(--t-gap)",
     label: "px-(--t-lpx)",
-    icon: "flex shrink-0 size-(--t-icon) *:size-full",
+    icon: "flex shrink-0 size-(--t-icon) text-current *:size-full [&_svg]:stroke-current",
     slot: "relative z-[4] ms-auto flex shrink-0 items-center",
     panel:
       "outline-none focus-visible:shadow-[0_0_0_var(--gd-tabs-focus-ring-outer-width)_var(--gd-tabs-focus-ring-outer-color)]",

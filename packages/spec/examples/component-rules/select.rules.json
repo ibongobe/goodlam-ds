@@ -4,7 +4,7 @@
     "documentType": "component-rules",
     "version": "0.1.0",
     "status": "proposal",
-    "notes": "Machine mirror of packages/spec/rules/select.rules.md, which is the source of truth for Select placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+    "notes": "Machine mirror of packages/spec/rules/select.rules.md, which is the source of truth for Select placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from; the rest are proposals for review."
   },
   "componentId": "select",
   "purpose": {
@@ -34,19 +34,20 @@
   "contentRules": [
     {
       "id": "select-content-placeholder",
-      "summary": "The placeholder says what to pick (\"Choose a country\"), not \"Select\" alone (proposal).",
+      "summary": "The placeholder says what to pick (\"Choose a country\"), not \"Select\" alone.",
       "severity": "warning"
     },
     {
       "id": "select-content-options",
-      "summary": "Option labels are short nouns in one consistent form; sort them by meaning or alphabetically (proposal).",
+      "summary": "Option labels are short nouns in one consistent form; sort them by meaning or alphabetically.",
       "severity": "warning"
     }
   ],
   "do": [
     "Give every Select a label, visible or hidden (isLabelHidden), or aria-label.",
     "Use the same size as the other fields in the form.",
-    "Put the helper under the field; errors replace it while invalid."
+    "Put the helper under the field; errors replace it while invalid.",
+    "The label is optional. Place it on top, or inline at the end of the field. An unlabeled field uses aria-label."
   ],
   "dont": [
     "Do not put a clear button or other buttons inside the trigger.",
@@ -114,7 +115,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "The trigger is the TextField field: sizes 48 / 44 / 40 / 36 / 32 / 28 and every style from select.* tokens, which alias text-field.*; the same label, helper, icon and slots.",
-      "rationale": "Evgeny (t73u): all properties are the same as TextField; reuse TextField tokens via aliases.",
+      "rationale": ": all properties are the same as TextField; reuse TextField tokens via aliases.",
       "mcpCheck": "select-field-tokens",
       "do": {
         "label": "Same family",
@@ -131,7 +132,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "Select holds one value and shows no count badge; for several values use Multiselect.",
-      "rationale": "Evgeny (t73u): Select is the same without the count badge.",
+      "rationale": ": Select is the same without the count badge.",
       "mcpCheck": "select-one-value",
       "do": {
         "label": "One value",
@@ -148,7 +149,7 @@
       "status": "proposal",
       "severity": "error",
       "summary": "The popover takes the item size from the field size (48 and 44 → 40, 40 and 36 → 36, 32 → 32, 28 → 28) and is at least as wide as the trigger.",
-      "rationale": "Evgeny (t73u): the trigger opens the Popover / ListPopover. The size mapping keeps rows close to the field type size; derived.",
+      "rationale": ": the trigger opens the Popover / ListPopover. The size mapping keeps rows close to the field type size; derived.",
       "mcpCheck": "select-popover-size",
       "do": {
         "label": "Built-in popover",
@@ -165,7 +166,7 @@
       "status": "proposal",
       "severity": "warning",
       "summary": "Show a trailing checkmark on the selected option (indicator=\"checkmark\", default); use indicator=\"none\" only when the rows already show the choice (for example a color swatch with a ring).",
-      "rationale": "Evgeny (t73u): plain or checkmark for single select. The default and the trailing place are derived (the leading place belongs to the checkbox in multiselect).",
+      "rationale": ": plain or checkmark for single select. The default and the trailing place are derived (the leading place belongs to the checkbox in multiselect).",
       "do": {
         "label": "Checkmark",
         "notes": "Default `indicator`."
@@ -181,7 +182,7 @@
       "status": "accepted",
       "severity": "warning",
       "summary": "The trailing chevron (the Figma \"select element\") turns 180° while the popover is open, with select.chevron.transition.* (base duration, emphasized easing); reduced motion turns it at once.",
-      "rationale": "Evgeny (t73u): the trailing chevron should rotate on open with motion tokens. Rotation is movement, so the emphasized easing applies (motion rule).",
+      "rationale": ": the trailing chevron should rotate on open with motion tokens. Rotation is movement, so the emphasized easing applies (motion rule).",
       "do": {
         "label": "Built-in chevron",
         "notes": "Use the component; do not pass iconAfter."
@@ -208,28 +209,12 @@
       }
     },
     {
-      "id": "select-high-contrast",
-      "class": "recommendation",
-      "status": "accepted",
-      "severity": "warning",
-      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
-      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). Select has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
-      "do": {
-        "label": "Set the mode once on the root",
-        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
-      },
-      "dont": {
-        "label": "A per-component contrast prop",
-        "notes": "Not rendered: Select has no contrast prop, and local color overrides break the theme-level mode."
-      }
-    },
-    {
       "id": "select-motion-tokens",
       "class": "recommendation",
       "status": "accepted",
       "severity": "warning",
-      "summary": "Select animates the stroke, the state layer and the chevron turn with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
-      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "summary": "Select animates the stroke and state layer with {motion.duration.fast} and {motion.easing.standard}, and the chevron rotation with {motion.duration.base} and {motion.easing.emphasized}. The menu uses the Popover preset. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+      "rationale": "A shared motion scale keeps every control on the same clock. A local duration or a bounce easing makes one component feel like a different kit, and it ignores reduced motion.",
       "do": {
         "label": "Keep the built-in transitions",
         "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
@@ -281,5 +266,26 @@
       "avoid": "Touch, primary forms.",
       "status": "accepted"
     }
-  ]
+  ],
+  "motion": {
+    "summary": "Select animates the stroke and state layer with {motion.duration.fast} and {motion.easing.standard}, and the chevron rotation with {motion.duration.base} and {motion.easing.emphasized}. The menu uses the Popover preset. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["popover"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "focus",
+        "properties": ["box-shadow"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      },
+      {
+        "phase": "open",
+        "properties": ["rotate"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Chevron jumps."
+      }
+    ]
+  }
 }

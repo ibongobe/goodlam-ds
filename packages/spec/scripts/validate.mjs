@@ -490,9 +490,66 @@ export async function validateComponentRules(ajv = createAjv()) {
   return results;
 }
 
+export async function validateComponentStyles() {
+  const schema = await readJson(
+    join(SCHEMA_DIR, "component-styles.schema.json"),
+  );
+  const validate = ajvCompile(schema);
+  const dir = join(EXAMPLES_DIR, "component-styles");
+  const names = (await readdir(dir)).filter((n) => n.endsWith(".styles.json"));
+  const components = await readJson(join(EXAMPLES_DIR, "components.json"));
+  const ids = new Set([
+    ...components.components.map((c) => c.id),
+    ...PATTERN_IDS,
+  ]);
+  const bundle = await loadTokensBundle();
+  const table = bundle.layers;
+  const results = [];
+  const seen = new Set();
+  for (const name of names) {
+    const data = await readJson(join(dir, name));
+    const errors = [];
+    if (!validate(data)) {
+      for (const e of validate.errors ?? [])
+        errors.push(`${e.instancePath} ${e.message}`);
+    }
+    if (!ids.has(data.componentId))
+      errors.push(`componentId ${data.componentId} is not in components.json`);
+    seen.add(data.componentId);
+    const flat = collectLayerTokens(table);
+    for (const [path, token] of Object.entries(data.tokens ?? {})) {
+      const node = flat.get(path);
+      if (!node) errors.push(`unknown token ${path}`);
+      else if (JSON.stringify(node.$value) !== JSON.stringify(token.light))
+        errors.push(`token ${path} light value does not match the source`);
+    }
+    if (!data.motion?.bindings?.length)
+      errors.push("motion.bindings is required");
+    results.push({
+      file: `component-styles/${name}`,
+      ok: errors.length === 0,
+      errors,
+    });
+  }
+  for (const id of ids) {
+    if (!seen.has(id))
+      results.push({
+        file: `component-styles/${id}.styles.json`,
+        ok: false,
+        errors: ["missing style file"],
+      });
+  }
+  return results;
+}
+
+function ajvCompile(schema) {
+  const ajv = createAjv();
+  return ajv.compile({ ...schema, $id: undefined });
+}
+
 /**
  * Component defaults in the React code must match components.json (and the
- * generated components.ts). t46u: default Button size = 48.
+ * generated components.ts).
  */
 const REACT_SOURCES = {
   button: "button.tsx",
@@ -511,6 +568,10 @@ const REACT_SOURCES = {
   checkbox: "checkbox.tsx",
   badge: "badge.tsx",
   label: "label.tsx",
+  tooltip: "tooltip.tsx",
+  card: "card.tsx",
+  list: "list.tsx",
+  motion: "motion.tsx",
 };
 
 function readDestructuredDefaults(source, componentName) {
@@ -752,6 +813,7 @@ async function main() {
   const results = [
     ...(await validateExamples(validators)),
     ...(await validateComponentRules()),
+    ...(await validateComponentStyles()),
     ...(await validateComponentDefaults()),
     ...(await validateSizeScale()),
   ];

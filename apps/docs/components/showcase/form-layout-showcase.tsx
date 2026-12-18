@@ -17,7 +17,14 @@ type StackItem = {
   placeholder?: string;
   description?: string;
   size?: string;
-  variant?: "accent" | "primary" | "secondary" | "outline" | "danger" | "ghost";
+  variant?:
+    | "accent"
+    | "primary"
+    | "tinted"
+    | "secondary"
+    | "ghost"
+    | "danger"
+    | "danger-tinted";
   shape?: "pill" | "rounded";
 };
 type Example = {

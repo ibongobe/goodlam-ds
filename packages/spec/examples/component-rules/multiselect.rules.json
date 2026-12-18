@@ -4,7 +4,7 @@
     "documentType": "component-rules",
     "version": "0.1.0",
     "status": "proposal",
-    "notes": "Machine mirror of packages/spec/rules/multiselect.rules.md, which is the source of truth for Multiselect placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+    "notes": "Machine mirror of packages/spec/rules/multiselect.rules.md, which is the source of truth for Multiselect placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from; the rest are proposals for review."
   },
   "componentId": "multiselect",
   "purpose": {
@@ -28,7 +28,7 @@
   "contentRules": [
     {
       "id": "multiselect-content-placeholder",
-      "summary": "The placeholder says what to pick (\"Choose players\") (proposal).",
+      "summary": "The placeholder says what to pick (\"Choose players\").",
       "severity": "warning"
     },
     {
@@ -40,7 +40,8 @@
   "do": [
     "Give every Multiselect a label, visible or hidden, or aria-label.",
     "Keep the search variant for lists longer than about 7 options.",
-    "Use the same size as the other fields in the form."
+    "Use the same size as the other fields in the form.",
+    "The label is optional. Place it on top, or inline at the end of the field. An unlabeled field uses aria-label."
   ],
   "dont": [
     "Do not show chips or wrap the value onto several lines.",
@@ -122,7 +123,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "The trigger is the TextField field: sizes 48 / 44 / 40 / 36 / 32 / 28 and every style from select.* tokens (aliases of text-field.*); the same label, helper, icon and slots as Select.",
-      "rationale": "Evgeny (t73u): all properties are the same as TextField; reuse TextField tokens via aliases.",
+      "rationale": ": all properties are the same as TextField; reuse TextField tokens via aliases.",
       "mcpCheck": "multiselect-field-tokens",
       "do": {
         "label": "Same family",
@@ -139,7 +140,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "The value is the selected labels in list order, comma-separated, on one line, cut with an ellipsis; the placeholder while nothing is selected.",
-      "rationale": "Evgeny (t73u, Figma node 113-1598): \"Value, value2, val…\" in the field.",
+      "rationale": ": \"Value, value2, val…\" in the field.",
       "mcpCheck": "multiselect-value-text",
       "do": {
         "label": "Comma list",
@@ -156,7 +157,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "A count Badge (neutral accent: black in light, white in dark) 4 px after the value shows how many are selected; its size follows the field (18 px with 13 px text at 48, select.size.N.count.*). It is hidden from assistive tech; the trigger name says \"N selected\".",
-      "rationale": "Evgeny (t73u): Multiselect shows a selected-count Badge (neutral accent, black) in the field; geometry from Figma node 113-1598 (18 px, 13 px regular, 6 px side padding). Other sizes derived (proposal).",
+      "rationale": ": Multiselect shows a selected-count Badge (neutral accent, black) in the field; geometry from Figma node 113-1598 (18 px, 13 px regular, 6 px side padding). Other sizes derived.",
       "mcpCheck": "multiselect-count-badge",
       "do": {
         "label": "Built-in count",
@@ -173,7 +174,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "The trigger opens the ListPopover: ListItem rows with checkboxes; the search variant adds the search field, \"Selected\" (count) / \"All items\" tabs and the footer count.",
-      "rationale": "Evgeny (t73u): ListItem with checkbox for multiselect; search variant with Selected / All items tabs.",
+      "rationale": ": ListItem with checkbox for multiselect; search variant with Selected / All items tabs.",
       "mcpCheck": "multiselect-list-popover",
       "do": {
         "label": "ListPopover",
@@ -190,7 +191,7 @@
       "status": "proposal",
       "severity": "error",
       "summary": "The popover takes the item size from the field size (48 and 44 → 40, 40 and 36 → 36, 32 → 32, 28 → 28) and is at least as wide as the trigger.",
-      "rationale": "Evgeny (t73u): the trigger opens the Popover / ListPopover. The size mapping keeps rows close to the field type size; derived.",
+      "rationale": ": the trigger opens the Popover / ListPopover. The size mapping keeps rows close to the field type size; derived.",
       "mcpCheck": "multiselect-popover-size",
       "do": {
         "label": "Built-in popover",
@@ -223,7 +224,7 @@
       "status": "accepted",
       "severity": "warning",
       "summary": "The popover tabs are the Goodlam Tabs underline (size 36) inside the ListPopover; Multiselect props did not change.",
-      "rationale": "Evgeny (t74u): swap the simple tabs inside the ListPopover search variant (and Multiselect) for the real Tabs, underline.",
+      "rationale": ": swap the simple tabs inside the ListPopover search variant (and Multiselect) for the real Tabs, underline.",
       "do": {
         "label": "Use the props",
         "notes": "selectedTabLabel / allTabLabel / defaultTab."
@@ -239,7 +240,7 @@
       "status": "accepted",
       "severity": "warning",
       "summary": "The trailing chevron turns 180° while the popover is open, with select.chevron.transition.* (base duration, emphasized easing); reduced motion turns it at once.",
-      "rationale": "Evgeny (t73u): the trailing chevron should rotate on open with motion tokens. Rotation is movement, so the emphasized easing applies.",
+      "rationale": ": the trailing chevron should rotate on open with motion tokens. Rotation is movement, so the emphasized easing applies.",
       "do": {
         "label": "Built-in chevron",
         "notes": "Use the component."
@@ -250,28 +251,12 @@
       }
     },
     {
-      "id": "multiselect-high-contrast",
-      "class": "recommendation",
-      "status": "accepted",
-      "severity": "warning",
-      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
-      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). Multiselect has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
-      "do": {
-        "label": "Set the mode once on the root",
-        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
-      },
-      "dont": {
-        "label": "A per-component contrast prop",
-        "notes": "Not rendered: Multiselect has no contrast prop, and local color overrides break the theme-level mode."
-      }
-    },
-    {
       "id": "multiselect-motion-tokens",
       "class": "recommendation",
       "status": "accepted",
       "severity": "warning",
-      "summary": "Multiselect animates the stroke, the state layer, the count Badge entrance and the chevron turn with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
-      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "summary": "Multiselect uses the Select stroke, state layer, and chevron timings ({motion.duration.fast}/{motion.easing.standard} for color, {motion.duration.base}/{motion.easing.emphasized} for the chevron). The count badge uses the Badge scale-fade. The menu uses the Popover preset. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+      "rationale": "A shared motion scale keeps every control on the same clock. A local duration or a bounce easing makes one component feel like a different kit, and it ignores reduced motion.",
       "do": {
         "label": "Keep the built-in transitions",
         "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
@@ -323,5 +308,26 @@
       "avoid": "Touch, primary forms.",
       "status": "accepted"
     }
-  ]
+  ],
+  "motion": {
+    "summary": "Multiselect uses the Select stroke, state layer, and chevron timings ({motion.duration.fast}/{motion.easing.standard} for color, {motion.duration.base}/{motion.easing.emphasized} for the chevron). The count badge uses the Badge scale-fade. The menu uses the Popover preset. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["popover", "scale-fade"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "focus",
+        "properties": ["box-shadow"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      },
+      {
+        "phase": "open",
+        "properties": ["rotate"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Chevron jumps."
+      }
+    ]
+  }
 }

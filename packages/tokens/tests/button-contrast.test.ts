@@ -17,12 +17,13 @@ import {
  * skeleton are exempt (WCAG 1.4.3 exempts inactive controls).
  */
 const TYPES = [
-  "primary",
   "accent",
+  "primary",
+  "tinted",
   "secondary",
-  "outline",
-  "danger",
   "ghost",
+  "danger",
+  "danger-tinted",
 ] as const;
 const THEMES: Array<["light" | "dark", "base" | "high-contrast"]> = [
   ["light", "base"],

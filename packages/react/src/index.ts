@@ -23,6 +23,16 @@ export {
   buttonVars,
 } from "./button";
 export {
+  Card,
+  CardBento,
+  CardFeatured,
+  CardGrid,
+  type CardRadius,
+  CardRow,
+  CardSlider,
+  CardStrip,
+} from "./card";
+export {
   Checkbox,
   CheckboxGroup,
   type CheckboxGroupProps,
@@ -45,6 +55,13 @@ export {
   label as labelStyles,
 } from "./label";
 export {
+  List,
+  type ListDensity,
+  type ListEntry,
+  type ListFade,
+  type ListVariant,
+} from "./list";
+export {
   ListItem,
   type ListItemProps,
   type ListItemSize,
@@ -61,6 +78,15 @@ export {
   type ListPopoverProps,
   type ListPopoverTab,
 } from "./list-popover";
+export {
+  MOTION_PRESETS,
+  MOTION_REDUCE_SPATIAL,
+  Motion,
+  type MotionPreset,
+  type MotionProps,
+  MotionProvider,
+  useReducedMotion,
+} from "./motion";
 export {
   Multiselect,
   type MultiselectProps,
@@ -126,6 +152,7 @@ export {
   tabsVars,
 } from "./tabs";
 export {
+  type LabelPlacement,
   TextField,
   type TextFieldProps,
   type TextFieldSize,

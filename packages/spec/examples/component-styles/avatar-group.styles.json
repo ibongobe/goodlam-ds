@@ -1,0 +1,92 @@
+{
+  "$schema": "../../schemas/component-styles.schema.json",
+  "componentId": "avatar-group",
+  "themes": ["light", "dark"],
+  "summary": "AvatarGroup uses each Avatar fade ({motion.duration.slow}, {motion.easing.emphasized}). The overlap does not animate. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+  "variants": {
+    "size": ["20", "24", "28", "32", "40", "48", "64", "128"],
+    "max": ["2", "3", "4", "5"]
+  },
+  "sizes": ["20", "24", "28", "32", "40", "48", "64", "128"],
+  "states": ["default"],
+  "tokens": {
+    "avatar.group.size.20.overlap": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "avatar.group.size.20.ring": {
+      "type": "dimension",
+      "light": "{border-width.2}"
+    },
+    "avatar.group.size.24.overlap": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "avatar.group.size.24.ring": {
+      "type": "dimension",
+      "light": "{border-width.2}"
+    },
+    "avatar.group.size.28.overlap": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "avatar.group.size.28.ring": {
+      "type": "dimension",
+      "light": "{border-width.2}"
+    },
+    "avatar.group.size.32.overlap": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "avatar.group.size.32.ring": {
+      "type": "dimension",
+      "light": "{border-width.2}"
+    },
+    "avatar.group.size.40.overlap": {
+      "type": "dimension",
+      "light": "{size.10}"
+    },
+    "avatar.group.size.40.ring": {
+      "type": "dimension",
+      "light": "{border-width.2}"
+    },
+    "avatar.group.size.48.overlap": {
+      "type": "dimension",
+      "light": "{size.12}"
+    },
+    "avatar.group.size.48.ring": {
+      "type": "dimension",
+      "light": "{border-width.2}"
+    },
+    "avatar.group.size.64.overlap": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "avatar.group.size.64.ring": {
+      "type": "dimension",
+      "light": "{border-width.2}"
+    },
+    "avatar.group.size.128.overlap": {
+      "type": "dimension",
+      "light": "{size.32}"
+    },
+    "avatar.group.size.128.ring": {
+      "type": "dimension",
+      "light": "{border-width.4}"
+    }
+  },
+  "motion": {
+    "summary": "AvatarGroup uses each Avatar fade ({motion.duration.slow}, {motion.easing.emphasized}). The overlap does not animate. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["fade"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "enter",
+        "properties": ["opacity"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Instant."
+      }
+    ]
+  }
+}

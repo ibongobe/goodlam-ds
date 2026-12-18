@@ -21,6 +21,7 @@ import {
 } from "react-aria-components/TextField";
 import { tv } from "tailwind-variants/lite";
 import { Label } from "./label";
+import type { LabelPlacement } from "./text-field";
 
 /**
  * Goodlam Textarea (t68u): the TextField, taller, with an adjustable height, a
@@ -103,6 +104,15 @@ export const textArea = tv({
         input: "pr-[calc(var(--ta-px)*2+var(--ta-ipx)+var(--ta-icon))]",
       },
     },
+    labelPlacement: {
+      top: {},
+      "inline-end": {
+        root: "flex-row flex-wrap items-center",
+        field: "order-1 min-w-0 flex-1",
+        label: "order-2",
+        helper: "order-3 basis-full",
+      },
+    },
     hideLabel: {
       true: { label: "sr-only" },
     },
@@ -148,6 +158,8 @@ export interface TextAreaProps
   label?: ReactNode;
   /** Hide the label visually and keep it for assistive tech (Figma boolean Label off). */
   isLabelHidden?: boolean;
+  /** Label above the field, or inline at the end of the field row. Default top. */
+  labelPlacement?: LabelPlacement;
   /** One gray line under the label (Label description), added to aria-describedby. */
   labelDescription?: ReactNode;
   /** Placeholder text shown while the field is empty. */
@@ -200,6 +212,7 @@ export function TextArea({
   style,
   label,
   isLabelHidden = false,
+  labelPlacement = "top",
   labelDescription,
   placeholder,
   description,
@@ -232,6 +245,7 @@ export function TextArea({
     skeleton: isSkeleton,
     pending: isPending,
     hideLabel: isLabelHidden,
+    labelPlacement,
   });
   const disabled = isDisabled || isSkeleton;
   const showError = Boolean(isInvalid) && errorMessage != null;
@@ -337,6 +351,7 @@ export function TextArea({
         if (isSkeleton) el.setAttribute("aria-hidden", "true");
         else el.removeAttribute("aria-hidden");
       }}
+      data-label-placement={labelPlacement}
       className={s.root({ className })}
       style={{ ...textAreaVars(size), ...style }}
     >

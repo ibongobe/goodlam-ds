@@ -1,0 +1,743 @@
+{
+  "$schema": "../../schemas/component-styles.schema.json",
+  "componentId": "button",
+  "themes": ["light", "dark"],
+  "summary": "Button hover and press animate the state-layer opacity with {motion.duration.fast} and {motion.easing.standard}. Focus shows the token ring with no extra curve. Loading keeps the spinner and does not add a second duration. Skeleton does not transition. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+  "variants": {
+    "variant": [
+      "accent",
+      "primary",
+      "tinted",
+      "secondary",
+      "ghost",
+      "danger",
+      "danger-tinted"
+    ],
+    "size": ["48", "44", "40", "36", "32", "28"],
+    "shape": ["pill", "rounded"]
+  },
+  "sizes": ["48", "44", "40", "36", "32", "28"],
+  "states": [
+    "default",
+    "hovered",
+    "pressed",
+    "focused",
+    "focus-visible",
+    "disabled",
+    "pending",
+    "skeleton"
+  ],
+  "tokens": {
+    "button.font.weight": {
+      "type": "fontWeight",
+      "light": "{font.weight.medium}"
+    },
+    "button.font.family": {
+      "type": "fontFamily",
+      "light": "{font.family.sans}"
+    },
+    "button.disabled-opacity": {
+      "type": "number",
+      "light": "{control.disabled-opacity}"
+    },
+    "button.size.48.height": {
+      "type": "dimension",
+      "light": "{size.48}"
+    },
+    "button.size.48.padding-inline": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "button.size.48.label.padding-inline": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "button.size.48.gap": {
+      "type": "dimension",
+      "light": "{size.2}"
+    },
+    "button.size.48.icon.size": {
+      "type": "dimension",
+      "light": "{size.20}"
+    },
+    "button.size.48.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-primary}"
+    },
+    "button.size.48.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-primary}"
+    },
+    "button.size.48.pill.border.radius": {
+      "type": "dimension",
+      "light": "{radius.full}"
+    },
+    "button.size.48.rounded.border.radius": {
+      "type": "dimension",
+      "light": "{radius.14}"
+    },
+    "button.size.44.height": {
+      "type": "dimension",
+      "light": "{size.44}"
+    },
+    "button.size.44.padding-inline": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "button.size.44.label.padding-inline": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "button.size.44.gap": {
+      "type": "dimension",
+      "light": "{size.2}"
+    },
+    "button.size.44.icon.size": {
+      "type": "dimension",
+      "light": "{size.20}"
+    },
+    "button.size.44.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-primary}"
+    },
+    "button.size.44.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-primary}"
+    },
+    "button.size.44.pill.border.radius": {
+      "type": "dimension",
+      "light": "{radius.full}"
+    },
+    "button.size.44.rounded.border.radius": {
+      "type": "dimension",
+      "light": "{radius.14}"
+    },
+    "button.size.40.height": {
+      "type": "dimension",
+      "light": "{size.40}"
+    },
+    "button.size.40.padding-inline": {
+      "type": "dimension",
+      "light": "{size.14}"
+    },
+    "button.size.40.label.padding-inline": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "button.size.40.gap": {
+      "type": "dimension",
+      "light": "{size.2}"
+    },
+    "button.size.40.icon.size": {
+      "type": "dimension",
+      "light": "{size.18}"
+    },
+    "button.size.40.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-secondary}"
+    },
+    "button.size.40.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-secondary}"
+    },
+    "button.size.40.pill.border.radius": {
+      "type": "dimension",
+      "light": "{radius.full}"
+    },
+    "button.size.40.rounded.border.radius": {
+      "type": "dimension",
+      "light": "{radius.12}"
+    },
+    "button.size.36.height": {
+      "type": "dimension",
+      "light": "{size.36}"
+    },
+    "button.size.36.padding-inline": {
+      "type": "dimension",
+      "light": "{size.12}"
+    },
+    "button.size.36.label.padding-inline": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "button.size.36.gap": {
+      "type": "dimension",
+      "light": "{size.2}"
+    },
+    "button.size.36.icon.size": {
+      "type": "dimension",
+      "light": "{size.18}"
+    },
+    "button.size.36.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-secondary}"
+    },
+    "button.size.36.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-secondary}"
+    },
+    "button.size.36.pill.border.radius": {
+      "type": "dimension",
+      "light": "{radius.full}"
+    },
+    "button.size.36.rounded.border.radius": {
+      "type": "dimension",
+      "light": "{radius.10}"
+    },
+    "button.size.32.height": {
+      "type": "dimension",
+      "light": "{size.32}"
+    },
+    "button.size.32.padding-inline": {
+      "type": "dimension",
+      "light": "{size.12}"
+    },
+    "button.size.32.label.padding-inline": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "button.size.32.gap": {
+      "type": "dimension",
+      "light": "{size.2}"
+    },
+    "button.size.32.icon.size": {
+      "type": "dimension",
+      "light": "{size.18}"
+    },
+    "button.size.32.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-secondary}"
+    },
+    "button.size.32.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-secondary}"
+    },
+    "button.size.32.pill.border.radius": {
+      "type": "dimension",
+      "light": "{radius.full}"
+    },
+    "button.size.32.rounded.border.radius": {
+      "type": "dimension",
+      "light": "{radius.10}"
+    },
+    "button.size.28.height": {
+      "type": "dimension",
+      "light": "{size.28}"
+    },
+    "button.size.28.padding-inline": {
+      "type": "dimension",
+      "light": "{size.10}"
+    },
+    "button.size.28.label.padding-inline": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "button.size.28.gap": {
+      "type": "dimension",
+      "light": "{size.0}"
+    },
+    "button.size.28.icon.size": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "button.size.28.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "button.size.28.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-small}"
+    },
+    "button.size.28.pill.border.radius": {
+      "type": "dimension",
+      "light": "{radius.full}"
+    },
+    "button.size.28.rounded.border.radius": {
+      "type": "dimension",
+      "light": "{radius.8}"
+    },
+    "button.border.radius": {
+      "type": "dimension",
+      "light": "{radius.full}"
+    },
+    "button.accent.background.color.default": {
+      "type": "color",
+      "light": "{color.neutral.975}",
+      "dark": "{color.neutral.0}"
+    },
+    "button.accent.background.color.disabled": {
+      "type": "color",
+      "light": "{color.neutral.100}",
+      "dark": "{color.neutral.800}"
+    },
+    "button.accent.background.color.skeleton": {
+      "type": "color",
+      "light": "{color.neutral.100}",
+      "dark": "{color.neutral.800}"
+    },
+    "button.accent.foreground.color.default": {
+      "type": "color",
+      "light": "{color.neutral.25}",
+      "dark": "{color.neutral.975}"
+    },
+    "button.accent.foreground.color.disabled": {
+      "type": "color",
+      "light": "{color.neutral.300}",
+      "dark": "{color.neutral.600}"
+    },
+    "button.accent.spinner.color.default": {
+      "type": "color",
+      "light": "{button.accent.foreground.color.default}"
+    },
+    "button.accent.focus.ring.inner.color": {
+      "type": "color",
+      "light": "{bg.color.index-0}"
+    },
+    "button.accent.focus.ring.inner.width": {
+      "type": "dimension",
+      "light": "{border-width.2}"
+    },
+    "button.accent.focus.ring.outer.color": {
+      "type": "color",
+      "light": "{brand.color.default}"
+    },
+    "button.accent.focus.ring.outer.width": {
+      "type": "dimension",
+      "light": "{border-width.2}"
+    },
+    "button.accent.state-layer.color": {
+      "type": "color",
+      "light": "{color.neutral.0}",
+      "dark": "{color.neutral.1000}"
+    },
+    "button.accent.state-layer.opacity.hover": {
+      "type": "number",
+      "light": "{state-layer.opacity.hover}"
+    },
+    "button.accent.state-layer.opacity.pressed": {
+      "type": "number",
+      "light": "{state-layer.opacity.pressed}"
+    },
+    "button.primary.background.color.default": {
+      "type": "color",
+      "light": "{brand.color.default}"
+    },
+    "button.primary.background.color.skeleton": {
+      "type": "color",
+      "light": "{button.accent.background.color.skeleton}"
+    },
+    "button.primary.background.color.disabled": {
+      "type": "color",
+      "light": "{button.accent.background.color.disabled}"
+    },
+    "button.primary.foreground.color.default": {
+      "type": "color",
+      "light": "{fixed.color.light}"
+    },
+    "button.primary.foreground.color.disabled": {
+      "type": "color",
+      "light": "{button.accent.foreground.color.disabled}"
+    },
+    "button.primary.state-layer.color": {
+      "type": "color",
+      "light": "{color.neutral.500}",
+      "dark": "{color.neutral.0}"
+    },
+    "button.primary.state-layer.opacity.hover": {
+      "type": "number",
+      "light": "{state-layer.opacity.hover}"
+    },
+    "button.primary.state-layer.opacity.pressed": {
+      "type": "number",
+      "light": "{state-layer.opacity.pressed}"
+    },
+    "button.primary.spinner.color.default": {
+      "type": "color",
+      "light": "{button.primary.foreground.color.default}"
+    },
+    "button.primary.focus.ring.inner.color": {
+      "type": "color",
+      "light": "{button.accent.focus.ring.inner.color}"
+    },
+    "button.primary.focus.ring.inner.width": {
+      "type": "dimension",
+      "light": "{button.accent.focus.ring.inner.width}"
+    },
+    "button.primary.focus.ring.outer.color": {
+      "type": "color",
+      "light": "{button.accent.focus.ring.outer.color}"
+    },
+    "button.primary.focus.ring.outer.width": {
+      "type": "dimension",
+      "light": "{button.accent.focus.ring.outer.width}"
+    },
+    "button.ghost.background.color.default": {
+      "type": "color",
+      "light": "{bg.color.transparent}"
+    },
+    "button.ghost.background.color.skeleton": {
+      "type": "color",
+      "light": "{button.accent.background.color.skeleton}"
+    },
+    "button.ghost.foreground.color.default": {
+      "type": "color",
+      "light": "{color.neutral.600}",
+      "dark": "{color.neutral.150}"
+    },
+    "button.ghost.foreground.color.hover": {
+      "type": "color",
+      "light": "{color.neutral.975}",
+      "dark": "{color.neutral.50}"
+    },
+    "button.ghost.foreground.color.pressed": {
+      "type": "color",
+      "light": "{color.neutral.600}",
+      "dark": "{color.neutral.300}"
+    },
+    "button.ghost.foreground.color.disabled": {
+      "type": "color",
+      "light": "{button.accent.foreground.color.disabled}"
+    },
+    "button.ghost.state-layer.color": {
+      "type": "color",
+      "light": "{color.neutral.300}"
+    },
+    "button.ghost.state-layer.opacity.hover": {
+      "type": "number",
+      "light": "{state-layer.opacity.hover}"
+    },
+    "button.ghost.state-layer.opacity.pressed": {
+      "type": "number",
+      "light": "{state-layer.opacity.pressed}"
+    },
+    "button.ghost.spinner.color.default": {
+      "type": "color",
+      "light": "{button.ghost.foreground.color.default}"
+    },
+    "button.ghost.focus.ring.inner.color": {
+      "type": "color",
+      "light": "{button.accent.focus.ring.inner.color}"
+    },
+    "button.ghost.focus.ring.inner.width": {
+      "type": "dimension",
+      "light": "{button.accent.focus.ring.inner.width}"
+    },
+    "button.ghost.focus.ring.outer.color": {
+      "type": "color",
+      "light": "{button.accent.focus.ring.outer.color}"
+    },
+    "button.ghost.focus.ring.outer.width": {
+      "type": "dimension",
+      "light": "{button.accent.focus.ring.outer.width}"
+    },
+    "button.group.gap.48": {
+      "type": "dimension",
+      "light": "{size.10}"
+    },
+    "button.group.gap.44": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "button.group.gap.40": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "button.group.gap.36": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "button.group.gap.32": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "button.group.gap.28": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "button.tinted.background.color.default": {
+      "type": "color",
+      "light": "{color.neutral-alpha.15}",
+      "dark": "{color.neutral-alpha.30}"
+    },
+    "button.tinted.background.color.skeleton": {
+      "type": "color",
+      "light": "{button.accent.background.color.skeleton}"
+    },
+    "button.tinted.background.color.disabled": {
+      "type": "color",
+      "light": "{button.accent.background.color.disabled}"
+    },
+    "button.tinted.foreground.color.default": {
+      "type": "color",
+      "light": "{fg.color.default}"
+    },
+    "button.tinted.foreground.color.disabled": {
+      "type": "color",
+      "light": "{button.accent.foreground.color.disabled}"
+    },
+    "button.tinted.state-layer.color": {
+      "type": "color",
+      "light": "{color.neutral.300}"
+    },
+    "button.tinted.state-layer.opacity.hover": {
+      "type": "number",
+      "light": "{state-layer.opacity.hover}"
+    },
+    "button.tinted.state-layer.opacity.pressed": {
+      "type": "number",
+      "light": "{state-layer.opacity.pressed}"
+    },
+    "button.tinted.spinner.color.default": {
+      "type": "color",
+      "light": "{button.tinted.foreground.color.default}"
+    },
+    "button.tinted.focus.ring.inner.color": {
+      "type": "color",
+      "light": "{button.accent.focus.ring.inner.color}"
+    },
+    "button.tinted.focus.ring.inner.width": {
+      "type": "dimension",
+      "light": "{button.accent.focus.ring.inner.width}"
+    },
+    "button.tinted.focus.ring.outer.color": {
+      "type": "color",
+      "light": "{button.accent.focus.ring.outer.color}"
+    },
+    "button.tinted.focus.ring.outer.width": {
+      "type": "dimension",
+      "light": "{button.accent.focus.ring.outer.width}"
+    },
+    "button.secondary.background.color.default": {
+      "type": "color",
+      "light": "{bg.color.transparent}"
+    },
+    "button.secondary.background.color.skeleton": {
+      "type": "color",
+      "light": "{button.accent.background.color.skeleton}"
+    },
+    "button.secondary.foreground.color.default": {
+      "type": "color",
+      "light": "{color.neutral.600}",
+      "dark": "{color.neutral.150}"
+    },
+    "button.secondary.foreground.color.hover": {
+      "type": "color",
+      "light": "{color.neutral.975}",
+      "dark": "{color.neutral.50}"
+    },
+    "button.secondary.foreground.color.pressed": {
+      "type": "color",
+      "light": "{color.neutral.600}",
+      "dark": "{color.neutral.300}"
+    },
+    "button.secondary.foreground.color.disabled": {
+      "type": "color",
+      "light": "{button.accent.foreground.color.disabled}"
+    },
+    "button.secondary.border.color.default": {
+      "type": "color",
+      "light": "{color.neutral.75}",
+      "dark": "{color.neutral.750}"
+    },
+    "button.secondary.border.color.hover": {
+      "type": "color",
+      "light": "{color.neutral.100}",
+      "dark": "{color.neutral.800}"
+    },
+    "button.secondary.border.color.pressed": {
+      "type": "color",
+      "light": "{color.neutral.150}",
+      "dark": "{color.neutral.850}"
+    },
+    "button.secondary.border.color.disabled": {
+      "type": "color",
+      "light": "{button.accent.background.color.disabled}"
+    },
+    "button.secondary.border.width.default": {
+      "type": "dimension",
+      "light": "{border-width.1}"
+    },
+    "button.secondary.state-layer.color": {
+      "type": "color",
+      "light": "{color.neutral.300}"
+    },
+    "button.secondary.state-layer.opacity.hover": {
+      "type": "number",
+      "light": "{state-layer.opacity.hover}"
+    },
+    "button.secondary.state-layer.opacity.pressed": {
+      "type": "number",
+      "light": "{state-layer.opacity.pressed}"
+    },
+    "button.secondary.spinner.color.default": {
+      "type": "color",
+      "light": "{button.secondary.foreground.color.default}"
+    },
+    "button.secondary.focus.ring.inner.color": {
+      "type": "color",
+      "light": "{button.accent.focus.ring.inner.color}"
+    },
+    "button.secondary.focus.ring.inner.width": {
+      "type": "dimension",
+      "light": "{button.accent.focus.ring.inner.width}"
+    },
+    "button.secondary.focus.ring.outer.color": {
+      "type": "color",
+      "light": "{button.accent.focus.ring.outer.color}"
+    },
+    "button.secondary.focus.ring.outer.width": {
+      "type": "dimension",
+      "light": "{button.accent.focus.ring.outer.width}"
+    },
+    "button.danger-tinted.background.color.default": {
+      "type": "color",
+      "light": "{color.red.75}",
+      "dark": "{color.red.850}"
+    },
+    "button.danger-tinted.background.color.skeleton": {
+      "type": "color",
+      "light": "{button.accent.background.color.skeleton}"
+    },
+    "button.danger-tinted.background.color.disabled": {
+      "type": "color",
+      "light": "{button.accent.background.color.disabled}"
+    },
+    "button.danger-tinted.foreground.color.default": {
+      "type": "color",
+      "light": "{color.red.600}",
+      "dark": "{color.red.300}"
+    },
+    "button.danger-tinted.foreground.color.disabled": {
+      "type": "color",
+      "light": "{button.accent.foreground.color.disabled}"
+    },
+    "button.danger-tinted.state-layer.color": {
+      "type": "color",
+      "light": "{color.red.300}",
+      "dark": "{color.red.500}"
+    },
+    "button.danger-tinted.state-layer.opacity.hover": {
+      "type": "number",
+      "light": "{state-layer.opacity.hover}"
+    },
+    "button.danger-tinted.state-layer.opacity.pressed": {
+      "type": "number",
+      "light": "{state-layer.opacity.pressed}"
+    },
+    "button.danger-tinted.spinner.color.default": {
+      "type": "color",
+      "light": "{button.danger-tinted.foreground.color.default}"
+    },
+    "button.danger-tinted.focus.ring.inner.color": {
+      "type": "color",
+      "light": "{button.accent.focus.ring.inner.color}"
+    },
+    "button.danger-tinted.focus.ring.inner.width": {
+      "type": "dimension",
+      "light": "{button.accent.focus.ring.inner.width}"
+    },
+    "button.danger-tinted.focus.ring.outer.color": {
+      "type": "color",
+      "light": "{button.accent.focus.ring.outer.color}"
+    },
+    "button.danger-tinted.focus.ring.outer.width": {
+      "type": "dimension",
+      "light": "{button.accent.focus.ring.outer.width}"
+    },
+    "button.transition.duration": {
+      "type": "duration",
+      "light": "{motion.duration.fast}"
+    },
+    "button.transition.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.standard}"
+    },
+    "button.danger.background.color.default": {
+      "type": "color",
+      "light": "{color.red.600}"
+    },
+    "button.danger.background.color.skeleton": {
+      "type": "color",
+      "light": "{button.accent.background.color.skeleton}"
+    },
+    "button.danger.background.color.disabled": {
+      "type": "color",
+      "light": "{button.accent.background.color.disabled}"
+    },
+    "button.danger.foreground.color.default": {
+      "type": "color",
+      "light": "{fixed.color.light}"
+    },
+    "button.danger.foreground.color.disabled": {
+      "type": "color",
+      "light": "{button.accent.foreground.color.disabled}"
+    },
+    "button.danger.state-layer.color": {
+      "type": "color",
+      "light": "{color.neutral.1000}"
+    },
+    "button.danger.state-layer.opacity.hover": {
+      "type": "number",
+      "light": "{state-layer.opacity.hover}"
+    },
+    "button.danger.state-layer.opacity.pressed": {
+      "type": "number",
+      "light": "{state-layer.opacity.pressed}"
+    },
+    "button.danger.spinner.color.default": {
+      "type": "color",
+      "light": "{button.danger.foreground.color.default}"
+    },
+    "button.danger.focus.ring.inner.color": {
+      "type": "color",
+      "light": "{button.accent.focus.ring.inner.color}"
+    },
+    "button.danger.focus.ring.inner.width": {
+      "type": "dimension",
+      "light": "{button.accent.focus.ring.inner.width}"
+    },
+    "button.danger.focus.ring.outer.color": {
+      "type": "color",
+      "light": "{button.accent.focus.ring.outer.color}"
+    },
+    "button.danger.focus.ring.outer.width": {
+      "type": "dimension",
+      "light": "{button.accent.focus.ring.outer.width}"
+    }
+  },
+  "motion": {
+    "summary": "Button hover and press animate the state-layer opacity with {motion.duration.fast} and {motion.easing.standard}. Focus shows the token ring with no extra curve. Loading keeps the spinner and does not add a second duration. Skeleton does not transition. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["press"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "hover",
+        "properties": ["opacity"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant opacity."
+      },
+      {
+        "phase": "press",
+        "properties": ["opacity"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant opacity."
+      },
+      {
+        "phase": "focus",
+        "properties": ["box-shadow"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant ring."
+      },
+      {
+        "phase": "loading",
+        "properties": ["opacity"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Spinner stops."
+      }
+    ]
+  }
+}

@@ -188,7 +188,9 @@ export function ListPopoverContent({
       selectionMode="multiple"
       selectedKeys={selected}
       onSelectionChange={change}
-      renderEmptyState={() => <PopoverEmpty>{emptyLabel}</PopoverEmpty>}
+      renderEmptyState={() => (
+        <PopoverEmpty title={emptyLabel} onClear={() => setQuery("")} />
+      )}
     >
       {(it) => (
         <ListItem

@@ -22,10 +22,11 @@ const line = { borderColor: "var(--gd-bg-color-index-4)" };
 const LABEL: Record<ButtonVariant, string> = {
   accent: "Continue",
   primary: "Get started",
-  secondary: "Cancel",
-  outline: "Back",
+  tinted: "Cancel",
+  secondary: "Back",
   ghost: "Dismiss",
   danger: "Delete project",
+  "danger-tinted": "Remove",
 };
 
 function UsageTable({

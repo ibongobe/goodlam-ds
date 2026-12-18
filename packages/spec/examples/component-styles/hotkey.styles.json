@@ -1,0 +1,158 @@
+{
+  "$schema": "../../schemas/component-styles.schema.json",
+  "componentId": "hotkey",
+  "themes": ["light", "dark"],
+  "summary": "Hotkey animates plate color when the parent row is disabled, with {motion.duration.fast} and {motion.easing.standard}. Plates do not move. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+  "variants": {
+    "size": ["24", "22", "20", "18"]
+  },
+  "sizes": ["24", "22", "20", "18"],
+  "states": ["default", "disabled"],
+  "tokens": {
+    "hotkey.font.family": {
+      "type": "fontFamily",
+      "light": "{typography.font.family.sans}"
+    },
+    "hotkey.font.weight": {
+      "type": "fontWeight",
+      "light": "{font.weight.medium}"
+    },
+    "hotkey.size.24.height": {
+      "type": "dimension",
+      "light": "{size.24}"
+    },
+    "hotkey.size.24.min-width": {
+      "type": "dimension",
+      "light": "{size.24}"
+    },
+    "hotkey.size.24.padding-inline": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "hotkey.size.24.border.radius": {
+      "type": "dimension",
+      "light": "{radius.6}"
+    },
+    "hotkey.size.24.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "hotkey.size.24.gap": {
+      "type": "dimension",
+      "light": "{size.2}"
+    },
+    "hotkey.size.22.height": {
+      "type": "dimension",
+      "light": "{size.22}"
+    },
+    "hotkey.size.22.min-width": {
+      "type": "dimension",
+      "light": "{size.22}"
+    },
+    "hotkey.size.22.padding-inline": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "hotkey.size.22.border.radius": {
+      "type": "dimension",
+      "light": "{radius.6}"
+    },
+    "hotkey.size.22.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "hotkey.size.22.gap": {
+      "type": "dimension",
+      "light": "{size.2}"
+    },
+    "hotkey.size.20.height": {
+      "type": "dimension",
+      "light": "{size.20}"
+    },
+    "hotkey.size.20.min-width": {
+      "type": "dimension",
+      "light": "{size.20}"
+    },
+    "hotkey.size.20.padding-inline": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "hotkey.size.20.border.radius": {
+      "type": "dimension",
+      "light": "{radius.4}"
+    },
+    "hotkey.size.20.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "hotkey.size.20.gap": {
+      "type": "dimension",
+      "light": "{size.2}"
+    },
+    "hotkey.size.18.height": {
+      "type": "dimension",
+      "light": "{size.18}"
+    },
+    "hotkey.size.18.min-width": {
+      "type": "dimension",
+      "light": "{size.18}"
+    },
+    "hotkey.size.18.padding-inline": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "hotkey.size.18.border.radius": {
+      "type": "dimension",
+      "light": "{radius.4}"
+    },
+    "hotkey.size.18.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-micro}"
+    },
+    "hotkey.size.18.gap": {
+      "type": "dimension",
+      "light": "{size.2}"
+    },
+    "hotkey.background.color.default": {
+      "type": "color",
+      "light": "{color.neutral.75}",
+      "dark": "{color.neutral.800}"
+    },
+    "hotkey.background.color.disabled": {
+      "type": "color",
+      "light": "{color.neutral.50}",
+      "dark": "{color.neutral.900}"
+    },
+    "hotkey.foreground.color.default": {
+      "type": "color",
+      "light": "{fg.color.secondary}"
+    },
+    "hotkey.foreground.color.disabled": {
+      "type": "color",
+      "light": "{color.neutral.300}",
+      "dark": "{color.neutral.600}"
+    },
+    "hotkey.transition.duration": {
+      "type": "duration",
+      "light": "{motion.duration.fast}"
+    },
+    "hotkey.transition.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.standard}"
+    }
+  },
+  "motion": {
+    "summary": "Hotkey animates plate color when the parent row is disabled, with {motion.duration.fast} and {motion.easing.standard}. Plates do not move. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": [],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "state",
+        "properties": ["color", "background-color"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      }
+    ]
+  }
+}

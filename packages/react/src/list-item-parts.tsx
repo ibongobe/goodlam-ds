@@ -40,7 +40,7 @@ export const listItem = tv({
       "group-data-pressed/li:opacity-(--gd-list-item-state-layer-opacity-pressed)",
       "group-data-disabled/li:opacity-0",
     ],
-    icon: "relative flex shrink-0 size-(--li-icon) group-data-disabled/li:text-(--gd-list-item-foreground-color-disabled) *:size-full",
+    icon: "relative flex shrink-0 size-(--li-icon) text-current group-data-disabled/li:text-(--gd-list-item-foreground-color-disabled) *:size-full [&_svg]:stroke-current",
     slot: "relative flex shrink-0 items-center [&_svg]:size-(--li-icon)",
     text: "relative flex min-w-0 flex-1 flex-col",
     label: "truncate",

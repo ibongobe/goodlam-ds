@@ -1,0 +1,125 @@
+{
+  "$schema": "../../schemas/component-rules.schema.json",
+  "meta": {
+    "documentType": "component-rules",
+    "version": "0.1.0",
+    "status": "accepted",
+    "notes": "Machine mirror of packages/spec/rules/motion.rules.md."
+  },
+  "componentId": "motion",
+  "purpose": {
+    "summary": "The only animation API for product UI. Presets map to motion tokens. Reduced motion drops spatial movement.",
+    "whenToUse": [
+      "Enter, exit, and state changes in product UI: fade, scale-fade, slide, collapse, press, popover, tooltip, tabs indicator."
+    ]
+  },
+  "whenNotToUse": [
+    {
+      "case": "A one-off marketing animation that is not in the preset list: stop and ask."
+    },
+    {
+      "case": "Changing a component's built-in transition from outside."
+    }
+  ],
+  "contentRules": [
+    {
+      "id": "motion-content",
+      "summary": "Use real product copy. No lorem in shipped UI.",
+      "severity": "error"
+    }
+  ],
+  "do": [
+    "Import Motion or MotionProvider from @goodlam/react/motion.",
+    "Pass a preset name. Do not pass a duration or an easing.",
+    "Wrap a subtree in MotionProvider when the product offers its own reduce-motion setting. The operating system setting is honored even without the provider."
+  ],
+  "dont": ["Do not invent tokens, durations, or easings."],
+  "antiSlop": [
+    {
+      "id": "use-tokens-not-raw-values",
+      "howItApplies": "Every color, radius, shadow, gap, and duration comes from tokens."
+    },
+    {
+      "id": "no-generic-lorem-in-states",
+      "howItApplies": "Examples use real product copy."
+    },
+    {
+      "id": "stop-on-missing-data",
+      "howItApplies": "If a variant or token is missing, stop and ask."
+    }
+  ],
+  "prohibitions": [
+    {
+      "id": "motion-presets-only",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Motion exposes only the named presets fade, scale-fade, slide-up, slide-down, collapse, press, popover, tooltip, and tabs-indicator. Each preset reads motion.duration.*, motion.easing.*, motion.distance.*, and motion.scale.*. The public props do not accept a duration string or an easing string. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe."
+    }
+  ],
+  "agentInstructions": {
+    "must": [
+      "Motion exposes only the named presets fade, scale-fade, slide-up, slide-down, collapse, press, popover, tooltip, and tabs-indicator. Each preset reads motion.duration.*, motion.easing.*, motion.distance.*, and motion.scale.*. The public props do not accept a duration string or an easing string. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe."
+    ],
+    "mustNot": ["Invent a duration, easing, color, or radius."],
+    "stopWhen": ["The screen needs a variant that is not in components.json."]
+  },
+  "groupRules": [
+    {
+      "id": "motion-presets-only",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Motion exposes only the named presets fade, scale-fade, slide-up, slide-down, collapse, press, popover, tooltip, and tabs-indicator. Each preset reads motion.duration.*, motion.easing.*, motion.distance.*, and motion.scale.*. The public props do not accept a duration string or an easing string. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+      "rationale": "A shared motion scale keeps every control on the same clock. A local duration or a bounce easing makes one component feel like a different kit, and it ignores reduced motion."
+    }
+  ],
+  "motion": {
+    "summary": "Motion exposes only the named presets fade, scale-fade, slide-up, slide-down, collapse, press, popover, tooltip, and tabs-indicator. Each preset reads motion.duration.*, motion.easing.*, motion.distance.*, and motion.scale.*. The public props do not accept a duration string or an easing string. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": [
+      "fade",
+      "scale-fade",
+      "slide-up",
+      "slide-down",
+      "collapse",
+      "press",
+      "popover",
+      "tooltip",
+      "tabs-indicator"
+    ],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "enter",
+        "properties": ["opacity"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Opacity only."
+      },
+      {
+        "phase": "enter",
+        "properties": ["opacity", "scale"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Opacity only, no scale.",
+        "scale": "{motion.scale.enter}"
+      },
+      {
+        "phase": "enter",
+        "properties": ["opacity", "translate"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Opacity only, no slide.",
+        "distance": "{motion.distance.medium}"
+      },
+      {
+        "phase": "press",
+        "properties": ["scale"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "No scale.",
+        "scale": "{motion.scale.pressed}"
+      }
+    ]
+  }
+}

@@ -4,7 +4,7 @@
     "documentType": "component-rules",
     "version": "0.1.0",
     "status": "proposal",
-    "notes": "Machine mirror of packages/spec/rules/radio.rules.md, which is the source of truth for Radio placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+    "notes": "Machine mirror of packages/spec/rules/radio.rules.md, which is the source of truth for Radio placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from; the rest are proposals for review."
   },
   "componentId": "radio",
   "purpose": {
@@ -28,7 +28,7 @@
   "contentRules": [
     {
       "id": "radio-content-parallel",
-      "summary": "Options are short and parallel in form (all nouns or all phrases) (proposal).",
+      "summary": "Options are short and parallel in form (all nouns or all phrases).",
       "severity": "warning"
     },
     {
@@ -39,7 +39,7 @@
   ],
   "do": [
     "Always render Radio inside a RadioGroup.",
-    "Preselect the safest or most common option when there is one (proposal).",
+    "Preselect the safest or most common option when there is one.",
     "Use the same size for every item in a group."
   ],
   "dont": [
@@ -92,7 +92,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "Radio size follows the text next to it: 11, 13 or 15 (control 14, 16 or 18). No other sizes, and do not restyle the control.",
-      "rationale": "Evgeny (t62u): tie the control to the text so it looks visually right.",
+      "rationale": ": tie the control to the text so it looks visually right.",
       "mcpCheck": "radio-size-follows-text",
       "do": {
         "label": "Size matches the text",
@@ -109,7 +109,7 @@
       "status": "accepted",
       "severity": "warning",
       "summary": "A RadioGroup has the Goodlam Label on top that names the choice; the items follow under it, stacked.",
-      "rationale": "Evgeny (t62u): groups have the new Label on top. One accessible name per group (WCAG 1.3.1).",
+      "rationale": ": groups have the new Label on top. One accessible name per group (WCAG 1.3.1).",
       "do": {
         "label": "Label on top",
         "notes": "`<RadioGroup>` with Label “Notifications”, items under it."
@@ -156,8 +156,8 @@
       "class": "recommendation",
       "status": "accepted",
       "severity": "warning",
-      "summary": "The unselected Radio stroke is the TextField stroke (bg.color.index-4, 1 px). In high contrast the stroke is just darker (fg.color.muted) and 1.5 px wide; nothing else changes.",
-      "rationale": "Evgeny (t70u, Figma 131:327 and 131:433): the default stroke is lighter, the same as the input stroke; in HC it is darker and 1.5 px instead of 2.",
+      "summary": "The unselected Radio stroke is the TextField stroke (bg.color.index-4, 1 px).",
+      "rationale": ": the default stroke is lighter, the same as the input stroke; in HC it is darker and 1.5 px instead of 2.",
       "do": {
         "label": "Tokens only",
         "notes": "The stroke comes from radio.unchecked.border and radio.border.width; the theme switches them."
@@ -172,8 +172,8 @@
       "class": "recommendation",
       "status": "accepted",
       "severity": "warning",
-      "summary": "An unselected Radio on hover and pressed gets a solid fill that is visibly darker than the default and subtle backgrounds (hover neutral 100, pressed 150; high contrast 150 / 200). In dark themes the box is already the darkest step, so hover and pressed lift it (neutral 800 / 750). Steps are proposals.",
-      "rationale": "Evgeny (t71u): hover / pressed looked the same as or lighter than the light gray background. A translucent overlay on a white box cannot get darker than a gray page.",
+      "summary": "In dark themes the box is already the darkest step, so hover and pressed lift it (neutral 800 / 750). Steps are proposals.",
+      "rationale": ": hover / pressed looked the same as or lighter than the light gray background. A translucent overlay on a white box cannot get darker than a gray page.",
       "do": {
         "label": "Token fills",
         "notes": "radio.unchecked.hover.background and radio.unchecked.pressed.background."
@@ -184,44 +184,12 @@
       }
     },
     {
-      "id": "radio-outline-contrast",
-      "class": "recommendation",
-      "status": "proposal",
-      "severity": "warning",
-      "summary": "The unselected stroke (the TextField stroke, bg.color.index-4) is far below the 3:1 non-text contrast in light and dark (1.2:1 and 1.4:1); always show the text next to the control, and rely on high contrast for low-vision users (fg.color.muted, 1.5 px: 7.8:1 light, 8.4:1 dark).",
-      "rationale": "WCAG 1.4.11 asks 3:1 for control boundaries; Evgeny chose the light field stroke (t70u). Reported for review.",
-      "do": {
-        "label": "Control with visible text",
-        "notes": "Checkbox with “Email me updates”."
-      },
-      "dont": {
-        "label": "Bare controls in a dense grid",
-        "notes": "A table of unlabeled checkboxes with no row text."
-      }
-    },
-    {
-      "id": "radio-high-contrast",
-      "class": "recommendation",
-      "status": "accepted",
-      "severity": "warning",
-      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
-      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). Radio has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
-      "do": {
-        "label": "Set the mode once on the root",
-        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
-      },
-      "dont": {
-        "label": "A per-component contrast prop",
-        "notes": "Not rendered: Radio has no contrast prop, and local color overrides break the theme-level mode."
-      }
-    },
-    {
       "id": "radio-motion-tokens",
       "class": "recommendation",
       "status": "accepted",
       "severity": "warning",
-      "summary": "Radio animates color changes (standard easing), the pressed shrink and the dot pop-in (emphasized easing) with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
-      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "summary": "Radio animates fill and stroke on hover with {motion.duration.fast} and {motion.easing.standard}, the pressed scale with {motion.scale.pressed}, and the dot pop-in with {motion.duration.base} and {motion.easing.emphasized}. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+      "rationale": "A shared motion scale keeps every control on the same clock. A local duration or a bounce easing makes one component feel like a different kit, and it ignores reduced motion.",
       "do": {
         "label": "Keep the built-in transitions",
         "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
@@ -255,5 +223,34 @@
       "avoid": "Dense settings.",
       "status": "accepted"
     }
-  ]
+  ],
+  "motion": {
+    "summary": "Radio animates fill and stroke on hover with {motion.duration.fast} and {motion.easing.standard}, the pressed scale with {motion.scale.pressed}, and the dot pop-in with {motion.duration.base} and {motion.easing.emphasized}. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["press", "scale-fade"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "hover",
+        "properties": ["background-color", "border-color"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      },
+      {
+        "phase": "press",
+        "properties": ["scale"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "No scale.",
+        "scale": "{motion.scale.pressed}"
+      },
+      {
+        "phase": "state",
+        "properties": ["opacity", "scale"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Dot appears at once."
+      }
+    ]
+  }
 }

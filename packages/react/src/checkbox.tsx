@@ -39,7 +39,7 @@ export const checkbox = tv({
       "relative inline-flex shrink-0 items-center justify-center overflow-hidden border-solid border-(length:--gd-checkbox-border-width)",
       "border-(--gd-checkbox-unchecked-border) bg-(--gd-checkbox-unchecked-background) text-(--gd-checkbox-checked-mark)",
       "transition-[background-color,border-color,box-shadow,scale] duration-(--gd-checkbox-transition-duration) ease-(--gd-checkbox-transition-easing)",
-      "group-data-pressed:scale-(--gd-checkbox-pressed-scale)",
+      "group-data-pressed:scale-(--gd-checkbox-pressed-scale) motion-reduce:transform-none group-data-[motion=reduce]/motion:transform-none",
       "group-data-selected:border-(--gd-checkbox-checked-background) group-data-selected:bg-(--gd-checkbox-checked-background)",
       "group-data-indeterminate:border-(--gd-checkbox-checked-background) group-data-indeterminate:bg-(--gd-checkbox-checked-background)",
       "group-data-invalid:border-(--gd-checkbox-invalid-border)",

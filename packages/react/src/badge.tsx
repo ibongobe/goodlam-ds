@@ -16,7 +16,7 @@ export const badge = tv({
   slots: {
     root: [
       "inline-flex shrink-0 items-center whitespace-nowrap rounded-(--gd-badge-radius) font-(family-name:--gd-badge-font-family) font-(--gd-badge-font-weight) tabular-nums",
-      "transition-[opacity,scale,background-color,color] duration-(--gd-badge-transition-duration) ease-(--gd-badge-transition-easing) starting:opacity-0 starting:scale-80",
+      "transition-[opacity,scale,background-color,color] duration-(--gd-badge-transition-duration) ease-(--gd-badge-transition-easing) starting:opacity-0 starting:scale-(--gd-motion-scale-enter)",
     ],
     bullet: "shrink-0 rounded-full",
   },

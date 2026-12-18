@@ -722,7 +722,7 @@
           "default": {
             "$type": "color",
             "$value": "{color.neutral.1000}",
-            "$description": "High contrast: stronger than the base theme (was {color.neutral.600}, which was lower contrast than base). Proposal, primitives HC pass (Evgeny: high contrast makes colors more contrasting).",
+            "$description": "High contrast: stronger than the base theme (was {color.neutral.600}, which was lower contrast than base). Proposal, primitives HC pass (: high contrast makes colors more contrasting).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
@@ -734,7 +734,7 @@
           "secondary": {
             "$type": "color",
             "$value": "{color.neutral.750}",
-            "$description": "High contrast: stronger than the base theme (was {color.neutral.500}, which was lower contrast than base). Proposal, primitives HC pass (Evgeny: high contrast makes colors more contrasting).",
+            "$description": "High contrast: stronger than the base theme (was {color.neutral.500}, which was lower contrast than base). Proposal, primitives HC pass (: high contrast makes colors more contrasting).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
@@ -746,7 +746,7 @@
           "muted": {
             "$type": "color",
             "$value": "{color.neutral.600}",
-            "$description": "High contrast: stronger than the base theme (was {color.neutral.500}, which was lower contrast than base). Proposal, primitives HC pass (Evgeny: high contrast makes colors more contrasting).",
+            "$description": "High contrast: stronger than the base theme (was {color.neutral.500}, which was lower contrast than base). Proposal, primitives HC pass (: high contrast makes colors more contrasting).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
@@ -758,7 +758,7 @@
           "inverse": {
             "$type": "color",
             "$value": "{color.neutral.0}",
-            "$description": "High contrast: stronger than the base theme (was {color.neutral.300}, which was lower contrast than base). Proposal, primitives HC pass (Evgeny: high contrast makes colors more contrasting).",
+            "$description": "High contrast: stronger than the base theme (was {color.neutral.300}, which was lower contrast than base). Proposal, primitives HC pass (: high contrast makes colors more contrasting).",
             "$extensions": {
               "com.goodlam": {
                 "source": "generated-high-contrast",
@@ -789,11 +789,11 @@
             "default": {
               "$type": "color",
               "$value": "{fg.color.muted}",
-              "$description": "Field stroke in light high contrast: fg.color.muted (3:1 or more against the field). High contrast (t60u, derived, waits for Evgeny): non-text boundary of a control needs 3:1 against the surface, so it follows a role color of the HC theme instead of the pale base step.",
+              "$description": "Field stroke in light high contrast: fg.color.muted (3:1 or more against the field). High contrast: non-text boundary of a control needs 3:1 against the surface, so it follows a role color of the HC theme instead of the pale base step.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "derived-t60u"
+                  "source": "derived-"
                 }
               }
             }
@@ -804,11 +804,11 @@
             "color": {
               "$type": "color",
               "$value": "{fg.color.muted}",
-              "$description": "Clear circle fill in light high contrast: fg.color.muted, a solid mid-gray (the x then reads at 3:1 or more against it). Derived, waits for Evgeny.",
+              "$description": "Clear circle fill in light high contrast: fg.color.muted, a solid mid-gray (the x then reads at 3:1 or more against it). Derived, waits for.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "derived-t60u"
+                  "source": "derived-"
                 }
               }
             }
@@ -816,39 +816,39 @@
         }
       },
       "button": {
-        "outline": {
+        "secondary": {
           "border": {
             "color": {
               "default": {
                 "$type": "color",
                 "$value": "{fg.color.muted}",
-                "$description": "Outline button border default in light high contrast: fg.color.muted. High contrast (t60u, derived, waits for Evgeny): non-text boundary of a control needs 3:1 against the surface, so it follows a role color of the HC theme instead of the pale base step.",
+                "$description": "Outline button border default in light high contrast: fg.color.muted. High contrast: non-text boundary of a control needs 3:1 against the surface, so it follows a role color of the HC theme instead of the pale base step.",
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
-                    "source": "derived-t60u"
+                    "source": "derived-"
                   }
                 }
               },
               "hover": {
                 "$type": "color",
                 "$value": "{fg.color.secondary}",
-                "$description": "Outline button border hover in light high contrast: fg.color.secondary. High contrast (t60u, derived, waits for Evgeny): non-text boundary of a control needs 3:1 against the surface, so it follows a role color of the HC theme instead of the pale base step.",
+                "$description": "Outline button border hover in light high contrast: fg.color.secondary. High contrast: non-text boundary of a control needs 3:1 against the surface, so it follows a role color of the HC theme instead of the pale base step.",
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
-                    "source": "derived-t60u"
+                    "source": "derived-"
                   }
                 }
               },
               "pressed": {
                 "$type": "color",
                 "$value": "{fg.color.default}",
-                "$description": "Outline button border pressed in light high contrast: fg.color.default. High contrast (t60u, derived, waits for Evgeny): non-text boundary of a control needs 3:1 against the surface, so it follows a role color of the HC theme instead of the pale base step.",
+                "$description": "Outline button border pressed in light high contrast: fg.color.default. High contrast: non-text boundary of a control needs 3:1 against the surface, so it follows a role color of the HC theme instead of the pale base step.",
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
-                    "source": "derived-t60u"
+                    "source": "derived-"
                   }
                 }
               }
@@ -862,7 +862,7 @@
             "disabled": {
               "$type": "color",
               "$value": "{color.neutral.500}",
-              "$description": "Disabled title in light high contrast: stronger than base. Derived (proposal).",
+              "$description": "Disabled title in light high contrast: stronger than base. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -877,7 +877,7 @@
             "disabled": {
               "$type": "color",
               "$value": "{color.neutral.500}",
-              "$description": "Disabled description in light high contrast: stronger than base. Derived (proposal).",
+              "$description": "Disabled description in light high contrast: stronger than base. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -894,7 +894,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.neutral-alpha.30}",
-              "$description": "Light HC: stronger neutral tint. Derived (proposal).",
+              "$description": "Light HC: stronger neutral tint. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -905,7 +905,7 @@
             "foreground": {
               "$type": "color",
               "$value": "{color.neutral.1000}",
-              "$description": "Light HC: black tinted text. Derived (proposal).",
+              "$description": "Light HC: black tinted text. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -916,7 +916,7 @@
             "bullet": {
               "$type": "color",
               "$value": "{color.neutral.750}",
-              "$description": "Light HC: darker bullet. Derived (proposal).",
+              "$description": "Light HC: darker bullet. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -929,7 +929,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.neutral.1000}",
-              "$description": "Light HC: pure black fill. Derived (proposal).",
+              "$description": "Light HC: pure black fill. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -940,7 +940,7 @@
             "foreground": {
               "$type": "color",
               "$value": "{color.neutral.0}",
-              "$description": "Light HC: pure white text. Derived (proposal).",
+              "$description": "Light HC: pure white text. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -951,7 +951,7 @@
             "bullet": {
               "$type": "color",
               "$value": "{color.neutral.0}",
-              "$description": "Light HC: pure white bullet. Derived (proposal).",
+              "$description": "Light HC: pure white bullet. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -966,7 +966,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.red.700}",
-              "$description": "Light HC: deeper fill so white text passes AA. Derived (proposal).",
+              "$description": "Light HC: deeper fill so white text passes AA. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -979,7 +979,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.red-alpha.25}",
-              "$description": "Light HC: stronger tint. Derived (proposal).",
+              "$description": "Light HC: stronger tint. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -990,7 +990,7 @@
             "foreground": {
               "$type": "color",
               "$value": "{color.red.750}",
-              "$description": "Light HC: darker tinted text. Derived (proposal).",
+              "$description": "Light HC: darker tinted text. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1001,7 +1001,7 @@
             "bullet": {
               "$type": "color",
               "$value": "{color.red.700}",
-              "$description": "Light HC: darker bullet. Derived (proposal).",
+              "$description": "Light HC: darker bullet. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1016,7 +1016,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.orange.700}",
-              "$description": "Light HC: deeper fill so white text passes AA. Derived (proposal).",
+              "$description": "Light HC: deeper fill so white text passes AA. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1029,7 +1029,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.orange-alpha.25}",
-              "$description": "Light HC: stronger tint. Derived (proposal).",
+              "$description": "Light HC: stronger tint. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1040,7 +1040,7 @@
             "foreground": {
               "$type": "color",
               "$value": "{color.orange.750}",
-              "$description": "Light HC: darker tinted text. Derived (proposal).",
+              "$description": "Light HC: darker tinted text. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1051,7 +1051,7 @@
             "bullet": {
               "$type": "color",
               "$value": "{color.orange.700}",
-              "$description": "Light HC: darker bullet. Derived (proposal).",
+              "$description": "Light HC: darker bullet. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1066,7 +1066,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.green.700}",
-              "$description": "Light HC: deeper fill so white text passes AA. Derived (proposal).",
+              "$description": "Light HC: deeper fill so white text passes AA. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1079,7 +1079,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.green-alpha.25}",
-              "$description": "Light HC: stronger tint. Derived (proposal).",
+              "$description": "Light HC: stronger tint. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1090,7 +1090,7 @@
             "foreground": {
               "$type": "color",
               "$value": "{color.green.750}",
-              "$description": "Light HC: darker tinted text. Derived (proposal).",
+              "$description": "Light HC: darker tinted text. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1101,7 +1101,7 @@
             "bullet": {
               "$type": "color",
               "$value": "{color.green.700}",
-              "$description": "Light HC: darker bullet. Derived (proposal).",
+              "$description": "Light HC: darker bullet. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1116,7 +1116,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.violet.700}",
-              "$description": "Light HC: deeper fill so white text passes AA. Derived (proposal).",
+              "$description": "Light HC: deeper fill so white text passes AA. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1129,7 +1129,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.violet-alpha.25}",
-              "$description": "Light HC: stronger tint. Derived (proposal).",
+              "$description": "Light HC: stronger tint. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1140,7 +1140,7 @@
             "foreground": {
               "$type": "color",
               "$value": "{color.violet.750}",
-              "$description": "Light HC: darker tinted text. Derived (proposal).",
+              "$description": "Light HC: darker tinted text. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1151,7 +1151,7 @@
             "bullet": {
               "$type": "color",
               "$value": "{color.violet.700}",
-              "$description": "Light HC: darker bullet. Derived (proposal).",
+              "$description": "Light HC: darker bullet. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1166,7 +1166,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.blue.700}",
-              "$description": "Light HC: deeper fill so white text passes AA. Derived (proposal).",
+              "$description": "Light HC: deeper fill so white text passes AA. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1179,7 +1179,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.blue-alpha.25}",
-              "$description": "Light HC: stronger tint. Derived (proposal).",
+              "$description": "Light HC: stronger tint. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1190,7 +1190,7 @@
             "foreground": {
               "$type": "color",
               "$value": "{color.blue.750}",
-              "$description": "Light HC: darker tinted text. Derived (proposal).",
+              "$description": "Light HC: darker tinted text. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1201,7 +1201,7 @@
             "bullet": {
               "$type": "color",
               "$value": "{color.blue.700}",
-              "$description": "Light HC: darker bullet. Derived (proposal).",
+              "$description": "Light HC: darker bullet. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1218,7 +1218,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.neutral.150}",
-              "$description": "Light HC unselected hover: one step darker. Derived (proposal, t71u).",
+              "$description": "Light HC unselected hover: one step darker. Derived (proposal, ).",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1231,7 +1231,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.neutral.200}",
-              "$description": "Light HC unselected pressed. Derived (proposal, t71u).",
+              "$description": "Light HC unselected pressed. Derived (proposal, ).",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1243,11 +1243,11 @@
           "border": {
             "$type": "color",
             "$value": "{fg.color.muted}",
-            "$description": "Light HC: the stroke is just darker (fg.color.muted, as the TextField stroke in Figma). Evgeny, t70u (Figma 131:433). Accepted.",
+            "$description": "Light HC: the stroke is just darker (fg.color.muted, as the TextField stroke in Figma)., (Figma 131:433). Accepted.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "evgeny-t70u"
+                "source": "figma"
               }
             }
           }
@@ -1256,7 +1256,7 @@
           "background": {
             "$type": "color",
             "$value": "{color.neutral.1000}",
-            "$description": "Light HC: pure black fill. Derived (proposal).",
+            "$description": "Light HC: pure black fill. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1269,7 +1269,7 @@
           "border": {
             "$type": "color",
             "$value": "{color.neutral.400}",
-            "$description": "Light HC: stronger disabled border. Derived (proposal).",
+            "$description": "Light HC: stronger disabled border. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1281,7 +1281,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.neutral.500}",
-              "$description": "Light HC: stronger disabled fill. Derived (proposal).",
+              "$description": "Light HC: stronger disabled fill. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1295,7 +1295,7 @@
           "border": {
             "$type": "color",
             "$value": "{color.red.700}",
-            "$description": "Light HC: deeper red. Derived (proposal).",
+            "$description": "Light HC: deeper red. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1307,7 +1307,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.red.700}",
-              "$description": "Light HC: deeper red fill. Derived (proposal).",
+              "$description": "Light HC: deeper red fill. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1322,7 +1322,7 @@
             "disabled": {
               "$type": "color",
               "$value": "{color.neutral.500}",
-              "$description": "Light HC: stronger disabled text. Derived (proposal).",
+              "$description": "Light HC: stronger disabled text. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1336,11 +1336,11 @@
           "width": {
             "$type": "dimension",
             "$value": "{border-width.1-5}",
-            "$description": "Light HC: 1.5 px stroke (Evgeny, t70u). Accepted.",
+            "$description": "Light HC: 1.5 px stroke (, ). Accepted.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "evgeny-t70u"
+                "source": "figma"
               }
             }
           }
@@ -1352,7 +1352,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.neutral.150}",
-              "$description": "Light HC unselected hover: one step darker. Derived (proposal, t71u).",
+              "$description": "Light HC unselected hover: one step darker. Derived (proposal, ).",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1365,7 +1365,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.neutral.200}",
-              "$description": "Light HC unselected pressed. Derived (proposal, t71u).",
+              "$description": "Light HC unselected pressed. Derived (proposal, ).",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1377,11 +1377,11 @@
           "border": {
             "$type": "color",
             "$value": "{fg.color.muted}",
-            "$description": "Light HC: the stroke is just darker (fg.color.muted, as the TextField stroke in Figma). Evgeny, t70u (Figma 131:433). Accepted.",
+            "$description": "Light HC: the stroke is just darker (fg.color.muted, as the TextField stroke in Figma)., (Figma 131:433). Accepted.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "evgeny-t70u"
+                "source": "figma"
               }
             }
           }
@@ -1390,7 +1390,7 @@
           "background": {
             "$type": "color",
             "$value": "{color.neutral.1000}",
-            "$description": "Light HC: pure black fill. Derived (proposal).",
+            "$description": "Light HC: pure black fill. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1403,7 +1403,7 @@
           "border": {
             "$type": "color",
             "$value": "{color.neutral.400}",
-            "$description": "Light HC: stronger disabled border. Derived (proposal).",
+            "$description": "Light HC: stronger disabled border. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1415,7 +1415,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.neutral.500}",
-              "$description": "Light HC: stronger disabled fill. Derived (proposal).",
+              "$description": "Light HC: stronger disabled fill. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1429,7 +1429,7 @@
           "border": {
             "$type": "color",
             "$value": "{color.red.700}",
-            "$description": "Light HC: deeper red. Derived (proposal).",
+            "$description": "Light HC: deeper red. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1441,7 +1441,7 @@
             "background": {
               "$type": "color",
               "$value": "{color.red.700}",
-              "$description": "Light HC: deeper red fill. Derived (proposal).",
+              "$description": "Light HC: deeper red fill. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1456,7 +1456,7 @@
             "disabled": {
               "$type": "color",
               "$value": "{color.neutral.500}",
-              "$description": "Light HC: stronger disabled text. Derived (proposal).",
+              "$description": "Light HC: stronger disabled text. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1470,11 +1470,11 @@
           "width": {
             "$type": "dimension",
             "$value": "{border-width.1-5}",
-            "$description": "Light HC: 1.5 px stroke (Evgeny, t70u). Accepted.",
+            "$description": "Light HC: 1.5 px stroke (, ). Accepted.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
-                "source": "evgeny-t70u"
+                "source": "figma"
               }
             }
           }
@@ -1485,7 +1485,7 @@
           "track": {
             "$type": "color",
             "$value": "{color.neutral.400}",
-            "$description": "Light HC: darker off track (3.7:1 against the page and the thumb). Derived (proposal).",
+            "$description": "Light HC: darker off track (3.7:1 against the page and the thumb). Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1498,7 +1498,7 @@
           "track": {
             "$type": "color",
             "$value": "{color.neutral.1000}",
-            "$description": "Light HC: pure black on track. Derived (proposal).",
+            "$description": "Light HC: pure black on track. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1512,7 +1512,7 @@
             "track": {
               "$type": "color",
               "$value": "{color.neutral.200}",
-              "$description": "Light HC: stronger disabled off track. Derived (proposal).",
+              "$description": "Light HC: stronger disabled off track. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1525,7 +1525,7 @@
             "track": {
               "$type": "color",
               "$value": "{color.neutral.500}",
-              "$description": "Light HC: stronger disabled on track. Derived (proposal).",
+              "$description": "Light HC: stronger disabled on track. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1541,7 +1541,7 @@
           "background": {
             "$type": "color",
             "$value": "{color.neutral.1000}",
-            "$description": "Light HC accent: pure black. Derived (proposal).",
+            "$description": "Light HC accent: pure black. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1552,7 +1552,7 @@
           "foreground": {
             "$type": "color",
             "$value": "{color.neutral.0}",
-            "$description": "Light HC accent letter: white. Derived (proposal).",
+            "$description": "Light HC accent letter: white. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1565,7 +1565,7 @@
           "background": {
             "$type": "color",
             "$value": "{color.neutral-alpha.30}",
-            "$description": "Light HC secondary: stronger tint. Derived (proposal).",
+            "$description": "Light HC secondary: stronger tint. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1578,7 +1578,7 @@
           "background": {
             "$type": "color",
             "$value": "{color.neutral.200}",
-            "$description": "Light HC +N circle: darker. Derived (proposal).",
+            "$description": "Light HC +N circle: darker. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1589,7 +1589,7 @@
           "foreground": {
             "$type": "color",
             "$value": "{fg.color.default}",
-            "$description": "Light HC +N text: full contrast. Derived (proposal).",
+            "$description": "Light HC +N text: full contrast. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1605,7 +1605,7 @@
             "default": {
               "$type": "color",
               "$value": "{color.neutral.150}",
-              "$description": "Light HC keycap: darker plate. Derived (proposal).",
+              "$description": "Light HC keycap: darker plate. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1620,7 +1620,7 @@
             "default": {
               "$type": "color",
               "$value": "{fg.color.default}",
-              "$description": "Light HC key text: full contrast. Derived (proposal).",
+              "$description": "Light HC key text: full contrast. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1638,7 +1638,7 @@
               "default": {
                 "$type": "color",
                 "$value": "{color.red.700}",
-                "$description": "Light HC danger text: darker. Derived (proposal).",
+                "$description": "Light HC danger text: darker. Derived.",
                 "$extensions": {
                   "com.goodlam": {
                     "layer": "component",
@@ -1654,7 +1654,7 @@
             "default": {
               "$type": "color",
               "$value": "{fg.color.secondary}",
-              "$description": "Light HC chevron: stronger. Derived (proposal).",
+              "$description": "Light HC chevron: stronger. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1669,7 +1669,7 @@
             "disabled": {
               "$type": "color",
               "$value": "{color.neutral.500}",
-              "$description": "Light HC disabled text: stronger. Derived (proposal).",
+              "$description": "Light HC disabled text: stronger. Derived.",
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
@@ -1683,7 +1683,7 @@
           "color": {
             "$type": "color",
             "$value": "{color.neutral.500}",
-            "$description": "Light HC highlight: darker so hover reads at once. Derived (proposal).",
+            "$description": "Light HC highlight: darker so hover reads at once. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1698,7 +1698,7 @@
           "color": {
             "$type": "color",
             "$value": "{fg.color.muted}",
-            "$description": "High contrast edge: darker (the HC stroke rule). Derived (proposal).",
+            "$description": "High contrast edge: darker (the HC stroke rule). Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1711,7 +1711,7 @@
           "color": {
             "$type": "color",
             "$value": "{fg.color.muted}",
-            "$description": "High contrast divider: darker. Derived (proposal).",
+            "$description": "High contrast divider: darker. Derived.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",
@@ -1731,7 +1731,7 @@
               "$extensions": {
                 "com.goodlam": {
                   "layer": "component",
-                  "source": "evgeny-t76u"
+                  "source": "figma"
                 }
               }
             }

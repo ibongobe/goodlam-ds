@@ -36,7 +36,14 @@ type DemoField = {
   notes?: string;
 };
 type DemoRowButton = {
-  variant: "accent" | "primary" | "secondary" | "outline" | "danger" | "ghost";
+  variant:
+    | "accent"
+    | "primary"
+    | "tinted"
+    | "secondary"
+    | "ghost"
+    | "danger"
+    | "danger-tinted";
   size: string;
   label?: string;
   shape?: "pill" | "rounded";

@@ -13,7 +13,7 @@ const muted = { color: "var(--gd-fg-color-secondary)" };
 const PROPS: Array<[string, string, string, string]> = [
   [
     "variant",
-    '"accent" | "primary" | "secondary" | "outline" | "danger" | "ghost"',
+    '"accent" | "primary" | "tinted" | "secondary" | "ghost" | "danger" | "danger-tinted"',
     '"accent"',
     "Visual type. accent and primary are emphasis types: at most one per group.",
   ],
@@ -153,7 +153,7 @@ export function ButtonShowcase() {
             Continue
           </Button>
           <Button variant="secondary">Secondary</Button>
-          <Button variant="outline">Outline</Button>
+          <Button variant="secondary">Outline</Button>
           <Button variant="danger">Delete</Button>
           <Button variant="ghost">Ghost</Button>
           <Button
@@ -181,7 +181,7 @@ export function ButtonShowcase() {
             Sort
           </Button>
           <Button
-            variant="outline"
+            variant="secondary"
             size="36"
             iconAfter={<IconChevronDown stroke={1.5} />}
           >
@@ -321,7 +321,7 @@ export function ButtonShowcase() {
               </Button>
               <Button
                 size={size}
-                variant="outline"
+                variant="secondary"
                 iconBefore={<IconPlus stroke={1.5} />}
               >
                 Export

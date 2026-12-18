@@ -4,11 +4,11 @@
     "documentType": "component-rules",
     "version": "0.1.0",
     "status": "proposal",
-    "notes": "Machine mirror of packages/spec/rules/button.rules.md, which is the source of truth for button placement rules (allowed, forbidden, anti-patterns). Used by MCP check_violations (input: group) and by the live Do / Don't examples in the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny (t34u, t44u, t47u). The default size 40 is accepted (t47u); the rest of the size and variant usage rows are proposals for review. Button styles live in tokens and components.json, not here. t59u: icon size follows text (accepted), shape rounded next to a TextField (proposal). t60u: shape rounded is a general option (accepted); icon-to-label distance reduced (about 8 px at size 40)."
+    "notes": "Machine mirror of packages/spec/rules/button.rules.md, which is the source of truth for button placement rules (allowed, forbidden, anti-patterns). Used by MCP check_violations (input: group) and by the live Do / Don't examples in the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from. The default size 40 is accepted; the rest of the size and variant usage rows are proposals for review. Button styles live in tokens and components.json, not here.: icon size follows text (accepted), shape rounded next to a TextField.: shape rounded is a general option (accepted); icon-to-label distance reduced (about 8 px at size 40)."
   },
   "componentId": "button",
   "purpose": {
-    "summary": "Triggers an action. Types set emphasis: primary (brand) and accent are the main action; secondary, outline, and ghost are supporting; danger is destructive.",
+    "summary": "Triggers an action. Types set emphasis: primary (brand) and accent are the main action; tinted, secondary, and ghost are supporting; danger is destructive.",
     "whenToUse": [
       "To start an action, submit a form, or confirm a dialog.",
       "As a group of related actions with one clear main action."
@@ -40,8 +40,8 @@
   ],
   "dont": [
     "Do not mix primary and accent in one group.",
-    "Do not mix secondary, outline, and ghost in one group.",
-    "Do not invent colors or sizes; use the six types and six sizes."
+    "Do not mix tinted, secondary, and ghost in one group.",
+    "Do not invent colors or sizes; use the seven types and six sizes."
   ],
   "antiSlop": [
     {
@@ -70,14 +70,14 @@
       "class": "strict",
       "status": "accepted",
       "severity": "error",
-      "summary": "If the group has a primary or accent button, every other button is secondary, outline, or ghost."
+      "summary": "If the group has a primary or accent button, every other button is tinted, secondary, or ghost."
     },
     {
       "id": "button-group-single-secondary-style",
       "class": "strict",
       "status": "accepted",
       "severity": "error",
-      "summary": "All non-emphasis buttons in a group share one style: all secondary, all outline, or all ghost. Once a style is chosen next to the emphasis button, a third button cannot use a different one."
+      "summary": "All non-emphasis buttons in a group share one style: all tinted, all secondary, or all ghost. Once a style is chosen next to the emphasis button, a third button cannot use a different one."
     },
     {
       "id": "button-group-gap-token",
@@ -113,27 +113,18 @@
       "status": "accepted",
       "severity": "error",
       "summary": "Icons in a Button use the icon size of the button size: 18 px with 13 px text (sizes 40, 36, 32). Do not resize icons."
-    },
-    {
-      "id": "button-high-contrast",
-      "class": "strict",
-      "status": "accepted",
-      "severity": "error",
-      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows. The Button follows the theme: never set colors, borders or shadows on it to fake or to switch off high contrast."
     }
   ],
   "agentInstructions": {
     "must": [
       "Run MCP check_violations with group before returning a button group.",
       "Pick the gap token by size.",
-      "Leave high contrast to the theme: when data-mode=high-contrast is set, buttons use higher-contrast colors and harder shadows by themselves.",
-      "Use shape=\"rounded\" wherever the design asks for corners like the inputs; it is allowed anywhere (Evgeny, t60u). In a row with a field, use the field size (proposal)."
+      "Use shape=\"rounded\" wherever the design asks for corners like the inputs; it is allowed anywhere (, ). In a row with a field, use the field size."
     ],
     "mustNot": [
       "Place two emphasis buttons in one group.",
       "Mix supporting styles in one group.",
-      "Resize icons inside a button; the size sets the icon (18 px with 13 px text).",
-      "Set colors, borders or shadows on a button to fake or switch off high contrast; the theme does it."
+      "Resize icons inside a button; the size sets the icon (18 px with 13 px text)."
     ],
     "stopWhen": [
       "The design needs a button type, size, or icon that is not in components.json.",
@@ -147,13 +138,13 @@
       "status": "accepted",
       "severity": "error",
       "summary": "A group has at most one emphasis button: one primary OR one accent, never two of either and never one of each.",
-      "rationale": "Evgeny (t34u). One clear main action per group.",
+      "rationale": ". One clear main action per group.",
       "mcpCheck": "button-group-one-emphasis",
       "do": {
-        "label": "One primary, the rest secondary",
+        "label": "One primary, the rest tinted",
         "buttons": [
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Cancel"
           },
@@ -185,14 +176,14 @@
       "class": "strict",
       "status": "accepted",
       "severity": "error",
-      "summary": "If the group has a primary or accent button, every other button is secondary, outline, or ghost.",
-      "rationale": "Evgeny (t34u). Danger next to an emphasis button competes with it, so danger is not allowed beside primary or accent.",
+      "summary": "If the group has a primary or accent button, every other button is tinted, secondary, or ghost.",
+      "rationale": ". Danger next to an emphasis button competes with it, so danger is not allowed beside primary or accent.",
       "mcpCheck": "button-group-emphasis-companions",
       "do": {
-        "label": "Accent with outline",
+        "label": "Accent with secondary",
         "buttons": [
           {
-            "variant": "outline",
+            "variant": "tinted",
             "size": "40",
             "label": "Back"
           },
@@ -224,19 +215,19 @@
       "class": "strict",
       "status": "accepted",
       "severity": "error",
-      "summary": "All non-emphasis buttons in a group share one style: all secondary, all outline, or all ghost. Once a style is chosen next to the emphasis button, a third button cannot use a different one.",
-      "rationale": "Evgeny (t34u): primary, then secondary, then the third button cannot be ghost or outline.",
+      "summary": "All non-emphasis buttons in a group share one style: all tinted, all secondary, or all ghost. Once a style is chosen next to the emphasis button, a third button cannot use a different one.",
+      "rationale": ": primary, then tinted, then the third button cannot be ghost or secondary.",
       "mcpCheck": "button-group-single-secondary-style",
       "do": {
-        "label": "Primary + two secondary",
+        "label": "Primary + two tinted",
         "buttons": [
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Cancel"
           },
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Save draft"
           },
@@ -248,7 +239,7 @@
         ]
       },
       "dont": {
-        "label": "Primary + secondary + ghost",
+        "label": "Primary + tinted + ghost",
         "buttons": [
           {
             "variant": "ghost",
@@ -256,7 +247,7 @@
             "label": "Cancel"
           },
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Save draft"
           },
@@ -274,7 +265,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "The gap between buttons in a group is the token button.group.gap.{size} for the buttons' size. No raw or other spacing values.",
-      "rationale": "Evgeny (t34u): 40 px buttons have an 8 px gap. Other sizes are derived as height × 0.2, rounded to the nearest step of the 2-px part of the size scale (derivation is a proposal).",
+      "rationale": ": 40 px buttons have an 8 px gap. Other sizes are derived as height × 0.2, rounded to the nearest step of the 2-px part of the size scale (derivation is a proposal).",
       "tokens": [
         "{button.group.gap.48}",
         "{button.group.gap.44}",
@@ -288,7 +279,7 @@
         "label": "40 px buttons, 8 px gap",
         "buttons": [
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Cancel"
           },
@@ -304,7 +295,7 @@
         "label": "40 px buttons, 24 px gap",
         "buttons": [
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Cancel"
           },
@@ -323,13 +314,13 @@
       "status": "accepted",
       "severity": "error",
       "summary": "All buttons in one group use the same size.",
-      "rationale": "Evgeny (t44u): buttons in a group use one size. Mixed heights also break the baseline and the gap token (chosen by size).",
+      "rationale": ": buttons in a group use one size. Mixed heights also break the baseline and the gap token (chosen by size).",
       "mcpCheck": "button-group-same-size",
       "do": {
         "label": "All 40",
         "buttons": [
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Cancel"
           },
@@ -344,7 +335,7 @@
         "label": "40 next to 32",
         "buttons": [
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "32",
             "label": "Cancel"
           },
@@ -365,10 +356,10 @@
       "rationale": "Two destructive actions side by side are easy to confuse.",
       "mcpCheck": "button-group-one-danger",
       "do": {
-        "label": "One danger with secondary",
+        "label": "One danger with tinted",
         "buttons": [
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Keep"
           },
@@ -407,7 +398,7 @@
         "label": "Only the submitted action loads",
         "buttons": [
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Cancel"
           },
@@ -423,7 +414,7 @@
         "label": "Every button loading",
         "buttons": [
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Cancel",
             "state": "loading"
@@ -443,13 +434,13 @@
       "status": "accepted",
       "severity": "error",
       "summary": "Icons in a Button use the icon size of the button size: 18 px with 13 px text (sizes 40, 36, 32). Do not resize icons.",
-      "rationale": "Evgeny (t59u): 13 pt text pairs with an 18 px icon. The 16 px (11 px text, size 28) and 20 px (15 px text, sizes 48 and 44) pairs keep the same ratio (proposal).",
+      "rationale": ": 13 pt text pairs with an 18 px icon. The 16 px (11 px text, size 28) and 20 px (15 px text, sizes 48 and 44) pairs keep the same ratio.",
       "mcpCheck": "button-icon-size-follows-text",
       "do": {
         "label": "18 px icon at 40",
         "buttons": [
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Add item",
             "iconBefore": true
@@ -463,34 +454,6 @@
       }
     },
     {
-      "id": "button-high-contrast",
-      "class": "strict",
-      "status": "accepted",
-      "severity": "error",
-      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows. The Button follows the theme: never set colors, borders or shadows on it to fake or to switch off high contrast.",
-      "rationale": "Evgeny (t60u): high contrast is an accessibility mode of the whole theme (data-mode=high-contrast on the root), not a per-component prop. In the theme the outline button border becomes fg.color.muted (hover fg.color.secondary, pressed fg.color.default); the other button colors follow the HC roles. The exact HC values are derived (t60u) and wait for review.",
-      "do": {
-        "label": "Plain buttons; the theme switches them to high contrast",
-        "buttons": [
-          {
-            "variant": "outline",
-            "size": "40",
-            "label": "Cancel"
-          },
-          {
-            "variant": "accent",
-            "size": "40",
-            "label": "Save"
-          }
-        ]
-      },
-      "dont": {
-        "label": "A hard-coded border color or shadow to make one button look high contrast",
-        "buttons": [],
-        "notes": "Not rendered: a class or style that sets colors or shadows on the button breaks the token contract; set data-mode=high-contrast on the theme root instead."
-      }
-    },
-    {
       "id": "button-group-emphasis-placement",
       "class": "recommendation",
       "status": "proposal",
@@ -501,7 +464,7 @@
         "label": "Emphasis last in LTR",
         "buttons": [
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Cancel"
           },
@@ -521,7 +484,7 @@
             "label": "Save"
           },
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Cancel"
           }
@@ -539,7 +502,7 @@
         "label": "Danger with a safe exit",
         "buttons": [
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Keep project"
           },
@@ -572,7 +535,7 @@
         "label": "Specific verbs",
         "buttons": [
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Discard draft"
           },
@@ -587,7 +550,7 @@
         "label": "Vague labels",
         "buttons": [
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "No"
           },
@@ -639,12 +602,12 @@
         "label": "Three actions",
         "buttons": [
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Cancel"
           },
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Save draft"
           },
@@ -659,22 +622,22 @@
         "label": "Five actions",
         "buttons": [
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Cancel"
           },
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Preview"
           },
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Duplicate"
           },
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Save draft"
           },
@@ -704,7 +667,7 @@
             "fullWidth": true
           },
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "48",
             "label": "Cancel",
             "fullWidth": true
@@ -716,7 +679,7 @@
         "label": "Cramped row on mobile",
         "buttons": [
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "28",
             "label": "Cancel"
           },
@@ -768,7 +731,7 @@
         "label": "Skeleton while the card loads",
         "buttons": [
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "state": "skeleton"
           },
@@ -783,7 +746,7 @@
         "label": "Skeleton after pressing Save",
         "buttons": [
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Cancel"
           },
@@ -801,12 +764,12 @@
       "status": "accepted",
       "severity": "warning",
       "summary": "shape=\"rounded\" (corners = the TextField radius at the button size) is a general option and may be used anywhere, with or without a field. The default stays pill.",
-      "rationale": "Evgeny (t60u): rounded buttons can be used anywhere. When a rounded button sits in a row with a field, take the field size so heights and corners line up (proposal).",
+      "rationale": ": rounded buttons can be used anywhere. When a rounded button sits in a row with a field, take the field size so heights and corners line up.",
       "do": {
         "label": "Rounded buttons on their own, in a dialog footer",
         "buttons": [
           {
-            "variant": "secondary",
+            "variant": "tinted",
             "size": "40",
             "label": "Cancel",
             "shape": "rounded"
@@ -824,6 +787,14 @@
         "buttons": [],
         "notes": "Not rendered: a class that sets another radius breaks the token contract; use shape=\"pill\" or shape=\"rounded\"."
       }
+    },
+    {
+      "id": "button-motion",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "Button hover and press animate the state-layer opacity with {motion.duration.fast} and {motion.easing.standard}. Focus shows the token ring with no extra curve. Loading keeps the spinner and does not add a second duration. Skeleton does not transition. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+      "rationale": "A shared motion scale keeps every control on the same clock. A local duration or a bounce easing makes one component feel like a different kit, and it ignores reduced motion."
     }
   ],
   "docs": {
@@ -844,28 +815,34 @@
       "status": "proposal"
     },
     {
-      "variant": "secondary",
+      "variant": "tinted",
       "use": "Supporting actions next to an emphasis button (Cancel, Back, Save draft); the default supporting style.",
-      "avoid": "Mixing with outline or ghost in the same group.",
+      "avoid": "Mixing with secondary or ghost in the same group.",
       "status": "proposal"
     },
     {
-      "variant": "outline",
+      "variant": "tinted",
       "use": "Supporting actions on busy or tinted surfaces where a filled grey would add weight.",
-      "avoid": "Mixing with secondary or ghost in the same group.",
+      "avoid": "Mixing with tinted or ghost in the same group.",
       "status": "proposal"
     },
     {
       "variant": "ghost",
       "use": "Low-emphasis and repeated actions: toolbars, table rows, icon-only buttons, dismiss.",
-      "avoid": "The only action of a form; mixing with secondary or outline in a group.",
+      "avoid": "The only action of a form; mixing with tinted or secondary in a group.",
       "status": "proposal"
     },
     {
       "variant": "danger",
-      "use": "Irreversible or destructive actions (delete, remove access), with a confirmation or undo.",
+      "use": "Irreversible or destructive actions as a solid red button (delete, remove access), with a confirmation or undo.",
       "avoid": "Reversible actions; next to primary or accent; two danger buttons in one group.",
       "status": "proposal"
+    },
+    {
+      "variant": "danger-tinted",
+      "use": "A quieter destructive action on a translucent red fill, when a solid danger button would overpower the group.",
+      "avoid": "The only action of a form; next to primary or accent.",
+      "status": "accepted"
     }
   ],
   "sizeUsage": [
@@ -900,5 +877,40 @@
       "avoid": "Primary touch targets (too small for touch).",
       "status": "proposal"
     }
-  ]
+  ],
+  "motion": {
+    "summary": "Button hover and press animate the state-layer opacity with {motion.duration.fast} and {motion.easing.standard}. Focus shows the token ring with no extra curve. Loading keeps the spinner and does not add a second duration. Skeleton does not transition. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["press"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "hover",
+        "properties": ["opacity"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant opacity."
+      },
+      {
+        "phase": "press",
+        "properties": ["opacity"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant opacity."
+      },
+      {
+        "phase": "focus",
+        "properties": ["box-shadow"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant ring."
+      },
+      {
+        "phase": "loading",
+        "properties": ["opacity"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Spinner stops."
+      }
+    ]
+  }
 }

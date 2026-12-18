@@ -47,6 +47,8 @@ export type Catalog = {
   sizeScale: Record<string, unknown> | null;
   /** Agent rules MD (packages/spec/rules/<id>.rules.md), keyed by component id. */
   componentRulesMd: Record<string, string>;
+  /** Per-component style JSON (packages/spec/examples/component-styles). */
+  componentStyles: Record<string, Record<string, unknown>>;
 };
 
 const LAYERS: TokenLayer[] = ["base", "typography", "role", "component"];
@@ -147,6 +149,7 @@ export function loadCatalog(examplesDir = defaultExamplesDir()): Catalog {
         ? componentsDoc.sizeScale
         : null,
     componentRulesMd: loadComponentRulesMd(examplesDir),
+    componentStyles: loadComponentStyles(examplesDir),
   };
 }
 
@@ -158,6 +161,22 @@ function loadComponentRules(
   if (!existsSync(dir)) return out;
   for (const name of readdirSync(dir)) {
     if (!name.endsWith(".rules.json")) continue;
+    const doc = readJson(join(dir, name));
+    if (isObject(doc) && typeof doc.componentId === "string") {
+      out[doc.componentId] = doc;
+    }
+  }
+  return out;
+}
+
+function loadComponentStyles(
+  examplesDir: string,
+): Record<string, Record<string, unknown>> {
+  const dir = join(examplesDir, "component-styles");
+  const out: Record<string, Record<string, unknown>> = {};
+  if (!existsSync(dir)) return out;
+  for (const name of readdirSync(dir)) {
+    if (!name.endsWith(".styles.json")) continue;
     const doc = readJson(join(dir, name));
     if (isObject(doc) && typeof doc.componentId === "string") {
       out[doc.componentId] = doc;
@@ -195,6 +214,7 @@ export type ComponentRulesResult =
       sourceOfTruth: string;
       rulesMarkdown: string | null;
       rulesJson: Record<string, unknown> | null;
+      stylesJson: Record<string, unknown> | null;
       api: Record<string, unknown> | null;
       /** Shared size dependencies (components.json sizeScale), for sized components. */
       sizeScale: Record<string, unknown> | null;
@@ -225,6 +245,7 @@ export function getComponentRules(
     sourceOfTruth: `packages/spec/rules/${id}.rules.md`,
     rulesMarkdown,
     rulesJson,
+    stylesJson: catalog.componentStyles[id] ?? null,
     api: component ?? null,
     sizeScale: SIZED.has(id) ? catalog.sizeScale : null,
   };
@@ -266,7 +287,8 @@ export type ButtonGroupInput = {
 };
 
 const EMPHASIS = new Set(["primary", "accent"]);
-const SUPPORTING = new Set(["secondary", "outline", "ghost"]);
+const SUPPORTING = new Set(["tinted", "secondary", "ghost"]);
+const DESTRUCTIVE = new Set(["danger", "danger-tinted"]);
 
 /**
  * STRICT button group rules from component-rules/button.rules.json (t34u).
@@ -324,7 +346,7 @@ export function checkButtonGroup(
     if (bad.length)
       push(
         "button-group-emphasis-companions",
-        `With a ${emphasis[0]?.variant} button, the others must be secondary, outline, or ghost; found ${bad.map((b) => b.variant).join(", ")}.`,
+        `With a ${emphasis[0]?.variant} button, the others must be tinted, secondary, or ghost; found ${bad.map((b) => b.variant).join(", ")}.`,
       );
   }
   const supportStyles = new Set(
@@ -341,7 +363,7 @@ export function checkButtonGroup(
       "button-group-same-size",
       `Buttons use different sizes (${[...groupSizes].join(", ")}). Use one size per group.`,
     );
-  if (buttons.filter((b) => b.variant === "danger").length > 1)
+  if (buttons.filter((b) => DESTRUCTIVE.has(b.variant)).length > 1)
     push(
       "button-group-one-danger",
       "The group has more than one danger button.",
@@ -731,7 +753,7 @@ export function checkFormLayout(
     typeof gap === "string" && gap.trim() === token;
 
   if (form.direction !== "horizontal") {
-    const want = layout.verticalGap?.value ?? 16;
+    const want = layout.verticalGap?.value ?? 8;
     const token = layout.verticalGap?.token ?? "{form.gap.vertical}";
     for (const gap of form.gaps ?? []) {
       if (matches(gap, token) || toPx(gap) === want) continue;
@@ -849,8 +871,8 @@ type StrictCheck = {
   axes?: Record<string, string>;
   /** STRICT rule id reported for any style override. */
   overrides?: string;
-  /** [max items, STRICT rule id] for group components. */
-  maxCount?: [number, string];
+  /** [max items, STRICT rule id, optional message tail] for group components. */
+  maxCount?: [number, string, string?];
 };
 
 /**
@@ -914,6 +936,31 @@ export const STRICT_CHECKS: Record<string, StrictCheck> = {
     axes: { variant: "tabs-tokens-only", size: "tabs-tokens-only" },
     overrides: "tabs-tokens-only",
   },
+  tooltip: {
+    axes: { variant: "tooltip-tokens-only", placement: "tooltip-tokens-only" },
+    overrides: "tooltip-tokens-only",
+    maxCount: [
+      2,
+      "tooltip-rich-actions-max",
+      " Buttons in TooltipActions (size 32, at most one primary).",
+    ],
+  },
+  card: {
+    axes: { radius: "card-radius", layout: "card-no-stroke" },
+    overrides: "card-no-stroke",
+  },
+  list: {
+    axes: {
+      variant: "list-tokens-only",
+      fade: "list-fade-surface",
+      density: "list-tokens-only",
+    },
+    overrides: "list-tokens-only",
+  },
+  motion: {
+    axes: { preset: "motion-presets-only" },
+    overrides: "motion-presets-only",
+  },
 };
 
 /** Generic STRICT check for the primitives (input `component`). */
@@ -969,7 +1016,7 @@ export function checkComponent(
     v.push({
       rule: check.maxCount[1],
       severity: "error",
-      message: `${id}: ${input.count} items; show at most ${check.maxCount[0]} (the last one is the +N count).`,
+      message: `${id}: ${input.count} items; show at most ${check.maxCount[0]}${check.maxCount[2] ?? " (the last one is the +N count)."}`,
     });
   return v;
 }

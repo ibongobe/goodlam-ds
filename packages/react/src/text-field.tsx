@@ -80,6 +80,15 @@ export const textField = tv({
       "w-fit text-(length:--gd-text-field-helper-font-size) leading-(--gd-text-field-helper-line-height) text-(--gd-text-field-helper-color) group-data-invalid/tf:text-(--gd-text-field-danger-helper-color)",
   },
   variants: {
+    labelPlacement: {
+      top: {},
+      "inline-end": {
+        root: "flex-row flex-wrap items-center",
+        field: "order-1 min-w-0 flex-1",
+        label: "order-2",
+        helper: "order-3 basis-full",
+      },
+    },
     hideLabel: {
       true: { label: "sr-only" },
     },
@@ -97,6 +106,8 @@ export const textField = tv({
 });
 
 export type TextFieldSize = "48" | "44" | "40" | "36" | "32" | "28";
+/** top: label above the field. inline-end: label on the same row, after the field. */
+export type LabelPlacement = "top" | "inline-end";
 
 /** Maps a size onto local --tf-* properties (values are --gd-text-field-size-N-* variables). */
 export function textFieldVars(size: TextFieldSize): CSSProperties {
@@ -122,6 +133,8 @@ export interface TextFieldProps
   labelDescription?: ReactNode;
   /** Hide the label visually and keep it for assistive tech (Figma boolean Label off). */
   isLabelHidden?: boolean;
+  /** Label above the field, or inline at the end of the field row. Default top. */
+  labelPlacement?: LabelPlacement;
   /** Placeholder text shown while the field is empty. */
   placeholder?: string;
   /** Helper text under the field (RAC Text slot="description"). */
@@ -155,6 +168,7 @@ export function TextField({
   label,
   labelDescription,
   isLabelHidden = false,
+  labelPlacement = "top",
   placeholder,
   description,
   errorMessage,
@@ -174,7 +188,11 @@ export function TextField({
   ref,
   ...props
 }: TextFieldProps & RefAttributes<HTMLInputElement>) {
-  const s = textField({ skeleton: isSkeleton, hideLabel: isLabelHidden });
+  const s = textField({
+    skeleton: isSkeleton,
+    hideLabel: isLabelHidden,
+    labelPlacement,
+  });
   const labelDescId = useId();
   const disabled = isDisabled || isSkeleton;
   const showError = Boolean(isInvalid) && errorMessage != null;
@@ -209,6 +227,7 @@ export function TextField({
         if (isSkeleton) el.setAttribute("aria-hidden", "true");
         else el.removeAttribute("aria-hidden");
       }}
+      data-label-placement={labelPlacement}
       className={s.root({ className })}
       style={{ ...textFieldVars(size), ...style }}
     >

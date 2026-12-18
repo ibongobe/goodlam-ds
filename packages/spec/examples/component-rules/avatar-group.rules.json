@@ -4,7 +4,7 @@
     "documentType": "component-rules",
     "version": "0.1.0",
     "status": "proposal",
-    "notes": "Machine mirror of packages/spec/rules/avatar-group.rules.md, which is the source of truth for AvatarGroup placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+    "notes": "Machine mirror of packages/spec/rules/avatar-group.rules.md, which is the source of truth for AvatarGroup placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from; the rest are proposals for review."
   },
   "componentId": "avatar-group",
   "purpose": {
@@ -25,12 +25,12 @@
   "contentRules": [
     {
       "id": "avatar-group-content-label",
-      "summary": "The group has an aria-label that says who they are (“Project members”) (proposal).",
+      "summary": "The group has an aria-label that says who they are (“Project members”).",
       "severity": "warning"
     }
   ],
   "do": [
-    "Pass the avatars in a meaningful order (owner first) (proposal).",
+    "Pass the avatars in a meaningful order (owner first).",
     "Let the +N count the hidden people; link it to the full list when needed."
   ],
   "dont": [
@@ -83,7 +83,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "An AvatarGroup shows at most 5 circles; with more people the last circle is a gray +N.",
-      "rationale": "Evgeny (t62u): up to 5 avatars, the last one +N.",
+      "rationale": ": up to 5 avatars, the last one +N.",
       "mcpCheck": "avatar-group-max",
       "do": {
         "label": "4 avatars + “+3”",
@@ -100,7 +100,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "Overlap and cut-out ring come from tokens (overlap 4 / 6 / 6 / 8 / 10 / 12 / 16 / 32, ring 2 px, 4 px at 128); the ring is a mask, not a border in the page color.",
-      "rationale": "Evgeny (t62u). A mask keeps the cut-out correct on any background.",
+      "rationale": ". A mask keeps the cut-out correct on any background.",
       "mcpCheck": "avatar-group-cutout",
       "do": {
         "label": "Token overlap",
@@ -112,28 +112,12 @@
       }
     },
     {
-      "id": "avatar-group-high-contrast",
-      "class": "recommendation",
-      "status": "accepted",
-      "severity": "warning",
-      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
-      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). AvatarGroup has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
-      "do": {
-        "label": "Set the mode once on the root",
-        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
-      },
-      "dont": {
-        "label": "A per-component contrast prop",
-        "notes": "Not rendered: AvatarGroup has no contrast prop, and local color overrides break the theme-level mode."
-      }
-    },
-    {
       "id": "avatar-group-motion-tokens",
       "class": "recommendation",
       "status": "accepted",
       "severity": "warning",
-      "summary": "AvatarGroup animates the image fade-in of each avatar (emphasized easing) with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
-      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "summary": "AvatarGroup uses each Avatar fade ({motion.duration.slow}, {motion.easing.emphasized}). The overlap does not animate. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+      "rationale": "A shared motion scale keeps every control on the same clock. A local duration or a bounce easing makes one component feel like a different kit, and it ignores reduced motion.",
       "do": {
         "label": "Keep the built-in transitions",
         "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
@@ -197,5 +181,19 @@
       "avoid": "Dense rows.",
       "status": "proposal"
     }
-  ]
+  ],
+  "motion": {
+    "summary": "AvatarGroup uses each Avatar fade ({motion.duration.slow}, {motion.easing.emphasized}). The overlap does not animate. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["fade"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "enter",
+        "properties": ["opacity"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Instant."
+      }
+    ]
+  }
 }

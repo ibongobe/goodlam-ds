@@ -30,7 +30,7 @@ export const button = tv({
       "data-disabled:cursor-default data-disabled:bg-(--b-bg-dis) data-disabled:text-(--b-fg-dis) data-disabled:border-(--b-bdd)",
     ],
     layer:
-      "absolute inset-0 rounded-[inherit] bg-(--b-layer) opacity-0 group-data-hovered:opacity-(--b-op-h) group-data-pressed:opacity-(--b-op-p)",
+      "absolute inset-0 rounded-[inherit] bg-(--b-layer) opacity-0 transition-opacity duration-(--gd-button-transition-duration) ease-(--gd-button-transition-easing) group-data-hovered:opacity-(--b-op-h) group-data-pressed:opacity-(--b-op-p)",
     content: "relative inline-flex items-center gap-(--b-gap)",
     label: "px-(--b-lpx)",
     icon: "flex shrink-0 size-(--b-icon) *:size-full",
@@ -51,12 +51,13 @@ export const button = tv({
 });
 
 export type ButtonVariant =
-  | "primary"
   | "accent"
+  | "primary"
+  | "tinted"
   | "secondary"
-  | "outline"
+  | "ghost"
   | "danger"
-  | "ghost";
+  | "danger-tinted";
 export type ButtonSize = "48" | "44" | "40" | "36" | "32" | "28";
 /** pill: fully rounded (default). rounded: the TextField radius of the same size (t59u). */
 export type ButtonShape = "pill" | "rounded";
@@ -76,8 +77,8 @@ export function buttonVars(
 ): Vars {
   const t = (p: string) => gd(`${variant}-${p}`);
   const s = (p: string) => gd(`size-${size}-${p}`);
-  const line = variant === "outline" || variant === "ghost";
-  const outline = variant === "outline";
+  const line = variant === "secondary" || variant === "ghost";
+  const bordered = variant === "secondary";
   return {
     "--b-bg": t("background-color-default"),
     "--b-fg": t("foreground-color-default"),
@@ -94,11 +95,11 @@ export function buttonVars(
     "--b-ro": t("focus-ring-outer-color"),
     "--b-row": t("focus-ring-outer-width"),
     "--b-spin": t("spinner-color-default"),
-    "--b-bw": outline ? t("border-width-default") : "0px",
-    "--b-bd": outline ? t("border-color-default") : "#0000",
-    "--b-bdh": outline ? t("border-color-hover") : "#0000",
-    "--b-bdp": outline ? t("border-color-pressed") : "#0000",
-    "--b-bdd": outline ? t("border-color-disabled") : "#0000",
+    "--b-bw": bordered ? t("border-width-default") : "0px",
+    "--b-bd": bordered ? t("border-color-default") : "#0000",
+    "--b-bdh": bordered ? t("border-color-hover") : "#0000",
+    "--b-bdp": bordered ? t("border-color-pressed") : "#0000",
+    "--b-bdd": bordered ? t("border-color-disabled") : "#0000",
     "--b-h": s("height"),
     "--b-px": s("padding-inline"),
     "--b-lpx": s("label-padding-inline"),
@@ -114,7 +115,7 @@ export interface ButtonProps
   extends Omit<AriaButtonProps, "className" | "children" | "style"> {
   style?: CSSProperties;
   className?: string;
-  /** primary, accent, secondary, outline, danger, or ghost. Default accent. */
+  /** accent, primary, tinted, secondary, ghost, danger, or danger-tinted. Default accent. */
   variant?: ButtonVariant;
   /** Height in px: 48, 44, 40, 36, 32, or 28. Default 40. */
   size?: ButtonSize;

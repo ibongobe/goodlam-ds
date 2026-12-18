@@ -9,6 +9,7 @@
     "meta",
     "componentId",
     "purpose",
+    "motion",
     "whenNotToUse",
     "contentRules",
     "do",
@@ -226,6 +227,54 @@
             "minLength": 1
           },
           "description": "Conditions that must return a structured stop, not an invented value."
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "description": "Machine-readable motion bindings. Durations and easings are motion tokens only.",
+      "required": ["summary", "reducedMotion", "bindings"],
+      "additionalProperties": false,
+      "properties": {
+        "summary": { "type": "string", "minLength": 1 },
+        "presets": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "reducedMotion": { "type": "string", "minLength": 1 },
+        "bindings": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "phase",
+              "properties",
+              "duration",
+              "easing",
+              "reducedMotion"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "phase": { "type": "string", "minLength": 1 },
+              "properties": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "duration": {
+                "type": "string",
+                "pattern": "^\\{motion\\.duration\\.(fast|base|slow)\\}$"
+              },
+              "easing": {
+                "type": "string",
+                "pattern": "^\\{motion\\.easing\\.(standard|emphasized)\\}$"
+              },
+              "distance": { "type": "string" },
+              "scale": { "type": "string" },
+              "reducedMotion": { "type": "string", "minLength": 1 }
+            }
+          }
         }
       }
     },
