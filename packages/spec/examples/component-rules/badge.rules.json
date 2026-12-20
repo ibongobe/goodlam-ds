@@ -4,7 +4,7 @@
     "documentType": "component-rules",
     "version": "0.1.0",
     "status": "proposal",
-    "notes": "Machine mirror of packages/spec/rules/badge.rules.md, which is the source of truth for Badge placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+    "notes": "Machine mirror of packages/spec/rules/badge.rules.md, which is the source of truth for Badge placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from; the rest are proposals for review."
   },
   "componentId": "badge",
   "purpose": {
@@ -19,16 +19,16 @@
       "case": "Clickable filters or tags that can be removed: a Chip / Tag component (not designed yet; stop and ask)."
     },
     {
-      "case": "Long text or sentences: use body text or an inline message (proposal)."
+      "case": "Long text or sentences: use body text or an inline message."
     },
     {
-      "case": "Toggling a selection: use Tabs, a segmented control or a Checkbox (proposal)."
+      "case": "Toggling a selection: use Tabs, a segmented control or a Checkbox."
     }
   ],
   "contentRules": [
     {
       "id": "badge-content-short",
-      "summary": "One or two words or a number. Sentence case, no trailing punctuation (proposal).",
+      "summary": "One or two words or a number. Sentence case, no trailing punctuation.",
       "severity": "warning"
     },
     {
@@ -39,13 +39,13 @@
   ],
   "do": [
     "Pick the color by meaning (variant usage table).",
-    "Use the same size for badges in one row or list (proposal).",
-    "Use one appearance per area: filled for strong signals, tinted for calm lists (proposal)."
+    "Use the same size for badges in one row or list.",
+    "Use one appearance per area: filled for strong signals, tinted for calm lists."
   ],
   "dont": [
     "Do not restyle the badge (colors, radius, font size).",
     "Do not make the badge clickable; it has no hover or focus states.",
-    "Do not mix filled and tinted badges in the same list (proposal)."
+    "Do not mix filled and tinted badges in the same list."
   ],
   "antiSlop": [
     {
@@ -91,7 +91,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "Badges use only the designed sizes (16, 20, 24, 28), colors (neutral, danger, warning, success, violet, blue) and appearances (filled, tinted). No custom colors, sizes or radius.",
-      "rationale": "Evgeny (t62u): sizes 16/20/24/28, six colors, filled and tinted, rounded pills.",
+      "rationale": ": sizes 16/20/24/28, six colors, filled and tinted, rounded pills.",
       "mcpCheck": "badge-tokens-only",
       "do": {
         "label": "Designed values",
@@ -139,8 +139,8 @@
       "class": "recommendation",
       "status": "proposal",
       "severity": "warning",
-      "summary": "Filled warning and success badges (white on orange 600 / green 600) are below AA 4.5:1 for small text; keep them short and pair them with the status word. High contrast uses step 700 and passes AA.",
-      "rationale": "Measured: white on orange 600 is 3.83:1, white on green 600 is 3.34:1 (Evgeny asked for solid orange and green; reported for review).",
+      "summary": "Filled warning and success badges (white on orange 600 / green 600) are below AA 4.5:1 for small text; keep them short and pair them with the status word.",
+      "rationale": "Measured: white on orange 600 is 3.83:1, white on green 600 is 3.34:1 ( asked for solid orange and green; reported for review).",
       "do": {
         "label": "Short status",
         "notes": "warning filled “Pending”."
@@ -151,28 +151,12 @@
       }
     },
     {
-      "id": "badge-high-contrast",
-      "class": "recommendation",
-      "status": "accepted",
-      "severity": "warning",
-      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
-      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). Badge has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
-      "do": {
-        "label": "Set the mode once on the root",
-        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
-      },
-      "dont": {
-        "label": "A per-component contrast prop",
-        "notes": "Not rendered: Badge has no contrast prop, and local color overrides break the theme-level mode."
-      }
-    },
-    {
       "id": "badge-motion-tokens",
       "class": "recommendation",
       "status": "accepted",
       "severity": "warning",
-      "summary": "Badge animates its appearance (fade + scale) and color changes with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
-      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "summary": "Badge enters with fade and scale ({motion.duration.base}, {motion.easing.emphasized}, scale {motion.scale.enter}) and animates color with the same duration. Hover and press are not interactive. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+      "rationale": "A shared motion scale keeps every control on the same clock. A local duration or a bounce easing makes one component feel like a different kit, and it ignores reduced motion.",
       "do": {
         "label": "Keep the built-in transitions",
         "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
@@ -250,5 +234,20 @@
       "avoid": "Inside lists.",
       "status": "proposal"
     }
-  ]
+  ],
+  "motion": {
+    "summary": "Badge enters with fade and scale ({motion.duration.base}, {motion.easing.emphasized}, scale {motion.scale.enter}) and animates color with the same duration. Hover and press are not interactive. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["scale-fade"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "enter",
+        "properties": ["opacity", "scale"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Opacity only, no scale.",
+        "scale": "{motion.scale.enter}"
+      }
+    ]
+  }
 }

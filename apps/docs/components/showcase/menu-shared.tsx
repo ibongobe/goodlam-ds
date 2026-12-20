@@ -43,35 +43,35 @@ export function StaticPanel({
 export const SHOW_HOVER =
   "[&>span:first-child]:opacity-(--gd-list-item-state-layer-opacity-hover)";
 
-/** Evgeny's reference menu (t72u), first item shown hovered. */
+/** Reference menu, first item shown hovered. */
 export function GameMenu({ hovered = true }: { hovered?: boolean }) {
   return (
-    <PopoverMenu aria-label="Игра">
-      <PopoverSection aria-label="Игра">
+    <PopoverMenu aria-label="Game">
+      <PopoverSection aria-label="Game">
         <ListItem id="app" className={hovered ? SHOW_HOVER : undefined}>
-          Заявка на игру
+          Game request
         </ListItem>
-        <ListItem id="lineup">Стартовый состав</ListItem>
-        <ListItem id="settings">Настройки игры</ListItem>
-        <ListItem id="links">Подключения</ListItem>
+        <ListItem id="lineup">Starting lineup</ListItem>
+        <ListItem id="settings">Game settings</ListItem>
+        <ListItem id="links">Connections</ListItem>
       </PopoverSection>
       <PopoverDivider />
-      <PopoverSection aria-label="Стороны">
-        <ListItem id="mix">Замес</ListItem>
-        <ListItem id="swap">Сменить стороны</ListItem>
+      <PopoverSection aria-label="Sides">
+        <ListItem id="mix">Mix</ListItem>
+        <ListItem id="swap">Switch sides</ListItem>
       </PopoverSection>
       <PopoverDivider />
-      <PopoverSection aria-label="Опасные действия">
+      <PopoverSection aria-label="Danger">
         <ListItem id="end" variant="danger">
-          Завершить ведение
+          End the session
         </ListItem>
         <ListItem id="forfeit" variant="danger">
-          Техническое поражение
+          Technical forfeit
         </ListItem>
       </PopoverSection>
       <PopoverDivider />
-      <PopoverSection aria-label="Навигация">
-        <ListItem id="back">К списку игр</ListItem>
+      <PopoverSection aria-label="Navigation">
+        <ListItem id="back">Back to the games</ListItem>
       </PopoverSection>
     </PopoverMenu>
   );

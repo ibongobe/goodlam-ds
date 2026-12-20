@@ -34,7 +34,7 @@ function Types({ size = "40" as const }: { size?: "40" }) {
         src="/avatars/aurora.png"
         size={size}
       />
-      <Avatar type="text" name="Evgeny" color="accent" size={size} />
+      <Avatar type="text" name="" color="accent" size={size} />
       <Avatar type="text" name="Maria" size={size} />
       <Avatar
         type="icon"
@@ -160,7 +160,7 @@ export function AvatarShowcase() {
         doc={avatarRules as unknown as RulesDoc}
         examples={{
           "avatar-tokens-only": {
-            do: <Avatar name="Evgeny" color="accent" size="40" />,
+            do: <Avatar name="" color="accent" size="40" />,
           },
         }}
       />
@@ -184,7 +184,7 @@ export function AvatarShowcase() {
 import TokenBTC from "@web3icons/react/icons/tokens/TokenBTC";
 
 <Avatar name="Anna Petrova" type="image" src="/anna.jpg" size="40" />
-<Avatar name="Evgeny" color="accent" />
+<Avatar name="" color="accent" />
 <Avatar type="crypto" name="Bitcoin" icon={<TokenBTC variant="background" />} />
 
 <AvatarGroup aria-label="Project members" size="32">
@@ -193,7 +193,7 @@ import TokenBTC from "@web3icons/react/icons/tokens/TokenBTC";
       />
       <PropsTable
         rows={[
-          ["size", '"20" … "128"', '"32"', "Eight sizes (t62u)."],
+          ["size", '"20" … "128"', '"32"', "Eight sizes."],
           [
             "type",
             '"image" | "icon" | "text" | "crypto"',

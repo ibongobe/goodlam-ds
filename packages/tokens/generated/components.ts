@@ -4,8 +4,8 @@
  */
 
 
-export type ButtonVariant = "primary" | "accent" | "secondary" | "outline" | "danger" | "ghost";
-export const buttonVariants = ["primary", "accent", "secondary", "outline", "danger", "ghost"] as const;
+export type ButtonVariant = "accent" | "primary" | "tinted" | "secondary" | "ghost" | "danger" | "danger-tinted";
+export const buttonVariants = ["accent", "primary", "tinted", "secondary", "ghost", "danger", "danger-tinted"] as const;
 export const defaultButtonVariant = "accent";
 
 export type ButtonSize = "48" | "44" | "40" | "36" | "32" | "28";
@@ -96,14 +96,14 @@ export const defaultAvatarGroupMax = "5";
 
 export type AvatarGroupState = "default";
 
-/** Proposal: Proposal: plate heights 24 / 22 / 20 / 18 for list items 40 / 36 / 32 / 28 (Evgeny t72u: sizes match the list item sizes). */
+/** Proposal: Proposal: plate heights 24 / 22 / 20 / 18 for list items 40 / 36 / 32 / 28 (: sizes match the list item sizes). */
 export type HotkeySize = "24" | "22" | "20" | "18";
 export const hotkeySizes = ["24", "22", "20", "18"] as const;
 export const defaultHotkeySize = "22";
 
 export type HotkeyState = "default" | "disabled";
 
-/** Proposal: Proposal: 40 / 36 / 32 / 28 from the Button / TextField scale (Evgeny t72u: several sizes); default 36. */
+/** Proposal: Proposal: 40 / 36 / 32 / 28 from the Button / TextField scale (: several sizes); default 36. */
 export type ListItemSize = "40" | "36" | "32" | "28";
 export const listItemSizes = ["40", "36", "32", "28"] as const;
 export const defaultListItemSize = "36";
@@ -114,7 +114,7 @@ export const defaultListItemVariant = "default";
 
 export type ListItemState = "default" | "hover" | "pressed" | "focus-visible" | "disabled" | "selected";
 
-/** Proposal: Evgeny t72u: popover sizes, radius depends on size. Proposal: keyed to the item size; radius = item radius + padding (16 / 12 / 12 / 10). */
+/** Proposal: : popover sizes, radius depends on size. Proposal: keyed to the item size; radius = item radius + padding (16 / 12 / 12 / 10). */
 export type PopoverSize = "40" | "36" | "32" | "28";
 export const popoverSizes = ["40", "36", "32", "28"] as const;
 export const defaultPopoverSize = "36";
@@ -143,4 +143,51 @@ export const defaultTabsSize = "40";
 
 export type TabsState = "default" | "hovered" | "pressed" | "selected" | "focusVisible" | "disabled";
 
-export type ComponentId = "button" | "text-field" | "text-area" | "label" | "badge" | "checkbox" | "radio" | "switch" | "avatar" | "avatar-group" | "hotkey" | "list-item" | "popover" | "select" | "multiselect" | "tabs";
+export type TooltipVariant = "plain" | "rich";
+export const tooltipVariants = ["plain", "rich"] as const;
+export const defaultTooltipVariant = "plain";
+
+/** Proposal: Side and alignment; the panel flips to the opposite side and shifts along the edge when it does not fit (tooltip.collision-padding). */
+export type TooltipPlacement = "top" | "top start" | "top end" | "bottom" | "bottom start" | "bottom end" | "left" | "left start" | "left end" | "right" | "right start" | "right end";
+export const tooltipPlacements = ["top", "top start", "top end", "bottom", "bottom start", "bottom end", "left", "left start", "left end", "right", "right start", "right end"] as const;
+export const defaultTooltipPlacement = "top";
+
+export type TooltipState = "closed" | "entering" | "open" | "exiting" | "flipped";
+
+export type CardRadius = "standard" | "compact";
+export const cardRadiuss = ["standard", "compact"] as const;
+export const defaultCardRadius = "standard";
+
+export type CardLayout = "surface" | "grid" | "bento" | "strip" | "slider" | "featured" | "row";
+export const cardLayouts = ["surface", "grid", "bento", "strip", "slider", "featured", "row"] as const;
+export const defaultCardLayout = "surface";
+
+export type CardState = "default";
+
+export type ListVariant = "plain" | "divided" | "inset";
+export const listVariants = ["plain", "divided", "inset"] as const;
+export const defaultListVariant = "plain";
+
+export type ListFade = "none" | "top" | "bottom" | "both";
+export const listFades = ["none", "top", "bottom", "both"] as const;
+export const defaultListFade = "none";
+
+export type ListDensity = "default" | "compact";
+export const listDensitys = ["default", "compact"] as const;
+export const defaultListDensity = "default";
+
+export type ListState = "default" | "loading" | "empty" | "selected";
+
+export type MotionPreset = "fade" | "scale-fade" | "slide-up" | "slide-down" | "collapse" | "press" | "popover" | "tooltip" | "tabs-indicator";
+export const motionPresets = ["fade", "scale-fade", "slide-up", "slide-down", "collapse", "press", "popover", "tooltip", "tabs-indicator"] as const;
+export const defaultMotionPreset = "fade";
+
+export type MotionState = "default";
+
+export type TextMotionEffect = "blur-reveal" | "special" | "shimmer" | "highlight" | "slide-up" | "marquee" | "words-stagger" | "signature" | "randomized" | "gradient-wave" | "kinetic-center-build" | "line-by-line-slide" | "mask-reveal-up" | "depth-parallax-words" | "spring-scale-in" | "per-character-rise" | "stagger-from-center" | "stagger-from-edges" | "typewriter" | "wave";
+export const textMotionEffects = ["blur-reveal", "special", "shimmer", "highlight", "slide-up", "marquee", "words-stagger", "signature", "randomized", "gradient-wave", "kinetic-center-build", "line-by-line-slide", "mask-reveal-up", "depth-parallax-words", "spring-scale-in", "per-character-rise", "stagger-from-center", "stagger-from-edges", "typewriter", "wave"] as const;
+export const defaultTextMotionEffect = "blur-reveal";
+
+export type TextMotionState = "default" | "playing" | "reduced";
+
+export type ComponentId = "button" | "text-field" | "text-area" | "label" | "badge" | "checkbox" | "radio" | "switch" | "avatar" | "avatar-group" | "hotkey" | "list-item" | "popover" | "select" | "multiselect" | "tabs" | "tooltip" | "card" | "list" | "motion" | "text-motion";

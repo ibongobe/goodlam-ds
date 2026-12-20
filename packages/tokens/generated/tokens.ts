@@ -268,6 +268,9 @@ export type TokenName =
   | "motion.easing.standard"
   | "motion.easing.emphasized"
   | "motion.scale.pressed"
+  | "motion.scale.enter"
+  | "motion.distance.short"
+  | "motion.distance.medium"
   | "typography.size.display-xl"
   | "typography.size.display-lg"
   | "typography.size.display-md"
@@ -486,51 +489,6 @@ export type TokenName =
   | "button.primary.focus.ring.inner.width"
   | "button.primary.focus.ring.outer.color"
   | "button.primary.focus.ring.outer.width"
-  | "button.secondary.background.color.default"
-  | "button.secondary.background.color.skeleton"
-  | "button.secondary.background.color.disabled"
-  | "button.secondary.foreground.color.default"
-  | "button.secondary.foreground.color.disabled"
-  | "button.secondary.state-layer.color"
-  | "button.secondary.state-layer.opacity.hover"
-  | "button.secondary.state-layer.opacity.pressed"
-  | "button.secondary.spinner.color.default"
-  | "button.secondary.focus.ring.inner.color"
-  | "button.secondary.focus.ring.inner.width"
-  | "button.secondary.focus.ring.outer.color"
-  | "button.secondary.focus.ring.outer.width"
-  | "button.outline.background.color.default"
-  | "button.outline.background.color.skeleton"
-  | "button.outline.foreground.color.default"
-  | "button.outline.foreground.color.hover"
-  | "button.outline.foreground.color.pressed"
-  | "button.outline.foreground.color.disabled"
-  | "button.outline.border.color.default"
-  | "button.outline.border.color.hover"
-  | "button.outline.border.color.pressed"
-  | "button.outline.border.color.disabled"
-  | "button.outline.border.width.default"
-  | "button.outline.state-layer.color"
-  | "button.outline.state-layer.opacity.hover"
-  | "button.outline.state-layer.opacity.pressed"
-  | "button.outline.spinner.color.default"
-  | "button.outline.focus.ring.inner.color"
-  | "button.outline.focus.ring.inner.width"
-  | "button.outline.focus.ring.outer.color"
-  | "button.outline.focus.ring.outer.width"
-  | "button.danger.background.color.default"
-  | "button.danger.background.color.skeleton"
-  | "button.danger.background.color.disabled"
-  | "button.danger.foreground.color.default"
-  | "button.danger.foreground.color.disabled"
-  | "button.danger.state-layer.color"
-  | "button.danger.state-layer.opacity.hover"
-  | "button.danger.state-layer.opacity.pressed"
-  | "button.danger.spinner.color.default"
-  | "button.danger.focus.ring.inner.color"
-  | "button.danger.focus.ring.inner.width"
-  | "button.danger.focus.ring.outer.color"
-  | "button.danger.focus.ring.outer.width"
   | "button.ghost.background.color.default"
   | "button.ghost.background.color.skeleton"
   | "button.ghost.foreground.color.default"
@@ -551,6 +509,66 @@ export type TokenName =
   | "button.group.gap.40"
   | "button.group.gap.44"
   | "button.group.gap.48"
+  | "button.tinted.background.color.default"
+  | "button.tinted.background.color.skeleton"
+  | "button.tinted.background.color.disabled"
+  | "button.tinted.foreground.color.default"
+  | "button.tinted.foreground.color.disabled"
+  | "button.tinted.state-layer.color"
+  | "button.tinted.state-layer.opacity.hover"
+  | "button.tinted.state-layer.opacity.pressed"
+  | "button.tinted.spinner.color.default"
+  | "button.tinted.focus.ring.inner.color"
+  | "button.tinted.focus.ring.inner.width"
+  | "button.tinted.focus.ring.outer.color"
+  | "button.tinted.focus.ring.outer.width"
+  | "button.secondary.background.color.default"
+  | "button.secondary.background.color.skeleton"
+  | "button.secondary.foreground.color.default"
+  | "button.secondary.foreground.color.hover"
+  | "button.secondary.foreground.color.pressed"
+  | "button.secondary.foreground.color.disabled"
+  | "button.secondary.border.color.default"
+  | "button.secondary.border.color.hover"
+  | "button.secondary.border.color.pressed"
+  | "button.secondary.border.color.disabled"
+  | "button.secondary.border.width.default"
+  | "button.secondary.state-layer.color"
+  | "button.secondary.state-layer.opacity.hover"
+  | "button.secondary.state-layer.opacity.pressed"
+  | "button.secondary.spinner.color.default"
+  | "button.secondary.focus.ring.inner.color"
+  | "button.secondary.focus.ring.inner.width"
+  | "button.secondary.focus.ring.outer.color"
+  | "button.secondary.focus.ring.outer.width"
+  | "button.danger-tinted.background.color.default"
+  | "button.danger-tinted.background.color.skeleton"
+  | "button.danger-tinted.background.color.disabled"
+  | "button.danger-tinted.foreground.color.default"
+  | "button.danger-tinted.foreground.color.disabled"
+  | "button.danger-tinted.state-layer.color"
+  | "button.danger-tinted.state-layer.opacity.hover"
+  | "button.danger-tinted.state-layer.opacity.pressed"
+  | "button.danger-tinted.spinner.color.default"
+  | "button.danger-tinted.focus.ring.inner.color"
+  | "button.danger-tinted.focus.ring.inner.width"
+  | "button.danger-tinted.focus.ring.outer.color"
+  | "button.danger-tinted.focus.ring.outer.width"
+  | "button.transition.duration"
+  | "button.transition.easing"
+  | "button.danger.background.color.default"
+  | "button.danger.background.color.skeleton"
+  | "button.danger.background.color.disabled"
+  | "button.danger.foreground.color.default"
+  | "button.danger.foreground.color.disabled"
+  | "button.danger.state-layer.color"
+  | "button.danger.state-layer.opacity.hover"
+  | "button.danger.state-layer.opacity.pressed"
+  | "button.danger.spinner.color.default"
+  | "button.danger.focus.ring.inner.color"
+  | "button.danger.focus.ring.inner.width"
+  | "button.danger.focus.ring.outer.color"
+  | "button.danger.focus.ring.outer.width"
   | "text-field.gap"
   | "text-field.content.gap"
   | "text-field.icon.color"
@@ -1117,7 +1135,20 @@ export type TokenName =
   | "popover.loading.min-height"
   | "popover.loading.spinner.size"
   | "popover.loading.spinner.color"
+  | "popover.empty.padding"
   | "popover.empty.foreground.color"
+  | "popover.empty.inset.padding"
+  | "popover.empty.inset.gap"
+  | "popover.empty.inset.radius"
+  | "popover.empty.inset.border.width"
+  | "popover.empty.inset.border.color"
+  | "popover.empty.title.color"
+  | "popover.empty.title.font-size"
+  | "popover.empty.title.line-height"
+  | "popover.empty.title.font-weight"
+  | "popover.empty.caption.color"
+  | "popover.empty.caption.font-size"
+  | "popover.empty.caption.line-height"
   | "popover.transition.enter.duration"
   | "popover.transition.exit.duration"
   | "popover.transition.easing"
@@ -1325,7 +1356,71 @@ export type TokenName =
   | "tabs.indicator.transition.duration"
   | "tabs.indicator.transition.easing"
   | "tabs.transition.duration"
-  | "tabs.transition.easing";
+  | "tabs.transition.easing"
+  | "tooltip.font.family"
+  | "tooltip.offset"
+  | "tooltip.collision-padding"
+  | "tooltip.arrow.size"
+  | "tooltip.arrow.inset"
+  | "tooltip.transition.enter.duration"
+  | "tooltip.transition.exit.duration"
+  | "tooltip.transition.easing"
+  | "tooltip.transition.distance"
+  | "tooltip.plain.background.color"
+  | "tooltip.plain.foreground.color"
+  | "tooltip.plain.padding-block"
+  | "tooltip.plain.padding-inline"
+  | "tooltip.plain.border.radius"
+  | "tooltip.plain.max-width"
+  | "tooltip.plain.font.size"
+  | "tooltip.plain.font.weight"
+  | "tooltip.plain.line-height"
+  | "tooltip.plain.shadow"
+  | "tooltip.rich.background.color"
+  | "tooltip.rich.border.color"
+  | "tooltip.rich.border.width"
+  | "tooltip.rich.border.radius"
+  | "tooltip.rich.shadow"
+  | "tooltip.rich.padding"
+  | "tooltip.rich.min-width"
+  | "tooltip.rich.max-width"
+  | "tooltip.rich.gap"
+  | "tooltip.rich.media.border.radius"
+  | "tooltip.rich.media.background.color"
+  | "tooltip.rich.text.gap"
+  | "tooltip.rich.title.font.size"
+  | "tooltip.rich.title.font.weight"
+  | "tooltip.rich.title.line-height"
+  | "tooltip.rich.title.foreground.color"
+  | "tooltip.rich.body.font.size"
+  | "tooltip.rich.body.line-height"
+  | "tooltip.rich.body.foreground.color"
+  | "tooltip.rich.actions.gap"
+  | "card.background.color"
+  | "card.shadow"
+  | "card.radius.standard"
+  | "card.radius.compact"
+  | "card.padding.standard"
+  | "card.padding.compact"
+  | "card.gap"
+  | "card.peek"
+  | "card.fade.color"
+  | "card.transition.duration"
+  | "card.transition.easing"
+  | "list.background.color"
+  | "list.fade.color"
+  | "list.fade-size"
+  | "list.divider.color"
+  | "list.divider.width"
+  | "list.radius.standard"
+  | "list.radius.compact"
+  | "list.padding"
+  | "list.gap"
+  | "list.section.color"
+  | "list.section.font-size"
+  | "list.section.line-height"
+  | "list.transition.duration"
+  | "list.transition.easing";
 
 export type CssVarName =
   | "--gd-color-neutral-0"
@@ -1588,6 +1683,9 @@ export type CssVarName =
   | "--gd-motion-easing-standard"
   | "--gd-motion-easing-emphasized"
   | "--gd-motion-scale-pressed"
+  | "--gd-motion-scale-enter"
+  | "--gd-motion-distance-short"
+  | "--gd-motion-distance-medium"
   | "--gd-typography-size-display-xl"
   | "--gd-typography-size-display-lg"
   | "--gd-typography-size-display-md"
@@ -1806,51 +1904,6 @@ export type CssVarName =
   | "--gd-button-primary-focus-ring-inner-width"
   | "--gd-button-primary-focus-ring-outer-color"
   | "--gd-button-primary-focus-ring-outer-width"
-  | "--gd-button-secondary-background-color-default"
-  | "--gd-button-secondary-background-color-skeleton"
-  | "--gd-button-secondary-background-color-disabled"
-  | "--gd-button-secondary-foreground-color-default"
-  | "--gd-button-secondary-foreground-color-disabled"
-  | "--gd-button-secondary-state-layer-color"
-  | "--gd-button-secondary-state-layer-opacity-hover"
-  | "--gd-button-secondary-state-layer-opacity-pressed"
-  | "--gd-button-secondary-spinner-color-default"
-  | "--gd-button-secondary-focus-ring-inner-color"
-  | "--gd-button-secondary-focus-ring-inner-width"
-  | "--gd-button-secondary-focus-ring-outer-color"
-  | "--gd-button-secondary-focus-ring-outer-width"
-  | "--gd-button-outline-background-color-default"
-  | "--gd-button-outline-background-color-skeleton"
-  | "--gd-button-outline-foreground-color-default"
-  | "--gd-button-outline-foreground-color-hover"
-  | "--gd-button-outline-foreground-color-pressed"
-  | "--gd-button-outline-foreground-color-disabled"
-  | "--gd-button-outline-border-color-default"
-  | "--gd-button-outline-border-color-hover"
-  | "--gd-button-outline-border-color-pressed"
-  | "--gd-button-outline-border-color-disabled"
-  | "--gd-button-outline-border-width-default"
-  | "--gd-button-outline-state-layer-color"
-  | "--gd-button-outline-state-layer-opacity-hover"
-  | "--gd-button-outline-state-layer-opacity-pressed"
-  | "--gd-button-outline-spinner-color-default"
-  | "--gd-button-outline-focus-ring-inner-color"
-  | "--gd-button-outline-focus-ring-inner-width"
-  | "--gd-button-outline-focus-ring-outer-color"
-  | "--gd-button-outline-focus-ring-outer-width"
-  | "--gd-button-danger-background-color-default"
-  | "--gd-button-danger-background-color-skeleton"
-  | "--gd-button-danger-background-color-disabled"
-  | "--gd-button-danger-foreground-color-default"
-  | "--gd-button-danger-foreground-color-disabled"
-  | "--gd-button-danger-state-layer-color"
-  | "--gd-button-danger-state-layer-opacity-hover"
-  | "--gd-button-danger-state-layer-opacity-pressed"
-  | "--gd-button-danger-spinner-color-default"
-  | "--gd-button-danger-focus-ring-inner-color"
-  | "--gd-button-danger-focus-ring-inner-width"
-  | "--gd-button-danger-focus-ring-outer-color"
-  | "--gd-button-danger-focus-ring-outer-width"
   | "--gd-button-ghost-background-color-default"
   | "--gd-button-ghost-background-color-skeleton"
   | "--gd-button-ghost-foreground-color-default"
@@ -1871,6 +1924,66 @@ export type CssVarName =
   | "--gd-button-group-gap-40"
   | "--gd-button-group-gap-44"
   | "--gd-button-group-gap-48"
+  | "--gd-button-tinted-background-color-default"
+  | "--gd-button-tinted-background-color-skeleton"
+  | "--gd-button-tinted-background-color-disabled"
+  | "--gd-button-tinted-foreground-color-default"
+  | "--gd-button-tinted-foreground-color-disabled"
+  | "--gd-button-tinted-state-layer-color"
+  | "--gd-button-tinted-state-layer-opacity-hover"
+  | "--gd-button-tinted-state-layer-opacity-pressed"
+  | "--gd-button-tinted-spinner-color-default"
+  | "--gd-button-tinted-focus-ring-inner-color"
+  | "--gd-button-tinted-focus-ring-inner-width"
+  | "--gd-button-tinted-focus-ring-outer-color"
+  | "--gd-button-tinted-focus-ring-outer-width"
+  | "--gd-button-secondary-background-color-default"
+  | "--gd-button-secondary-background-color-skeleton"
+  | "--gd-button-secondary-foreground-color-default"
+  | "--gd-button-secondary-foreground-color-hover"
+  | "--gd-button-secondary-foreground-color-pressed"
+  | "--gd-button-secondary-foreground-color-disabled"
+  | "--gd-button-secondary-border-color-default"
+  | "--gd-button-secondary-border-color-hover"
+  | "--gd-button-secondary-border-color-pressed"
+  | "--gd-button-secondary-border-color-disabled"
+  | "--gd-button-secondary-border-width-default"
+  | "--gd-button-secondary-state-layer-color"
+  | "--gd-button-secondary-state-layer-opacity-hover"
+  | "--gd-button-secondary-state-layer-opacity-pressed"
+  | "--gd-button-secondary-spinner-color-default"
+  | "--gd-button-secondary-focus-ring-inner-color"
+  | "--gd-button-secondary-focus-ring-inner-width"
+  | "--gd-button-secondary-focus-ring-outer-color"
+  | "--gd-button-secondary-focus-ring-outer-width"
+  | "--gd-button-danger-tinted-background-color-default"
+  | "--gd-button-danger-tinted-background-color-skeleton"
+  | "--gd-button-danger-tinted-background-color-disabled"
+  | "--gd-button-danger-tinted-foreground-color-default"
+  | "--gd-button-danger-tinted-foreground-color-disabled"
+  | "--gd-button-danger-tinted-state-layer-color"
+  | "--gd-button-danger-tinted-state-layer-opacity-hover"
+  | "--gd-button-danger-tinted-state-layer-opacity-pressed"
+  | "--gd-button-danger-tinted-spinner-color-default"
+  | "--gd-button-danger-tinted-focus-ring-inner-color"
+  | "--gd-button-danger-tinted-focus-ring-inner-width"
+  | "--gd-button-danger-tinted-focus-ring-outer-color"
+  | "--gd-button-danger-tinted-focus-ring-outer-width"
+  | "--gd-button-transition-duration"
+  | "--gd-button-transition-easing"
+  | "--gd-button-danger-background-color-default"
+  | "--gd-button-danger-background-color-skeleton"
+  | "--gd-button-danger-background-color-disabled"
+  | "--gd-button-danger-foreground-color-default"
+  | "--gd-button-danger-foreground-color-disabled"
+  | "--gd-button-danger-state-layer-color"
+  | "--gd-button-danger-state-layer-opacity-hover"
+  | "--gd-button-danger-state-layer-opacity-pressed"
+  | "--gd-button-danger-spinner-color-default"
+  | "--gd-button-danger-focus-ring-inner-color"
+  | "--gd-button-danger-focus-ring-inner-width"
+  | "--gd-button-danger-focus-ring-outer-color"
+  | "--gd-button-danger-focus-ring-outer-width"
   | "--gd-text-field-gap"
   | "--gd-text-field-content-gap"
   | "--gd-text-field-icon-color"
@@ -2437,7 +2550,20 @@ export type CssVarName =
   | "--gd-popover-loading-min-height"
   | "--gd-popover-loading-spinner-size"
   | "--gd-popover-loading-spinner-color"
+  | "--gd-popover-empty-padding"
   | "--gd-popover-empty-foreground-color"
+  | "--gd-popover-empty-inset-padding"
+  | "--gd-popover-empty-inset-gap"
+  | "--gd-popover-empty-inset-radius"
+  | "--gd-popover-empty-inset-border-width"
+  | "--gd-popover-empty-inset-border-color"
+  | "--gd-popover-empty-title-color"
+  | "--gd-popover-empty-title-font-size"
+  | "--gd-popover-empty-title-line-height"
+  | "--gd-popover-empty-title-font-weight"
+  | "--gd-popover-empty-caption-color"
+  | "--gd-popover-empty-caption-font-size"
+  | "--gd-popover-empty-caption-line-height"
   | "--gd-popover-transition-enter-duration"
   | "--gd-popover-transition-exit-duration"
   | "--gd-popover-transition-easing"
@@ -2645,7 +2771,71 @@ export type CssVarName =
   | "--gd-tabs-indicator-transition-duration"
   | "--gd-tabs-indicator-transition-easing"
   | "--gd-tabs-transition-duration"
-  | "--gd-tabs-transition-easing";
+  | "--gd-tabs-transition-easing"
+  | "--gd-tooltip-font-family"
+  | "--gd-tooltip-offset"
+  | "--gd-tooltip-collision-padding"
+  | "--gd-tooltip-arrow-size"
+  | "--gd-tooltip-arrow-inset"
+  | "--gd-tooltip-transition-enter-duration"
+  | "--gd-tooltip-transition-exit-duration"
+  | "--gd-tooltip-transition-easing"
+  | "--gd-tooltip-transition-distance"
+  | "--gd-tooltip-plain-background-color"
+  | "--gd-tooltip-plain-foreground-color"
+  | "--gd-tooltip-plain-padding-block"
+  | "--gd-tooltip-plain-padding-inline"
+  | "--gd-tooltip-plain-border-radius"
+  | "--gd-tooltip-plain-max-width"
+  | "--gd-tooltip-plain-font-size"
+  | "--gd-tooltip-plain-font-weight"
+  | "--gd-tooltip-plain-line-height"
+  | "--gd-tooltip-plain-shadow"
+  | "--gd-tooltip-rich-background-color"
+  | "--gd-tooltip-rich-border-color"
+  | "--gd-tooltip-rich-border-width"
+  | "--gd-tooltip-rich-border-radius"
+  | "--gd-tooltip-rich-shadow"
+  | "--gd-tooltip-rich-padding"
+  | "--gd-tooltip-rich-min-width"
+  | "--gd-tooltip-rich-max-width"
+  | "--gd-tooltip-rich-gap"
+  | "--gd-tooltip-rich-media-border-radius"
+  | "--gd-tooltip-rich-media-background-color"
+  | "--gd-tooltip-rich-text-gap"
+  | "--gd-tooltip-rich-title-font-size"
+  | "--gd-tooltip-rich-title-font-weight"
+  | "--gd-tooltip-rich-title-line-height"
+  | "--gd-tooltip-rich-title-foreground-color"
+  | "--gd-tooltip-rich-body-font-size"
+  | "--gd-tooltip-rich-body-line-height"
+  | "--gd-tooltip-rich-body-foreground-color"
+  | "--gd-tooltip-rich-actions-gap"
+  | "--gd-card-background-color"
+  | "--gd-card-shadow"
+  | "--gd-card-radius-standard"
+  | "--gd-card-radius-compact"
+  | "--gd-card-padding-standard"
+  | "--gd-card-padding-compact"
+  | "--gd-card-gap"
+  | "--gd-card-peek"
+  | "--gd-card-fade-color"
+  | "--gd-card-transition-duration"
+  | "--gd-card-transition-easing"
+  | "--gd-list-background-color"
+  | "--gd-list-fade-color"
+  | "--gd-list-fade-size"
+  | "--gd-list-divider-color"
+  | "--gd-list-divider-width"
+  | "--gd-list-radius-standard"
+  | "--gd-list-radius-compact"
+  | "--gd-list-padding"
+  | "--gd-list-gap"
+  | "--gd-list-section-color"
+  | "--gd-list-section-font-size"
+  | "--gd-list-section-line-height"
+  | "--gd-list-transition-duration"
+  | "--gd-list-transition-easing";
 
 export const cssVars = {
   "color.neutral.0": "--gd-color-neutral-0",
@@ -2908,6 +3098,9 @@ export const cssVars = {
   "motion.easing.standard": "--gd-motion-easing-standard",
   "motion.easing.emphasized": "--gd-motion-easing-emphasized",
   "motion.scale.pressed": "--gd-motion-scale-pressed",
+  "motion.scale.enter": "--gd-motion-scale-enter",
+  "motion.distance.short": "--gd-motion-distance-short",
+  "motion.distance.medium": "--gd-motion-distance-medium",
   "typography.size.display-xl": "--gd-typography-size-display-xl",
   "typography.size.display-lg": "--gd-typography-size-display-lg",
   "typography.size.display-md": "--gd-typography-size-display-md",
@@ -3126,51 +3319,6 @@ export const cssVars = {
   "button.primary.focus.ring.inner.width": "--gd-button-primary-focus-ring-inner-width",
   "button.primary.focus.ring.outer.color": "--gd-button-primary-focus-ring-outer-color",
   "button.primary.focus.ring.outer.width": "--gd-button-primary-focus-ring-outer-width",
-  "button.secondary.background.color.default": "--gd-button-secondary-background-color-default",
-  "button.secondary.background.color.skeleton": "--gd-button-secondary-background-color-skeleton",
-  "button.secondary.background.color.disabled": "--gd-button-secondary-background-color-disabled",
-  "button.secondary.foreground.color.default": "--gd-button-secondary-foreground-color-default",
-  "button.secondary.foreground.color.disabled": "--gd-button-secondary-foreground-color-disabled",
-  "button.secondary.state-layer.color": "--gd-button-secondary-state-layer-color",
-  "button.secondary.state-layer.opacity.hover": "--gd-button-secondary-state-layer-opacity-hover",
-  "button.secondary.state-layer.opacity.pressed": "--gd-button-secondary-state-layer-opacity-pressed",
-  "button.secondary.spinner.color.default": "--gd-button-secondary-spinner-color-default",
-  "button.secondary.focus.ring.inner.color": "--gd-button-secondary-focus-ring-inner-color",
-  "button.secondary.focus.ring.inner.width": "--gd-button-secondary-focus-ring-inner-width",
-  "button.secondary.focus.ring.outer.color": "--gd-button-secondary-focus-ring-outer-color",
-  "button.secondary.focus.ring.outer.width": "--gd-button-secondary-focus-ring-outer-width",
-  "button.outline.background.color.default": "--gd-button-outline-background-color-default",
-  "button.outline.background.color.skeleton": "--gd-button-outline-background-color-skeleton",
-  "button.outline.foreground.color.default": "--gd-button-outline-foreground-color-default",
-  "button.outline.foreground.color.hover": "--gd-button-outline-foreground-color-hover",
-  "button.outline.foreground.color.pressed": "--gd-button-outline-foreground-color-pressed",
-  "button.outline.foreground.color.disabled": "--gd-button-outline-foreground-color-disabled",
-  "button.outline.border.color.default": "--gd-button-outline-border-color-default",
-  "button.outline.border.color.hover": "--gd-button-outline-border-color-hover",
-  "button.outline.border.color.pressed": "--gd-button-outline-border-color-pressed",
-  "button.outline.border.color.disabled": "--gd-button-outline-border-color-disabled",
-  "button.outline.border.width.default": "--gd-button-outline-border-width-default",
-  "button.outline.state-layer.color": "--gd-button-outline-state-layer-color",
-  "button.outline.state-layer.opacity.hover": "--gd-button-outline-state-layer-opacity-hover",
-  "button.outline.state-layer.opacity.pressed": "--gd-button-outline-state-layer-opacity-pressed",
-  "button.outline.spinner.color.default": "--gd-button-outline-spinner-color-default",
-  "button.outline.focus.ring.inner.color": "--gd-button-outline-focus-ring-inner-color",
-  "button.outline.focus.ring.inner.width": "--gd-button-outline-focus-ring-inner-width",
-  "button.outline.focus.ring.outer.color": "--gd-button-outline-focus-ring-outer-color",
-  "button.outline.focus.ring.outer.width": "--gd-button-outline-focus-ring-outer-width",
-  "button.danger.background.color.default": "--gd-button-danger-background-color-default",
-  "button.danger.background.color.skeleton": "--gd-button-danger-background-color-skeleton",
-  "button.danger.background.color.disabled": "--gd-button-danger-background-color-disabled",
-  "button.danger.foreground.color.default": "--gd-button-danger-foreground-color-default",
-  "button.danger.foreground.color.disabled": "--gd-button-danger-foreground-color-disabled",
-  "button.danger.state-layer.color": "--gd-button-danger-state-layer-color",
-  "button.danger.state-layer.opacity.hover": "--gd-button-danger-state-layer-opacity-hover",
-  "button.danger.state-layer.opacity.pressed": "--gd-button-danger-state-layer-opacity-pressed",
-  "button.danger.spinner.color.default": "--gd-button-danger-spinner-color-default",
-  "button.danger.focus.ring.inner.color": "--gd-button-danger-focus-ring-inner-color",
-  "button.danger.focus.ring.inner.width": "--gd-button-danger-focus-ring-inner-width",
-  "button.danger.focus.ring.outer.color": "--gd-button-danger-focus-ring-outer-color",
-  "button.danger.focus.ring.outer.width": "--gd-button-danger-focus-ring-outer-width",
   "button.ghost.background.color.default": "--gd-button-ghost-background-color-default",
   "button.ghost.background.color.skeleton": "--gd-button-ghost-background-color-skeleton",
   "button.ghost.foreground.color.default": "--gd-button-ghost-foreground-color-default",
@@ -3191,6 +3339,66 @@ export const cssVars = {
   "button.group.gap.40": "--gd-button-group-gap-40",
   "button.group.gap.44": "--gd-button-group-gap-44",
   "button.group.gap.48": "--gd-button-group-gap-48",
+  "button.tinted.background.color.default": "--gd-button-tinted-background-color-default",
+  "button.tinted.background.color.skeleton": "--gd-button-tinted-background-color-skeleton",
+  "button.tinted.background.color.disabled": "--gd-button-tinted-background-color-disabled",
+  "button.tinted.foreground.color.default": "--gd-button-tinted-foreground-color-default",
+  "button.tinted.foreground.color.disabled": "--gd-button-tinted-foreground-color-disabled",
+  "button.tinted.state-layer.color": "--gd-button-tinted-state-layer-color",
+  "button.tinted.state-layer.opacity.hover": "--gd-button-tinted-state-layer-opacity-hover",
+  "button.tinted.state-layer.opacity.pressed": "--gd-button-tinted-state-layer-opacity-pressed",
+  "button.tinted.spinner.color.default": "--gd-button-tinted-spinner-color-default",
+  "button.tinted.focus.ring.inner.color": "--gd-button-tinted-focus-ring-inner-color",
+  "button.tinted.focus.ring.inner.width": "--gd-button-tinted-focus-ring-inner-width",
+  "button.tinted.focus.ring.outer.color": "--gd-button-tinted-focus-ring-outer-color",
+  "button.tinted.focus.ring.outer.width": "--gd-button-tinted-focus-ring-outer-width",
+  "button.secondary.background.color.default": "--gd-button-secondary-background-color-default",
+  "button.secondary.background.color.skeleton": "--gd-button-secondary-background-color-skeleton",
+  "button.secondary.foreground.color.default": "--gd-button-secondary-foreground-color-default",
+  "button.secondary.foreground.color.hover": "--gd-button-secondary-foreground-color-hover",
+  "button.secondary.foreground.color.pressed": "--gd-button-secondary-foreground-color-pressed",
+  "button.secondary.foreground.color.disabled": "--gd-button-secondary-foreground-color-disabled",
+  "button.secondary.border.color.default": "--gd-button-secondary-border-color-default",
+  "button.secondary.border.color.hover": "--gd-button-secondary-border-color-hover",
+  "button.secondary.border.color.pressed": "--gd-button-secondary-border-color-pressed",
+  "button.secondary.border.color.disabled": "--gd-button-secondary-border-color-disabled",
+  "button.secondary.border.width.default": "--gd-button-secondary-border-width-default",
+  "button.secondary.state-layer.color": "--gd-button-secondary-state-layer-color",
+  "button.secondary.state-layer.opacity.hover": "--gd-button-secondary-state-layer-opacity-hover",
+  "button.secondary.state-layer.opacity.pressed": "--gd-button-secondary-state-layer-opacity-pressed",
+  "button.secondary.spinner.color.default": "--gd-button-secondary-spinner-color-default",
+  "button.secondary.focus.ring.inner.color": "--gd-button-secondary-focus-ring-inner-color",
+  "button.secondary.focus.ring.inner.width": "--gd-button-secondary-focus-ring-inner-width",
+  "button.secondary.focus.ring.outer.color": "--gd-button-secondary-focus-ring-outer-color",
+  "button.secondary.focus.ring.outer.width": "--gd-button-secondary-focus-ring-outer-width",
+  "button.danger-tinted.background.color.default": "--gd-button-danger-tinted-background-color-default",
+  "button.danger-tinted.background.color.skeleton": "--gd-button-danger-tinted-background-color-skeleton",
+  "button.danger-tinted.background.color.disabled": "--gd-button-danger-tinted-background-color-disabled",
+  "button.danger-tinted.foreground.color.default": "--gd-button-danger-tinted-foreground-color-default",
+  "button.danger-tinted.foreground.color.disabled": "--gd-button-danger-tinted-foreground-color-disabled",
+  "button.danger-tinted.state-layer.color": "--gd-button-danger-tinted-state-layer-color",
+  "button.danger-tinted.state-layer.opacity.hover": "--gd-button-danger-tinted-state-layer-opacity-hover",
+  "button.danger-tinted.state-layer.opacity.pressed": "--gd-button-danger-tinted-state-layer-opacity-pressed",
+  "button.danger-tinted.spinner.color.default": "--gd-button-danger-tinted-spinner-color-default",
+  "button.danger-tinted.focus.ring.inner.color": "--gd-button-danger-tinted-focus-ring-inner-color",
+  "button.danger-tinted.focus.ring.inner.width": "--gd-button-danger-tinted-focus-ring-inner-width",
+  "button.danger-tinted.focus.ring.outer.color": "--gd-button-danger-tinted-focus-ring-outer-color",
+  "button.danger-tinted.focus.ring.outer.width": "--gd-button-danger-tinted-focus-ring-outer-width",
+  "button.transition.duration": "--gd-button-transition-duration",
+  "button.transition.easing": "--gd-button-transition-easing",
+  "button.danger.background.color.default": "--gd-button-danger-background-color-default",
+  "button.danger.background.color.skeleton": "--gd-button-danger-background-color-skeleton",
+  "button.danger.background.color.disabled": "--gd-button-danger-background-color-disabled",
+  "button.danger.foreground.color.default": "--gd-button-danger-foreground-color-default",
+  "button.danger.foreground.color.disabled": "--gd-button-danger-foreground-color-disabled",
+  "button.danger.state-layer.color": "--gd-button-danger-state-layer-color",
+  "button.danger.state-layer.opacity.hover": "--gd-button-danger-state-layer-opacity-hover",
+  "button.danger.state-layer.opacity.pressed": "--gd-button-danger-state-layer-opacity-pressed",
+  "button.danger.spinner.color.default": "--gd-button-danger-spinner-color-default",
+  "button.danger.focus.ring.inner.color": "--gd-button-danger-focus-ring-inner-color",
+  "button.danger.focus.ring.inner.width": "--gd-button-danger-focus-ring-inner-width",
+  "button.danger.focus.ring.outer.color": "--gd-button-danger-focus-ring-outer-color",
+  "button.danger.focus.ring.outer.width": "--gd-button-danger-focus-ring-outer-width",
   "text-field.gap": "--gd-text-field-gap",
   "text-field.content.gap": "--gd-text-field-content-gap",
   "text-field.icon.color": "--gd-text-field-icon-color",
@@ -3757,7 +3965,20 @@ export const cssVars = {
   "popover.loading.min-height": "--gd-popover-loading-min-height",
   "popover.loading.spinner.size": "--gd-popover-loading-spinner-size",
   "popover.loading.spinner.color": "--gd-popover-loading-spinner-color",
+  "popover.empty.padding": "--gd-popover-empty-padding",
   "popover.empty.foreground.color": "--gd-popover-empty-foreground-color",
+  "popover.empty.inset.padding": "--gd-popover-empty-inset-padding",
+  "popover.empty.inset.gap": "--gd-popover-empty-inset-gap",
+  "popover.empty.inset.radius": "--gd-popover-empty-inset-radius",
+  "popover.empty.inset.border.width": "--gd-popover-empty-inset-border-width",
+  "popover.empty.inset.border.color": "--gd-popover-empty-inset-border-color",
+  "popover.empty.title.color": "--gd-popover-empty-title-color",
+  "popover.empty.title.font-size": "--gd-popover-empty-title-font-size",
+  "popover.empty.title.line-height": "--gd-popover-empty-title-line-height",
+  "popover.empty.title.font-weight": "--gd-popover-empty-title-font-weight",
+  "popover.empty.caption.color": "--gd-popover-empty-caption-color",
+  "popover.empty.caption.font-size": "--gd-popover-empty-caption-font-size",
+  "popover.empty.caption.line-height": "--gd-popover-empty-caption-line-height",
   "popover.transition.enter.duration": "--gd-popover-transition-enter-duration",
   "popover.transition.exit.duration": "--gd-popover-transition-exit-duration",
   "popover.transition.easing": "--gd-popover-transition-easing",
@@ -3966,6 +4187,70 @@ export const cssVars = {
   "tabs.indicator.transition.easing": "--gd-tabs-indicator-transition-easing",
   "tabs.transition.duration": "--gd-tabs-transition-duration",
   "tabs.transition.easing": "--gd-tabs-transition-easing",
+  "tooltip.font.family": "--gd-tooltip-font-family",
+  "tooltip.offset": "--gd-tooltip-offset",
+  "tooltip.collision-padding": "--gd-tooltip-collision-padding",
+  "tooltip.arrow.size": "--gd-tooltip-arrow-size",
+  "tooltip.arrow.inset": "--gd-tooltip-arrow-inset",
+  "tooltip.transition.enter.duration": "--gd-tooltip-transition-enter-duration",
+  "tooltip.transition.exit.duration": "--gd-tooltip-transition-exit-duration",
+  "tooltip.transition.easing": "--gd-tooltip-transition-easing",
+  "tooltip.transition.distance": "--gd-tooltip-transition-distance",
+  "tooltip.plain.background.color": "--gd-tooltip-plain-background-color",
+  "tooltip.plain.foreground.color": "--gd-tooltip-plain-foreground-color",
+  "tooltip.plain.padding-block": "--gd-tooltip-plain-padding-block",
+  "tooltip.plain.padding-inline": "--gd-tooltip-plain-padding-inline",
+  "tooltip.plain.border.radius": "--gd-tooltip-plain-border-radius",
+  "tooltip.plain.max-width": "--gd-tooltip-plain-max-width",
+  "tooltip.plain.font.size": "--gd-tooltip-plain-font-size",
+  "tooltip.plain.font.weight": "--gd-tooltip-plain-font-weight",
+  "tooltip.plain.line-height": "--gd-tooltip-plain-line-height",
+  "tooltip.plain.shadow": "--gd-tooltip-plain-shadow",
+  "tooltip.rich.background.color": "--gd-tooltip-rich-background-color",
+  "tooltip.rich.border.color": "--gd-tooltip-rich-border-color",
+  "tooltip.rich.border.width": "--gd-tooltip-rich-border-width",
+  "tooltip.rich.border.radius": "--gd-tooltip-rich-border-radius",
+  "tooltip.rich.shadow": "--gd-tooltip-rich-shadow",
+  "tooltip.rich.padding": "--gd-tooltip-rich-padding",
+  "tooltip.rich.min-width": "--gd-tooltip-rich-min-width",
+  "tooltip.rich.max-width": "--gd-tooltip-rich-max-width",
+  "tooltip.rich.gap": "--gd-tooltip-rich-gap",
+  "tooltip.rich.media.border.radius": "--gd-tooltip-rich-media-border-radius",
+  "tooltip.rich.media.background.color": "--gd-tooltip-rich-media-background-color",
+  "tooltip.rich.text.gap": "--gd-tooltip-rich-text-gap",
+  "tooltip.rich.title.font.size": "--gd-tooltip-rich-title-font-size",
+  "tooltip.rich.title.font.weight": "--gd-tooltip-rich-title-font-weight",
+  "tooltip.rich.title.line-height": "--gd-tooltip-rich-title-line-height",
+  "tooltip.rich.title.foreground.color": "--gd-tooltip-rich-title-foreground-color",
+  "tooltip.rich.body.font.size": "--gd-tooltip-rich-body-font-size",
+  "tooltip.rich.body.line-height": "--gd-tooltip-rich-body-line-height",
+  "tooltip.rich.body.foreground.color": "--gd-tooltip-rich-body-foreground-color",
+  "tooltip.rich.actions.gap": "--gd-tooltip-rich-actions-gap",
+  "card.background.color": "--gd-card-background-color",
+  "card.shadow": "--gd-card-shadow",
+  "card.radius.standard": "--gd-card-radius-standard",
+  "card.radius.compact": "--gd-card-radius-compact",
+  "card.padding.standard": "--gd-card-padding-standard",
+  "card.padding.compact": "--gd-card-padding-compact",
+  "card.gap": "--gd-card-gap",
+  "card.peek": "--gd-card-peek",
+  "card.fade.color": "--gd-card-fade-color",
+  "card.transition.duration": "--gd-card-transition-duration",
+  "card.transition.easing": "--gd-card-transition-easing",
+  "list.background.color": "--gd-list-background-color",
+  "list.fade.color": "--gd-list-fade-color",
+  "list.fade-size": "--gd-list-fade-size",
+  "list.divider.color": "--gd-list-divider-color",
+  "list.divider.width": "--gd-list-divider-width",
+  "list.radius.standard": "--gd-list-radius-standard",
+  "list.radius.compact": "--gd-list-radius-compact",
+  "list.padding": "--gd-list-padding",
+  "list.gap": "--gd-list-gap",
+  "list.section.color": "--gd-list-section-color",
+  "list.section.font-size": "--gd-list-section-font-size",
+  "list.section.line-height": "--gd-list-section-line-height",
+  "list.transition.duration": "--gd-list-transition-duration",
+  "list.transition.easing": "--gd-list-transition-easing",
 } as const satisfies Record<TokenName, CssVarName>;
 
 export const tokens = {
@@ -4229,6 +4514,9 @@ export const tokens = {
   "motion.easing.standard": "cubic-bezier(0.2, 0, 0, 1)",
   "motion.easing.emphasized": "cubic-bezier(0.3, 1.4, 0.6, 1)",
   "motion.scale.pressed": "0.92",
+  "motion.scale.enter": "0.96",
+  "motion.distance.short": "var(--gd-size-4)",
+  "motion.distance.medium": "var(--gd-size-8)",
   "typography.size.display-xl": "var(--gd-size-80)",
   "typography.size.display-lg": "var(--gd-size-64)",
   "typography.size.display-md": "var(--gd-size-48)",
@@ -4437,7 +4725,7 @@ export const tokens = {
   "button.primary.background.color.default": "var(--gd-brand-color-default)",
   "button.primary.background.color.skeleton": "var(--gd-button-accent-background-color-skeleton)",
   "button.primary.background.color.disabled": "var(--gd-button-accent-background-color-disabled)",
-  "button.primary.foreground.color.default": "var(--gd-fixed-color-light)",
+  "button.primary.foreground.color.default": "var(--gd-fg-color-on-brand)",
   "button.primary.foreground.color.disabled": "var(--gd-button-accent-foreground-color-disabled)",
   "button.primary.state-layer.color": "var(--gd-color-neutral-500)",
   "button.primary.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
@@ -4447,51 +4735,6 @@ export const tokens = {
   "button.primary.focus.ring.inner.width": "var(--gd-button-accent-focus-ring-inner-width)",
   "button.primary.focus.ring.outer.color": "var(--gd-button-accent-focus-ring-outer-color)",
   "button.primary.focus.ring.outer.width": "var(--gd-button-accent-focus-ring-outer-width)",
-  "button.secondary.background.color.default": "var(--gd-color-neutral-alpha-15)",
-  "button.secondary.background.color.skeleton": "var(--gd-button-accent-background-color-skeleton)",
-  "button.secondary.background.color.disabled": "var(--gd-button-accent-background-color-disabled)",
-  "button.secondary.foreground.color.default": "var(--gd-fg-color-default)",
-  "button.secondary.foreground.color.disabled": "var(--gd-button-accent-foreground-color-disabled)",
-  "button.secondary.state-layer.color": "var(--gd-color-neutral-300)",
-  "button.secondary.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
-  "button.secondary.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
-  "button.secondary.spinner.color.default": "var(--gd-button-secondary-foreground-color-default)",
-  "button.secondary.focus.ring.inner.color": "var(--gd-button-accent-focus-ring-inner-color)",
-  "button.secondary.focus.ring.inner.width": "var(--gd-button-accent-focus-ring-inner-width)",
-  "button.secondary.focus.ring.outer.color": "var(--gd-button-accent-focus-ring-outer-color)",
-  "button.secondary.focus.ring.outer.width": "var(--gd-button-accent-focus-ring-outer-width)",
-  "button.outline.background.color.default": "var(--gd-bg-color-transparent)",
-  "button.outline.background.color.skeleton": "var(--gd-button-accent-background-color-skeleton)",
-  "button.outline.foreground.color.default": "var(--gd-color-neutral-600)",
-  "button.outline.foreground.color.hover": "var(--gd-color-neutral-975)",
-  "button.outline.foreground.color.pressed": "var(--gd-color-neutral-600)",
-  "button.outline.foreground.color.disabled": "var(--gd-button-accent-foreground-color-disabled)",
-  "button.outline.border.color.default": "var(--gd-color-neutral-75)",
-  "button.outline.border.color.hover": "var(--gd-color-neutral-100)",
-  "button.outline.border.color.pressed": "var(--gd-color-neutral-150)",
-  "button.outline.border.color.disabled": "var(--gd-button-accent-background-color-disabled)",
-  "button.outline.border.width.default": "var(--gd-border-width-1)",
-  "button.outline.state-layer.color": "var(--gd-color-neutral-300)",
-  "button.outline.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
-  "button.outline.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
-  "button.outline.spinner.color.default": "var(--gd-button-outline-foreground-color-default)",
-  "button.outline.focus.ring.inner.color": "var(--gd-button-accent-focus-ring-inner-color)",
-  "button.outline.focus.ring.inner.width": "var(--gd-button-accent-focus-ring-inner-width)",
-  "button.outline.focus.ring.outer.color": "var(--gd-button-accent-focus-ring-outer-color)",
-  "button.outline.focus.ring.outer.width": "var(--gd-button-accent-focus-ring-outer-width)",
-  "button.danger.background.color.default": "var(--gd-color-red-75)",
-  "button.danger.background.color.skeleton": "var(--gd-button-accent-background-color-skeleton)",
-  "button.danger.background.color.disabled": "var(--gd-button-accent-background-color-disabled)",
-  "button.danger.foreground.color.default": "var(--gd-color-red-600)",
-  "button.danger.foreground.color.disabled": "var(--gd-button-accent-foreground-color-disabled)",
-  "button.danger.state-layer.color": "var(--gd-color-red-300)",
-  "button.danger.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
-  "button.danger.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
-  "button.danger.spinner.color.default": "var(--gd-button-danger-foreground-color-default)",
-  "button.danger.focus.ring.inner.color": "var(--gd-button-accent-focus-ring-inner-color)",
-  "button.danger.focus.ring.inner.width": "var(--gd-button-accent-focus-ring-inner-width)",
-  "button.danger.focus.ring.outer.color": "var(--gd-button-accent-focus-ring-outer-color)",
-  "button.danger.focus.ring.outer.width": "var(--gd-button-accent-focus-ring-outer-width)",
   "button.ghost.background.color.default": "var(--gd-bg-color-transparent)",
   "button.ghost.background.color.skeleton": "var(--gd-button-accent-background-color-skeleton)",
   "button.ghost.foreground.color.default": "var(--gd-color-neutral-600)",
@@ -4512,6 +4755,66 @@ export const tokens = {
   "button.group.gap.40": "var(--gd-size-8)",
   "button.group.gap.44": "var(--gd-size-8)",
   "button.group.gap.48": "var(--gd-size-10)",
+  "button.tinted.background.color.default": "var(--gd-color-neutral-alpha-15)",
+  "button.tinted.background.color.skeleton": "var(--gd-button-accent-background-color-skeleton)",
+  "button.tinted.background.color.disabled": "var(--gd-button-accent-background-color-disabled)",
+  "button.tinted.foreground.color.default": "var(--gd-fg-color-default)",
+  "button.tinted.foreground.color.disabled": "var(--gd-button-accent-foreground-color-disabled)",
+  "button.tinted.state-layer.color": "var(--gd-color-neutral-300)",
+  "button.tinted.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
+  "button.tinted.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
+  "button.tinted.spinner.color.default": "var(--gd-button-tinted-foreground-color-default)",
+  "button.tinted.focus.ring.inner.color": "var(--gd-button-accent-focus-ring-inner-color)",
+  "button.tinted.focus.ring.inner.width": "var(--gd-button-accent-focus-ring-inner-width)",
+  "button.tinted.focus.ring.outer.color": "var(--gd-button-accent-focus-ring-outer-color)",
+  "button.tinted.focus.ring.outer.width": "var(--gd-button-accent-focus-ring-outer-width)",
+  "button.secondary.background.color.default": "var(--gd-bg-color-transparent)",
+  "button.secondary.background.color.skeleton": "var(--gd-button-accent-background-color-skeleton)",
+  "button.secondary.foreground.color.default": "var(--gd-color-neutral-600)",
+  "button.secondary.foreground.color.hover": "var(--gd-color-neutral-975)",
+  "button.secondary.foreground.color.pressed": "var(--gd-color-neutral-600)",
+  "button.secondary.foreground.color.disabled": "var(--gd-button-accent-foreground-color-disabled)",
+  "button.secondary.border.color.default": "var(--gd-color-neutral-75)",
+  "button.secondary.border.color.hover": "var(--gd-color-neutral-100)",
+  "button.secondary.border.color.pressed": "var(--gd-color-neutral-150)",
+  "button.secondary.border.color.disabled": "var(--gd-button-accent-background-color-disabled)",
+  "button.secondary.border.width.default": "var(--gd-border-width-1)",
+  "button.secondary.state-layer.color": "var(--gd-color-neutral-300)",
+  "button.secondary.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
+  "button.secondary.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
+  "button.secondary.spinner.color.default": "var(--gd-button-secondary-foreground-color-default)",
+  "button.secondary.focus.ring.inner.color": "var(--gd-button-accent-focus-ring-inner-color)",
+  "button.secondary.focus.ring.inner.width": "var(--gd-button-accent-focus-ring-inner-width)",
+  "button.secondary.focus.ring.outer.color": "var(--gd-button-accent-focus-ring-outer-color)",
+  "button.secondary.focus.ring.outer.width": "var(--gd-button-accent-focus-ring-outer-width)",
+  "button.danger-tinted.background.color.default": "var(--gd-color-red-75)",
+  "button.danger-tinted.background.color.skeleton": "var(--gd-button-accent-background-color-skeleton)",
+  "button.danger-tinted.background.color.disabled": "var(--gd-button-accent-background-color-disabled)",
+  "button.danger-tinted.foreground.color.default": "var(--gd-color-red-600)",
+  "button.danger-tinted.foreground.color.disabled": "var(--gd-button-accent-foreground-color-disabled)",
+  "button.danger-tinted.state-layer.color": "var(--gd-color-red-300)",
+  "button.danger-tinted.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
+  "button.danger-tinted.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
+  "button.danger-tinted.spinner.color.default": "var(--gd-button-danger-tinted-foreground-color-default)",
+  "button.danger-tinted.focus.ring.inner.color": "var(--gd-button-accent-focus-ring-inner-color)",
+  "button.danger-tinted.focus.ring.inner.width": "var(--gd-button-accent-focus-ring-inner-width)",
+  "button.danger-tinted.focus.ring.outer.color": "var(--gd-button-accent-focus-ring-outer-color)",
+  "button.danger-tinted.focus.ring.outer.width": "var(--gd-button-accent-focus-ring-outer-width)",
+  "button.transition.duration": "var(--gd-motion-duration-fast)",
+  "button.transition.easing": "var(--gd-motion-easing-standard)",
+  "button.danger.background.color.default": "var(--gd-color-red-600)",
+  "button.danger.background.color.skeleton": "var(--gd-button-accent-background-color-skeleton)",
+  "button.danger.background.color.disabled": "var(--gd-button-accent-background-color-disabled)",
+  "button.danger.foreground.color.default": "var(--gd-fixed-color-light)",
+  "button.danger.foreground.color.disabled": "var(--gd-button-accent-foreground-color-disabled)",
+  "button.danger.state-layer.color": "var(--gd-color-neutral-1000)",
+  "button.danger.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
+  "button.danger.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
+  "button.danger.spinner.color.default": "var(--gd-button-danger-foreground-color-default)",
+  "button.danger.focus.ring.inner.color": "var(--gd-button-accent-focus-ring-inner-color)",
+  "button.danger.focus.ring.inner.width": "var(--gd-button-accent-focus-ring-inner-width)",
+  "button.danger.focus.ring.outer.color": "var(--gd-button-accent-focus-ring-outer-color)",
+  "button.danger.focus.ring.outer.width": "var(--gd-button-accent-focus-ring-outer-width)",
   "text-field.gap": "var(--gd-size-8)",
   "text-field.content.gap": "var(--gd-size-2)",
   "text-field.icon.color": "var(--gd-fg-color-muted)",
@@ -4666,7 +4969,7 @@ export const tokens = {
   "text-area.counter.color.exceeded": "var(--gd-text-field-danger-helper-color)",
   "text-area.transition.duration": "var(--gd-motion-duration-fast)",
   "text-area.transition.easing": "var(--gd-motion-easing-standard)",
-  "form.gap.vertical": "var(--gd-size-16)",
+  "form.gap.vertical": "var(--gd-size-8)",
   "form.gap.row": "var(--gd-button-group-gap-40)",
   "form.gap.input-text": "var(--gd-size-16)",
   "form.gap.actions": "var(--gd-size-32)",
@@ -5078,11 +5381,24 @@ export const tokens = {
   "popover.loading.min-height": "var(--gd-size-96)",
   "popover.loading.spinner.size": "var(--gd-size-20)",
   "popover.loading.spinner.color": "var(--gd-fg-color-muted)",
+  "popover.empty.padding": "var(--gd-size-8)",
   "popover.empty.foreground.color": "var(--gd-fg-color-muted)",
+  "popover.empty.inset.padding": "var(--gd-size-8)",
+  "popover.empty.inset.gap": "var(--gd-size-4)",
+  "popover.empty.inset.radius": "var(--gd-radius-8)",
+  "popover.empty.inset.border.width": "var(--gd-border-width-1)",
+  "popover.empty.inset.border.color": "var(--gd-bg-color-index-4)",
+  "popover.empty.title.color": "var(--gd-fg-color-default)",
+  "popover.empty.title.font-size": "var(--gd-typography-size-body-secondary)",
+  "popover.empty.title.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "popover.empty.title.font-weight": "var(--gd-font-weight-medium)",
+  "popover.empty.caption.color": "var(--gd-fg-color-secondary)",
+  "popover.empty.caption.font-size": "var(--gd-typography-size-body-small)",
+  "popover.empty.caption.line-height": "var(--gd-typography-line-height-body-small)",
   "popover.transition.enter.duration": "var(--gd-motion-duration-base)",
   "popover.transition.exit.duration": "var(--gd-motion-duration-fast)",
   "popover.transition.easing": "var(--gd-motion-easing-emphasized)",
-  "popover.transition.distance": "var(--gd-size-4)",
+  "popover.transition.distance": "var(--gd-motion-distance-short)",
   "select.gap": "var(--gd-text-field-gap)",
   "select.content.gap": "var(--gd-text-field-content-gap)",
   "select.icon.color": "var(--gd-text-field-icon-color)",
@@ -5266,17 +5582,17 @@ export const tokens = {
   "tabs.pills.size.44.gap": "var(--gd-size-8)",
   "tabs.pills.size.48.gap": "var(--gd-size-8)",
   "tabs.pills.border.radius": "var(--gd-radius-full)",
-  "tabs.pills.background.color.default": "var(--gd-button-secondary-background-color-default)",
+  "tabs.pills.background.color.default": "var(--gd-button-tinted-background-color-default)",
   "tabs.pills.background.color.selected": "var(--gd-button-accent-background-color-default)",
-  "tabs.pills.background.color.disabled": "var(--gd-button-secondary-background-color-disabled)",
-  "tabs.pills.foreground.color.default": "var(--gd-button-secondary-foreground-color-default)",
+  "tabs.pills.background.color.disabled": "var(--gd-button-tinted-background-color-disabled)",
+  "tabs.pills.foreground.color.default": "var(--gd-button-tinted-foreground-color-default)",
   "tabs.pills.foreground.color.selected": "var(--gd-button-accent-foreground-color-default)",
   "tabs.pills.count.background.color.selected": "var(--gd-button-accent-foreground-color-default)",
   "tabs.pills.count.foreground.color.selected": "var(--gd-button-accent-background-color-default)",
   "tabs.slot.gap": "var(--gd-size-8)",
   "tabs.count.opacity.disabled": "var(--gd-control-disabled-opacity)",
   "tabs.foreground.color.disabled": "var(--gd-button-accent-foreground-color-disabled)",
-  "tabs.state-layer.color": "var(--gd-button-secondary-state-layer-color)",
+  "tabs.state-layer.color": "var(--gd-button-tinted-state-layer-color)",
   "tabs.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",
   "tabs.state-layer.opacity.pressed": "var(--gd-state-layer-opacity-pressed)",
   "tabs.focus.ring.inner.color": "var(--gd-button-accent-focus-ring-inner-color)",
@@ -5287,6 +5603,70 @@ export const tokens = {
   "tabs.indicator.transition.easing": "var(--gd-motion-easing-emphasized)",
   "tabs.transition.duration": "var(--gd-motion-duration-fast)",
   "tabs.transition.easing": "var(--gd-motion-easing-standard)",
+  "tooltip.font.family": "var(--gd-typography-font-family-sans)",
+  "tooltip.offset": "var(--gd-size-8)",
+  "tooltip.collision-padding": "var(--gd-size-8)",
+  "tooltip.arrow.size": "var(--gd-size-8)",
+  "tooltip.arrow.inset": "var(--gd-size-4)",
+  "tooltip.transition.enter.duration": "var(--gd-motion-duration-fast)",
+  "tooltip.transition.exit.duration": "var(--gd-motion-duration-fast)",
+  "tooltip.transition.easing": "var(--gd-motion-easing-emphasized)",
+  "tooltip.transition.distance": "var(--gd-motion-distance-short)",
+  "tooltip.plain.background.color": "var(--gd-bg-color-inverse)",
+  "tooltip.plain.foreground.color": "var(--gd-fg-color-inverse)",
+  "tooltip.plain.padding-block": "var(--gd-size-4)",
+  "tooltip.plain.padding-inline": "var(--gd-size-8)",
+  "tooltip.plain.border.radius": "var(--gd-radius-6)",
+  "tooltip.plain.max-width": "var(--gd-size-256)",
+  "tooltip.plain.font.size": "var(--gd-typography-size-body-small)",
+  "tooltip.plain.font.weight": "var(--gd-font-weight-medium)",
+  "tooltip.plain.line-height": "var(--gd-typography-line-height-body-small)",
+  "tooltip.plain.shadow": "var(--gd-shadow-drop-2)",
+  "tooltip.rich.background.color": "var(--gd-popover-background-color)",
+  "tooltip.rich.border.color": "var(--gd-popover-border-color)",
+  "tooltip.rich.border.width": "var(--gd-popover-border-width)",
+  "tooltip.rich.border.radius": "var(--gd-radius-16)",
+  "tooltip.rich.shadow": "var(--gd-popover-shadow)",
+  "tooltip.rich.padding": "var(--gd-size-12)",
+  "tooltip.rich.min-width": "var(--gd-size-192)",
+  "tooltip.rich.max-width": "var(--gd-size-320)",
+  "tooltip.rich.gap": "var(--gd-size-12)",
+  "tooltip.rich.media.border.radius": "var(--gd-radius-4)",
+  "tooltip.rich.media.background.color": "var(--gd-bg-color-index-2)",
+  "tooltip.rich.text.gap": "var(--gd-label-gap)",
+  "tooltip.rich.title.font.size": "var(--gd-typography-size-body-secondary)",
+  "tooltip.rich.title.font.weight": "var(--gd-label-title-font-weight)",
+  "tooltip.rich.title.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "tooltip.rich.title.foreground.color": "var(--gd-fg-color-default)",
+  "tooltip.rich.body.font.size": "var(--gd-typography-size-body-secondary)",
+  "tooltip.rich.body.line-height": "var(--gd-typography-line-height-body-secondary)",
+  "tooltip.rich.body.foreground.color": "var(--gd-fg-color-secondary)",
+  "tooltip.rich.actions.gap": "var(--gd-button-group-gap-32)",
+  "card.background.color": "var(--gd-bg-color-index-1)",
+  "card.shadow": "var(--gd-shadow-drop-1)",
+  "card.radius.standard": "var(--gd-radius-24)",
+  "card.radius.compact": "var(--gd-radius-20)",
+  "card.padding.standard": "var(--gd-size-20)",
+  "card.padding.compact": "var(--gd-size-12)",
+  "card.gap": "var(--gd-size-16)",
+  "card.peek": "var(--gd-size-32)",
+  "card.fade.color": "var(--gd-bg-color-index-0)",
+  "card.transition.duration": "var(--gd-motion-duration-base)",
+  "card.transition.easing": "var(--gd-motion-easing-emphasized)",
+  "list.background.color": "var(--gd-bg-color-index-1)",
+  "list.fade.color": "var(--gd-bg-color-index-1)",
+  "list.fade-size": "var(--gd-size-24)",
+  "list.divider.color": "var(--gd-bg-color-index-4)",
+  "list.divider.width": "var(--gd-border-width-1)",
+  "list.radius.standard": "var(--gd-radius-24)",
+  "list.radius.compact": "var(--gd-radius-20)",
+  "list.padding": "var(--gd-size-8)",
+  "list.gap": "var(--gd-size-0)",
+  "list.section.color": "var(--gd-fg-color-muted)",
+  "list.section.font-size": "var(--gd-typography-size-body-small)",
+  "list.section.line-height": "var(--gd-typography-line-height-body-small)",
+  "list.transition.duration": "var(--gd-motion-duration-fast)",
+  "list.transition.easing": "var(--gd-motion-easing-standard)",
 } as const satisfies Record<TokenName, string>;
 
 export type TokenMap = typeof tokens;

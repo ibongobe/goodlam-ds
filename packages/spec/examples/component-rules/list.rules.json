@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schemas/component-rules.schema.json",
+  "meta": {
+    "documentType": "component-rules",
+    "version": "0.1.0",
+    "status": "accepted",
+    "notes": "Machine mirror of packages/spec/rules/list.rules.md."
+  },
+  "componentId": "list",
+  "purpose": {
+    "summary": "A vertical collection of ListItem rows, with optional scroll fades, sections, dividers or an inset surface, selection, an empty state, and loading.",
+    "whenToUse": [
+      "A menu-like or settings list of rows.",
+      "A scrollable list that fades at the top, the bottom, or both.",
+      "A selectable list with a bulk action bar."
+    ]
+  },
+  "whenNotToUse": [
+    {
+      "case": "A single menu inside a field: use Select or Multiselect."
+    },
+    {
+      "case": "Page layout regions: those are not part of this set."
+    }
+  ],
+  "contentRules": [
+    {
+      "id": "list-content",
+      "summary": "Use real product copy. No lorem in shipped UI.",
+      "severity": "error"
+    }
+  ],
+  "do": [
+    "Build rows on ListItem anatomy so icons, checkboxes, and type match the menu row.",
+    "Paint scroll fades with list.fade.color (index-1) so the fade matches the surface in light and dark.",
+    "Use a 1px index-4 hairline for divided lists. Use a borderless 24 or 20 radius surface for inset lists.",
+    "Match the empty state to Popover: an 8px dashed inset, a heading, a caption."
+  ],
+  "dont": ["Do not invent tokens, durations, or easings."],
+  "antiSlop": [
+    {
+      "id": "use-tokens-not-raw-values",
+      "howItApplies": "Every color, radius, shadow, gap, and duration comes from tokens."
+    },
+    {
+      "id": "no-generic-lorem-in-states",
+      "howItApplies": "Examples use real product copy."
+    },
+    {
+      "id": "stop-on-missing-data",
+      "howItApplies": "If a variant or token is missing, stop and ask."
+    }
+  ],
+  "prohibitions": [
+    {
+      "id": "list-fade-surface",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Scroll fades use list.fade.color, which aliases the index-1 surface, for fade top, bottom, or both. Do not paint the fade with a raw white or black gradient."
+    },
+    {
+      "id": "list-tokens-only",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Use only list tokens and the motion presets. Do not set raw colors, radii, or durations."
+    }
+  ],
+  "agentInstructions": {
+    "must": [
+      "List rows reuse ListItem hover and press ({motion.duration.fast}, {motion.easing.standard}). Scroll fades are static masks painted with the surface token, not an animation. The bulk bar fades with {motion.duration.fast} and {motion.easing.standard}. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe."
+    ],
+    "mustNot": ["Invent a duration, easing, color, or radius."],
+    "stopWhen": ["The screen needs a variant that is not in components.json."]
+  },
+  "groupRules": [
+    {
+      "id": "list-fade-surface",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Scroll fades use list.fade.color, which aliases the index-1 surface, for fade top, bottom, or both. Do not paint the fade with a raw white or black gradient.",
+      "rationale": "A white fade disappears in dark mode and a black fade disappears in light mode. The surface token tracks the theme."
+    },
+    {
+      "id": "list-tokens-only",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Use only list tokens and the motion presets. Do not set raw colors, radii, or durations.",
+      "rationale": "A shared motion scale keeps every control on the same clock. A local duration or a bounce easing makes one component feel like a different kit, and it ignores reduced motion."
+    },
+    {
+      "id": "list-motion",
+      "class": "recommendation",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "List rows reuse ListItem hover and press ({motion.duration.fast}, {motion.easing.standard}). Scroll fades are static masks painted with the surface token, not an animation. The bulk bar fades with {motion.duration.fast} and {motion.easing.standard}. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+      "rationale": "A shared motion scale keeps every control on the same clock. A local duration or a bounce easing makes one component feel like a different kit, and it ignores reduced motion."
+    }
+  ],
+  "motion": {
+    "summary": "List rows reuse ListItem hover and press ({motion.duration.fast}, {motion.easing.standard}). Scroll fades are static masks painted with the surface token, not an animation. The bulk bar fades with {motion.duration.fast} and {motion.easing.standard}. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["fade"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "hover",
+        "properties": ["opacity", "color"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      },
+      {
+        "phase": "enter",
+        "properties": ["opacity"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Bulk bar appears at once."
+      }
+    ]
+  }
+}

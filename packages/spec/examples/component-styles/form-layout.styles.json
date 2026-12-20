@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/component-styles.schema.json",
+  "componentId": "form-layout",
+  "themes": ["light", "dark"],
+  "summary": "Form layout does not animate gaps. Fields, checks, and buttons inside a form use their own motion rules. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+  "variants": {},
+  "sizes": [],
+  "states": [],
+  "tokens": {
+    "form.gap.vertical": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "form.gap.row": {
+      "type": "dimension",
+      "light": "{button.group.gap.40}"
+    },
+    "form.gap.input-text": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "form.gap.actions": {
+      "type": "dimension",
+      "light": "{size.32}"
+    },
+    "form.gap.section": {
+      "type": "dimension",
+      "light": "{size.32}"
+    }
+  },
+  "motion": {
+    "summary": "Form layout does not animate gaps. Fields, checks, and buttons inside a form use their own motion rules. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": [],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "state",
+        "properties": ["opacity"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "No layout animation."
+      }
+    ]
+  }
+}

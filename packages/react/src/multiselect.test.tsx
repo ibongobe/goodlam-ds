@@ -42,6 +42,15 @@ describe("Multiselect", () => {
     expect(res.violations).toEqual([]);
   });
 
+  it("pressing the chevron opens the popover", () => {
+    render(<Multiselect label="Label" items={ITEMS} placeholder="Players" />);
+    const trigger = document.querySelector(
+      "[data-select-trigger]",
+    ) as HTMLElement;
+    fireEvent.click(trigger.querySelector("[data-chevron]") as HTMLElement);
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+  });
+
   it("placeholder and no badge when nothing is selected", () => {
     render(<Multiselect label="Label" items={ITEMS} placeholder="Players" />);
     const btn = screen.getByRole("button", { name: /Label/ });

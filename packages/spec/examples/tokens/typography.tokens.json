@@ -1,6 +1,6 @@
 {
   "$schema": "../../schemas/token-collection.schema.json",
-  "$description": "Typography. Type scale by role: size, line height, gap, tracking. Aliases base. Only display and heading roles adapt across desktop/tablet/mobile; body roles are fixed (t29u). In Figma: collection `typography` with modes desktop, tablet, mobile.",
+  "$description": "Typography. Type scale by role: size, line height, gap, tracking. Aliases base. Only display and heading roles adapt across desktop/tablet/mobile; body roles are fixed. In Figma: collection `typography` with modes desktop, tablet, mobile.",
   "typography": {
     "size": {
       "display-xl": {
@@ -125,10 +125,10 @@
       "body-marketing": {
         "$type": "dimension",
         "$value": "{font.size.17}",
-        "$description": "size for the body-marketing role: 17px (was 18px). Body text is 13 px (Evgeny, t59u); the other body steps keep the 2 px spacing between roles. Body roles do not adapt (t29u).",
+        "$description": "size for the body-marketing role: 17px (was 18px). Body text is 13 px (, ); the other body steps keep the 2 px spacing between roles. Body roles do not adapt.",
         "$extensions": {
           "com.goodlam": {
-            "source": "derived-t59u",
+            "source": "derived-",
             "layer": "typography",
             "adaptive": false
           }
@@ -137,10 +137,10 @@
       "body-primary": {
         "$type": "dimension",
         "$value": "{font.size.15}",
-        "$description": "size for the body-primary role: 15px (was 16px). Body text is 13 px (Evgeny, t59u); the other body steps keep the 2 px spacing between roles. Body roles do not adapt (t29u).",
+        "$description": "size for the body-primary role: 15px (was 16px). Body text is 13 px (, ); the other body steps keep the 2 px spacing between roles. Body roles do not adapt.",
         "$extensions": {
           "com.goodlam": {
-            "source": "derived-t59u",
+            "source": "derived-",
             "layer": "typography",
             "adaptive": false
           }
@@ -149,10 +149,10 @@
       "body-secondary": {
         "$type": "dimension",
         "$value": "{font.size.13}",
-        "$description": "size for the body-secondary role: 13px (was 14px). Body text is 13 px (Evgeny, t59u); the other body steps keep the 2 px spacing between roles. Body roles do not adapt (t29u).",
+        "$description": "size for the body-secondary role: 13px (was 14px). Body text is 13 px (, ); the other body steps keep the 2 px spacing between roles. Body roles do not adapt.",
         "$extensions": {
           "com.goodlam": {
-            "source": "evgeny-t59u",
+            "source": "figma",
             "layer": "typography",
             "adaptive": false
           }
@@ -161,10 +161,10 @@
       "body-small": {
         "$type": "dimension",
         "$value": "{font.size.11}",
-        "$description": "size for the body-small role: 11px (was 12px). Body text is 13 px (Evgeny, t59u); the other body steps keep the 2 px spacing between roles. Body roles do not adapt (t29u).",
+        "$description": "size for the body-small role: 11px (was 12px). Body text is 13 px (, ); the other body steps keep the 2 px spacing between roles. Body roles do not adapt.",
         "$extensions": {
           "com.goodlam": {
-            "source": "derived-t59u",
+            "source": "derived-",
             "layer": "typography",
             "adaptive": false
           }
@@ -173,10 +173,10 @@
       "body-micro": {
         "$type": "dimension",
         "$value": "{font.size.9}",
-        "$description": "size for the body-micro role: 9px (was 10px). Body text is 13 px (Evgeny, t59u); the other body steps keep the 2 px spacing between roles. Body roles do not adapt (t29u).",
+        "$description": "size for the body-micro role: 9px (was 10px). Body text is 13 px (, ); the other body steps keep the 2 px spacing between roles. Body roles do not adapt.",
         "$extensions": {
           "com.goodlam": {
-            "source": "derived-t59u",
+            "source": "derived-",
             "layer": "typography",
             "adaptive": false
           }
@@ -306,10 +306,10 @@
       "body-marketing": {
         "$type": "dimension",
         "$value": "{size.24}",
-        "$description": "line height for the body-marketing role: 24px (was 24px). From the documented lh rule (interpolate the lh/size ratio of the known pairs, round to 2 px under 20 px). Body roles do not adapt (t29u).",
+        "$description": "line height for the body-marketing role: 24px (was 24px). From the documented lh rule (interpolate the lh/size ratio of the known pairs, round to 2 px under 20 px). Body roles do not adapt.",
         "$extensions": {
           "com.goodlam": {
-            "source": "derived-t59u",
+            "source": "derived-",
             "layer": "typography",
             "adaptive": false
           }
@@ -318,10 +318,10 @@
       "body-primary": {
         "$type": "dimension",
         "$value": "{size.22}",
-        "$description": "line height for the body-primary role: 22px (was 22px). From the documented lh rule (interpolate the lh/size ratio of the known pairs, round to 2 px under 20 px). Body roles do not adapt (t29u).",
+        "$description": "line height for the body-primary role: 22px (was 22px). From the documented lh rule (interpolate the lh/size ratio of the known pairs, round to 2 px under 20 px). Body roles do not adapt.",
         "$extensions": {
           "com.goodlam": {
-            "source": "derived-t59u",
+            "source": "derived-",
             "layer": "typography",
             "adaptive": false
           }
@@ -330,10 +330,10 @@
       "body-secondary": {
         "$type": "dimension",
         "$value": "{size.20}",
-        "$description": "line height for the body-secondary role: 20px (was 20px). From the documented lh rule (interpolate the lh/size ratio of the known pairs, round to 2 px under 20 px). Body roles do not adapt (t29u).",
+        "$description": "line height for the body-secondary role: 20px (was 20px). From the documented lh rule (interpolate the lh/size ratio of the known pairs, round to 2 px under 20 px). Body roles do not adapt.",
         "$extensions": {
           "com.goodlam": {
-            "source": "derived-t59u",
+            "source": "derived-",
             "layer": "typography",
             "adaptive": false
           }
@@ -342,10 +342,10 @@
       "body-small": {
         "$type": "dimension",
         "$value": "{size.18}",
-        "$description": "line height for the body-small role: 18px (was 18px). From the documented lh rule (interpolate the lh/size ratio of the known pairs, round to 2 px under 20 px). Body roles do not adapt (t29u).",
+        "$description": "line height for the body-small role: 18px (was 18px). From the documented lh rule (interpolate the lh/size ratio of the known pairs, round to 2 px under 20 px). Body roles do not adapt.",
         "$extensions": {
           "com.goodlam": {
-            "source": "derived-t59u",
+            "source": "derived-",
             "layer": "typography",
             "adaptive": false
           }
@@ -354,10 +354,10 @@
       "body-micro": {
         "$type": "dimension",
         "$value": "{size.14}",
-        "$description": "line height for the body-micro role: 14px (was 16px). From the documented lh rule (interpolate the lh/size ratio of the known pairs, round to 2 px under 20 px). Body roles do not adapt (t29u).",
+        "$description": "line height for the body-micro role: 14px (was 16px). From the documented lh rule (interpolate the lh/size ratio of the known pairs, round to 2 px under 20 px). Body roles do not adapt.",
         "$extensions": {
           "com.goodlam": {
-            "source": "derived-t59u",
+            "source": "derived-",
             "layer": "typography",
             "adaptive": false
           }
@@ -494,7 +494,7 @@
       "body-marketing": {
         "$type": "dimension",
         "$value": "{size.16}",
-        "$description": "gap for the body-marketing role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile (t29u).",
+        "$description": "gap for the body-marketing role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-board",
@@ -507,7 +507,7 @@
       "body-primary": {
         "$type": "dimension",
         "$value": "{size.8}",
-        "$description": "gap for the body-primary role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile (t29u).",
+        "$description": "gap for the body-primary role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-board",
@@ -520,7 +520,7 @@
       "body-secondary": {
         "$type": "dimension",
         "$value": "{size.6}",
-        "$description": "gap for the body-secondary role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile (t29u).",
+        "$description": "gap for the body-secondary role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-board",
@@ -533,7 +533,7 @@
       "body-small": {
         "$type": "dimension",
         "$value": "{size.2}",
-        "$description": "gap for the body-small role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile (t29u).",
+        "$description": "gap for the body-small role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-board",
@@ -546,7 +546,7 @@
       "body-micro": {
         "$type": "dimension",
         "$value": "{size.0}",
-        "$description": "gap for the body-micro role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile (t29u).",
+        "$description": "gap for the body-micro role. Body roles do not adapt: the value is the same on desktop, tablet, and mobile.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-board",
@@ -565,7 +565,7 @@
           "$description": "Sans family (Inter).",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -578,7 +578,7 @@
           "$description": "Semantic medium weight.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -588,7 +588,7 @@
         "sm": {
           "$type": "dimension",
           "$value": "{typography.size.body-secondary}",
-          "$description": "Compact text size, matches body-secondary (13px since t59u).",
+          "$description": "Compact text size, matches body-secondary (13px since ).",
           "$extensions": {
             "com.goodlam": {
               "source": "figma-variable",
@@ -612,7 +612,7 @@
           "$description": "display-xl / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -629,7 +629,7 @@
           "$description": "display-xl / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -646,7 +646,7 @@
           "$description": "display-xl / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -663,7 +663,7 @@
           "$description": "display-xl / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -680,7 +680,7 @@
           "$description": "display-xl / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -699,7 +699,7 @@
           "$description": "display-lg / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -716,7 +716,7 @@
           "$description": "display-lg / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -733,7 +733,7 @@
           "$description": "display-lg / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -750,7 +750,7 @@
           "$description": "display-lg / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -767,7 +767,7 @@
           "$description": "display-lg / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -786,7 +786,7 @@
           "$description": "display-md / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -803,7 +803,7 @@
           "$description": "display-md / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -820,7 +820,7 @@
           "$description": "display-md / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -837,7 +837,7 @@
           "$description": "display-md / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -854,7 +854,7 @@
           "$description": "display-md / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -873,7 +873,7 @@
           "$description": "display-sm / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -890,7 +890,7 @@
           "$description": "display-sm / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -907,7 +907,7 @@
           "$description": "display-sm / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -924,7 +924,7 @@
           "$description": "display-sm / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -941,7 +941,7 @@
           "$description": "display-sm / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -960,7 +960,7 @@
           "$description": "heading-xl / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -977,7 +977,7 @@
           "$description": "heading-xl / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -994,7 +994,7 @@
           "$description": "heading-xl / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1011,7 +1011,7 @@
           "$description": "heading-xl / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1028,7 +1028,7 @@
           "$description": "heading-xl / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1047,7 +1047,7 @@
           "$description": "heading-lg / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1064,7 +1064,7 @@
           "$description": "heading-lg / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1081,7 +1081,7 @@
           "$description": "heading-lg / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1098,7 +1098,7 @@
           "$description": "heading-lg / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1115,7 +1115,7 @@
           "$description": "heading-lg / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1134,7 +1134,7 @@
           "$description": "heading-md / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1151,7 +1151,7 @@
           "$description": "heading-md / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1168,7 +1168,7 @@
           "$description": "heading-md / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1185,7 +1185,7 @@
           "$description": "heading-md / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1202,7 +1202,7 @@
           "$description": "heading-md / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1221,7 +1221,7 @@
           "$description": "body-marketing / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1238,7 +1238,7 @@
           "$description": "body-marketing / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1255,7 +1255,7 @@
           "$description": "body-marketing / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1272,7 +1272,7 @@
           "$description": "body-marketing / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1289,7 +1289,7 @@
           "$description": "body-marketing / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1308,7 +1308,7 @@
           "$description": "body-primary / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1325,7 +1325,7 @@
           "$description": "body-primary / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1342,7 +1342,7 @@
           "$description": "body-primary / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1359,7 +1359,7 @@
           "$description": "body-primary / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1376,7 +1376,7 @@
           "$description": "body-primary / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1395,7 +1395,7 @@
           "$description": "body-secondary / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1412,7 +1412,7 @@
           "$description": "body-secondary / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1429,7 +1429,7 @@
           "$description": "body-secondary / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1446,7 +1446,7 @@
           "$description": "body-secondary / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1463,7 +1463,7 @@
           "$description": "body-secondary / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1482,7 +1482,7 @@
           "$description": "body-small / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1499,7 +1499,7 @@
           "$description": "body-small / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1516,7 +1516,7 @@
           "$description": "body-small / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1533,7 +1533,7 @@
           "$description": "body-small / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1550,7 +1550,7 @@
           "$description": "body-small / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1569,7 +1569,7 @@
           "$description": "body-micro / light style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1586,7 +1586,7 @@
           "$description": "body-micro / regular style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1603,7 +1603,7 @@
           "$description": "body-micro / medium style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1620,7 +1620,7 @@
           "$description": "body-micro / semibold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }
@@ -1637,7 +1637,7 @@
           "$description": "body-micro / bold style. Adaptive size and line height live in typography.size/line-height.",
           "$extensions": {
             "com.goodlam": {
-              "source": "decision-t16u",
+              "source": "decision-",
               "layer": "typography"
             }
           }

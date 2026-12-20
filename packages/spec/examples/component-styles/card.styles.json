@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schemas/component-styles.schema.json",
+  "componentId": "card",
+  "themes": ["light", "dark"],
+  "summary": "Card surfaces do not fade in. The slider moves by one page with {motion.duration.base} and {motion.easing.emphasized}. The scroll strip does not animate on its own; the edge fade is a static gradient. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+  "variants": {
+    "radius": ["standard", "compact"],
+    "layout": ["surface", "grid", "bento", "strip", "slider", "featured", "row"]
+  },
+  "sizes": [],
+  "states": ["default"],
+  "tokens": {
+    "card.background.color": {
+      "type": "color",
+      "light": "{bg.color.index-1}"
+    },
+    "card.shadow": {
+      "type": "shadow",
+      "light": "{shadow.drop.1}"
+    },
+    "card.radius.standard": {
+      "type": "dimension",
+      "light": "{radius.24}"
+    },
+    "card.radius.compact": {
+      "type": "dimension",
+      "light": "{radius.20}"
+    },
+    "card.padding.standard": {
+      "type": "dimension",
+      "light": "{size.20}"
+    },
+    "card.padding.compact": {
+      "type": "dimension",
+      "light": "{size.12}"
+    },
+    "card.gap": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "card.peek": {
+      "type": "dimension",
+      "light": "{size.32}"
+    },
+    "card.fade.color": {
+      "type": "color",
+      "light": "{bg.color.index-0}"
+    },
+    "card.transition.duration": {
+      "type": "duration",
+      "light": "{motion.duration.base}"
+    },
+    "card.transition.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.emphasized}"
+    }
+  },
+  "motion": {
+    "summary": "Card surfaces do not fade in. The slider moves by one page with {motion.duration.base} and {motion.easing.emphasized}. The scroll strip does not animate on its own; the edge fade is a static gradient. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["slide-up"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "state",
+        "properties": ["translate"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Slider jumps to the next page."
+      }
+    ]
+  }
+}

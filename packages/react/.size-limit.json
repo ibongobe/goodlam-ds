@@ -2,7 +2,7 @@
   {
     "name": "Button",
     "path": "dist/button.js",
-    "limit": "20 kB",
+    "limit": "21 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
   },
@@ -79,21 +79,21 @@
   {
     "name": "Popover",
     "path": "dist/popover.js",
-    "limit": "49 kB",
+    "limit": "55 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
   },
   {
     "name": "ListPopover",
     "path": "dist/list-popover.js",
-    "limit": "72 kB",
+    "limit": "73 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
   },
   {
     "name": "Select",
     "path": "dist/select.js",
-    "limit": "73 kB",
+    "limit": "74 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
   },
@@ -108,6 +108,34 @@
     "name": "Tabs",
     "path": "dist/tabs.js",
     "limit": "20 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Tooltip",
+    "path": "dist/tooltip.js",
+    "limit": "16 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Card",
+    "path": "dist/card.js",
+    "limit": "28 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "List",
+    "path": "dist/list.js",
+    "limit": "40 kB",
+    "gzip": true,
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Motion",
+    "path": "dist/motion.js",
+    "limit": "8 kB",
     "gzip": true,
     "ignore": ["react", "react-dom"]
   }

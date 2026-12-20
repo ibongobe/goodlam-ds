@@ -192,7 +192,7 @@ const STYLE_GROUPS: Array<{ title: string; note: string; paths: string[] }> = [
   },
   {
     title: "Counter (helper row, right)",
-    note: "Shown when maxLength is set. Evgeny (t68u): danger color when exceeded.",
+    note: "Shown when maxLength is set.: danger color when exceeded.",
     paths: [
       "text-area.counter.font.size",
       "text-area.counter.line-height",
@@ -208,7 +208,7 @@ const STYLE_GROUPS: Array<{ title: string; note: string; paths: string[] }> = [
   },
   {
     title: "Shared with TextField (aliases)",
-    note: "The same values, so a TextField, dark or high-contrast change reaches the Textarea.",
+    note: "The same values, so a TextField, dark or theme change reaches the Textarea.",
     paths: [
       "text-area.border.color.default",
       "text-area.border.color.focus",
@@ -421,16 +421,6 @@ export function TextAreaShowcase() {
   return (
     <>
       <ShowcaseSection>
-        <p className="mb-4 text-sm" style={muted}>
-          The real <code>@goodlam/react</code> Textarea (React Aria Components +
-          tailwind-variants), styled only by <code>--gd-text-area-*</code>{" "}
-          variables generated from the JSON tokens. It is the TextField, taller:
-          the same states, sizes, paddings, radius and type, a 13 px label and
-          an 11 px helper, plus a drag handle at the bottom-right, a height
-          range and a character counter. Use the Theme and Mode switchers above
-          for light, dark and high contrast. Component status: placeholder
-          (waiting for approval).
-        </p>
         <div className="grid max-w-[720px] gap-6 sm:grid-cols-2">
           <TextArea
             label="Bio"
@@ -460,7 +450,7 @@ export function TextAreaShowcase() {
           tokens. Tokens: <code>text-area.*</code> in components.tokens.json;
           every shared one aliases <code>text-field.*</code>.
         </p>
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="mb-6 w-full text-left text-xs">
             <thead>
               <tr style={muted}>
@@ -494,9 +484,9 @@ export function TextAreaShowcase() {
             </tbody>
           </table>
         </div>
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2">
           {STYLE_GROUPS.map((g) => (
-            <div key={g.title}>
+            <div key={g.title} className="min-w-0 [overflow-wrap:anywhere]">
               <h3 className="mb-1 text-base font-semibold">{g.title}</h3>
               <p className="mb-2 text-xs" style={muted}>
                 {g.note}
@@ -521,11 +511,11 @@ export function TextAreaShowcase() {
           ))}
         </div>
         <p className="mt-4 text-xs" style={muted}>
-          High contrast: <code>data-mode=&quot;high-contrast&quot;</code> on the
-          theme root. When high contrast mode is enabled (it applies to the
-          whole theme at the top level), components use higher-contrast colors
-          and harder shadows. The Textarea needs no override of its own: its
-          tokens alias the TextField tokens, which carry the HC values (stroke{" "}
+          High contrast: <code>data-mode=&quot;theme&quot;</code> on the theme
+          root. When the theme mode is enabled (it applies to the whole theme at
+          the top level), components use higher-contrast colors and harder
+          shadows. The Textarea needs no override of its own: its tokens alias
+          the TextField tokens, which carry the HC values (stroke{" "}
           <code>fg.color.muted</code>).
         </p>
       </ShowcaseSection>
@@ -537,7 +527,7 @@ export function TextAreaShowcase() {
             <li key={w}>{w}</li>
           ))}
         </ul>
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="w-full text-left text-sm">
             <tbody>
               {doc.sizeUsage.map((u) => (
@@ -708,8 +698,8 @@ export function TextAreaShowcase() {
       <ShowcaseSection title="Rules">
         <p id="rules" className="mb-4 text-sm" style={muted}>
           STRICT rules fail MCP <code>check_violations</code> (input{" "}
-          <code>textArea</code>). Accepted rules come from Evgeny (t60u, t62u,
-          t68u); the rest are proposals for review.
+          <code>textArea</code>). Accepted rules come from (, , ); the rest are
+          proposals for review.
         </p>
         <div className="space-y-6">
           {rules.map((r) => (
@@ -721,7 +711,7 @@ export function TextAreaShowcase() {
               <p className="text-sm">{r.summary}</p>
               {r.rationale ? (
                 <p className="mt-1 text-xs" style={muted}>
-                  Why: {r.rationale}
+                  {r.rationale}
                 </p>
               ) : null}
               <div className="mt-3 grid gap-3 md:grid-cols-2">
@@ -753,7 +743,7 @@ export function TextAreaShowcase() {
 
       <ShowcaseSection title="Code">
         <pre
-          className="overflow-x-auto rounded-[var(--gd-radius-10)] p-4 text-xs leading-5"
+          className="relative overflow-x-auto rounded-[var(--gd-radius-10)] p-4 text-xs leading-5"
           style={{ background: "var(--gd-bg-color-index-4)" }}
         >
           <code>{USAGE}</code>
@@ -761,7 +751,7 @@ export function TextAreaShowcase() {
       </ShowcaseSection>
 
       <ShowcaseSection title="Props">
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
               <tr style={muted}>
@@ -794,7 +784,7 @@ export function TextAreaShowcase() {
           for the STRICT rules.
         </p>
         <pre
-          className="overflow-x-auto rounded-[var(--gd-radius-10)] p-4 text-xs leading-5"
+          className="relative overflow-x-auto rounded-[var(--gd-radius-10)] p-4 text-xs leading-5"
           style={{ background: "var(--gd-bg-color-index-4)" }}
         >
           <code>{MCP_CALL}</code>
@@ -807,7 +797,7 @@ export function TextAreaShowcase() {
           that size (for comparison; the text starts at the same inset), an
           empty Textarea, and a filled, focused Textarea with a counter.
         </p>
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="text-xs">
             <thead>
               <tr style={muted}>
@@ -864,7 +854,7 @@ export function TextAreaShowcase() {
           the live states (the data-* attributes RAC sets); every field is
           interactive. All states follow the TextField and wait for review.
         </p>
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="text-xs">
             <thead>
               <tr style={muted}>

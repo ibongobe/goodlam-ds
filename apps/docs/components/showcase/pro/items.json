@@ -1,0 +1,284 @@
+[
+  {
+    "id": 8,
+    "name": "CopyButton",
+    "group": "Actions",
+    "rule": "Copy a share link. Confirm success only after writing to the clipboard. Offer manual copy on failure."
+  },
+  {
+    "id": 9,
+    "name": "Spinner",
+    "group": "Feedback",
+    "rule": "Label an unknown wait. Stop rotating when motion is reduced."
+  },
+  {
+    "id": 10,
+    "name": "Chart",
+    "group": "Data",
+    "rule": "Compare daily plays. Keep the underlying counts available in a table."
+  },
+  {
+    "id": 11,
+    "name": "ColorSelector",
+    "group": "Controls",
+    "rule": "Offer named role colors only. Mark selection independently of hue."
+  },
+  {
+    "id": 12,
+    "name": "MediaCard",
+    "group": "Media",
+    "rule": "Pair artwork with track and artist. Playback must start on request."
+  },
+  {
+    "id": 13,
+    "name": "QRCode",
+    "group": "Media",
+    "rule": "Share the documentation URL with a quiet zone and a visible link."
+  },
+  {
+    "id": 14,
+    "name": "Marquee",
+    "group": "Media",
+    "rule": "Keep artist names readable at rest. Provide manual paging and a stop action."
+  },
+  {
+    "id": 15,
+    "name": "TiltCard",
+    "group": "Media",
+    "rule": "Use pointer tilt on decorative artwork only. Keep touch and reduced motion static."
+  },
+  {
+    "id": 16,
+    "name": "Existing controls",
+    "group": "Controls",
+    "rule": "Use a persistent password label and an explicit visibility toggle. Never collect real credentials here."
+  },
+  {
+    "id": 17,
+    "name": "Editorial effects",
+    "group": "Media",
+    "rule": "Use a single finite reveal on an editorial title. Never animate instructions."
+  },
+  {
+    "id": 18,
+    "name": "Embeds",
+    "group": "Media",
+    "rule": "Show a local preview before loading external media. Keep a direct link available."
+  },
+  {
+    "id": 19,
+    "name": "Accordion",
+    "group": "Navigation",
+    "rule": "Disclose related release details. Keep the summary operable by keyboard."
+  },
+  {
+    "id": 20,
+    "name": "FileUpload",
+    "group": "Controls",
+    "rule": "Accept a single audio file. Show file name and recovery. Keep files on this device."
+  },
+  {
+    "id": 21,
+    "name": "ProgressBar",
+    "group": "Feedback",
+    "rule": "Report known completion as a percentage. Name the task."
+  },
+  {
+    "id": 22,
+    "name": "Stepper",
+    "group": "Navigation",
+    "rule": "Show completed, current and upcoming release steps. Allow returning to prior steps."
+  },
+  {
+    "id": 23,
+    "name": "Dialog",
+    "group": "Actions",
+    "rule": "Request confirmation for an explicit action. Restore focus after cancel or Escape."
+  },
+  {
+    "id": 24,
+    "name": "Drawer",
+    "group": "Navigation",
+    "rule": "Keep secondary track details close to the originating action. Escape closes the sheet."
+  },
+  {
+    "id": 25,
+    "name": "Toast",
+    "group": "Feedback",
+    "rule": "Confirm a reversible change. Keep Undo available until dismissed."
+  },
+  {
+    "id": 26,
+    "name": "ContextMenu",
+    "group": "Actions",
+    "rule": "Offer the same commands via right click, keyboard and a visible trigger."
+  },
+  {
+    "id": 27,
+    "name": "DropdownMenu",
+    "group": "Actions",
+    "rule": "Show actions for one track. Close on selection or Escape."
+  },
+  {
+    "id": 28,
+    "name": "Skeleton",
+    "group": "Feedback",
+    "rule": "Reserve the final track row height. Announce loading once."
+  },
+  {
+    "id": 29,
+    "name": "Breadcrumb",
+    "group": "Navigation",
+    "rule": "Link ancestor sections and mark the current location."
+  },
+  {
+    "id": 30,
+    "name": "Pagination",
+    "group": "Navigation",
+    "rule": "Move through tracks without losing the current page. Disable unavailable directions."
+  },
+  {
+    "id": 31,
+    "name": "OTPInput",
+    "group": "Controls",
+    "rule": "Allow pasting six digits in one field. Use sample values only."
+  },
+  {
+    "id": 32,
+    "name": "NumberFlow",
+    "group": "Data",
+    "rule": "Animate a change in plays. Announce only the final count."
+  },
+  {
+    "id": 33,
+    "name": "Scrubber",
+    "group": "Media",
+    "rule": "Seek by pointer or arrows. Keep elapsed time visible."
+  },
+  {
+    "id": 34,
+    "name": "ImageMetadata",
+    "group": "Media",
+    "rule": "Show artwork dimensions and format. Keep details available without hover."
+  },
+  {
+    "id": 35,
+    "name": "PhotoStack",
+    "group": "Media",
+    "rule": "Cycle artwork using explicit controls. Announce position and title."
+  },
+  {
+    "id": 36,
+    "name": "Chat",
+    "group": "Agents",
+    "rule": "Keep messages in reading order with speaker names. Suggestions never send automatically."
+  },
+  {
+    "id": 37,
+    "name": "PromptInput",
+    "group": "Agents",
+    "rule": "Review a multiline request before submitting. Provide a stop action."
+  },
+  {
+    "id": 38,
+    "name": "AIStatus",
+    "group": "Agents",
+    "rule": "Distinguish processing, completion and stop. Never imply success while waiting."
+  },
+  {
+    "id": 39,
+    "name": "AgentActivity",
+    "group": "Agents",
+    "rule": "Summarize observable tool steps. Keep detailed results expandable."
+  },
+  {
+    "id": 40,
+    "name": "AgentReview",
+    "group": "Agents",
+    "rule": "Show the source, original and suggested values together. Allow rejection."
+  },
+  {
+    "id": 41,
+    "name": "AgentControls",
+    "group": "Agents",
+    "rule": "Name the current agent and context usage before switching."
+  },
+  {
+    "id": 42,
+    "name": "AgentAvatar",
+    "group": "Agents",
+    "rule": "Identify automation in text. Do not rely on an animated avatar alone."
+  },
+  {
+    "id": 43,
+    "name": "SegmentedControl",
+    "group": "Controls",
+    "rule": "Choose one display mode in place. Use radio semantics and arrow keys."
+  },
+  {
+    "id": 44,
+    "name": "NumberStepper",
+    "group": "Controls",
+    "rule": "Adjust a bounded number by typing or stepping. Expose both limits."
+  },
+  {
+    "id": 45,
+    "name": "AnnouncementBar",
+    "group": "Feedback",
+    "rule": "Show one service notice. Allow dismissal and restoration."
+  },
+  {
+    "id": 46,
+    "name": "AlbumCover",
+    "group": "Media",
+    "rule": "Preserve square artwork and an accessible name. Provide a missing image state."
+  },
+  {
+    "id": 47,
+    "name": "LinkPreview",
+    "group": "Media",
+    "rule": "Reveal destination and summary on request. Do not prefetch unknown URLs."
+  },
+  {
+    "id": 48,
+    "name": "ApprovalCard",
+    "group": "Agents",
+    "rule": "State what changes and where. Require an explicit decision before applying a suggestion."
+  },
+  {
+    "id": 49,
+    "name": "CompareSlider",
+    "group": "Media",
+    "rule": "Compare artwork with a keyboard accessible range. Identify both sides."
+  },
+  {
+    "id": 50,
+    "name": "ThemeToggle",
+    "group": "Controls",
+    "rule": "Change the active documentation theme. Keep state visible and honor reduced motion."
+  },
+  {
+    "id": 51,
+    "name": "CircularProgress",
+    "group": "Feedback",
+    "rule": "Display determinate completion with a readable percentage."
+  },
+  {
+    "id": 52,
+    "name": "ScrollProgress",
+    "group": "Feedback",
+    "rule": "Reflect reading position within the scrollable document. Avoid live announcements."
+  },
+  {
+    "id": 53,
+    "name": "VideoDialog",
+    "group": "Media",
+    "rule": "Open media on demand with controls and captions. Stop playback on close."
+  },
+  {
+    "id": 54,
+    "name": "FileTree",
+    "group": "Navigation",
+    "rule": "Expand folders and select a file without requiring a mouse."
+  }
+]

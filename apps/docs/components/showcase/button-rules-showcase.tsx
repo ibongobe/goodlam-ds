@@ -10,7 +10,6 @@ import {
   SIZES,
   tokenVar,
 } from "./button-shared";
-import { RulesDownload } from "./rules-download";
 import { Badge, ShowcaseSection } from "./ui";
 
 export type Example = {
@@ -218,22 +217,19 @@ export function ButtonRulesShowcase() {
   const strict = rules.filter((r) => r.class === "strict");
   const rec = rules.filter((r) => r.class === "recommendation");
   return (
-    <>
+    <div id="rules">
       <ShowcaseSection>
         <p className="text-sm" style={muted}>
           Source of truth: <code>packages/spec/rules/button.rules.md</code> (the
-          agent rules file you can download below). The live examples come from
-          its machine mirror <code>button.rules.json</code>, which{" "}
+          agent rules file available above). The live examples come from its
+          machine mirror <code>button.rules.json</code>, which{" "}
           <code>pnpm validate</code> keeps in sync. Every example is the real
           Button. STRICT rules are enforced by MCP <code>check_violations</code>{" "}
           with a <code>group</code> input; RECOMMENDATION rules are guidance.
-          Rules with status <em>proposal</em> are derived from UX heuristics and
-          wait for Evgeny&apos;s confirmation. Button styles live in the tokens,
-          not in the rules.
+          Strict proposals are enforced. Proposed recommendations are advisory.
+          Button styles live in the tokens, not in the rules.
         </p>
       </ShowcaseSection>
-
-      <RulesDownload rulesPage={false} />
 
       <ShowcaseSection title="Spacing per size">
         <p className="mb-4 text-sm" style={muted}>
@@ -259,6 +255,6 @@ export function ButtonRulesShowcase() {
           ))}
         </div>
       </ShowcaseSection>
-    </>
+    </div>
   );
 }

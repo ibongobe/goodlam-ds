@@ -1,0 +1,288 @@
+{
+  "$schema": "../../schemas/component-styles.schema.json",
+  "componentId": "list-item",
+  "themes": ["light", "dark"],
+  "summary": "ListItem animates the highlight opacity and label color on hover, press, and focus with {motion.duration.fast} and {motion.easing.standard}. Icons use the semantic foreground token and follow that color. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+  "variants": {
+    "size": ["40", "36", "32", "28"],
+    "variant": ["default", "danger"]
+  },
+  "sizes": ["40", "36", "32", "28"],
+  "states": [
+    "default",
+    "hover",
+    "pressed",
+    "focus-visible",
+    "disabled",
+    "selected"
+  ],
+  "tokens": {
+    "list-item.font.family": {
+      "type": "fontFamily",
+      "light": "{typography.font.family.sans}"
+    },
+    "list-item.font.weight": {
+      "type": "fontWeight",
+      "light": "{font.weight.regular}"
+    },
+    "list-item.size.40.min-height": {
+      "type": "dimension",
+      "light": "{size.40}"
+    },
+    "list-item.size.40.padding-inline": {
+      "type": "dimension",
+      "light": "{size.12}"
+    },
+    "list-item.size.40.padding-block": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "list-item.size.40.gap": {
+      "type": "dimension",
+      "light": "{size.10}"
+    },
+    "list-item.size.40.icon.size": {
+      "type": "dimension",
+      "light": "{size.20}"
+    },
+    "list-item.size.40.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-primary}"
+    },
+    "list-item.size.40.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-primary}"
+    },
+    "list-item.size.40.description.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-secondary}"
+    },
+    "list-item.size.40.description.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-secondary}"
+    },
+    "list-item.size.40.border.radius": {
+      "type": "dimension",
+      "light": "{radius.10}"
+    },
+    "list-item.size.36.min-height": {
+      "type": "dimension",
+      "light": "{size.36}"
+    },
+    "list-item.size.36.padding-inline": {
+      "type": "dimension",
+      "light": "{size.10}"
+    },
+    "list-item.size.36.padding-block": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "list-item.size.36.gap": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "list-item.size.36.icon.size": {
+      "type": "dimension",
+      "light": "{size.18}"
+    },
+    "list-item.size.36.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-secondary}"
+    },
+    "list-item.size.36.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-secondary}"
+    },
+    "list-item.size.36.description.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "list-item.size.36.description.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-small}"
+    },
+    "list-item.size.36.border.radius": {
+      "type": "dimension",
+      "light": "{radius.8}"
+    },
+    "list-item.size.32.min-height": {
+      "type": "dimension",
+      "light": "{size.32}"
+    },
+    "list-item.size.32.padding-inline": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "list-item.size.32.padding-block": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "list-item.size.32.gap": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "list-item.size.32.icon.size": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "list-item.size.32.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-secondary}"
+    },
+    "list-item.size.32.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-secondary}"
+    },
+    "list-item.size.32.description.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "list-item.size.32.description.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-small}"
+    },
+    "list-item.size.32.border.radius": {
+      "type": "dimension",
+      "light": "{radius.8}"
+    },
+    "list-item.size.28.min-height": {
+      "type": "dimension",
+      "light": "{size.28}"
+    },
+    "list-item.size.28.padding-inline": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "list-item.size.28.padding-block": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "list-item.size.28.gap": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "list-item.size.28.icon.size": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "list-item.size.28.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "list-item.size.28.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-small}"
+    },
+    "list-item.size.28.description.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "list-item.size.28.description.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-small}"
+    },
+    "list-item.size.28.border.radius": {
+      "type": "dimension",
+      "light": "{radius.6}"
+    },
+    "list-item.background.color.default": {
+      "type": "color",
+      "light": "{bg.color.transparent}"
+    },
+    "list-item.foreground.color.default": {
+      "type": "color",
+      "light": "{fg.color.default}"
+    },
+    "list-item.foreground.color.disabled": {
+      "type": "color",
+      "light": "{color.neutral.300}",
+      "dark": "{color.neutral.600}"
+    },
+    "list-item.icon.color.default": {
+      "type": "color",
+      "light": "{fg.color.secondary}"
+    },
+    "list-item.description.color.default": {
+      "type": "color",
+      "light": "{fg.color.secondary}"
+    },
+    "list-item.chevron.color.default": {
+      "type": "color",
+      "light": "{fg.color.muted}"
+    },
+    "list-item.state-layer.color": {
+      "type": "color",
+      "light": "{color.neutral.300}"
+    },
+    "list-item.state-layer.opacity.hover": {
+      "type": "number",
+      "light": "{state-layer.opacity.hover}"
+    },
+    "list-item.state-layer.opacity.pressed": {
+      "type": "number",
+      "light": "{state-layer.opacity.pressed}"
+    },
+    "list-item.danger.foreground.color.default": {
+      "type": "color",
+      "light": "{color.red.600}",
+      "dark": "{color.red.300}"
+    },
+    "list-item.danger.state-layer.color": {
+      "type": "color",
+      "light": "{color.red.300}",
+      "dark": "{color.red.500}"
+    },
+    "list-item.focus.ring.inner.color": {
+      "type": "color",
+      "light": "{bg.color.index-0}"
+    },
+    "list-item.focus.ring.inner.width": {
+      "type": "dimension",
+      "light": "{border-width.2}"
+    },
+    "list-item.focus.ring.outer.color": {
+      "type": "color",
+      "light": "{brand.color.default}"
+    },
+    "list-item.focus.ring.outer.width": {
+      "type": "dimension",
+      "light": "{border-width.2}"
+    },
+    "list-item.transition.duration": {
+      "type": "duration",
+      "light": "{motion.duration.fast}"
+    },
+    "list-item.transition.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.standard}"
+    }
+  },
+  "motion": {
+    "summary": "ListItem animates the highlight opacity and label color on hover, press, and focus with {motion.duration.fast} and {motion.easing.standard}. Icons use the semantic foreground token and follow that color. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": [],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "hover",
+        "properties": ["opacity", "color"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      },
+      {
+        "phase": "press",
+        "properties": ["opacity"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      },
+      {
+        "phase": "focus",
+        "properties": ["box-shadow"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      }
+    ]
+  }
+}

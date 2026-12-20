@@ -10,10 +10,8 @@ export function AntiSlopShowcase() {
         className="mb-2 text-sm"
         style={{ color: "var(--gd-fg-color-secondary)" }}
       >
-        Catalog status: {meta.status}. Accepted rules are derived from standing
-        product decisions. Unconfirmed rules are marked <code>proposal</code>{" "}
-        and are not binding until Evgeny confirms them. Rules from the separate
-        Antislop product were not copied over.
+        Use the rule ID in review findings. Include the failing state and verify
+        the fix on the same screen.
       </p>
       {meta.notes ? (
         <p

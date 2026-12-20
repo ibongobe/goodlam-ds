@@ -155,7 +155,7 @@ describe("checkViolations group (button group STRICT rules, t34u)", () => {
     expect(
       rules({
         buttons: [
-          { variant: "outline", size: "40" },
+          { variant: "secondary", size: "40" },
           { variant: "accent", size: "40" },
         ],
         gap: 8,
@@ -402,7 +402,6 @@ describe("TextField (t57u, t59u)", () => {
     expect(result.violations.map((v) => v.rule).sort()).toEqual([
       "text-area-accessible-name",
       "text-area-counter-from-max-length",
-      "text-area-high-contrast",
       "text-area-motion-tokens",
     ]);
     for (const v of result.violations) expect(v.severity).toBe("error");
@@ -439,11 +438,11 @@ describe("Form layout (t60u)", () => {
     expect(result.api).toBeNull();
   });
 
-  it("accepts 16 px and the token, flags other vertical gaps (STRICT)", () => {
+  it("accepts 8 px and the token, flags other vertical gaps (STRICT)", () => {
     const ok = checkViolations(catalog, {
       formLayout: {
         direction: "vertical",
-        gaps: [16, "16px", "{form.gap.vertical}"],
+        gaps: [8, "8px", "{form.gap.vertical}"],
       },
     });
     expect(ok.violations).toHaveLength(0);
@@ -451,6 +450,7 @@ describe("Form layout (t60u)", () => {
       formLayout: { direction: "vertical", gaps: [16, 24, "12px"] },
     });
     expect(bad.violations.map((x) => x.rule)).toEqual([
+      "form-layout-vertical-gap",
       "form-layout-vertical-gap",
       "form-layout-vertical-gap",
     ]);
@@ -508,8 +508,8 @@ describe("Form layout (t60u)", () => {
     ]);
   });
 
-  it("form.gap.vertical is a 16 px token", () => {
+  it("form.gap.vertical is an 8 px token", () => {
     const t = catalog.tokens.find((x) => x.path === "form.gap.vertical");
-    expect(t?.value).toBe("{size.16}");
+    expect(t?.value).toBe("{size.8}");
   });
 });

@@ -8,8 +8,7 @@ export function OverviewShowcase() {
       <p className="text-sm" style={{ color: "var(--gd-fg-color-secondary)" }}>
         The showcase reads tokens from the `@goodlam/spec` JSON and CSS from
         `@goodlam/tokens`. Values on these pages are not copied by hand. The
-        theme, display mode, and viewport controls above apply to the whole
-        document.
+        sidebar theme toggle switches light and dark for the whole document.
       </p>
       <ShowcaseSection title="Contents">
         <ul className="list-disc space-y-1 pl-5 text-sm">
@@ -47,7 +46,7 @@ export function OverviewShowcase() {
         >
           By default the brand is Aqua `#00a3b2` (color.aqua.500). The user can
           change the brand. In the dark base theme a brand that is too contrasty
-          is softened; in high contrast it is not.
+          is softened; in the theme it is not.
         </p>
       </ShowcaseSection>
     </div>

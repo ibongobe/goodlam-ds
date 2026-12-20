@@ -1,0 +1,24 @@
+{
+  "status": "review-only",
+  "component": "Existing controls",
+  "production": false,
+  "themes": ["light", "dark"],
+  "tokens": {
+    "surface": "bg.color.index-1",
+    "container": "bg.color.index-2",
+    "text": "fg.color.default",
+    "secondary": "fg.color.secondary",
+    "accent": "fg.color.brand",
+    "radius": "card.radius.compact",
+    "type": "typography.size.body-secondary",
+    "gap": "size.8",
+    "padding": "size.16",
+    "controlRadius": "radius.12"
+  },
+  "motion": "motion.duration.base",
+  "reducedMotion": "instant",
+  "states": ["masked", "visible"],
+  "usage": "Use a persistent password label and an explicit visibility toggle. Never collect real credentials here.",
+  "category": "Controls",
+  "externalRequests": false
+}

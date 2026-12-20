@@ -1,0 +1,263 @@
+{
+  "$schema": "../../schemas/component-styles.schema.json",
+  "componentId": "checkbox",
+  "themes": ["light", "dark"],
+  "summary": "Checkbox animates fill and stroke on hover with {motion.duration.fast} and {motion.easing.standard}, and the pressed scale with {motion.scale.pressed}. The check and minus marks draw with {motion.duration.base} and {motion.easing.emphasized}. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+  "variants": {
+    "size": ["11", "13", "15"]
+  },
+  "sizes": ["11", "13", "15"],
+  "states": [
+    "default",
+    "hover",
+    "pressed",
+    "focus-visible",
+    "disabled",
+    "selected",
+    "indeterminate",
+    "invalid"
+  ],
+  "tokens": {
+    "checkbox.font.family": {
+      "type": "fontFamily",
+      "light": "{typography.font.family.sans}"
+    },
+    "checkbox.label.font.weight": {
+      "type": "fontWeight",
+      "light": "{font.weight.regular}"
+    },
+    "checkbox.label.color.default": {
+      "type": "color",
+      "light": "{fg.color.default}"
+    },
+    "checkbox.label.color.disabled": {
+      "type": "color",
+      "light": "{color.neutral.300}",
+      "dark": "{color.neutral.600}"
+    },
+    "checkbox.size.11.control": {
+      "type": "dimension",
+      "light": "{size.14}"
+    },
+    "checkbox.size.11.gap": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "checkbox.size.11.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "checkbox.size.11.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-small}"
+    },
+    "checkbox.size.11.radius": {
+      "type": "dimension",
+      "light": "{radius.4}"
+    },
+    "checkbox.size.11.mark": {
+      "type": "dimension",
+      "light": "{size.10}"
+    },
+    "checkbox.size.13.control": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "checkbox.size.13.gap": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "checkbox.size.13.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-secondary}"
+    },
+    "checkbox.size.13.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-secondary}"
+    },
+    "checkbox.size.13.radius": {
+      "type": "dimension",
+      "light": "{radius.4}"
+    },
+    "checkbox.size.13.mark": {
+      "type": "dimension",
+      "light": "{size.12}"
+    },
+    "checkbox.size.15.control": {
+      "type": "dimension",
+      "light": "{size.18}"
+    },
+    "checkbox.size.15.gap": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "checkbox.size.15.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-primary}"
+    },
+    "checkbox.size.15.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-primary}"
+    },
+    "checkbox.size.15.radius": {
+      "type": "dimension",
+      "light": "{radius.6}"
+    },
+    "checkbox.size.15.mark": {
+      "type": "dimension",
+      "light": "{size.14}"
+    },
+    "checkbox.border.width": {
+      "type": "dimension",
+      "light": "{border-width.1}"
+    },
+    "checkbox.unchecked.border": {
+      "type": "color",
+      "light": "{bg.color.index-4}"
+    },
+    "checkbox.unchecked.background": {
+      "type": "color",
+      "light": "{bg.color.index-0}"
+    },
+    "checkbox.unchecked.hover.background": {
+      "type": "color",
+      "light": "{color.neutral.100}",
+      "dark": "{color.neutral.800}"
+    },
+    "checkbox.unchecked.pressed.background": {
+      "type": "color",
+      "light": "{color.neutral.150}",
+      "dark": "{color.neutral.750}"
+    },
+    "checkbox.checked.background": {
+      "type": "color",
+      "light": "{color.neutral.975}",
+      "dark": "{color.neutral.0}"
+    },
+    "checkbox.checked.mark": {
+      "type": "color",
+      "light": "{color.neutral.0}",
+      "dark": "{color.neutral.975}"
+    },
+    "checkbox.checked.state-layer": {
+      "type": "color",
+      "light": "{color.neutral.0}",
+      "dark": "{color.neutral.1000}"
+    },
+    "checkbox.state-layer.opacity.hover": {
+      "type": "number",
+      "light": "{state-layer.opacity.hover}"
+    },
+    "checkbox.state-layer.opacity.pressed": {
+      "type": "number",
+      "light": "{state-layer.opacity.pressed}"
+    },
+    "checkbox.pressed.scale": {
+      "type": "number",
+      "light": "{motion.scale.pressed}"
+    },
+    "checkbox.focus.ring.inner.color": {
+      "type": "color",
+      "light": "{bg.color.index-0}"
+    },
+    "checkbox.focus.ring.inner.width": {
+      "type": "dimension",
+      "light": "{border-width.2}"
+    },
+    "checkbox.focus.ring.outer.color": {
+      "type": "color",
+      "light": "{brand.color.default}"
+    },
+    "checkbox.focus.ring.outer.width": {
+      "type": "dimension",
+      "light": "{border-width.2}"
+    },
+    "checkbox.disabled.background": {
+      "type": "color",
+      "light": "{color.neutral.100}",
+      "dark": "{color.neutral.850}"
+    },
+    "checkbox.disabled.border": {
+      "type": "color",
+      "light": "{color.neutral.200}",
+      "dark": "{color.neutral.750}"
+    },
+    "checkbox.disabled.checked.background": {
+      "type": "color",
+      "light": "{color.neutral.300}",
+      "dark": "{color.neutral.700}"
+    },
+    "checkbox.disabled.mark": {
+      "type": "color",
+      "light": "{color.neutral.0}",
+      "dark": "{color.neutral.950}"
+    },
+    "checkbox.invalid.border": {
+      "type": "color",
+      "light": "{color.red.600}",
+      "dark": "{color.red.300}"
+    },
+    "checkbox.invalid.checked.background": {
+      "type": "color",
+      "light": "{color.red.600}",
+      "dark": "{color.red.300}"
+    },
+    "checkbox.transition.duration": {
+      "type": "duration",
+      "light": "{motion.duration.fast}"
+    },
+    "checkbox.transition.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.standard}"
+    },
+    "checkbox.mark.duration": {
+      "type": "duration",
+      "light": "{motion.duration.base}"
+    },
+    "checkbox.mark.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.emphasized}"
+    },
+    "checkbox.mark.stroke-width": {
+      "type": "dimension",
+      "light": "{border-width.2}"
+    },
+    "checkbox.group.gap": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "checkbox.group.gap-horizontal": {
+      "type": "dimension",
+      "light": "{size.16}"
+    }
+  },
+  "motion": {
+    "summary": "Checkbox animates fill and stroke on hover with {motion.duration.fast} and {motion.easing.standard}, and the pressed scale with {motion.scale.pressed}. The check and minus marks draw with {motion.duration.base} and {motion.easing.emphasized}. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["press"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "hover",
+        "properties": ["background-color", "border-color"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      },
+      {
+        "phase": "press",
+        "properties": ["scale"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "No scale.",
+        "scale": "{motion.scale.pressed}"
+      },
+      {
+        "phase": "state",
+        "properties": ["stroke-dashoffset"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Mark appears at once."
+      }
+    ]
+  }
+}

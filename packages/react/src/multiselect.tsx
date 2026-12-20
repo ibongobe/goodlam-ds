@@ -75,6 +75,7 @@ export function Multiselect({
   label,
   labelDescription,
   isLabelHidden = false,
+  labelPlacement = "top",
   placeholder = "Select",
   description,
   errorMessage,
@@ -107,7 +108,11 @@ export function Multiselect({
   defaultOpen,
   onOpenChange,
 }: MultiselectProps) {
-  const s = selectField({ skeleton: isSkeleton, hideLabel: isLabelHidden });
+  const s = selectField({
+    skeleton: isSkeleton,
+    hideLabel: isLabelHidden,
+    labelPlacement,
+  });
   const id = useId();
   const labelId = `${id}-label`;
   const valueId = `${id}-value`;
@@ -135,6 +140,7 @@ export function Multiselect({
     <div
       data-multiselect=""
       data-size={size}
+      data-label-placement={labelPlacement}
       data-invalid={isInvalid || undefined}
       data-disabled={disabled || undefined}
       data-skeleton={isSkeleton || undefined}

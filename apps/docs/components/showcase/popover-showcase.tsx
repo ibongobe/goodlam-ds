@@ -6,6 +6,7 @@ import {
   ListPopoverContent,
   Popover,
   PopoverDialog,
+  PopoverEmpty,
   PopoverLoading,
 } from "@goodlam/react";
 import rulesDoc from "@goodlam/spec/examples/component-rules/popover.rules.json";
@@ -28,12 +29,12 @@ import { ShowcaseSection } from "./ui";
 const doc = rulesDoc as unknown as RulesDoc;
 
 const PLAYERS = [
-  { id: "1", label: "Анна Петрова", description: "Капитан" },
-  { id: "2", label: "Борис Смирнов" },
-  { id: "3", label: "Вера Ковалёва" },
-  { id: "4", label: "Глеб Орлов", description: "Запасной" },
-  { id: "5", label: "Дарья Лебедева" },
-  { id: "6", label: "Егор Волков" },
+  { id: "1", label: "Anna Petrova", description: "Captain" },
+  { id: "2", label: "Boris Smirnov" },
+  { id: "3", label: "Vera Kovaleva" },
+  { id: "4", label: "Gleb Orlov", description: "Substitute" },
+  { id: "5", label: "Daria Lebedeva" },
+  { id: "6", label: "Egor Volkov" },
 ];
 
 function Label({ children }: { children: string }) {
@@ -45,17 +46,7 @@ function Label({ children }: { children: string }) {
 }
 
 function EmptyContent() {
-  return (
-    <div
-      className="flex h-24 items-center justify-center rounded-[var(--gd-radius-8)] border border-dashed text-xs"
-      style={{
-        borderColor: "var(--gd-bg-color-index-4)",
-        color: "var(--gd-fg-color-muted)",
-      }}
-    >
-      Slot
-    </div>
-  );
+  return <PopoverEmpty />;
 }
 
 export function PopoverShowcase() {
@@ -189,16 +180,16 @@ export function PopoverShowcase() {
 import { DialogTrigger, MenuTrigger } from "react-aria-components";
 
 <MenuTrigger>
-  <Button>Игра</Button>
+  <Button>Game</Button>
   <Popover size="36">
     <PopoverMenu>
-      <PopoverSection aria-label="Игра">
-        <ListItem>Заявка на игру</ListItem>
-        <ListItem>Стартовый состав</ListItem>
+      <PopoverSection aria-label="Game">
+        <ListItem>Game request</ListItem>
+        <ListItem>Starting lineup</ListItem>
       </PopoverSection>
       <PopoverDivider />
-      <PopoverSection aria-label="Опасные действия">
-        <ListItem variant="danger">Техническое поражение</ListItem>
+      <PopoverSection aria-label="Danger">
+        <ListItem variant="danger">Technical forfeit</ListItem>
       </PopoverSection>
     </PopoverMenu>
   </Popover>

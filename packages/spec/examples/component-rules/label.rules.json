@@ -4,7 +4,7 @@
     "documentType": "component-rules",
     "version": "0.1.0",
     "status": "proposal",
-    "notes": "Machine mirror of packages/spec/rules/label.rules.md, which is the source of truth for Label placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny; the rest are proposals for review."
+    "notes": "Machine mirror of packages/spec/rules/label.rules.md, which is the source of truth for Label placement rules. Used by MCP check_violations (input: component) and the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from; the rest are proposals for review."
   },
   "componentId": "label",
   "purpose": {
@@ -40,7 +40,7 @@
   "do": [
     "Use one Label per field or group, above it.",
     "Take every style from label.* tokens; the component already does this.",
-    "Turn the description off (showDescription=false) when the title says enough (Evgeny, t62u)."
+    "Turn the description off (showDescription=false) when the title says enough (, )."
   ],
   "dont": [
     "Do not restyle the title or description (size, weight, color).",
@@ -91,7 +91,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "The title is 13 px body-secondary in the default text color; the description is 11 px body-small in the secondary (gray) color. Do not change sizes or colors.",
-      "rationale": "Evgeny (t62u): Label text dark 13, description gray 11.",
+      "rationale": ": Label text dark 13, description gray 11.",
       "mcpCheck": "label-type-pairing",
       "do": {
         "label": "Title and description",
@@ -108,7 +108,7 @@
       "status": "accepted",
       "severity": "warning",
       "summary": "Each field or group has one visible Label, or an aria-label when the design hides the label. Do not stack two labels.",
-      "rationale": "One accessible name per control (WCAG 1.3.1, 4.1.2). Fields and groups can hide the visible label (Evgeny, t62u), then they need aria-label.",
+      "rationale": "One accessible name per control (WCAG 1.3.1, 4.1.2). Fields and groups can hide the visible label (, ), then they need aria-label.",
       "do": {
         "label": "One label on a radio group",
         "notes": "title “Access”, three radios under it."
@@ -151,28 +151,12 @@
       }
     },
     {
-      "id": "label-high-contrast",
-      "class": "recommendation",
-      "status": "accepted",
-      "severity": "warning",
-      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
-      "rationale": "Evgeny (t62u follow-up): high contrast is an accessibility mode set once on the root (data-mode=\"high-contrast\" or prefers-contrast: more). Label has no own high-contrast switch: its tokens follow the role and theme values of the active mode.",
-      "do": {
-        "label": "Set the mode once on the root",
-        "notes": "`data-theme=\"light\" data-mode=\"high-contrast\"` on the html element, and every component switches together."
-      },
-      "dont": {
-        "label": "A per-component contrast prop",
-        "notes": "Not rendered: Label has no contrast prop, and local color overrides break the theme-level mode."
-      }
-    },
-    {
       "id": "label-motion-tokens",
       "class": "recommendation",
       "status": "accepted",
       "severity": "warning",
-      "summary": "Label animates color changes (disabled) with the motion tokens (motion.duration.*, motion.easing.*): standard easing for color and state changes, emphasized easing for movement and appearance. Do not add other transitions or durations; reduced motion turns them off.",
-      "rationale": "Evgeny (t62u): components animate smoothly; motion tokens accepted (fast 120, base 200, slow 320 ms; standard and emphasized easing). They are design tokens, not a user-facing setting; prefers-reduced-motion collapses every motion.duration.* token to 0ms.",
+      "summary": "Label animates the title and description color when the field is disabled, with {motion.duration.fast} and {motion.easing.standard}. It does not move. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+      "rationale": "A shared motion scale keeps every control on the same clock. A local duration or a bounce easing makes one component feel like a different kit, and it ignores reduced motion.",
       "do": {
         "label": "Keep the built-in transitions",
         "notes": "Use the component as is; it reads --gd-motion-* through its own tokens."
@@ -186,5 +170,19 @@
   "docs": {
     "fumadocsPath": "/docs/label",
     "notes": "Agent rules MD: packages/spec/rules/label.rules.md, served at /rules/label.rules.md; this JSON at /rules/label.rules.json."
+  },
+  "motion": {
+    "summary": "Label animates the title and description color when the field is disabled, with {motion.duration.fast} and {motion.easing.standard}. It does not move. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": [],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "state",
+        "properties": ["color"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant color."
+      }
+    ]
   }
 }

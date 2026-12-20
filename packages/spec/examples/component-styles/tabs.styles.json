@@ -1,0 +1,407 @@
+{
+  "$schema": "../../schemas/component-styles.schema.json",
+  "componentId": "tabs",
+  "themes": ["light", "dark"],
+  "summary": "Tabs slides the indicator with {motion.duration.base} and {motion.easing.emphasized} (preset tabs-indicator) and animates label and fill color with {motion.duration.fast} and {motion.easing.standard}. Icons inherit the tab foreground token. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+  "variants": {
+    "variant": ["underline", "pills"],
+    "size": ["48", "44", "40", "36", "32", "28"]
+  },
+  "sizes": ["48", "44", "40", "36", "32", "28"],
+  "states": [
+    "default",
+    "hovered",
+    "pressed",
+    "selected",
+    "focusVisible",
+    "disabled"
+  ],
+  "tokens": {
+    "tabs.font.family": {
+      "type": "fontFamily",
+      "light": "{button.font.family}"
+    },
+    "tabs.font.weight": {
+      "type": "fontWeight",
+      "light": "{button.font.weight}"
+    },
+    "tabs.size.48.height": {
+      "type": "dimension",
+      "light": "{button.size.48.height}"
+    },
+    "tabs.size.48.padding-inline": {
+      "type": "dimension",
+      "light": "{button.size.48.padding-inline}"
+    },
+    "tabs.size.48.label.padding-inline": {
+      "type": "dimension",
+      "light": "{button.size.48.label.padding-inline}"
+    },
+    "tabs.size.48.gap": {
+      "type": "dimension",
+      "light": "{button.size.48.gap}"
+    },
+    "tabs.size.48.icon.size": {
+      "type": "dimension",
+      "light": "{button.size.48.icon.size}"
+    },
+    "tabs.size.48.font.size": {
+      "type": "dimension",
+      "light": "{button.size.48.font.size}"
+    },
+    "tabs.size.48.line-height": {
+      "type": "dimension",
+      "light": "{button.size.48.line-height}"
+    },
+    "tabs.size.44.height": {
+      "type": "dimension",
+      "light": "{button.size.44.height}"
+    },
+    "tabs.size.44.padding-inline": {
+      "type": "dimension",
+      "light": "{button.size.44.padding-inline}"
+    },
+    "tabs.size.44.label.padding-inline": {
+      "type": "dimension",
+      "light": "{button.size.44.label.padding-inline}"
+    },
+    "tabs.size.44.gap": {
+      "type": "dimension",
+      "light": "{button.size.44.gap}"
+    },
+    "tabs.size.44.icon.size": {
+      "type": "dimension",
+      "light": "{button.size.44.icon.size}"
+    },
+    "tabs.size.44.font.size": {
+      "type": "dimension",
+      "light": "{button.size.44.font.size}"
+    },
+    "tabs.size.44.line-height": {
+      "type": "dimension",
+      "light": "{button.size.44.line-height}"
+    },
+    "tabs.size.40.height": {
+      "type": "dimension",
+      "light": "{button.size.40.height}"
+    },
+    "tabs.size.40.padding-inline": {
+      "type": "dimension",
+      "light": "{button.size.40.padding-inline}"
+    },
+    "tabs.size.40.label.padding-inline": {
+      "type": "dimension",
+      "light": "{button.size.40.label.padding-inline}"
+    },
+    "tabs.size.40.gap": {
+      "type": "dimension",
+      "light": "{button.size.40.gap}"
+    },
+    "tabs.size.40.icon.size": {
+      "type": "dimension",
+      "light": "{button.size.40.icon.size}"
+    },
+    "tabs.size.40.font.size": {
+      "type": "dimension",
+      "light": "{button.size.40.font.size}"
+    },
+    "tabs.size.40.line-height": {
+      "type": "dimension",
+      "light": "{button.size.40.line-height}"
+    },
+    "tabs.size.36.height": {
+      "type": "dimension",
+      "light": "{button.size.36.height}"
+    },
+    "tabs.size.36.padding-inline": {
+      "type": "dimension",
+      "light": "{button.size.36.padding-inline}"
+    },
+    "tabs.size.36.label.padding-inline": {
+      "type": "dimension",
+      "light": "{button.size.36.label.padding-inline}"
+    },
+    "tabs.size.36.gap": {
+      "type": "dimension",
+      "light": "{button.size.36.gap}"
+    },
+    "tabs.size.36.icon.size": {
+      "type": "dimension",
+      "light": "{button.size.36.icon.size}"
+    },
+    "tabs.size.36.font.size": {
+      "type": "dimension",
+      "light": "{button.size.36.font.size}"
+    },
+    "tabs.size.36.line-height": {
+      "type": "dimension",
+      "light": "{button.size.36.line-height}"
+    },
+    "tabs.size.32.height": {
+      "type": "dimension",
+      "light": "{button.size.32.height}"
+    },
+    "tabs.size.32.padding-inline": {
+      "type": "dimension",
+      "light": "{button.size.32.padding-inline}"
+    },
+    "tabs.size.32.label.padding-inline": {
+      "type": "dimension",
+      "light": "{button.size.32.label.padding-inline}"
+    },
+    "tabs.size.32.gap": {
+      "type": "dimension",
+      "light": "{button.size.32.gap}"
+    },
+    "tabs.size.32.icon.size": {
+      "type": "dimension",
+      "light": "{button.size.32.icon.size}"
+    },
+    "tabs.size.32.font.size": {
+      "type": "dimension",
+      "light": "{button.size.32.font.size}"
+    },
+    "tabs.size.32.line-height": {
+      "type": "dimension",
+      "light": "{button.size.32.line-height}"
+    },
+    "tabs.size.28.height": {
+      "type": "dimension",
+      "light": "{button.size.28.height}"
+    },
+    "tabs.size.28.padding-inline": {
+      "type": "dimension",
+      "light": "{button.size.28.padding-inline}"
+    },
+    "tabs.size.28.label.padding-inline": {
+      "type": "dimension",
+      "light": "{button.size.28.label.padding-inline}"
+    },
+    "tabs.size.28.gap": {
+      "type": "dimension",
+      "light": "{button.size.28.gap}"
+    },
+    "tabs.size.28.icon.size": {
+      "type": "dimension",
+      "light": "{button.size.28.icon.size}"
+    },
+    "tabs.size.28.font.size": {
+      "type": "dimension",
+      "light": "{button.size.28.font.size}"
+    },
+    "tabs.size.28.line-height": {
+      "type": "dimension",
+      "light": "{button.size.28.line-height}"
+    },
+    "tabs.underline.size.48.gap": {
+      "type": "dimension",
+      "light": "{size.24}"
+    },
+    "tabs.underline.size.48.focus-ring.padding-inline": {
+      "type": "dimension",
+      "light": "{size.12}"
+    },
+    "tabs.underline.size.44.gap": {
+      "type": "dimension",
+      "light": "{size.24}"
+    },
+    "tabs.underline.size.44.focus-ring.padding-inline": {
+      "type": "dimension",
+      "light": "{size.12}"
+    },
+    "tabs.underline.size.40.gap": {
+      "type": "dimension",
+      "light": "{size.20}"
+    },
+    "tabs.underline.size.40.focus-ring.padding-inline": {
+      "type": "dimension",
+      "light": "{size.10}"
+    },
+    "tabs.underline.size.36.gap": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "tabs.underline.size.36.focus-ring.padding-inline": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "tabs.underline.size.32.gap": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "tabs.underline.size.32.focus-ring.padding-inline": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "tabs.underline.size.28.gap": {
+      "type": "dimension",
+      "light": "{size.12}"
+    },
+    "tabs.underline.size.28.focus-ring.padding-inline": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "tabs.underline.foreground.color.default": {
+      "type": "color",
+      "light": "{fg.color.secondary}"
+    },
+    "tabs.underline.foreground.color.hover": {
+      "type": "color",
+      "light": "{fg.color.default}"
+    },
+    "tabs.underline.foreground.color.selected": {
+      "type": "color",
+      "light": "{fg.color.default}"
+    },
+    "tabs.underline.indicator.color": {
+      "type": "color",
+      "light": "{brand.color.default}"
+    },
+    "tabs.underline.indicator.width": {
+      "type": "dimension",
+      "light": "{border-width.2}"
+    },
+    "tabs.underline.track.color": {
+      "type": "color",
+      "light": "{color.neutral.75}",
+      "dark": "{color.neutral.800}"
+    },
+    "tabs.underline.track.width": {
+      "type": "dimension",
+      "light": "{border-width.1}"
+    },
+    "tabs.pills.size.48.gap": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "tabs.pills.size.44.gap": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "tabs.pills.size.40.gap": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "tabs.pills.size.36.gap": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "tabs.pills.size.32.gap": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "tabs.pills.size.28.gap": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "tabs.pills.border.radius": {
+      "type": "dimension",
+      "light": "{radius.full}"
+    },
+    "tabs.pills.background.color.default": {
+      "type": "color",
+      "light": "{button.tinted.background.color.default}"
+    },
+    "tabs.pills.background.color.selected": {
+      "type": "color",
+      "light": "{button.accent.background.color.default}"
+    },
+    "tabs.pills.background.color.disabled": {
+      "type": "color",
+      "light": "{button.tinted.background.color.disabled}"
+    },
+    "tabs.pills.foreground.color.default": {
+      "type": "color",
+      "light": "{button.tinted.foreground.color.default}"
+    },
+    "tabs.pills.foreground.color.selected": {
+      "type": "color",
+      "light": "{button.accent.foreground.color.default}"
+    },
+    "tabs.pills.count.background.color.selected": {
+      "type": "color",
+      "light": "{button.accent.foreground.color.default}"
+    },
+    "tabs.pills.count.foreground.color.selected": {
+      "type": "color",
+      "light": "{button.accent.background.color.default}"
+    },
+    "tabs.slot.gap": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "tabs.count.opacity.disabled": {
+      "type": "number",
+      "light": "{control.disabled-opacity}"
+    },
+    "tabs.foreground.color.disabled": {
+      "type": "color",
+      "light": "{button.accent.foreground.color.disabled}"
+    },
+    "tabs.state-layer.color": {
+      "type": "color",
+      "light": "{button.tinted.state-layer.color}"
+    },
+    "tabs.state-layer.opacity.hover": {
+      "type": "number",
+      "light": "{state-layer.opacity.hover}"
+    },
+    "tabs.state-layer.opacity.pressed": {
+      "type": "number",
+      "light": "{state-layer.opacity.pressed}"
+    },
+    "tabs.focus.ring.inner.color": {
+      "type": "color",
+      "light": "{button.accent.focus.ring.inner.color}"
+    },
+    "tabs.focus.ring.inner.width": {
+      "type": "dimension",
+      "light": "{button.accent.focus.ring.inner.width}"
+    },
+    "tabs.focus.ring.outer.color": {
+      "type": "color",
+      "light": "{button.accent.focus.ring.outer.color}"
+    },
+    "tabs.focus.ring.outer.width": {
+      "type": "dimension",
+      "light": "{button.accent.focus.ring.outer.width}"
+    },
+    "tabs.indicator.transition.duration": {
+      "type": "duration",
+      "light": "{motion.duration.base}"
+    },
+    "tabs.indicator.transition.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.emphasized}"
+    },
+    "tabs.transition.duration": {
+      "type": "duration",
+      "light": "{motion.duration.fast}"
+    },
+    "tabs.transition.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.standard}"
+    }
+  },
+  "motion": {
+    "summary": "Tabs slides the indicator with {motion.duration.base} and {motion.easing.emphasized} (preset tabs-indicator) and animates label and fill color with {motion.duration.fast} and {motion.easing.standard}. Icons inherit the tab foreground token. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["tabs-indicator"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "state",
+        "properties": ["translate", "width"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Indicator jumps."
+      },
+      {
+        "phase": "hover",
+        "properties": ["color", "background-color"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      }
+    ]
+  }
+}

@@ -3,7 +3,44 @@ import axe from "axe-core";
 import { describe, expect, it, vi } from "vitest";
 import { TextArea } from "./textarea";
 
+function press(el: Element, type: "pointerdown" | "mousedown" = "pointerdown") {
+  const EventCtor = type === "pointerdown" ? PointerEvent : MouseEvent;
+  const event = new EventCtor(type, { bubbles: true, cancelable: true });
+  el.dispatchEvent(event);
+  return event;
+}
+
 describe("TextArea", () => {
+  it("pressing the field box focuses the textarea; the resize handle keeps the press", () => {
+    render(<TextArea label="Comment" />);
+    const area = screen.getByRole("textbox");
+    const field = area.parentElement as HTMLElement;
+    expect(area.className).toContain("h-full");
+    expect(area.className).toContain("min-w-0");
+    expect(field.className).toContain("cursor-text");
+
+    const edge = press(field);
+    expect(edge.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(area);
+
+    area.blur();
+    press(field, "mousedown");
+    expect(document.activeElement).toBe(area);
+
+    area.blur();
+    const handle = screen.getByRole("separator", { name: "Resize" });
+    press(handle);
+    expect(document.activeElement).not.toBe(area);
+  });
+
+  it("a disabled textarea does not focus from a press on the box", () => {
+    render(<TextArea label="Comment" isDisabled />);
+    const area = screen.getByRole("textbox");
+    const down = press(area.parentElement as HTMLElement);
+    expect(down.defaultPrevented).toBe(false);
+    expect(document.activeElement).not.toBe(area);
+  });
+
   it("is a multi-line textbox named by its label", () => {
     render(<TextArea label="Comment" placeholder="Write a comment" />);
     const area = screen.getByLabelText("Comment");

@@ -39,7 +39,7 @@ export const switchStyles = tv({
       "absolute top-(--gd-switch-track-padding) left-(--gd-switch-track-padding) rounded-(--gd-switch-radius)",
       "bg-(--gd-switch-off-thumb) shadow-(--gd-switch-thumb-shadow) group-data-selected:bg-(--gd-switch-on-thumb)",
       "group-data-disabled:bg-(--gd-switch-disabled-thumb) group-data-disabled:group-data-selected:bg-(--gd-switch-disabled-thumb) group-data-disabled:shadow-none",
-      "transition-[left,width,background-color] duration-(--gd-switch-thumb-duration) ease-(--gd-switch-thumb-easing)",
+      "transition-[left,width,background-color] duration-(--gd-switch-thumb-duration) ease-(--gd-switch-thumb-easing) motion-reduce:transition-none group-data-[motion=reduce]/motion:transition-none",
     ],
   },
   variants: {

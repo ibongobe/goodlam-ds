@@ -1,0 +1,23 @@
+{
+  "status": "review-only",
+  "component": "ApprovalCard",
+  "production": false,
+  "themes": ["light", "dark"],
+  "tokens": {
+    "surface": "bg.color.index-1",
+    "container": "bg.color.index-2",
+    "text": "fg.color.default",
+    "secondary": "fg.color.secondary",
+    "accent": "fg.color.brand",
+    "radius": "card.radius.compact",
+    "type": "typography.size.body-secondary",
+    "gap": "size.8",
+    "padding": "size.16"
+  },
+  "motion": "motion.duration.base",
+  "reducedMotion": "instant",
+  "states": ["pending", "approved", "rejected"],
+  "usage": "State what changes and where. Require an explicit decision before applying a suggestion.",
+  "category": "Agents",
+  "externalRequests": false
+}

@@ -166,10 +166,10 @@
       "brand": {
         "$type": "color",
         "$value": "{color.aqua.600}",
-        "$description": "Brand-colored text and icons: Aqua 600 (#00828e), 4.58:1 on white (t58u).",
+        "$description": "Brand-colored text and icons: Aqua 600 (#00828e), 4.58:1 on white.",
         "$extensions": {
           "com.goodlam": {
-            "source": "decision-t58u",
+            "source": "decision-",
             "layer": "role"
           }
         }
@@ -181,7 +181,7 @@
       "default": {
         "$type": "color",
         "$value": "{color.aqua.500}",
-        "$description": "Brand color. The user can change it. By default it aliases color.aqua.500 (#00a3b2, Aqua Basic, t54u). Hover was not defined.",
+        "$description": "Brand color. The user can change it. By default it aliases color.aqua.500 (#00a3b2, Aqua Basic, ). Hover was not defined.",
         "$extensions": {
           "com.goodlam": {
             "source": "figma-variable",
@@ -251,7 +251,7 @@
         "$extensions": {
           "com.goodlam": {
             "layer": "role",
-            "source": "decision-t31u"
+            "source": "decision-"
           }
         }
       },
@@ -262,7 +262,7 @@
         "$extensions": {
           "com.goodlam": {
             "layer": "role",
-            "source": "decision-t31u"
+            "source": "decision-"
           }
         }
       }
@@ -276,7 +276,7 @@
         "$description": "Fixed dark color. Same value in every theme and mode.",
         "$extensions": {
           "com.goodlam": {
-            "source": "decision-t54u",
+            "source": "decision-",
             "layer": "role"
           }
         }
@@ -287,7 +287,7 @@
         "$description": "Fixed light color. Same value in every theme and mode.",
         "$extensions": {
           "com.goodlam": {
-            "source": "decision-t54u",
+            "source": "decision-",
             "layer": "role"
           }
         }

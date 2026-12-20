@@ -4,7 +4,7 @@
     "documentType": "component-rules",
     "version": "0.1.0",
     "status": "proposal",
-    "notes": "Machine mirror of packages/spec/rules/text-area.rules.md, which is the source of truth for Textarea placement rules. Used by MCP check_violations (input: textArea) and by the live Do / Don't examples in the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from Evgeny (t60u, t62u, t68u); the rest are proposals for review."
+    "notes": "Machine mirror of packages/spec/rules/text-area.rules.md, which is the source of truth for Textarea placement rules. Used by MCP check_violations (input: textArea) and by the live Do / Don't examples in the docs showcase. pnpm validate checks that rule ids, classes, statuses and texts match the MD. Accepted rules come from; the rest are proposals for review."
   },
   "componentId": "text-area",
   "purpose": {
@@ -33,18 +33,19 @@
     },
     {
       "id": "text-area-content-counter-limit",
-      "summary": "Set maxLength to the real limit of the product or the API, not to a round number that looks good (proposal).",
+      "summary": "Set maxLength to the real limit of the product or the API, not to a round number that looks good.",
       "severity": "warning"
     }
   ],
   "do": [
-    "Put a visible label above the field, or hide it with isLabelHidden and keep the accessible name (proposal).",
-    "Show a character limit with maxLength; keep the helper text for guidance (proposal).",
-    "Leave the height range and the handle to the component; pass minHeight, maxHeight or defaultHeight only when the content needs another range (proposal).",
-    "Take every style from text-area.* tokens; the component already does this."
+    "Put a visible label above the field, or hide it with isLabelHidden and keep the accessible name.",
+    "Show a character limit with maxLength; keep the helper text for guidance.",
+    "Leave the height range and the handle to the component; pass minHeight, maxHeight or defaultHeight only when the content needs another range.",
+    "Take every style from text-area.* tokens; the component already does this.",
+    "The label is optional. Place it on top, or inline at the end of the field. An unlabeled field uses aria-label."
   ],
   "dont": [
-    "Do not use the placeholder as the label (proposal).",
+    "Do not use the placeholder as the label.",
     "Do not override the field height, padding, radius, colors, font, transition or handle.",
     "Do not invent sizes, a second resize handle or a second counter."
   ],
@@ -92,31 +93,23 @@
       "summary": "Show a character limit with the maxLength prop. The counter at the right of the helper row, the danger color past the limit and the screen-reader text come with it. Do not build a separate counter or put the count in the helper text."
     },
     {
-      "id": "text-area-high-contrast",
-      "class": "strict",
-      "status": "accepted",
-      "severity": "error",
-      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows. The Textarea follows the theme: never set colors, borders or shadows on it to fake or to switch off high contrast."
-    },
-    {
       "id": "text-area-motion-tokens",
       "class": "strict",
       "status": "accepted",
       "severity": "error",
-      "summary": "Animate only through the text-area.transition.* tokens (motion.duration.fast with motion.easing.standard). Do not add transition, animation, duration or easing classes, and do not animate the height."
+      "summary": "Textarea animates stroke, fill, helper color, and the counter color with {motion.duration.fast} and {motion.easing.standard}. The drag handle color uses the same tokens. The counter text is the live length, and the danger color is the exceeded token, not a fixed sample such as 42/200. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe."
     }
   ],
   "agentInstructions": {
     "must": [
-      "Give every Textarea an accessible name: a visible label, isLabelHidden with a label, or aria-label (proposal).",
-      "Pass isInvalid together with an errorMessage that says how to fix the text (proposal).",
-      "Use maxLength for a character limit and let the component show the counter (proposal).",
-      "Pick the size from the row: the same size as the other fields and buttons around it (proposal)."
+      "Give every Textarea an accessible name: a visible label, isLabelHidden with a label, or aria-label.",
+      "Pass isInvalid together with an errorMessage that says how to fix the text.",
+      "Use maxLength for a character limit and let the component show the counter.",
+      "Pick the size from the row: the same size as the other fields and buttons around it."
     ],
     "mustNot": [
       "Set a height, padding, radius, color, font, transition or resize on the field.",
-      "Use the placeholder as the only label (proposal).",
-      "Build a custom counter, handle or high-contrast style."
+      "Use the placeholder as the only label."
     ],
     "stopWhen": [
       "The design needs a size outside 48-28, a field that grows without limit (auto-grow), rich text or an action inside the field.",
@@ -131,7 +124,7 @@
       "status": "accepted",
       "severity": "error",
       "summary": "Use one of the Textarea sizes 48, 44, 40, 36, 32 or 28 (the TextField and Button sizes). The size sets text, paddings and radius; do not restyle the field to look smaller or larger.",
-      "rationale": "Evgeny (t68u): the Textarea has the same sizes, paddings, radius and type as the TextField. The height is not part of the size: it comes from the height range and the handle.",
+      "rationale": ": the Textarea has the same sizes, paddings, radius and type as the TextField. The height is not part of the size: it comes from the height range and the handle.",
       "mcpCheck": "text-area-designed-sizes",
       "do": {
         "label": "A 36 px Textarea in a compact panel",
@@ -178,7 +171,7 @@
       "status": "proposal",
       "severity": "error",
       "summary": "Give every Textarea an accessible name: a visible label, a visually hidden label (isLabelHidden), or aria-label. The placeholder is never the only name.",
-      "rationale": "Evgeny (t67u) wants the label to be optional, so the name has to come from somewhere else when it is hidden (WCAG 1.3.1, 4.1.2). The placeholder disappears as soon as the user types.",
+      "rationale": "wants the label to be optional, so the name has to come from somewhere else when it is hidden (WCAG 1.3.1, 4.1.2). The placeholder disappears as soon as the user types.",
       "mcpCheck": "text-area-accessible-name",
       "do": {
         "label": "Hidden label that is still named",
@@ -206,7 +199,7 @@
       "status": "proposal",
       "severity": "error",
       "summary": "Show a character limit with the maxLength prop. The counter at the right of the helper row, the danger color past the limit and the screen-reader text come with it. Do not build a separate counter or put the count in the helper text.",
-      "rationale": "Evgeny (t68u): the counter sits in the description row at the right, like 42/200, and turns danger when exceeded. One counter keeps the format, the colors and the announcement the same everywhere.",
+      "rationale": ": the counter sits in the description row at the right, like 42/200, and turns danger when exceeded. One counter keeps the format, the colors and the announcement the same everywhere.",
       "mcpCheck": "text-area-counter-from-max-length",
       "do": {
         "label": "Counter from maxLength",
@@ -232,34 +225,12 @@
       }
     },
     {
-      "id": "text-area-high-contrast",
-      "class": "strict",
-      "status": "accepted",
-      "severity": "error",
-      "summary": "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows. The Textarea follows the theme: never set colors, borders or shadows on it to fake or to switch off high contrast.",
-      "rationale": "Evgeny (t60u): high contrast is an accessibility mode of the whole theme (data-mode=high-contrast on the root), not a per-component prop. The Textarea tokens alias the TextField tokens, so the stroke, handle, counter and text colors follow the HC theme with no extra override.",
-      "mcpCheck": "text-area-high-contrast",
-      "do": {
-        "label": "Plain Textarea; the theme switches it to high contrast",
-        "areas": [
-          {
-            "label": "Comment",
-            "placeholder": "Add a comment"
-          }
-        ]
-      },
-      "dont": {
-        "label": "A hard-coded border color or shadow to make one field look high contrast",
-        "notes": "Not rendered: a class or style that sets colors or shadows on the field breaks the token contract; set data-mode=high-contrast on the theme root instead."
-      }
-    },
-    {
       "id": "text-area-motion-tokens",
       "class": "strict",
       "status": "accepted",
       "severity": "error",
-      "summary": "Animate only through the text-area.transition.* tokens (motion.duration.fast with motion.easing.standard). Do not add transition, animation, duration or easing classes, and do not animate the height.",
-      "rationale": "Evgeny (t62u): components animate only through the motion tokens; standard easing is for color and state changes. The tokens are design tokens, not a user setting. The handle changes the height directly, so the field follows the pointer.",
+      "summary": "Textarea animates stroke, fill, helper color, and the counter color with {motion.duration.fast} and {motion.easing.standard}. The drag handle color uses the same tokens. The counter text is the live length, and the danger color is the exceeded token, not a fixed sample such as 42/200. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+      "rationale": "A shared motion scale keeps every control on the same clock. A local duration or a bounce easing makes one component feel like a different kit, and it ignores reduced motion.",
       "mcpCheck": "text-area-motion-tokens",
       "do": {
         "label": "Plain Textarea; hover, focus and danger fade by the tokens",
@@ -369,7 +340,7 @@
       "status": "proposal",
       "severity": "warning",
       "summary": "Hide the label only where the surrounding UI names the field (a reply box under a comment, a chat composer). Keep the visible label in forms.",
-      "rationale": "Evgeny (t67u): the label can be turned off. A visible label stays the best name for a field in a form (WCAG 3.3.2); a hidden one still needs isLabelHidden or aria-label.",
+      "rationale": ": the label can be turned off. A visible label stays the best name for a field in a form (WCAG 3.3.2); a hidden one still needs isLabelHidden or aria-label.",
       "do": {
         "label": "Reply box under a comment, label hidden",
         "areas": [
@@ -514,5 +485,26 @@
       "use": "Very dense UI: inline notes in table rows (proposal, as TextField).",
       "status": "proposal"
     }
-  ]
+  ],
+  "motion": {
+    "summary": "Textarea animates stroke, fill, helper color, and the counter color with {motion.duration.fast} and {motion.easing.standard}. The drag handle color uses the same tokens. The counter text is the live length, and the danger color is the exceeded token, not a fixed sample such as 42/200. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": [],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "focus",
+        "properties": ["box-shadow", "background-color"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      },
+      {
+        "phase": "state",
+        "properties": ["color"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      }
+    ]
+  }
 }

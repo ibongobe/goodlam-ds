@@ -13,7 +13,7 @@ const muted = { color: "var(--gd-fg-color-secondary)" };
 const PROPS: Array<[string, string, string, string]> = [
   [
     "variant",
-    '"accent" | "primary" | "secondary" | "outline" | "danger" | "ghost"',
+    '"accent" | "primary" | "tinted" | "secondary" | "ghost" | "danger" | "danger-tinted"',
     '"accent"',
     "Visual type. accent and primary are emphasis types: at most one per group.",
   ],
@@ -27,7 +27,7 @@ const PROPS: Array<[string, string, string, string]> = [
     "shape",
     '"pill" | "rounded"',
     '"pill"',
-    "pill: fully rounded. rounded: the TextField radius of the same size, for a button in one row with a field (t59u).",
+    "pill: fully rounded. rounded: the TextField radius of the same size, for a button in one row with a field.",
   ],
   [
     "children",
@@ -137,14 +137,6 @@ export function ButtonShowcase() {
   return (
     <>
       <ShowcaseSection>
-        <p className="mb-4 text-sm" style={muted}>
-          The real <code>@goodlam/react</code> Button (React Aria Components +
-          tailwind-variants), styled only by <code>--gd-button-*</code>{" "}
-          variables generated from the JSON tokens. Use the Theme and Mode
-          switchers above for light, dark and high contrast. Hover, pressed and
-          focus below are static copies of the live states (the same data-*
-          attributes RAC sets); every button is interactive.
-        </p>
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="accent" iconBefore={<IconPlus stroke={1.5} />}>
             New project
@@ -152,9 +144,10 @@ export function ButtonShowcase() {
           <Button variant="primary" iconAfter={<IconArrowRight stroke={1.5} />}>
             Continue
           </Button>
+          <Button variant="tinted">Tinted</Button>
           <Button variant="secondary">Secondary</Button>
-          <Button variant="outline">Outline</Button>
           <Button variant="danger">Delete</Button>
+          <Button variant="danger-tinted">Remove</Button>
           <Button variant="ghost">Ghost</Button>
           <Button
             variant="ghost"
@@ -181,7 +174,7 @@ export function ButtonShowcase() {
             Sort
           </Button>
           <Button
-            variant="outline"
+            variant="secondary"
             size="36"
             iconAfter={<IconChevronDown stroke={1.5} />}
           >
@@ -239,14 +232,11 @@ export function ButtonShowcase() {
         </div>
       </ShowcaseSection>
 
-      <ShowcaseSection title="Secondary on background shades">
+      <ShowcaseSection title="Tinted on background shades">
         <p className="mb-4 text-sm" style={muted}>
-          The secondary fill is translucent: neutral 500 with alpha (
-          <code>button.secondary.background.color.default</code> →{" "}
-          <code>color.neutral-alpha.15</code> in light, <code>.30</code> in
-          dark, <code>.40</code> in dark high contrast). On the default page
-          background it matches the previous solid fill; on other shades it
-          keeps the same relative tone.
+          The tinted fill is translucent (
+          <code>button.tinted.background.color.default</code>). On different
+          page shades it keeps the same relative tone.
         </p>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {BG_SHADES.map(([name, bg]) => (
@@ -261,7 +251,7 @@ export function ButtonShowcase() {
               <code className="text-xs" style={muted}>
                 {name}
               </code>
-              <Button variant="secondary">Secondary</Button>
+              <Button variant="tinted">Tinted</Button>
             </div>
           ))}
         </div>
@@ -269,10 +259,10 @@ export function ButtonShowcase() {
 
       <ShowcaseSection title="Icon and label spacing">
         <p className="mb-4 text-sm" style={muted}>
-          Since t60u the icon sits closer to the label: the distance is the icon
-          gap plus the label padding, about 8 px at size 40 (it was 14). Only
-          the 40 value is Evgeny&apos;s; the other sizes keep the old ratio
-          (8/14) and wait for review.
+          The icon sits closer to the label: the distance is the icon gap plus
+          the label padding, about 8 px at size 40 (it was 14). Only the 40
+          value is &apos;s; the other sizes keep the old ratio (8/14) and wait
+          for review.
         </p>
         <div className="mb-6 overflow-x-auto">
           <table className="text-xs">
@@ -321,7 +311,7 @@ export function ButtonShowcase() {
               </Button>
               <Button
                 size={size}
-                variant="outline"
+                variant="secondary"
                 iconBefore={<IconPlus stroke={1.5} />}
               >
                 Export
@@ -340,11 +330,11 @@ export function ButtonShowcase() {
 
       <ShowcaseSection title="Shape: pill and rounded">
         <p className="mb-4 text-sm" style={muted}>
-          <code>shape=&quot;rounded&quot;</code> (t59u) uses the TextField
-          corner radius of the same size and may be used anywhere (t60u); in a
-          row with a field it lines up with the field. Radius per size: {RADII}.
-          Text and icon follow the shared size table: 13 px text pairs with an
-          18 px icon.
+          <code>shape=&quot;rounded&quot;</code> uses the TextField corner
+          radius of the same size and may be used anywhere; in a row with a
+          field it lines up with the field. Radius per size: {RADII}. Text and
+          icon follow the shared size table: 13 px text pairs with an 18 px
+          icon.
         </p>
         <div className="space-y-3">
           {SIZES.map((size) => (

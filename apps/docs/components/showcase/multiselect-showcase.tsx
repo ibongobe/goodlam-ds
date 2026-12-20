@@ -9,7 +9,6 @@ import rulesDoc from "@goodlam/spec/examples/component-rules/multiselect.rules.j
 import { StaticPanel } from "./menu-shared";
 import {
   CodeBlock,
-  comp,
   ModesPreview,
   MotionNote,
   muted,
@@ -33,7 +32,7 @@ import { ShowcaseSection } from "./ui";
 const doc = rulesDoc as unknown as RulesDoc;
 const PICKED = ["1", "3", "4", "6", "7"];
 
-/** Evgeny's reference (Figma node 113-1598): Label, world-pin icon, "Value, value2, val…", count 12, chevron, helper. */
+/** the reference (Figma node 113-1598): Label, world-pin icon, "Value, value2, val…", count 12, chevron, helper. */
 const REFERENCE = Array.from({ length: 14 }, (_, i) => ({
   id: String(i + 1),
   label: i === 0 ? "Value" : `value${i + 1}`,
@@ -90,14 +89,7 @@ export function MultiselectShowcase() {
   return (
     <>
       <ShowcaseSection>
-        <p className="mb-4 text-sm" style={muted}>
-          The real <code>@goodlam/react</code> Multiselect (a RAC Button in a
-          DialogTrigger that opens the Goodlam ListPopover), styled only by{" "}
-          <code>--gd-select-*</code> variables that alias{" "}
-          <code>--gd-text-field-*</code>, the Badge and the Popover tokens.{" "}
-          {comp("multiselect").notes} Component status: placeholder.
-        </p>
-        <Caption>Figma reference (node 113-1598), size 48</Caption>
+        <Caption>Multiple selections, size 48</Caption>
         <div className="mb-8 w-[240px]" data-reference="">
           <Multiselect
             size="48"

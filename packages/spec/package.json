@@ -24,6 +24,7 @@
     "./examples/anti-slop.json": "./examples/anti-slop.json",
     "./examples/reasoning.json": "./examples/reasoning.json",
     "./examples/component-rules/*": "./examples/component-rules/*",
+    "./examples/component-styles/*": "./examples/component-styles/*",
     "./rules/*": "./rules/*"
   },
   "repository": {

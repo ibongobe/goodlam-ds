@@ -1,11 +1,18 @@
 "use client";
 
-import { type CSSProperties, type ReactNode, useMemo, useState } from "react";
+import {
+  type CSSProperties,
+  type ReactNode,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type { Key } from "react-aria-components";
 import { Autocomplete, useFilter } from "react-aria-components/Autocomplete";
 import { Dialog } from "react-aria-components/Dialog";
 import type { Selection } from "react-aria-components/Menu";
 import { tv } from "tailwind-variants/lite";
+import { Button } from "./button";
 import { ICON_SEARCH } from "./icons";
 import { ListItem } from "./list-item";
 import {
@@ -149,6 +156,7 @@ export function ListPopoverContent({
     [selectedKeys, inner],
   );
   const [tab, setTab] = useState<ListPopoverTab>(defaultTab);
+  const searchRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const { contains } = useFilter({ sensitivity: "base" });
 
@@ -188,7 +196,12 @@ export function ListPopoverContent({
       selectionMode="multiple"
       selectedKeys={selected}
       onSelectionChange={change}
-      renderEmptyState={() => <PopoverEmpty>{emptyLabel}</PopoverEmpty>}
+      renderEmptyState={() => (
+        <PopoverEmpty
+          title={emptyLabel}
+          description={query ? "Try a different query" : null}
+        />
+      )}
     >
       {(it) => (
         <ListItem
@@ -243,6 +256,9 @@ export function ListPopoverContent({
         <Autocomplete inputValue={query} onInputChange={setQuery}>
           <div className={t.header()}>
             <TextField
+              ref={searchRef}
+              value={query}
+              onChange={setQuery}
               size={FIELD[size]}
               label={searchLabel}
               isLabelHidden
@@ -255,6 +271,20 @@ export function ListPopoverContent({
         </Autocomplete>
       ) : (
         body
+      )}
+      {isSearchable && query && shown.length === 0 && (
+        <div className="flex justify-center">
+          <Button
+            variant="ghost"
+            size="28"
+            onPress={() => {
+              setQuery("");
+              searchRef.current?.focus();
+            }}
+          >
+            Clear search
+          </Button>
+        </div>
       )}
       {hasFooter && (
         <PopoverFooter>

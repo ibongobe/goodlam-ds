@@ -7,10 +7,11 @@ import { type ReactNode, useEffect, useRef } from "react";
 export const VARIANTS: ButtonVariant[] = [
   "accent",
   "primary",
+  "tinted",
   "secondary",
-  "outline",
-  "danger",
   "ghost",
+  "danger",
+  "danger-tinted",
 ];
 export const SIZES: ButtonSize[] = ["48", "44", "40", "36", "32", "28"];
 export const STATES = [

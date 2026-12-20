@@ -169,7 +169,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
     "get_anti_slop",
     {
       description:
-        "Return the token-level anti-slop catalog, or one rule by id. Rules with status proposal are not binding.",
+        "Return UI review scenarios and token constraints, or one rule by id. Rules with status proposal are not binding.",
       inputSchema: z.object({
         id: z.string().optional(),
       }),
@@ -252,6 +252,9 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
     },
     async () =>
       jsonResult({
+        patterns: Object.keys(catalog.componentRules).filter(
+          (id) => !findComponent(catalog, id),
+        ),
         components: listComponentIds(catalog).map((id) => {
           const c = findComponent(catalog, id) as
             | Record<string, unknown>
@@ -260,6 +263,11 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
             id,
             name: c?.name,
             status: c?.status,
+            implementation: c?.import ? "available" : "unavailable",
+            designApproval: c?.status === "accepted" ? "approved" : "pending",
+            stylesJson: catalog.componentStyles[id]
+              ? `packages/spec/examples/component-styles/${id}.styles.json`
+              : null,
             import: c?.import,
             rulesMarkdown: catalog.componentRulesMd[id]
               ? `packages/spec/rules/${id}.rules.md`
@@ -276,7 +284,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
     "check_violations",
     {
       description:
-        "Check current component tokens, and an optional proposed alias or raw value, against accepted anti-slop and layering rules (components alias base or role; scenarios use components or role, never base). With `group`, check a button group against the STRICT rules in component-rules/button.rules.json (one emphasis per group, emphasis companions, single supporting style, same size, gap token by size, one danger, one loading). Icon-only buttons are allowed. With `textField`, check a TextField against the STRICT rules in component-rules/text-field.rules.json (designed sizes 48-28, icon size follows text, same size in a form row). Buttons in `group` may pass iconSize (button-icon-size-follows-text). With `formLayout`, check the gaps of a vertical form (16 px between inputs and text, form.gap.vertical), a horizontal row (input + button: button group gap; input + text: at least 16 px), the actions and section gaps (32 px) and the row alignment (button to the field box, STRICT). With `component`, check a primitive (Label, Badge, Checkbox, Radio, Switch, Avatar, AvatarGroup) against its STRICT rules: designed variant values, no style overrides, group item limits. Does not invent a fix.",
+        "Check current component tokens, and an optional proposed alias or raw value, against accepted anti-slop and layering rules (components alias base or role; scenarios use components or role, never base). With `group`, check a button group against the STRICT rules in component-rules/button.rules.json (one emphasis per group, emphasis companions, single supporting style, same size, gap token by size, one danger, one loading). Icon-only buttons are allowed. With `textField`, check a TextField against the STRICT rules in component-rules/text-field.rules.json (designed sizes 48-28, icon size follows text, same size in a form row). Buttons in `group` may pass iconSize (button-icon-size-follows-text). With `formLayout`, check the gaps of a vertical form (8 px between inputs and text, form.gap.vertical), a horizontal row (input + button: button group gap; input + text: at least 16 px), the actions and section gaps (32 px) and the row alignment (button to the field box, STRICT). With `component`, check a primitive (Label, Badge, Checkbox, Radio, Switch, Avatar, AvatarGroup) against its STRICT rules: designed variant values, no style overrides, group item limits. Does not invent a fix.",
       inputSchema: z.object({
         tokenPath: z.string().optional(),
         alias: z
@@ -303,7 +311,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
                   variant: z
                     .string()
                     .describe(
-                      "primary, accent, secondary, outline, danger, or ghost",
+                      "accent, primary, tinted, secondary, ghost, danger, or danger-tinted",
                     ),
                   size: z.string().describe("48, 44, 40, 36, 32, or 28"),
                   state: z
@@ -433,7 +441,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
             id: z
               .string()
               .describe(
-                "Component id, for example label, badge, checkbox, radio, switch, avatar, avatar-group, hotkey, list-item, popover, select, multiselect, tabs",
+                "Component id, for example label, badge, checkbox, radio, switch, avatar, avatar-group, hotkey, list-item, popover, select, multiselect, tabs, tooltip, card, list, motion",
               ),
             props: z
               .record(

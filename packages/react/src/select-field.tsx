@@ -4,7 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { tv } from "tailwind-variants/lite";
 import { ICON_CHEVRON_DOWN } from "./icons";
 import type { PopoverSize } from "./popover";
-import type { TextFieldSize } from "./text-field";
+import type { LabelPlacement, TextFieldSize } from "./text-field";
 
 /**
  * Shared trigger visuals of Select and Multiselect (t73u). Every visual value
@@ -62,6 +62,15 @@ export const selectField = tv({
     popover: "",
   },
   variants: {
+    labelPlacement: {
+      top: {},
+      "inline-end": {
+        root: "flex-row flex-wrap items-center",
+        field: "order-1 min-w-0 flex-1",
+        label: "order-2",
+        helper: "order-3 basis-full",
+      },
+    },
     hideLabel: { true: { label: "sr-only" } },
     skeleton: {
       true: {
@@ -125,6 +134,8 @@ export interface SelectFieldProps {
   style?: CSSProperties;
   /** Visible label (the Goodlam Label). Without it pass aria-label. */
   label?: ReactNode;
+  /** Label above the field, or inline at the end of the field row. Default top. */
+  labelPlacement?: LabelPlacement;
   /** One gray line under the label. */
   labelDescription?: ReactNode;
   /** Hide the label visually and keep it for assistive tech. */

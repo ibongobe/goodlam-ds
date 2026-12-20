@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schemas/component-styles.schema.json",
+  "componentId": "label",
+  "themes": ["light", "dark"],
+  "summary": "Label animates the title and description color when the field is disabled, with {motion.duration.fast} and {motion.easing.standard}. It does not move. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+  "variants": {
+    "showDescription": ["true", "false"]
+  },
+  "sizes": [],
+  "states": ["default", "disabled"],
+  "tokens": {
+    "label.gap": {
+      "type": "dimension",
+      "light": "{size.2}"
+    },
+    "label.font.family": {
+      "type": "fontFamily",
+      "light": "{typography.font.family.sans}"
+    },
+    "label.title.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-secondary}"
+    },
+    "label.title.font.weight": {
+      "type": "fontWeight",
+      "light": "{font.weight.medium}"
+    },
+    "label.title.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-secondary}"
+    },
+    "label.title.color.default": {
+      "type": "color",
+      "light": "{fg.color.default}"
+    },
+    "label.title.color.disabled": {
+      "type": "color",
+      "light": "{color.neutral.300}",
+      "dark": "{color.neutral.600}"
+    },
+    "label.description.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "label.description.font.weight": {
+      "type": "fontWeight",
+      "light": "{font.weight.regular}"
+    },
+    "label.description.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-small}"
+    },
+    "label.description.color.default": {
+      "type": "color",
+      "light": "{fg.color.secondary}"
+    },
+    "label.description.color.disabled": {
+      "type": "color",
+      "light": "{color.neutral.300}",
+      "dark": "{color.neutral.600}"
+    },
+    "label.transition.duration": {
+      "type": "duration",
+      "light": "{motion.duration.fast}"
+    },
+    "label.transition.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.standard}"
+    }
+  },
+  "motion": {
+    "summary": "Label animates the title and description color when the field is disabled, with {motion.duration.fast} and {motion.easing.standard}. It does not move. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": [],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "state",
+        "properties": ["color"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant color."
+      }
+    ]
+  }
+}

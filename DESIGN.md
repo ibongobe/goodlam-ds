@@ -28,7 +28,7 @@ A `typography` layer holds the type scale (size, line height, gap, tracking; onl
 - `brand.color.default` — the user-editable brand, by default Aqua (`{color.aqua.500}`, `#00a3b2`).
 - `fixed.color.dark` / `fixed.color.light` — colors that do not change with the theme or mode (`{color.neutral.1000}` / `{color.neutral.0}`).
 - `control.*`, `state-layer.*` — shared control metrics and state-layer opacities.
-- Brand (primary) buttons: the label, icons and spinner use `fixed.color.light` (fixed white) in every theme and in the shown states (Evgeny, t57u). This replaces the automatic black/white on-brand choice for brand buttons. Trade-off accepted by Evgeny: white on Aqua 500 is 3.05:1, below AA 4.5:1 for normal text. Disabled and skeleton keep the shared disabled colors.
+- Primary buttons use fg.color.on-brand for active labels, icons and spinners. Verify at least 4.5:1 for text in default, hover and pressed states.
 - Font family, weight and size aliases (`typography.font.*`) and the composite text styles (`typography.style.<role>.<weight>`) live in the **typography** layer, not in role.
 
 Renamed in t54u: `background.color.*` → `bg.color.*`, `text.color.*` → `fg.color.*`, `text.font.*` → `typography.font.*`, `text.style.*` → `typography.style.*` (CSS `--gd-background-color-*` → `--gd-bg-color-*`, and so on).

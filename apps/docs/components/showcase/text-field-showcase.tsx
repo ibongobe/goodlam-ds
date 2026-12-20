@@ -36,7 +36,14 @@ type DemoField = {
   notes?: string;
 };
 type DemoRowButton = {
-  variant: "accent" | "primary" | "secondary" | "outline" | "danger" | "ghost";
+  variant:
+    | "accent"
+    | "primary"
+    | "tinted"
+    | "secondary"
+    | "ghost"
+    | "danger"
+    | "danger-tinted";
   size: string;
   label?: string;
   shape?: "pill" | "rounded";
@@ -77,7 +84,7 @@ export const STATES: FieldState[] = [
   "danger",
 ];
 
-/** Which states come from Evgeny's Figma sample (node 91:14376). */
+/** Which states come from the Figma sample (node 91:14376). */
 const SOURCED: Record<FieldState, boolean> = {
   default: true,
   hover: false,
@@ -313,13 +320,13 @@ const PROPS: Array<[string, string, string, string]> = [
     "isClearable",
     "boolean",
     "true",
-    'Clear (x): a plain <button type="button" aria-label="Clear"> shown when filled and focused or hovered; 14 px light gray circle in a 24 × 24 px hit area; returns focus to the input (t59u, t60u).',
+    'Clear (x): a plain <button type="button" aria-label="Clear"> shown when filled and focused or hovered; 14 px light gray circle in a 24 × 24 px hit area; returns focus to the input.',
   ],
   [
     "size",
     '"48" | "44" | "40" | "36" | "32" | "28"',
     '"40"',
-    "Same heights as Button (t59u). Padding, text, icon and radius follow the size table.",
+    "Same heights as Button. Padding, text, icon and radius follow the size table.",
   ],
   [
     "aria-label",
@@ -367,18 +374,6 @@ export function TextFieldShowcase() {
   return (
     <>
       <ShowcaseSection>
-        <p className="mb-4 text-sm" style={muted}>
-          The real <code>@goodlam/react</code> TextField (React Aria Components
-          + tailwind-variants), styled only by <code>--gd-text-field-*</code>{" "}
-          variables generated from the JSON tokens. Source: Evgeny&apos;s Figma
-          sample (default and focused field) and his t59u feedback (Inter, 13 px
-          body text, page-colored fill in light, clear button, slots, Button
-          sizes) and t60u (13 px label, 24 px clear hit area, icon after
-          separate from slot after, light gray clear button); Figma component
-          set TextField with 6 sizes × 7 states × 2 contents. Use the Theme and
-          Mode switchers above for light, dark and high contrast. Component
-          status: placeholder (waiting for approval).
-        </p>
         <div className="grid max-w-[560px] gap-6 sm:grid-cols-2">
           <TextField
             label="Website"
@@ -457,8 +452,8 @@ export function TextFieldShowcase() {
       <ShowcaseSection title="Rules">
         <p id="rules" className="mb-4 text-sm" style={muted}>
           STRICT rules fail MCP <code>check_violations</code> (input{" "}
-          <code>textField</code>). Accepted rules come from Evgeny (t57u, t59u,
-          t60u); the rest are proposals for review.
+          <code>textField</code>). Accepted rules come from (, , ); the rest are
+          proposals for review.
         </p>
         <div className="space-y-6">
           {rules.map((r) => (
@@ -470,7 +465,7 @@ export function TextFieldShowcase() {
               <p className="text-sm">{r.summary}</p>
               {r.rationale ? (
                 <p className="mt-1 text-xs" style={muted}>
-                  Why: {r.rationale}
+                  {r.rationale}
                 </p>
               ) : null}
               <div className="mt-3 grid gap-3 md:grid-cols-2">
@@ -536,7 +531,7 @@ export function TextFieldShowcase() {
 
       <ShowcaseSection title="Sizes">
         <p className="mb-4 text-sm" style={muted}>
-          Same heights as Button (t59u). {sizeScale.textToIcon.rule} Each row:
+          Same heights as Button. {sizeScale.textToIcon.rule} Each row:
           placeholder, filled and focused (the clear button shows), and a{" "}
           <code>shape=&quot;rounded&quot;</code> Button of the same size.
         </p>
@@ -675,10 +670,10 @@ export function TextFieldShowcase() {
           {STATES.length} states × 2 contents = {STATES.length * 2} fields,
           matching the Figma TextField set. Hover and focus are static copies of
           the live states (the data-* attributes RAC sets); every field is
-          interactive. Filled fields in hover and focus show the clear button
-          (t59u). <Badge tone="ok">sample</Badge> states come from the Figma
-          sample; <Badge tone="warn">derived</Badge> states follow Button
-          conventions and wait for review.
+          interactive. Filled fields in hover and focus show the clear button .{" "}
+          <Badge tone="ok">sample</Badge> states come from the Figma sample;{" "}
+          <Badge tone="warn">derived</Badge> states follow Button conventions
+          and wait for review.
         </p>
         <div className="overflow-x-auto">
           <table className="text-xs">

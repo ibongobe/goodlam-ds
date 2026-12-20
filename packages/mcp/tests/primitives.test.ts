@@ -42,14 +42,13 @@ describe.each(PRIMITIVES)("%s (primitives)", (id) => {
     expect(result.api?.id).toBe(id);
   });
 
-  it("has the theme-level high contrast rule and the motion rule", () => {
+  it("has the motion rule and no high-contrast rule", () => {
     const result = getComponentRules(catalog, id);
     if (result.stop) throw new Error("stop");
-    expect(result.rulesMarkdown).toContain(
-      "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
-    );
-    expect(result.rulesMarkdown).toContain(`\`${id}-high-contrast\``);
+    expect(result.rulesMarkdown).toContain("prefers-reduced-motion");
+    expect(result.rulesMarkdown).not.toContain("high-contrast");
     expect(result.rulesMarkdown).toContain(`\`${id}-motion-tokens\``);
+    expect(result.stylesJson?.componentId).toBe(id);
   });
 
   it("component tokens alias base, role or typography (or a documented component)", () => {

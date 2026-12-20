@@ -1,8 +1,4 @@
-import {
-  breakpointTokens,
-  intakeReport,
-  tokensManifest,
-} from "@/lib/showcase-data";
+import { breakpointTokens, tokensManifest } from "@/lib/showcase-data";
 import { Badge, ShowcaseSection, TokenFlags } from "./ui";
 
 const ROLE_SWATCHES = [
@@ -29,10 +25,8 @@ export function ModesShowcase() {
         className="mb-4 text-sm"
         style={{ color: "var(--gd-fg-color-secondary)" }}
       >
-        Theme and mode are independent axes. Right now mode is base |
-        high-contrast. Inclusive modes can be added on this same axis later
-        without breaking light/dark. The toolbar switches apply to the whole
-        showcase.
+        v1 uses two themes, light and dark. The sidebar theme toggle switches
+        the whole showcase.
       </p>
       <ShowcaseSection title="Axes from the manifest">
         <ul className="space-y-2 text-sm">
@@ -69,9 +63,9 @@ export function ModesShowcase() {
           className="mb-3 text-sm"
           style={{ color: "var(--gd-fg-color-secondary)" }}
         >
-          Tailwind default min-widths, approved in t18u/t19u. Tokens are
-          breakpoint.sm–2xl and also emitted as Tailwind @theme --breakpoint-*.
-          Typography roles only switch at md and lg.
+          Tailwind default min-widths. Tokens are breakpoint.sm–2xl and also
+          emitted as Tailwind @theme --breakpoint-*. Typography roles only
+          switch at md and lg.
         </p>
         <div className="space-y-2">
           {breakpointTokens().map((item) => (
@@ -90,19 +84,21 @@ export function ModesShowcase() {
       <ShowcaseSection title="Combination status">
         <ul className="space-y-2 text-sm">
           {Object.entries(themes).flatMap(([theme, modes]) =>
-            Object.entries(modes).map(([mode, block]) => (
-              <li key={`${theme}-${mode}`}>
-                <span className="font-medium">
-                  {theme} / {mode}
-                </span>{" "}
-                <Badge tone={block.status === "draft" ? "warn" : "ok"}>
-                  {block.status ?? "—"}
-                </Badge>
-                <div style={{ color: "var(--gd-fg-color-secondary)" }}>
-                  {block.description}
-                </div>
-              </li>
-            )),
+            Object.entries(modes)
+              .filter(([mode]) => mode === "base")
+              .map(([mode, block]) => (
+                <li key={`${theme}-${mode}`}>
+                  <span className="font-medium">
+                    {theme} / {mode}
+                  </span>{" "}
+                  <Badge tone={block.status === "draft" ? "warn" : "ok"}>
+                    {block.status ?? "—"}
+                  </Badge>
+                  <div style={{ color: "var(--gd-fg-color-secondary)" }}>
+                    {block.description}
+                  </div>
+                </li>
+              )),
           )}
         </ul>
       </ShowcaseSection>
@@ -128,21 +124,6 @@ export function ModesShowcase() {
             </div>
           ))}
         </div>
-      </ShowcaseSection>
-      <ShowcaseSection title="How high contrast is built">
-        <p
-          className="mb-2 text-sm"
-          style={{ color: "var(--gd-fg-color-secondary)" }}
-        >
-          Draft: the least extreme Neutral step that still meets 7:1 for primary
-          text and 4.5:1 for secondary/muted.
-        </p>
-        <pre
-          className="overflow-x-auto rounded-[var(--gd-radius-12)] p-3 text-xs"
-          style={{ background: "var(--gd-bg-color-index-2)" }}
-        >
-          {JSON.stringify(intakeReport.highContrast, null, 2)}
-        </pre>
       </ShowcaseSection>
     </div>
   );

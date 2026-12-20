@@ -4,20 +4,20 @@
     "documentType": "components",
     "version": "0.0.0",
     "status": "placeholder",
-    "notes": "Button (t34u), TextField (t57u, sizes t59u) and Textarea (t68u) are described so far, all implemented in @goodlam/react. Button type axis: accent (default), primary, secondary, outline, danger, ghost. Size axis (Button, TextField and Textarea): 48, 44, 40 (default, t47u), 36, 32, 28. Button shape axis: pill (default), rounded (t59u). Shared size dependencies: sizeScale. Placement rules for agents: packages/spec/rules/<id>.rules.md. Token binding statuses stay placeholder until Evgeny approves them one by one (t47u)."
+    "notes": "Button, TextField and Textarea are described so far, all implemented in @goodlam/react. Button type axis: accent (default), primary, secondary, outline, danger, ghost. Size axis (Button, TextField and Textarea): 48, 44, 40 (default, ), 36, 32, 28. Button shape axis: pill (default), rounded. Shared size dependencies: sizeScale. Placement rules for agents: packages/spec/rules/<id>.rules.md. Token binding statuses stay placeholder until approves them one by one."
   },
   "icons": {
     "library": "Tabler Icons",
     "package": "@tabler/icons-react",
     "dependency": "peer",
     "status": "accepted",
-    "notes": "Decision t46u (Evgeny): Tabler is the icon set. Review t76u (Evgeny, accepted): 24 px master, 1.5 px stroke; the Figma source is the \"icon\" page (node 163-6241: icon/<tabler-name> and symbol/brand-*). Code: @tabler/icons-react (MIT), imported one icon at a time from the per-icon subpath (@tabler/icons-react/icons/IconX) with stroke 1.5; Figma: instances of the icon page components. The DS glyphs (chevrons, check, search, clear x) are Tabler; @tabler/icons-react is a peer dependency of @goodlam/react (not bundled). Icon size tokens stay 16 / 18 / 20 (and 24). Accepted (Evgeny, t74u): the stroke scales with the icon, 1.5 at 24, 1.125 at 18, 1 at 16 (the Figma masters are outlined with Scale constraints). Symbols (symbol/*) are never recolored. Rules: packages/spec/rules/icons.rules.md."
+    "notes": "Decision : Tabler is the icon set. Review (, accepted): 24 px master, 1.5 px stroke; the Figma source is the \"icon\" page (node 163-6241: icon/<tabler-name> and symbol/brand-*). Code: @tabler/icons-react (MIT), imported one icon at a time from the per-icon subpath (@tabler/icons-react/icons/IconX) with stroke 1.5; Figma: instances of the icon page components. The DS glyphs (chevrons, check, search, clear x) are Tabler; @tabler/icons-react is a peer dependency of @goodlam/react (not bundled). Icon size tokens stay 16 / 18 / 20 (and 24). Accepted (, ): the stroke scales with the icon, 1.5 at 24, 1.125 at 18, 1 at 16 (the Figma masters are outlined with Scale constraints). Symbols (symbol/*) are never recolored. Rules: packages/spec/rules/icons.rules.md."
   },
   "sizeScale": {
     "status": "accepted",
-    "notes": "Shared size dependencies (t59u, t60u): component size -> text -> icon -> padding -> radius. Stated by Evgeny: body text is 13 px, 13 px text pairs with an 18 px icon, TextField uses the Button heights, Button shape=rounded uses the TextField radii (and may be used anywhere), the label is 13 px (body-secondary), the icon sits about 8 px from the label at size 40. Evgeny accepted the derived icon pairs (11 -> 16, 15 -> 20), paddings and radii (t60u). Still derived: the other text steps and line heights, the gap at sizes other than 40. pnpm validate checks button.size.* and text-field.size.* tokens against this table. Textarea (t68u): the same row values as TextField; its block padding equals the TextField inline padding (textArea.paddingBlock).",
+    "notes": "Shared size dependencies: component size -> text -> icon -> padding -> radius. Stated by: body text is 13 px, 13 px text pairs with an 18 px icon, TextField uses the Button heights, Button shape=rounded uses the TextField radii (and may be used anywhere), the label is 13 px (body-secondary), the icon sits about 8 px from the label at size 40. accepted the derived icon pairs (11 -> 16, 15 -> 20), paddings and radii. Still derived: the other text steps and line heights, the gap at sizes other than 40. pnpm validate checks button.size.* and text-field.size.* tokens against this table. Textarea: the same row values as TextField; its block padding equals the TextField inline padding (textArea.paddingBlock).",
     "textToIcon": {
-      "rule": "13 px text pairs with an 18 px icon (Evgeny, t59u). Other text sizes keep the 18/13 ratio, rounded to the 2 px grid.",
+      "rule": "13 px text pairs with an 18 px icon (, ). Other text sizes keep the 18/13 ratio, rounded to the 2 px grid.",
       "pairs": {
         "11": 16,
         "13": 18,
@@ -176,19 +176,19 @@
         }
       }
     },
-    "iconLabelGapRule": "Effective icon-to-label distance in a Button = gap + label inset. Evgeny t60u: about 8 px at size 40 (was 14). Other sizes keep the old ratio (8/14) on the 2 px grid. 40 is accepted; the rest wait for review.",
+    "iconLabelGapRule": "Effective icon-to-label distance in a Button = gap + label inset.: about 8 px at size 40 (was 14). Other sizes keep the old ratio (8/14) on the 2 px grid. 40 is accepted; the rest.",
     "label": {
       "typography": "body-secondary",
       "fontSize": 13,
       "lineHeight": 20,
       "status": "accepted",
-      "note": "Label is 13/20 at every size (Evgeny t60u); the helper stays 11/18."
+      "note": "Label is 13/20 at every size ; the helper stays 11/18."
     },
     "clear": {
       "size": 14,
       "hitSize": 24,
       "status": "accepted",
-      "note": "Visible circle 14 px, invisible hit area 24 x 24 (Evgeny t60u)."
+      "note": "Visible circle 14 px, invisible hit area 24 x 24 ."
     }
   },
   "components": [
@@ -196,7 +196,7 @@
       "id": "button",
       "name": "Button",
       "status": "placeholder",
-      "notes": "Implemented in @goodlam/react (t34u): RAC Button + tailwind-variants, styled only by --gd-button-* variables through local --b-* custom properties. Hover and pressed use the shared state-layer overlay (rules.state-layer-overlay); focus-visible is the double ring; isPending = Figma Loading (animated gradient spinner, label hidden with width kept, aria-busy); isSkeleton = Figma Skeleton (disabled, aria-hidden). The Figma spinner stays static; the gradient spinner is code-only. Placement rules for agents: packages/spec/rules/button.rules.md (machine mirror: component-rules/button.rules.json). Icon-to-label distance (t60u): gap + label inset, about 8 px at size 40 (components.json sizeScale.sizes.N.button.iconLabelGap).",
+      "notes": "Implemented in @goodlam/react: RAC Button + tailwind-variants, styled only by --gd-button-* variables through local --b-* custom properties. Hover and pressed use the shared state-layer overlay (rules.state-layer-overlay); focus-visible is the double ring; isPending = Figma Loading (animated gradient spinner, label hidden with width kept, aria-busy); isSkeleton = Figma Skeleton (disabled, aria-hidden). The Figma spinner stays static; the gradient spinner is code-only. Placement rules for agents: packages/spec/rules/button.rules.md (machine mirror: component-rules/button.rules.json). Icon-to-label distance: gap + label inset, about 8 px at size 40 (components.json sizeScale.sizes.N.button.iconLabelGap).",
       "package": "@goodlam/react",
       "exportName": "Button",
       "import": "@goodlam/react/button",
@@ -247,28 +247,29 @@
       "variants": {
         "variant": {
           "values": [
-            "primary",
             "accent",
+            "primary",
+            "tinted",
             "secondary",
-            "outline",
+            "ghost",
             "danger",
-            "ghost"
+            "danger-tinted"
           ],
           "default": "accent",
           "status": "placeholder",
-          "notes": "Types added in t32u/t33u from Evgeny's frame 36:6459: primary (brand), secondary, outline (bordered), danger (renamed from destructive in t34u), ghost. Accent is the black/white button. Figma axis name: Type."
+          "notes": "accent is the neutral dark primary. primary is the Aqua brand CTA. tinted is the translucent supporting fill. secondary is the bordered button. ghost is transparent. danger is solid red. danger-tinted is the translucent red."
         },
         "size": {
           "values": ["48", "44", "40", "36", "32", "28"],
           "default": "40",
           "status": "accepted",
-          "notes": "Heights in px. 36 and 44 were added to the size scale (t27u). Text, icon and radius per size follow sizeScale (t59u): 48/44 body-primary 15/22 + 20 px icon, 40/36/32 body-secondary 13/20 + 18 px icon, 28 body-small 11/18 + 16 px icon. Paddings and gaps follow the height and did not change."
+          "notes": "Heights in px. 36 and 44 were added to the size scale. Text, icon and radius per size follow sizeScale: 48/44 body-primary 15/22 + 20 px icon, 40/36/32 body-secondary 13/20 + 18 px icon, 28 body-small 11/18 + 16 px icon. Paddings and gaps follow the height and did not change."
         },
         "shape": {
           "values": ["pill", "rounded"],
           "default": "pill",
           "status": "placeholder",
-          "notes": "t59u (Evgeny): a button that is not fully rounded, with the same radii as TextField at each size, so buttons and inputs line up. pill = button.size.N.pill.border.radius (radius.full, same as button.border.radius); rounded = button.size.N.rounded.border.radius. Figma property: Shape."
+          "notes": " : a button that is not fully rounded, with the same radii as TextField at each size, so buttons and inputs line up. pill = button.size.N.pill.border.radius (radius.full, same as button.border.radius); rounded = button.size.N.rounded.border.radius. Figma property: Shape."
         }
       },
       "states": [
@@ -310,7 +311,7 @@
         },
         {
           "id": "skeleton",
-          "source": "design-frame-t30u",
+          "source": "design-frame-",
           "description": "Placeholder while content loads: disabled-colored pill with invisible label and icons. No shimmer in the design.",
           "prop": "isSkeleton"
         }
@@ -1146,6 +1147,130 @@
         {
           "part": "root",
           "variant": {
+            "variant": "tinted"
+          },
+          "state": "default",
+          "property": "background",
+          "token": "{button.tinted.background.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "tinted"
+          },
+          "state": "default",
+          "property": "color",
+          "token": "{button.tinted.foreground.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "tinted"
+          },
+          "state": "hovered",
+          "property": "background",
+          "token": "{button.tinted.state-layer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "tinted"
+          },
+          "state": "hovered",
+          "property": "opacity",
+          "token": "{button.tinted.state-layer.opacity.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "tinted"
+          },
+          "state": "pressed",
+          "property": "background",
+          "token": "{button.tinted.state-layer.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "state-layer",
+          "variant": {
+            "variant": "tinted"
+          },
+          "state": "pressed",
+          "property": "opacity",
+          "token": "{button.tinted.state-layer.opacity.pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "tinted"
+          },
+          "state": "disabled",
+          "property": "background",
+          "token": "{button.tinted.background.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "tinted"
+          },
+          "state": "disabled",
+          "property": "color",
+          "token": "{button.tinted.foreground.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "tinted"
+          },
+          "state": "skeleton",
+          "property": "background",
+          "token": "{button.tinted.background.color.skeleton}",
+          "status": "placeholder",
+          "notes": "Label and icons invisible; space kept."
+        },
+        {
+          "part": "spinner",
+          "variant": {
+            "variant": "tinted"
+          },
+          "state": "pending",
+          "property": "color",
+          "token": "{button.tinted.spinner.color.default}",
+          "status": "placeholder",
+          "notes": "Static in Figma; gradient spinner in code."
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "tinted"
+          },
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{button.tinted.focus.ring.inner.color}",
+          "status": "placeholder",
+          "notes": "Inner ring; width {button.tinted.focus.ring.inner.width}."
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "tinted"
+          },
+          "state": "focus-visible",
+          "property": "box-shadow",
+          "token": "{button.tinted.focus.ring.outer.color}",
+          "status": "placeholder",
+          "notes": "Outer ring; width {button.tinted.focus.ring.outer.width}."
+        },
+        {
+          "part": "root",
+          "variant": {
             "variant": "secondary"
           },
           "state": "default",
@@ -1161,6 +1286,76 @@
           "state": "default",
           "property": "color",
           "token": "{button.secondary.foreground.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "default",
+          "property": "border-color",
+          "token": "{button.secondary.border.color.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "default",
+          "property": "border-width",
+          "token": "{button.secondary.border.width.default}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "hovered",
+          "property": "border-color",
+          "token": "{button.secondary.border.color.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "pressed",
+          "property": "border-color",
+          "token": "{button.secondary.border.color.pressed}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "disabled",
+          "property": "border-color",
+          "token": "{button.secondary.border.color.disabled}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "hovered",
+          "property": "color",
+          "token": "{button.secondary.foreground.color.hover}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "secondary"
+          },
+          "state": "pressed",
+          "property": "color",
+          "token": "{button.secondary.foreground.color.pressed}",
           "status": "placeholder"
         },
         {
@@ -1201,16 +1396,6 @@
           "state": "pressed",
           "property": "opacity",
           "token": "{button.secondary.state-layer.opacity.pressed}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "secondary"
-          },
-          "state": "disabled",
-          "property": "background",
-          "token": "{button.secondary.background.color.disabled}",
           "status": "placeholder"
         },
         {
@@ -1270,195 +1455,11 @@
         {
           "part": "root",
           "variant": {
-            "variant": "outline"
-          },
-          "state": "default",
-          "property": "background",
-          "token": "{button.outline.background.color.default}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "outline"
-          },
-          "state": "default",
-          "property": "color",
-          "token": "{button.outline.foreground.color.default}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "outline"
-          },
-          "state": "default",
-          "property": "border-color",
-          "token": "{button.outline.border.color.default}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "outline"
-          },
-          "state": "default",
-          "property": "border-width",
-          "token": "{button.outline.border.width.default}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "outline"
-          },
-          "state": "hovered",
-          "property": "border-color",
-          "token": "{button.outline.border.color.hover}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "outline"
-          },
-          "state": "pressed",
-          "property": "border-color",
-          "token": "{button.outline.border.color.pressed}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "outline"
-          },
-          "state": "disabled",
-          "property": "border-color",
-          "token": "{button.outline.border.color.disabled}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "outline"
-          },
-          "state": "hovered",
-          "property": "color",
-          "token": "{button.outline.foreground.color.hover}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "outline"
-          },
-          "state": "pressed",
-          "property": "color",
-          "token": "{button.outline.foreground.color.pressed}",
-          "status": "placeholder"
-        },
-        {
-          "part": "state-layer",
-          "variant": {
-            "variant": "outline"
-          },
-          "state": "hovered",
-          "property": "background",
-          "token": "{button.outline.state-layer.color}",
-          "status": "placeholder"
-        },
-        {
-          "part": "state-layer",
-          "variant": {
-            "variant": "outline"
-          },
-          "state": "hovered",
-          "property": "opacity",
-          "token": "{button.outline.state-layer.opacity.hover}",
-          "status": "placeholder"
-        },
-        {
-          "part": "state-layer",
-          "variant": {
-            "variant": "outline"
-          },
-          "state": "pressed",
-          "property": "background",
-          "token": "{button.outline.state-layer.color}",
-          "status": "placeholder"
-        },
-        {
-          "part": "state-layer",
-          "variant": {
-            "variant": "outline"
-          },
-          "state": "pressed",
-          "property": "opacity",
-          "token": "{button.outline.state-layer.opacity.pressed}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "outline"
-          },
-          "state": "disabled",
-          "property": "color",
-          "token": "{button.outline.foreground.color.disabled}",
-          "status": "placeholder"
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "outline"
-          },
-          "state": "skeleton",
-          "property": "background",
-          "token": "{button.outline.background.color.skeleton}",
-          "status": "placeholder",
-          "notes": "Label and icons invisible; space kept."
-        },
-        {
-          "part": "spinner",
-          "variant": {
-            "variant": "outline"
-          },
-          "state": "pending",
-          "property": "color",
-          "token": "{button.outline.spinner.color.default}",
-          "status": "placeholder",
-          "notes": "Static in Figma; gradient spinner in code."
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "outline"
-          },
-          "state": "focus-visible",
-          "property": "box-shadow",
-          "token": "{button.outline.focus.ring.inner.color}",
-          "status": "placeholder",
-          "notes": "Inner ring; width {button.outline.focus.ring.inner.width}."
-        },
-        {
-          "part": "root",
-          "variant": {
-            "variant": "outline"
-          },
-          "state": "focus-visible",
-          "property": "box-shadow",
-          "token": "{button.outline.focus.ring.outer.color}",
-          "status": "placeholder",
-          "notes": "Outer ring; width {button.outline.focus.ring.outer.width}."
-        },
-        {
-          "part": "root",
-          "variant": {
             "variant": "danger"
           },
           "state": "default",
           "property": "background",
-          "token": "{button.danger.background.color.default}",
+          "token": "{button.danger-tinted.background.color.default}",
           "status": "placeholder"
         },
         {
@@ -1468,7 +1469,7 @@
           },
           "state": "default",
           "property": "color",
-          "token": "{button.danger.foreground.color.default}",
+          "token": "{button.danger-tinted.foreground.color.default}",
           "status": "placeholder"
         },
         {
@@ -1478,7 +1479,7 @@
           },
           "state": "hovered",
           "property": "background",
-          "token": "{button.danger.state-layer.color}",
+          "token": "{button.danger-tinted.state-layer.color}",
           "status": "placeholder"
         },
         {
@@ -1488,7 +1489,7 @@
           },
           "state": "hovered",
           "property": "opacity",
-          "token": "{button.danger.state-layer.opacity.hover}",
+          "token": "{button.danger-tinted.state-layer.opacity.hover}",
           "status": "placeholder"
         },
         {
@@ -1498,7 +1499,7 @@
           },
           "state": "pressed",
           "property": "background",
-          "token": "{button.danger.state-layer.color}",
+          "token": "{button.danger-tinted.state-layer.color}",
           "status": "placeholder"
         },
         {
@@ -1508,7 +1509,7 @@
           },
           "state": "pressed",
           "property": "opacity",
-          "token": "{button.danger.state-layer.opacity.pressed}",
+          "token": "{button.danger-tinted.state-layer.opacity.pressed}",
           "status": "placeholder"
         },
         {
@@ -1518,7 +1519,7 @@
           },
           "state": "disabled",
           "property": "background",
-          "token": "{button.danger.background.color.disabled}",
+          "token": "{button.danger-tinted.background.color.disabled}",
           "status": "placeholder"
         },
         {
@@ -1528,7 +1529,7 @@
           },
           "state": "disabled",
           "property": "color",
-          "token": "{button.danger.foreground.color.disabled}",
+          "token": "{button.danger-tinted.foreground.color.disabled}",
           "status": "placeholder"
         },
         {
@@ -1538,7 +1539,7 @@
           },
           "state": "skeleton",
           "property": "background",
-          "token": "{button.danger.background.color.skeleton}",
+          "token": "{button.danger-tinted.background.color.skeleton}",
           "status": "placeholder",
           "notes": "Label and icons invisible; space kept."
         },
@@ -1549,7 +1550,7 @@
           },
           "state": "pending",
           "property": "color",
-          "token": "{button.danger.spinner.color.default}",
+          "token": "{button.danger-tinted.spinner.color.default}",
           "status": "placeholder",
           "notes": "Static in Figma; gradient spinner in code."
         },
@@ -1560,9 +1561,9 @@
           },
           "state": "focus-visible",
           "property": "box-shadow",
-          "token": "{button.danger.focus.ring.inner.color}",
+          "token": "{button.danger-tinted.focus.ring.inner.color}",
           "status": "placeholder",
-          "notes": "Inner ring; width {button.danger.focus.ring.inner.width}."
+          "notes": "Inner ring; width {button.danger-tinted.focus.ring.inner.width}."
         },
         {
           "part": "root",
@@ -1571,9 +1572,9 @@
           },
           "state": "focus-visible",
           "property": "box-shadow",
-          "token": "{button.danger.focus.ring.outer.color}",
+          "token": "{button.danger-tinted.focus.ring.outer.color}",
           "status": "placeholder",
-          "notes": "Outer ring; width {button.danger.focus.ring.outer.width}."
+          "notes": "Outer ring; width {button.danger-tinted.focus.ring.outer.width}."
         },
         {
           "part": "root",
@@ -1843,7 +1844,7 @@
       "id": "text-field",
       "name": "TextField",
       "status": "placeholder",
-      "notes": "Implemented in @goodlam/react: RAC TextField + Label + Group + Input + Text (description) + FieldError, plus a plain button for clear, styled only by --gd-text-field-* variables. Source: Evgeny's Figma sample (node 91:14376), his t59u feedback (Inter, 13 px body, page-color fill in light, clear button, slot before / after, Button sizes) and t60u (13 px label, 24 px clear hit area, icon after separate from slot after, element order from Figma node 111:578: icon before, slot before, input, clear, slot after, icon after; light gray clear circle). Figma component set TextField (node 104:6): Size x State x Content. Hover, loading, skeleton, disabled and danger have no source and are derived from Button conventions; they wait for review. Rules: packages/spec/rules/text-field.rules.md; form layout: packages/spec/rules/form-layout.rules.md.",
+      "notes": "Implemented in @goodlam/react: RAC TextField + Label + Group + Input + Text (description) + FieldError, plus a plain button for clear, styled only by --gd-text-field-* variables. Source: the Figma sample (node 91:14376), his feedback (Inter, 13 px body, page-color fill in light, clear button, slot before / after, Button sizes) and (13 px label, 24 px clear hit area, icon after separate from slot after, element order from Figma node 111:578: icon before, slot before, input, clear, slot after, icon after; light gray clear circle). Figma component set TextField (node 104:6): Size x State x Content. Hover, loading, skeleton, disabled and danger have no source and are derived from Button conventions; they. Rules: packages/spec/rules/text-field.rules.md; form layout: packages/spec/rules/form-layout.rules.md.",
       "package": "@goodlam/react",
       "exportName": "TextField",
       "import": "@goodlam/react/text-field",
@@ -1904,13 +1905,13 @@
         },
         {
           "id": "slot-after",
-          "description": "Slot after the clear button: any node (Figma SLOT \"[] slot after\"). Stays while loading. In Figma the slot-after visibility is off by default, like slot before (accepted, Evgeny t66u).",
+          "description": "Slot after the clear button: any node (Figma SLOT \"[] slot after\"). Stays while loading. In Figma the slot-after visibility is off by default, like slot before (accepted, ).",
           "element": "span",
           "required": false
         },
         {
           "id": "icon-after",
-          "description": "Trailing icon, the last element (decorative, Figma instance \"icon-after\", for example the arrow). Separate from slot after (Evgeny, t60u, Figma node 111:578). Replaced by the spinner while loading.",
+          "description": "Trailing icon, the last element (decorative, Figma instance \"icon-after\", for example the arrow). Separate from slot after (,, Figma node 111:578). Replaced by the spinner while loading.",
           "element": "span",
           "required": false
         },
@@ -1932,7 +1933,7 @@
           "values": ["48", "44", "40", "36", "32", "28"],
           "default": "40",
           "status": "placeholder",
-          "notes": "t59u (Evgeny): the same sizes as Button. 40 matches the sample; the other sizes follow sizeScale (derived)."
+          "notes": " : the same sizes as Button. 40 matches the sample; the other sizes follow sizeScale."
         }
       },
       "states": [
@@ -1961,13 +1962,13 @@
         },
         {
           "id": "pending",
-          "source": "derived-t57u",
+          "source": "derived-",
           "prop": "isPending",
           "description": "Figma state name: Loading. Spinner in the trailing slot, aria-busy; the field stays editable."
         },
         {
           "id": "skeleton",
-          "source": "derived-t57u",
+          "source": "derived-",
           "prop": "isSkeleton",
           "description": "Figma state name: Skeleton. Field box and label / helper bars in the skeleton fill; content invisible; disabled and aria-hidden."
         },
@@ -1979,7 +1980,7 @@
         },
         {
           "id": "clear-visible",
-          "source": "evgeny-t59u",
+          "source": "figma",
           "description": "Figma property Clear. The clear button shows when the field is filled and focused or hovered (not while disabled or skeleton)."
         }
       ],
@@ -2582,7 +2583,7 @@
       "id": "text-area",
       "name": "Textarea",
       "status": "placeholder",
-      "notes": "Implemented in @goodlam/react (t68u): the TextField, taller. RAC TextField + TextArea + Label + Group + Text (description) + FieldError, styled only by --gd-text-area-* variables. Spec from Evgeny: the TextField states (hover, focus, loading, skeleton, disabled, danger), placeholder and filled, sizes 48/44/40/36/32/28 with the TextField paddings, radius and type, label 13 and helper 11, high contrast, an adjustable height with a drag handle at the bottom-right, min and max height as props and tokens, a character counter at the right of the helper row when maxLength is set. Most tokens alias text-field.* so the two stay identical in every theme; new: height.min / height.max, padding-block, handle.*, counter.*, transition.* (motion tokens). The height range, the handle visuals, the soft limit and the keyboard step are proposals. Figma component set Textarea (node 136:1051) on its own page Textarea (136:2): Size x State x Content (84 variants) bound to text-area/* variables, with boolean properties Show label, Show helper, Show counter and Show handle and text properties Label, Placeholder, Value, Helper and Counter; the resize grip is the local component icon/resize-grip (136:6). Rules: packages/spec/rules/text-area.rules.md.",
+      "notes": "Implemented in @goodlam/react: the TextField, taller. RAC TextField + TextArea + Label + Group + Text (description) + FieldError, styled only by --gd-text-area-* variables. Spec from: the TextField states (hover, focus, loading, skeleton, disabled, danger), placeholder and filled, sizes 48/44/40/36/32/28 with the TextField paddings, radius and type, label 13 and helper 11, high contrast, an adjustable height with a drag handle at the bottom-right, min and max height as props and tokens, a character counter at the right of the helper row when maxLength is set. Most tokens alias text-field.* so the two stay identical in every theme; new: height.min / height.max, padding-block, handle.*, counter.*, transition.* (motion tokens). The height range, the handle visuals, the soft limit and the keyboard step are proposals. Figma component set Textarea (node 136:1051) on its own page Textarea (136:2): Size x State x Content (84 variants) bound to text-area/* variables, with boolean properties Show label, Show helper, Show counter and Show handle and text properties Label, Placeholder, Value, Helper and Counter; the resize grip is the local component icon/resize-grip (136:6). Rules: packages/spec/rules/text-area.rules.md.",
       "package": "@goodlam/react",
       "exportName": "TextArea",
       "import": "@goodlam/react/textarea",
@@ -2653,7 +2654,7 @@
           "values": ["48", "44", "40", "36", "32", "28"],
           "default": "40",
           "status": "placeholder",
-          "notes": "t68u (Evgeny): the same sizes as TextField and Button. The size sets text, paddings and radius; the height is set by the min / max range and the handle."
+          "notes": " : the same sizes as TextField and Button. The size sets text, paddings and radius; the height is set by the min / max range and the handle."
         }
       },
       "states": [
@@ -2700,12 +2701,12 @@
         },
         {
           "id": "exceeded",
-          "source": "evgeny-t68u",
+          "source": "figma",
           "description": "The text is longer than maxLength (soft limit): the counter turns danger and the field becomes invalid. Not reachable with isLimitEnforced."
         },
         {
           "id": "resizing",
-          "source": "derived-t68u",
+          "source": "derived-",
           "description": "The handle is dragged or focused: the grip turns text-area.handle.color.active."
         }
       ],
@@ -3332,7 +3333,7 @@
       "a11y": {
         "role": "textbox (multi-line)",
         "name": "Accessible name from the label (RAC Label, associated automatically; isLabelHidden keeps it for assistive tech), or aria-label / aria-labelledby when there is no label.",
-        "keyboard": "Native textarea editing; Tab moves focus in and out. The resize handle is a Tab stop: ArrowDown / ArrowUp change the height by one line, Home / End jump to the minimum / maximum (proposal).",
+        "keyboard": "Native textarea editing; Tab moves focus in and out. The resize handle is a Tab stop: ArrowDown / ArrowUp change the height by one line, Home / End jump to the minimum / maximum.",
         "focus": "Focus-within turns the field stroke text-area.border.color.focus; the caret uses text-area.caret.color. The focused handle draws an inset focus stroke.",
         "disabled": "isDisabled disables the native textarea and removes the handle; skeleton is disabled and aria-hidden.",
         "pending": "isPending sets aria-busy on the textarea and shows a spinner; the textarea stays editable.",
@@ -3345,7 +3346,7 @@
       "id": "label",
       "name": "Label",
       "status": "placeholder",
-      "notes": "Form field label (Evgeny, t60u/t62u): a dark 13 px title and an optional gray 11 px description under it. Used on top of fields and groups (TextField, Select, RadioGroup, CheckboxGroup); those components will be able to hide it. Implemented in @goodlam/react on RAC Label + Text slot=description, so inside a RAC field or group it is associated automatically. Figma component Label (Description boolean). Rules: packages/spec/rules/label.rules.md.",
+      "notes": "Form field label (, /): a dark 13 px title and an optional gray 11 px description under it. Used on top of fields and groups (TextField, Select, RadioGroup, CheckboxGroup); those components will be able to hide it. Implemented in @goodlam/react on RAC Label + Text slot=description, so inside a RAC field or group it is associated automatically. Figma component Label (Description boolean). Rules: packages/spec/rules/label.rules.md.",
       "package": "@goodlam/react",
       "exportName": "Label",
       "import": "@goodlam/react/label",
@@ -3380,20 +3381,20 @@
           "values": ["true", "false"],
           "default": "true",
           "status": "accepted",
-          "notes": "Evgeny (t62u): a boolean that shows or hides the description. The description renders only when it is on and description text is passed."
+          "notes": ": a boolean that shows or hides the description. The description renders only when it is on and description text is passed."
         }
       },
       "states": [
         {
           "id": "default",
-          "source": "evgeny-t62u",
+          "source": "figma",
           "description": "Dark 13 px title, gray 11 px description."
         },
         {
           "id": "disabled",
           "source": "derived-primitives",
           "prop": "isDisabled",
-          "description": "Disabled colors, used when the field it names is disabled (derived)."
+          "description": "Disabled colors, used when the field it names is disabled."
         }
       ],
       "tokenBindings": [
@@ -3496,7 +3497,7 @@
       "id": "badge",
       "name": "Badge",
       "status": "placeholder",
-      "notes": "Status or count badge (Evgeny, t62u): a rounded pill in four sizes (16, 20, 24, 28), six colors (neutral accent black as the multiselect counter, danger red, warning orange, success green, violet, blue) and two appearances: filled (solid color, white text, white bullet) and tinted (translucent tint, text in the color, solid colored bullet). Optional leading bullet. Not interactive. Figma component Badge. Rules: packages/spec/rules/badge.rules.md.",
+      "notes": "Status or count badge (, ): a rounded pill in four sizes (16, 20, 24, 28), six colors (neutral accent black as the multiselect counter, danger red, warning orange, success green, violet, blue) and two appearances: filled (solid color, white text, white bullet) and tinted (translucent tint, text in the color, solid colored bullet). Optional leading bullet. Not interactive. Figma component Badge. Rules: packages/spec/rules/badge.rules.md.",
       "package": "@goodlam/react",
       "exportName": "Badge",
       "import": "@goodlam/react/badge",
@@ -3538,31 +3539,31 @@
           ],
           "default": "neutral",
           "status": "accepted",
-          "notes": "Evgeny (t62u): neutral accent (black), danger red, warning orange, success green, violet, blue."
+          "notes": ": neutral accent (black), danger red, warning orange, success green, violet, blue."
         },
         "appearance": {
           "values": ["filled", "tinted"],
           "default": "filled",
           "status": "accepted",
-          "notes": "Evgeny (t62u): filled = solid color, white text and bullet; tinted = translucent tint, text in the color, solid colored bullet. The default (filled) is derived."
+          "notes": ": filled = solid color, white text and bullet; tinted = translucent tint, text in the color, solid colored bullet. The default (filled) is derived."
         },
         "size": {
           "values": ["16", "20", "24", "28"],
           "default": "20",
           "status": "accepted",
-          "notes": "Evgeny (t62u): sizes 16, 20, 24, 28. The default 20 is derived."
+          "notes": ": sizes 16, 20, 24, 28. The default 20 is derived."
         },
         "bullet": {
           "values": ["true", "false"],
           "default": "true",
           "status": "accepted",
-          "notes": "Evgeny (t62u): bullet toggle. Default on is derived (proposal)."
+          "notes": ": bullet toggle. Default on is derived."
         }
       },
       "states": [
         {
           "id": "default",
-          "source": "evgeny-t62u",
+          "source": "figma",
           "description": "Static. Enters with a short fade + scale (motion tokens)."
         }
       ],
@@ -4186,7 +4187,7 @@
       "id": "checkbox",
       "name": "Checkbox",
       "status": "placeholder",
-      "notes": "Checkbox and CheckboxGroup (Evgeny, t62u): states like Button (default, hover, pressed, focus-visible, disabled) × unchecked / checked / indeterminate, plus invalid. Optional text (Figma boolean Label). Sizes tied to text 11 / 13 / 15 (control 14 / 16 / 18). CheckboxGroup: the Label on top, then the items. Figma: Checkbox set and CheckboxGroup with 5 toggleable items and a slot for more. Rules: packages/spec/rules/checkbox.rules.md.",
+      "notes": "Checkbox and CheckboxGroup (, ): states like Button (default, hover, pressed, focus-visible, disabled) × unchecked / checked / indeterminate, plus invalid. Optional text (Figma boolean Label). Sizes tied to text 11 / 13 / 15 (control 14 / 16 / 18). CheckboxGroup: the Label on top, then the items. Figma: Checkbox set and CheckboxGroup with 5 toggleable items and a slot for more. Rules: packages/spec/rules/checkbox.rules.md.",
       "package": "@goodlam/react",
       "exportName": "Checkbox",
       "import": "@goodlam/react/checkbox",
@@ -4239,53 +4240,53 @@
           "values": ["11", "13", "15"],
           "default": "13",
           "status": "accepted",
-          "notes": "Evgeny (t62u): sizes tied to text 11 / 13 / 15. Control 14 / 16 / 18 and the default 13 are derived."
+          "notes": ": sizes tied to text 11 / 13 / 15. Control 14 / 16 / 18 and the default 13 are derived."
         }
       },
       "states": [
         {
           "id": "default",
-          "source": "evgeny-t62u",
-          "description": "Unselected: the TextField stroke, 1 px (Evgeny, t70u); high contrast: darker (fg.color.muted), 1.5 px."
+          "source": "figma",
+          "description": "Unselected: the TextField stroke, 1 px (, ); high contrast: darker (fg.color.muted), 1.5 px."
         },
         {
           "id": "hover",
-          "source": "evgeny-t62u",
-          "description": "Unselected: a solid fill visibly darker than the background (t71u); selected: state-layer overlay, as Button. Values derived."
+          "source": "figma",
+          "description": "Unselected: a solid fill visibly darker than the background; selected: state-layer overlay, as Button. Values derived."
         },
         {
           "id": "pressed",
-          "source": "evgeny-t62u",
-          "description": "Unselected: a darker solid fill (t71u); selected: stronger overlay. The control shrinks to 0.92 (derived)."
+          "source": "figma",
+          "description": "Unselected: a darker solid fill; selected: stronger overlay. The control shrinks to 0.92."
         },
         {
           "id": "focus-visible",
-          "source": "evgeny-t62u",
+          "source": "figma",
           "description": "Double focus ring (inner surface + outer brand), as Button."
         },
         {
           "id": "disabled",
-          "source": "evgeny-t62u",
+          "source": "figma",
           "prop": "isDisabled",
           "description": "Muted fill, border and text (values derived)."
         },
         {
           "id": "selected",
-          "source": "evgeny-t62u",
+          "source": "figma",
           "prop": "isSelected",
-          "description": "Black fill with a white mark (Evgeny reference)."
+          "description": "Black fill with a white mark ( reference)."
         },
         {
           "id": "indeterminate",
-          "source": "evgeny-t62u",
+          "source": "figma",
           "prop": "isIndeterminate",
-          "description": "Black fill with a white dash (Evgeny: indeterminate is needed)."
+          "description": "Black fill with a white dash (: indeterminate is needed)."
         },
         {
           "id": "invalid",
           "source": "derived-primitives",
           "prop": "isInvalid",
-          "description": "Red border (and red fill when selected). Derived (proposal)."
+          "description": "Red border (and red fill when selected). Derived."
         }
       ],
       "tokenBindings": [
@@ -4655,7 +4656,7 @@
       "id": "radio",
       "name": "Radio",
       "status": "placeholder",
-      "notes": "Radio and RadioGroup (Evgeny, t62u): selected is a black filled circle with a white dot; unselected is a circle with the TextField stroke (t70u). States like Button (default, hover, pressed, focus-visible, disabled) × selected / unselected, plus invalid. Optional text (Figma boolean Label). Sizes tied to text 11 / 13 / 15 (control 14 / 16 / 18). RadioGroup: the Label on top, then the items. Figma: Radio set and RadioGroup with 5 toggleable items and a slot for more. Rules: packages/spec/rules/radio.rules.md.",
+      "notes": "Radio and RadioGroup (, ): selected is a black filled circle with a white dot; unselected is a circle with the TextField stroke. States like Button (default, hover, pressed, focus-visible, disabled) × selected / unselected, plus invalid. Optional text (Figma boolean Label). Sizes tied to text 11 / 13 / 15 (control 14 / 16 / 18). RadioGroup: the Label on top, then the items. Figma: Radio set and RadioGroup with 5 toggleable items and a slot for more. Rules: packages/spec/rules/radio.rules.md.",
       "package": "@goodlam/react",
       "exportName": "Radio",
       "import": "@goodlam/react/radio",
@@ -4708,47 +4709,47 @@
           "values": ["11", "13", "15"],
           "default": "13",
           "status": "accepted",
-          "notes": "Evgeny (t62u): sizes tied to text 11 / 13 / 15. Control 14 / 16 / 18 and the default 13 are derived."
+          "notes": ": sizes tied to text 11 / 13 / 15. Control 14 / 16 / 18 and the default 13 are derived."
         }
       },
       "states": [
         {
           "id": "default",
-          "source": "evgeny-t62u",
-          "description": "Unselected: the TextField stroke, 1 px (Evgeny, t70u); high contrast: darker (fg.color.muted), 1.5 px."
+          "source": "figma",
+          "description": "Unselected: the TextField stroke, 1 px (, ); high contrast: darker (fg.color.muted), 1.5 px."
         },
         {
           "id": "hover",
-          "source": "evgeny-t62u",
-          "description": "Unselected: a solid fill visibly darker than the background (t71u); selected: state-layer overlay, as Button. Values derived."
+          "source": "figma",
+          "description": "Unselected: a solid fill visibly darker than the background; selected: state-layer overlay, as Button. Values derived."
         },
         {
           "id": "pressed",
-          "source": "evgeny-t62u",
-          "description": "Unselected: a darker solid fill (t71u); selected: stronger overlay. The control shrinks to 0.92 (derived)."
+          "source": "figma",
+          "description": "Unselected: a darker solid fill; selected: stronger overlay. The control shrinks to 0.92."
         },
         {
           "id": "focus-visible",
-          "source": "evgeny-t62u",
+          "source": "figma",
           "description": "Double focus ring (inner surface + outer brand), as Button."
         },
         {
           "id": "disabled",
-          "source": "evgeny-t62u",
+          "source": "figma",
           "prop": "isDisabled",
           "description": "Muted fill, border and text (values derived)."
         },
         {
           "id": "selected",
-          "source": "evgeny-t62u",
+          "source": "figma",
           "prop": "isSelected",
-          "description": "Black fill with a white mark (Evgeny reference)."
+          "description": "Black fill with a white mark ( reference)."
         },
         {
           "id": "invalid",
           "source": "derived-primitives",
           "prop": "isInvalid",
-          "description": "Red border (and red fill when selected). Derived (proposal)."
+          "description": "Red border (and red fill when selected). Derived."
         }
       ],
       "tokenBindings": [
@@ -5085,7 +5086,7 @@
       "id": "switch",
       "name": "Switch",
       "status": "placeholder",
-      "notes": "Switch (Evgeny, t62u): an on/off toggle that applies immediately. Sizes 16 / 20 / 24 (track height; used with text 11 / 13 / 15). States like Button (default, hover, pressed, focus-visible, disabled) × off / on. No text in the component: name it with aria-label or a visible label next to it. The thumb slides with the emphasized easing and stretches while pressed. Figma: Switch set (Size × State × Value). Rules: packages/spec/rules/switch.rules.md.",
+      "notes": "Switch (, ): an on/off toggle that applies immediately. Sizes 16 / 20 / 24 (track height; used with text 11 / 13 / 15). States like Button (default, hover, pressed, focus-visible, disabled) × off / on. No text in the component: name it with aria-label or a visible label next to it. The thumb slides with the emphasized easing and stretches while pressed. Figma: Switch set (Size × State × Value). Rules: packages/spec/rules/switch.rules.md.",
       "package": "@goodlam/react",
       "exportName": "Switch",
       "import": "@goodlam/react/switch",
@@ -5126,39 +5127,39 @@
           "values": ["16", "20", "24"],
           "default": "20",
           "status": "accepted",
-          "notes": "Evgeny (t62u): sizes 16 / 20 / 24. Track widths 28 / 36 / 44, thumbs 12 / 16 / 20 and the default 20 are derived."
+          "notes": ": sizes 16 / 20 / 24. Track widths 28 / 36 / 44, thumbs 12 / 16 / 20 and the default 20 are derived."
         }
       },
       "states": [
         {
           "id": "default",
-          "source": "evgeny-t62u",
+          "source": "figma",
           "description": "Off: light gray track, white thumb at the start (colors derived)."
         },
         {
           "id": "hover",
-          "source": "evgeny-t62u",
+          "source": "figma",
           "description": "State-layer overlay on the track, as Button. Values derived."
         },
         {
           "id": "pressed",
-          "source": "evgeny-t62u",
-          "description": "Stronger overlay and the thumb stretches by 4 px (derived)."
+          "source": "figma",
+          "description": "Stronger overlay and the thumb stretches by 4 px."
         },
         {
           "id": "focus-visible",
-          "source": "evgeny-t62u",
+          "source": "figma",
           "description": "Double focus ring (inner surface + outer brand), as Button."
         },
         {
           "id": "disabled",
-          "source": "evgeny-t62u",
+          "source": "figma",
           "prop": "isDisabled",
           "description": "Muted track and thumb (values derived)."
         },
         {
           "id": "selected",
-          "source": "evgeny-t62u",
+          "source": "figma",
           "prop": "isSelected",
           "description": "On: black track, the thumb at the end (colors derived)."
         }
@@ -5422,7 +5423,7 @@
       "id": "avatar",
       "name": "Avatar",
       "status": "placeholder",
-      "notes": "Avatar (Evgeny, t62u): a circle in sizes 20 / 24 / 28 / 32 / 40 / 48 / 64 / 128. Types: image, icon, text (a letter), crypto (a coin icon). Icon and text sit on an accent (black) or secondary (gray) background. Crypto coins come from an icon library passed in as an element (proposal: web3icons, MIT). Figma: Avatar set (Size × Type × Color) with an icon instance swap. Rules: packages/spec/rules/avatar.rules.md.",
+      "notes": "Avatar (, ): a circle in sizes 20 / 24 / 28 / 32 / 40 / 48 / 64 / 128. Types: image, icon, text (a letter), crypto (a coin icon). Icon and text sit on an accent (black) or secondary (gray) background. Crypto coins come from an icon library passed in as an element (proposal: web3icons, MIT). Figma: Avatar set (Size × Type × Color) with an icon instance swap. Rules: packages/spec/rules/avatar.rules.md.",
       "package": "@goodlam/react",
       "exportName": "Avatar",
       "import": "@goodlam/react/avatar",
@@ -5469,31 +5470,31 @@
           "values": ["20", "24", "28", "32", "40", "48", "64", "128"],
           "default": "32",
           "status": "accepted",
-          "notes": "Evgeny (t62u): sizes 20–128. Default 32 is derived."
+          "notes": ": sizes 20–128. Default 32 is derived."
         },
         "type": {
           "values": ["image", "icon", "text", "crypto"],
           "default": "text",
           "status": "accepted",
-          "notes": "Evgeny (t62u): image, icon, text letter, crypto coin. Default text is derived."
+          "notes": ": image, icon, text letter, crypto coin. Default text is derived."
         },
         "color": {
           "values": ["accent", "secondary"],
           "default": "secondary",
           "status": "accepted",
-          "notes": "Evgeny (t62u): icon and text sit on accent or secondary. Default secondary is derived."
+          "notes": ": icon and text sit on accent or secondary. Default secondary is derived."
         }
       },
       "states": [
         {
           "id": "default",
-          "source": "evgeny-t62u",
+          "source": "figma",
           "description": "Static; not interactive. Wrap in a link or button when it should act."
         },
         {
           "id": "loading",
           "source": "derived-primitives",
-          "description": "Image loading: placeholder fill, then the image fades in (derived)."
+          "description": "Image loading: placeholder fill, then the image fades in."
         }
       ],
       "tokenBindings": [
@@ -5873,7 +5874,7 @@
       "id": "avatar-group",
       "name": "AvatarGroup",
       "status": "placeholder",
-      "notes": "AvatarGroup (Evgeny, t62u): up to 5 overlapping avatars; when there are more, the last one is a gray +N. Overlap 4 / 6 / 6 / 8 / 10 / 12 / 16 / 32 per size; a 2 px cut-out ring between avatars (4 px at 128), drawn as a mask so it works on any background. Figma: AvatarGroup (Size, Avatar 1–5 booleans, +N). Rules: packages/spec/rules/avatar-group.rules.md.",
+      "notes": "AvatarGroup (, ): up to 5 overlapping avatars; when there are more, the last one is a gray +N. Overlap 4 / 6 / 6 / 8 / 10 / 12 / 16 / 32 per size; a 2 px cut-out ring between avatars (4 px at 128), drawn as a mask so it works on any background. Figma: AvatarGroup (Size, Avatar 1–5 booleans, +N). Rules: packages/spec/rules/avatar-group.rules.md.",
       "package": "@goodlam/react",
       "exportName": "AvatarGroup",
       "import": "@goodlam/react/avatar",
@@ -5908,19 +5909,19 @@
           "values": ["20", "24", "28", "32", "40", "48", "64", "128"],
           "default": "32",
           "status": "accepted",
-          "notes": "Same sizes as Avatar (t62u)."
+          "notes": "Same sizes as Avatar."
         },
         "max": {
           "values": ["2", "3", "4", "5"],
           "default": "5",
           "status": "accepted",
-          "notes": "Evgeny (t62u): up to 5 avatars, the last one is +N."
+          "notes": ": up to 5 avatars, the last one is +N."
         }
       },
       "states": [
         {
           "id": "default",
-          "source": "evgeny-t62u",
+          "source": "figma",
           "description": "Static row."
         }
       ],
@@ -6094,7 +6095,7 @@
       "id": "hotkey",
       "name": "Hotkey",
       "status": "placeholder",
-      "notes": "Hotkey (Evgeny, t72u): a keyboard shortcut as light-gray keycap plates with gray text, one plate per key (⌘ K). Sizes 24 / 22 / 20 / 18 (plate height) match the list item sizes 40 / 36 / 32 / 28; inside a ListItem the item size applies. Figma: Hotkey set (Size × State) with a Keys text property. Rules: packages/spec/rules/hotkey.rules.md.",
+      "notes": "Hotkey (, ): a keyboard shortcut as light-gray keycap plates with gray text, one plate per key (⌘ K). Sizes 24 / 22 / 20 / 18 (plate height) match the list item sizes 40 / 36 / 32 / 28; inside a ListItem the item size applies. Figma: Hotkey set (Size × State) with a Keys text property. Rules: packages/spec/rules/hotkey.rules.md.",
       "package": "@goodlam/react",
       "exportName": "Hotkey",
       "import": "@goodlam/react/hotkey",
@@ -6123,14 +6124,14 @@
           "values": ["24", "22", "20", "18"],
           "default": "22",
           "status": "proposal",
-          "notes": "Proposal: plate heights 24 / 22 / 20 / 18 for list items 40 / 36 / 32 / 28 (Evgeny t72u: sizes match the list item sizes)."
+          "notes": "Proposal: plate heights 24 / 22 / 20 / 18 for list items 40 / 36 / 32 / 28 (: sizes match the list item sizes)."
         }
       },
       "states": [
         {
           "id": "default",
-          "source": "evgeny-t72u",
-          "description": "Light-gray plate, gray text (Evgeny); exact steps derived."
+          "source": "figma",
+          "description": "Light-gray plate, gray text ; exact steps derived."
         },
         {
           "id": "disabled",
@@ -6419,7 +6420,7 @@
       "id": "list-item",
       "name": "ListItem",
       "status": "placeholder",
-      "notes": "ListItem (Evgeny, t72u): a menu / dropdown item. Left to right: checkbox (the Checkbox box) – icon – slot – text with an optional gray description – slot – Hotkey – chevron-right; every part is optional. All Button states (hover, pressed, focus-visible, disabled) and a danger variant; no skeleton and no loading. Sizes 40 / 36 / 32 / 28. Figma: List item set (Size × Variant × State) with booleans per part. Rules: packages/spec/rules/list-item.rules.md.",
+      "notes": "ListItem (, ): a menu / dropdown item. Left to right: checkbox (the Checkbox box) – icon – slot – text with an optional gray description – slot – Hotkey – chevron-right; every part is optional. All Button states (hover, pressed, focus-visible, disabled) and a danger variant; no skeleton and no loading. Sizes 40 / 36 / 32 / 28. Figma: List item set (Size × Variant × State) with booleans per part. Rules: packages/spec/rules/list-item.rules.md.",
       "package": "@goodlam/react",
       "exportName": "ListItem",
       "import": "@goodlam/react/list-item",
@@ -6490,45 +6491,45 @@
           "values": ["40", "36", "32", "28"],
           "default": "36",
           "status": "proposal",
-          "notes": "Proposal: 40 / 36 / 32 / 28 from the Button / TextField scale (Evgeny t72u: several sizes); default 36."
+          "notes": "Proposal: 40 / 36 / 32 / 28 from the Button / TextField scale (: several sizes); default 36."
         },
         "variant": {
           "values": ["default", "danger"],
           "default": "default",
           "status": "accepted",
-          "notes": "Evgeny t72u: danger item variant (red), placed in a group after a divider."
+          "notes": ": danger item variant (red), placed in a group after a divider."
         }
       },
       "states": [
         {
           "id": "default",
-          "source": "evgeny-t72u",
+          "source": "figma",
           "description": "Transparent row, dark text."
         },
         {
           "id": "hover",
-          "source": "evgeny-t72u",
+          "source": "figma",
           "description": "Light-gray rounded highlight (as the reference menu); keyboard focus shows the same."
         },
         {
           "id": "pressed",
-          "source": "evgeny-t72u",
+          "source": "figma",
           "description": "Stronger highlight."
         },
         {
           "id": "focus-visible",
-          "source": "evgeny-t72u",
+          "source": "figma",
           "description": "Double focus ring drawn inside the row (proposal: inset)."
         },
         {
           "id": "disabled",
-          "source": "evgeny-t72u",
+          "source": "figma",
           "prop": "isDisabled",
           "description": "Muted text, icon and Hotkey; no highlight; skipped by arrow keys."
         },
         {
           "id": "selected",
-          "source": "evgeny-t72u",
+          "source": "figma",
           "prop": "isSelected",
           "description": "With multiple selection the checkbox is checked."
         }
@@ -7021,7 +7022,7 @@
       "id": "popover",
       "name": "Popover",
       "status": "placeholder",
-      "notes": "Popover (Evgeny, t72u): a white rounded floating panel. (a) Empty with a slot (PopoverDialog); (b) list popover / dropdown menu (PopoverMenu): ListItem rows in groups (up to 5 per group) split by divider lines, danger items in a group after a divider; (c) ListPopover: search (TextField) + tabs Selected (neutral count Badge) / All items + list with checkboxes + footer count. Loading: only a centered spinner. Sizes follow the item size 40 / 36 / 32 / 28; radius depends on size; min and max width are tokens. Shadow from tokens, harder in high contrast. Enter / exit with the emphasized easing; reduced motion turns it off. The tabs line (the Tabs track, popover.divider.*) can be turned off with hasTabsTrack (t76u; Figma boolean \"Show tabs track\"). Figma: Popover set (Type × Size) and previews. Rules: packages/spec/rules/popover.rules.md.",
+      "notes": "Popover (, ): a white rounded floating panel. (a) Empty with a slot (PopoverDialog); (b) list popover / dropdown menu (PopoverMenu): ListItem rows in groups (up to 5 per group) split by divider lines, danger items in a group after a divider; (c) ListPopover: search (TextField) + tabs Selected (neutral count Badge) / All items + list with checkboxes + footer count. Loading: only a centered spinner. Sizes follow the item size 40 / 36 / 32 / 28; radius depends on size; min and max width are tokens. Shadow from tokens, harder in high contrast. Enter / exit with the emphasized easing; reduced motion turns it off. The tabs line (the Tabs track, popover.divider.*) can be turned off with hasTabsTrack. Figma: Popover set (Type × Size) and previews. Rules: packages/spec/rules/popover.rules.md.",
       "package": "@goodlam/react",
       "exportName": "Popover",
       "import": "@goodlam/react/popover",
@@ -7104,34 +7105,34 @@
           "values": ["40", "36", "32", "28"],
           "default": "36",
           "status": "proposal",
-          "notes": "Evgeny t72u: popover sizes, radius depends on size. Proposal: keyed to the item size; radius = item radius + padding (16 / 12 / 12 / 10)."
+          "notes": ": popover sizes, radius depends on size. Proposal: keyed to the item size; radius = item radius + padding (16 / 12 / 12 / 10)."
         }
       },
       "states": [
         {
           "id": "default",
-          "source": "evgeny-t72u",
+          "source": "figma",
           "description": "Open panel."
         },
         {
           "id": "loading",
-          "source": "evgeny-t72u",
+          "source": "figma",
           "prop": "isLoading",
           "description": "Only a centered spinner, no skeleton."
         },
         {
           "id": "entering",
-          "source": "evgeny-t72u",
+          "source": "figma",
           "description": "Fade + short slide from the trigger side, emphasized easing."
         },
         {
           "id": "exiting",
-          "source": "evgeny-t72u",
+          "source": "figma",
           "description": "Faster fade + slide back, emphasized easing."
         },
         {
           "id": "selected",
-          "source": "evgeny-t72u",
+          "source": "figma",
           "description": "ListPopover tab selected: dark text and underline."
         }
       ],
@@ -7521,7 +7522,7 @@
       "id": "select",
       "name": "Select",
       "status": "placeholder",
-      "notes": "Select (Evgeny, t73u; Figma reference node 113-1598, the Multiselect): all properties of TextField — sizes 48 / 44 / 40 / 36 / 32 / 28, states hover, focus, loading, skeleton, disabled, danger, placeholder vs value, the Label (can be hidden), helper, slot before / after, icon. The same as Multiselect without the count badge. The trigger opens the Popover with a ListBox; rows are ListItem parts, plain or with a checkmark. The trailing chevron turns on open with the motion tokens. select.* tokens alias text-field.* wherever the TextField has the value; new: padding-inline-end, chevron.*, count.*, value.gap. Figma: page Select with the Select and Multiselect sets (Size × State × Content) on select/* variables. Rules: packages/spec/rules/select.rules.md.",
+      "notes": "Select (,; Figma reference node 113-1598, the Multiselect): all properties of TextField — sizes 48 / 44 / 40 / 36 / 32 / 28, states hover, focus, loading, skeleton, disabled, danger, placeholder vs value, the Label (can be hidden), helper, slot before / after, icon. The same as Multiselect without the count badge. The trigger opens the Popover with a ListBox; rows are ListItem parts, plain or with a checkmark. The trailing chevron turns on open with the motion tokens. select.* tokens alias text-field.* wherever the TextField has the value; new: padding-inline-end, chevron.*, count.*, value.gap. Figma: page Select with the Select and Multiselect sets (Size × State × Content) on select/* variables. Rules: packages/spec/rules/select.rules.md.",
       "package": "@goodlam/react",
       "exportName": "Select",
       "import": "@goodlam/react/select",
@@ -7600,7 +7601,7 @@
         },
         {
           "id": "popover",
-          "description": "The Goodlam Popover with a RAC ListBox of SelectOption rows (ListItem look), plain or with a trailing checkmark. Item / popover size from the field size: 48 and 44 → 40, 40 and 36 → 36, 32 → 32, 28 → 28 (proposal). At least as wide as the trigger.",
+          "description": "The Goodlam Popover with a RAC ListBox of SelectOption rows (ListItem look), plain or with a trailing checkmark. Item / popover size from the field size: 48 and 44 → 40, 40 and 36 → 36, 32 → 32, 28 → 28. At least as wide as the trigger.",
           "element": "div",
           "required": true
         },
@@ -7616,7 +7617,7 @@
           "values": ["48", "44", "40", "36", "32", "28"],
           "default": "40",
           "status": "placeholder",
-          "notes": "Evgeny (t73u): the same sizes as TextField; default 40 like TextField."
+          "notes": ": the same sizes as TextField; default 40 like TextField."
         }
       },
       "states": [
@@ -7633,37 +7634,37 @@
         },
         {
           "id": "focused",
-          "source": "evgeny-t73u",
+          "source": "figma",
           "prop": "isFocused",
           "description": "Focus or an open popover: the stroke turns select.border.color.focus (the TextField focus)."
         },
         {
           "id": "open",
-          "source": "evgeny-t73u",
+          "source": "figma",
           "prop": "isOpen",
           "description": "Popover open: focus stroke and the chevron turned 180°."
         },
         {
           "id": "pending",
-          "source": "evgeny-t73u",
+          "source": "figma",
           "prop": "isPending",
           "description": "Figma state name: Loading. Spinner in the chevron place; the popover shows its spinner. The trigger stays usable."
         },
         {
           "id": "skeleton",
-          "source": "evgeny-t73u",
+          "source": "figma",
           "prop": "isSkeleton",
           "description": "Gray blocks for label, field and helper; not interactive, hidden from assistive tech."
         },
         {
           "id": "disabled",
-          "source": "evgeny-t73u",
+          "source": "figma",
           "prop": "isDisabled",
           "description": "TextField disabled colors; does not open."
         },
         {
           "id": "invalid",
-          "source": "evgeny-t73u",
+          "source": "figma",
           "prop": "isInvalid",
           "description": "Figma state name: Danger. Red stroke; errorMessage replaces the helper."
         }
@@ -8360,7 +8361,7 @@
       "id": "multiselect",
       "name": "Multiselect",
       "status": "placeholder",
-      "notes": "Multiselect (Evgeny, t73u; Figma reference node 113-1598, the Multiselect): all properties of TextField — sizes 48 / 44 / 40 / 36 / 32 / 28, states hover, focus, loading, skeleton, disabled, danger, placeholder vs value, the Label (can be hidden), helper, slot before / after, icon. Shows the selected labels comma-separated and a selected-count Badge (neutral accent, black) in the field. The trigger opens the ListPopover (ListItem with checkbox; search variant with Selected / All items tabs). The trailing chevron turns on open with the motion tokens. select.* tokens alias text-field.* wherever the TextField has the value; new: padding-inline-end, chevron.*, count.*, value.gap. Figma: page Select with the Select and Multiselect sets (Size × State × Content) on select/* variables. Rules: packages/spec/rules/multiselect.rules.md.",
+      "notes": "Multiselect (,; Figma reference node 113-1598, the Multiselect): all properties of TextField — sizes 48 / 44 / 40 / 36 / 32 / 28, states hover, focus, loading, skeleton, disabled, danger, placeholder vs value, the Label (can be hidden), helper, slot before / after, icon. Shows the selected labels comma-separated and a selected-count Badge (neutral accent, black) in the field. The trigger opens the ListPopover (ListItem with checkbox; search variant with Selected / All items tabs). The trailing chevron turns on open with the motion tokens. select.* tokens alias text-field.* wherever the TextField has the value; new: padding-inline-end, chevron.*, count.*, value.gap. Figma: page Select with the Select and Multiselect sets (Size × State × Content) on select/* variables. Rules: packages/spec/rules/multiselect.rules.md.",
       "package": "@goodlam/react",
       "exportName": "Multiselect",
       "import": "@goodlam/react/multiselect",
@@ -8445,7 +8446,7 @@
         },
         {
           "id": "popover",
-          "description": "The Goodlam ListPopover: ListItem rows with checkboxes; search, Selected / All items tabs and footer count by default. Item / popover size from the field size: 48 and 44 → 40, 40 and 36 → 36, 32 → 32, 28 → 28 (proposal). At least as wide as the trigger.",
+          "description": "The Goodlam ListPopover: ListItem rows with checkboxes; search, Selected / All items tabs and footer count by default. Item / popover size from the field size: 48 and 44 → 40, 40 and 36 → 36, 32 → 32, 28 → 28. At least as wide as the trigger.",
           "element": "div",
           "required": true
         }
@@ -8455,7 +8456,7 @@
           "values": ["48", "44", "40", "36", "32", "28"],
           "default": "40",
           "status": "placeholder",
-          "notes": "Evgeny (t73u): the same sizes as TextField; default 40 like TextField."
+          "notes": ": the same sizes as TextField; default 40 like TextField."
         }
       },
       "states": [
@@ -8472,37 +8473,37 @@
         },
         {
           "id": "focused",
-          "source": "evgeny-t73u",
+          "source": "figma",
           "prop": "isFocused",
           "description": "Focus or an open popover: the stroke turns select.border.color.focus (the TextField focus)."
         },
         {
           "id": "open",
-          "source": "evgeny-t73u",
+          "source": "figma",
           "prop": "isOpen",
           "description": "Popover open: focus stroke and the chevron turned 180°."
         },
         {
           "id": "pending",
-          "source": "evgeny-t73u",
+          "source": "figma",
           "prop": "isPending",
           "description": "Figma state name: Loading. Spinner in the chevron place; the popover shows its spinner. The trigger stays usable."
         },
         {
           "id": "skeleton",
-          "source": "evgeny-t73u",
+          "source": "figma",
           "prop": "isSkeleton",
           "description": "Gray blocks for label, field and helper; not interactive, hidden from assistive tech."
         },
         {
           "id": "disabled",
-          "source": "evgeny-t73u",
+          "source": "figma",
           "prop": "isDisabled",
           "description": "TextField disabled colors; does not open."
         },
         {
           "id": "invalid",
-          "source": "evgeny-t73u",
+          "source": "figma",
           "prop": "isInvalid",
           "description": "Figma state name: Danger. Red stroke; errorMessage replaces the helper."
         }
@@ -9438,7 +9439,7 @@
       "id": "tabs",
       "name": "Tabs",
       "status": "placeholder",
-      "notes": "Tabs (Evgeny, t74u; no mocks, designed within the DS): two variants, underline and rounded pills (selected pill dark, unselected gray). A tab has the Button properties: sizes 48 / 44 / 40 / 36 / 32 / 28, an optional icon and an optional count Badge. Groups of up to 5 tabs are recommended, with a right slot for an overflow control (for example \"More\" opening the ListPopover). The indicator (a brand aqua line, or the dark pill) slides between tabs with tabs.indicator.transition.*; reduced motion makes it instant. Review t76u (Evgeny): underline tabs have no side padding and gap 12; the indicator is the brand color; the track is a separate element (hasTrack, Figma boolean Track) also in the popover; a disabled tab dims its count; the focus ring surrounds the whole tab. Hand-written on the WAI-ARIA tabs pattern (no RAC) to fit the size budget. tabs.size.* alias button.size.*; pill colors alias the secondary / accent Button. The ListPopover search variant (and Multiselect) render Tabs underline size 36; popover.tabs.* alias tabs.*. Figma: page Tabs. Rules: packages/spec/rules/tabs.rules.md.",
+      "notes": "Tabs (,; no mocks, designed within the DS): two variants, underline and rounded pills (selected pill dark, unselected gray). A tab has the Button properties: sizes 48 / 44 / 40 / 36 / 32 / 28, an optional icon and an optional count Badge. Groups of up to 5 tabs are recommended, with a right slot for an overflow control (for example \"More\" opening the ListPopover). The indicator (a brand aqua line, or the dark pill) slides between tabs with tabs.indicator.transition.*; reduced motion makes it instant. Review : underline tabs have no side padding and gap 12; the indicator is the brand color; the track is a separate element (hasTrack, Figma boolean Track) also in the popover; a disabled tab dims its count; the focus ring surrounds the whole tab. Hand-written on the WAI-ARIA tabs pattern (no RAC) to fit the size budget. tabs.size.* alias button.size.*; pill colors alias the secondary / accent Button. The ListPopover search variant (and Multiselect) render Tabs underline size 36; popover.tabs.* alias tabs.*. Figma: page Tabs. Rules: packages/spec/rules/tabs.rules.md.",
       "package": "@goodlam/react",
       "exportName": "Tabs",
       "import": "@goodlam/react/tabs",
@@ -9446,7 +9447,7 @@
         "library": "none",
         "exportName": "Tabs",
         "import": "@goodlam/react/tabs",
-        "notes": "Hand-written WAI-ARIA tabs (t76u): RAC Tabs cost 40 kB gzip standalone (RAC collections + selection + focus); the DS version is about 8 kB with the same API: roving tabindex, arrows (RTL-aware, wrap, disabled skipped), Home / End, automatic or manual activation, aria-selected / aria-controls / aria-labelledby. One indicator per list animates translate and width to the selected tab."
+        "notes": "Hand-written WAI-ARIA tabs: RAC Tabs cost 40 kB gzip standalone (RAC collections + selection + focus); the DS version is about 8 kB with the same API: roving tabindex, arrows (RTL-aware, wrap, disabled skipped), Home / End, automatic or manual activation, aria-selected / aria-controls / aria-labelledby. One indicator per list animates translate and width to the selected tab."
       },
       "anatomy": [
         {
@@ -9463,7 +9464,7 @@
         },
         {
           "id": "track",
-          "description": "Underline only: the 1 px line under the whole bar, a separate element (hasTrack, default true; Figma boolean Track). Evgeny t76u.",
+          "description": "Underline only: the 1 px line under the whole bar, a separate element (hasTrack, default true; Figma boolean Track)..",
           "element": "span",
           "required": false
         },
@@ -9527,19 +9528,19 @@
           "values": ["underline", "pills"],
           "default": "underline",
           "status": "placeholder",
-          "notes": "Evgeny (t74u): underline and rounded pills; in pills the selected tab is dark and the unselected ones gray."
+          "notes": ": underline and rounded pills; in pills the selected tab is dark and the unselected ones gray."
         },
         "size": {
           "values": ["48", "44", "40", "36", "32", "28"],
           "default": "40",
           "status": "placeholder",
-          "notes": "Evgeny (t74u): the Button sizes; tabs.size.N alias button.size.N. Default 40 like Button."
+          "notes": ": the Button sizes; tabs.size.N alias button.size.N. Default 40 like Button."
         }
       },
       "states": [
         {
           "id": "default",
-          "source": "evgeny-t74u",
+          "source": "figma",
           "description": "Unselected: secondary text (underline) or a gray pill."
         },
         {
@@ -9556,19 +9557,19 @@
         },
         {
           "id": "selected",
-          "source": "evgeny-t74u",
+          "source": "figma",
           "prop": "isSelected",
           "description": "Underline: default text with the 2 px indicator. Pills: the dark pill with light text; the indicator slides in."
         },
         {
           "id": "focusVisible",
-          "source": "evgeny-t76u",
+          "source": "figma",
           "prop": "data-focus-visible",
           "description": "The Button double focus ring around the whole tab: underline extends it by tabs.underline.size.N.focus-ring.padding-inline (half the gap) on each side; pills ring the pill."
         },
         {
           "id": "disabled",
-          "source": "evgeny-t76u",
+          "source": "figma",
           "prop": "isDisabled",
           "description": "Disabled text (and fill for pills); the count dims with tabs.count.opacity.disabled; skipped by the arrow keys."
         }
@@ -10379,6 +10380,900 @@
         "keyboard": "One tab stop (roving tabindex). Arrow left / right (mirrored in RTL) move between tabs, wrap and skip disabled tabs; Home / End; automatic activation selects on move (default), manual selects on Enter / Space. Tab moves into the panel. The right slot is a separate tab stop.",
         "focus": "Button double ring on the focused tab; the panel shows a ring when it takes focus.",
         "disabled": "isDisabled on a tab or on Tabs; disabled tabs are skipped."
+      }
+    },
+    {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "status": "placeholder",
+      "notes": "Tooltip (, ): two variants. Plain: short text on the inverse surface, non-interactive (role tooltip, aria-describedby on the trigger); opens on hover after a delay and on keyboard focus, closes on Escape, blur and pointer leave. Rich: custom content (media image / video, title, body, action Buttons) on the Popover surface; interactive: opens on hover and focus, stays open while the pointer moves onto it (hover bridge), Tab moves from the trigger into it (non-modal dialog, rendered right after the trigger in the DOM and lifted to the top layer), closes on Escape and after a short delay when the pointer and focus leave both; on touch a tap toggles it. Placement top / bottom / left / right with start / end alignment, flip and shift on collision, optional arrow, max width from tokens, open / close delays, controlled or uncontrolled. Motion: fade + short slide from the trigger side (tooltip.transition.*), off with reduced motion. Hand-written (no RAC) to fit the size budget. Figma: page Tooltip. Rules: packages/spec/rules/tooltip.rules.md. Everything not stated by is a proposal.",
+      "package": "@goodlam/react",
+      "exportName": "Tooltip",
+      "import": "@goodlam/react/tooltip",
+      "base": {
+        "library": "none",
+        "exportName": "Tooltip",
+        "import": "@goodlam/react/tooltip",
+        "notes": "Hand-written: RAC Tooltip alone costs about 14 kB gzip and cannot host interactive content (role tooltip), and RAC Popover + Dialog about 26 kB. One small engine serves both variants: placement with flip / shift and arrow, hover and focus intent with delays and a shared warm-up, Escape, outside tap, the Popover API top layer when available (position fixed otherwise)."
+      },
+      "anatomy": [
+        {
+          "id": "trigger",
+          "description": "The child element (a Button, an icon Button, a link, a text with tabIndex 0). Wrapped in a display: contents span that listens for hover and focus.",
+          "element": "span",
+          "required": true
+        },
+        {
+          "id": "root",
+          "description": "The floating panel. Plain: role tooltip, referenced by aria-describedby. Rich: role dialog (non-modal), named by the title or aria-label.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "arrow",
+          "description": "Optional arrow (hasArrow): an 8 px square turned 45 degrees, centered on the trigger and kept clear of the panel corners (radius + tooltip.arrow.inset).",
+          "element": "span",
+          "required": false
+        },
+        {
+          "id": "media",
+          "description": "Rich: TooltipMedia slot for an image or a video (full width, media radius).",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "text",
+          "description": "Rich: title and body block.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "title",
+          "description": "Rich: TooltipTitle, 13/20 medium; names the dialog.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "body",
+          "description": "Rich: TooltipBody, 13/20 secondary text.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "actions",
+          "description": "Rich: TooltipActions, up to 2 Goodlam Buttons size 32, aligned to the end.",
+          "element": "div",
+          "required": false
+        }
+      ],
+      "variants": {
+        "variant": {
+          "values": ["plain", "rich"],
+          "default": "plain",
+          "status": "placeholder",
+          "notes": ": plain text and custom content (image / video, buttons and so on)."
+        },
+        "placement": {
+          "values": [
+            "top",
+            "top start",
+            "top end",
+            "bottom",
+            "bottom start",
+            "bottom end",
+            "left",
+            "left start",
+            "left end",
+            "right",
+            "right start",
+            "right end"
+          ],
+          "default": "top",
+          "status": "proposal",
+          "notes": "Side and alignment; the panel flips to the opposite side and shifts along the edge when it does not fit (tooltip.collision-padding)."
+        }
+      },
+      "props": {
+        "content": {
+          "type": "ReactNode",
+          "required": true,
+          "notes": "Plain: the text. Rich: TooltipMedia / TooltipTitle / TooltipBody / TooltipActions."
+        },
+        "children": {
+          "type": "ReactElement",
+          "required": true,
+          "notes": "One focusable trigger element."
+        },
+        "hasArrow": {
+          "type": "boolean",
+          "default": true,
+          "status": "proposal"
+        },
+        "delay": {
+          "type": "number",
+          "default": {
+            "plain": 500,
+            "rich": 300
+          },
+          "unit": "ms",
+          "status": "proposal",
+          "notes": "Hover open delay; keyboard focus opens at once; within 500 ms after another tooltip closed the next one opens at once (warm-up)."
+        },
+        "closeDelay": {
+          "type": "number",
+          "default": {
+            "plain": 100,
+            "rich": 300
+          },
+          "unit": "ms",
+          "status": "proposal",
+          "notes": "Delay after the pointer leaves the trigger and the panel; the rich delay covers the move onto the panel."
+        },
+        "maxWidth": {
+          "type": "number",
+          "unit": "px",
+          "notes": "Escape hatch; the default is tooltip.<variant>.max-width."
+        },
+        "isOpen / defaultOpen / onOpenChange": {
+          "type": "boolean / (isOpen) => void",
+          "notes": "Controlled or uncontrolled."
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "aria-label": {
+          "type": "string",
+          "notes": "Rich without a TooltipTitle: names the dialog."
+        }
+      },
+      "states": [
+        {
+          "id": "closed",
+          "source": "goodlam",
+          "description": "Nothing rendered."
+        },
+        {
+          "id": "entering",
+          "source": "figma",
+          "description": "Fade + short slide from the trigger side (tooltip.transition.enter.duration, emphasized easing)."
+        },
+        {
+          "id": "open",
+          "source": "figma",
+          "description": "Plain: text hint. Rich: interactive panel, keeps open while hovered or focused."
+        },
+        {
+          "id": "exiting",
+          "source": "goodlam",
+          "description": "Fade + slide back (tooltip.transition.exit.duration)."
+        },
+        {
+          "id": "flipped",
+          "source": "goodlam",
+          "prop": "data-placement",
+          "description": "data-placement is the side actually used after flip; the arrow and the slide follow it."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "font-family",
+          "token": "{tooltip.font.family}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "offset",
+          "token": "{tooltip.offset}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "collision-padding",
+          "token": "{tooltip.collision-padding}",
+          "status": "placeholder"
+        },
+        {
+          "part": "arrow",
+          "property": "size",
+          "token": "{tooltip.arrow.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "arrow",
+          "property": "inset",
+          "token": "{tooltip.arrow.inset}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "state": "entering",
+          "property": "transition-duration",
+          "token": "{tooltip.transition.enter.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "state": "exiting",
+          "property": "transition-duration",
+          "token": "{tooltip.transition.exit.duration}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "property": "transition-timing-function",
+          "token": "{tooltip.transition.easing}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "state": "entering",
+          "property": "translate",
+          "token": "{tooltip.transition.distance}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "background-color",
+          "token": "{tooltip.plain.background.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "color",
+          "token": "{tooltip.plain.foreground.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "padding-block",
+          "token": "{tooltip.plain.padding-block}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "padding-inline",
+          "token": "{tooltip.plain.padding-inline}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "border-radius",
+          "token": "{tooltip.plain.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "max-width",
+          "token": "{tooltip.plain.max-width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "font-size",
+          "token": "{tooltip.plain.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "line-height",
+          "token": "{tooltip.plain.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "font-weight",
+          "token": "{tooltip.plain.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "box-shadow",
+          "token": "{tooltip.plain.shadow}",
+          "status": "placeholder"
+        },
+        {
+          "part": "arrow",
+          "variant": {
+            "variant": "plain"
+          },
+          "property": "background-color",
+          "token": "{tooltip.plain.background.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "background-color",
+          "token": "{tooltip.rich.background.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "border-color",
+          "token": "{tooltip.rich.border.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "border-width",
+          "token": "{tooltip.rich.border.width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "box-shadow",
+          "token": "{tooltip.rich.shadow}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "padding",
+          "token": "{tooltip.rich.padding}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "border-radius",
+          "token": "{tooltip.rich.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "min-width",
+          "token": "{tooltip.rich.min-width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "max-width",
+          "token": "{tooltip.rich.max-width}",
+          "status": "placeholder"
+        },
+        {
+          "part": "root",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "gap",
+          "token": "{tooltip.rich.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "arrow",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "background-color",
+          "token": "{tooltip.rich.background.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "arrow",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "border-color",
+          "token": "{tooltip.rich.border.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "media",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "border-radius",
+          "token": "{tooltip.rich.media.border.radius}",
+          "status": "placeholder"
+        },
+        {
+          "part": "media",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "background-color",
+          "token": "{tooltip.rich.media.background.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "text",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "gap",
+          "token": "{tooltip.rich.text.gap}",
+          "status": "placeholder"
+        },
+        {
+          "part": "title",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "font-size",
+          "token": "{tooltip.rich.title.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "title",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "line-height",
+          "token": "{tooltip.rich.title.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "title",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "font-weight",
+          "token": "{tooltip.rich.title.font.weight}",
+          "status": "placeholder"
+        },
+        {
+          "part": "title",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "color",
+          "token": "{tooltip.rich.title.foreground.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "body",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "font-size",
+          "token": "{tooltip.rich.body.font.size}",
+          "status": "placeholder"
+        },
+        {
+          "part": "body",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "line-height",
+          "token": "{tooltip.rich.body.line-height}",
+          "status": "placeholder"
+        },
+        {
+          "part": "body",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "color",
+          "token": "{tooltip.rich.body.foreground.color}",
+          "status": "placeholder"
+        },
+        {
+          "part": "actions",
+          "variant": {
+            "variant": "rich"
+          },
+          "property": "gap",
+          "token": "{tooltip.rich.actions.gap}",
+          "status": "placeholder"
+        }
+      ],
+      "a11y": {
+        "role": "Plain: tooltip (WAI-ARIA tooltip pattern). Rich: non-modal dialog (toggletip-like); role tooltip must not hold interactive content.",
+        "name": "Plain: the trigger needs its own accessible name (an icon Button needs aria-label); the tooltip text is its description (aria-describedby). Rich: named by TooltipTitle (aria-labelledby) or aria-label; the trigger gets aria-expanded and aria-controls while it is open.",
+        "keyboard": "Focus on the trigger (keyboard only) opens at once. Escape closes and keeps or returns focus to the trigger. Rich: Tab from the trigger moves into the panel (it follows the trigger in the DOM); Tab past the last control leaves it and closes it.",
+        "focus": "Focus never moves on open; the panel is not a focus trap.",
+        "touch": "Plain: not shown on touch (keep the information elsewhere). Rich: a tap on the trigger toggles it; a tap outside closes it.",
+        "disabled": "isDisabled turns the tooltip off. Do not put tooltips on disabled controls (they get no hover or focus)."
+      }
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "status": "placeholder",
+      "notes": "Surface card. No 1px stroke. index-1 fill on an index-0 canvas, subtle shadow, radius 24 or 20.",
+      "package": "@goodlam/react",
+      "exportName": "Card",
+      "import": "@goodlam/react/card",
+      "base": {
+        "library": "react",
+        "exportName": "Card",
+        "import": "@goodlam/react/card",
+        "notes": "Surface card. No 1px stroke. index-1 fill on an index-0 canvas, subtle shadow, radius 24 or 20."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "Surface section.",
+          "element": "section",
+          "required": true
+        },
+        {
+          "id": "header",
+          "description": "Optional title row.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "body",
+          "description": "Card content.",
+          "element": "div",
+          "required": false
+        }
+      ],
+      "variants": {
+        "radius": {
+          "values": ["standard", "compact"],
+          "default": "standard",
+          "status": "accepted",
+          "notes": "standard is radius 24. compact is radius 20."
+        },
+        "layout": {
+          "values": [
+            "surface",
+            "grid",
+            "bento",
+            "strip",
+            "slider",
+            "featured",
+            "row"
+          ],
+          "default": "surface",
+          "status": "accepted",
+          "notes": "Composable layouts. Grid is 2 or 3 columns. Strip fades on the right and peeks the next card."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "figma",
+          "description": "Resting state."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "background",
+          "token": "{card.background.color}",
+          "status": "accepted"
+        },
+        {
+          "part": "root",
+          "property": "shadow",
+          "token": "{card.shadow}",
+          "status": "accepted"
+        },
+        {
+          "part": "root",
+          "property": "radius",
+          "token": "{card.radius.standard}",
+          "status": "accepted",
+          "notes": "compact uses card.radius.compact."
+        }
+      ],
+      "a11y": {
+        "role": "region",
+        "name": "Visible label or aria-label.",
+        "keyboard": "Follows the control inside the preset.",
+        "focus": "The focused control keeps the component focus ring.",
+        "disabled": "Disabled controls do not run enter motion."
+      }
+    },
+    {
+      "id": "list",
+      "name": "List",
+      "status": "placeholder",
+      "notes": "List of rows built on ListItem anatomy, with scroll fades, sections, dividers or an inset surface, selection, empty, and loading.",
+      "package": "@goodlam/react",
+      "exportName": "List",
+      "import": "@goodlam/react/list",
+      "base": {
+        "library": "react",
+        "exportName": "List",
+        "import": "@goodlam/react/list",
+        "notes": "List of rows built on ListItem anatomy, with scroll fades, sections, dividers or an inset surface, selection, empty, and loading."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "List container.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "row",
+          "description": "Row using ListItem anatomy.",
+          "element": "div",
+          "required": true
+        },
+        {
+          "id": "section",
+          "description": "Uppercase section label.",
+          "element": "div",
+          "required": false
+        },
+        {
+          "id": "bulk",
+          "description": "Bulk action bar when rows are selected.",
+          "element": "div",
+          "required": false
+        }
+      ],
+      "variants": {
+        "variant": {
+          "values": ["plain", "divided", "inset"],
+          "default": "plain",
+          "status": "accepted",
+          "notes": "divided uses a 1px index-4 hairline. inset is a borderless rounded surface."
+        },
+        "fade": {
+          "values": ["none", "top", "bottom", "both"],
+          "default": "none",
+          "status": "accepted",
+          "notes": "Scroll fades use list.fade.color (index-1)."
+        },
+        "density": {
+          "values": ["default", "compact"],
+          "default": "default",
+          "status": "accepted",
+          "notes": "compact uses the smaller list item size."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "figma",
+          "description": "Resting state."
+        },
+        { "id": "loading", "source": "react", "description": "Pending rows." },
+        {
+          "id": "empty",
+          "source": "react",
+          "description": "No matching rows."
+        },
+        {
+          "id": "selected",
+          "source": "react",
+          "description": "Bulk actions for selected rows."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "fade",
+          "property": "background",
+          "token": "{list.fade.color}",
+          "status": "accepted"
+        },
+        {
+          "part": "divider",
+          "property": "background",
+          "token": "{list.divider.color}",
+          "status": "accepted"
+        },
+        {
+          "part": "inset",
+          "property": "radius",
+          "token": "{list.radius.standard}",
+          "status": "accepted"
+        }
+      ],
+      "a11y": {
+        "role": "list",
+        "name": "Visible label or aria-label.",
+        "keyboard": "Follows the control inside the preset.",
+        "focus": "The focused control keeps the component focus ring.",
+        "disabled": "Disabled controls do not run enter motion."
+      }
+    },
+    {
+      "id": "motion",
+      "name": "Motion",
+      "status": "placeholder",
+      "notes": "Plug-in motion presets. The public API accepts a preset name only, never a duration or easing string.",
+      "package": "@goodlam/react",
+      "exportName": "Motion",
+      "import": "@goodlam/react/motion",
+      "base": {
+        "library": "react",
+        "exportName": "Motion",
+        "import": "@goodlam/react/motion",
+        "notes": "Plug-in motion presets. The public API accepts a preset name only, never a duration or easing string."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "description": "Preset wrapper.",
+          "element": "div",
+          "required": true
+        }
+      ],
+      "variants": {
+        "preset": {
+          "values": [
+            "fade",
+            "scale-fade",
+            "slide-up",
+            "slide-down",
+            "collapse",
+            "press",
+            "popover",
+            "tooltip",
+            "tabs-indicator"
+          ],
+          "default": "fade",
+          "status": "accepted",
+          "notes": "Named presets. Each one maps to motion tokens."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "figma",
+          "description": "Resting state."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "style",
+          "token": "{motion.duration.base}",
+          "status": "accepted",
+          "notes": "Motion durations come from the motion tokens."
+        }
+      ],
+      "a11y": {
+        "role": "presentation",
+        "name": "Visible label or aria-label.",
+        "keyboard": "Follows the control inside the preset.",
+        "focus": "The focused control keeps the component focus ring.",
+        "disabled": "Disabled controls do not run enter motion.",
+        "motion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains."
+      }
+    },
+    {
+      "id": "text-motion",
+      "name": "TextMotion",
+      "status": "placeholder",
+      "notes": "One optional, finite reveal for a short editorial heading. The original text stays selectable.",
+      "package": "@goodlam/react",
+      "exportName": "TextMotion",
+      "import": "@goodlam/react/text-motion",
+      "base": {
+        "library": "react",
+        "exportName": "TextMotion",
+        "import": "@goodlam/react/text-motion",
+        "notes": "One optional, finite reveal for a short editorial heading. The original text stays selectable."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "element": "span",
+          "description": "Static text with a transient visual effect.",
+          "required": true
+        }
+      ],
+      "variants": {
+        "effect": {
+          "values": [
+            "blur-reveal",
+            "special",
+            "shimmer",
+            "highlight",
+            "slide-up",
+            "marquee",
+            "words-stagger",
+            "signature",
+            "randomized",
+            "gradient-wave",
+            "kinetic-center-build",
+            "line-by-line-slide",
+            "mask-reveal-up",
+            "depth-parallax-words",
+            "spring-scale-in",
+            "per-character-rise",
+            "stagger-from-center",
+            "stagger-from-edges",
+            "typewriter",
+            "wave"
+          ],
+          "default": "blur-reveal",
+          "status": "accepted",
+          "notes": "Play is a replay counter, not a duration."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "react",
+          "description": "Static before playback."
+        },
+        { "id": "playing", "source": "react", "description": "One pass." },
+        {
+          "id": "reduced",
+          "source": "react",
+          "description": "Final text without motion."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "duration",
+          "token": "{motion.duration.slow}",
+          "status": "accepted"
+        },
+        {
+          "part": "root",
+          "property": "easing",
+          "token": "{motion.easing.standard}",
+          "status": "accepted"
+        },
+        {
+          "part": "root",
+          "property": "color",
+          "token": "{fg.color.brand}",
+          "status": "accepted"
+        }
+      ],
+      "a11y": {
+        "role": "presentation",
+        "name": "The original string is exposed once.",
+        "keyboard": "No extra tab stop.",
+        "focus": "Focus stays on the trigger.",
+        "disabled": "No automatic replay.",
+        "motion": "Keep the final text for reduced motion."
       }
     }
   ]

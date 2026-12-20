@@ -1,0 +1,23 @@
+{
+  "status": "review-only",
+  "component": "CopyButton",
+  "production": false,
+  "themes": ["light", "dark"],
+  "tokens": {
+    "surface": "bg.color.index-1",
+    "container": "bg.color.index-2",
+    "text": "fg.color.default",
+    "secondary": "fg.color.secondary",
+    "accent": "fg.color.brand",
+    "radius": "card.radius.compact",
+    "type": "typography.size.body-secondary",
+    "gap": "size.8",
+    "padding": "size.16"
+  },
+  "motion": "motion.duration.base",
+  "reducedMotion": "instant",
+  "states": ["idle", "copied", "denied"],
+  "usage": "Copy a share link. Confirm success only after writing to the clipboard. Offer manual copy on failure.",
+  "category": "Actions",
+  "externalRequests": false
+}

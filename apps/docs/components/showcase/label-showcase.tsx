@@ -113,7 +113,7 @@ export function LabelShowcase() {
             "showDescription",
             "boolean",
             "true",
-            "Show or hide the description (Evgeny, t62u).",
+            "Show or hide the description (, ).",
           ],
           [
             "isDisabled",

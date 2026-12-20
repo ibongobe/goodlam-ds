@@ -1,0 +1,92 @@
+{
+  "$schema": "../../schemas/component-styles.schema.json",
+  "componentId": "list",
+  "themes": ["light", "dark"],
+  "summary": "List rows reuse ListItem hover and press ({motion.duration.fast}, {motion.easing.standard}). Scroll fades are static masks painted with the surface token, not an animation. The bulk bar fades with {motion.duration.fast} and {motion.easing.standard}. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+  "variants": {
+    "variant": ["plain", "divided", "inset"],
+    "fade": ["none", "top", "bottom", "both"],
+    "density": ["default", "compact"]
+  },
+  "sizes": [],
+  "states": ["default", "loading", "empty", "selected"],
+  "tokens": {
+    "list.background.color": {
+      "type": "color",
+      "light": "{bg.color.index-1}"
+    },
+    "list.fade.color": {
+      "type": "color",
+      "light": "{bg.color.index-1}"
+    },
+    "list.fade-size": {
+      "type": "dimension",
+      "light": "{size.24}"
+    },
+    "list.divider.color": {
+      "type": "color",
+      "light": "{bg.color.index-4}"
+    },
+    "list.divider.width": {
+      "type": "dimension",
+      "light": "{border-width.1}"
+    },
+    "list.radius.standard": {
+      "type": "dimension",
+      "light": "{radius.24}"
+    },
+    "list.radius.compact": {
+      "type": "dimension",
+      "light": "{radius.20}"
+    },
+    "list.padding": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "list.gap": {
+      "type": "dimension",
+      "light": "{size.0}"
+    },
+    "list.section.color": {
+      "type": "color",
+      "light": "{fg.color.muted}"
+    },
+    "list.section.font-size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "list.section.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-small}"
+    },
+    "list.transition.duration": {
+      "type": "duration",
+      "light": "{motion.duration.fast}"
+    },
+    "list.transition.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.standard}"
+    }
+  },
+  "motion": {
+    "summary": "List rows reuse ListItem hover and press ({motion.duration.fast}, {motion.easing.standard}). Scroll fades are static masks painted with the surface token, not an animation. The bulk bar fades with {motion.duration.fast} and {motion.easing.standard}. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["fade"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "hover",
+        "properties": ["opacity", "color"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Instant."
+      },
+      {
+        "phase": "enter",
+        "properties": ["opacity"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Bulk bar appears at once."
+      }
+    ]
+  }
+}

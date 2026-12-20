@@ -21,11 +21,8 @@ describe("tabs", () => {
     expect(r.rulesJson?.componentId).toBe("tabs");
     expect(r.api?.id).toBe("tabs");
     expect(r.sizeScale).not.toBeNull();
-    expect(r.rulesMarkdown).toContain(
-      "When high contrast mode is enabled (it applies to the whole theme at the top level), components use higher-contrast colors and harder shadows.",
-    );
+    expect(r.rulesMarkdown).toContain("prefers-reduced-motion");
     for (const id of [
-      "tabs-high-contrast",
       "tabs-motion-tokens",
       "tabs-max-five",
       "tabs-indicator-slide",

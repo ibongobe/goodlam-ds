@@ -23,7 +23,15 @@ function SyncDocumentLocale({ children }: { children: ReactNode }) {
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <I18nProvider>
-      <RootProvider theme={{ enabled: false }}>
+      <RootProvider
+        theme={{
+          enabled: true,
+          attribute: ["class", "data-theme"],
+          defaultTheme: "light",
+          enableSystem: false,
+          disableTransitionOnChange: true,
+        }}
+      >
         <DsAppearanceProvider>
           <SyncDocumentLocale>{children}</SyncDocumentLocale>
         </DsAppearanceProvider>

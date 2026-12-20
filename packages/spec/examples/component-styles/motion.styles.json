@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schemas/component-styles.schema.json",
+  "componentId": "motion",
+  "themes": ["light", "dark"],
+  "summary": "Motion exposes only the named presets fade, scale-fade, slide-up, slide-down, collapse, press, popover, tooltip, and tabs-indicator. Each preset reads motion.duration.*, motion.easing.*, motion.distance.*, and motion.scale.*. The public props do not accept a duration string or an easing string. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+  "variants": {
+    "preset": [
+      "fade",
+      "scale-fade",
+      "slide-up",
+      "slide-down",
+      "collapse",
+      "press",
+      "popover",
+      "tooltip",
+      "tabs-indicator"
+    ]
+  },
+  "sizes": [],
+  "states": ["default"],
+  "tokens": {
+    "motion.duration.fast": {
+      "type": "duration",
+      "light": {
+        "value": 120,
+        "unit": "ms"
+      }
+    },
+    "motion.duration.base": {
+      "type": "duration",
+      "light": {
+        "value": 200,
+        "unit": "ms"
+      }
+    },
+    "motion.duration.slow": {
+      "type": "duration",
+      "light": {
+        "value": 320,
+        "unit": "ms"
+      }
+    },
+    "motion.easing.standard": {
+      "type": "cubicBezier",
+      "light": [0.2, 0, 0, 1]
+    },
+    "motion.easing.emphasized": {
+      "type": "cubicBezier",
+      "light": [0.3, 1.4, 0.6, 1]
+    },
+    "motion.scale.pressed": {
+      "type": "number",
+      "light": 0.92
+    },
+    "motion.scale.enter": {
+      "type": "number",
+      "light": 0.96
+    },
+    "motion.distance.short": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "motion.distance.medium": {
+      "type": "dimension",
+      "light": "{size.8}"
+    }
+  },
+  "motion": {
+    "summary": "Motion exposes only the named presets fade, scale-fade, slide-up, slide-down, collapse, press, popover, tooltip, and tabs-indicator. Each preset reads motion.duration.*, motion.easing.*, motion.distance.*, and motion.scale.*. The public props do not accept a duration string or an easing string. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": [
+      "fade",
+      "scale-fade",
+      "slide-up",
+      "slide-down",
+      "collapse",
+      "press",
+      "popover",
+      "tooltip",
+      "tabs-indicator"
+    ],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "enter",
+        "properties": ["opacity"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Opacity only."
+      },
+      {
+        "phase": "enter",
+        "properties": ["opacity", "scale"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Opacity only, no scale.",
+        "scale": "{motion.scale.enter}"
+      },
+      {
+        "phase": "enter",
+        "properties": ["opacity", "translate"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Opacity only, no slide.",
+        "distance": "{motion.distance.medium}"
+      },
+      {
+        "phase": "press",
+        "properties": ["scale"],
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "No scale.",
+        "scale": "{motion.scale.pressed}"
+      }
+    ]
+  }
+}

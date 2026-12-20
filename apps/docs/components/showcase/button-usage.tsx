@@ -22,10 +22,11 @@ const line = { borderColor: "var(--gd-bg-color-index-4)" };
 const LABEL: Record<ButtonVariant, string> = {
   accent: "Continue",
   primary: "Get started",
-  secondary: "Cancel",
-  outline: "Back",
+  tinted: "Cancel",
+  secondary: "Back",
   ghost: "Dismiss",
   danger: "Delete project",
+  "danger-tinted": "Remove",
 };
 
 function UsageTable({
@@ -122,7 +123,7 @@ export function ButtonUsageRules() {
       </div>
       <p className="mt-4 text-xs" style={muted}>
         Variant and size guidance is a proposal for review. Full rules:{" "}
-        <a href="/docs/button-rules" className="underline">
+        <a href="#rules" className="underline">
           Button rules
         </a>
         .
@@ -165,10 +166,7 @@ export function ButtonAntiPatterns() {
                 >
                   {r.class === "strict" ? "STRICT" : "RECOMMENDATION"}
                 </span>
-                <a
-                  href={`/docs/button-rules#${r.id}`}
-                  className="font-mono underline"
-                >
+                <a href={`#${r.id}`} className="font-mono underline">
                   {r.id}
                 </a>
               </div>

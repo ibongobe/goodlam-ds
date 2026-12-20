@@ -1,0 +1,312 @@
+{
+  "$schema": "../../schemas/component-styles.schema.json",
+  "componentId": "badge",
+  "themes": ["light", "dark"],
+  "summary": "Badge enters with fade and scale ({motion.duration.base}, {motion.easing.emphasized}, scale {motion.scale.enter}) and animates color with the same duration. Hover and press are not interactive. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+  "variants": {
+    "variant": ["neutral", "danger", "warning", "success", "violet", "blue"],
+    "appearance": ["filled", "tinted"],
+    "size": ["16", "20", "24", "28"],
+    "bullet": ["true", "false"]
+  },
+  "sizes": ["16", "20", "24", "28"],
+  "states": ["default"],
+  "tokens": {
+    "badge.font.family": {
+      "type": "fontFamily",
+      "light": "{typography.font.family.sans}"
+    },
+    "badge.font.weight": {
+      "type": "fontWeight",
+      "light": "{font.weight.medium}"
+    },
+    "badge.radius": {
+      "type": "dimension",
+      "light": "{radius.full}"
+    },
+    "badge.size.16.height": {
+      "type": "dimension",
+      "light": "{size.16}"
+    },
+    "badge.size.16.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-micro}"
+    },
+    "badge.size.16.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-micro}"
+    },
+    "badge.size.16.padding-inline": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "badge.size.16.gap": {
+      "type": "dimension",
+      "light": "{size.2}"
+    },
+    "badge.size.16.bullet.size": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "badge.size.20.height": {
+      "type": "dimension",
+      "light": "{size.20}"
+    },
+    "badge.size.20.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "badge.size.20.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-small}"
+    },
+    "badge.size.20.padding-inline": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "badge.size.20.gap": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "badge.size.20.bullet.size": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "badge.size.24.height": {
+      "type": "dimension",
+      "light": "{size.24}"
+    },
+    "badge.size.24.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-small}"
+    },
+    "badge.size.24.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-small}"
+    },
+    "badge.size.24.padding-inline": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "badge.size.24.gap": {
+      "type": "dimension",
+      "light": "{size.4}"
+    },
+    "badge.size.24.bullet.size": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "badge.size.28.height": {
+      "type": "dimension",
+      "light": "{size.28}"
+    },
+    "badge.size.28.font.size": {
+      "type": "dimension",
+      "light": "{typography.size.body-secondary}"
+    },
+    "badge.size.28.line-height": {
+      "type": "dimension",
+      "light": "{typography.line-height.body-secondary}"
+    },
+    "badge.size.28.padding-inline": {
+      "type": "dimension",
+      "light": "{size.10}"
+    },
+    "badge.size.28.gap": {
+      "type": "dimension",
+      "light": "{size.6}"
+    },
+    "badge.size.28.bullet.size": {
+      "type": "dimension",
+      "light": "{size.8}"
+    },
+    "badge.neutral.filled.background": {
+      "type": "color",
+      "light": "{color.neutral.975}",
+      "dark": "{color.neutral.0}"
+    },
+    "badge.neutral.filled.foreground": {
+      "type": "color",
+      "light": "{color.neutral.25}",
+      "dark": "{color.neutral.975}"
+    },
+    "badge.neutral.filled.bullet": {
+      "type": "color",
+      "light": "{color.neutral.25}",
+      "dark": "{color.neutral.975}"
+    },
+    "badge.neutral.tinted.background": {
+      "type": "color",
+      "light": "{color.neutral-alpha.15}",
+      "dark": "{color.neutral-alpha.30}"
+    },
+    "badge.neutral.tinted.foreground": {
+      "type": "color",
+      "light": "{color.neutral.800}",
+      "dark": "{color.neutral.150}"
+    },
+    "badge.neutral.tinted.bullet": {
+      "type": "color",
+      "light": "{color.neutral.500}",
+      "dark": "{color.neutral.400}"
+    },
+    "badge.danger.filled.background": {
+      "type": "color",
+      "light": "{color.red.600}"
+    },
+    "badge.danger.filled.foreground": {
+      "type": "color",
+      "light": "{color.neutral.0}"
+    },
+    "badge.danger.filled.bullet": {
+      "type": "color",
+      "light": "{color.neutral.0}"
+    },
+    "badge.danger.tinted.background": {
+      "type": "color",
+      "light": "{color.red-alpha.15}",
+      "dark": "{color.red-alpha.25}"
+    },
+    "badge.danger.tinted.foreground": {
+      "type": "color",
+      "light": "{color.red.700}",
+      "dark": "{color.red.300}"
+    },
+    "badge.danger.tinted.bullet": {
+      "type": "color",
+      "light": "{color.red.500}",
+      "dark": "{color.red.500}"
+    },
+    "badge.warning.filled.background": {
+      "type": "color",
+      "light": "{color.orange.600}"
+    },
+    "badge.warning.filled.foreground": {
+      "type": "color",
+      "light": "{color.neutral.0}"
+    },
+    "badge.warning.filled.bullet": {
+      "type": "color",
+      "light": "{color.neutral.0}"
+    },
+    "badge.warning.tinted.background": {
+      "type": "color",
+      "light": "{color.orange-alpha.15}",
+      "dark": "{color.orange-alpha.25}"
+    },
+    "badge.warning.tinted.foreground": {
+      "type": "color",
+      "light": "{color.orange.700}",
+      "dark": "{color.orange.300}"
+    },
+    "badge.warning.tinted.bullet": {
+      "type": "color",
+      "light": "{color.orange.500}",
+      "dark": "{color.orange.500}"
+    },
+    "badge.success.filled.background": {
+      "type": "color",
+      "light": "{color.green.600}"
+    },
+    "badge.success.filled.foreground": {
+      "type": "color",
+      "light": "{color.neutral.0}"
+    },
+    "badge.success.filled.bullet": {
+      "type": "color",
+      "light": "{color.neutral.0}"
+    },
+    "badge.success.tinted.background": {
+      "type": "color",
+      "light": "{color.green-alpha.15}",
+      "dark": "{color.green-alpha.25}"
+    },
+    "badge.success.tinted.foreground": {
+      "type": "color",
+      "light": "{color.green.700}",
+      "dark": "{color.green.300}"
+    },
+    "badge.success.tinted.bullet": {
+      "type": "color",
+      "light": "{color.green.500}",
+      "dark": "{color.green.500}"
+    },
+    "badge.violet.filled.background": {
+      "type": "color",
+      "light": "{color.violet.600}"
+    },
+    "badge.violet.filled.foreground": {
+      "type": "color",
+      "light": "{color.neutral.0}"
+    },
+    "badge.violet.filled.bullet": {
+      "type": "color",
+      "light": "{color.neutral.0}"
+    },
+    "badge.violet.tinted.background": {
+      "type": "color",
+      "light": "{color.violet-alpha.15}",
+      "dark": "{color.violet-alpha.25}"
+    },
+    "badge.violet.tinted.foreground": {
+      "type": "color",
+      "light": "{color.violet.700}",
+      "dark": "{color.violet.300}"
+    },
+    "badge.violet.tinted.bullet": {
+      "type": "color",
+      "light": "{color.violet.500}",
+      "dark": "{color.violet.500}"
+    },
+    "badge.blue.filled.background": {
+      "type": "color",
+      "light": "{color.blue.600}"
+    },
+    "badge.blue.filled.foreground": {
+      "type": "color",
+      "light": "{color.neutral.0}"
+    },
+    "badge.blue.filled.bullet": {
+      "type": "color",
+      "light": "{color.neutral.0}"
+    },
+    "badge.blue.tinted.background": {
+      "type": "color",
+      "light": "{color.blue-alpha.15}",
+      "dark": "{color.blue-alpha.25}"
+    },
+    "badge.blue.tinted.foreground": {
+      "type": "color",
+      "light": "{color.blue.700}",
+      "dark": "{color.blue.300}"
+    },
+    "badge.blue.tinted.bullet": {
+      "type": "color",
+      "light": "{color.blue.500}",
+      "dark": "{color.blue.500}"
+    },
+    "badge.transition.duration": {
+      "type": "duration",
+      "light": "{motion.duration.base}"
+    },
+    "badge.transition.easing": {
+      "type": "cubicBezier",
+      "light": "{motion.easing.emphasized}"
+    }
+  },
+  "motion": {
+    "summary": "Badge enters with fade and scale ({motion.duration.base}, {motion.easing.emphasized}, scale {motion.scale.enter}) and animates color with the same duration. Hover and press are not interactive. prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains. Do not override the transition with a custom duration, a bounce easing, or an ad-hoc keyframe.",
+    "presets": ["scale-fade"],
+    "reducedMotion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains.",
+    "bindings": [
+      {
+        "phase": "enter",
+        "properties": ["opacity", "scale"],
+        "duration": "{motion.duration.base}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Opacity only, no scale.",
+        "scale": "{motion.scale.enter}"
+      }
+    ]
+  }
+}
