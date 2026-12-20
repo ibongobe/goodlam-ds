@@ -74,14 +74,10 @@ const mix = (top: Srgb, a: number, under: Srgb): Srgb =>
 
 describe("button labels on tinted fills (text-on-tinted-fill-aa)", () => {
   const doc = loadTokensDocument();
-  // Brand (primary) buttons: fixed white label by Evgeny's decision (t57u).
-  // White on Aqua 500 is 3.05:1, below AA 4.5:1 for normal text; recorded as an
-  // accepted trade-off in reasoning.json (brand-button-fixed-white-2026-12-08).
-  const AA_TYPES = TYPES.filter((type) => type !== "primary");
   for (const [theme, mode] of THEMES) {
     const table = merge(doc, theme, mode);
     const page = color("bg.color.default", table).rgb;
-    for (const type of AA_TYPES) {
+    for (const type of TYPES) {
       const p = `button.${type}`;
       const fillTok = color(`${p}.background.color.default`, table);
       const fill = mix(fillTok.rgb, fillTok.alpha, page);
@@ -104,18 +100,18 @@ describe("button labels on tinted fills (text-on-tinted-fill-aa)", () => {
   }
 });
 
-describe("brand (primary) button label is fixed white (t57u)", () => {
+describe("brand (primary) button label uses the semantic foreground", () => {
   const doc = loadTokensDocument();
   for (const [theme, mode] of THEMES) {
-    it(`${theme}/${mode} primary foreground and spinner alias fixed.color.light`, () => {
+    it(`${theme}/${mode} primary foreground and spinner alias fg.color.on-brand`, () => {
       const table = merge(doc, theme, mode);
       for (const path of [
         "button.primary.foreground.color.default",
         "button.primary.spinner.color.default",
       ]) {
         const fg = color(path, table).rgb;
-        const white = color("fixed.color.light", table).rgb;
-        expect(fg).toEqual(white);
+        const onBrand = color("fg.color.on-brand", table).rgb;
+        expect(fg).toEqual(onBrand);
       }
     });
   }

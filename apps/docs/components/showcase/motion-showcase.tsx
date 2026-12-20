@@ -11,7 +11,6 @@ import rulesDoc from "@goodlam/spec/examples/component-rules/motion.rules.json";
 import { IconPlayerPlay } from "@tabler/icons-react";
 import { useState } from "react";
 import { muted, type RulesDoc, RulesSections } from "./primitive-shared";
-import { RulesDownload } from "./rules-download";
 import { ShowcaseSection } from "./ui";
 
 const doc = rulesDoc as unknown as RulesDoc;
@@ -62,7 +61,6 @@ export function MotionShowcase() {
           Durations, easings, distances, and scales come from motion tokens. The
           public props do not accept a duration or an easing string.
         </p>
-        <RulesDownload component="motion" rulesPage={false} />
         <div className="mt-4">
           <Button
             size="32"

@@ -1,0 +1,23 @@
+{
+  "status": "review-only",
+  "component": "SegmentedControl",
+  "production": false,
+  "themes": ["light", "dark"],
+  "tokens": {
+    "surface": "bg.color.index-1",
+    "container": "bg.color.index-2",
+    "text": "fg.color.default",
+    "secondary": "fg.color.secondary",
+    "accent": "fg.color.brand",
+    "radius": "card.radius.compact",
+    "type": "typography.size.body-secondary",
+    "gap": "size.8",
+    "padding": "size.16",
+    "controlRadius": "radius.12"
+  },
+  "motion": "motion.duration.base",
+  "reducedMotion": "instant",
+  "states": ["selected", "unselected", "focused"],
+  "usage": "Choose one display mode in place. Use radio semantics and arrow keys.",
+  "category": "Controls"
+}

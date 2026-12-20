@@ -1,0 +1,242 @@
+{
+  "$schema": "../../schemas/component-rules.schema.json",
+  "meta": {
+    "documentType": "component-rules",
+    "version": "0.1.0",
+    "status": "accepted",
+    "notes": "Mirror of text-motion.rules.md."
+  },
+  "componentId": "text-motion",
+  "purpose": {
+    "summary": "One optional, finite reveal for a short editorial heading. The original text stays selectable.",
+    "whenToUse": [
+      "A deliberate reveal of a release title, artist name or editorial phrase."
+    ]
+  },
+  "whenNotToUse": [
+    {
+      "case": "Form controls, errors, analytics, live updates, body copy or repeated list rows."
+    }
+  ],
+  "contentRules": [
+    {
+      "id": "text-motion-content",
+      "summary": "Use real product copy. No lorem in shipped UI.",
+      "severity": "error"
+    }
+  ],
+  "do": [
+    "Use one effect for one title. Increment play only for an intentional reveal.",
+    "Use kinetic-center-build for 2\u20136 words on one line. Use line-by-line-slide or mask-reveal-up for two to four lines separated by newlines.",
+    "Limit letter effects to 32 graphemes. Keep cursive scripts intact. Use wave for a visible title and typewriter for sequential reading."
+  ],
+  "dont": ["Do not animate instructions or run decorative loops."],
+  "antiSlop": [
+    {
+      "id": "use-tokens-not-raw-values",
+      "howItApplies": "Every color, radius, shadow, gap, and duration comes from tokens."
+    },
+    {
+      "id": "no-generic-lorem-in-states",
+      "howItApplies": "Examples use real product copy."
+    },
+    {
+      "id": "stop-on-missing-data",
+      "howItApplies": "If a variant or token is missing, stop and ask."
+    }
+  ],
+  "prohibitions": [
+    {
+      "id": "text-motion-effects",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Use only the named effect values. Keep the final text static when reduced motion is enabled. Never pass custom timing, palette or easing values."
+    }
+  ],
+  "agentInstructions": {
+    "must": [
+      "Use only the named effect values. Keep the final text static when reduced motion is enabled. Never pass custom timing, palette or easing values."
+    ],
+    "mustNot": ["Invent a duration, easing, color, or radius."],
+    "stopWhen": ["The screen needs a variant that is not in components.json."]
+  },
+  "groupRules": [
+    {
+      "id": "text-motion-effects",
+      "class": "strict",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Use only the named effect values. Keep the final text static when reduced motion is enabled. Never pass custom timing, palette or easing values.",
+      "rationale": "Reading and acting on the interface must not depend on watching an effect."
+    }
+  ],
+  "motion": {
+    "summary": "One optional, finite reveal for a short editorial heading. The original text stays selectable.",
+    "presets": [
+      "blur-reveal",
+      "special",
+      "shimmer",
+      "highlight",
+      "slide-up",
+      "marquee",
+      "words-stagger",
+      "signature",
+      "randomized",
+      "gradient-wave",
+      "kinetic-center-build",
+      "line-by-line-slide",
+      "mask-reveal-up",
+      "depth-parallax-words",
+      "spring-scale-in",
+      "per-character-rise",
+      "stagger-from-center",
+      "stagger-from-edges",
+      "typewriter",
+      "wave"
+    ],
+    "reducedMotion": "Show the final text immediately.",
+    "bindings": [
+      {
+        "phase": "blur-reveal",
+        "properties": ["opacity", "filter"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Static text."
+      },
+      {
+        "phase": "special",
+        "properties": ["color", "opacity"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Static text."
+      },
+      {
+        "phase": "shimmer",
+        "properties": ["background-position"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Static text."
+      },
+      {
+        "phase": "highlight",
+        "properties": ["background-size"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Static text."
+      },
+      {
+        "phase": "slide-up",
+        "properties": ["transform", "opacity"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Static text."
+      },
+      {
+        "phase": "marquee",
+        "properties": ["transform", "opacity"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Static text."
+      },
+      {
+        "phase": "words-stagger",
+        "properties": ["opacity", "transform"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Static text."
+      },
+      {
+        "phase": "signature",
+        "properties": ["clip-path"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Static text."
+      },
+      {
+        "phase": "randomized",
+        "properties": ["opacity"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Static text."
+      },
+      {
+        "phase": "gradient-wave",
+        "properties": ["background-position"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Static text."
+      },
+      {
+        "phase": "kinetic-center-build",
+        "properties": ["opacity", "transform", "filter"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Static text."
+      },
+      {
+        "phase": "line-by-line-slide",
+        "properties": ["opacity", "transform"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Static text."
+      },
+      {
+        "phase": "mask-reveal-up",
+        "properties": ["opacity", "transform", "filter"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Static text."
+      },
+      {
+        "phase": "depth-parallax-words",
+        "properties": ["opacity", "transform", "filter"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Static text."
+      },
+      {
+        "phase": "spring-scale-in",
+        "properties": ["opacity", "transform"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.emphasized}",
+        "reducedMotion": "Static text."
+      },
+      {
+        "phase": "per-character-rise",
+        "properties": ["opacity", "transform"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Static text."
+      },
+      {
+        "phase": "stagger-from-center",
+        "properties": ["opacity", "transform"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Static text."
+      },
+      {
+        "phase": "stagger-from-edges",
+        "properties": ["opacity", "transform"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Static text."
+      },
+      {
+        "phase": "typewriter",
+        "properties": ["opacity"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Static text."
+      },
+      {
+        "phase": "wave",
+        "properties": ["transform"],
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.standard}",
+        "reducedMotion": "Static text."
+      }
+    ]
+  }
+}

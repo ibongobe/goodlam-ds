@@ -183,4 +183,15 @@ describe("ListPopover", () => {
       screen.getAllByRole("menuitemcheckbox").map((e) => e.textContent),
     ).toEqual(["Anna", "Clara"]);
   });
+  it("clears long unmatched text and returns focus to the search field", () => {
+    open();
+    const search = screen.getByLabelText("Search");
+    fireEvent.change(search, { target: { value: "Песня".repeat(80) } });
+    const clear = screen.getByRole("button", { name: "Clear search" });
+    expect(clear.closest('[role="menuitem"]')).toBeNull();
+    fireEvent.click(clear);
+    expect(search).toHaveValue("");
+    expect(search).toHaveFocus();
+    expect(screen.getAllByRole("menuitemcheckbox")).toHaveLength(3);
+  });
 });

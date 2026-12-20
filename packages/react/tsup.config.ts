@@ -22,6 +22,7 @@ export default defineConfig({
     tooltip: "src/tooltip.tsx",
     card: "src/card.tsx",
     list: "src/list.tsx",
+    "text-motion": "src/text-motion.tsx",
     motion: "src/motion.tsx",
   },
   format: ["esm"],

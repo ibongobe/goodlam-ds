@@ -218,13 +218,13 @@
       "notes": "Date: 2026-12-08."
     },
     {
-      "id": "brand-button-fixed-white-2026-12-08",
+      "id": "brand-button-semantic-foreground",
       "status": "accepted",
-      "summary": "Brand (primary) button label, icons and spinner are fixed white.",
-      "decision": "button.primary.foreground.color.default and button.primary.spinner.color.default use fixed.color.light (#ffffff) in every theme and state where the label is shown. This replaces the automatic black/white on-brand choice (fg.color.on-brand) for brand buttons. Disabled and skeleton keep the shared disabled colors. Trade-off accepted by: white on Aqua 500 is 3.05:1, below WCAG AA 4.5:1 for normal text (passes 3:1 for large text and UI graphics). In dark themes the white hover/pressed state-layer lowers it to about 2.65:1 / 2.5:1.",
-      "rationale": ": the text, icons and spinner of brand buttons are fixed white.",
+      "summary": "Primary buttons use the on-brand foreground.",
+      "decision": "Use fg.color.on-brand for active labels, icons and spinners. Preserve disabled and skeleton tokens.",
+      "rationale": "Fixed white on Aqua yielded only 3.05:1. Check the actual state layer in each theme.",
       "appliesTo": ["tokens.layers.component", "figma", "@goodlam/react"],
-      "notes": "Date: 2026-12-08."
+      "notes": "Supersedes the fixed-white decision of December 8."
     },
     {
       "id": "cooler-neutral-a-fg-brand-aqua-600-2026-12-08",

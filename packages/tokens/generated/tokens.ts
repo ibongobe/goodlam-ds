@@ -4725,7 +4725,7 @@ export const tokens = {
   "button.primary.background.color.default": "var(--gd-brand-color-default)",
   "button.primary.background.color.skeleton": "var(--gd-button-accent-background-color-skeleton)",
   "button.primary.background.color.disabled": "var(--gd-button-accent-background-color-disabled)",
-  "button.primary.foreground.color.default": "var(--gd-fixed-color-light)",
+  "button.primary.foreground.color.default": "var(--gd-fg-color-on-brand)",
   "button.primary.foreground.color.disabled": "var(--gd-button-accent-foreground-color-disabled)",
   "button.primary.state-layer.color": "var(--gd-color-neutral-500)",
   "button.primary.state-layer.opacity.hover": "var(--gd-state-layer-opacity-hover)",

@@ -10,7 +10,6 @@ import {
   type RulesDoc,
   RulesSections,
 } from "./primitive-shared";
-import { RulesDownload } from "./rules-download";
 import { ShowcaseSection } from "./ui";
 
 const doc = rulesDoc as unknown as RulesDoc;
@@ -25,7 +24,6 @@ export function TooltipShowcase() {
           short hint. Rich can hold a title, body, and actions.{" "}
           {comp("tooltip").notes}
         </p>
-        <RulesDownload component="tooltip" rulesPage={false} />
       </ShowcaseSection>
       <ShowcaseSection title="Plain placements">
         <div className="flex flex-wrap gap-3">

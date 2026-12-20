@@ -149,6 +149,7 @@ const PRIMITIVES: Array<[id: string, name: string]> = [
   ["card", "Card"],
   ["list", "List"],
   ["motion", "Motion"],
+  ["text-motion", "Text motion"],
 ];
 
 const PAGE_EXTRAS: Record<string, () => string> = {

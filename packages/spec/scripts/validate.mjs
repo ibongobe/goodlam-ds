@@ -571,6 +571,7 @@ const REACT_SOURCES = {
   tooltip: "tooltip.tsx",
   card: "card.tsx",
   list: "list.tsx",
+  "text-motion": "text-motion.tsx",
   motion: "motion.tsx",
 };
 

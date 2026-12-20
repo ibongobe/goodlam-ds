@@ -275,9 +275,11 @@ export function PopoverEmpty({
             {description}
           </p>
         )}
-        <Button variant="ghost" size="28" onPress={onClear}>
-          {clearLabel}
-        </Button>
+        {onClear && (
+          <Button variant="ghost" size="28" onPress={onClear}>
+            {clearLabel}
+          </Button>
+        )}
       </div>
     </div>
   );

@@ -38,7 +38,7 @@
   "do": [
     "Use form.gap.vertical (8 px) between stacked inputs and text.",
     "Use one size for every field and button in the form (text-field-row-same-size).",
-    "Take gap values from tokens; the accepted value is 16 px."
+    "Take gap values from tokens; the accepted value is 8 px."
   ],
   "dont": [
     "Do not use any gap other than 8 px between stacked inputs and text.",
@@ -105,7 +105,7 @@
         "label": "Inputs and text 8 px apart",
         "direction": "column",
         "gapToken": "{form.gap.vertical}",
-        "gap": 16,
+        "gap": 8,
         "stack": [
           {
             "kind": "field",
@@ -153,7 +153,7 @@
             "placeholder": "org-0000"
           }
         ],
-        "notes": "Not one gap: here every gap is 24 px. Any value other than 16 px between inputs and text breaks the rhythm."
+        "notes": "Not one gap: here every gap is 24 px. Any value other than 8 px between inputs and text breaks the rhythm."
       }
     },
     {
@@ -272,7 +272,7 @@
       "do": {
         "label": "Label and helper spaced by the field",
         "direction": "column",
-        "gap": 16,
+        "gap": 8,
         "stack": [
           {
             "kind": "field",
@@ -355,7 +355,7 @@
       "class": "recommendation",
       "status": "accepted",
       "severity": "warning",
-      "summary": "Separate sections of a long form (for example “Profile” and “Billing”) with a larger gap than 16 px: 32 px (form.gap.section), with the section title above its inputs.",
+      "summary": "Separate sections of a long form (for example “Profile” and “Billing”) with a larger gap than 8 px: 32 px (form.gap.section), with the section title above its inputs.",
       "rationale": ": gap between form sections = 32 px.",
       "tokens": ["{form.gap.section}"],
       "do": {
@@ -378,7 +378,7 @@
       "dont": {
         "label": "Sections with the same 8 px gap as inputs",
         "direction": "column",
-        "gap": 16,
+        "gap": 8,
         "stack": [
           {
             "kind": "field",

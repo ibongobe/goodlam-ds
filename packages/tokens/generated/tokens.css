@@ -541,7 +541,7 @@
   --gd-button-primary-background-color-default: var(--gd-brand-color-default);
   --gd-button-primary-background-color-skeleton: var(--gd-button-accent-background-color-skeleton);
   --gd-button-primary-background-color-disabled: var(--gd-button-accent-background-color-disabled);
-  --gd-button-primary-foreground-color-default: var(--gd-fixed-color-light);
+  --gd-button-primary-foreground-color-default: var(--gd-fg-color-on-brand);
   --gd-button-primary-foreground-color-disabled: var(--gd-button-accent-foreground-color-disabled);
   --gd-button-primary-state-layer-color: var(--gd-color-neutral-500);
   --gd-button-primary-state-layer-opacity-hover: var(--gd-state-layer-opacity-hover);
@@ -1774,7 +1774,7 @@
   --gd-button-primary-background-color-default: var(--gd-brand-color-default);
   --gd-button-primary-background-color-skeleton: var(--gd-button-accent-background-color-skeleton);
   --gd-button-primary-background-color-disabled: var(--gd-button-accent-background-color-disabled);
-  --gd-button-primary-foreground-color-default: var(--gd-fixed-color-light);
+  --gd-button-primary-foreground-color-default: var(--gd-fg-color-on-brand);
   --gd-button-primary-foreground-color-disabled: var(--gd-button-accent-foreground-color-disabled);
   --gd-button-primary-state-layer-color: var(--gd-color-neutral-500);
   --gd-button-primary-state-layer-opacity-hover: var(--gd-state-layer-opacity-hover);
@@ -2816,6 +2816,8 @@
   --gd-tabs-underline-track-color: var(--gd-fg-color-muted);
   --gd-bg-color-subtle: var(--gd-bg-color-index-2);
   --gd-button-accent-focus-ring-inner-color: var(--gd-bg-color-index-0);
+  --gd-button-primary-foreground-color-default: var(--gd-fg-color-on-brand);
+  --gd-button-primary-spinner-color-default: var(--gd-button-primary-foreground-color-default);
   --gd-button-primary-focus-ring-inner-color: var(--gd-button-accent-focus-ring-inner-color);
   --gd-button-ghost-focus-ring-inner-color: var(--gd-button-accent-focus-ring-inner-color);
   --gd-button-tinted-foreground-color-default: var(--gd-fg-color-default);
@@ -2999,6 +3001,8 @@
     --gd-tabs-underline-track-color: var(--gd-fg-color-muted);
     --gd-bg-color-subtle: var(--gd-bg-color-index-2);
     --gd-button-accent-focus-ring-inner-color: var(--gd-bg-color-index-0);
+    --gd-button-primary-foreground-color-default: var(--gd-fg-color-on-brand);
+    --gd-button-primary-spinner-color-default: var(--gd-button-primary-foreground-color-default);
     --gd-button-primary-focus-ring-inner-color: var(--gd-button-accent-focus-ring-inner-color);
     --gd-button-ghost-focus-ring-inner-color: var(--gd-button-accent-focus-ring-inner-color);
     --gd-button-tinted-foreground-color-default: var(--gd-fg-color-default);
@@ -3202,7 +3206,9 @@ html.dark:not([data-theme='light']):not([data-mode='high-contrast']):not([data-c
   --gd-button-accent-focus-ring-inner-color: var(--gd-bg-color-index-0);
   --gd-button-primary-background-color-skeleton: var(--gd-button-accent-background-color-skeleton);
   --gd-button-primary-background-color-disabled: var(--gd-button-accent-background-color-disabled);
+  --gd-button-primary-foreground-color-default: var(--gd-fg-color-on-brand);
   --gd-button-primary-foreground-color-disabled: var(--gd-button-accent-foreground-color-disabled);
+  --gd-button-primary-spinner-color-default: var(--gd-button-primary-foreground-color-default);
   --gd-button-primary-focus-ring-inner-color: var(--gd-button-accent-focus-ring-inner-color);
   --gd-button-ghost-background-color-skeleton: var(--gd-button-accent-background-color-skeleton);
   --gd-button-ghost-foreground-color-disabled: var(--gd-button-accent-foreground-color-disabled);
@@ -3467,7 +3473,9 @@ html.dark:not([data-theme='light'])[data-contrast='high'] {
   --gd-button-accent-focus-ring-inner-color: var(--gd-bg-color-index-0);
   --gd-button-primary-background-color-skeleton: var(--gd-button-accent-background-color-skeleton);
   --gd-button-primary-background-color-disabled: var(--gd-button-accent-background-color-disabled);
+  --gd-button-primary-foreground-color-default: var(--gd-fg-color-on-brand);
   --gd-button-primary-foreground-color-disabled: var(--gd-button-accent-foreground-color-disabled);
+  --gd-button-primary-spinner-color-default: var(--gd-button-primary-foreground-color-default);
   --gd-button-primary-focus-ring-inner-color: var(--gd-button-accent-focus-ring-inner-color);
   --gd-button-ghost-background-color-skeleton: var(--gd-button-accent-background-color-skeleton);
   --gd-button-ghost-foreground-color-disabled: var(--gd-button-accent-foreground-color-disabled);
@@ -3730,7 +3738,9 @@ html.dark:not([data-theme='light'])[data-contrast='high'] {
     --gd-button-accent-focus-ring-inner-color: var(--gd-bg-color-index-0);
     --gd-button-primary-background-color-skeleton: var(--gd-button-accent-background-color-skeleton);
     --gd-button-primary-background-color-disabled: var(--gd-button-accent-background-color-disabled);
+    --gd-button-primary-foreground-color-default: var(--gd-fg-color-on-brand);
     --gd-button-primary-foreground-color-disabled: var(--gd-button-accent-foreground-color-disabled);
+    --gd-button-primary-spinner-color-default: var(--gd-button-primary-foreground-color-default);
     --gd-button-primary-focus-ring-inner-color: var(--gd-button-accent-focus-ring-inner-color);
     --gd-button-ghost-background-color-skeleton: var(--gd-button-accent-background-color-skeleton);
     --gd-button-ghost-foreground-color-disabled: var(--gd-button-accent-foreground-color-disabled);

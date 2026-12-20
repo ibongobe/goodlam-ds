@@ -1,0 +1,22 @@
+{
+  "status": "review-only",
+  "component": "AIStatus",
+  "production": false,
+  "themes": ["light", "dark"],
+  "tokens": {
+    "surface": "bg.color.index-1",
+    "container": "bg.color.index-2",
+    "text": "fg.color.default",
+    "secondary": "fg.color.secondary",
+    "accent": "fg.color.brand",
+    "radius": "card.radius.compact",
+    "type": "typography.size.body-secondary",
+    "gap": "size.8",
+    "padding": "size.16"
+  },
+  "motion": "motion.duration.slow \u00d7 3",
+  "reducedMotion": "instant",
+  "states": ["processing", "stopped", "complete"],
+  "usage": "Distinguish processing, completion and stop. Never imply success while waiting.",
+  "category": "Agents"
+}

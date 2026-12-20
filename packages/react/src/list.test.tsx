@@ -65,3 +65,20 @@ describe("List", () => {
     expect(document.querySelector("[data-list-loading]")).toBeTruthy();
   });
 });
+
+it("passes only visible selected IDs to bulk actions and forgets removed rows", () => {
+  const view = (items: typeof ROWS) => (
+    <List
+      selectable
+      items={items}
+      bulkActions={(ids) => <span>{ids.join(",")}</span>}
+    />
+  );
+  const { rerender } = render(view(ROWS));
+  fireEvent.click(screen.getByRole("checkbox", { name: "Inbox" }));
+  expect(screen.getByText("a")).toBeInTheDocument();
+  expect(document.querySelector("ul > div")).toBeNull();
+  rerender(view(ROWS.slice(1)));
+  rerender(view(ROWS));
+  expect(screen.queryByText("1 selected")).toBeNull();
+});

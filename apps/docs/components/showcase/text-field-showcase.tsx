@@ -374,17 +374,6 @@ export function TextFieldShowcase() {
   return (
     <>
       <ShowcaseSection>
-        <p className="mb-4 text-sm" style={muted}>
-          The real <code>@goodlam/react</code> TextField (React Aria Components
-          + tailwind-variants), styled only by <code>--gd-text-field-*</code>{" "}
-          variables generated from the JSON tokens. Source: &apos;s Figma sample
-          (default and focused field) and his feedback (Inter, 13 px body text,
-          page-colored fill in light, clear button, slots, Button sizes) and (13
-          px label, 24 px clear hit area, icon after separate from slot after,
-          light gray clear button); Figma component set TextField with 6 sizes ×
-          7 states × 2 contents. Use the Theme and Mode switchers above for
-          light, dark. Component status: placeholder (waiting for approval).
-        </p>
         <div className="grid max-w-[560px] gap-6 sm:grid-cols-2">
           <TextField
             label="Website"

@@ -4,7 +4,7 @@
     "documentType": "anti-slop",
     "version": "0.1.0",
     "status": "accepted",
-    "notes": "Token-level anti-slop catalog for 0.7. Accepted rules are derived from standing product decisions (invent nothing, JSON as source of truth, layering, Figma values not silently rewritten). Rules that were only drafts in the earlier example file, and have not been separately confirmed, are marked proposal."
+    "notes": "Review the rendered UI as well as the contract. Report the scenario, expected outcome, evidence and any checks left untested."
   },
   "rules": [
     {
@@ -86,6 +86,62 @@
       "summary": "Do not fill empty, loading, or error states with generic lorem ipsum or invented data.",
       "appliesTo": ["components", "docs", "agents"],
       "notes": "Accepted by on 2026-12-03. In v0 these states are not yet implemented as components."
+    },
+    {
+      "id": "stress-content",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Keep each action reachable with real and extreme content.",
+      "appliesTo": ["components", "agents", "docs"],
+      "notes": "Try an unbroken track name, Cyrillic and RTL titles, emoji, unavailable artwork, zero and 1000 results. Check empty, pending, partial, failed and restored data."
+    },
+    {
+      "id": "stable-layout",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Keep the target under the pointer while content resolves.",
+      "appliesTo": ["components", "agents", "docs"],
+      "notes": "Compare the same screen before and after fonts, artwork, counters and validation arrive. Reserve media geometry. Never let a late response change the active tab."
+    },
+    {
+      "id": "interruptible-motion",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Accept a new intent during a transition.",
+      "appliesTo": ["components", "agents", "docs"],
+      "notes": "Reverse the picker while opening, switch tabs twice and press Escape. The last intent wins, focus returns to a visible owner and hidden controls leave the tab order."
+    },
+    {
+      "id": "mobile-input",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Test narrow screens, touch and keyboard as different capabilities.",
+      "appliesTo": ["components", "agents", "docs"],
+      "notes": "Check 320, 375 and 390 CSS pixels and enlarged type. Keep focus visible above the keyboard, support safe areas, avoid hover-only actions and prevent document overflow."
+    },
+    {
+      "id": "motion-cost",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "Profile the interaction that feels slow before choosing an optimization.",
+      "appliesTo": ["components", "agents", "docs"],
+      "notes": "Record frame time on representative hardware. Inspect main-thread work, layout and paint. Avoid measuring geometry on each frame and do not claim performance from a desktop-only run."
+    },
+    {
+      "id": "motion-purpose",
+      "status": "accepted",
+      "severity": "warning",
+      "summary": "Remove motion that delays frequent tasks or competes with the main action.",
+      "appliesTo": ["components", "agents", "docs"],
+      "notes": "Check that removing a transition cannot strand a panel, hide a result or block cleanup. Prefer static text for status, errors, controls and data."
+    },
+    {
+      "id": "motion-final-state",
+      "status": "accepted",
+      "severity": "error",
+      "summary": "Verify the same final state with motion enabled, reduced and interrupted.",
+      "appliesTo": ["components", "agents", "docs"],
+      "notes": "Test OS and provider preferences independently. Preserve the final slide, readable text and focus. Keep one animation owner per transition."
     }
   ]
 }

@@ -94,3 +94,7 @@ Renamed in t54u: `background.color.*` → `bg.color.*`, `text.color.*` → `fg.c
 2. Otherwise use a **role** token (for example `fg.color.default`, `brand.color.default`).
 3. In scenarios and screens, do not reach into **base**. A component token may alias base, role, or typography.
 4. If the name you want does not exist, stop and ask.
+
+## UI review
+
+Request get_anti_slop or read packages/spec/examples/anti-slop.json. Run the relevant content, layout, interruption, mobile and motion scenarios on the rendered change. Check keyboard focus, both themes and reduced motion. Record pass, fail or untested with evidence per rule. check_violations only covers structured inputs and cannot certify a rendered screen.

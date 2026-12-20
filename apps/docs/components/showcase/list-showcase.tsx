@@ -5,7 +5,6 @@ import rulesDoc from "@goodlam/spec/examples/component-rules/list.rules.json";
 import { IconInbox, IconSend } from "@tabler/icons-react";
 import { useState } from "react";
 import { muted, type RulesDoc, RulesSections } from "./primitive-shared";
-import { RulesDownload } from "./rules-download";
 import { ShowcaseSection } from "./ui";
 
 const doc = rulesDoc as unknown as RulesDoc;
@@ -34,6 +33,7 @@ const ITEMS = [
 ];
 
 export function ListShowcase() {
+  const [items, setItems] = useState(ITEMS);
   const [fade, setFade] = useState<ListFade>("both");
   const [variant, setVariant] = useState<ListVariant>("divided");
   return (
@@ -44,7 +44,6 @@ export function ListShowcase() {
           surface, so they match light and dark. Divided rows use a hairline.
           Inset lists are a borderless rounded surface.
         </p>
-        <RulesDownload component="list" rulesPage={false} />
         <div className="mt-4 flex flex-wrap gap-2">
           {(["none", "top", "bottom", "both"] as const).map((id) => (
             <Button
@@ -69,18 +68,33 @@ export function ListShowcase() {
         </div>
       </ShowcaseSection>
       <ShowcaseSection title="Interactive list">
-        <div className="max-h-64">
+        <div>
           <List
-            items={ITEMS}
+            items={items}
             fade={fade}
             variant={variant}
+            emptyTitle="All items archived"
+            emptyDescription="Restore the example to try another selection."
             selectable
-            bulkActions={
-              <Button size="28" variant="secondary">
+            bulkActions={(ids) => (
+              <Button
+                size="28"
+                variant="secondary"
+                onPress={() =>
+                  setItems((prev) =>
+                    prev.filter((item) => !ids.includes(item.id)),
+                  )
+                }
+              >
                 Archive
               </Button>
-            }
+            )}
           />
+          {items.length !== ITEMS.length && (
+            <Button variant="ghost" size="32" onPress={() => setItems(ITEMS)}>
+              Restore example
+            </Button>
+          )}
         </div>
       </ShowcaseSection>
       <ShowcaseSection title="Empty and loading">

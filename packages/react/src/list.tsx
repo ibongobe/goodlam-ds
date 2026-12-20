@@ -41,6 +41,7 @@ export function List({
   emptyTitle = "Nothing found",
   emptyDescription = "Try a different query",
   bulkActions,
+  onSelectionChange,
 }: {
   items: ListEntry[];
   variant?: ListVariant;
@@ -50,10 +51,21 @@ export function List({
   loading?: boolean;
   emptyTitle?: string;
   emptyDescription?: string;
-  bulkActions?: ReactNode;
+  bulkActions?: ReactNode | ((ids: readonly string[]) => ReactNode);
+  onSelectionChange?: (ids: readonly string[]) => void;
 }) {
   const size: ListItemSize = density === "compact" ? "28" : "36";
-  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [selection, setSelected] = useState<Set<string>>(new Set());
+  const selected = useMemo(
+    () =>
+      new Set(
+        items
+          .filter((row) => selectable && selection.has(row.id))
+          .map((row) => row.id),
+      ),
+    [selection, items, selectable],
+  );
+  if (selected.size !== selection.size) setSelected(selected);
   const groups = useMemo(() => {
     const order: string[] = [];
     const map = new Map<string, ListEntry[]>();
@@ -79,16 +91,19 @@ export function List({
 
   return (
     <div data-list="" className="flex flex-col gap-2">
-      {selectable && selected.size > 0 && (
+      {!loading && selectable && selected.size > 0 && (
         <div
           data-bulk-bar=""
           className={`flex items-center justify-between gap-2 rounded-(--gd-list-radius-compact) bg-(--gd-list-background-color) px-(--gd-list-padding) py-2 text-(--gd-fg-color-default) transition-opacity duration-(--gd-list-transition-duration) ease-(--gd-list-transition-easing) ${MOTION_REDUCE_SPATIAL}`}
         >
-          <span>{selected.size} selected</span>
-          {bulkActions}
+          <span aria-live="polite">{selected.size} selected</span>
+          {typeof bulkActions === "function"
+            ? bulkActions([...selected])
+            : bulkActions}
         </div>
       )}
       <div
+        aria-busy={loading}
         data-variant={variant}
         data-fade={fade}
         className={`relative ${inset} ${FADE[fade]}`}
@@ -118,14 +133,17 @@ export function List({
             </div>
           </div>
         ) : (
-          <ul className="m-0 list-none p-0">
-            {groups.map((group) => (
-              <div key={group.key || "all"}>
-                {group.key && (
-                  <div className="px-(--gd-list-padding) pt-3 pb-1 text-(length:--gd-list-section-font-size) leading-(--gd-list-section-line-height) tracking-wide text-(--gd-list-section-color) uppercase">
-                    {group.key}
-                  </div>
-                )}
+          groups.map((group) => (
+            <div key={group.key}>
+              {group.key && (
+                <div className="px-(--gd-list-padding) pt-3 pb-1 text-(length:--gd-list-section-font-size) leading-(--gd-list-section-line-height) tracking-wide text-(--gd-list-section-color) uppercase">
+                  {group.key}
+                </div>
+              )}
+              <ul
+                aria-label={group.key || undefined}
+                className="m-0 list-none p-0"
+              >
                 {group.rows.map((row) => {
                   const s = listItem({
                     variant: "default",
@@ -147,12 +165,11 @@ export function List({
                           aria-label={row.label}
                           isSelected={selected.has(row.id)}
                           onChange={(on) => {
-                            setSelected((prev) => {
-                              const next = new Set(prev);
-                              if (on) next.add(row.id);
-                              else next.delete(row.id);
-                              return next;
-                            });
+                            const next = new Set(selected);
+                            if (on) next.add(row.id);
+                            else next.delete(row.id);
+                            setSelected(next);
+                            onSelectionChange?.([...next]);
                           }}
                         />
                       )}
@@ -172,9 +189,9 @@ export function List({
                     </li>
                   );
                 })}
-              </div>
-            ))}
-          </ul>
+              </ul>
+            </div>
+          ))
         )}
       </div>
     </div>

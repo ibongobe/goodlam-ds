@@ -4,7 +4,7 @@
 > Component **styles** are not described here: they live in the tokens and `components.json`. The layout tokens are `form.gap.vertical`, `form.gap.row`, `form.gap.input-text`, `form.gap.actions` and `form.gap.section`.
 > `packages/spec/examples/component-rules/form-layout.rules.json` is the machine mirror of this file for MCP `check_violations` and the live showcase examples; `pnpm validate` fails if the two disagree.
 
-Status: accepted by: **16 px** vertical between stacked inputs and text, measured between whole field blocks including helper text; the input + button row gap = the button group gap (8 px at 40); input + text in a row at least 16 px; last field to form actions 32 px; sections 32 px; a button in a row always aligns to the field box (STRICT). Everything marked **proposal** is derived and waits for his answers.
+Use 8 px between complete field blocks, 16 px minimum between an input and adjacent text in a row, and 32 px before actions or a new section. Align inline buttons with the control.
 
 ## When to use
 
@@ -22,7 +22,7 @@ Status: accepted by: **16 px** vertical between stacked inputs and text, measure
 
 | Case | Gap | Token | Status |
 | --- | --- | --- | --- |
-| Vertical form: input → next input, input → text, text → input (whole field blocks, helper included) | 16 px | `form.gap.vertical` | accepted |
+| Vertical form: input → next input, input → text, text → input (whole field blocks, helper included) | 8 px | `form.gap.vertical` | accepted |
 | Input + button in a row | button group gap of the size: 8 px at 40 (48: 10) | `form.gap.row` = `button.group.gap.N` | accepted |
 | Input + text in a row | at least 16 px | `form.gap.input-text` | accepted |
 | Label → field, field → helper | 8 px, owned by the field | `text-field.gap` | from the sample |
@@ -31,9 +31,9 @@ Status: accepted by: **16 px** vertical between stacked inputs and text, measure
 
 ## Allowed
 
-- Use form.gap.vertical (16 px) between stacked inputs and text.
+- Use form.gap.vertical (8 px) between stacked inputs and text.
 - Use one size for every field and button in the form (text-field-row-same-size).
-- Take gap values from tokens; the accepted value is 16 px.
+- Take gap values from tokens; the accepted value is 8 px.
 - Examples and designs use real labels and texts, not “Label” or lorem.
 
 ## Forbidden — STRICT (checked by MCP `check_violations`)
@@ -42,12 +42,9 @@ Status: accepted by: **16 px** vertical between stacked inputs and text, measure
 
 In a vertical form the space is 8 px from an input to the next input or to text, and from text to an input. Use the token form.gap.vertical (8 px) for every one of these gaps. The gap is measured between whole field blocks: label + field + helper text.
 
+: in a form with several inputs stacked vertically, the spacing is 8 px from an input to the next input or to text, and from text to an input.: the gap is measured between whole field blocks, including the helper text.
 
-In a vertical form the space is 16 px from an input to the next input or to text, and from text to an input. Use the token form.gap.vertical (16 px) for every one of these gaps. The gap is measured between whole field blocks: label + field + helper text.
-
-: in a form with several inputs stacked vertically, the spacing is 16 px from an input to the next input or to text, and from text to an input.: the gap is measured between whole field blocks, including the helper text.
-
-Correct — Inputs and text 16 px apart: column, gap 16 px: field “Full name” · field “Work email” · text “We send the invoice to this address.” · field “Organization ID”
+Correct — Inputs and text 8 px apart: column, gap 8 px: field “Full name” · field “Work email” · text “We send the invoice to this address.” · field “Organization ID”
 
 ### `form-layout-row-alignment` — STRICT · accepted
 
@@ -79,9 +76,9 @@ Correct — Price range: field, text, field, 16 px apart: row, gap 16 px: field 
 
 Do not add margin between a field and its own label or helper. The TextField owns that spacing (text-field.gap, 8 px).
 
-text-field.gap comes from the sample. A second margin on top of it breaks the 16 px form rhythm.
+text-field.gap comes from the sample. A second margin on top of it breaks the 8 px form rhythm.
 
-Correct — Label and helper spaced by the field: column, gap 16 px: field “Work email” · field “Phone”
+Correct — Label and helper spaced by the field: column, gap 8 px: field “Work email” · field “Phone”
 
 ### `form-layout-actions-after-fields` — RECOMMENDATION · accepted
 
@@ -93,7 +90,7 @@ Correct — Buttons 32 px below the last field: column, gap 32 px: field “Full
 
 ### `form-layout-section-gap` — RECOMMENDATION · accepted
 
-Separate sections of a long form (for example “Profile” and “Billing”) with a larger gap than 16 px: 32 px (form.gap.section), with the section title above its inputs.
+Separate sections of a long form (for example “Profile” and “Billing”) with a larger gap than 8 px: 32 px (form.gap.section), with the section title above its inputs.
 
 : gap between form sections = 32 px.
 
@@ -103,7 +100,7 @@ Correct — Two sections, 32 px apart: column, gap 32 px: field “Full name” 
 
 General:
 
-- Do not use any gap other than 16 px between stacked inputs and text.
+- Do not use any gap other than 8 px between stacked inputs and text.
 - Do not add margins to fields, labels or helper text to fake spacing.
 - Do not mix different gaps between neighbours in one form.
 
@@ -114,13 +111,13 @@ By rule (live examples on /docs/form-layout):
 - `form-layout-input-text-row` (RECOMMENDATION) — Text glued to the field (8 px or less): row, gap 8 px: field “From” (size 40) · text “to” · field “To” (size 40)
 - `form-layout-label-gap-owned-by-field` (RECOMMENDATION) — Extra margin pushing the label away from the field: Not rendered: a wrapper class that adds margin between the label and the field overrides the component spacing.
 - `form-layout-actions-after-fields` (RECOMMENDATION) — Buttons stuck to the last field: column, gap 4 px: field “Full name” · field “Work email” · accent button “Save” (size 40, rounded)
-- `form-layout-section-gap` (RECOMMENDATION) — Sections with the same 16 px gap as inputs: column, gap 16 px: field “Full name” · field “Card number”
+- `form-layout-section-gap` (RECOMMENDATION) — Sections with the same 8 px gap as inputs: column, gap 8 px: field “Full name” · field “Card number”
 - `form-layout-row-alignment` (STRICT) — Button centered on label + field + helper: Not rendered: align-items center on a row with a labeled field moves the button up and off the field box.
 
 ## Agent instructions
 
 Must:
-- Use 16 px (form.gap.vertical) from an input to the next input or text, and from text to an input, in a vertical form, measured between whole field blocks including helper text.
+- Use 8 px (form.gap.vertical) from an input to the next input or text, and from text to an input, in a vertical form, measured between whole field blocks including helper text.
 - Use the button group gap (form.gap.row) between an input and a button in a row; at least 16 px (form.gap.input-text) between an input and text in a row; 32 px (form.gap.actions) from the last field to the form actions; 32 px (form.gap.section) between sections.
 - Align a button in a row to the field box, never to the label (STRICT).
 - Treat every rule marked proposal as a suggestion; say so when you use one.

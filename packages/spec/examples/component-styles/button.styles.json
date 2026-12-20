@@ -332,7 +332,7 @@
     },
     "button.primary.foreground.color.default": {
       "type": "color",
-      "light": "{fixed.color.light}"
+      "light": "{fg.color.on-brand}"
     },
     "button.primary.foreground.color.disabled": {
       "type": "color",

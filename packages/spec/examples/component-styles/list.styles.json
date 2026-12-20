@@ -9,7 +9,7 @@
     "density": ["default", "compact"]
   },
   "sizes": [],
-  "states": ["default"],
+  "states": ["default", "loading", "empty", "selected"],
   "tokens": {
     "list.background.color": {
       "type": "color",

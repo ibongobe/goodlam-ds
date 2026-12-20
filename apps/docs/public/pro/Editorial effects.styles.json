@@ -1,0 +1,23 @@
+{
+  "status": "review-only",
+  "component": "Editorial effects",
+  "production": false,
+  "themes": ["light", "dark"],
+  "tokens": {
+    "surface": "bg.color.index-1",
+    "container": "bg.color.index-2",
+    "text": "fg.color.default",
+    "secondary": "fg.color.secondary",
+    "accent": "fg.color.brand",
+    "radius": "card.radius.compact",
+    "type": "typography.size.body-secondary",
+    "gap": "size.8",
+    "padding": "size.16",
+    "title": "typography.size.heading-md"
+  },
+  "motion": "motion.duration.base",
+  "reducedMotion": "instant",
+  "states": ["static", "playing", "reduced"],
+  "usage": "Use a single finite reveal on an editorial title. Never animate instructions.",
+  "category": "Media"
+}

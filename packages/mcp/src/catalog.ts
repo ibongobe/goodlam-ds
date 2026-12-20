@@ -228,15 +228,21 @@ export function getComponentRules(
   catalog: Catalog,
   componentId: string,
 ): ComponentRulesResult {
-  const id = componentId.trim().toLowerCase();
-  const component = findComponent(catalog, id);
+  const requested = componentId.trim().toLowerCase();
+  const component = findComponent(catalog, requested);
+  const id = String(component?.id ?? requested);
   const rulesJson = catalog.componentRules[id] ?? null;
   const rulesMarkdown = catalog.componentRulesMd[id] ?? null;
-  if (!component && !rulesJson && !rulesMarkdown) {
+  if (
+    !rulesJson ||
+    !rulesMarkdown ||
+    !catalog.componentStyles[id] ||
+    (!component && id !== "form-layout")
+  ) {
     const known = listComponentIds(catalog);
     return {
       ...stopResponse("component", componentId),
-      message: `component "${componentId}" is not in the Goodlam DS source of truth. Stop and ask. Do not invent it. Known components: ${known.join(", ") || "(none)"}.`,
+      message: `component "${componentId}" is unknown or has an incomplete Goodlam DS contract. Stop and ask. Do not invent it. Known components: ${known.join(", ") || "(none)"}.`,
     };
   }
   return {
@@ -957,6 +963,10 @@ export const STRICT_CHECKS: Record<string, StrictCheck> = {
     },
     overrides: "list-tokens-only",
   },
+  "text-motion": {
+    axes: { effect: "text-motion-effects" },
+    overrides: "text-motion-effects",
+  },
   motion: {
     axes: { preset: "motion-presets-only" },
     overrides: "motion-presets-only",
@@ -969,7 +979,10 @@ export function checkComponent(
   input: ComponentInput,
 ): Violation[] {
   const v: Violation[] = [];
-  const id = input.id.trim().toLowerCase();
+  const id = String(
+    findComponent(catalog, input.id.trim())?.id ??
+      input.id.trim().toLowerCase(),
+  );
   const component = findComponent(catalog, id) as
     | { variants?: Record<string, { values?: string[] }> }
     | undefined;
@@ -991,7 +1004,17 @@ export function checkComponent(
   const check = STRICT_CHECKS[id] ?? {};
   for (const [axis, raw] of Object.entries(input.props ?? {})) {
     const allowed = component.variants?.[axis]?.values;
-    if (!allowed) continue;
+    if (!allowed) {
+      v.push({
+        rule:
+          id === "motion" && ["duration", "easing"].includes(axis)
+            ? "motion-presets-only"
+            : "stop-on-missing-data",
+        severity: "error",
+        message: `Unknown variant axis "${axis}" for ${id}. Only pass documented variant axes in props.`,
+      });
+      continue;
+    }
     const value = String(raw);
     if (allowed.includes(value)) continue;
     const rule = check.axes?.[axis];
@@ -999,6 +1022,17 @@ export function checkComponent(
       rule: rule && strict.has(rule) ? rule : "stop-on-missing-data",
       severity: "error",
       message: `${id} ${axis} "${value}" is not designed. Use one of: ${allowed.join(", ")}.`,
+    });
+  }
+  if (
+    id === "card" &&
+    input.props?.layout === "row" &&
+    input.props.radius !== "compact"
+  ) {
+    v.push({
+      rule: "card-radius",
+      severity: "error",
+      message: "Row cards require compact radius.",
     });
   }
   if (check.overrides && strict.has(check.overrides) && input.overrides?.length)

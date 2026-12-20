@@ -85,6 +85,10 @@
       "types": "./dist/list.d.ts",
       "import": "./dist/list.js"
     },
+    "./text-motion": {
+      "types": "./dist/text-motion.d.ts",
+      "import": "./dist/text-motion.js"
+    },
     "./motion": {
       "types": "./dist/motion.d.ts",
       "import": "./dist/motion.js"

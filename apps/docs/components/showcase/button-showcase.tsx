@@ -137,14 +137,6 @@ export function ButtonShowcase() {
   return (
     <>
       <ShowcaseSection>
-        <p className="mb-4 text-sm" style={muted}>
-          The real <code>@goodlam/react</code> Button (React Aria Components +
-          tailwind-variants), styled only by <code>--gd-button-*</code>{" "}
-          variables generated from the JSON tokens. Use the Theme and Mode
-          switchers above for light, dark. Hover, pressed and focus below are
-          static copies of the live states (the same data-* attributes RAC
-          sets); every button is interactive.
-        </p>
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="accent" iconBefore={<IconPlus stroke={1.5} />}>
             New project

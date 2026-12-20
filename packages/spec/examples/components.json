@@ -11077,6 +11077,17 @@
           "id": "default",
           "source": "figma",
           "description": "Resting state."
+        },
+        { "id": "loading", "source": "react", "description": "Pending rows." },
+        {
+          "id": "empty",
+          "source": "react",
+          "description": "No matching rows."
+        },
+        {
+          "id": "selected",
+          "source": "react",
+          "description": "Bulk actions for selected rows."
         }
       ],
       "tokenBindings": [
@@ -11170,6 +11181,99 @@
         "focus": "The focused control keeps the component focus ring.",
         "disabled": "Disabled controls do not run enter motion.",
         "motion": "prefers-reduced-motion collapses motion.duration.* to 0ms, and spatial transforms are dropped so only an instant opacity change remains."
+      }
+    },
+    {
+      "id": "text-motion",
+      "name": "TextMotion",
+      "status": "placeholder",
+      "notes": "One optional, finite reveal for a short editorial heading. The original text stays selectable.",
+      "package": "@goodlam/react",
+      "exportName": "TextMotion",
+      "import": "@goodlam/react/text-motion",
+      "base": {
+        "library": "react",
+        "exportName": "TextMotion",
+        "import": "@goodlam/react/text-motion",
+        "notes": "One optional, finite reveal for a short editorial heading. The original text stays selectable."
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "element": "span",
+          "description": "Static text with a transient visual effect.",
+          "required": true
+        }
+      ],
+      "variants": {
+        "effect": {
+          "values": [
+            "blur-reveal",
+            "special",
+            "shimmer",
+            "highlight",
+            "slide-up",
+            "marquee",
+            "words-stagger",
+            "signature",
+            "randomized",
+            "gradient-wave",
+            "kinetic-center-build",
+            "line-by-line-slide",
+            "mask-reveal-up",
+            "depth-parallax-words",
+            "spring-scale-in",
+            "per-character-rise",
+            "stagger-from-center",
+            "stagger-from-edges",
+            "typewriter",
+            "wave"
+          ],
+          "default": "blur-reveal",
+          "status": "accepted",
+          "notes": "Play is a replay counter, not a duration."
+        }
+      },
+      "states": [
+        {
+          "id": "default",
+          "source": "react",
+          "description": "Static before playback."
+        },
+        { "id": "playing", "source": "react", "description": "One pass." },
+        {
+          "id": "reduced",
+          "source": "react",
+          "description": "Final text without motion."
+        }
+      ],
+      "tokenBindings": [
+        {
+          "part": "root",
+          "property": "duration",
+          "token": "{motion.duration.slow}",
+          "status": "accepted"
+        },
+        {
+          "part": "root",
+          "property": "easing",
+          "token": "{motion.easing.standard}",
+          "status": "accepted"
+        },
+        {
+          "part": "root",
+          "property": "color",
+          "token": "{fg.color.brand}",
+          "status": "accepted"
+        }
+      ],
+      "a11y": {
+        "role": "presentation",
+        "name": "The original string is exposed once.",
+        "keyboard": "No extra tab stop.",
+        "focus": "Focus stays on the trigger.",
+        "disabled": "No automatic replay.",
+        "motion": "Keep the final text for reduced motion."
       }
     }
   ]

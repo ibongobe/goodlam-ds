@@ -80,12 +80,15 @@ describe("Card", () => {
         <Card>Second</Card>
       </CardSlider>,
     );
-    const track = document.querySelector("[data-card-layout=slider] .flex");
+    const track = document.querySelector("[data-slide-track]");
     expect(track?.className).toContain(
       "duration-(--gd-card-transition-duration)",
     );
     expect(track?.className).toContain("ease-(--gd-card-transition-easing)");
+    expect(screen.getByText("Second").closest("[inert]")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(screen.getByText("First").closest("[inert]")).toBeTruthy();
+    expect(screen.getByText("Second").closest("[inert]")).toBeNull();
     expect(screen.getByRole("button", { name: "Slide 2" })).toHaveAttribute(
       "aria-current",
       "true",

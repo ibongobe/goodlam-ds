@@ -17,7 +17,6 @@ import {
   IconUsers,
 } from "@tabler/icons-react";
 import { muted, type RulesDoc, RulesSections } from "./primitive-shared";
-import { RulesDownload } from "./rules-download";
 import { ShowcaseSection } from "./ui";
 
 const doc = rulesDoc as unknown as RulesDoc;
@@ -47,7 +46,6 @@ export function CardShowcase() {
           corners are 24. Compact rows and side cards are 20. None of the six
           layouts draw a 1 px border.
         </p>
-        <RulesDownload component="card" rulesPage={false} />
       </ShowcaseSection>
       <ShowcaseSection title="Uniform grid">
         <CardGrid columns={3}>
@@ -80,8 +78,8 @@ export function CardShowcase() {
           <Story title="Winter" />
         </CardStrip>
       </ShowcaseSection>
-      <ShowcaseSection title="Slider">
-        <CardSlider>
+      <ShowcaseSection>
+        <CardSlider title={<h2 className="text-lg font-semibold">Slider</h2>}>
           <Card title="Overview">
             <IconSparkles stroke={1.5} aria-hidden />
             <p className="text-sm" style={muted}>

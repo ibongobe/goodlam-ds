@@ -2,7 +2,7 @@
 
 import { Children, isValidElement, type ReactNode, useState } from "react";
 import { Button } from "./button";
-import { MOTION_REDUCE_SPATIAL } from "./motion";
+import { ICON_CHEVRON_RIGHT } from "./icons";
 
 /**
  * Card surfaces. No 1px stroke: index-1 fill, card.shadow, radius 24 or 20.
@@ -33,6 +33,7 @@ export function Card({
   children?: ReactNode;
   className?: string;
 }) {
+  if (layout === "row") radius = "compact";
   const box =
     radius === "compact"
       ? "rounded-(--gd-card-radius-compact) p-(--gd-card-padding-compact)"
@@ -105,65 +106,86 @@ function slideKey(child: ReactNode): string {
     : "slide";
 }
 
-export function CardSlider({ children }: { children: ReactNode }) {
+export function CardSlider({
+  children,
+  title,
+}: {
+  children: ReactNode;
+  title?: ReactNode;
+}) {
   const items = Children.toArray(children);
   const keys = items.map(slideKey);
-  const [active, setActive] = useState(keys[0] ?? "slide");
-  const index = Math.max(0, keys.indexOf(active));
-  const last = Math.max(0, items.length - 1);
+  const [active, setActive] = useState(keys[0]);
+  const index = Math.max(0, keys.indexOf(active ?? ""));
+  const last = items.length - 1;
+  if (!items.length) return null;
   return (
     <div data-card-layout="slider">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        {title}
+        {last > 0 && (
+          <div className="ms-auto flex gap-2">
+            <Button
+              variant="ghost"
+              size="32"
+              aria-label="Previous"
+              iconBefore={
+                <span className="block rotate-180">{ICON_CHEVRON_RIGHT}</span>
+              }
+              isDisabled={index === 0}
+              onPress={() => setActive(keys[index - 1])}
+            />
+            <Button
+              variant="ghost"
+              size="32"
+              aria-label="Next"
+              iconBefore={ICON_CHEVRON_RIGHT}
+              isDisabled={index === last}
+              onPress={() => setActive(keys[index + 1])}
+            />
+          </div>
+        )}
+      </div>
       <div className="overflow-hidden">
         <div
-          className={`flex transition-transform duration-(--gd-card-transition-duration) ease-(--gd-card-transition-easing) ${MOTION_REDUCE_SPATIAL}`}
+          data-slide-track=""
+          className="flex transition-transform duration-(--gd-card-transition-duration) ease-(--gd-card-transition-easing) motion-reduce:transition-none group-data-[motion=reduce]/motion:transition-none"
           style={{ transform: `translateX(-${index * 100}%)` }}
         >
-          {items.map((child) => (
-            <div key={slideKey(child)} className="w-full shrink-0">
+          {items.map((child, i) => (
+            <div
+              key={slideKey(child)}
+              inert={i !== index}
+              className="w-full min-w-0 shrink-0"
+            >
               {child}
             </div>
           ))}
         </div>
       </div>
-      <div className="mt-3 flex items-center justify-between gap-2">
-        <Button
-          variant="ghost"
-          size="32"
-          aria-label="Previous"
-          isDisabled={index <= 0}
-          onPress={() => {
-            const prev = keys[Math.max(0, index - 1)];
-            if (prev) setActive(prev);
-          }}
-        >
-          Prev
-        </Button>
-        <div className="flex items-center gap-2">
+      {last > 0 && (
+        <div className="mt-2 flex flex-wrap justify-center">
+          <span className="sr-only" aria-live="polite" aria-atomic="true">
+            Slide {index + 1} of {items.length}
+          </span>
           {items.map((child, dot) => (
             <button
               key={slideKey(child)}
               type="button"
               data-dot=""
               aria-label={`Slide ${dot + 1}`}
-              aria-current={slideKey(child) === active ? "true" : undefined}
-              className="size-2 rounded-full bg-(--gd-fg-color-muted) aria-[current=true]:bg-(--gd-fg-color-default)"
-              onClick={() => setActive(slideKey(child))}
-            />
+              aria-current={dot === index ? "true" : undefined}
+              className="grid size-(--gd-size-24) cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-current"
+              onClick={() => setActive(keys[dot])}
+            >
+              <span
+                aria-hidden="true"
+                className={`h-(--gd-size-8) rounded-full ${dot === index ? "w-(--gd-size-16) bg-(--gd-fg-color-default)" : "w-(--gd-size-8) bg-(--gd-fg-color-muted)"}`}
+              />
+            </button>
           ))}
         </div>
-        <Button
-          variant="ghost"
-          size="32"
-          aria-label="Next"
-          isDisabled={index >= last}
-          onPress={() => {
-            const next = keys[Math.min(last, index + 1)];
-            if (next) setActive(next);
-          }}
-        >
-          Next
-        </Button>
-      </div>
+      )}
     </div>
   );
 }

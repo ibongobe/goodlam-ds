@@ -176,7 +176,7 @@ export type ListDensity = "default" | "compact";
 export const listDensitys = ["default", "compact"] as const;
 export const defaultListDensity = "default";
 
-export type ListState = "default";
+export type ListState = "default" | "loading" | "empty" | "selected";
 
 export type MotionPreset = "fade" | "scale-fade" | "slide-up" | "slide-down" | "collapse" | "press" | "popover" | "tooltip" | "tabs-indicator";
 export const motionPresets = ["fade", "scale-fade", "slide-up", "slide-down", "collapse", "press", "popover", "tooltip", "tabs-indicator"] as const;
@@ -184,4 +184,10 @@ export const defaultMotionPreset = "fade";
 
 export type MotionState = "default";
 
-export type ComponentId = "button" | "text-field" | "text-area" | "label" | "badge" | "checkbox" | "radio" | "switch" | "avatar" | "avatar-group" | "hotkey" | "list-item" | "popover" | "select" | "multiselect" | "tabs" | "tooltip" | "card" | "list" | "motion";
+export type TextMotionEffect = "blur-reveal" | "special" | "shimmer" | "highlight" | "slide-up" | "marquee" | "words-stagger" | "signature" | "randomized" | "gradient-wave" | "kinetic-center-build" | "line-by-line-slide" | "mask-reveal-up" | "depth-parallax-words" | "spring-scale-in" | "per-character-rise" | "stagger-from-center" | "stagger-from-edges" | "typewriter" | "wave";
+export const textMotionEffects = ["blur-reveal", "special", "shimmer", "highlight", "slide-up", "marquee", "words-stagger", "signature", "randomized", "gradient-wave", "kinetic-center-build", "line-by-line-slide", "mask-reveal-up", "depth-parallax-words", "spring-scale-in", "per-character-rise", "stagger-from-center", "stagger-from-edges", "typewriter", "wave"] as const;
+export const defaultTextMotionEffect = "blur-reveal";
+
+export type TextMotionState = "default" | "playing" | "reduced";
+
+export type ComponentId = "button" | "text-field" | "text-area" | "label" | "badge" | "checkbox" | "radio" | "switch" | "avatar" | "avatar-group" | "hotkey" | "list-item" | "popover" | "select" | "multiselect" | "tabs" | "tooltip" | "card" | "list" | "motion" | "text-motion";

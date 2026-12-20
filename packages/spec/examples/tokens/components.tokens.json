@@ -1007,8 +1007,8 @@
         "color": {
           "default": {
             "$type": "color",
-            "$value": "{fixed.color.light}",
-            "$description": "Brand button label, icons and spinner: fixed white (fixed.color.light) in every theme and state. decision; white on Aqua 500 is 3.05:1, below AA 4.5:1 for text (accepted trade-off).",
+            "$value": "{fg.color.on-brand}",
+            "$description": "Use the semantic brand foreground for the label, icons and spinner.",
             "$extensions": {
               "com.goodlam": {
                 "layer": "component",

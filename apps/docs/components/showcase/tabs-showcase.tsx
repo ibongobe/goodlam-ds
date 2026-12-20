@@ -23,7 +23,6 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { type Key, MenuTrigger } from "react-aria-components";
 import {
   CodeBlock,
-  comp,
   ModesPreview,
   MotionNote,
   muted,
@@ -218,13 +217,6 @@ export function TabsShowcase() {
   return (
     <>
       <ShowcaseSection>
-        <p className="mb-4 text-sm" style={muted}>
-          The real <code>@goodlam/react</code> Tabs (hand-written on the
-          WAI-ARIA tabs pattern, about 8 kB gzip), styled only by{" "}
-          <code>--gd-tabs-*</code> variables; sizes alias{" "}
-          <code>--gd-button-size-*</code>. {comp("tabs").notes} Component
-          status: placeholder. Click the tabs to see the indicator slide.
-        </p>
         <Caption>Underline, size 40: five tabs and a More menu</Caption>
         <div className="mb-8 max-w-[680px]">
           <WithOverflow variant="underline" />

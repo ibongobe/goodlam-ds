@@ -54,7 +54,7 @@ import type { LabelPlacement } from "./text-field";
 export const textArea = tv({
   slots: {
     root: [
-      "group/ta flex w-full flex-col gap-(--gd-text-area-gap)",
+      "group/ta relative flex min-w-0 w-full flex-col gap-(--gd-text-area-gap)",
       "font-(family-name:--gd-text-area-font-family) font-(--gd-text-area-font-weight)",
     ],
     label: "",

@@ -169,7 +169,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
     "get_anti_slop",
     {
       description:
-        "Return the token-level anti-slop catalog, or one rule by id. Rules with status proposal are not binding.",
+        "Return UI review scenarios and token constraints, or one rule by id. Rules with status proposal are not binding.",
       inputSchema: z.object({
         id: z.string().optional(),
       }),
@@ -252,6 +252,9 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
     },
     async () =>
       jsonResult({
+        patterns: Object.keys(catalog.componentRules).filter(
+          (id) => !findComponent(catalog, id),
+        ),
         components: listComponentIds(catalog).map((id) => {
           const c = findComponent(catalog, id) as
             | Record<string, unknown>
@@ -260,6 +263,11 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
             id,
             name: c?.name,
             status: c?.status,
+            implementation: c?.import ? "available" : "unavailable",
+            designApproval: c?.status === "accepted" ? "approved" : "pending",
+            stylesJson: catalog.componentStyles[id]
+              ? `packages/spec/examples/component-styles/${id}.styles.json`
+              : null,
             import: c?.import,
             rulesMarkdown: catalog.componentRulesMd[id]
               ? `packages/spec/rules/${id}.rules.md`

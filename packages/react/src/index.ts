@@ -159,6 +159,7 @@ export {
   textField as textFieldStyles,
   textFieldVars,
 } from "./text-field";
+export { TEXT_EFFECTS, type TextEffect, TextMotion } from "./text-motion";
 export {
   TextArea,
   type TextAreaProps,
